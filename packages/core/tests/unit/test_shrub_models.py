@@ -37,9 +37,11 @@ def test_names_and_seeds() -> None:
 
 @pytest.mark.parametrize("name", NAMES)
 def test_shrubs_are_cheap_and_finite(models: dict[str, inst.Model], name: str) -> None:
-    """Well inside the 8,000 budget: many stand in one garden."""
+    """Well inside the 8,000 budget: many stand in one garden. One drawn as a tree is 4 m
+    tall, stands alone and has the tree budget (12,000)."""
     m = models[name]
-    assert 250 <= m.triangles <= 1500, (name, m.triangles)
+    most = 3000 if name in sm.TREES else 1500
+    assert 250 <= m.triangles <= most, (name, m.triangles)
     for p in m.parts:
         assert p.name in inst.MATERIALS, p.name
         assert np.isfinite(p.positions).all() and np.isfinite(p.uvs).all()

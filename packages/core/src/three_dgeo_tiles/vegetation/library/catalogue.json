@@ -16350,7 +16350,7 @@
    "added_in": "1.47.0",
    "status": "own",
    "seed": 951,
-   "height_m": 0.41,
+   "height_m": 0.39,
    "version": "1.0.0"
   },
   "cushion_euphorbia": {
@@ -16383,7 +16383,7 @@
    "added_in": "1.47.0",
    "status": "own",
    "seed": 954,
-   "height_m": 0.51,
+   "height_m": 0.47,
    "version": "1.0.0"
   },
   "sotol": {
@@ -16441,10 +16441,10 @@
    "licence_url": "https://creativecommons.org/licenses/by/4.0/",
    "credit": "3DGeo-Flora contributors",
    "textures": [
-    "bark.png",
     "flower_sagebrush.png",
     "leaf_shrub_core_sagebrush.png",
-    "leaf_shrub_sagebrush.png"
+    "leaf_shrub_sagebrush.png",
+    "stem_shrub_pale.png"
    ],
    "references": [
     "docs/decisions/0132-grass-tufts.md",
@@ -16661,8 +16661,8 @@
    "licence_url": "https://creativecommons.org/licenses/by/4.0/",
    "credit": "3DGeo-Flora contributors",
    "textures": [
-    "bark.png",
-    "leaf_candelabra_euphorbia.png"
+    "leaf_candelabra_euphorbia.png",
+    "stem_shrub_pale.png"
    ],
    "references": [
     "docs/decisions/0132-grass-tufts.md",
@@ -16745,7 +16745,7 @@
    "added_in": "1.47.0",
    "status": "own",
    "seed": 1026,
-   "height_m": 4.5,
+   "height_m": 4.1,
    "version": "1.0.0"
   },
   "sagebrush_low": {
@@ -16770,10 +16770,10 @@
    "licence_url": "https://creativecommons.org/licenses/by/4.0/",
    "credit": "3DGeo-Flora contributors",
    "textures": [
-    "bark.png",
     "flower_sagebrush.png",
     "leaf_shrub_core_sagebrush.png",
-    "leaf_shrub_sagebrush.png"
+    "leaf_shrub_sagebrush.png",
+    "stem_shrub_pale.png"
    ],
    "references": [
     "docs/decisions/0132-grass-tufts.md",

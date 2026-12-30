@@ -144,22 +144,22 @@ def barrel_cactus() -> Model:
 
 
 def hedgehog_cactus() -> Model:
-    """Fifteen stems from a common foot, the outer ones leaning out."""
+    """Eighteen close stems from a common foot, the outer ones leaning out."""
     name = "hedgehog_cactus"
     rng = np.random.default_rng([SEEDS[name], 31])
     b = Builder()
-    n = 15
+    n = 18
     for k in range(n):
         q = math.sqrt((k + 0.3) / n)
         out = _horizontal(k * _GOLDEN)
-        length = 0.47 * (1.0 - 0.42 * q) * rng.uniform(0.86, 1.0)
-        lean = math.radians(34.0) * q
+        length = 0.43 * (1.0 - 0.38 * q) * rng.uniform(0.88, 1.0)
+        lean = math.radians(24.0) * q
         axis = UP * math.cos(lean) + out * math.sin(lean)
-        r = rng.uniform(0.034, 0.042)
-        foot = out * 0.24 * q
-        pts, rad = _domed([foot, foot + axis * (length - r)], r, 1, 1.0)
+        r = rng.uniform(0.038, 0.044)
+        foot = out * 0.19 * q
+        pts, rad = _domed([foot, foot + axis * (length - r)], r, 2, 1.0)
         _body(b, f"leaves_{name}", pts, rad, 5, 10, 0.16, rng.uniform(0, 1))
-        if k % 2 == 0:
+        if k % 3 == 0:
             side = _unit(out + UP * 0.6)
             at = foot + axis * length * 0.86 + side * r * 0.9
             _funnel(b, f"flower_{name}", at, side, 0.085, rng.uniform(0, 1), rim=0.35)
@@ -199,12 +199,12 @@ def candelabra_euphorbia() -> Model:
     b = Builder()
     mat, h = f"leaves_{name}", HEIGHT_M[name]
     trunk = 1.9
-    b.tube("bark", np.array([UP * 0.0, UP * 0.25, UP * 1.1, UP * trunk, UP * 2.9]),
-           np.array([0.27, 0.21, 0.18, 0.16, 0.07]), 9)  # fmt: skip
+    b.tube("stems_shrub_pale", np.array([UP * 0.0, UP * 0.25, UP * 1.1, UP * trunk]),
+           np.array([0.27, 0.21, 0.18, 0.13]), 9)  # fmt: skip
 
     def crown_top(q: float) -> float:
         """The crown's height at share ``q`` of its radius."""
-        return h * (0.62 + 0.38 * math.sqrt(max(0.0, 1.0 - q * q)))
+        return h * (0.52 + 0.48 * math.sqrt(max(0.0, 1.0 - q * q)))
 
     def branch(start: F, out: F, reach: float, top: float, r: float) -> F:
         path = [start]
@@ -217,16 +217,16 @@ def candelabra_euphorbia() -> Model:
         _body(b, mat, pts, rad, 5, 5, 0.40, rng.uniform(0, 1))
         return low
 
-    limbs = 15
+    limbs = 19
     for k in range(limbs):
         q = 0.14 + 0.80 * math.sqrt((k + 0.3) / limbs)
         az = k * _GOLDEN + rng.uniform(-0.15, 0.15)
-        start = UP * (trunk + 0.9 * (1.0 - q) + rng.uniform(-0.1, 0.1))
+        start = UP * (trunk - 0.02 - 0.28 * q + rng.uniform(-0.03, 0.03))
         reach = CROWN_M * q * 0.74
         low = branch(start, _horizontal(az), reach, crown_top(q * 0.8) * rng.uniform(0.92, 1.0),
                      0.05)  # fmt: skip
-        for j in range(6):  # the limb divides: a whorl of branches around it
-            turn = az + math.tau * j / 6 + rng.uniform(-0.3, 0.3)
+        for j in range(7):  # the limb divides: a whorl of branches around it
+            turn = az + math.tau * j / 7 + rng.uniform(-0.3, 0.3)
             at = low + UP * rng.uniform(0.1, 1.5)
             out = _horizontal(turn)
             r2 = rng.uniform(0.28, 0.62)
@@ -246,8 +246,8 @@ def cushion_euphorbia() -> Model:
     b = Builder()
     h, r = HEIGHT_M[name] * 0.86, 0.72
     pos, nrm, uv = [], [], []
-    rings, sides = 4, 10
-    bump = rng.uniform(0.93, 1.05, (rings + 1, sides))
+    rings, sides = 4, 14
+    bump = rng.uniform(0.90, 1.06, (rings + 1, sides))
     for i in range(rings + 1):
         a = math.pi / 2 * i / rings
         for k in range(sides + 1):
@@ -256,20 +256,21 @@ def cushion_euphorbia() -> Model:
             p = d * r * math.cos(a) * g + UP * h * math.sin(a) * g
             pos.append(p)
             nrm.append(_unit(d * math.cos(a) / r + UP * (math.sin(a) + 0.25) / h))
-            uv.append([p[0] / 0.4, p[2] / 0.4 + p[1] / 0.4])  # seen from above, and down the sides
+            run = math.pi / 2 - a  # the way down from the top, so the sides are not stretched
+            uv.append([d[0] * run * 0.62 / 0.3, d[2] * run * 0.62 / 0.3])
     tris = []
     for i in range(rings):
         for k in range(sides):
             a0, c0 = i * (sides + 1) + k, (i + 1) * (sides + 1) + k
             tris += [[a0, a0 + 1, c0 + 1], [a0, c0 + 1, c0]]
     b.add("leaves_cushion_top", np.array(pos), np.array(nrm), np.array(uv), np.array(tris))
-    for k in range(50):
-        q = math.sqrt((k + 0.5) / 50)
+    for k in range(46):
+        q = math.sqrt((k + 0.5) / 46)
         out = _horizontal(k * _GOLDEN)
         y = h * math.sqrt(max(0.0, 1.0 - q * q))
         foot = out * r * q * 0.97 + UP * max(y - 0.10, 0.0)
         along = _unit(UP + out * 0.55 * q)
-        path = np.array([foot, foot + along * rng.uniform(0.15, 0.19)])
+        path = np.array([foot, foot + along * rng.uniform(0.11, 0.16)])
         level = _horizontal(k * _GOLDEN + math.pi / 2 + rng.uniform(-0.7, 0.7))
         _frond(b, f"leaves_{name}", path, 0.22, level, 0.0)
     return b.model(name, "generated (arid_models)")
@@ -321,11 +322,11 @@ def yucca_soaptree() -> Model:
     b = Builder()
     heads = (
         ((0.0, 0.0), (0.05, 1.1), (0.02, 2.3), 0.10, True),
-        ((0.03, 0.12), (0.30, 0.55), (0.42, 1.45), 0.09, True),
-        ((0.04, 1.0), (-0.24, 1.3), (-0.34, 1.75), 0.08, False),
+        ((0.03, 0.12), (0.36, 0.5), (0.42, 1.45), 0.09, True),
+        ((0.02, 0.75), (-0.30, 1.05), (-0.36, 1.85), 0.08, False),
     )
-    az = _horizontal(0.7)
     for k, (p0, p1, p2, r, blooms) in enumerate(heads):
+        az = _horizontal(0.7 if k < 2 else 1.9)  # the heads are not all in one plane
         path = np.array([az * x + UP * y for x, y in (p0, p1, p2)])
         b.tube("skirt_cabbage", path, np.array([r * 1.15, r, r * 1.25]), 7, v_scale=1.5)
         top = path[-1]
@@ -417,14 +418,14 @@ def _skin(seed: int, crest: str, valley: str, spine: tuple[str, ...], rows: int,
 
 @cache
 def _barrel_skin() -> bytes:
-    return _skin(950, "#7f9560", "#3c4d31", ("#c9a98c", "#b98a74", "#d8c8ae"), 5, 9, 25, 3.0,
+    return _skin(950, "#8fa371", "#4a5c3c", ("#d3b79c", "#c79a82", "#e2d4bc"), 6, 11, 29, 3.4,
                  felt="#cbbfa0")  # fmt: skip
 
 
 @cache
 def _hedgehog_skin() -> bytes:
     spines = ("#e2d6b4", "#cdb98c", "#b49a72", "#efe8d2")
-    return _skin(951, "#74905a", "#41573a", spines, 6, 11, 27, 3.0)
+    return _skin(951, "#8a9c6c", "#5c6e4a", spines, 7, 15, 30, 4.2)
 
 
 @cache
@@ -444,7 +445,7 @@ def _cushion_top() -> bytes:
     s = 256
     rng = np.random.default_rng([954, 12])
     img = np.zeros((s, s, 4), dtype=np.uint8)
-    img[...] = (*_rgb("#4a5c40"), 255)
+    img[...] = (*_rgb("#5c7050"), 255)
     for j in range(10):
         for i in range(10):
             x = (i + 0.5 * (j % 2) + rng.uniform(-0.18, 0.18)) * s / 10

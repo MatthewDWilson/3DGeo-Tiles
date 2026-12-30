@@ -545,7 +545,7 @@ BLADES: dict[str, Blades] = {
         dead="#a89c66", dead_share=0.1, dead_rise=0.5,
     ),
     "desert_bunchgrass": Blades(
-        120, 0.26, 0.48, (0.5, 1.0), 0.35, (3.5, 5.0),
+        90, 0.26, 0.46, (0.6, 1.0), 0.25, (6.0, 9.0),
         (("#b0a874", 4), ("#9aa06c", 2.5), ("#c6b98a", 2)),
         dead="#c9b991", dead_share=0.35, dead_rise=0.7,
     ),
@@ -757,16 +757,16 @@ def _paspalum_head() -> bytes:
 
 @cache
 def _desert_bunchgrass_head() -> bytes:
-    """Six thin stalks, each an open spray of awns: pale feathers with a warm foot."""
+    """Five thin stalks, each an open spray of awns: pale feathers with a warm foot."""
     from three_dgeo_tiles.vegetation.instancing import _png
 
     w, h = 256, 512
     img, rng = _head_canvas(w, h, "desert_bunchgrass")
-    for k in range(6):
-        t = (k + 0.5) / 6 - 0.5
-        x0, x1 = w * (0.5 + 0.14 * t), w * (0.5 + 0.74 * t)
+    for k in range(5):
+        t = (k + 0.5) / 5 - 0.5
+        x0, x1 = w * (0.5 + 0.22 * t), w * (0.5 + 0.74 * t)
         y1 = h * (0.08 + 0.45 * abs(t) + rng.uniform(0.0, 0.08))
-        _stroke(img, ((x0, h - 1), ((x0 + x1) / 2, h * 0.5), (x1, y1)), 4, 3, _rgb("#b5a274"),
+        _stroke(img, ((x0, h - 1), ((x0 + x1) / 2, h * 0.5), (x1, y1)), 10, 6, _rgb("#c4b183"),
                 0.8, 1.05)  # fmt: skip
         for _ in range(26):
             u = rng.uniform(0.0, 0.42)
@@ -774,9 +774,9 @@ def _desert_bunchgrass_head() -> bytes:
             a = rng.uniform(-0.9, 0.9)
             ln = h * rng.uniform(0.05, 0.10)
             tip = (x + math.sin(a) * ln, y - math.cos(a) * ln)
-            colour = ("#e8dfc2", "#dccfa8", "#c9a58c")[int(rng.integers(0, 3))]
+            colour = ("#e8dfc2", "#dccfa8", "#cdb795")[int(rng.integers(0, 3))]
             mid = ((x + tip[0]) / 2, (y + tip[1]) / 2)
-            _stroke(img, ((x, y), mid, tip), 4.5, 2.5, _rgb(colour), 0.85, 1.08)
+            _stroke(img, ((x, y), mid, tip), 6.0, 3.5, _rgb(colour), 0.85, 1.08)
     return _png(img)
 
 

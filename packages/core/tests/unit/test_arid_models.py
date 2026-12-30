@@ -54,7 +54,7 @@ def test_triangles(name: str) -> None:
     n = inst.GENERATED_MODELS[name]().triangles
     assert inst.budget_status(n, CATALOGUE[name]["size"]) == "ok"
     if name not in TREES:
-        assert n <= 600
+        assert n <= 1000
 
 
 @pytest.mark.parametrize("name", DESERT)
