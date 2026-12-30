@@ -1247,6 +1247,8 @@ FORM_MODULES: dict[str, tuple[str, ...]] = {
     ),
     # wetland plants (V1-PLAN V3s, ADR 0151 section 5)
     "wetland_models": ("kuawa", "oioi", "purei", "raupo", "raupo_flowering", "wiwi"),
+    # ferns for the forest floor (hub #65, 30 Dec 2026)
+    "fern_models": ("bracken", "crown_fern"),
     # garden shrubs and succulent rosettes (hub #65, 28 Dec 2026)
     "shrub_models": (
         "agave_americana",
