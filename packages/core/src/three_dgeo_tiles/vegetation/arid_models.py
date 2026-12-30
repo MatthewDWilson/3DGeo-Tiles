@@ -32,8 +32,8 @@ Wikipedia, since the floras' sites refuse automated reading):
 
 **Judgements:** the size drawn within each range, the number of stems, branches and leaves,
 the tree euphorbia's crown width and trunk, and all colours.
-The tree euphorbia stands for five species, so its limbs are 14 cm thick and its branches
-11 cm. That is a judgement too (the M12 agent's review): a web search's summary gave 10-15 cm
+The tree euphorbia stands for five species, so its limbs are 16 cm thick and its branches
+12 cm. That is a judgement too (the M12 agent's review): a web search's summary gave 10-15 cm
 for the main branches of *E. abyssinica*, but the floras' pages could not be read to check.
 """
 
@@ -80,7 +80,7 @@ HEIGHT_M: dict[str, float] = {
 
 #: The candelabra euphorbia's crown radius (m): a judgement, from grown specimens in Arizona
 #: 11-15 ft across; no source gives it for wild trees.
-CROWN_M = 2.3
+CROWN_M = 2.6
 
 
 # -- solid bodies --------------------------------------------------------------------------
@@ -199,53 +199,68 @@ def organ_pipe_cactus() -> Model:
 
 
 def candelabra_euphorbia() -> Model:
-    """A short stout trunk; ten thick limbs that curve up from its top, each with four
-    jointed branches round it, about fifty tips that end on a dome."""
+    """A short stout trunk; nine thick limbs that curve up from its top. Each divides below the
+    crown's dome into four jointed branches that end on it, and the outer ones also carry
+    three lower down: about fifty tips."""
     name = "candelabra_euphorbia"
     rng = np.random.default_rng([SEEDS[name], 31])
     b = Builder()
     mat, h = f"leaves_{name}", HEIGHT_M[name]
-    trunk = 1.7
-    b.tube("stems_shrub_pale", np.array([UP * 0.0, UP * 0.25, UP * 1.0, UP * trunk]),
-           np.array([0.32, 0.25, 0.22, 0.17]), 9)  # fmt: skip
+    trunk = 1.6
+    b.tube("stems_shrub_pale",
+           np.array([UP * 0.0, UP * 0.25, UP * 1.0, UP * trunk, UP * (trunk + 0.12)]),
+           np.array([0.34, 0.27, 0.23, 0.17, 0.02]), 9)  # fmt: skip
 
     def crown_top(q: float) -> float:
         """The crown's height at share ``q`` of its radius."""
-        return h * (0.50 + 0.50 * math.sqrt(max(0.0, 1.0 - q * q)))
+        return h * (0.42 + 0.58 * math.sqrt(max(0.0, 1.0 - q * q)))
 
-    def branch(start: F, out: F, reach: float, top: float, r: float) -> F:
-        path, rad = [start], [r]
-        for t in (0.4, 0.75, 1.0):
-            a = t * math.pi / 2
-            path.append(start + out * reach * math.sin(a) + UP * reach * 0.8 * (1 - math.cos(a)))
-            rad.append(r)
-        low = path[-1]
-        rise = max(top - 1.4 * r - low[1], 0.3)
-        joints = max(1, round(rise / 0.55))
-        for i in range(joints):  # each joint swells, and narrows where the next one begins
-            path += [low + UP * rise * (i + 0.55) / joints, low + UP * rise * (i + 1) / joints]
-            rad += [r * 1.12, r * 0.78]
-        path.append(path[-1] + UP * 1.4 * r)
+    def limb(start: F, node: F, r: float) -> list[F]:
+        """Out from the trunk, then curving up to ``node``; its points."""
+        over = np.array([node[0], start[1] + 0.12 * (node[1] - start[1]), node[2]])
+        ts = (0.0, 0.25, 0.5, 0.75, 1.0)
+        path = [start * (1 - t) ** 2 + over * 2 * t * (1 - t) + node * t * t for t in ts]
+        _body(b, mat, np.array(path), np.array([r, r, r, r * 0.95, r * 0.8]), 5, 5, 0.40,
+              rng.uniform(0, 1))  # fmt: skip
+        return path
+
+    def branch(node: F, out: F, reach: float, lean: float, top: float, r: float) -> None:
+        """Out from ``node``, then up to ``top`` in swelling joints, leaning out a little."""
+        path = [node, node + out * reach * 0.7 + UP * reach * 0.25, node + out * reach + UP * reach]
+        rad = [r * 0.8, r, r]
+        rise = max(top - 1.4 * r - path[-1][1], 0.3)
+        way, low = UP + out * lean, path[-1]
+        joints = max(1, round(rise / 0.45))
+        for i in range(joints):  # each narrows where the next one begins
+            path += [low + way * rise * (i + 0.55) / joints, low + way * rise * (i + 1) / joints]
+            rad += [r * 1.12, r * 0.76]
+        path.append(path[-1] + way * 1.4 * r)
         rad.append(r * 0.1)
         _body(b, mat, np.array(path), np.array(rad), 5, 5, 0.40, rng.uniform(0, 1))
-        return low
 
-    limbs = 10
+    limbs = 9
     for k in range(limbs):
-        q = 0.05 + 0.90 * math.sqrt((k + 0.2) / limbs)
+        q = 0.94 * math.sqrt((k + 0.15) / limbs)
         az = k * _GOLDEN + rng.uniform(-0.15, 0.15)
-        start = UP * (trunk - 0.05 - 0.35 * q + rng.uniform(-0.03, 0.03))
-        reach = CROWN_M * q * 0.76
-        top = crown_top(q * 0.76) * rng.uniform(0.94, 1.0)
-        low = branch(start, _horizontal(az), reach, top, 0.072)
+        start = UP * (trunk - 0.35 * q + rng.uniform(-0.03, 0.03))
+        reach = CROWN_M * q * 0.80
+        deep = rng.uniform(1.35, 1.75)
+        node = _horizontal(az) * reach + UP * max(crown_top(q * 0.80) - deep, trunk + 0.35)
+        path = limb(start, node, 0.078)
         for j in range(4):
-            turn = az + math.tau * (j + 0.5) / 4 + rng.uniform(-0.3, 0.3)
-            at = low + UP * rng.uniform(0.0, 0.8)
-            out = _horizontal(turn)
-            r2 = rng.uniform(0.34, 0.60)
+            out = _horizontal(az + math.tau * (j + 0.5) / 4 + rng.uniform(-0.3, 0.3))
+            r2 = rng.uniform(0.16, 0.52)
+            end = node + out * r2
+            far = min(math.sqrt(end[0] ** 2 + end[2] ** 2) / CROWN_M, 1.0)
+            branch(node, out, r2, rng.uniform(0.04, 0.12), crown_top(far) * rng.uniform(0.93, 1.0),
+                   0.062)  # fmt: skip
+        for j in range(3 if k > 2 else 0):
+            out = _horizontal(az + 1.15 * (j - 1) + rng.uniform(-0.25, 0.25))
+            at, r2 = path[2 if j % 2 else 3], rng.uniform(0.30, 0.55)
             end = at + out * r2
             far = min(math.sqrt(end[0] ** 2 + end[2] ** 2) / CROWN_M, 1.0)
-            branch(at, out, r2, crown_top(far) * rng.uniform(0.90, 1.0), 0.056)
+            top = min(at[1] + rng.uniform(1.5, 2.1), crown_top(far))
+            branch(at, out, r2, rng.uniform(0.04, 0.12), top, 0.062)
     return b.model(name, "generated (arid_models)")
 
 

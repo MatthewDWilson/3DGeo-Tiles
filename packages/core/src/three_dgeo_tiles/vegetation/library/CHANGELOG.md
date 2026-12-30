@@ -18,7 +18,7 @@ The `trees` library's own versions (see `README.md`). Package versions are in th
 | calotropis | *Calotropis* | 2.1 m | 776 | 288 |
 | desert_bunchgrass | *Stipagrostis*, *Aristida* | 0.35 m, heads to 0.65 m | 24 | - |
 | organ_pipe_cactus (tree) | *Stenocereus*, *Lophocereus*, *Eulychnia*, *Pachycereus marginatus* | 4.3 m | 2,048 | automatic twin |
-| candelabra_euphorbia (tree) | *Euphorbia ingens*, *E. candelabrum* and three more tree species | 6.8 m | 7,614 | automatic twin |
+| candelabra_euphorbia (tree) | *Euphorbia ingens*, *E. candelabrum* and three more tree species | 6.8 m | 4,432 | automatic twin |
 | yucca_soaptree (tree) | *Yucca* | 2.9 m | 1,588 | automatic twin |
 | tamarisk (tree) | *Tamarix* | 4.1 m | 2,318 | automatic twin |
 
