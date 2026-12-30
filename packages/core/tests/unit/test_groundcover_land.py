@@ -268,3 +268,25 @@ def test_the_generator_digest_is_the_grass_files_own_without_other_tuft_modules(
     forms = models.tuft_forms()
     assert set(forms) == set(models.tuft_entries())
     assert all(f.height_m > 0 for f in forms.values())
+
+
+def test_purei_stands_wider_than_a_drift_of_grass() -> None:
+    es, _ = land.entries({"purei": 1.0, "raupo": 1.0}, {"purei": "", "raupo": ""}, 0.7)
+    by = {e["model"]: (e["clump"], e["spacing_m"]) for e in es}
+    assert by == {"purei": ("drift", 1.5), "raupo": ("drift", 0.8)}
+
+
+def test_mapped_lawns_and_fields_are_not_planted(tmp_path: Path) -> None:
+    """The map can call a park's lawn grassland; the water edge inside it still grows."""
+    path = tmp_path / "landcover_map.tif"
+    write_map(path, [["grassland"] * 4] * 4)
+    aoi = shapely.box(0, 0, 40, 40)
+    park = shapely.box(0, 0, 20, 40)
+    water = shapely.box(0, 0, 40, 2)
+    none = shapely.Polygon()
+    got = land.zones(path, {"grassland", place.WATER_EDGE}, aoi, water, none, 3.0, kept_short=park)
+    assert got["grassland"].area == pytest.approx(20 * 35, abs=1.0)
+    assert not got["grassland"].intersects(park.buffer(-0.1))
+    assert got[place.WATER_EDGE].area == pytest.approx(40 * 5, abs=1.0)
+    assert {"park", "grass", "pitch", "residential", "farmland"} <= land.KEPT_SHORT
+    assert not {"grassland", "scrub", "wetland", "meadow", "heath"} & land.KEPT_SHORT

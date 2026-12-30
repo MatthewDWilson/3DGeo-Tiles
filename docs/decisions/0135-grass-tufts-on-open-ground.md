@@ -169,6 +169,8 @@ A mix's `low` list gives only the plants and their shares. Two things are set in
 - **Bare land only near the sea:** the mixes' bare plants are dune plants (marram, pīngao, spinifex), and the map's bare class is also riverbed, quarry and rock. Bare cells are planted only within 500 m of mapped sea (salt water, or water classed as ocean, sea, bay or strait). A site with no mapped sea plants no bare land.
 - **Flowering forms:** the lists name base models. Where the style sets no `flowering_share`, raupō flowers at 0.4 (the flora agent's estimate); other models do not flower by this route.
 - **Wetland plants are tufts too:** the stage takes the library's grass and wetland modules as its models, where the library has them.
+- **Mapped lawns and fields are not planted:** the land map can call a park's lawn or a playing field grassland. Land mapped as park, grass, garden, pitch, golf course, residential, farmland and the like (`KEPT_SHORT` in `groundcover/land.py`) is left out. The water edge inside it is still planted. A lawn that is not mapped, such as a private yard outside a residential polygon, is not caught.
+- **One exception to the arrangement:** pūrei stands as a drift 1.5 m apart (the flora agent's value).
 - **A plant the stage has no model for** is left out and named in QA (`from_land.unknown_models`). Its share is not planted, but the others are scaled to the class's cover.
 
 ### Fingerprint and records

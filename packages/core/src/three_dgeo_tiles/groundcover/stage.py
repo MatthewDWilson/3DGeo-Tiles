@@ -234,7 +234,7 @@ class GroundcoverStage:
         if site is not None:
             zones = land_mod.zones(
                 site.map_path, set(cfg["by_land"]), aoi, water, blocked, cfg["water_edge_m"],
-                sea=self._sea(feats, aoi),
+                sea=self._sea(feats, aoi), kept_short=self._kept_short(feats, aoi),
             )  # fmt: skip
         else:
             zones = self._zones(feats, aoi, cfg, water, blocked)
@@ -547,6 +547,19 @@ class GroundcoverStage:
             if w["geometry"].geom_type.endswith("Polygon")
             and land_mod.is_sea(w)
             and w["geometry"].intersects(halo)
+        ]
+        return shapely.union_all(parts) if parts else shapely.Polygon()
+
+    @staticmethod
+    def _kept_short(feats: StageResult, aoi: BaseGeometry) -> BaseGeometry:
+        """Mapped land that is mown, grazed, cropped or built on: not planted by the
+        land route."""
+        if "land" not in feats.outputs:
+            return shapely.Polygon()
+        parts = [
+            shapely.clip_by_rect(r["geometry"], *aoi.bounds)
+            for r in _rows(feats.dir / feats.outputs["land"]["file"])
+            if str(r.get("class")) in land_mod.KEPT_SHORT and r["geometry"].intersects(aoi)
         ]
         return shapely.union_all(parts) if parts else shapely.Polygon()
 

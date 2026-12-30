@@ -51,6 +51,23 @@ COVER: dict[str, float] = {
 }
 #: How a model is arranged, by its size in the library: (clump, spacing in metres).
 FORM: dict[str, tuple[str, float]] = {"tall": ("group", 2.5), "": ("drift", 0.8)}
+#: Models arranged otherwise. Pūrei is a tussock 1.4 m across that stands at the water's
+#: edge: wider apart than a drift of grass, closer than a tall model's groups.
+FORM_OF: dict[str, tuple[str, float]] = {"purei": ("drift", 1.5)}
+#: Mapped land uses that are mown, grazed, cropped, paved or built on. The land map can
+#: call such ground grassland (a lawn, a playing field), and knee-high grass there would
+#: be wrong, so the land route plants none of it.
+KEPT_SHORT = frozenset(
+    {
+        "aerodrome", "airfield", "allotments", "brownfield", "bunker", "cemetery", "college",
+        "commercial", "construction", "dog_park", "driving_range", "fairway", "farmland",
+        "farmyard", "garden", "golf_course", "grass", "green", "hospital", "industrial",
+        "kindergarten", "landfill", "military", "orchard", "park", "parking", "pitch",
+        "plant_nursery", "playground", "quarry", "railway", "recreation_ground",
+        "residential", "retail", "school", "sports_centre", "stadium", "tee", "track",
+        "university", "village_green", "vineyard",
+    }
+)  # fmt: skip
 #: Bare land is planted only this near the mapped sea: the mixes' bare plants are dune
 #: plants, and the map's bare class is also riverbed, quarry and rock.
 SEA_REACH_M = 500.0
@@ -90,7 +107,7 @@ def entries(
     total = sum(known.values())
     out = []
     for name in sorted(known):
-        clump, spacing = FORM.get(sizes[name], FORM[""])
+        clump, spacing = FORM_OF.get(name) or FORM.get(sizes[name], FORM[""])
         out.append(
             {
                 "model": name,
@@ -166,17 +183,19 @@ def zones(
     blocked: BaseGeometry,
     water_edge_m: float,
     sea: BaseGeometry | None = None,
+    kept_short: BaseGeometry | None = None,
 ) -> dict[str, BaseGeometry]:
     """For each wanted key, the ground its plants may stand on, inside the AOI. As with
     mapped land (ADR 0135), the water edge comes first: land beside water is not also
     planted as its class. Bare land is planted only within ``SEA_REACH_M`` of ``sea``
-    (nowhere when there is none)."""
+    (nowhere when there is none). ``kept_short``: mapped land that no land class is
+    planted on (lawns, fields, yards); the water edge inside it still is."""
     out: dict[str, BaseGeometry] = {}
     edge: BaseGeometry = shapely.Polygon()
     if place.WATER_EDGE in wanted and not water.is_empty:
         edge = shapely.intersection(water.buffer(water_edge_m), aoi)
         out[place.WATER_EDGE] = shapely.difference(edge, blocked)
-    taken = shapely.union_all([blocked, edge])
+    taken = shapely.union_all([blocked, edge, *([] if kept_short is None else [kept_short])])
     for land, ground in sorted(read_zones(path, wanted).items()):
         if land == BARE:
             if sea is None or sea.is_empty:
