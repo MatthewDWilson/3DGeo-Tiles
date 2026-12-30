@@ -2,6 +2,9 @@
 
 All notable changes to 3DGeo-Tiles are recorded here. The format loosely follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions follow [Semantic Versioning](https://semver.org); see `VERSIONING.md` for the project's policy and why it starts at 0.1.0.
 
+## [0.267.2] — 2026-12-30
+- **CI: the "lint + tests" job may run for 45 minutes** (was 30). On pull requests it took 28 min 34 s (#345), 29 min 34 s (#355) and 30 min 2 s (#365, cancelled at the limit after every step had passed); on `main` it takes 20 to 22 minutes. The viewer job keeps 30 minutes.
+
 ## [0.267.1] — 2026-12-30
 
 - **Zenodo draft texts, and the ground error without LiDAR** (documentation only). `docs/ZENODO.md` has draft texts for the software and example-product records of version 1.0 (V9), with placeholders for the authors, the statement on the use of AI and the DOIs. `docs/ADD-A-LOCATION.md` gives the ground error under forest from ten sites, in place of two, and points to the shipped Emmendingen profile.
