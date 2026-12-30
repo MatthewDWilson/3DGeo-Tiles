@@ -2,6 +2,55 @@
 
 All notable changes to 3DGeo-Tiles are recorded here. The format loosely follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions follow [Semantic Versioning](https://semver.org); see `VERSIONING.md` for the project's policy and why it starts at 0.1.0.
 
+## [0.275.0] — 2026-12-30
+
+### Changed
+- **Newer roofer: 1.0.0 → 1.1.0-beta.2** (PR #372; study #363; the owner approved the upgrade on 30 December 2026). It gives the same result on every run, and fewer buildings fall back to a plain block. Zurich built without the official models: 229 blocks → 62, roof error 1.54 → 1.43 m with the rule below. **Run `pixi run install-roofer` after updating.** The stable 1.1.0 replaces the pre-release when it is out.
+- **The repeat-build tests are exact again:** two builds of the fixture must be byte-identical, buildings and the feature table included.
+- The buildings stage's algorithm version is 32, so buildings are rebuilt at every site that uses roofer.
+
+### Fixed
+- **Cranes no longer become towers on roofs.** A model that stands more than 5 m above the surface model is looked at again: if at most half of its LiDAR points are that high, roofer runs again without them (`buildings.surface_check`). `buildings_qa.json` lists the buildings the rule touched, and `reconstruction_params.points_left_out` counts the points. Cranes that the surface model shows as well, and thin blades beside a taller neighbour, remain (#375).
+
+## [0.274.0] — 2026-12-30
+- **North American products sit at their true place on the globe** (ADR 0153 §4; #347; the owner approved the fix on 29 December 2026). GEOID18 and CGG2013n83 give heights above the NAD83 ellipsoid, which PROJ treats as the same as WGS 84. NAD83's ellipsoid is not centred on the Earth, so products were about 1 m too high: 1.13 m at Burlington, 0.92 m at Tucson, 0.40 m in Oregon, 1.11 m at Ottawa. The anchor now takes off PROJ's NAD83(2011) to ITRF2014 step at epoch 2010.0, which moves each product's root transform; nothing inside a tile changes (below 0.2 mm across a kilometre). The manifest's `anchor` gains `ellipsoid_step_m` where the step applies. Other regions have no step and don't change.
+- The step and the EGM2008-to-region height offset move from `scripts/evaluate/score_terrain.py` into `crs.py` (`ellipsoid_step`, `height_offset`, `EGM2008_GRID`), for the GEDTM30 ground (V3) to use; the script imports them.
+
+## [0.273.0] — 2026-12-30
+
+### Added
+- **Species from land cover: the mix tables and vegetation steps 5 and 6 (ADR 0151 step 3, part 2; PR #376).** Everything runs behind `vegetation.species_from_land`, which stays off by default.
+  - **Mix tables** (`vegetation/mixes/`): one YAML file per ecoregion, country or biome. Each row covers one land class and origin (native or planted), with an optional leaf type and realm, and gives tree genera with weights and a `low` list of low plants. Lookup goes ecoregion, then country, then biome, with mangrove land falling back to biome 14. Shipped: biomes 1, 4, 5, 6, 7, 8, 12, 13 and 14, as reviewed estimates. The low-plant lists are flora's. Grassland lists apply only where the origin is native, and closed forest in biomes 8 and 12 has none yet. Biomes 4 and 8 Australasia lean on New Zealand until the New Zealand ecoregion files arrive with LCDB.
+  - **Land-map reader** (`landcover/reader.py`): the land properties, ecoregion and biome at a point, and an ecoregion's realm.
+  - **`landcover` stage** (algorithm 3): it also writes the site record `landcover_site.json` (the map's and ecoregions' sha256 and the country). Vegetation reads it as a side table (ADR 0134).
+  - **`vegetation` stage, switch on:** a tree with no user weights draws its taxon from the mix for its land and origin. Water counts as wetland and cropland as grassland. Street, garden and park trees, and trees on land with no mix, keep the style's weights or the generic draw. QA gains `species_from_land`: the source shares, the mixes used, `no_shape_match` and the country, or a `skipped` note when there is no land map.
+  - **ADR 0151 §8** records the details settled in the code.
+- **What re-runs:** `landcover` runs once on each site's next build and, with the switch off, still reads and writes nothing. With the switch off, every content stage's fingerprint is unchanged (checked at Kaiapoi against main), so nothing downstream rebuilds and product ids don't change.
+- **Checks:** Kaiapoi with the switch on passed QA, and 114 of its 291 trees (39%) took species from land cover: Kunzea, Leptospermum, Salix, Pinus, Podocarpus and Eucalyptus.
+
+## [0.272.1] — 2026-12-30
+- **Docs: the v1.0 plan records the owner's answers of 30 December** (hub #65): the open question for the OpenStreetMap Foundation with the interim advice (§4), building parts parked (V2b), and the five answers in §8.
+
+## [0.272.0] — 2026-12-30
+
+### Added
+- **`pixi run fetch-library`** (ADR 0149, V3f b; PR #373): one command downloads the plant library that builds with detailed trees or the season slider need, from the 3DGeo-Flora release pinned in `flora.lock.json` (1.45.0), and checks every file. No zip to unpack and no config to edit. `models_dir` and `textures_dir` still work for your own folders.
+
+### Changed
+- **Builds with detailed trees** and no `models_dir` in the config use the fetched library, and stop with the command to run if it is missing or damaged. They draw the library's photo textures for grass tufts too. Default products don't change.
+- **Photo credits** in those products use each source's own full wording.
+
+## [0.271.0] — 2026-12-30
+
+### Added
+- **The ecoregion source, RESOLVE Ecoregions 2017 (ADR 0151 step 3, part 1 of 2; PR #366).** The species mixes that come next are keyed by ecoregion, then country, then biome.
+  - **Source:** `resolve.ecoregions_2017` (`config/sources/defaults.yml`), with a new role `ecoregion`: 846 ecoregions in 14 biomes, CC BY 4.0 (Dinerstein et al. 2017, *BioScience* 67(6), doi:10.1093/biosci/bix014). One 149 MB zip, fetched over `http_file` and cached. It is `required: false` and in no profile yet.
+  - **Credit:** the role is credited with the vegetation layer, and `licences.py` has the short credit "RESOLVE Ecoregions 2017 (Dinerstein et al.)".
+  - **The `landcover` stage**, when `vegetation.species_from_land` is on and the source is locked: it reads the ecoregions meeting the AOI by bounding box, clips them to the frame and merges each one's parts. It writes them to `landcover_ecoregions.geojson` and lists them in `landcover_qa.json`, each with its biome and share of the frame. Without the source, QA notes "mixes by country only". New module `landcover/ecoregion.py`.
+  - **[verify] done:** the URL, size, date, sha256, CRS and fields are recorded in `docs/STATUS.md` (M12), and ADR 0151's [verify] sentence is replaced.
+- **What re-runs:** the `landcover` stage's algorithm version goes from 1 to 2, so it re-runs once on each site's next build. With the switch off, as at every site today, that run reads and writes nothing. No stage has `landcover` upstream yet, so nothing downstream rebuilds, and product ids don't change. The only visible difference is the new `landcover` fingerprint in each product's `qa/stages.json`. Output format unchanged.
+- **Checks:** a Kaiapoi sample with the switch on passed QA. It found ecoregion 190 (Canterbury-Otago tussock grasslands, biome 8) at share 1.0, and its `ATTRIBUTION.md` credits RESOLVE. Bounding-box reads gave Tapajós 476 and 507 (biome 1) and Franz Josef 180 (biome 4) and 194 (biome 10).
+
 ## [0.270.6] — 2026-12-30
 
 ### Changed

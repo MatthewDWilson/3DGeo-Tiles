@@ -868,6 +868,29 @@ def fetch_geoid_cmd(
     _echo(f"geoid grid: {path}")
 
 
+@app.command("fetch-library")
+def fetch_library_cmd() -> None:
+    """Download the plant library's models and textures into the data dir (network; run
+    once per library release). Builds with detailed trees or the season slider read it."""
+    from three_dgeo_tiles.config import data_dir
+    from three_dgeo_tiles.sources.http import HttpClient, SourceHTTPError
+    from three_dgeo_tiles.vegetation import flora
+
+    def progress(done: int, total: int) -> None:
+        if done % 100 == 0 or done == total:
+            _echo(f"{done} of {total} files")
+
+    try:
+        lock = flora.read_lock()
+        with HttpClient() as http:
+            where, n = flora.fetch(data_dir(), lock, http, progress)
+    except (flora.LibraryError, SourceHTTPError) as exc:
+        _echo(f"{exc}\nRun the command again: it carries on where it stopped.", err=True)
+        raise typer.Exit(1) from exc
+    got = f"{n} files downloaded" if n else "already here"
+    _echo(f"plant library {lock['release']}: {got}, every file checked: {tilde(str(where))}")
+
+
 @app.command("species-priors")
 def species_priors_cmd(
     aoi: AoiOpt,

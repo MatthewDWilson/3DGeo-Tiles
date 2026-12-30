@@ -224,7 +224,7 @@ vegetation:         # plan §6.8; archetypes, colours and seeds come from the st
       1: {res_m: 8.0, geometric_error: 100}
       2: {res_m: 4.0, geometric_error: 40}
   # Instanced detail trees (ADR 0082, 0086; off): below every L3 cell, or the listed ones,
-  # models from models_dir (scripts/spike_instancing). Not part of any default product.
+  # models from the plant library. Not part of any default product.
   # ADR 0104: which trees are deciduous, where the style has a season block. In order: a
   # drawn taxon's leaf habit, a species area's deciduous_share, the Copernicus forest
   # type (for trees of its leaf type; mixed and unknown say nothing), the style's share.
@@ -252,8 +252,10 @@ vegetation:         # plan §6.8; archetypes, colours and seeds come from the st
       version: null       # null: the code's LIBRARY_VERSION
     embed: false          # true: models in every tile (comparison)
     only: null            # one model for every tree (comparison screenshots)
+    # null: the library fetched with `3dgeo-tiles fetch-library` (ADR 0149). For work on
+    # the library itself, name your own folders; then textures_dir null: generated cards.
     models_dir: null
-    textures_dir: null    # photo textures (make_textures.py, ADR 0088); null: generated
+    textures_dir: null
 
 # Not fingerprinted: how a run executes, never what it produces.
 runtime:

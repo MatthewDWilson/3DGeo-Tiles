@@ -82,6 +82,7 @@ LAYER_SOURCES: dict[str, tuple[str, ...]] = {
         "land_cover_grid",
         "lcz_grid",
         "forest_type_grid",
+        "ecoregion",  # ADR 0151: the scopes of the species mixes (landcover stage)
     ),
     # Fences, hedges and walls (issue #31, ADR 0038): mapped OSM barriers, and rule
     # lines from land use, footprints and streets, with photo and nDSM evidence.
@@ -345,6 +346,9 @@ class TilesStage:
                 "lon": anchor.lon,
                 "lat": anchor.lat,
                 "h_ellipsoidal": anchor.h,
+                # North America: the region's ellipsoid minus the global one, taken off
+                # before ECEF (ADR 0153 §4); absent elsewhere.
+                **({"ellipsoid_step_m": anchor.step} if anchor.step else {}),
             },
             "layers": sorted(layers),
             # A disabled city model reads nothing and writes nothing: not listed.

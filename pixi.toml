@@ -81,6 +81,7 @@ skeleton = { cmd = "3dgeo-tiles skeleton --aoi aoi.geojson --output build/skelet
 test-all = { cmd = "pytest packages/core/tests/unit packages/core/tests/integration -n auto && pytest packages/core/tests/viewer", description = "Full test suite except network tests" }
 doctor = { cmd = "3dgeo-tiles doctor", description = "Check the environment" }
 fetch-geoid = { cmd = "3dgeo-tiles fetch-geoid", description = "Download a region's geoid grid into the data dir (--region <id>, one of config/regions/)" }
+fetch-library = { cmd = "3dgeo-tiles fetch-library", description = "Download the plant library (models and photo textures, 3DGeo-Flora) into the data dir; needed for detailed trees and the season slider" }
 install-roofer = { cmd = "scripts/install_roofer.sh", description = "Install the pinned roofer release binary (ADR 0016)" }
 install-citymodel-tools = { cmd = "scripts/install_citymodel_tools.sh", description = "Build or download the pinned city-model QA tools: val3dity, cjval, citygml-tools (ADR 0054)" }
 node-install = { cmd = "npm ci --no-audit --no-fund", cwd = "tools/node", description = "Install pinned Node tools" }

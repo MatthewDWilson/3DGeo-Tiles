@@ -53,7 +53,9 @@ Each agent keeps its own section: what it is doing, what is parked, and what com
 
 ### M12, the EDDIE plugin and the tree library (`m12`)
 - **Leads:** V3s, V7.
-- **Under way:** #331, the design for species from land cover (ADR 0151), and #334, the land cover stage.
+- **Done:** #331, the design for species from land cover (ADR 0151); #334, the land cover stage (0.261.0); #344, model versions and credits (0.263.1); #355, texture credits with source titles (0.267.0, library 1.44.0).
+- **Under way:** ADR 0151 step 3, in two PRs: first the RESOLVE ecoregion source, then the mixes and the vegetation stage.
+- **Verified (2026-12-30), RESOLVE Ecoregions 2017:** `https://storage.googleapis.com/teow2016/Ecoregions2017.zip`, 149,248,653 bytes, last modified 2019-05-07, sha256 `be36d6209e443038d02e309f0447c6e7f2a62f5fe60c605ffe90d064952f2a60`. One shapefile in EPSG:4326 with fields `ECO_ID`, `ECO_NAME`, `BIOME_NUM`, `BIOME_NAME`, `REALM` and `LICENSE` ("CC-BY 4.0"; the Earth Engine catalogue and ecoregions.appspot.com agree). Cite Dinerstein et al. 2017, *BioScience* 67(6): 534–545, doi:10.1093/biosci/bix014. A bounding-box read takes 1 to 3 s a site. Kaiapoi: Canterbury-Otago tussock grasslands (190, biome 8); Tapajós: Madeira-Tapajós (476) and Tapajós-Xingu (507) moist forests, biome 1; Franz Josef: Westland temperate forests (180, biome 4) and South Island montane grasslands (194, biome 10).
 - **Later:** more testing and development of the EDDIE plugin, after the v1.0 work.
 
 ### Workstream H, street-level realism (`procgen`)
@@ -80,7 +82,8 @@ Each agent keeps its own section: what it is doing, what is parked, and what com
 - **Done:** kānuka and mānuka models (#333, 0.263.0, tree library 1.43.0).
 - **Done:** the script that packs the library for 3DGeo-Flora (#354, 0.264.3); m12 publishes with it.
 - **Done:** wetland plants (#356, 0.269.0, tree library 1.45.0), approved by the owner on hub #65, 29 December.
-- **Under way:** the low-plant lists for the land-cover mixes are written and go in with m12's mixes PR. The first Kaiapoi trial build with procgen's #368 has been checked, and is being changed before the owner sees it.
+- **Library fetch (V3f b, PR #373):** `pixi run fetch-library` downloads and checks the library release pinned in `flora.lock.json` (3DGeo-Flora v1.45.0; 624 files, 46 s here). A Kaiapoi sample with the season slider, built from it and from named folders, has identical tiles, models and textures.
+- **Under way:** two forest-floor ferns, waiting for the owner's approval. The low-plant lists for the land-cover mixes go in with m12's mixes PR.
 
 ### Documentation (`docs`)
 - **Leads:** V9.

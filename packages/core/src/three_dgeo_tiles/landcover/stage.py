@@ -11,6 +11,13 @@
 - **Sources, most preferred first:** the forest type (leaf type and habit, in forest
   cells only), then WorldCover (land). National sources and mapped land use are added
   before them in later steps (ADR 0151, order of work).
+- **Ecoregions** (RESOLVE 2017, role ``ecoregion``; ADR 0151 §3): where the source is
+  locked, the ecoregions and biomes meeting the AOI and halo, clipped to that frame, go
+  into ``landcover_ecoregions.geojson`` and their shares into QA. They are the scopes
+  of the species mixes.
+- **The site record** (``landcover_site.json``, output ``site``): the sha256 of the map
+  and of the ecoregions, and the region's country. The stages that read the map take
+  this file's digest as a side table (ADR 0134), so they re-run when either changes.
 """
 
 from __future__ import annotations
@@ -22,7 +29,7 @@ import numpy as np
 
 from three_dgeo_tiles import crs
 from three_dgeo_tiles.context import metrics
-from three_dgeo_tiles.landcover import landmap
+from three_dgeo_tiles.landcover import ecoregion, landmap
 from three_dgeo_tiles.landcover import mapping as lcm
 from three_dgeo_tiles.logging import get_logger
 from three_dgeo_tiles.pipeline.runner import BuildContext, StageResult, Workspace
@@ -65,10 +72,10 @@ def settings(ctx: BuildContext) -> dict[str, Any]:
 
 class LandcoverStage:
     name = "landcover"
-    #: 1: WorldCover and the forest type (ADR 0151, PR 1)
-    algorithm_version = "1"
+    #: 1: WorldCover and the forest type (ADR 0151, PR 1); 2: ecoregions; 3: the site record
+    algorithm_version = "3"
     upstream: tuple[str, ...] = ("prepare",)
-    lock_roles: tuple[str, ...] = tuple(r for r, _ in GRID_ROLES)
+    lock_roles: tuple[str, ...] = (*(r for r, _ in GRID_ROLES), "ecoregion")
     config_key = "landcover"
 
     def extra_fingerprint(self, ctx: BuildContext) -> dict[str, Any] | None:
@@ -116,11 +123,12 @@ class LandcoverStage:
                 }
             )
         qa: dict[str, Any] = {"used": used, "skipped": skipped}
+        out_eco = _ecoregions(ctx, bounds, h, ws, qa)
         if not layers:
             qa["note"] = "no land cover source with a mapping: every tree falls back"
             write_json(ws.path / "landcover_qa.json", qa)
             log.warning("landcover: no source", skipped=len(skipped))
-            return {"qa": "landcover_qa.json", "cells": 0}
+            return {"qa": "landcover_qa.json", "cells": 0, **out_eco, **_site(ws, out_eco)}
         lm = landmap.build(layers)
         height, width = lm.grids["land"].shape
         profile = {
@@ -153,7 +161,49 @@ class LandcoverStage:
             "preview": "landcover_preview.png",
             "qa": "landcover_qa.json",
             "cells": qa["cells"],
+            **out_eco,
+            **_site(ws, out_eco, "landcover_map.tif"),
         }
+
+
+def _site(ws: Workspace, out_eco: Mapping[str, Any], map_file: str | None = None) -> dict[str, Any]:
+    """``landcover_site.json``: what the readers' fingerprints follow."""
+    from three_dgeo_tiles.pipeline.runner import sha256_file
+
+    doc = {
+        "map": {"file": map_file, "sha256": sha256_file(ws.path / map_file)} if map_file else None,
+        "ecoregions": (
+            {"file": f, "sha256": sha256_file(ws.path / f)}
+            if (f := (out_eco.get("ecoregions") or {}).get("file"))
+            else None
+        ),
+        "country": crs.region().country,
+    }
+    write_json(ws.path / "landcover_site.json", doc)
+    return {"site": {"file": "landcover_site.json"}}
+
+
+def _ecoregions(
+    ctx: BuildContext, bounds: tuple[float, ...], h: Any, ws: Workspace, qa: dict[str, Any]
+) -> dict[str, Any]:
+    """The ecoregions over the frame, written beside the map; records them in ``qa``."""
+    import shapely
+
+    e = ctx.entry_by_role("ecoregion", required=False)
+    if e is None:
+        qa["skipped"].append(
+            {"role": "ecoregion", "reason": "not in the source lock: mixes by country only"}
+        )
+        return {}
+    frame = shapely.box(*bounds)
+    ps = ecoregion.pieces(ctx.asset_file(e), tuple(ctx.aoi.halo_crs84(ctx.halo_m).bounds), frame, h)
+    write_json(ws.path / "landcover_ecoregions.geojson", ecoregion.to_geojson(ps))
+    qa["used"].append(
+        {"role": "ecoregion", "source_id": e.source_id, "licence": e.licence,
+         "attribution": e.attribution}
+    )  # fmt: skip
+    qa["ecoregions"] = ecoregion.shares(ps, frame)
+    return {"ecoregions": {"file": "landcover_ecoregions.geojson"}}
 
 
 def _preview(land: np.ndarray, path: Any) -> None:

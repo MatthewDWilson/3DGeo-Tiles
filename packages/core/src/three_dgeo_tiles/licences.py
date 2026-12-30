@@ -214,6 +214,7 @@ SHORT_CREDITS: dict[str, str] = {
     "model": "Copernicus DEM; Meta and WRI canopy height",
     "opentopography": "OpenTopography",
     "naturalearth": "Natural Earth",
+    "resolve": "RESOLVE Ecoregions 2017 (Dinerstein et al.)",
     "demuzere": "Demuzere et al. (LCZ)",
     "proj": "PROJ",
 }

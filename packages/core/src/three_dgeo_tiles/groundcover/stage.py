@@ -51,7 +51,7 @@ from three_dgeo_tiles.tiles.tileset import (
     write_json,
 )
 from three_dgeo_tiles.transport.stage import terrain_meshes
-from three_dgeo_tiles.vegetation import grass_models, phenology
+from three_dgeo_tiles.vegetation import flora, grass_models, phenology
 from three_dgeo_tiles.vegetation import instancing as inst
 from three_dgeo_tiles.vegetation import season as season_mod
 
@@ -131,7 +131,10 @@ class GroundcoverStage:
         """The photo textures the tree layer is drawn with (ADR 0088), so that a tuft
         looks the same here as in a tree inventory. None: the generated cards."""
         veg = ctx.config.get("vegetation") or {}
-        tdir = (veg.get("instancing") or {}).get("textures_dir")
+        cfg = veg.get("instancing") or {}
+        if cfg.get("enabled"):
+            return flora.source_dirs(cfg)[1]
+        tdir = cfg.get("textures_dir")
         return Path(str(tdir)).expanduser() if tdir else None
 
     @staticmethod

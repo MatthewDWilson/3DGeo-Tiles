@@ -112,7 +112,7 @@ Each row gives:
 - **`evidence`:** a citation, or `estimate` when there isn't one;
 - **author and status:** the same draft and reviewed rule as the mappings.
 
-**Ecoregions:** RESOLVE Ecoregions 2017 (Dinerstein et al. 2017, CC BY 4.0) becomes a source role, `ecoregion`. It's a global vector file of 846 ecoregions in 14 biomes, fetched once and cached. Its download URL, size and licence are **[verify]** in the first code PR. The role gets an attribution entry in `licences.py`, and a source catalogue entry once ADR 0141 merges.
+**Ecoregions:** RESOLVE Ecoregions 2017 (Dinerstein et al. 2017, CC BY 4.0) becomes a source role, `ecoregion`. It's a global vector file of 846 ecoregions in 14 biomes, fetched once and cached. Its download URL, size and licence were verified on 30 December 2026 (`docs/STATUS.md`, M12): `resolve.ecoregions_2017`, 149 MB, CC BY 4.0. The `landcover` stage reads the ecoregions meeting the site and writes them beside the map, for the mixes. The role gets an attribution entry in `licences.py`, and a source catalogue entry once ADR 0141 merges.
 
 **Species for each tree:** the first of these that applies.
 
@@ -179,6 +179,23 @@ No other stage's fingerprint changes. In particular, prepare doesn't, so terrain
 - writes a draft mapping with every class set to `unknown`, for a person to fill in and review.
 
 The contributor guide (V9) uses it in "how to add a country".
+
+### 8. Details settled in the code (step 3)
+
+These follow from the sections above and change none of their rules.
+
+- **Mix files:** one file per scope, named `ecoregion-<ECO_ID>.yml`, `country-<code>.yml` or `biome-<NN>.yml`.
+- **Country codes:** ISO 3166-1 alpha-2, the region profile's `country` (e.g. `NZ`), not alpha-3. No alpha-3 table exists in the code, and the regions already carry alpha-2.
+- **Realm rows in biome files:** a biome spans continents with different trees, so a biome row may name a RESOLVE `realm` (e.g. `Palearctic`). The most specific matching row wins (realm, then leaf type), and a row without a realm serves any.
+- **Mangroves:** a mangrove cell takes the mangrove biome (14) last, wherever its ecoregion is.
+- **Land read differently for trees:**
+  - a tree in a 10 m water cell takes the wetland mix;
+  - one in cropland takes the grassland mix (hedges and field corners);
+  - built, bare, orchard and unknown keep today's choice.
+- **City contexts** are `street_tree`, `garden` and `park` (ADR 0073's names).
+- **Where a tree lands on the steps:** with the switch on, a tree that steps 5 and 6 don't reach (for example, a garden tree) takes the style's species weights where the style has them, recorded as `city`; otherwise `generic`.
+- **Grassland low plants need a native origin:** ground cover plants grassland only where the map's origin is native (ADR 0135 amendment). Global maps call pasture and lawns grassland, and tussock across grazed paddocks looks worse than plain ground. So from global data grassland stays unplanted until a national source gives the origin (step 5). The grassland `low` lists are kept for then.
+- **The map's site record:** the `landcover` stage writes `landcover_site.json`, with the digests of the map and the ecoregions and the country. The vegetation and ground cover stages take its digest as a side table (ADR 0134), wanted only when `species_from_land` is on. So with the switch off, their fingerprints and outputs are unchanged.
 
 ## Order of work, each a small PR
 
