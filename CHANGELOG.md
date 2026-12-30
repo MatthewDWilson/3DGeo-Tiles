@@ -2,6 +2,15 @@
 
 All notable changes to 3DGeo-Tiles are recorded here. The format loosely follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions follow [Semantic Versioning](https://semver.org); see `VERSIONING.md` for the project's policy and why it starts at 0.1.0.
 
+## [0.276.0] — 2026-12-30
+
+### Added
+- **`osm.trees`: OpenStreetMap trees that name their species (ADR 0151 step 2, part a; PR #379).** A new source role, `tree_points`, for trees that name their species or genus, and a new optional source `osm.trees`. It uses the `overpass` adapter, is ODbL with the OpenStreetMap credit, and is in no shipped profile.
+  - **What it fetches:** one dated query for `natural=tree` nodes with a `species`, `genus`, `taxon` or `species:wikidata` tag. It keeps each node's id, version and position, and an allow-list of tags: the names, `leaf_type`, `leaf_cycle`, `height` and `diameter_crown`. No contributor details are kept. An area with no named trees is not an error.
+  - **Unchanged:** the existing roads, areas and boundaries queries.
+  - **Live check:** Zurich central has 235 named trees (213 with a species), Porirua 115 and Christchurch central 2, each answered in under 2 s.
+  - **No product changes:** no stage reads the role yet. Part b matches the points to the LiDAR trees in the vegetation stage, behind `species_from_land`.
+
 ## [0.274.2] — 2026-12-30
 - **CI: the viewer job may take 45 minutes, not 30** (ADR 0056). In ten recent runs its test step took 11 to 22 minutes. On #372 a slow runner spent 16 minutes downloading system packages, and the job was cancelled at 30 minutes with 7 of 25 tests done, all passed. The tests themselves are unchanged.
 
