@@ -4,6 +4,7 @@
 from __future__ import annotations
 
 import subprocess
+from pathlib import Path
 
 import pytest
 
@@ -14,6 +15,7 @@ from three_dgeo_tiles.licences import (
     product_licence,
     short_credits,
 )
+from three_dgeo_tiles.pipeline.runner import Workspace
 from three_dgeo_tiles.tiles.stage import attribution_md, product_labels
 
 
@@ -75,11 +77,20 @@ def test_a_restricted_source_without_odbl_points_to_the_sources() -> None:
 
 
 def test_short_credits_name_each_provider_once_in_table_order() -> None:
-    ids = ["overture.water", "linz.lidar", "linz.dem", "osm.barriers", "acme.thing"]
-    assert short_credits(ids) == (
+    ids = ["overture.water", "linz.lidar", "linz.dem", "osm.barriers"]
+    sources = [src(i, "x") for i in ids] + [
+        src("user.species_areas.chc", "CC-BY-4.0", title="Christchurch tree inventory")
+    ]
+    assert short_credits(sources) == (
         "© OpenStreetMap contributors; Overture Maps Foundation (incl. © OpenStreetMap "
-        "contributors); LINZ; acme"
+        "contributors); LINZ; Christchurch tree inventory"
     )
+
+
+def test_workspace_fingerprint_strips_the_partial_prefix(tmp_path: Path) -> None:
+    """The product ID is the final directory's name, not the partial one's (docs, #342)."""
+    ws = Workspace("tiles", tmp_path / ".partial-06c427dfb3c78721")
+    assert ws.fingerprint16 == "06c427dfb3c78721"
 
 
 def test_software_commit_from_env_and_unknown(monkeypatch: pytest.MonkeyPatch) -> None:

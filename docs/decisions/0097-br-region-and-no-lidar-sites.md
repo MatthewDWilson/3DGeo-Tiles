@@ -330,3 +330,13 @@ Evidence: `docs/evidence/water/christchurch-observed-colour.jpg` and `docs/evide
 | Tapajós | 1.00 (Mamirauá without the shift) | +0.62 / 4.69 |
 | Mamirauá, with the datum shift | 1.05 (Tapajós) | +2.15 / 4.39 |
 | Mamirauá, without the shift | 1.05 (Tapajós) | −0.11 / 3.73 |
+
+## Considered and not adopted: the lower of two models under trees (2026-12-30)
+
+**Decision (the owner, 29 December 2026, 20:35 UTC): no.** The ground without LiDAR comes from one source, GEDTM30 ([V1-PLAN.md](../V1-PLAN.md), V3). A rule that takes the lower of two models mixes source data and makes the provenance unclear. It would amount to a new elevation product, which is outside the present scope.
+
+**What was considered:** where the canopy height map, averaged over 30 m, is above 10 m, take the lower of GEDTM30 and the corrected model with a share of 1.05.
+
+- **Evidence:** ten forests with LiDAR ([METHODS.md](../METHODS.md), section 12). The mean RMSE under forest would go from 9.3 m to 7.5 m. It is better at 8 sites and worse at 2: Nordmarka (6.3 to 8.3 m) and Northland (4.0 to 4.4 m).
+- **Limit:** the form of the rule was chosen after seeing these sites.
+- **What it means for products:** in closed forest without LiDAR, expect a ground error of 3.8 to 16.3 m RMSE, mostly too high.

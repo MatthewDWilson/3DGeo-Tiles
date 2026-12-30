@@ -979,6 +979,13 @@ Every footprint also gets LoD1 heights, used as the fallback and to classify uno
 | Overture `num_floors` × 3.0 m above ground | `overture` | 0.4 |
 | 6.0 m above ground | `default` | 0.2 |
 
+- **Check of the first rule** ([#335](https://github.com/MatthewDWilson/3DGeo-Tiles/issues/335)): the building points can lie on a small tall part of the footprint, or on something taller beside it.
+  - Each 1 m cell of the footprint gets one height: the median of its class-6 points, or the DSM where it has none.
+  - If less than `MIN_REACH` = 0.3 of the cells come within 2 m of the points' P70 or above it, the roof is the P70 of the cell heights instead, with `height_source` `dsm`. That value then stands for the points and the DSM together, not for the DSM alone.
+  - If that would be less than `MIN_COMBINED_M` = 2.0 m above ground, too low for a building, the points' P70 stays. The footprint is then empty, or its building is newer than the LiDAR.
+  - `buildings_qa.json` counts both cases for plain blocks (`lod1_reach`: `replaced`, `kept`).
+  - The DSM is not used alone, because it leaves out glass canopies and falls to the ground in dark roofs that return few points.
+
 Plan §6.5 fixes only the `default` confidence; the others are the project's choice ([ADR 0016](decisions/0016-m6-buildings-roofer.md) item 10).
 
 - **Extrusion** (`lod1.extrude`): a flat-roofed prism, roof cap triangulated with earcut (faces up), one quad of two triangles per ring edge for the walls (outward-facing by ring orientation), no floor. A roof at or below the base is raised to base + 0.5 m.
@@ -1090,11 +1097,11 @@ Appearance is drawn from the style profile (`styles/default.json`, unless `--sty
 4. **Wall UVs, fitted to the walls** ([ADR 0078](decisions/0078-wall-fitting.md); `buildings/walls.py`, parameters in `buildings.walls`). Coordinates are taken relative to the building's minimum x, y, because float32 UVs lose precision at projected-CRS magnitudes; `v` is negated so the storey's floor is the bottom of the image; REPEAT wrap.
    - **Faces:** wall triangles (|normal z| ≤ 0.3) are grouped into faces by horizontal direction (within 2°), plane offset (within 0.25 m) and contact along the wall (a gap over 0.05 m starts a new face).
    - **Bays:** `u` runs from 0 to `round(length / bay_m)` (at least 1) along each face, so every face holds whole bays. Faces shorter than half a bay are plain.
-   - **Storeys:** the eaves height (the lowest top of the faces at least one bay long, above the building's lowest vertex) holds `round(height / storey_m)` whole storeys (at least 1); `v` uses that scale everywhere, including above the eaves (gables).
-   - **Party walls:** the parts of the footprint's outline within 0.5 m of another footprint; wall triangles whose centre is within 0.75 m of them are plain.
+   - **Storeys:** the eaves height (the lowest top, above the building's lowest vertex, of the faces that are at least one bay long and 0.6 of a storey high, `min_eaves_share`) holds `round(height / storey_m)` whole storeys (at least 1); `v` uses that scale everywhere, including above the eaves (gables).
+   - **Party walls:** the parts of the footprint's outline within 0.5 m of another footprint; a wall face shares the stretch where it runs within 0.75 m of them. A window bay with at least a quarter of its width shared (`party_bay_share`) is plain over the whole height of the face, and the triangles are cut at the bay's edge. A shared stretch of 0.6 m or less is a neighbour's corner and changes nothing.
    - **Plain** triangles take one texture coordinate on plain wall (`walls.blank_uv`): beside the window (punched), below the glazing band (glazed), between ribs (cladding), between plinth and slab line (stands).
    - Non-vertical triangles (floors) and `fit: false` keep the metre-based coordinates of ADR 0029: `u` along the triangle's tangent in units of `bay_m`, `v` in units of `storey_m`.
-5. **Doors** (style `building.door`; default width 1.0 m, height 2.1 m, 0.05 m proud of the wall, `street_reach_m` 40 m): a door colour is drawn from `door.palette`. The door edge is chosen on the plan outline of the written mesh (roofer can leave out parts such as carports), simplified at 5 cm, among edges at least 1.6 m long. An edge faces a street if a probe along its outward normal meets a street piece within `street_reach_m`; each street faced picks its nearest edge, and the longest of those wins. Without one, the edge nearest a street within reach is used, else the longest edge. The door's bottom is the L3 terrain 0.3 m in front of the edge's midpoint (else `ground_elev_m`), its width is at most the edge length minus 0.4 m, and no door is drawn on a building lower than the door height plus 0.4 m. In textured tiles the door is drawn on the wall face found for that edge, in the middle of a window bay, and takes that window's place. On a commercial or office front it is a glass double door, 1.8 m by 2.2 m ([ADR 0143](decisions/0143-porches-at-the-door.md), amendment). Where no such place fits, it stays on the plan edge, and the QA (`doors`) counts both. Doors are drawn in L3 tiles only, for roofer and LoD1 buildings, not for official or procedural ones.
+5. **Doors** (style `building.door`; default width 1.0 m, height 2.1 m, 0.05 m proud of the wall, `street_reach_m` 40 m): a door colour is drawn from `door.palette`. A door whose colour is less than 15 (CIE76) from its wall as drawn takes the next colour of the palette that is at least 15 away, and the furthest when none is (ADR 0143 amendment); no random number is drawn for this. The door edge is chosen on the plan outline of the written mesh (roofer can leave out parts such as carports), simplified at 5 cm, among edges at least 1.6 m long. An edge faces a street if a probe along its outward normal meets a street piece within `street_reach_m`; each street faced picks its nearest edge, and the longest of those wins. Without one, the edge nearest a street within reach is used, else the longest edge. The door's bottom is the L3 terrain 0.3 m in front of the edge's midpoint (else `ground_elev_m`), its width is at most the edge length minus 0.4 m, and no door is drawn on a building lower than the door height plus 0.4 m. In textured tiles the door is drawn on the wall face found for that edge, in the middle of a window bay, and takes that window's place. On a commercial or office front it is a glass double door, 1.8 m by 2.2 m ([ADR 0143](decisions/0143-porches-at-the-door.md), amendment). Where no such place fits, it stays on the plan edge, and the QA (`doors`) counts both. Doors are drawn in L3 tiles only, for roofer and LoD1 buildings, not for official or procedural ones.
 
 With a building style pack, a covered building's facade colour, door colour and unobserved roof colour come from a look in the pack instead, and it can get balconies, a porch and other details (section 5.8b).
 
@@ -1167,6 +1174,9 @@ A building style pack describes the usual buildings of one region: a weighted li
    | **Parapet** ([ADR 0133](decisions/0133-landmark-looks.md), [0137](decisions/0137-crenellated-parapets.md), [0138](decisions/0138-plain-parapets-on-class-looks.md)) | On the outer edges of flat roof parts. A landmark's parapet is always drawn, also on a measured roof. A class look's parapet is drawn only on a building with no measured height, because a measured roof already includes any real one | 4,000 triangles |
    | **Soffit and fascia** ([ADR 0147](decisions/0147-eaves-soffit-and-fascia.md)) | Under the roof overhang of a template building (below), 0.18 m deep | Templates only |
    | **Plain gable ends** ([ADR 0146](decisions/0146-gable-ends-without-window-rows.md)) | No windows above the eaves of a gable end | A steep gable that is more than half the wall's height keeps the windows that fit whole |
+   | **Whole windows at the wall top** (ADR 0146, amendment) | Where the top of a wall would cut a window, the whole window is fitted into the height that is there if that is at least 0.65 of a storey (`top_fit_share`) and nearly level; otherwise it is left out | One bay wide and one storey high each; a window cut only at the ground stays |
+
+   A porch keeps clear of other buildings and of the carriageway, and the barriers stage leaves out the piece of any fence, hedge or wall inside a drawn porch's footprint (`_porches.parquet`, written only when a porch is drawn; QA `porch_gaps`).
 
    Balconies and porches need a door, so a building without one gets neither. Buildings that the LiDAR doesn't show (part 5) have no door. `style_choices` records what the look asked for. The stage's own QA (`qa/stages/buildings_qa.json` in the product) counts what was drawn, and why nothing was. The difference can be large: in a Basel test build with `--style auto` (version 0.237.0), 129 buildings asked for a balcony and 29 got one, and 490 asked for a porch and 70 got one. The commonest reason was that the building had no door.
 
@@ -1956,6 +1966,7 @@ Each tree gets one context, recorded as `vegetation_context` in its `style_choic
 #### 8.14 Instanced detail trees (opt-in)
 Off by default (`vegetation.instancing.enabled: false`). The spike is in [ADR 0082](decisions/0082-instanced-detail-trees-spike.md); phase 1 is in [ADR 0086](decisions/0086-instancing-phase1-library-tint.md) , [ADR 0088](decisions/0088-tree-library-a2-pine-and-photo-textures.md), [ADR 0089](decisions/0089-tree-library-a3-desert-plants-and-textures-from-anywhere.md) and [ADR 0090](decisions/0090-tree-library-model-batch.md). Every model, with its source, licence and an example render, is in the [vegetation catalogue](catalogue/vegetation.md).
 - **Detail tiles:** below each L3 cell (or the listed `cells`), the L3 tile refines (REPLACE) to detail tiles. The distance at which they appear is `instancing.detail_distance_m`, 1000 m (ADR 0101). Each holds the cell's canopy patches and the trees of archetypes without a model, as merged meshes, plus one `EXT_mesh_gpu_instancing` GLB of every other tree.
+- **Species mix from open data** (opt-in, [ADR 0113](decisions/0113-species-priors.md)): `species-priors` takes the genus and species counts of the nearest city with an open tree inventory (within 50 km, unless you set `--max-km` or name a city), and writes them as weights for the site (`vegetation/priors.py`). It uses 79 inventories from 74 cities, each credited by name; three samples of notable or arboretum trees are left out. GBIF records are a separate, weaker layer. The inventories were found partly through the source list of the Global Urban Tree Inventory ([Ossola et al. 2020](https://doi.org/10.1111/geb.13169)), and the city names in the GBIF layer come from the same list; none of its species records, counts or coordinates are used. The [tables' page](reference/species-priors/README.md) describes the method.
 - **Models (data):** `vegetation/library/models.json` has one entry per model: its source (exported or generated), leaf and bark kinds, the crown shapes it stands in for, species, and an optional height range. The [vegetation catalogue](catalogue/) shows them all. The first ones were these: `round_broadleaf` has oak, ash, jacaranda and tī kōuka; `columnar` has aspen; `conifer` has a narrow pine and a mature Monterey pine; and the arid archetypes have desert plants (ADR 0089): `columnar_succulent` a saguaro, `desert_broadleaf` palo verde and mesquite, `desert_shrub` creosote, prickly pear and ocotillo. The saguaro, prickly pear and ocotillo are generated in code (`vegetation/desert_models.py`); entries with `"stretch": false` (the saguaro) are scaled to the tree's height only, since the CHM blurs a narrow column into a wide crown. The model batch (ADR 0090) adds a pōhutukawa spreading dome and a small multi-stem tree (to 8 m) to `round_broadleaf`, and fan and feather palms (`vegetation/rosette_models.py`) to `palm`. Weeping, rain tree, crownshaft palm and tree fern are in the library with `"by_shape": false`: never chosen by crown shape alone, only through a taxon. **Species weights** ([ADR 0091](decisions/0091-species-points-and-style-species-weights.md)): a style's `tree.species_weights` (genus or species → weight, from an inventory's counts) draws a taxon for each tree among those whose crown form (`vegetation/library/taxa.json`, `vegetation/taxa.py`) has the tree's archetype, from the tree's own `species` stream, so no other choice changes; the model is then chosen among that taxon's models. The draw is recorded as `style_choices.taxon_drawn`: a composition prior, not an identification. `canterbury` carries Christchurch City Council counts and `sonoran` City of Tempe counts. `choose_model` picks among a shape's models by crown-radius-to-height ratio: every model within 0.15 (log) of the closest is equally likely, drawn from the tree's seed. A model whose height range excludes the tree is used only when none fits. The model is scaled to the tree's height, and the crown is stretched toward its measured radius by at most 30%. `style_choices.detail_model` records the model.
 - **Tint:** leaf textures are neutral (mean 0.85). Each crown colour gets one leaf material with `baseColorFactor = colour / 0.85`, so a detail tree has its merged tree's colour, seasonal palettes included. Leaf-off trees draw their bark only.
 - **Budget:** at most `max_triangles` (2 M) per detail tile. A quarter over budget is split into its quarters, up to `max_depth` 2. Tiles still over budget are listed in the QA.
@@ -2461,7 +2472,7 @@ The draping procedure itself, `drape` in `transport/stage.py`, is shared by tran
    - It writes `metadata/FIELDS.md`, and `metadata/features.gpkg` when `tiles.gpkg` is true or the build is run with `build --gpkg`.
 4. It copies `source_lock.json` and `style_profile.json` (the resolved profile), and writes `attribution.json` and `ATTRIBUTION.md` for every lock source whose role any layer uses, even an empty layer's.
 5. It writes `manifest.json`, which records:
-   - `kind`, `aoi_id`, `aoi_sha256` and `generator`;
+   - `kind`, `aoi_id`, `aoi_sha256`, `generator`, `software_version`, `software_commit` and `licence`;
    - `schema` (`three_dgeo_tiles@1.4.0`), `style_profile` (ref and sha256) and `grid` (id and sha256);
    - `anchor`, with region-neutral names ([ADR 0041](decisions/0041-neutral-anchor-names.md)): `projected`, `projected_crs`, `H`, `vertical_crs`, `lon`, `lat` and `h_ellipsoidal`;
    - the layer list, every stage fingerprint, and the sha256 of every product file.
@@ -2644,7 +2655,7 @@ Rules:
 - Product-wide inputs (the geoid grid, used by every height conversion) are credited once, in `ATTRIBUTION.md`.
 - An Overture record's own upstream licence stays in its `source_properties`.
 
-**Open-licence note for data releases:** products built from Overture/OSM contain ODbL data. The 3D tiles are most likely a *Produced Work*, which may carry another licence with an ODbL notice. The companion GeoParquet is a *Derivative Database*, so ODbL share-alike applies to it.
+**Overall licence:** `licences.product_licence` works it out from the sources used, and the tiles stage writes it into the manifest, `attribution.json`, `ATTRIBUTION.md` and the root `tileset.json` (ADR 0150). It is ODbL-1.0 as soon as any source is ODbL. [licences.md](licences.md) has the full table.
 
 #### Atomic publish (`publish.py:publish`)
 
@@ -2824,7 +2835,7 @@ A stage that lists sections also takes the style's `id`, `version` and `global_s
 - for stages that write GLBs: the *effective* `gltf` encoding (meshopt off if the library fails its self-test) and the metadata schema version, so a schema change rebuilds every GLB layer ([ADR 0046](decisions/0046-metadata-schema-1-2.md));
 - for stages that write tilesets: the 3D Tiles version, when it is not the default (ADR 0087);
 - whatever a stage returns from `extra_fingerprint`, such as the versions of opt-in features (ADR 0054);
-- for the tiles stage: the software version (ADR 0051).
+- for the tiles stage: the software version (ADR 0051) and git commit (ADR 0150).
 
 The `runtime` section (worker count, default 8, capped at the CPU count) is not fingerprinted: it changes how a run executes, never what it produces.
 
@@ -2980,7 +2991,10 @@ Results from version 0.260.2, both sites built without their official buildings 
 | Official minus LiDAR surface, median | −0.16 m | −0.46 m |
 
 - **Large errors:** 194 buildings at Zurich and 55 at Luxembourg are more than 1 m off in height. Where only one of the two disagrees with the LiDAR surface by more than 1 m, it is ours 65 and 21 times, and the official model 70 and 15 times. One building of ours at each site among those is a full LiDAR roof (LoD2.2). The others are simpler fallback shapes.
-- **Known fault:** a plain block (LoD1) takes its height from the points classed as building. Where those cover only a small, tall part of the footprint, the whole block gets that height. 46 buildings at Zurich and 71 at Luxembourg stand more than 3 m above the median LiDAR surface in their footprint.
+- **Plain blocks (LoD1), since corrected:** the tables above are from products built before the check of section 5.4 (#335). A block then took its height from the building points even where they covered only a small, tall part of the footprint. With the check, over the plain blocks that match an official building:
+  - Zurich: the mean height error goes from 3.94 to 2.96 m, and the blocks more than 3 m too tall from 40 to 25.
+  - Luxembourg: 2.01 to 1.11 m, and 12 to 5.
+  - Blocks more than 3 m too low stay at 6 and 2.
 - **Code:** `scripts/evaluate/score_buildings.py`; tests in `packages/core/tests/unit/test_score_buildings.py`.
 
 #### Terrain scored against LiDAR ground
@@ -3004,6 +3018,96 @@ Under forest (LiDAR canopy of at least 10 m), 1 m cells, median / RMSE in metres
 - **Check of the reference:** the report gives the spread of the LiDAR ground within 30 m blocks. At Mamirauá the file's own ground class holds canopy, so the ground is filtered from the last returns (`--filter-ground`).
 - **Height datum at Mamirauá:** the LiDAR file states none. The scores assume that its heights are 2.26 m too high (ellipsoidal). Without that, every median error there is 2.26 m lower.
 - **Code:** `scripts/evaluate/score_terrain.py`; tests in `packages/core/tests/unit/test_score_terrain.py`.
+
+**Seven sites with LiDAR, none of them used to fit the corrected model.** The reference is each site's national LiDAR terrain and surface, without mapped buildings, and without mapped water and the 30 m around it. Median / RMSE in metres.
+
+Under forest:
+
+| | Cells | GLO-30 | GEDTM30 v1.2 | Corrected, share 0.85 | Corrected, share 1.05 |
+|---|---|---|---|---|---|
+| Franz Josef, NZ (2 m cells) | 9.6 M | +12.48 / 17.10 | +2.83 / 11.67 | +3.16 / 12.07 | +1.12 / 11.65 |
+| Northland, NZ (2 m cells) | 1.1 M | +8.27 / 9.97 | +1.31 / 4.48 | +0.94 / 4.08 | −0.63 / 4.17 |
+| Ottawa | 1.3 M | +4.98 / 8.03 | −1.25 / 3.42 | +0.19 / 2.20 | −0.95 / 2.87 |
+| Burlington, US | 0.8 M | +10.22 / 12.33 | −0.16 / 3.64 | +0.80 / 3.60 | −1.14 / 4.22 |
+| Luxembourg | 1.4 M | +6.60 / 10.46 | +1.50 / 4.65 | +1.43 / 5.18 | +0.24 / 5.53 |
+| Zurich | 1.1 M | +6.32 / 7.14 | +4.39 / 5.45 | +4.95 / 5.95 | +4.67 / 5.79 |
+| Christchurch | 1.2 M | +4.34 / 7.24 | +2.51 / 4.64 | +2.08 / 3.20 | +1.63 / 2.64 |
+
+In the open, with the EGM2008 to region height conversion used:
+
+| | Conversion (m) | GLO-30 | GEDTM30 v1.2 |
+|---|---|---|---|
+| Franz Josef, NZ (2 m cells) | −0.80 to −0.43 | −0.05 / 9.29 | −0.22 / 7.98 |
+| Northland, NZ (2 m cells) | −0.41 to −0.35 | +0.42 / 2.23 | +0.18 / 2.32 |
+| Ottawa | +0.01 to +0.02 | +0.26 / 2.81 | −2.12 / 3.35 |
+| Burlington, US | +0.41 to +0.41 | +2.92 / 7.08 | −1.49 / 2.88 |
+| Luxembourg | +0.00 to +0.00 | +2.28 / 5.18 | +0.64 / 3.54 |
+| Zurich | +0.47 to +0.50 | +4.94 / 6.23 | +3.55 / 5.16 |
+| Christchurch | −0.42 to −0.40 | +1.57 / 2.28 | +0.79 / 1.57 |
+
+- **No model is best everywhere.** Under forest, GEDTM30 has a lower RMSE than the corrected model at Tapajós, Burlington, Luxembourg and Zurich, and a higher one at Mamirauá, Northland, Ottawa and Christchurch. Franz Josef is a tie. The corrected model is taken here with the share of 1.05 (1.15 at Tapajós).
+- **Steep ground:** at Franz Josef every model's RMSE is over 14 m on 30 m blocks steeper than 30°, and about 2 m on flat ones for GEDTM30 and the corrected model.
+- **Cities:** Christchurch, Ottawa, Burlington, Luxembourg and Zurich are urban. Their "forest" is street and park trees, and a 30 m cell there also holds roofs, which raise all the models.
+- **North America:** its geoid grids are made for the NAD83 ellipsoid, whose heights are 1.13 m greater than the global one's at Burlington, 1.11 m at Ottawa and 0.40 m in Oregon. PROJ treats the two as equal, so the script takes that step itself (`ellipsoid_step`).
+- **Check of the conversion:** at Christchurch, on 161 flat blocks clear of buildings, trees and water, the median of GLO-30 minus LiDAR is −0.04 m.
+
+**Ten forests, and a rule that uses both models.** Products do not use this rule: the owner decided against mixing two sources ([ADR 0097](decisions/0097-br-region-and-no-lidar-sites.md), last section). The comparison is kept as evidence. `scripts/evaluate/forest_terrain_rules.py` compares the models over 30 m blocks where more than 80% of the LiDAR cells have something above 2 m and the mean canopy is over 3 m. The rule takes the lower of GEDTM30 and the corrected model where the canopy map, averaged over 30 m, is above 10 m, and GEDTM30 elsewhere. Median / RMSE in metres:
+
+| | Blocks | Canopy, LiDAR / map (m) | GEDTM30 v1.2 | Corrected, share 0.85 | Corrected, share 1.05 | Lower of GEDTM30 and corrected 1.05 |
+|---|---|---|---|---|---|---|
+| Danum Valley, Malaysia | 18,341 | 33.9 / 19.5 | +13.37 / 16.32 | +12.61 / 16.20 | +8.88 / 13.70 | +6.94 / 11.89 |
+| Sepilok, Malaysia | 30,855 | 31.2 / 21.7 | +11.18 / 15.02 | +7.93 / 13.09 | +3.86 / 10.82 | +3.01 / 9.99 |
+| H.J. Andrews, US | 39,492 | 34.4 / 20.9 | +7.48 / 13.32 | +9.65 / 14.78 | +5.40 / 12.33 | +3.63 / 10.32 |
+| Franz Josef, NZ | 75,169 | 12.0 / 9.4 | +1.98 / 11.14 | +2.74 / 11.56 | +0.87 / 11.18 | −0.26 / 10.82 |
+| Sihlwald, Switzerland | 19,502 | 25.0 / 18.9 | +8.53 / 10.28 | +7.19 / 9.41 | +3.64 / 7.10 | +3.42 / 6.88 |
+| Mamirauá, Brazil | 1,659 | 19.9 / 15.1 | +6.24 / 7.36 | +4.95 / 6.85 | +2.22 / 5.47 | +2.22 / 4.41 |
+| Nordmarka, Norway | 14,948 | 9.3 / 14.0 | −5.12 / 6.34 | −4.53 / 5.53 | −7.11 / 7.83 | −7.64 / 8.26 |
+| Waipoua, NZ | 17,203 | 15.1 / 8.6 | +4.24 / 5.57 | +5.06 / 6.21 | +3.39 / 5.19 | +2.65 / 4.72 |
+| Northland, NZ | 12,481 | 8.1 / 8.5 | −0.51 / 4.00 | −0.86 / 3.63 | −2.41 / 4.36 | −2.17 / 4.38 |
+| Tapajós, Brazil | 2,476 | 17.7 / 13.8 | +1.77 / 3.83 | +2.46 / 6.86 | −0.35 / 6.65 | −0.93 / 3.47 |
+| **Mean RMSE** | | | **9.32** | **9.41** | **8.46** | **7.51** |
+
+- **Result:** the rule has a lower RMSE than GEDTM30 at 8 of the 10 forests and a higher one at 2 (Nordmarka and Northland). The mean gain is 1.8 m; resampling the ten sites gives a 95% range of 0.5 to 3.1 m.
+- **Why it works:** both global models still hold part of the canopy in tall forest, and the canopy map is too low there, so subtracting it removes too little.
+- **Expected error in closed forest:** 3.8 to 16.3 m RMSE with GEDTM30 alone, and 3.5 to 11.9 m with the rule.
+- **What is independent:** the rule was thought of after seeing these sites, so its form is not independently tested. The share was tested: chosen without the site being scored, it comes out at 1.10 to 1.20 and the mean RMSE is 7.61 m.
+- **Block size and mask** differ from the 1 m tables above, so the figures are not the same.
+
+Where there is little or no forest:
+
+| RMSE (m) | Open ground, GEDTM30 | Open ground, lower | Whole site, GEDTM30 | Whole site, lower |
+|---|---|---|---|---|
+| Nordmarka | 3.31 | 4.11 | 6.14 | 7.21 |
+| Burlington | 2.86 | 3.10 | 2.82 | 3.19 |
+| Ottawa | 4.43 | 4.43 | 3.19 | 3.24 |
+| Luxembourg | 3.11 | 3.11 | 4.06 | 4.18 |
+| Zurich | 1.89 | 1.89 | 5.55 | 5.54 |
+| Christchurch | 1.47 | 1.47 | 1.99 | 1.81 |
+| Northland | 1.73 | 1.73 | 2.68 | 2.83 |
+| Sihlwald | 1.47 | 1.46 | 7.02 | 4.92 |
+
+GEDTM30 on open ground (30 m blocks with under 5% of cells more than 2 m above the ground), for the sites with at least 20 such blocks:
+
+| | Blocks | Median / RMSE (m) |
+|---|---|---|
+| Ottawa | 1,290 | −5.03 / 4.43 |
+| Burlington | 3,797 | −2.88 / 2.86 |
+| Nordmarka | 3,477 | −1.71 / 3.31 |
+| Waipoua | 86 | −1.50 / 2.37 |
+| Sepilok | 59 | −1.13 / 2.18 |
+| Zurich | 883 | −1.02 / 1.89 |
+| Luxembourg | 645 | −0.47 / 3.11 |
+| Franz Josef | 30,034 | −0.29 / 2.82 |
+| Sihlwald | 13,045 | +0.07 / 1.47 |
+| Christchurch | 1,924 | +0.14 / 1.47 |
+| Tapajós | 207 | +0.25 / 1.23 |
+| Northland | 22,089 | +0.42 / 1.73 |
+| Mamirauá | 584 | +2.14 / 2.09 |
+
+- **References:** swissALTI3D (2019 and 2020) and swissSURFACE3D (2018); Kartverket's national terrain and surface models; USGS 1 m terrain and the same survey's first returns (2021), thinned to 8 m spacing at H.J. Andrews; LINZ Northland LiDAR (2018–2020); and the 2020 Sabah survey at the UK's CEDA archive.
+- **Sabah heights:** the survey states no height reference. Its lowest surface is 53 m at Sepilok, which reaches the coast. That fits ellipsoid heights, so EGM2008 is subtracted, and the lowest surface becomes 1.3 m.
+- **No independent check of the height conversion** was possible at H.J. Andrews, which has no open, flat land.
+- **Tests:** `packages/core/tests/unit/test_forest_terrain_rules.py`.
 
 #### Logging and secrets
 
@@ -3030,7 +3134,7 @@ Under forest (LiDAR canopy of at least 10 m), 1 m cells, median / RMSE in metres
 
 - **Luxembourg heights:** they rest on EGM2008 as an approximation of NG95, about 0.20 m above the official separation (ADR 0042).
 - **Swiss absolute heights:** PROJ's results differ from swisstopo's REFRAME `lv95towgs84` heights by 0.08–0.22 m at Zurich points. Which one is right was not settled ([ADR 0039](decisions/0039-region-profiles.md)). Within a product this does not matter, because all inputs and the anchor use the same transform.
-- **Only some config is fingerprinted:** each stage's own `pipeline.yml` section, plus `gltf` for GLB writers. Other sections are not. The tiles stage fingerprints the lock entries of every credited role and the software version, because it copies the lock and attribution into the product and records the version as the manifest's `generator` ([ADR 0051](decisions/0051-tiles-stage-fingerprint.md)).
+- **Only some config is fingerprinted:** each stage's own `pipeline.yml` section, plus `gltf` for GLB writers. Other sections are not. The tiles stage fingerprints the lock entries of every credited role, the software version and the git commit, because it copies the lock and attribution into the product and records the version as the manifest's `generator` ([ADR 0051](decisions/0051-tiles-stage-fingerprint.md)).
 - **Calibrated profiles are colour distributions only:** they cover one AOI and one survey date, under the survey's lighting, and are not materials. Facades, tree forms and road widths are not observed, and stay those of the base profile.
 - **Roofer is not reproducible:** builds are deterministic except for the buildings layer (roofer 1.0.0).
 

@@ -181,10 +181,16 @@ def attribution_md(doc: Mapping[str, Any]) -> str:
         lines += ["## Tree library textures", ""]
         for a in doc["assets"]:
             licence = a["licence"] + (f" ({a['licence_url']})" if a.get("licence_url") else "")
-            lines += [
-                f"- `{a['file']}`: {a['description']}. {a['author']}; {licence}; "
-                f"{a['source']}. Cropped and processed for this product.",
-            ]
+            if a.get("title"):  # title (link), credit, licence: CC BY 2.0 and 3.0 ask for the title
+                lines += [
+                    f"- `{a['file']}`: [{a['title']}]({a['source']}), {a['credit']}, {licence}. "
+                    f"{a['description']}. Cropped and processed for this product.",
+                ]
+            else:
+                lines += [
+                    f"- `{a['file']}`: {a['description']}. {a['author']}; {licence}; "
+                    f"{a['source']}. Cropped and processed for this product.",
+                ]
         lines.append("")
     return "\n".join(lines)
 
@@ -200,7 +206,7 @@ def product_labels(attr: Mapping[str, Any], product_id: str) -> dict[str, Any]:
     licence, the short credits, the software version and commit, and the product ID."""
     return {
         "licence": attr["licence"]["licence"],
-        "credits": short_credits(s["source_id"] for s in attr["sources"]),
+        "credits": short_credits(attr["sources"]),
         "software_version": software_version(),
         "software_commit": software_commit(),
         "product_id": product_id,
@@ -305,7 +311,7 @@ class TilesStage:
         lic = product_licence(attr["sources"], mark)
         attr["licence"] = lic
         write_json(ws.path / "attribution.json", attr)
-        labels = product_labels(attr, ws.path.name)
+        labels = product_labels(attr, ws.fingerprint16)
         root = root_tileset(refs, anchor, tiles_version(ctx.config))
         root["asset"]["extras"] = {**root["asset"]["extras"], **labels}
         write_json(ws.path / "tileset.json", root)
