@@ -107,16 +107,22 @@ EXPECTED_ERROR_FILE = Path(__file__).parents[1] / "terrain" / "expected_error.ym
 
 def expected_ground_error(lock: Mapping[str, Any]) -> list[dict[str, Any]]:
     """ADR 0153 §5: for each ground (``dem``) source of the lock with scored errors in
-    ``terrain/expected_error.yml``, its entry with the source id; else an empty list."""
+    ``terrain/expected_error.yml``, its entry with the source id: the source itself, or a
+    modelled terrain whose ``ground_url`` is one of the entry's ``urls``."""
     import yaml
 
     table = yaml.safe_load(EXPECTED_ERROR_FILE.read_text(encoding="utf-8")) or {}
-    ids = sorted(
-        e["source_id"]
-        for e in lock["entries"]
-        if e.get("role") == "dem" and e["source_id"] in table
-    )
-    return [{"source_id": sid, **table[sid]} for sid in ids]
+    by_url = {u: k for k, t in table.items() for u in t.get("urls", ())}
+    out = []
+    for e in sorted(lock["entries"], key=lambda e: e["source_id"]):
+        if e.get("role") != "dem":
+            continue
+        ground = ((e.get("version") or {}).get("inputs") or {}).get("ground_url") or {}
+        key = e["source_id"] if e["source_id"] in table else by_url.get(ground.get("url"))
+        if key is not None:
+            entry = {k: v for k, v in table[key].items() if k != "urls"}
+            out.append({"source_id": e["source_id"], "ground_source": key, **entry})
+    return out
 
 
 def _load(path: Path) -> Any:

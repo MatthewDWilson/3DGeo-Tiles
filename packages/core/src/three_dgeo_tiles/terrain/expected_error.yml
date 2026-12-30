@@ -5,6 +5,9 @@
 # Signed median (model minus LiDAR) and RMSE, in metres: the lowest and highest site.
 opengeohub.gedtm30_v1_2:
   title: GEDTM30 v1.2
+  # also matched where a modelled terrain takes its ground from this file (ADR 0153 §2)
+  urls:
+    - https://s3.opengeohub.org/global/dtm/v1.2/gedtm_rf_m_30m_s_20060101_20151231_go_epsg.4326.3855_v1.2.tif
   blocks_m: 30
   source: "METHODS.md, terrain scores (V5, #346 and #351); ADR 0153"
   classes:
@@ -19,5 +22,5 @@ opengeohub.gedtm30_v1_2:
       rmse_m: [3.8, 16.3]
       sites: 10
   notes:
-    - "No cause is known for the low readings at Ottawa and Burlington, or the high one at Zurich: these are measured errors, not explained ones."
+    - "No cause is known for the low readings at Ottawa and Burlington: these are measured errors, not explained ones."
     - "Steep ground: on 30 m blocks steeper than 30 degrees, RMSE was over 14 m at Franz Josef."

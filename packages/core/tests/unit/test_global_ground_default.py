@@ -66,3 +66,19 @@ def test_the_report_states_the_expected_ground_error() -> None:
     assert lands["open ground"]["rmse_m"] == [1.2, 4.4]
     assert lands["closed forest"]["median_m"] == [-5.1, 13.4]
     assert report.expected_ground_error(_lock(("linz.elevation.dem_1m", "dem"))) == []
+
+
+def test_the_modelled_sites_state_gedtm30s_error() -> None:
+    """A modelled terrain whose ground is GEDTM30 states GEDTM30's expected error."""
+    raw = load_descriptors()
+    url = raw[GLOBAL_GROUND]["params"]["url"]
+    lock = {
+        "entries": [
+            {"source_id": "model.tap_a03_g30_dtm", "role": "dem",
+             "version": {"inputs": {"ground_url": {"url": url}}}},
+            {"source_id": "model.tap_a03_dtm", "role": "dem", "version": {"inputs": {}}},
+        ]
+    }  # fmt: skip
+    (got,) = report.expected_ground_error(lock)
+    assert got["source_id"] == "model.tap_a03_g30_dtm" and got["ground_source"] == GLOBAL_GROUND
+    assert "urls" not in got

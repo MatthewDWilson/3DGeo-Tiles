@@ -38,7 +38,8 @@ The review agent's terrain scores (V5, #346 and #351) established the facts this
   - new sources `model.<site>_g30_{dtm,dsm,points}` carry it, credit GEDTM30 beside Copernicus and Meta/WRI, and are named by the three profiles. The old `model.<site>_{dtm,dsm,points}` sources stay, so old locks find them and build as before;
   - a profile that names no ground source at all takes `opengeohub.gedtm30_v1_2` (`sources.config.GLOBAL_GROUND`). Every shipped profile names its ground, so this applies only to new sites;
   - the corrected model is chosen by naming its `model.*_dtm` sources in a profile. A pipeline key alone (`terrain.global_ground`) can't choose it, because the corrected model needs a site's own GLO-30 and canopy tiles, so that key is not added.
-  - The two-sided QA check of section 1 then compares GEDTM30 with GEDTM30 plus the canopy at these sites. It still catches the scale tag applied by mistake (about 90 m too low at Tapajós) and a tenfold error. Where the surface comes from LiDAR or a national model it compares two independent sources.
+  - **The two-sided check moves into the adapter at these sites.** The terrain stage's check would compare GEDTM30 with GEDTM30 plus the canopy, which is blind: with the scale tag applied by mistake it still passes at Tapajós (−8.3 m) and Mamirauá (−19.3 m). So the adapter compares the ground model's median with GLO-30's before the surface is built on it, with the same limits, and stops on failure. With the tag applied, that is −99.9 m at Tapajós and −38.0 m at Mamirauá (review agent, #403). Where the surface comes from LiDAR or a national model, the terrain stage's check compares two independent sources as before.
+  - **The expected error** (section 5) is stated for these sources too: `expected_error.yml` lists GEDTM30's file, and a modelled terrain whose `ground_url` is that file matches it.
 
 ### 3. Under forest: no mixed rule (owner, 29 December 2026)
 

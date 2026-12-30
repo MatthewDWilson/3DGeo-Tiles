@@ -340,3 +340,16 @@ def test_resolve_and_acquire_with_a_ground_model(
                    sources=[plain.id])  # fmt: skip
     v = resolve_sources(prof, [plain], ctx).lock.entry(plain.id).version
     assert "ground_url" not in v["inputs"] and "ground_expect" not in v
+
+
+def test_a_ground_model_far_from_the_surface_stops() -> None:
+    """ADR 0153 §1 at the modelled sites: GEDTM30 with its scale tag applied by mistake
+    (a tenth of the heights) is caught against GLO-30 before the surface is built on it."""
+    from three_dgeo_tiles.sources.base import CoverageError
+
+    surface = np.full((50, 50), 130.0, dtype=np.float32)
+    mt.check_ground(surface - 12.0, surface, "s")  # under forest: well inside the limits
+    with pytest.raises(CoverageError, match="wrong unit"):
+        mt.check_ground(surface * 0.1, surface, "s")  # about 117 m low
+    with pytest.raises(CoverageError, match="wrong unit"):
+        mt.check_ground(surface * 10.0, surface, "s")

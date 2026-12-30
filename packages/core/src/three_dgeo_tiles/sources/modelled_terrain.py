@@ -195,6 +195,24 @@ def flat_water(
     return out.astype(bool)
 
 
+def check_ground(ground: F32, surface: F32, source_id: str) -> None:
+    """ADR 0153 §1, at the modelled sites: the ground model's median must lie no more than
+    the QA limits above or below the surface model's (GLO-30), compared before the
+    surface is rebuilt on the ground (which would hide a scale error)."""
+    from three_dgeo_tiles.qa.report import GROUND_ABOVE_SURFACE_MAX_M, GROUND_BELOW_SURFACE_MAX_M
+
+    g, s = ground[np.isfinite(ground)], surface[np.isfinite(surface)]
+    if not len(g) or not len(s):
+        raise CoverageError(f"{source_id}: no ground or surface heights in the window")
+    d = float(np.median(g) - np.median(s))
+    if d > GROUND_ABOVE_SURFACE_MAX_M or -d > GROUND_BELOW_SURFACE_MAX_M:
+        raise CoverageError(
+            f"{source_id}: the ground model's median is {d:+.1f} m from the surface model's"
+            f" (limits +{GROUND_ABOVE_SURFACE_MAX_M:g} and -{GROUND_BELOW_SURFACE_MAX_M:g} m):"
+            " a wrong unit, scale or datum (ADR 0153 §1)"
+        )
+
+
 def ground_terrain(
     ground: F32, dsm: F32, p: dict[str, float], water: npt.NDArray[np.bool_] | None = None
 ) -> F32:
@@ -459,7 +477,9 @@ class ModelledTerrain:
             min_cells = float(p.get("water_min_cells", DEFAULTS["water_min_cells"]))
             water = flat_water(raw["dsm_url"], window, p["res_m"], min_cells)
             if "ground_url" in raw:
-                dtm = ground_terrain(_warp(raw["ground_url"], window, p["res_m"]), dsm, p, water)
+                ground = _warp(raw["ground_url"], window, p["res_m"])
+                check_ground(ground, dsm, desc.id)
+                dtm = ground_terrain(ground, dsm, p, water)
             else:
                 dtm = model_terrain(dsm, chm, p, water)
             surface = np.where(water & np.isfinite(dsm), dsm, np.nan).astype(np.float32)
