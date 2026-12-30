@@ -162,6 +162,33 @@ The Overture and `esa.worldcover_2021` sources work anywhere. A profile may also
 
 **Add only open data for now.** Whether non-commercial data may be combined with OpenStreetMap data, which almost every build uses, is still to be confirmed. [Adding your own data](licences.md#adding-your-own-data) has the advice and the alternative.
 
+**A list of trees with their species.** If you have one, such as a council's tree survey, the build can give those trees their species. Each tree matched to a name that the build recognises takes the shape of that species, and its record names the species (`taxon_drawn`). This needs no land cover data.
+
+1. **Prepare the file:** points in a GeoJSON, GeoPackage or shapefile, with a column `species` or `genus` that holds the scientific name. Without a map projection in the file, the points are read as longitude and latitude.
+2. **Add a descriptor** to `config/sources/defaults.yml`, with the file's true licence and credit:
+   ```yaml
+     - id: example.my_trees
+       adapter: local_file
+       role: tree_points
+       title: "My tree survey"
+       crs: EPSG:4326
+       licence: CC-BY-4.0
+       attribution: "Example Council tree survey, CC BY 4.0"
+       required: false
+       params:
+         paths: ["/path/to/my-trees.geojson"]
+         version: "2026-12"
+   ```
+3. **In your profile,** list the id under `sources`, and turn the switch on:
+   ```yaml
+   pipeline:
+     vegetation:
+       species_from_land: true
+   ```
+4. **Check the result.** After the build, look at `species_from_land.recorded` in `$THREEDGEO_DATA_DIR/work/<aoi_id>/vegetation/<fingerprint>/vegetation_qa.json`. It has the number of points read and matched, and the names that the build didn't recognise.
+
+A point must lie within the tree's crown, or within 1.5 m of its centre if the crown is smaller. Each tree takes one point at most, the nearest first, so a second point in the same crown isn't used for that tree. A point with no tree there adds none, because the LiDAR decides where trees are. For the trees that OpenStreetMap names, list the shipped source `osm.trees` instead of a file.
+
 **A worked example** is Porirua: `aois/porirua.geojson` and `nz-porirua.yml`. It needed four descriptors and a profile, and nothing else.
 
 ## C. A new country or map zone
