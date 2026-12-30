@@ -1,14 +1,14 @@
 {
  "format": 1,
  "id": "usa-mountain-west",
- "version": "0.1.1",
+ "version": "0.1.2",
  "region": "usa-mountain-west",
  "name": "Mountain West, United States",
  "description": "Colorado, Idaho, Montana, Utah and Wyoming: sided and brick ranch and two-storey houses with gable roofs on basements, recent stucco-and-stone houses and townhouses, log houses and dark 'mountain modern' houses in the high country, brick and sided walk-ups, brick main streets and false-front stores, resort lodges, and log barns, hay sheds and metal pole sheds on the ranches.",
  "evidence": {
   "survey": "docs/reference/building-styles/USA.md",
   "confidence": "low",
-  "note": "Every look weight is the compiler's judgement. The survey's residential shares rest on RECS microdata whose provenance is being redone; none of those figures is used or cited here. Shop and shed weights are judgement guided by the survey's types. All colours, windows, doors, porches and sizes are judgement. Written without web requests, from the survey and the compiler's own knowledge; national looks (national/usa.json) and shared looks are taken by reference. Not yet checked by a person. The no_lidar entry for outbuildings (sheds, garages, stores; ADR 0115 step 3) is judgement: one storey (a tenth two) of 2.6 m, with the roof forms and pitch of the pack's farm_building entry (its hip share counted as gable)."
+  "note": "Every look weight is the compiler's judgement. The survey's residential shares rest on RECS microdata whose provenance is being redone; none of those figures is used or cited here. Shop and shed weights are judgement guided by the survey's types. Windows, doors, porches and sizes are judgement. Written without web requests, from the survey and the compiler's own knowledge; national looks (national/usa.json) and shared looks are taken by reference. Not yet checked by a person. The no_lidar entry for outbuildings (sheds, garages, stores; ADR 0115 step 3) is judgement: one storey (a tenth two) of 2.6 m, with the roof forms and pitch of the pack's farm_building entry (its hip share counted as gable). Wall and roof colours of its commoner looks and of the national US looks they use were checked against 40 Wikimedia Commons photographs of the region (December 2026; docs/reference/building-styles/photos/USA-MOUNTAIN-WEST.md); the other colours are still judgement."
  },
  "no_lidar": {
   "detached_house": {
@@ -160,36 +160,40 @@
     "note": "Ranch and raised-ranch houses on basements. Wood, hardboard, vinyl and fibre-cement lap siding are drawn as painted weatherboard.",
     "wall_palette": [
      {
-      "colour": "#c9b99a",
-      "weight": 0.2
+      "colour": "#f2f0ea",
+      "weight": 0.26
      },
      {
-      "colour": "#9a9c98",
+      "colour": "#c9b99a",
       "weight": 0.18
      },
      {
-      "colour": "#f2f0ea",
-      "weight": 0.12
-     },
-     {
-      "colour": "#7b6a58",
-      "weight": 0.12
-     },
-     {
-      "colour": "#8a5a44",
-      "weight": 0.1
-     },
-     {
       "colour": "#6f8597",
-      "weight": 0.1
+      "weight": 0.12
      },
      {
       "colour": "#8a9a7a",
+      "weight": 0.12
+     },
+     {
+      "colour": "#d3d4d2",
       "weight": 0.08
      },
      {
+      "colour": "#9a9c98",
+      "weight": 0.08
+     },
+     {
+      "colour": "#7b6a58",
+      "weight": 0.06
+     },
+     {
+      "colour": "#7d2f2a",
+      "weight": 0.05
+     },
+     {
       "colour": "#4a4f55",
-      "weight": 0.1
+      "weight": 0.05
      }
     ],
     "roof": {
@@ -201,23 +205,27 @@
      "fallback_palette": [
       {
        "colour": "#3a3a3c",
-       "weight": 0.3
-      },
-      {
-       "colour": "#5a4a3c",
-       "weight": 0.25
+       "weight": 0.32
       },
       {
        "colour": "#6b6b6b",
-       "weight": 0.25
+       "weight": 0.26
       },
       {
-       "colour": "#8a7a66",
+       "colour": "#5a4a3c",
+       "weight": 0.18
+      },
+      {
+       "colour": "#8a8a88",
        "weight": 0.08
       },
       {
+       "colour": "#8a7a66",
+       "weight": 0.06
+      },
+      {
        "colour": "#3d5a45",
-       "weight": 0.07
+       "weight": 0.05
       },
       {
        "colour": "#7a2e28",
@@ -231,36 +239,40 @@
     "weight": 0.24,
     "wall_palette": [
      {
-      "colour": "#c9b99a",
-      "weight": 0.2
+      "colour": "#f2f0ea",
+      "weight": 0.26
      },
      {
-      "colour": "#9a9c98",
+      "colour": "#c9b99a",
       "weight": 0.18
      },
      {
-      "colour": "#f2f0ea",
-      "weight": 0.12
-     },
-     {
-      "colour": "#7b6a58",
-      "weight": 0.12
-     },
-     {
-      "colour": "#8a5a44",
-      "weight": 0.1
-     },
-     {
       "colour": "#6f8597",
-      "weight": 0.1
+      "weight": 0.12
      },
      {
       "colour": "#8a9a7a",
+      "weight": 0.12
+     },
+     {
+      "colour": "#d3d4d2",
       "weight": 0.08
      },
      {
+      "colour": "#9a9c98",
+      "weight": 0.08
+     },
+     {
+      "colour": "#7b6a58",
+      "weight": 0.06
+     },
+     {
+      "colour": "#7d2f2a",
+      "weight": 0.05
+     },
+     {
       "colour": "#4a4f55",
-      "weight": 0.1
+      "weight": 0.05
      }
     ],
     "roof": {
@@ -271,23 +283,27 @@
      "fallback_palette": [
       {
        "colour": "#3a3a3c",
-       "weight": 0.3
-      },
-      {
-       "colour": "#5a4a3c",
-       "weight": 0.25
+       "weight": 0.32
       },
       {
        "colour": "#6b6b6b",
-       "weight": 0.25
+       "weight": 0.26
       },
       {
-       "colour": "#8a7a66",
+       "colour": "#5a4a3c",
+       "weight": 0.18
+      },
+      {
+       "colour": "#8a8a88",
        "weight": 0.08
       },
       {
+       "colour": "#8a7a66",
+       "weight": 0.06
+      },
+      {
        "colour": "#3d5a45",
-       "weight": 0.07
+       "weight": 0.05
       },
       {
        "colour": "#7a2e28",
@@ -306,47 +322,55 @@
     },
     "wall_palette": [
      {
-      "colour": "#b08968",
-      "weight": 0.3
-     },
-     {
       "colour": "#9c4a38",
-      "weight": 0.28
+      "weight": 0.34
      },
      {
-      "colour": "#c9b99a",
+      "colour": "#7d3a2c",
       "weight": 0.2
      },
      {
       "colour": "#8a5a44",
-      "weight": 0.14
+      "weight": 0.16
      },
      {
-      "colour": "#7d3a2c",
+      "colour": "#b08968",
+      "weight": 0.16
+     },
+     {
+      "colour": "#c9b99a",
       "weight": 0.08
+     },
+     {
+      "colour": "#5e3b30",
+      "weight": 0.06
      }
     ],
     "roof": {
      "fallback_palette": [
       {
        "colour": "#3a3a3c",
-       "weight": 0.3
-      },
-      {
-       "colour": "#5a4a3c",
-       "weight": 0.25
+       "weight": 0.32
       },
       {
        "colour": "#6b6b6b",
-       "weight": 0.25
+       "weight": 0.26
       },
       {
-       "colour": "#8a7a66",
+       "colour": "#5a4a3c",
+       "weight": 0.18
+      },
+      {
+       "colour": "#8a8a88",
        "weight": 0.08
       },
       {
+       "colour": "#8a7a66",
+       "weight": 0.06
+      },
+      {
        "colour": "#3d5a45",
-       "weight": 0.07
+       "weight": 0.05
       },
       {
        "colour": "#7a2e28",
@@ -457,23 +481,27 @@
      "fallback_palette": [
       {
        "colour": "#3a3a3c",
-       "weight": 0.3
-      },
-      {
-       "colour": "#5a4a3c",
-       "weight": 0.25
+       "weight": 0.32
       },
       {
        "colour": "#6b6b6b",
-       "weight": 0.25
+       "weight": 0.26
       },
       {
-       "colour": "#8a7a66",
+       "colour": "#5a4a3c",
+       "weight": 0.18
+      },
+      {
+       "colour": "#8a8a88",
        "weight": 0.08
       },
       {
+       "colour": "#8a7a66",
+       "weight": 0.06
+      },
+      {
        "colour": "#3d5a45",
-       "weight": 0.07
+       "weight": 0.05
       },
       {
        "colour": "#7a2e28",
@@ -628,36 +656,40 @@
     "weight": 0.3,
     "wall_palette": [
      {
-      "colour": "#c9b99a",
-      "weight": 0.2
+      "colour": "#f2f0ea",
+      "weight": 0.26
      },
      {
-      "colour": "#9a9c98",
+      "colour": "#c9b99a",
       "weight": 0.18
      },
      {
-      "colour": "#f2f0ea",
-      "weight": 0.12
-     },
-     {
-      "colour": "#7b6a58",
-      "weight": 0.12
-     },
-     {
-      "colour": "#8a5a44",
-      "weight": 0.1
-     },
-     {
       "colour": "#6f8597",
-      "weight": 0.1
+      "weight": 0.12
      },
      {
       "colour": "#8a9a7a",
+      "weight": 0.12
+     },
+     {
+      "colour": "#d3d4d2",
       "weight": 0.08
      },
      {
+      "colour": "#9a9c98",
+      "weight": 0.08
+     },
+     {
+      "colour": "#7b6a58",
+      "weight": 0.06
+     },
+     {
+      "colour": "#7d2f2a",
+      "weight": 0.05
+     },
+     {
       "colour": "#4a4f55",
-      "weight": 0.1
+      "weight": 0.05
      }
     ]
    },
@@ -761,23 +793,27 @@
      "fallback_palette": [
       {
        "colour": "#3a3a3c",
-       "weight": 0.3
-      },
-      {
-       "colour": "#5a4a3c",
-       "weight": 0.25
+       "weight": 0.32
       },
       {
        "colour": "#6b6b6b",
-       "weight": 0.25
+       "weight": 0.26
       },
       {
-       "colour": "#8a7a66",
+       "colour": "#5a4a3c",
+       "weight": 0.18
+      },
+      {
+       "colour": "#8a8a88",
        "weight": 0.08
       },
       {
+       "colour": "#8a7a66",
+       "weight": 0.06
+      },
+      {
        "colour": "#3d5a45",
-       "weight": 0.07
+       "weight": 0.05
       },
       {
        "colour": "#7a2e28",
@@ -818,24 +854,28 @@
     "note": "Post-war brick duplexes of Denver and Salt Lake City.",
     "wall_palette": [
      {
-      "colour": "#b08968",
-      "weight": 0.3
-     },
-     {
       "colour": "#9c4a38",
-      "weight": 0.28
+      "weight": 0.34
      },
      {
-      "colour": "#c9b99a",
+      "colour": "#7d3a2c",
       "weight": 0.2
      },
      {
       "colour": "#8a5a44",
-      "weight": 0.14
+      "weight": 0.16
      },
      {
-      "colour": "#7d3a2c",
+      "colour": "#b08968",
+      "weight": 0.16
+     },
+     {
+      "colour": "#c9b99a",
       "weight": 0.08
+     },
+     {
+      "colour": "#5e3b30",
+      "weight": 0.06
      }
     ]
    }
@@ -846,24 +886,28 @@
     "weight": 0.24,
     "wall_palette": [
      {
-      "colour": "#b08968",
-      "weight": 0.3
-     },
-     {
       "colour": "#9c4a38",
-      "weight": 0.28
+      "weight": 0.34
      },
      {
-      "colour": "#c9b99a",
+      "colour": "#7d3a2c",
       "weight": 0.2
      },
      {
       "colour": "#8a5a44",
-      "weight": 0.14
+      "weight": 0.16
      },
      {
-      "colour": "#7d3a2c",
+      "colour": "#b08968",
+      "weight": 0.16
+     },
+     {
+      "colour": "#c9b99a",
       "weight": 0.08
+     },
+     {
+      "colour": "#5e3b30",
+      "weight": 0.06
      }
     ]
    },

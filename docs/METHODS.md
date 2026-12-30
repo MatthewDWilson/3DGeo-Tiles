@@ -1990,7 +1990,7 @@ Outputs, in `work/vegetation/<fp16>/`:
 - `_steps/*.json`: resumable step results per LAZ tile and per L2 cell. They hold the trees and patches (WKB hex, relief grids base64), so a killed run resumes.
 - `tiles/<level>/<ix>_<iy>.glb`: one GLB per L3 cell, plus one per L1 and L2 cell with a canopy surface.
 - `tileset.json`: the layer tileset (explicit quadtree; REPLACE with the mid-level surfaces, ADD without).
-- `_companion.parquet`: GeoParquet (zstd) with one row per feature. Trees are trunk points and patches polygons, with `ground_elev_m`, `base_elev_m`, `top_elev_m`, `area_m2` and `tile_ids`. Trees also have `crown_radius_m`, `crown_area_m2`, `surface_elev_at_point_m` (the tree top), `style_seed` and `style_choices` (archetype, detail, crown colour). `reconstruction_params` records `chm_res_m` and `classes`. `licence_refs` lists the LiDAR and DEM sources.
+- `_companion.parquet`: GeoParquet (zstd) with one row per feature. Trees are trunk points and patches polygons, with `ground_elev_m`, `base_elev_m`, `top_elev_m`, `area_m2` and `tile_ids`. Trees also have `crown_radius_m`, `crown_area_m2`, `surface_elev_at_point_m` (the tree top), `style_seed` and `style_choices` (archetype, detail, crown colour). `reconstruction_params` records `chm_res_m` and `classes`. `licence_refs` lists the LiDAR and DEM sources, and for a tree the sources that decided its species or leaf habit (§11, *Licence provenance*).
 - `vegetation_qa.json` records:
   - counts of points, detected tops, crowns under 4 m², trees by archetype and by height band (3–6, 6–15, ≥ 15 m);
   - trees dropped in buildings, and trees moved or dropped by the street rule;
@@ -2648,7 +2648,7 @@ Licences are traced at two levels:
 | Buildings (official 3D) | the 3D source and the DEM; the imagery when the roof colour was observed |
 | Roads, paths, rail | the transport source and the DEM; the DSM for bridge decks |
 | Water | the water source and the DEM; the LiDAR when the level came from class-9 points |
-| Trees, canopy patches, canopy surfaces | the LiDAR and the DEM |
+| Trees, canopy patches, canopy surfaces | the LiDAR and the DEM. A tree also lists the sources that decided its species or leaf habit: a tree list (`tree_points`), the land cover sources and the ecoregions that chose its mix, the forest type that gave its deciduous share, and a user's species areas ([ADR 0151](decisions/0151-plants-from-land-cover.md) §9, [ADR 0104](decisions/0104-leaf-habit-land-cover-and-species-areas.md)) |
 | Barriers | mapped: the infrastructure source and the DEM; rule-based: the land-use, buildings, transport, imagery, DSM and parcels sources present, and the DEM |
 
 Rules:
@@ -3292,7 +3292,7 @@ With `vegetation.species_from_land` on, and a style that names no plants of its 
 
 1. **Which plants.** The plant mix for the site is picked once, at the AOI's centre: by ecoregion, then country, then biome. Each land class takes the mix's `low` list, a list of model names with weights. The water edge takes the wetland list.
 2. **Where.** The cells of the land map are joined into zones by land class. These rules then apply:
-   - Scrub and wetland are planted. Forest is a planted class, but the mixes name no plant for it yet.
+   - Scrub and wetland are planted. Forest is a planted class, but gets no plants yet: the mixes name two ferns for temperate forest, and the stage has no models for them, so QA lists them under `unknown_models`.
    - Grassland is planted only where the map says its origin is native. Global land cover gives no origin, so with global data alone no grassland is planted.
    - Bare land is planted only within 500 m of mapped sea, because the mixes' bare plants are dune plants.
    - Mapped lawns and fields (park, grass, garden, pitch, golf course, residential, farmland and similar) are not planted.
@@ -3330,7 +3330,7 @@ With `vegetation.species_from_land: true`, tree species follow the land they sta
 | `landcover.drafts` | `false` | Also uses mappings and mixes marked `draft` |
 
 ### Outputs
-- **In the work folder:** `landcover_map.tif`, `landcover_preview.png`, `landcover_ecoregions.geojson` and `landcover_qa.json`, which lists the sources used, the share of each value and any class codes without a mapping.
+- **In the work folder:** `landcover_map.tif` (the four properties, and in bands 5 to 8 which source gave each), `landcover_preview.png`, `landcover_ecoregions.geojson` and `landcover_qa.json`, which lists the sources used, the share of each value and any class codes without a mapping.
 - **In `vegetation_qa.json`:** `species_from_land`, with the number of trees from each kind of source (`recorded` among them), the named points read, matched and not resolved to a taxon, the mixes used, and the trees for which a mix had no matching shape.
 
 ### Code
@@ -3338,5 +3338,6 @@ With `vegetation.species_from_land: true`, tree species follow the land they sta
 
 ### Limitations
 - **Origin is unknown** with global sources, which can't tell native forest from plantations. Such land takes the mix for native vegetation.
-- **The shipped mixes are estimates,** for nine of the 14 biomes.
+- **The shipped mixes are estimates,** one for each of the 14 biomes, by realm.
+- **Low plants stand for their genus or kind outside New Zealand.** The models carry New Zealand names: `raupo` is drawn for any *Typha* (cattail), `kuawa` for any *Schoenoplectus* (bulrush), `wiwi` for other rushes and sawgrass, and `tussock_silver` for the bunchgrasses of the puna and the African mountains (*Festuca*, *Stipa*, *Calamagrostis*). Both wetland genera grow on every continent.
 - **The forest type** has 100 m cells and WorldCover 10 m cells, so a tree near an edge can get the wrong land.
