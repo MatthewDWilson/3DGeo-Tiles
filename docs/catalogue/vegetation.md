@@ -27,9 +27,9 @@ All archetypes are generated in code (`vegetation/archetypes.py`, AGPL-3.0-or-la
 | **Desert shrub** (`desert_shrub`) | A mound from the ground. | `sonoran`: 0–4 m 45% | 40 / 80 | `creosote`, `prickly_pear`, `ocotillo` | ![desert_shrub](vegetation/tucson-archetype-desert_shrub.jpg)<br>tucson-central, 3.3 m |
 | **Columnar succulent** (`columnar_succulent`) | Saguaro: a green column with two arms, 0.035 × height wide (0.2–0.4 m). | `sonoran`: 0–4 m 10%, 4–10 m 5% | 124 / 160 | `saguaro` | ![columnar_succulent](vegetation/tucson-archetype-columnar_succulent.jpg)<br>tucson-central, 5.3 m |
 
-## The tree library's models (library 1.47.0)
+## The tree library's models (library 1.48.0)
 
-444 models of 234 genera in 78 families: 361 trees, 52 shrubs and 31 grasses and other tufts.
+453 models of 242 genera in 82 families: 361 trees, 52 shrubs and 40 grasses and other tufts.
 
 - **Kind:** `tree`, `shrub` or `grass`, as in `models.json`.
 - **Made:** *exported* models are made with EZ-Tree, apart from the jacaranda, which is from Poly Haven. *Generated* models come from this project's own code.
@@ -69,6 +69,7 @@ All archetypes are generated in code (`vegetation/archetypes.py`, AGPL-3.0-or-la
 | Arecaceae | *Cocos* | `coconut_palm` | tree | palm coconut | palm | North America, South America, Oceania | generated | CC-BY-4.0 | 1.15.0 |
 | Arecaceae | *Euterpe* | `acai_palm` | tree | palm crownshaft | palm | South America | generated | CC-BY-4.0 | 1.4.0 |
 | Arecaceae | *Euterpe* | `euterpe_palm` | tree | palm crownshaft | palm | South America | generated | CC-BY-4.0 | 1.4.0 |
+| Arecaceae | *Geonoma* | `understorey_palm` | grass | grass star | shrub | South America, North America, Asia | generated | CC-BY-4.0 | 1.48.0 |
 | Arecaceae | *Iriartea* | `iriartea_palm` | tree | palm crownshaft | palm | South America, North America | generated | CC-BY-4.0 | 1.16.0 |
 | Arecaceae | *Mauritia* | `buriti_palm` | tree | palm fan | palm | South America | generated | CC-BY-4.0 | 1.4.0 |
 | Arecaceae | *Oenocarpus* | `oenocarpus_palm` | tree | palm feather | palm | South America | generated | CC-BY-4.0 | 1.4.0 |
@@ -93,6 +94,7 @@ All archetypes are generated in code (`vegetation/archetypes.py`, AGPL-3.0-or-la
 | Asteraceae | *Artemisia* | `sagebrush_low` | shrub | desert shrub | shrub | North America, Asia, Africa | generated | CC-BY-4.0 | 1.47.0 |
 | Asteraceae | *Encelia* | `brittlebush` | shrub | desert shrub | shrub | North America | generated | CC-BY-4.0 | 1.47.0 |
 | Asteraceae | *Encelia* | `brittlebush_low` | shrub | desert shrub | shrub | North America | generated | CC-BY-4.0 | 1.47.0 |
+| Athyriaceae | *Diplazium* | `vegetable_fern` | grass | grass star | shrub | Asia, Oceania, South America | generated | CC-BY-4.0 | 1.48.0 |
 | Betulaceae | *Alnus* | `alnus_medium` | tree | broad round | medium | Europe | exported | CC-BY-4.0 | 1.9.0 |
 | Betulaceae | *Alnus* | `alnus_small` | tree | broad round | small | Europe | exported | CC-BY-4.0 | 1.9.0 |
 | Betulaceae | *Betula* | `betula_medium` | tree | broad round | medium | Europe, North America | exported | CC-BY-4.0 | 1.7.0 |
@@ -158,6 +160,8 @@ All archetypes are generated in code (`vegetation/archetypes.py`, AGPL-3.0-or-la
 | Cupressaceae | *Thuja* | `thuja_small` | tree | conical conifer | small | North America, Europe, Oceania | exported | CC-BY-4.0 | 1.10.0 |
 | Cyatheaceae | *Cyathea* | `tree_fern` | tree | tree fern | palm | Oceania | generated | CC-BY-4.0 | 1.3.0 |
 | Cyperaceae | *Carex* | `purei` | grass | grass crossed | shrub | Oceania | generated | CC-BY-4.0 | 1.45.0 |
+| Cyperaceae | *Carex* | `woodland_sedge` | grass | grass star | shrub | Europe, Asia, North America | generated | CC-BY-4.0 | 1.48.0 |
+| Cyperaceae | *Eriophorum* | `cottongrass` | grass | grass star | shrub | Europe, Asia, North America | generated | CC-BY-4.0 | 1.48.0 |
 | Cyperaceae | *Ficinia* | `pingao` | grass | grass crossed | shrub | Oceania | generated | CC-BY-4.0 | 1.38.0 |
 | Cyperaceae | *Ficinia* | `pingao_flowering` | grass | grass crossed | shrub | Oceania | generated | CC-BY-4.0 | 1.38.0 |
 | Cyperaceae | *Schoenoplectus* | `kuawa` | grass | grass crossed | shrub | Oceania | generated | CC-BY-4.0 | 1.45.0 |
@@ -169,12 +173,14 @@ All archetypes are generated in code (`vegetation/archetypes.py`, AGPL-3.0-or-la
 | Dipterocarpaceae | *Shorea* | `meranti_red_lowland` | tree | tall emergent | large | Asia | generated | CC-BY-4.0 | 1.25.0 |
 | Dipterocarpaceae | *Shorea* | `seraya_hill` | tree | tall emergent | large | Asia | generated | CC-BY-4.0 | 1.25.0 |
 | Dipterocarpaceae | *Shorea* | `shorea_robusta` | tree | broad round | large | Asia | exported | CC-BY-4.0 | 1.21.0 |
+| Dryopteridaceae | *Polystichum* | `sword_fern` | grass | grass star | shrub | North America, Asia, Europe | generated | CC-BY-4.0 | 1.48.0 |
 | Ebenaceae | *Diospyros* | `diospyros_medium` | tree | broad round | medium | – | exported | CC-BY-4.0 | 1.42.0 |
 | Ebenaceae | *Diospyros* | `diospyros_small` | tree | broad round | small | – | exported | CC-BY-4.0 | 1.42.0 |
 | Elaeagnaceae | *Elaeagnus* | `elaeagnus_medium` | tree | small round | medium | – | exported | CC-BY-4.0 | 1.42.0 |
 | Elaeagnaceae | *Elaeagnus* | `elaeagnus_small` | tree | small round | small | – | exported | CC-BY-4.0 | 1.42.0 |
 | Ericaceae | *Arbutus* | `arbutus_medium` | tree | small round | medium | North America, Europe, Oceania | exported | CC-BY-4.0 | 1.11.0 |
 | Ericaceae | *Arbutus* | `arbutus_small` | tree | small round | small | North America, Europe, Oceania | exported | CC-BY-4.0 | 1.11.0 |
+| Ericaceae | *Vaccinium* | `bilberry` | grass | grass star | shrub | Europe, Asia, North America | generated | CC-BY-4.0 | 1.48.0 |
 | Euphorbiaceae | *Euphorbia* | `candelabra_euphorbia` | tree | candelabra succulent | small | Africa | generated | CC-BY-4.0 | 1.47.0 |
 | Euphorbiaceae | *Euphorbia* | `cushion_euphorbia` | shrub | cushion | shrub | Africa | generated | CC-BY-4.0 | 1.47.0 |
 | Euphorbiaceae | *Hevea* | `hevea_brasiliensis` | tree | broad round | large | South America | exported | CC-BY-4.0 | 1.16.0 |
@@ -288,6 +294,7 @@ All archetypes are generated in code (`vegetation/archetypes.py`, AGPL-3.0-or-la
 | Malvaceae | *Plagianthus* | `plagianthus_small` | tree | small multistem | small | Oceania | exported | CC-BY-4.0 | 1.10.0 |
 | Malvaceae | *Tilia* | `tilia_medium` | tree | broad round | medium | Europe, North America, South America | exported | CC-BY-4.0 | 1.6.0 |
 | Malvaceae | *Tilia* | `tilia_small` | tree | broad round | small | Europe, North America, South America | exported | CC-BY-4.0 | 1.6.0 |
+| Marantaceae | *Goeppertia* | `prayer_plant` | grass | grass star | shrub | South America, North America, Africa, Asia | generated | CC-BY-4.0 | 1.48.0 |
 | Meliaceae | *Azadirachta* | `azadirachta_medium` | tree | broad round | medium | – | exported | CC-BY-4.0 | 1.35.0 |
 | Meliaceae | *Azadirachta* | `azadirachta_small` | tree | broad round | small | – | exported | CC-BY-4.0 | 1.35.0 |
 | Meliaceae | *Carapa* | `carapa_guianensis` | tree | broad round | large | South America, North America | exported | CC-BY-4.0 | 1.16.0 |
@@ -443,8 +450,10 @@ All archetypes are generated in code (`vegetation/archetypes.py`, AGPL-3.0-or-la
 | Rosaceae | *Rosa* | `rose_bush_low` | shrub | upright shrub | shrub | Europe, North America, Oceania, Asia | generated | CC-BY-4.0 | 1.38.0 |
 | Rosaceae | *Rosa* | `rose_rugosa` | shrub | dense dome | shrub | Europe, North America, Asia, Oceania | generated | CC-BY-4.0 | 1.38.0 |
 | Rosaceae | *Rosa* | `rose_rugosa_low` | shrub | dense dome | shrub | Europe, North America, Asia, Oceania | generated | CC-BY-4.0 | 1.38.0 |
+| Rosaceae | *Rubus* | `bramble` | grass | grass star | shrub | Europe, Asia, North America | generated | CC-BY-4.0 | 1.48.0 |
 | Rosaceae | *Sorbus* | `sorbus_medium` | tree | broad round | medium | Europe | exported | CC-BY-4.0 | 1.8.0 |
 | Rosaceae | *Sorbus* | `sorbus_small` | tree | small round | small | Europe | exported | CC-BY-4.0 | 1.8.0 |
+| Rubiaceae | *Psychotria* | `wild_coffee` | grass | grass star | shrub | South America, North America, Africa, Asia, Oceania | generated | CC-BY-4.0 | 1.48.0 |
 | Rutaceae | *Citrus* | `citrus_medium` | tree | small round | medium | – | exported | CC-BY-4.0 | 1.11.0 |
 | Rutaceae | *Citrus* | `citrus_small` | tree | small round | small | – | exported | CC-BY-4.0 | 1.11.0 |
 | Salicaceae | *Populus* | `aspen_medium` | tree | columnar | medium | Europe, North America, South America | exported | CC-BY-4.0 | 1.0.0 |

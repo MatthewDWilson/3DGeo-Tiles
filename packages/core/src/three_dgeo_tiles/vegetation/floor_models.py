@@ -235,7 +235,7 @@ def _bramble_card() -> bytes:
         ax, ay = x + way * (62 if k % 4 < 2 else 118) * size / mm, y - 34 * size / mm
         _stroke(img, ((x, y), ((x + ax) / 2, y - 6 / mm), (ax, ay)), 4 / mm, 3 / mm,
                 _rgb("#7c8a4e"), 0.8, 1.0)  # fmt: skip
-        fans = ((0.0, 1.0), (-1.15, 0.86), (1.15, 0.86))
+        fans: tuple[tuple[float, float], ...] = ((0.0, 1.0), (-1.15, 0.86), (1.15, 0.86))
         if k % 3 == 0:
             fans = (*fans, (-2.0, 0.66), (2.0, 0.66))
         for turn, share in fans[::-1]:

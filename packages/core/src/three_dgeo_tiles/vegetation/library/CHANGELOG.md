@@ -2,6 +2,26 @@
 
 The `trees` library's own versions (see `README.md`). Package versions are in the repository's `CHANGELOG.md`.
 
+## [1.48.0]
+### Added
+- **Nine plants of the forest floor, generated models of kind `grass`** (`floor_models.py`; ADR 0151 section 5; asked for by the owner on hub #65, 30 December 2026):
+
+| Model | Plant | Height | Triangles |
+|---|---|---:|---:|
+| woodland_sedge | *Carex* | 0.28 m | 108 |
+| bilberry | *Vaccinium myrtillus* | 0.36 m | 96 |
+| cottongrass | *Eriophorum* | 0.42 m | 116 |
+| sword_fern | *Polystichum* | 0.75 m | 120 |
+| bramble | *Rubus* | 0.8 m | 120 |
+| prayer_plant | *Goeppertia*, *Calathea* | 0.85 m | 112 |
+| vegetable_fern | *Diplazium* | 0.92 m | 98 |
+| understorey_palm | *Geonoma*, *Chamaedorea* | 1.1 m | 112 |
+| wild_coffee | *Psychotria*, *Palicourea* | 1.2 m | 88 |
+
+- Drawn in code, within the sizes of the pages each catalogue entry names. No source gave the prayer plant's size, the palm's leaf length or the width of the wild coffee's leaves: those, the colours and the numbers of leaves are judgements.
+- Left out: flowers, fruit, autumn colour, and the bare winter stems of bilberry and bramble.
+- Forest rows of the biome mixes 1, 2, 4, 5, 6 and 12, and the wetland rows of tundra (11), name them. New Zealand's rows are unchanged. The shares are estimates.
+
 ## [1.47.0]
 ### Added
 - **Desert plants, 13 generated shapes and 4 low versions** (`arid_models.py`, `shrub_models.py`, `grass_models.py`; asked for by the owner on hub #65, 30 December 2026):
