@@ -2,6 +2,11 @@
 
 All notable changes to 3DGeo-Tiles are recorded here. The format loosely follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions follow [Semantic Versioning](https://semver.org); see `VERSIONING.md` for the project's policy and why it starts at 0.1.0.
 
+## [0.279.1] — 2026-12-31
+
+### Changed
+- **OpenStreetMap coverage list, checked again (V1 plan, V2 c).** The list (`docs/reference/osm-coverage.json` and its page) is checked with 0.276.0 in place of 0.140.0. Fifteen Overture classes that gained a furniture model or wires since then move from "received, not drawn" to "optional, off by default": gates, barrier arms, blocks and cycle barriers; post boxes, hydrants, cabinets, charging stations, drinking fountains, recycling and waste containers, vending machines and information boards; and power lines. The measured features of Christchurch and Zurich are counted again from Overture release 2026-12-16.0 (`scripts/catalogue/osm_coverage.py --recount`, which reproduces every earlier count of the unchanged classes): optional goes from 9% to 12% in Christchurch and from 15% to 22% in Zurich. The check now fails when the furniture library has a model whose class the list does not give as drawn or optional, and when a tag's status differs from its class's without a reason. No product changes.
+
 ## [0.279.0] — 2026-12-31
 
 ### Added
