@@ -10,6 +10,7 @@ import numpy as np
 import pytest
 
 from three_dgeo_tiles.vegetation import instancing as inst
+from three_dgeo_tiles.vegetation.desert_models import Builder
 
 OWN = sorted(inst._own_twins())
 
@@ -71,3 +72,16 @@ def test_the_organ_pipe_cactus_is_columns_and_not_a_ball() -> None:
 def test_own_twins_name_models_of_their_module() -> None:
     assert OWN == ["cholla", "organ_pipe_cactus", "yucca_soaptree"]
     assert set(OWN) <= set(inst.GENERATED_MODELS)
+
+
+def test_a_flat_twin_is_refused(monkeypatch: pytest.MonkeyPatch) -> None:
+    def flat() -> Builder:
+        b = Builder()
+        square = np.array([[0.0, 0.0, 0.0], [1.0, 0.0, 0.0], [1.0, 0.0, 1.0], [0.0, 0.0, 1.0]])
+        up = np.tile([0.0, 1.0, 0.0], (4, 1))
+        b.add("leaves_mid", square, up, square[:, [0, 2]], np.array([[0, 1, 2], [0, 2, 3]]))
+        return b
+
+    monkeypatch.setattr(inst, "_own_twins", lambda: {"organ_pipe_cactus": flat})
+    with pytest.raises(ValueError, match="no height"):
+        inst.mid_model(inst.GENERATED_MODELS["organ_pipe_cactus"]())

@@ -938,8 +938,11 @@ def _to_height_of(m: Model, b: Any) -> Any:
     p = np.concatenate([q.positions for q in m.parts if not q.name.startswith(SEASONAL_PREFIXES)])
     lo, hi = float(p[:, 1].min()), float(p[:, 1].max())
     ys = np.concatenate([a[:, 1] for q in b.parts.values() for a in q[0]])
-    k = (hi - lo) / (float(ys.max()) - float(ys.min()))
-    shift = np.array([0.0, lo - k * float(ys.min()), 0.0])
+    y0, y1 = float(ys.min()), float(ys.max())
+    if y1 <= y0:
+        raise ValueError(f"the mid-range twin of {m.name} has no height")
+    k = (hi - lo) / (y1 - y0)
+    shift = np.array([0.0, lo - k * y0, 0.0])
     for q in b.parts.values():
         q[0][:] = [a * k + shift for a in q[0]]
     return b
