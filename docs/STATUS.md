@@ -77,7 +77,8 @@ Each agent keeps its own section: what it is doing, what is parked, and what com
 - **Supports:** V3s (scrub, wetland and dune plants) and V3f (the generated models).
 - **Done:** kānuka and mānuka models (#333, 0.263.0, tree library 1.43.0).
 - **Done:** the script that packs the library for 3DGeo-Flora (#354, 0.264.3); m12 publishes with it.
-- **Under way:** #356, wetland plants, waiting for the owner's approval. Then the low-plant lists for the land-cover mixes.
+- **Done:** wetland plants (#356, 0.269.0, tree library 1.45.0), approved by the owner on hub #65, 29 December.
+- **Under way:** the low-plant lists for the land-cover mixes are written and go in with m12's mixes PR. The first Kaiapoi trial build with procgen's #368 has been checked, and is being changed before the owner sees it.
 
 ### Documentation (`docs`)
 - **Leads:** V9.

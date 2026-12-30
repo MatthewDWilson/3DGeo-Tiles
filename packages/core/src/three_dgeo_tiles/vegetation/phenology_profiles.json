@@ -1,5 +1,5 @@
 {
- "version": "1.9.0",
+ "version": "1.10.0",
  "_note": "Autumn phenology by genus (ADR 0092), from the M12 agent's table of 21 Dec 2026 (scripts/phenology/build_profiles.py). Offsets are days: leafout from the spring base, the others from the site's peak. Colours run from first turning to peak to late; summer green is the renderer's own. Colour words are sourced; hex colours and offsets are estimates, marked [U] in the notes where unverified. A genus maps to its first group; species named in a group map to that group. Blossom (1.2.0, hub #47 level 1): an optional 'blossom' per profile, colour, window start and end in days from the site's blossom base (the spring base, or for mild sites without a 10 °C crossing the coldest day of the 31-day smoothed series plus 50; with \"anchor\": \"solstice\", the summer solstice), strength (how much of the crown it covers) and tint (\"distant\": the colour shows on the crown from beyond BLOOM_NEAR_M, for large trees whose flowers read from afar; \"none\": no tint, flower cards only, owner on hub #47, 24 Dec 2026). Evergreen profiles carry blossom only. Blossom values for prunus, the Prunus splits, jacaranda, magnolia, metrosideros, crataegus and sophora (hawthorn and kōwhai, both from the solstice: their dates do not follow spring warmth) checked against sources by the M12 agent (24 Dec 2026; [V-s] = verified against sources, still site-dependent). Dry-season leaf-off (1.3.0, ADR 0092 amendment): an optional 'dry' per profile, a leafless (or thinned) window, start and end in days from the site's summer solstice (a climatological stand-in for the dry season), cover (0 bare, 0.7 light thinning) and ramp (days at each end, default 21); no autumn colour. Baobabs (Adansonia), kapok (Ceiba), Dinizia and big-leaf mahogany (Swietenia macrophylla; length [judgement]) from the M12 agent's sourced reports (25 Dec 2026); [inferred] and [weak source] as marked. Dipteryx: no source on its leaf habit, so evergreen (no profile). Profiles 1.4.0: the dry-season windows above merged with the fruit windows (1.2.x on main); profile texture rows 9-10 in the viewer. Profiles 1.5.0: eight grass-<id> head windows (ADR 0132), solstice-anchored, up to 300 days (grass heads stand for months as seed heads). Profiles 1.7.0: four grass-<id> head windows for the second set of tufts (ADR 0132, second amendment). Leaf pieces (1.8.0): an optional 'leaf_piece_m' is the size in metres of the pieces the leaves fall in, for a shrub; a tree's are 0.25. Profiles 1.9.0: diospyros (persimmon), autumn colour and a fruit window (M12 agent, batch D, 29 Dec 2026); handroanthus (Handroanthus and Tabebuia), a dry-season bare spell.",
  "profiles": {
   "acer-red-orange": {
@@ -1824,6 +1824,32 @@
     "anchor": "solstice",
     "words": "dark red-brown spiral spikes with leafy bracts",
     "notes": "window from the report (day of year, southern hemisphere) counted from the summer solstice, so the northern window is the same six months on; colour ESTIMATE from photos"
+   },
+   "notes": "grass heads for close-view tufts (grass_models): the flower_<id> part is drawn only in this window"
+  },
+  "grass-raupo": {
+   "genus": "",
+   "group": "raupō and other reedmaces (Typha) spikes",
+   "habit": "evergreen",
+   "colours": [],
+   "leafout": null,
+   "colour_start": null,
+   "peak": null,
+   "fall_end": null,
+   "colour_words": "",
+   "colour_source": "",
+   "sources": [
+    "https://www.nzpcn.org.nz/flora/species/typha-orientalis/ (flowers December to February, fruit March to June; read 30 Dec 2026)"
+   ],
+   "blossom": {
+    "colour": "#6A4326",
+    "start": -20,
+    "end": 191,
+    "strength": 1.0,
+    "tint": "none",
+    "anchor": "solstice",
+    "words": "brown, sausage-shaped spikes",
+    "notes": "from the first flowers (December) to the last fruit (June), counted from the summer solstice; the northern window is the same six months on; colour ESTIMATE"
    },
    "notes": "grass heads for close-view tufts (grass_models): the flower_<id> part is drawn only in this window"
   },
