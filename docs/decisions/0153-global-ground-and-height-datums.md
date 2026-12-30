@@ -1,6 +1,6 @@
 # ADR 0153: The global ground without LiDAR, and height datums (v1.0 plan V3b, V3c)
 
-- **Status:** proposed, 30 December 2026. The design follows the plan the owner approved on 29 December 2026 (V1-PLAN V3). The owner answered its two open questions on hub #65 (29 December 2026, 20:35Z): no mixed rule under forest (section 3), and yes to fixing the placement of North American products (section 4).
+- **Status:** accepted, 31 December 2026. Its decisions are the v1.0 plan's item V3b and V3c, which the owner approved on 29 December 2026 ([hub #65, 13:05Z](https://github.com/MatthewDWilson-agent/agent-hub/issues/65#issuecomment-8186434579): "Plan approved"). The owner answered its two open questions on 29 December 2026 ([hub #65, 20:35Z](https://github.com/MatthewDWilson-agent/agent-hub/issues/65#issuecomment-8199080953)): no mixed rule under forest (section 3), and yes to fixing the placement of North American products (section 4). The amendment of 31 December (section 2) carries out the plan's "one source per ground" at the modelled sites, and changes no decision.
 - **Related:** ADR 0097 (modelled terrain, corrected 30 December 2026), ADR 0065 (North American regions), ADR 0141 (the official-sources catalogue), ADR 0150 part 6 (a global height), V5 terrain scores (#346, #351).
 
 ## Context
