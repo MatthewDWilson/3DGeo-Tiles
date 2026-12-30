@@ -253,6 +253,7 @@ The mapped bridge only says where to look; every height still comes from the bui
 | Auckland | 11 | The two shelters on Grafton Bridge, six bus shelters on road bridges, a roof over a railway footbridge, and two shade sails over a raised walkway at the zoo |
 | Zurich | 1 | A 14 m² canopy on a lakeside quay |
 
+- **Built and compared:** a 500 m square around Grafton Bridge, with the rule on and off and nothing else changed. The two shelters are gone and the other 95 buildings are the same. Five trees appear in the gully, where the walls had stood; their tops are at 47 to 63 m, below the deck at 73 to 75 m.
 - **Why the height:** a roof of 110 m² at Zurich's main station is mapped above a "bridge" that lies at ground level. A block to the ground is right there, and it stays.
 - **The limits:** the bridge then has no shelters. A building without one of the three classes stays even if it stands on a bridge. Without a surface model the rule is off, and where the surface is modelled (sites without LiDAR) the deck is not seen, so nothing is left out.
 - **Later:** drawing the roof at its real height, on posts, replaces this rule.
