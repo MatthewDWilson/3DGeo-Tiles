@@ -243,7 +243,7 @@ def zones(
     planted on (lawns, fields, yards); the water edge inside it still is.
 
     ``water`` is all mapped water. ``edge_water`` is the water that has a planted edge
-    (default: all of it; the stage leaves out the kept-clear classes and the sea), and ``wide_water``
+    (default: all of it; the stage leaves out the kept-clear classes, the sea), and ``wide_water``
     the water wide enough for a margin of shallow-water plants (default: none). The
     margin is not also planted as the edge."""
     out: dict[str, BaseGeometry] = {}
