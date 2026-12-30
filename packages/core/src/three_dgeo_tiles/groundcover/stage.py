@@ -124,9 +124,10 @@ class GroundcoverStage:
     lock_roles: tuple[str, ...] = ("land_use", "water")
     config_key = "groundcover"
     style_sections: tuple[str, ...] = (SECTION, "road")
-    #: ADR 0151: the land map, read only when the plants come from it. Its digest joins
-    #: the fingerprint only then, so a build with the switch off is as it was.
-    optional_upstream_outputs: Mapping[str, str] = {"landcover": land_mod.MAP_OUTPUT}
+    #: ADR 0151: the landcover stage's site record (the digests of its map and
+    #: ecoregions), read only when the plants come from the land map. It joins the
+    #: fingerprint only then, so a build with the switch off is as it was.
+    optional_upstream_outputs: Mapping[str, str] = {"landcover": land_mod.SITE_OUTPUT}
 
     @staticmethod
     def side_tables_wanted(ctx: BuildContext) -> bool:
@@ -187,13 +188,13 @@ class GroundcoverStage:
         by_map = from_land(ctx)
         mixes: dict[str, str] = {}
         unknown: dict[str, list[str]] = {}
-        lc = upstream.get("landcover")
+        site = land_mod.open_site(upstream.get("landcover")) if by_map else None
         if by_map:
-            if lc is None or land_mod.MAP_OUTPUT not in lc.outputs:
+            if site is None or site.map_path is None:
                 log.warning("groundcover: no land map, so no low plants")
                 return {"groundcover": 0}
             centre = ctx.aoi.nztm.centroid
-            lookup = land_mod.mix_lookup(lc, float(centre.x), float(centre.y))
+            lookup = land_mod.mix_lookup(site, float(centre.x), float(centre.y))
             lows, mixes = land_mod.site_lows(lookup, (*sorted(land_mod.COVER), place.WATER_EDGE))
             sizes_of = {
                 n: str(m.get("size") or "") for n, m in entries.items() if "variant_of" not in m
@@ -217,11 +218,10 @@ class GroundcoverStage:
         streets = street_surfaces(transport, widths, default_w, clip=aoi.buffer(30.0))
         water = self._water(feats, aoi)
         blocked = self._blocked(feats, transport, streets, water, aoi, cfg["clear_m"])
-        if by_map and lc is not None:
+        if site is not None:
             zones = land_mod.zones(
-                lc.dir / lc.outputs[land_mod.MAP_OUTPUT]["file"],
-                set(cfg["by_land"]), aoi, water, blocked, cfg["water_edge_m"],
-            )  # fmt: skip
+                site.map_path, set(cfg["by_land"]), aoi, water, blocked, cfg["water_edge_m"]
+            )
         else:
             zones = self._zones(feats, aoi, cfg, water, blocked)
         tall = {n for n, m in entries.items() if m.get("size") == "tall"}

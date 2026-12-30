@@ -143,6 +143,38 @@ def test_without_the_mixes_nothing_is_chosen(monkeypatch: pytest.MonkeyPatch) ->
     assert land.mixes_digest() == "none"
     lookup = land.mix_lookup(object(), 0.0, 0.0)
     assert lookup("grassland") is None
+    monkeypatch.setattr(land, "READER_MODULE", "three_dgeo_tiles.landcover.no_such_reader")
+    assert land.open_site(object()) is None
+
+
+def test_the_mix_is_asked_for_by_ecoregion_country_biome_and_realm(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    asked: list[dict[str, Any]] = []
+
+    class Table:
+        def pick(self, **kw: Any) -> Any:
+            asked.append(kw)
+            return SimpleNamespace(id="m", low={})
+
+    site = SimpleNamespace(
+        country="NZ",
+        ecoregion_at=lambda x, y: (np.array([190]), np.array([8])),
+        realm_of=lambda eco: "Australasia" if eco == 190 else None,
+    )
+    monkeypatch.setattr(land, "_module", lambda name: SimpleNamespace(load=Table))
+    lookup = land.mix_lookup(site, 1.0, 2.0)
+    lookup("grassland")
+    lookup(place.WATER_EDGE)
+    assert asked[0] == {
+        "land": "grassland", "origin": "unknown", "leaf_type": "unknown", "eco_id": 190,
+        "country": "NZ", "biome": 8, "realm": "Australasia",
+    }  # fmt: skip
+    assert asked[1]["land"] == "wetland"  # the water edge takes the wetland mix
+    # off the ecoregions: no ecoregion, biome or realm, so the country's or no mix
+    site.ecoregion_at = lambda x, y: (np.array([0]), np.array([0]))
+    land.mix_lookup(site, 1.0, 2.0)("scrub")
+    assert (asked[2]["eco_id"], asked[2]["biome"], asked[2]["realm"]) == (None, None, None)
 
 
 def test_the_stage_is_as_it_was_with_the_switch_off(monkeypatch: pytest.MonkeyPatch) -> None:
@@ -167,7 +199,7 @@ def test_the_switch_turns_the_stage_on_and_reads_the_map(
     on = ctx({"vegetation": {"species_from_land": True}}, {})
     assert gc_stage.enabled(on) and gc_stage.from_land(on)
     assert stage.side_tables_wanted(on)
-    assert stage.optional_upstream_outputs == {"landcover": "map"}
+    assert stage.optional_upstream_outputs == {"landcover": "site"}
 
 
 def test_the_maps_digest_joins_the_fingerprint_only_on_the_land_route(
@@ -181,7 +213,7 @@ def test_the_maps_digest_joins_the_fingerprint_only_on_the_land_route(
     write_map(tmp_path / "landcover_map.tif", [["grassland"]])
     upstream = {
         "landcover": SimpleNamespace(
-            dir=tmp_path, outputs={"map": {"file": "landcover_map.tif"}}, fp="x"
+            dir=tmp_path, outputs={"site": {"file": "landcover_map.tif"}}, fp="x"
         )
     }
     stage = GroundcoverStage()
@@ -192,7 +224,7 @@ def test_the_maps_digest_joins_the_fingerprint_only_on_the_land_route(
     assert side(stage, ctx({}, named), upstream) == {}  # type: ignore[arg-type]
     assert side(stage, ctx(on, named), upstream) == {}  # type: ignore[arg-type]
     got = side(stage, ctx(on, {}), upstream)  # type: ignore[arg-type]
-    assert list(got["side_tables"]) == ["landcover.map"]
-    # and without a map (the landcover stage found no source) nothing is added either
+    assert list(got["side_tables"]) == ["landcover.site"]
+    # and without a site record (the landcover stage found no source) nothing is added either
     none = {"landcover": SimpleNamespace(dir=tmp_path, outputs={}, fp="x")}
     assert side(stage, ctx(on, {}), none) == {}  # type: ignore[arg-type]

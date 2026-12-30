@@ -170,7 +170,7 @@ A mix's `low` list gives only the plants and their shares. Two things are set in
 
 ### Fingerprint and records
 
-- The land map is read as an optional output of the landcover stage. Its digest, the version of these rules and a digest of the mixes join the stage's fingerprint only when the land route is taken.
+- The stage reads the landcover stage's site record as an optional output; the record carries the digests of the map and the ecoregions. That record, the version of these rules and a digest of the mixes join the stage's fingerprint only when the land route is taken.
 - Each row's `reconstruction_method` names the land class and the mix, and `style_choices` carries the mix id. `licence_refs` name the land map's sources in place of the mapped land use.
 - QA gains `from_land`: the mix of each class, unknown models, and the area of each zone.
 

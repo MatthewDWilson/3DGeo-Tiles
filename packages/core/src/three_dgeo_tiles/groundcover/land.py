@@ -31,8 +31,10 @@ from three_dgeo_tiles.landcover import mapping as lcm
 
 #: Bump when anything here changes what is placed, so that cached layers are rebuilt.
 LAND_VERSION = "1"
-#: The landcover stage's output that holds the map, and its band of land classes.
-MAP_OUTPUT = "map"
+#: The landcover stage's output that this stage reads: its site record, which carries
+#: the digests of the map and the ecoregions, and the country. The map's band of land
+#: classes.
+SITE_OUTPUT = "site"
 LAND_BAND = "land"
 #: Added by a later part of ADR 0151; until then the land route places nothing.
 MIXES_MODULE = "three_dgeo_tiles.vegetation.mixes"
@@ -210,19 +212,25 @@ def mixes_digest() -> str:
     return h.hexdigest()
 
 
-def mix_lookup(landcover: Any, x: float, y: float) -> Callable[[str], Any]:
+def open_site(landcover: Any) -> Any | None:
+    """The landcover stage's site (its map, ecoregions and country), or None: the stage
+    was off, found no source, or this version has no reader."""
+    reader = _module(READER_MODULE)
+    return None if reader is None else reader.open_site(landcover)
+
+
+def mix_lookup(site: Any, x: float, y: float) -> Callable[[str], Any]:
     """``land class -> plant mix`` for a site, chosen at one point (its centre) in the
-    order ecoregion, country, biome. Low plants have no origin of their own in the map,
-    so the mix for an unknown origin is asked for, which is the native one. The water
-    edge takes the wetland mix. In a version without the mixes every answer is None."""
-    mixes, reader = _module(MIXES_MODULE), _module(READER_MODULE)
-    if mixes is None or reader is None:
-        return lambda land: None
-    site = reader.open_site(landcover)
-    if site is None:
+    order ecoregion, country, biome (the biome's row for the ecoregion's realm). Low
+    plants have no origin of their own yet, so the mix for an unknown origin is asked
+    for, which is the native one. The water edge takes the wetland mix. In a version
+    without the mixes every answer is None."""
+    mixes = _module(MIXES_MODULE)
+    if mixes is None or site is None:
         return lambda land: None
     eco, biome = site.ecoregion_at(np.array([x]), np.array([y]))
     eco_id, biome_id = int(eco[0]) or None, int(biome[0]) or None
+    realm = site.realm_of(eco_id) if eco_id is not None else None
     table = mixes.load()
 
     def pick(land: str) -> Any:
@@ -231,8 +239,9 @@ def mix_lookup(landcover: Any, x: float, y: float) -> Callable[[str], Any]:
             origin="unknown",
             leaf_type="unknown",
             eco_id=eco_id,
-            iso3=site.iso3,
+            country=site.country,
             biome=biome_id,
+            realm=realm,
         )
 
     return pick
