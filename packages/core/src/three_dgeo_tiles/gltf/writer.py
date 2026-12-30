@@ -475,7 +475,10 @@ def build_glb(
         if p.normals is not None:
             if enc.quantize:
                 nb = np.zeros((n, 4), dtype="i1")
-                nb[:, :3] = np.clip(np.rint(np.asarray(p.normals) * 127), -127, 127)
+                # A zero-area triangle has no normal (NaN); write 0 for it explicitly, as the
+                # cast did on x86, so the bytes are defined on every platform.
+                unit = np.nan_to_num(np.asarray(p.normals, dtype=np.float64), nan=0.0)
+                nb[:, :3] = np.clip(np.rint(unit * 127), -127, 127)
                 attrs.NORMAL = accessor(
                     buf.add(nb.tobytes(), target=ARRAY_BUFFER, stride=4, element=4, count=n),
                     BYTE,

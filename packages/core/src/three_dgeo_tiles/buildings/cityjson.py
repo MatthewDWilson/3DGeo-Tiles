@@ -191,9 +191,12 @@ def triangulate_surface(rings: list[FloatArray]) -> tuple[FloatArray, IndexArray
 
 
 def surface_area(rings: list[FloatArray]) -> float:
-    """Area of a planar polygon with holes (Newell vector length)."""
+    """Area of a planar polygon with holes (Newell vector length), taken about the
+    ring's first vertex: at map coordinates (millions of metres) the cross products
+    round to a few cm2, more than the whole of a small roof sliver."""
 
     def ring_area(r: FloatArray) -> float:
+        r = r - r[0]
         nxt = np.roll(r, -1, axis=0)
         return float(np.linalg.norm(np.cross(r, nxt).sum(axis=0)) / 2)
 
