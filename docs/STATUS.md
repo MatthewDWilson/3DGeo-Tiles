@@ -24,7 +24,7 @@ The [v1.0 plan](V1-PLAN.md) describes each item. This table only says how far it
 | V5b Provenance graph and its viewer | `3dgeo-tiles` | Waits for V5a. Its ADR comes first |
 | V6 Contract freeze | `3dgeo-tiles` | Waits for V1 to V5b |
 | V7 and V8 Zenodo: tree library, building styles | `m12`, `styles` | The records wait for V6. The freeze record of the style packs is under way (#330) |
-| V9 Release basics | `docs` | Under way. Done: this page, the guides, the contributor guide and the release checklist. Next: the Zenodo texts |
+| V9 Release basics | `docs` | Under way. Done: this page, the guides, the contributor guide, the release checklist, and drafts of the [Zenodo texts](ZENODO.md) |
 | V10 Web page | to be decided | Waits for V6 |
 
 ## Blocked
@@ -80,7 +80,7 @@ Each agent keeps its own section: what it is doing, what is parked, and what com
 
 ### Documentation (`docs`)
 - **Leads:** V9.
-- **Next:** the Zenodo texts for the software and the example products. The contributor guide gets a section on land cover mappings when builds can use national ones (ADR 0151, steps 5 and 7).
+- **Next:** the Zenodo texts for the software and the example products are drafted, and are filled in after V6. The contributor guide gets a section on land cover mappings when builds can use national ones (ADR 0151, steps 5 and 7).
 
 ## Milestones
 

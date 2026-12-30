@@ -195,14 +195,14 @@ This is developer work. Read [ADR 0039](decisions/0039-region-profiles.md) on re
 Where there is no LiDAR, the pipeline can model the ground and the trees from two global datasets: the Copernicus 30 m surface model (GLO-30) and the Meta/WRI 1 m canopy heights ([ADR 0097](decisions/0097-br-region-and-no-lidar-sites.md)).
 
 **What to expect.** This is much less accurate than LiDAR.
-- **Ground:** checked against LiDAR under forest at the two Amazon test sites, the median error was +3.4 m at one and −2.8 m at the other, with an RMSE of 6.5 m and 7.7 m. A very large building leaves a mound in the ground under it, which can show through its roof: in the example below, the ground rises 9.6 m under a hall of 1.9 ha ([issue 321](https://github.com/MatthewDWilson/3DGeo-Tiles/issues/321)).
+- **Ground:** checked against LiDAR under forest at the two Amazon test sites, the modelled ground was too high at both: the median error was +3.1 m at one and +4.9 m at the other, with an RMSE of 5.4 m and 6.1 m ([ADR 0097](decisions/0097-br-region-and-no-lidar-sites.md)). A very large building leaves a mound in the ground under it, which can show through its roof: in the example below, the ground rises 9.6 m under a hall of 1.9 ha ([issue 321](https://github.com/MatthewDWilson/3DGeo-Tiles/issues/321)).
 - **Trees:** tall forest comes out too low.
 - **Buildings:** a 30 m surface model can't show a building, so none of their heights or roof shapes is measured. They come from the building style pack, or are a standard 6 m block.
 - **Labels:** `height_source` is `procedural` for an estimated building, and `model` for a height measured on the modelled data, such as a tree's. A user of the product can tell them from surveyed heights.
 
 ### A site with no LiDAR
 
-Copy a shipped example: `br-tapajos.yml` for forest, or the modelled sources of `ch-basel-tripoint.yml` for a town.
+Copy a shipped example: `de-emmendingen.yml` for a town, or `br-tapajos.yml` for forest. Both are in `config/sources/profiles/`.
 
 1. **Three modelled sources** in `defaults.yml`, with the adapter `modelled_terrain`. They have the roles `dem`, `dsm` and `lidar`, and the `output` values `dtm`, `dsm` and `points`. Copy the three `model.tap_a03_...` entries. Change `crs` to your region's projection in all three (`sources check` doesn't notice a wrong one), and the two URLs to the tiles that hold your area:
    - `dsm_url`: GLO-30 tiles are named by the latitude and longitude of their south-west corner, for example `Copernicus_DSM_COG_10_S04_00_W055_00_DEM`.
@@ -247,7 +247,7 @@ Copy a shipped example: `br-tapajos.yml` for forest, or the modelled sources of 
    Without `mode: procedural`, many buildings are left out, and the rest get heights that are only noise in the surface model. `br-tapajos.yml` has further settings for closed forest.
 5. **Build with `--style auto`,** in both `acquire` and `build` ([below](#choose-a-style)). Most buildings then get a typical height and roof for their region. With the default style they are all 6 m blocks.
 
-**A worked example.** We tested these steps on the centre of Emmendingen, a small town in Germany: about 0.5 km² with 801 buildings. Both builds passed QA.
+**A worked example.** We tested these steps on the centre of Emmendingen, a small town in Germany: about 0.5 km² with 801 buildings. Both builds passed QA. The files are in the repository: `aois/emmendingen.geojson` and the profile `de-emmendingen.yml`.
 
 | Style | Median building height | Buildings with a pitched roof |
 |---|---|---|
