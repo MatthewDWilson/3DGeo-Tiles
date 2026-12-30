@@ -53,7 +53,12 @@ The 2024 Auckland LiDAR (CC BY 4.0) covers the whole tower, up to its top at 355
 - **What was counted:** points within 21 m of the axis, or 10.5 m below a height of 45 m, where the roofs of neighbouring buildings come close. Points under 15 m were left out for the same reason, so the foot is not checked.
 - **Not an independent check:** the model was measured from these same points. The table shows that the simple shapes fit, not that the LiDAR is right.
 - **Where it is worst:** the plant on the pod's roof and most antennas, which the model leaves out.
+- **Neighbours under the pod:** three small structures beneath the overhang are drawn 191 to 192 m high in our Auckland build, because the LiDAR points above them hit the pod. The picture below hides them along with the tower's block. A build that uses the model has to correct them too, not only replace the tower.
 - **From photographs:** the bands of glass and cladding on the pod. LiDAR from above sees few of them, so the table says little about them. The record gives our estimate of the error.
+
+![Our Auckland build (left) and the same view with the model (right): from the harbour, level with the pod, and from the south](../evidence/building-models/sky-tower.jpg)
+
+*Pictures made with `scripts/evaluate/building_model_shots.py`, in the viewer. Left: today's build. Right: the model in place of the block, with the three small neighbours hidden.*
 
 ## Alternatives considered
 - **A third-party model:** the two that we found are under proprietary terms.
@@ -67,4 +72,4 @@ The 2024 Auckland LiDAR (CC BY 4.0) covers the whole tower, up to its top at 355
 - Each model takes work by hand, so the list stays short. The candidate list gives the order.
 - The LiDAR has to be dense enough on the building. Where it isn't, a model rests on photographs and published dimensions, and its record must say so.
 - A model shows the building on the date of its LiDAR and photographs. Later changes need a new version.
-- **Open:** how a build matches and swaps a model, how it is credited in the product, and coarser versions for distant views. These belong to the step that uses the models.
+- **Open:** how a build matches and swaps a model, what it does with neighbours under an overhang, how it is credited in the product, and coarser versions for distant views. These belong to the step that uses the models.
