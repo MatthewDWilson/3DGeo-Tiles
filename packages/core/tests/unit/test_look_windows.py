@@ -3,13 +3,17 @@
 from __future__ import annotations
 
 import io
+import json
+import shutil
+from pathlib import Path
 from typing import Any
 
 import numpy as np
+import pytest
 from PIL import Image
 
 from three_dgeo_tiles import textures
-from three_dgeo_tiles.buildings import lookwin
+from three_dgeo_tiles.buildings import lookwin, packs
 
 CHURCH: dict[str, Any] = {
     "shape": "lancet", "bay_m": 4.5, "storey_m": 8.0, "width": 0.25, "height": 0.6,
@@ -96,3 +100,21 @@ def test_same_windows_share_a_texture_and_the_drawing_is_repeatable() -> None:
     a = textures.opening(5, width=0.3, height=0.5, sill=0.2, arch=0.1, panes=(2, 3))
     textures.opening.cache_clear()
     assert a == textures.opening(5, width=0.3, height=0.5, sill=0.2, arch=0.1, panes=(2, 3))
+
+
+@pytest.mark.parametrize("shape", ["lancet", "arched"])
+def test_the_library_schemas_take_the_new_shapes(shape: str, tmp_path: Path) -> None:
+    """Every schema that lists window shapes: the landmark looks (through the pack
+    schema's definitions), the packs and the national looks."""
+    library = tmp_path / "library"
+    shutil.copytree(packs.LIBRARY_DIR, library)
+    doc = json.loads((library / "landmarks.json").read_text(encoding="utf-8"))
+    church = next(e for e in doc["looks"] if e["look"]["id"] == "church")
+    church["look"]["windows"]["shape"] = shape
+    (library / "landmarks.json").write_text(json.dumps(doc), encoding="utf-8")
+    looks = packs.load_landmarks(library)
+    assert any(e["look"]["windows"]["shape"] == shape for e in looks)
+    for name in ("pack", "national", "shared"):
+        text = (library / f"{name}.schema.json").read_text(encoding="utf-8")
+        assert f'"{shape}"' in text, name
+    assert shape in lookwin.SHAPES
