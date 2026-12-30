@@ -727,9 +727,8 @@ author falls away, but the copy of the design is just as complete, so checks 3 a
 3. **Two people.** One agent or contributor fills in the row. A `use` decision needs a second
    check by someone who did not fill it in. The first rows for each country go to the owner.
 4. **Licence gate.** Share-alike models are not used at all. Non-commercial models declare their
-   licence terms, so the
-   gate of [ADR 0105](../decisions/0105-licence-gate.md) refuses the build unless the user accepts
-   them.
+   licence terms, so the gate of [ADR 0105](../decisions/0105-licence-gate.md) refuses the build
+   unless the user accepts them.
 5. **Separable content.** Each landmark is its own tile content with its own metadata: source,
    author, licence, attribution text and placement error. The reconstructed building it replaces
    is kept, flagged, so a correction can switch back without a full rebuild.
