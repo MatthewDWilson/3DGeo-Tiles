@@ -1164,6 +1164,32 @@ sources:
       dsm_url: https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_S04_00_W055_00_DEM/Copernicus_DSM_COG_10_S04_00_W055_00_DEM.tif
       chm_url: https://dataforgood-fb-data.s3.amazonaws.com/forests/v1/alsgedi_global_v6_float/chm/210110201.tif
 
+  - id: model.tap_a03_g30_dtm
+    adapter: modelled_terrain
+    role: dem
+    native_res_m: 30.0   # modelled from the 30 m Copernicus DEM (ADR 0097)
+    title: "Modelled terrain (no LiDAR; ADR 0097, 0153): GEDTM30 ground, GLO-30 water and Meta/WRI canopy height, TAP_A03"
+    crs: EPSG:31981
+    vertical_crs: EPSG:3855
+    licence: "Copernicus WorldDEM-30 licence (free; distribution and modification allowed, Art. 4) and CC-BY-4.0"
+    attribution: >-
+      produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence
+      and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA;
+      all rights reserved. The organisations in charge of the Copernicus programme by
+      law or by delegation do not incur any liability for any use of the Copernicus
+      WorldDEM-30. Also modelled from: Meta and World Resources Institute global canopy
+      height, 1 m (Tolan et al. 2024, Remote Sensing of Environment 300, 113888), CC BY 4.0.
+      Ground from GEDTM30: Ho, Y. and Hengl, T. (2026). Global Ensemble Digital Terrain
+      Model 30m (GEDTM30), v1.3.1. Zenodo, https://doi.org/10.5281/zenodo.25388087 (all
+      versions: https://doi.org/10.5281/zenodo.14900180). The 30 m heights used are
+      v1.2. CC BY 4.0.
+    params:
+      output: dtm
+      dsm_url: https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_S04_00_W055_00_DEM/Copernicus_DSM_COG_10_S04_00_W055_00_DEM.tif
+      chm_url: https://dataforgood-fb-data.s3.amazonaws.com/forests/v1/alsgedi_global_v6_float/chm/210110201.tif
+      ground_url: https://s3.opengeohub.org/global/dtm/v1.2/gedtm_rf_m_30m_s_20060101_20151231_go_epsg.4326.3855_v1.2.tif
+      ground_expect: {dtype: float32, nodata: 3.4028234663852886e+38, scale: 0.1}
+
   - id: model.tap_a03_dsm
     adapter: modelled_terrain
     role: dsm
@@ -1183,6 +1209,31 @@ sources:
       dsm_url: https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_S04_00_W055_00_DEM/Copernicus_DSM_COG_10_S04_00_W055_00_DEM.tif
       chm_url: https://dataforgood-fb-data.s3.amazonaws.com/forests/v1/alsgedi_global_v6_float/chm/210110201.tif
 
+  - id: model.tap_a03_g30_dsm
+    adapter: modelled_terrain
+    role: dsm
+    title: "Modelled surface (no LiDAR; ADR 0097, 0153): GEDTM30 ground, GLO-30 water and Meta/WRI canopy height, TAP_A03"
+    crs: EPSG:31981
+    vertical_crs: EPSG:3855
+    licence: "Copernicus WorldDEM-30 licence (free; distribution and modification allowed, Art. 4) and CC-BY-4.0"
+    attribution: >-
+      produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence
+      and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA;
+      all rights reserved. The organisations in charge of the Copernicus programme by
+      law or by delegation do not incur any liability for any use of the Copernicus
+      WorldDEM-30. Also modelled from: Meta and World Resources Institute global canopy
+      height, 1 m (Tolan et al. 2024, Remote Sensing of Environment 300, 113888), CC BY 4.0.
+      Ground from GEDTM30: Ho, Y. and Hengl, T. (2026). Global Ensemble Digital Terrain
+      Model 30m (GEDTM30), v1.3.1. Zenodo, https://doi.org/10.5281/zenodo.25388087 (all
+      versions: https://doi.org/10.5281/zenodo.14900180). The 30 m heights used are
+      v1.2. CC BY 4.0.
+    params:
+      output: dsm
+      dsm_url: https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_S04_00_W055_00_DEM/Copernicus_DSM_COG_10_S04_00_W055_00_DEM.tif
+      chm_url: https://dataforgood-fb-data.s3.amazonaws.com/forests/v1/alsgedi_global_v6_float/chm/210110201.tif
+      ground_url: https://s3.opengeohub.org/global/dtm/v1.2/gedtm_rf_m_30m_s_20060101_20151231_go_epsg.4326.3855_v1.2.tif
+      ground_expect: {dtype: float32, nodata: 3.4028234663852886e+38, scale: 0.1}
+
   - id: model.tap_a03_points
     adapter: modelled_terrain
     role: lidar
@@ -1201,6 +1252,31 @@ sources:
       output: points
       dsm_url: https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_S04_00_W055_00_DEM/Copernicus_DSM_COG_10_S04_00_W055_00_DEM.tif
       chm_url: https://dataforgood-fb-data.s3.amazonaws.com/forests/v1/alsgedi_global_v6_float/chm/210110201.tif
+
+  - id: model.tap_a03_g30_points
+    adapter: modelled_terrain
+    role: lidar
+    title: "Modelled classified point cloud (no LiDAR; ADR 0097, 0153): GEDTM30 ground, GLO-30 water and Meta/WRI canopy height, TAP_A03"
+    crs: EPSG:31981
+    vertical_crs: EPSG:3855
+    licence: "Copernicus WorldDEM-30 licence (free; distribution and modification allowed, Art. 4) and CC-BY-4.0"
+    attribution: >-
+      produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence
+      and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA;
+      all rights reserved. The organisations in charge of the Copernicus programme by
+      law or by delegation do not incur any liability for any use of the Copernicus
+      WorldDEM-30. Also modelled from: Meta and World Resources Institute global canopy
+      height, 1 m (Tolan et al. 2024, Remote Sensing of Environment 300, 113888), CC BY 4.0.
+      Ground from GEDTM30: Ho, Y. and Hengl, T. (2026). Global Ensemble Digital Terrain
+      Model 30m (GEDTM30), v1.3.1. Zenodo, https://doi.org/10.5281/zenodo.25388087 (all
+      versions: https://doi.org/10.5281/zenodo.14900180). The 30 m heights used are
+      v1.2. CC BY 4.0.
+    params:
+      output: points
+      dsm_url: https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_S04_00_W055_00_DEM/Copernicus_DSM_COG_10_S04_00_W055_00_DEM.tif
+      chm_url: https://dataforgood-fb-data.s3.amazonaws.com/forests/v1/alsgedi_global_v6_float/chm/210110201.tif
+      ground_url: https://s3.opengeohub.org/global/dtm/v1.2/gedtm_rf_m_30m_s_20060101_20151231_go_epsg.4326.3855_v1.2.tif
+      ground_expect: {dtype: float32, nodata: 3.4028234663852886e+38, scale: 0.1}
 
   - id: copernicus.sentinel2_tci_21mys_20240714
     adapter: url_cog
@@ -1248,6 +1324,32 @@ sources:
       dsm_url: https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_S03_00_W066_00_DEM/Copernicus_DSM_COG_10_S03_00_W066_00_DEM.tif
       chm_url: https://dataforgood-fb-data.s3.amazonaws.com/forests/v1/alsgedi_global_v6_float/chm/210100033.tif
 
+  - id: model.mam_eba1012_g30_dtm
+    adapter: modelled_terrain
+    role: dem
+    native_res_m: 30.0   # modelled from the 30 m Copernicus DEM (ADR 0097)
+    title: "Modelled terrain (no LiDAR; ADR 0097, 0153): GEDTM30 ground, GLO-30 water and Meta/WRI canopy height, Mamirauá EBA 1012"
+    crs: EPSG:31980
+    vertical_crs: EPSG:3855
+    licence: "Copernicus WorldDEM-30 licence (free; distribution and modification allowed, Art. 4) and CC-BY-4.0"
+    attribution: >-
+      produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence
+      and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA;
+      all rights reserved. The organisations in charge of the Copernicus programme by
+      law or by delegation do not incur any liability for any use of the Copernicus
+      WorldDEM-30. Also modelled from: Meta and World Resources Institute global canopy
+      height, 1 m (Tolan et al. 2024, Remote Sensing of Environment 300, 113888), CC BY 4.0.
+      Ground from GEDTM30: Ho, Y. and Hengl, T. (2026). Global Ensemble Digital Terrain
+      Model 30m (GEDTM30), v1.3.1. Zenodo, https://doi.org/10.5281/zenodo.25388087 (all
+      versions: https://doi.org/10.5281/zenodo.14900180). The 30 m heights used are
+      v1.2. CC BY 4.0.
+    params:
+      output: dtm
+      dsm_url: https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_S03_00_W066_00_DEM/Copernicus_DSM_COG_10_S03_00_W066_00_DEM.tif
+      chm_url: https://dataforgood-fb-data.s3.amazonaws.com/forests/v1/alsgedi_global_v6_float/chm/210100033.tif
+      ground_url: https://s3.opengeohub.org/global/dtm/v1.2/gedtm_rf_m_30m_s_20060101_20151231_go_epsg.4326.3855_v1.2.tif
+      ground_expect: {dtype: float32, nodata: 3.4028234663852886e+38, scale: 0.1}
+
   - id: model.mam_eba1012_dsm
     adapter: modelled_terrain
     role: dsm
@@ -1267,6 +1369,31 @@ sources:
       dsm_url: https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_S03_00_W066_00_DEM/Copernicus_DSM_COG_10_S03_00_W066_00_DEM.tif
       chm_url: https://dataforgood-fb-data.s3.amazonaws.com/forests/v1/alsgedi_global_v6_float/chm/210100033.tif
 
+  - id: model.mam_eba1012_g30_dsm
+    adapter: modelled_terrain
+    role: dsm
+    title: "Modelled surface (no LiDAR; ADR 0097, 0153): GEDTM30 ground, GLO-30 water and Meta/WRI canopy height, Mamirauá EBA 1012"
+    crs: EPSG:31980
+    vertical_crs: EPSG:3855
+    licence: "Copernicus WorldDEM-30 licence (free; distribution and modification allowed, Art. 4) and CC-BY-4.0"
+    attribution: >-
+      produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence
+      and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA;
+      all rights reserved. The organisations in charge of the Copernicus programme by
+      law or by delegation do not incur any liability for any use of the Copernicus
+      WorldDEM-30. Also modelled from: Meta and World Resources Institute global canopy
+      height, 1 m (Tolan et al. 2024, Remote Sensing of Environment 300, 113888), CC BY 4.0.
+      Ground from GEDTM30: Ho, Y. and Hengl, T. (2026). Global Ensemble Digital Terrain
+      Model 30m (GEDTM30), v1.3.1. Zenodo, https://doi.org/10.5281/zenodo.25388087 (all
+      versions: https://doi.org/10.5281/zenodo.14900180). The 30 m heights used are
+      v1.2. CC BY 4.0.
+    params:
+      output: dsm
+      dsm_url: https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_S03_00_W066_00_DEM/Copernicus_DSM_COG_10_S03_00_W066_00_DEM.tif
+      chm_url: https://dataforgood-fb-data.s3.amazonaws.com/forests/v1/alsgedi_global_v6_float/chm/210100033.tif
+      ground_url: https://s3.opengeohub.org/global/dtm/v1.2/gedtm_rf_m_30m_s_20060101_20151231_go_epsg.4326.3855_v1.2.tif
+      ground_expect: {dtype: float32, nodata: 3.4028234663852886e+38, scale: 0.1}
+
   - id: model.mam_eba1012_points
     adapter: modelled_terrain
     role: lidar
@@ -1285,6 +1412,31 @@ sources:
       output: points
       dsm_url: https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_S03_00_W066_00_DEM/Copernicus_DSM_COG_10_S03_00_W066_00_DEM.tif
       chm_url: https://dataforgood-fb-data.s3.amazonaws.com/forests/v1/alsgedi_global_v6_float/chm/210100033.tif
+
+  - id: model.mam_eba1012_g30_points
+    adapter: modelled_terrain
+    role: lidar
+    title: "Modelled classified point cloud (no LiDAR; ADR 0097, 0153): GEDTM30 ground, GLO-30 water and Meta/WRI canopy height, Mamirauá EBA 1012"
+    crs: EPSG:31980
+    vertical_crs: EPSG:3855
+    licence: "Copernicus WorldDEM-30 licence (free; distribution and modification allowed, Art. 4) and CC-BY-4.0"
+    attribution: >-
+      produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence
+      and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA;
+      all rights reserved. The organisations in charge of the Copernicus programme by
+      law or by delegation do not incur any liability for any use of the Copernicus
+      WorldDEM-30. Also modelled from: Meta and World Resources Institute global canopy
+      height, 1 m (Tolan et al. 2024, Remote Sensing of Environment 300, 113888), CC BY 4.0.
+      Ground from GEDTM30: Ho, Y. and Hengl, T. (2026). Global Ensemble Digital Terrain
+      Model 30m (GEDTM30), v1.3.1. Zenodo, https://doi.org/10.5281/zenodo.25388087 (all
+      versions: https://doi.org/10.5281/zenodo.14900180). The 30 m heights used are
+      v1.2. CC BY 4.0.
+    params:
+      output: points
+      dsm_url: https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_S03_00_W066_00_DEM/Copernicus_DSM_COG_10_S03_00_W066_00_DEM.tif
+      chm_url: https://dataforgood-fb-data.s3.amazonaws.com/forests/v1/alsgedi_global_v6_float/chm/210100033.tif
+      ground_url: https://s3.opengeohub.org/global/dtm/v1.2/gedtm_rf_m_30m_s_20060101_20151231_go_epsg.4326.3855_v1.2.tif
+      ground_expect: {dtype: float32, nodata: 3.4028234663852886e+38, scale: 0.1}
 
   - id: copernicus.sentinel2_tci_20mkb_20240818
     adapter: url_cog
@@ -1425,6 +1577,32 @@ sources:
       dsm_url: https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N48_00_E007_00_DEM/Copernicus_DSM_COG_10_N48_00_E007_00_DEM.tif
       chm_url: https://dataforgood-fb-data.s3.amazonaws.com/forests/v1/alsgedi_global_v6_float/chm/120221013.tif
 
+  - id: model.emmendingen_g30_dtm
+    adapter: modelled_terrain
+    role: dem
+    native_res_m: 30.0   # modelled from the 30 m Copernicus DEM (ADR 0097)
+    title: "Modelled terrain (no LiDAR; ADR 0097, 0153): GEDTM30 ground, GLO-30 water and Meta/WRI canopy height, Emmendingen"
+    crs: EPSG:32632
+    vertical_crs: EPSG:3855
+    licence: "Copernicus WorldDEM-30 licence (free; distribution and modification allowed, Art. 4) and CC-BY-4.0"
+    attribution: >-
+      produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence
+      and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA;
+      all rights reserved. The organisations in charge of the Copernicus programme by
+      law or by delegation do not incur any liability for any use of the Copernicus
+      WorldDEM-30. Also modelled from: Meta and World Resources Institute global canopy
+      height, 1 m (Tolan et al. 2024, Remote Sensing of Environment 300, 113888), CC BY 4.0.
+      Ground from GEDTM30: Ho, Y. and Hengl, T. (2026). Global Ensemble Digital Terrain
+      Model 30m (GEDTM30), v1.3.1. Zenodo, https://doi.org/10.5281/zenodo.25388087 (all
+      versions: https://doi.org/10.5281/zenodo.14900180). The 30 m heights used are
+      v1.2. CC BY 4.0.
+    params:
+      output: dtm
+      dsm_url: https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N48_00_E007_00_DEM/Copernicus_DSM_COG_10_N48_00_E007_00_DEM.tif
+      chm_url: https://dataforgood-fb-data.s3.amazonaws.com/forests/v1/alsgedi_global_v6_float/chm/120221013.tif
+      ground_url: https://s3.opengeohub.org/global/dtm/v1.2/gedtm_rf_m_30m_s_20060101_20151231_go_epsg.4326.3855_v1.2.tif
+      ground_expect: {dtype: float32, nodata: 3.4028234663852886e+38, scale: 0.1}
+
   - id: model.emmendingen_dsm
     adapter: modelled_terrain
     role: dsm
@@ -1444,6 +1622,31 @@ sources:
       dsm_url: https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N48_00_E007_00_DEM/Copernicus_DSM_COG_10_N48_00_E007_00_DEM.tif
       chm_url: https://dataforgood-fb-data.s3.amazonaws.com/forests/v1/alsgedi_global_v6_float/chm/120221013.tif
 
+  - id: model.emmendingen_g30_dsm
+    adapter: modelled_terrain
+    role: dsm
+    title: "Modelled surface (no LiDAR; ADR 0097, 0153): GEDTM30 ground, GLO-30 water and Meta/WRI canopy height, Emmendingen"
+    crs: EPSG:32632
+    vertical_crs: EPSG:3855
+    licence: "Copernicus WorldDEM-30 licence (free; distribution and modification allowed, Art. 4) and CC-BY-4.0"
+    attribution: >-
+      produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence
+      and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA;
+      all rights reserved. The organisations in charge of the Copernicus programme by
+      law or by delegation do not incur any liability for any use of the Copernicus
+      WorldDEM-30. Also modelled from: Meta and World Resources Institute global canopy
+      height, 1 m (Tolan et al. 2024, Remote Sensing of Environment 300, 113888), CC BY 4.0.
+      Ground from GEDTM30: Ho, Y. and Hengl, T. (2026). Global Ensemble Digital Terrain
+      Model 30m (GEDTM30), v1.3.1. Zenodo, https://doi.org/10.5281/zenodo.25388087 (all
+      versions: https://doi.org/10.5281/zenodo.14900180). The 30 m heights used are
+      v1.2. CC BY 4.0.
+    params:
+      output: dsm
+      dsm_url: https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N48_00_E007_00_DEM/Copernicus_DSM_COG_10_N48_00_E007_00_DEM.tif
+      chm_url: https://dataforgood-fb-data.s3.amazonaws.com/forests/v1/alsgedi_global_v6_float/chm/120221013.tif
+      ground_url: https://s3.opengeohub.org/global/dtm/v1.2/gedtm_rf_m_30m_s_20060101_20151231_go_epsg.4326.3855_v1.2.tif
+      ground_expect: {dtype: float32, nodata: 3.4028234663852886e+38, scale: 0.1}
+
   - id: model.emmendingen_points
     adapter: modelled_terrain
     role: lidar
@@ -1462,6 +1665,31 @@ sources:
       output: points
       dsm_url: https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N48_00_E007_00_DEM/Copernicus_DSM_COG_10_N48_00_E007_00_DEM.tif
       chm_url: https://dataforgood-fb-data.s3.amazonaws.com/forests/v1/alsgedi_global_v6_float/chm/120221013.tif
+
+  - id: model.emmendingen_g30_points
+    adapter: modelled_terrain
+    role: lidar
+    title: "Modelled classified point cloud (no LiDAR; ADR 0097, 0153): GEDTM30 ground, GLO-30 water and Meta/WRI canopy height, Emmendingen"
+    crs: EPSG:32632
+    vertical_crs: EPSG:3855
+    licence: "Copernicus WorldDEM-30 licence (free; distribution and modification allowed, Art. 4) and CC-BY-4.0"
+    attribution: >-
+      produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence
+      and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA;
+      all rights reserved. The organisations in charge of the Copernicus programme by
+      law or by delegation do not incur any liability for any use of the Copernicus
+      WorldDEM-30. Also modelled from: Meta and World Resources Institute global canopy
+      height, 1 m (Tolan et al. 2024, Remote Sensing of Environment 300, 113888), CC BY 4.0.
+      Ground from GEDTM30: Ho, Y. and Hengl, T. (2026). Global Ensemble Digital Terrain
+      Model 30m (GEDTM30), v1.3.1. Zenodo, https://doi.org/10.5281/zenodo.25388087 (all
+      versions: https://doi.org/10.5281/zenodo.14900180). The 30 m heights used are
+      v1.2. CC BY 4.0.
+    params:
+      output: points
+      dsm_url: https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N48_00_E007_00_DEM/Copernicus_DSM_COG_10_N48_00_E007_00_DEM.tif
+      chm_url: https://dataforgood-fb-data.s3.amazonaws.com/forests/v1/alsgedi_global_v6_float/chm/120221013.tif
+      ground_url: https://s3.opengeohub.org/global/dtm/v1.2/gedtm_rf_m_30m_s_20060101_20151231_go_epsg.4326.3855_v1.2.tif
+      ground_expect: {dtype: float32, nodata: 3.4028234663852886e+38, scale: 0.1}
 
   - id: copernicus.sentinel2_tci_32umu_20250811
     adapter: url_cog

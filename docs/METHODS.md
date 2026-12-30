@@ -3017,6 +3017,12 @@ Under forest (LiDAR canopy of at least 10 m), 1 m cells, median / RMSE in metres
 - **GEDTM30 in the open** (canopy under 2 m): +0.26 / 3.43 m at Tapajós and +2.31 / 4.19 m at Mamirauá.
 - **GEDTM30's version and scale:** its v1.3.1 record links to v1.2 for the 30 m files, so v1.2 is scored. The files carry a scale tag of 0.1, but their values are already metres; the scores use a scale of 1.
 - **GEDTM30's uncertainty layer** does not predict its error at these sites: over 30 m blocks, the rank correlation with the absolute error is 0.19 at Tapajós and −0.20 at Mamirauá.
+- **GEDTM30 as the ground of sites without LiDAR (ADR 0153 §2, 31 December 2026).** New builds of Tapajós, Mamirauá and Emmendingen take their terrain from GEDTM30 v1.2, and build the modelled surface (terrain plus canopy height) and point cloud on it. GLO-30 still finds the flattened water, whose bed is 1 m below its water height. A site whose profile names no ground source takes GEDTM30 too. Products built from older locks keep the corrected model. Each GEDTM30 product's QA report states the expected error by land class, from `terrain/expected_error.yml`:
+
+  | GEDTM30, 30 m blocks | Median (m) | RMSE (m) | Sites |
+  |---|---|---|---|
+  | Open ground (canopy under 2 m) | −5.0 to +2.1 | 1.2 to 4.4 | 13 |
+  | Closed forest (cover over 80%, canopy over 3 m) | −5.1 to +13.4 | 3.8 to 16.3 | 10 |
 - **Check of the reference:** the report gives the spread of the LiDAR ground within 30 m blocks. At Mamirauá the file's own ground class holds canopy, so the ground is filtered from the last returns (`--filter-ground`).
 - **Height datum at Mamirauá:** the LiDAR file states none. The scores assume that its heights are 2.26 m too high (ellipsoidal). Without that, every median error there is 2.26 m lower.
 - **Code:** `scripts/evaluate/score_terrain.py`; tests in `packages/core/tests/unit/test_score_terrain.py`.

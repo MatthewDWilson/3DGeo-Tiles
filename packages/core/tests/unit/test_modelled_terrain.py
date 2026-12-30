@@ -253,3 +253,103 @@ def test_water_cells_get_water_returns_at_the_surface(br: None, tmp_path: Path) 
     assert int(w.sum()) == 60 * 20  # every 2 m over the river
     assert np.allclose(a["Z"][w], 95.0) and a["X"][w].max() < window[0] + 40.0
     assert int((a["Classification"] == 2).sum()) == 60 * 60  # the bed stays ground
+
+
+GROUND = "https://b.example.org/gedtm30.tif"
+
+
+def test_ground_terrain_takes_the_ground_model_with_water_at_its_bed() -> None:
+    """ADR 0153 §2: with a ground model the terrain is its window, not the surface minus
+    canopy; flattened water keeps its nominal bed below the surface model's water."""
+    ground, _chm, dsm = _scene(60)
+    water = np.zeros_like(dsm, dtype=bool)
+    water[:10, :10] = True
+    got = mt.ground_terrain(ground - 7.0, dsm, {"water_bed_m": 1.0}, water)
+    assert np.allclose(got[20:, 20:], ground[20:, 20:] - 7.0)
+    assert np.allclose(got[:10, :10], dsm[:10, :10] - 1.0)
+    assert np.array_equal(mt.ground_terrain(ground, dsm, {}), ground)
+
+
+@respx.mock
+def test_resolve_and_acquire_with_a_ground_model(
+    br: None, tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """The ground model enters the lock's inputs and its expected tags; the terrain and
+    surface are built on it; a descriptor without one resolves as before."""
+    import rasterio
+    from rasterio.transform import from_origin
+
+    for url in (DSM, CHM, GROUND):
+        respx.head(url).mock(
+            return_value=httpx.Response(200, headers={"content-length": "10", "etag": '"e"'})
+        )
+    src = {}
+    for name, value in (("dsm", 130.0), ("chm", 20.0), ("ground", 104.0)):
+        path = tmp_path / f"{name}.tif"
+        with rasterio.open(
+            path, "w", driver="GTiff", width=300, height=300, count=1, dtype="float32",
+            crs="EPSG:4326", transform=from_origin(-54.97, -3.10, 0.0001, 0.0001),
+        ) as dst:  # fmt: skip
+            a = np.full((1, 300, 300), value, dtype="float32")
+            if name == "dsm":
+                a += np.random.default_rng(0).uniform(-0.004, 0.004, a.shape).astype("float32")
+            dst.write(a)
+        src[name] = path
+
+    def local(url: str, bounds: object, dest: Path) -> None:
+        from three_dgeo_tiles.sources.zenodo_cog import extract_window
+
+        name = {DSM: "dsm", CHM: "chm", GROUND: "ground"}[url]
+        extract_window(str(src[name]), bounds, dest)  # type: ignore[arg-type]
+
+    checked: list[str] = []
+    monkeypatch.setattr(mt, "extract_window", local)
+    monkeypatch.setattr(
+        "three_dgeo_tiles.sources.url_cog.check_file", lambda u, e, s: checked.append(u)
+    )
+    ctx = Context(
+        load_aoi(ROOT / "aois" / "tapajos-tap-a03.geojson", "tapajos-tap-a03"),
+        50.0, tmp_path / "cache" / "sources", HttpClient(wait_multiplier=0.0),
+        now=lambda: "2026-01-01T00:00:00Z",
+    )  # fmt: skip
+    expect = {"dtype": "float32", "nodata": 3.4028234663852886e38, "scale": 0.1}
+    out = {}
+    for output in ("dtm", "dsm"):
+        desc = SourceDescriptor(
+            id=f"model.{output}", adapter="modelled_terrain", role="dem" if output == "dtm"
+            else "dsm", title="t", licence="t", attribution="t",
+            params={"output": output, "dsm_url": DSM, "chm_url": CHM, "ground_url": GROUND,
+                    "ground_expect": expect},
+        )  # fmt: skip
+        prof = Profile(id="t", aoi_id="tapajos-tap-a03", region="br-utm21", halo_m=50,
+                       sources=[desc.id])  # fmt: skip
+        lock = resolve_sources(prof, [desc], ctx).lock
+        v = lock.entry(desc.id).version
+        assert v["inputs"]["ground_url"]["url"] == GROUND and v["ground_expect"] == expect
+        (a,) = acquire_sources(lock, {desc.id: desc}, ctx).entry(desc.id).assets
+        with rasterio.open(ctx.cache_root / str(a.path)) as r:
+            d = r.read(1)
+        out[output] = float(np.median(d[d > -9999]))
+    assert out == pytest.approx({"dtm": 104.0, "dsm": 124.0}, abs=0.01)  # ground, + canopy
+    assert checked == [GROUND, GROUND]  # for each output, before its window is read
+    plain = SourceDescriptor(
+        id="model.old", adapter="modelled_terrain", role="dem", title="t", licence="t",
+        attribution="t", params={"output": "dtm", "dsm_url": DSM, "chm_url": CHM},
+    )  # fmt: skip
+    prof = Profile(id="t", aoi_id="tapajos-tap-a03", region="br-utm21", halo_m=50,
+                   sources=[plain.id])  # fmt: skip
+    v = resolve_sources(prof, [plain], ctx).lock.entry(plain.id).version
+    assert "ground_url" not in v["inputs"] and "ground_expect" not in v
+
+
+def test_a_ground_model_far_from_the_surface_stops() -> None:
+    """ADR 0153 §1 at the modelled sites: GEDTM30 with its scale tag applied by mistake
+    (a tenth of the heights) is caught against GLO-30 before the surface is built on it."""
+    from three_dgeo_tiles.sources.base import CoverageError
+
+    surface = np.full((50, 50), 130.0, dtype=np.float32)
+    mt.check_ground(surface - 12.0, surface, "s")  # under forest: well inside the limits
+    with pytest.raises(CoverageError, match="wrong unit"):
+        mt.check_ground(surface * 0.1, surface, "s")  # about 117 m low
+    with pytest.raises(CoverageError, match="wrong unit"):
+        mt.check_ground(surface * 10.0, surface, "s")
