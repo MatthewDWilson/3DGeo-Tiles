@@ -533,17 +533,40 @@ def party_edges(fit: tpl_mod.RectFit, others: BaseGeometry | None) -> tuple[bool
     return tuple(out)
 
 
+#: How a building's recorded look is found again for drawing (:func:`_look_of`).
+#: 2: landmark looks, the pack's own and the library's generic ones, are found too.
+LOOK_OF_VERSION = "2"
+
+
 def _look_of(style: Style, sc: Mapping[str, Any]) -> Mapping[str, Any] | None:
-    """The pack look recorded in ``sc`` (by id), with its shared look filled in."""
+    """The look recorded in ``sc``, with its shared look filled in: a landmark look
+    (ADR 0133, 0136) by its source and index, else a class look of the pack by id."""
     look_id = sc.get("look")
     if style.pack_id is None or look_id is None:
         return None
     pack = building_pack(style.pack_id, style.pack_sha256)
+    if sc.get("look_by") == "landmark":
+        key = {"pack": "landmark_looks", "generic": "generic_landmarks"}.get(
+            str(sc.get("landmark_source"))
+        )
+        entries = list(pack.get(key) or ()) if key else []
+        i = int(sc.get("landmark_index", -1))
+        if 0 <= i < len(entries) and entries[i]["look"].get("id") == look_id:
+            return dict(entries[i]["look"])
+        return None
     for group in (pack.get("looks") or {}).values():
         for lk in group:
             if lk.get("id") == look_id:
                 return dict(lk)
     return None
+
+
+def look_windows(style: Style, sc: Mapping[str, Any]) -> Mapping[str, Any] | None:
+    """The ``windows`` block of the look recorded in ``sc`` (class or landmark look),
+    for the facade code to draw that look's own windows; None without one."""
+    look = _look_of(style, sc)
+    w = (look or {}).get("windows")
+    return dict(w) if w else None
 
 
 def look_eaves_m(style: Style, sc: Mapping[str, Any]) -> float:
@@ -2484,6 +2507,7 @@ class BuildingsStage:
                 "trim_default": looks_colour.TRIM_DEFAULT,
             }
             extra["gable"] = walls_mod.GABLE_VERSION  # ADR 0146: gable ends, with a pack
+            extra["look_of"] = LOOK_OF_VERSION  # landmark looks found for drawing too
             if style.pack_has_porch:  # ADR 0143: only where a look of the pack has one
                 extra["porch"] = {
                     "version": porch_mod.PORCH_VERSION,
