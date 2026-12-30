@@ -138,3 +138,50 @@ Three sites, each with the species the M12 agent listed for it (harakeke and toe
 - **Still visible:** from 8 m the low tussocks read as dots more than as plants.
 - **Not shown:** seasonal heads (these products are not seasonal), dunes (none at these sites), and the photo cards (these builds use the generated cards).
 - **Found by the first views:** the library's tufts drew upside down. That was a fault in the models' texture coordinates, fixed in 0.194.0.
+
+## Amendment, 30 December 2026: plants chosen by the land map (ADR 0151, step 6)
+
+- **Status:** proposed. Part 1 (this text) is the stage's side, before the plant mixes exist. It changes no product: with `vegetation.species_from_land` off, the stage's fingerprint is the same as before.
+
+### What changes
+
+The stage gains a second way to choose its plants, as ADR 0151 section 5 sets out:
+
+- **A style that names its plants still wins** (`groundcover.tufts.by_land`). Nothing changes for it, with the switch on or off.
+- **Otherwise, with `vegetation.species_from_land` on,** the stage plants by the land map. It needs no `groundcover` section in the style. A section without `by_land` still sets the budgets and clearances.
+- **Where:** the land map's scrub, grassland, wetland and bare cells, and forest as an understorey. Built land, cropland, orchard, mangrove, water and unknown cells are not planted. The water edge stays a zone of its own and comes first, as before.
+- **What:** the `low` list of the plant mix for each land class. The mix is picked once for the site, at its centre: ecoregion, then country, then biome. The water edge takes the wetland mix.
+- **Everything else holds:** the clearances, repeatable placement, the budgets and the two tile levels.
+
+### Choices made here
+
+A mix's `low` list gives only the plants and their shares. Two things are set in the stage (`groundcover/land.py`), and are estimates:
+
+| Land class | Share of lattice cells planted |
+|---|---|
+| grassland | 0.7 |
+| wetland | 0.7 |
+| scrub | 0.6 |
+| forest (understorey) | 0.2 |
+| bare (dunes, sand) | 0.15 |
+
+- **Arrangement by the model's size:** a tall model stands in loose groups 2.5 m apart; any other in drifts 0.8 m apart. These are the values of the Kaiapoi evidence style.
+- **A plant the stage has no model for** is left out and named in QA (`from_land.unknown_models`). Its share is not planted, but the others are scaled to the class's cover.
+
+### Fingerprint and records
+
+- The land map is read as an optional output of the landcover stage. Its digest, the version of these rules and a digest of the mixes join the stage's fingerprint only when the land route is taken.
+- Each row's `reconstruction_method` names the land class and the mix, and `style_choices` carries the mix id. `licence_refs` name the land map's sources in place of the mapped land use.
+- QA gains `from_land`: the mix of each class, unknown models, and the area of each zone.
+
+### Checks so far
+
+- Kaiapoi with the evidence ground cover style and the switch off, built from this branch and from its base on main: the ground cover stage has the same fingerprint (the base build took the branch's cached layer). The bytes were not compared separately.
+- Unit tests cover the rules: the shares, the zones from a map, the AOI and the clearances, and the stage's fingerprint inputs with the switch off.
+
+### Not done yet
+
+- **No plants are placed by this route yet.** The mixes and the map reader come in a later part of ADR 0151; until then the route finds no mix and writes no layer.
+- No build or picture with the switch on.
+- Shrubs (kānuka, mānuka) are not tuft models: they come with the shrub placement of #310, by the same rule.
+- One mix for a site: a site that spans two ecoregions takes its centre's.
