@@ -42,6 +42,8 @@ class Points:
     names: list[str]
     #: per source id: points read, and points with no name
     read: dict[str, dict[str, int]] = field(default_factory=dict)
+    #: per point: the source id it came from, for the tree's licence_refs
+    sources: list[str] = field(default_factory=list)
 
     def __len__(self) -> int:
         return len(self.ids)
@@ -124,7 +126,7 @@ def load(entries: Sequence[Any], files: Any, to_crs: Any) -> Points:
     from pyproj import Transformer
 
     to_xy = Transformer.from_crs("OGC:CRS84", to_crs, always_xy=True)
-    rows: list[tuple[str, float, float, str]] = []
+    rows: list[tuple[str, float, float, str, str]] = []
     read: dict[str, dict[str, int]] = {}
     for e in sorted(entries, key=lambda e: e.source_id):
         got: list[tuple[str, float, float, str]] = []
@@ -137,7 +139,7 @@ def load(entries: Sequence[Any], files: Any, to_crs: Any) -> Points:
                 got += read_file(path, e.source_id, to_crs)
         named = [r for r in got if r[3]]
         read[e.source_id] = {"points": len(got), "no_name": len(got) - len(named)}
-        rows += named
+        rows += [(*r, e.source_id) for r in named]
     rows.sort()
     return Points(
         x=np.array([r[1] for r in rows], dtype=float),
@@ -145,4 +147,5 @@ def load(entries: Sequence[Any], files: Any, to_crs: Any) -> Points:
         ids=[r[0] for r in rows],
         names=[r[3] for r in rows],
         read=read,
+        sources=[r[4] for r in rows],
     )

@@ -22,7 +22,7 @@
 
 from __future__ import annotations
 
-from collections.abc import Mapping
+from collections.abc import Mapping, Sequence
 from typing import Any
 
 import numpy as np
@@ -72,8 +72,9 @@ def settings(ctx: BuildContext) -> dict[str, Any]:
 
 class LandcoverStage:
     name = "landcover"
-    #: 1: WorldCover and the forest type (ADR 0151, PR 1); 2: ecoregions; 3: the site record
-    algorithm_version = "3"
+    #: 1: WorldCover and the forest type (ADR 0151, PR 1); 2: ecoregions; 3: the site record;
+    #: 4: which source gave each cell's properties, and the site's source ids (§9)
+    algorithm_version = "4"
     upstream: tuple[str, ...] = ("prepare",)
     lock_roles: tuple[str, ...] = (*(r for r, _ in GRID_ROLES), "ecoregion")
     config_key = "landcover"
@@ -128,11 +129,14 @@ class LandcoverStage:
             qa["note"] = "no land cover source with a mapping: every tree falls back"
             write_json(ws.path / "landcover_qa.json", qa)
             log.warning("landcover: no source", skipped=len(skipped))
-            return {"qa": "landcover_qa.json", "cells": 0, **out_eco, **_site(ws, out_eco)}
+            return {
+                "qa": "landcover_qa.json", "cells": 0, **out_eco,
+                **_site(ws, out_eco, sources=[], eco_source=_eco_source(ctx)),
+            }  # fmt: skip
         lm = landmap.build(layers)
         height, width = lm.grids["land"].shape
         profile = {
-            "driver": "GTiff", "dtype": "uint8", "count": len(BANDS), "width": width,
+            "driver": "GTiff", "dtype": "uint8", "count": 2 * len(BANDS), "width": width,
             "height": height, "crs": h, "transform": transform, "compress": "deflate",
             "nodata": None,
         }  # fmt: skip
@@ -141,6 +145,9 @@ class LandcoverStage:
             for i, prop in enumerate(BANDS, start=1):
                 dst.write(lm.grids[prop], i)
                 dst.set_band_description(i, prop)
+                # bands 5-8: which source gave the value (1-based into the site's sources)
+                dst.write(lm.source_of[prop], len(BANDS) + i)
+                dst.set_band_description(len(BANDS) + i, f"{prop}_source")
         _preview(lm.grids["land"], ws.path / "landcover_preview.png")
         qa |= {
             "cells": int(height * width),
@@ -162,12 +169,24 @@ class LandcoverStage:
             "qa": "landcover_qa.json",
             "cells": qa["cells"],
             **out_eco,
-            **_site(ws, out_eco, "landcover_map.tif"),
+            **_site(ws, out_eco, "landcover_map.tif", lm.order, _eco_source(ctx)),
         }
 
 
-def _site(ws: Workspace, out_eco: Mapping[str, Any], map_file: str | None = None) -> dict[str, Any]:
-    """``landcover_site.json``: what the readers' fingerprints follow."""
+def _eco_source(ctx: BuildContext) -> str | None:
+    e = ctx.entry_by_role("ecoregion", required=False)
+    return e.source_id if e is not None else None
+
+
+def _site(
+    ws: Workspace,
+    out_eco: Mapping[str, Any],
+    map_file: str | None = None,
+    sources: Sequence[str] = (),
+    eco_source: str | None = None,
+) -> dict[str, Any]:
+    """``landcover_site.json``: what the readers' fingerprints follow, and the source ids
+    that trees credit when the map or the ecoregions chose their species (ADR 0151 §9)."""
     from three_dgeo_tiles.pipeline.runner import sha256_file
 
     doc = {
@@ -178,6 +197,8 @@ def _site(ws: Workspace, out_eco: Mapping[str, Any], map_file: str | None = None
             else None
         ),
         "country": crs.region().country,
+        "sources": list(sources),
+        "ecoregion_source": eco_source if out_eco.get("ecoregions") else None,
     }
     write_json(ws.path / "landcover_site.json", doc)
     return {"site": {"file": "landcover_site.json"}}
