@@ -1,14 +1,14 @@
 {
  "format": 1,
  "id": "usa-alaska",
- "version": "0.1.1",
+ "version": "0.1.2",
  "region": "usa-alaska",
  "name": "Alaska, United States",
  "description": "A small stock built almost wholly after 1950: two-storey and split-entry houses over a garage in plywood panel and lap siding in browns, greys, blues and greens, many metal roofs, log houses and roadhouses, sided townhouse groups and walk-ups, metal buildings and strip malls, Quonset huts, and a few concrete and glass blocks in Anchorage. Villages off the road system are not described.",
  "evidence": {
   "survey": "docs/reference/building-styles/USA.md",
   "confidence": "low",
-  "note": "Every look weight is the compiler's judgement: no survey share is used or cited, because the provenance of the survey's residential microdata shares is being redone. The types come from the survey's text; colours, windows, doors, porches and sizes are judgement. The survey has no Alaska statistic for shops, offices or sheds and no farm evidence at all, so those classes are wholly judgement. Written without web requests, from the survey and the compiler's own knowledge; national looks are taken from national/usa.json. Not yet checked by a person. The no_lidar entry for outbuildings (sheds, garages, stores; ADR 0115 step 3) is judgement: one storey (a tenth two) of 2.6 m, with the roof forms and pitch of the pack's farm_building entry (its hip share counted as gable)."
+  "note": "Every look weight is the compiler's judgement: no survey share is used or cited, because the provenance of the survey's residential microdata shares is being redone. The types come from the survey's text; windows, doors, porches and sizes are judgement. The survey has no Alaska statistic for shops, offices or sheds and no farm evidence at all, so those classes are wholly judgement. Written without web requests, from the survey and the compiler's own knowledge; national looks are taken from national/usa.json. Not yet checked by a person. The no_lidar entry for outbuildings (sheds, garages, stores; ADR 0115 step 3) is judgement: one storey (a tenth two) of 2.6 m, with the roof forms and pitch of the pack's farm_building entry (its hip share counted as gable). Wall and roof colours of its commoner looks and of the national US looks they use were checked against 40 Wikimedia Commons photographs of the region (December 2026; docs/reference/building-styles/photos/USA-ALASKA.md); the other colours are still judgement."
  },
  "no_lidar": {
   "detached_house": {
@@ -335,31 +335,35 @@
      "fallback_palette": [
       {
        "colour": "#4a4a4a",
-       "weight": 0.3
-      },
-      {
-       "colour": "#6b5a4a",
-       "weight": 0.18
-      },
-      {
-       "colour": "#2e2e2e",
-       "weight": 0.14
-      },
-      {
-       "colour": "#4a5a4c",
-       "weight": 0.12
-      },
-      {
-       "colour": "#7a2e28",
-       "weight": 0.1
-      },
-      {
-       "colour": "#3f5a7a",
-       "weight": 0.08
+       "weight": 0.22
       },
       {
        "colour": "#8a8f93",
+       "weight": 0.18
+      },
+      {
+       "colour": "#6b5a4a",
+       "weight": 0.16
+      },
+      {
+       "colour": "#4a5a4c",
+       "weight": 0.14
+      },
+      {
+       "colour": "#7a2e28",
+       "weight": 0.14
+      },
+      {
+       "colour": "#2e2e2e",
        "weight": 0.08
+      },
+      {
+       "colour": "#3f5a7a",
+       "weight": 0.04
+      },
+      {
+       "colour": "#b4b2ae",
+       "weight": 0.04
       }
      ],
      "eaves_m": 0.6
@@ -415,31 +419,35 @@
      "fallback_palette": [
       {
        "colour": "#4a4a4a",
-       "weight": 0.3
-      },
-      {
-       "colour": "#6b5a4a",
-       "weight": 0.18
-      },
-      {
-       "colour": "#2e2e2e",
-       "weight": 0.14
-      },
-      {
-       "colour": "#4a5a4c",
-       "weight": 0.12
-      },
-      {
-       "colour": "#7a2e28",
-       "weight": 0.1
-      },
-      {
-       "colour": "#3f5a7a",
-       "weight": 0.08
+       "weight": 0.22
       },
       {
        "colour": "#8a8f93",
+       "weight": 0.18
+      },
+      {
+       "colour": "#6b5a4a",
+       "weight": 0.16
+      },
+      {
+       "colour": "#4a5a4c",
+       "weight": 0.14
+      },
+      {
+       "colour": "#7a2e28",
+       "weight": 0.14
+      },
+      {
+       "colour": "#2e2e2e",
        "weight": 0.08
+      },
+      {
+       "colour": "#3f5a7a",
+       "weight": 0.04
+      },
+      {
+       "colour": "#b4b2ae",
+       "weight": 0.04
       }
      ],
      "eaves_m": 0.6
@@ -738,31 +746,35 @@
      "fallback_palette": [
       {
        "colour": "#4a4a4a",
-       "weight": 0.3
-      },
-      {
-       "colour": "#6b5a4a",
-       "weight": 0.18
-      },
-      {
-       "colour": "#2e2e2e",
-       "weight": 0.14
-      },
-      {
-       "colour": "#4a5a4c",
-       "weight": 0.12
-      },
-      {
-       "colour": "#7a2e28",
-       "weight": 0.1
-      },
-      {
-       "colour": "#3f5a7a",
-       "weight": 0.08
+       "weight": 0.22
       },
       {
        "colour": "#8a8f93",
+       "weight": 0.18
+      },
+      {
+       "colour": "#6b5a4a",
+       "weight": 0.16
+      },
+      {
+       "colour": "#4a5a4c",
+       "weight": 0.14
+      },
+      {
+       "colour": "#7a2e28",
+       "weight": 0.14
+      },
+      {
+       "colour": "#2e2e2e",
        "weight": 0.08
+      },
+      {
+       "colour": "#3f5a7a",
+       "weight": 0.04
+      },
+      {
+       "colour": "#b4b2ae",
+       "weight": 0.04
       }
      ]
     }
@@ -812,31 +824,35 @@
      "fallback_palette": [
       {
        "colour": "#4a4a4a",
-       "weight": 0.3
-      },
-      {
-       "colour": "#6b5a4a",
-       "weight": 0.18
-      },
-      {
-       "colour": "#2e2e2e",
-       "weight": 0.14
-      },
-      {
-       "colour": "#4a5a4c",
-       "weight": 0.12
-      },
-      {
-       "colour": "#7a2e28",
-       "weight": 0.1
-      },
-      {
-       "colour": "#3f5a7a",
-       "weight": 0.08
+       "weight": 0.22
       },
       {
        "colour": "#8a8f93",
+       "weight": 0.18
+      },
+      {
+       "colour": "#6b5a4a",
+       "weight": 0.16
+      },
+      {
+       "colour": "#4a5a4c",
+       "weight": 0.14
+      },
+      {
+       "colour": "#7a2e28",
+       "weight": 0.14
+      },
+      {
+       "colour": "#2e2e2e",
        "weight": 0.08
+      },
+      {
+       "colour": "#3f5a7a",
+       "weight": 0.04
+      },
+      {
+       "colour": "#b4b2ae",
+       "weight": 0.04
       }
      ],
      "eaves_m": 0.5
@@ -1017,31 +1033,35 @@
      "fallback_palette": [
       {
        "colour": "#4a4a4a",
-       "weight": 0.3
-      },
-      {
-       "colour": "#6b5a4a",
-       "weight": 0.18
-      },
-      {
-       "colour": "#2e2e2e",
-       "weight": 0.14
-      },
-      {
-       "colour": "#4a5a4c",
-       "weight": 0.12
-      },
-      {
-       "colour": "#7a2e28",
-       "weight": 0.1
-      },
-      {
-       "colour": "#3f5a7a",
-       "weight": 0.08
+       "weight": 0.22
       },
       {
        "colour": "#8a8f93",
+       "weight": 0.18
+      },
+      {
+       "colour": "#6b5a4a",
+       "weight": 0.16
+      },
+      {
+       "colour": "#4a5a4c",
+       "weight": 0.14
+      },
+      {
+       "colour": "#7a2e28",
+       "weight": 0.14
+      },
+      {
+       "colour": "#2e2e2e",
        "weight": 0.08
+      },
+      {
+       "colour": "#3f5a7a",
+       "weight": 0.04
+      },
+      {
+       "colour": "#b4b2ae",
+       "weight": 0.04
       }
      ]
     }
@@ -1101,31 +1121,35 @@
      "fallback_palette": [
       {
        "colour": "#4a4a4a",
-       "weight": 0.3
-      },
-      {
-       "colour": "#6b5a4a",
-       "weight": 0.18
-      },
-      {
-       "colour": "#2e2e2e",
-       "weight": 0.14
-      },
-      {
-       "colour": "#4a5a4c",
-       "weight": 0.12
-      },
-      {
-       "colour": "#7a2e28",
-       "weight": 0.1
-      },
-      {
-       "colour": "#3f5a7a",
-       "weight": 0.08
+       "weight": 0.22
       },
       {
        "colour": "#8a8f93",
+       "weight": 0.18
+      },
+      {
+       "colour": "#6b5a4a",
+       "weight": 0.16
+      },
+      {
+       "colour": "#4a5a4c",
+       "weight": 0.14
+      },
+      {
+       "colour": "#7a2e28",
+       "weight": 0.14
+      },
+      {
+       "colour": "#2e2e2e",
        "weight": 0.08
+      },
+      {
+       "colour": "#3f5a7a",
+       "weight": 0.04
+      },
+      {
+       "colour": "#b4b2ae",
+       "weight": 0.04
       }
      ]
     }
@@ -1336,31 +1360,35 @@
      "fallback_palette": [
       {
        "colour": "#4a4a4a",
-       "weight": 0.3
-      },
-      {
-       "colour": "#6b5a4a",
-       "weight": 0.18
-      },
-      {
-       "colour": "#2e2e2e",
-       "weight": 0.14
-      },
-      {
-       "colour": "#4a5a4c",
-       "weight": 0.12
-      },
-      {
-       "colour": "#7a2e28",
-       "weight": 0.1
-      },
-      {
-       "colour": "#3f5a7a",
-       "weight": 0.08
+       "weight": 0.22
       },
       {
        "colour": "#8a8f93",
+       "weight": 0.18
+      },
+      {
+       "colour": "#6b5a4a",
+       "weight": 0.16
+      },
+      {
+       "colour": "#4a5a4c",
+       "weight": 0.14
+      },
+      {
+       "colour": "#7a2e28",
+       "weight": 0.14
+      },
+      {
+       "colour": "#2e2e2e",
        "weight": 0.08
+      },
+      {
+       "colour": "#3f5a7a",
+       "weight": 0.04
+      },
+      {
+       "colour": "#b4b2ae",
+       "weight": 0.04
       }
      ],
      "eaves_m": 0.5
