@@ -141,7 +141,7 @@ Three sites, each with the species the M12 agent listed for it (harakeke and toe
 
 ## Amendment, 30 December 2026: plants chosen by the land map (ADR 0151, step 6)
 
-- **Status:** proposed. Part 1 (this text) is the stage's side, before the plant mixes exist. It changes no product: with `vegetation.species_from_land` off, the stage's fingerprint is the same as before.
+- **Status:** proposed. With `vegetation.species_from_land` off it changes no product, and the stage's fingerprint inputs are the same as before. With the switch on, a product gains low plants.
 
 ### What changes
 
@@ -168,7 +168,7 @@ A mix's `low` list gives only the plants and their shares. Two things are set in
 - **Arrangement by the model's size:** a tall model stands in loose groups 2.5 m apart; any other in drifts 0.8 m apart. These are the values of the Kaiapoi evidence style.
 - **Bare land only near the sea:** the mixes' bare plants are dune plants (marram, pīngao, spinifex), and the map's bare class is also riverbed, quarry and rock. Bare cells are planted only within 500 m of mapped sea (salt water, or water classed as ocean, sea, bay or strait). A site with no mapped sea plants no bare land.
 - **Flowering forms:** the lists name base models. Where the style sets no `flowering_share`, raupō flowers at 0.4 (the flora agent's estimate); other models do not flower by this route.
-- **Wetland plants are tufts too:** the stage takes the library's grass and wetland modules as its models, where the library has them.
+- **Wetland plants are tufts too:** the stage takes the library's grass and wetland modules as its models.
 - **Mapped lawns and fields are not planted:** the land map can call a park's lawn or a playing field grassland. Land mapped as park, grass, garden, pitch, golf course, residential, farmland and the like (`KEPT_SHORT` in `groundcover/land.py`) is left out. The water edge inside it is still planted. A lawn that is not mapped, such as a private yard outside a residential polygon, is not caught.
 - **One exception to the arrangement:** pūrei stands as a drift 1.5 m apart (the flora agent's value).
 - **Grassland only where the map says it is native. This is narrower than ADR 0151 section 5,** which lists grassland among the planted classes without a condition. The first Kaiapoi build showed why: the map's grassland there is mostly grazed paddock that nothing maps as farmland, and tufts scattered across a paddock look worse than plain ground. From global data the origin is always unknown, so no grassland is planted until a source gives the origin (in New Zealand, LCDB). The flora agent proposed the rule after seeing the pictures. The owner agreed (hub #65, 30 December 2026: "I agree about the grassland. This is a source data issue - and another to flag for the issues register, in case we can think of another solution."). It is in the issues register as a source data issue.
@@ -181,28 +181,30 @@ A mix's `low` list gives only the plants and their shares. Two things are set in
 ### Fingerprint and records
 
 - The stage reads the landcover stage's site record as an optional output; the record carries the digests of the map and the ecoregions. That record, the version of these rules and a digest of the mixes join the stage's fingerprint only when the land route is taken.
+- The `generator` input stays the digest of the grass models' file. The wetland models' code has its own input, `generators_more`, added only on the land route or when a style names a wetland plant. So a style of grasses keeps its fingerprint.
+- The land and origin codes are read through the land map's reader (`landcover/reader.py`), at the centre of every cell.
 - Each row's `reconstruction_method` names the land class and the mix, and `style_choices` carries the mix id. `licence_refs` name the land map's sources in place of the mapped land use.
 - QA gains `from_land`: the mix of each class, unknown models, and the area of each zone.
 
-### Checks so far
+### Checks
 
-- Kaiapoi with the evidence ground cover style and the switch off, built from this branch and from its base on main: the ground cover stage has the same fingerprint (the base build took the branch's cached layer). The bytes were not compared separately.
-- Unit tests cover the rules: the shares, the zones from a map, the AOI and the clearances, and the stage's fingerprint inputs with the switch off.
+- **Switch off:** with a ground cover style of grasses, the stage's fingerprint inputs are the same under main 0.273.0's code and under this branch's (the same six keys and the same digest). A unit test holds the `generator` value and the key set. Kaiapoi was not rebuilt with the switch off for this.
+- Unit tests cover the rules: the shares, the zones from a map, the AOI and the clearances, and the stage's fingerprint inputs.
 
-### First build with the switch on (trial, Kaiapoi)
+### Kaiapoi with the switch on (on main 0.273.0, plant library 1.45.0)
 
-- 19,327 low plants; none dropped by the site budget, 111 by the tile budget; validator 0 errors and 0 warnings.
+- 19,327 low plants; none dropped by the site budget, 111 by the tile budget; validator 0 errors and 0 warnings. The ground cover stage took 16 s.
+- Mixes: the Australasian rows of biome 8 (temperate grasslands), `biome:08/<land>/native/Australasia`.
 - Water margin (1.7 ha): raupō 9,813, of which 3,957 with spikes (40%), and kuawa 3,350.
 - Water edge (1.2 ha): wīwī 3,269, pūrei 918, oioi 788, harakeke 97, toetoe 52.
 - Wetland (0.19 ha): 670. Scrub (0.11 ha): 370.
-- Grassland: none, because the global map gives no native origin. Forest: none, because the mix has no low plant that fits. Bare: none, because no sea is mapped at this site.
-- The flora agent checked the plants in two rounds of pictures. An earlier trial without these rules put 39,766 tufts on paddocks and 8,576 unseen under trees.
+- Grassland: none, because the global map gives no native origin. Forest: none, because the mix names no low plant for it. Bare: none, because no sea is mapped at this site.
+- The counts equal those of the earlier trial, which took the mixes and the wetland models from their branches. The flora agent checked the plants in two rounds of that trial's pictures. A first trial without these rules put 39,766 tufts on paddocks and 8,576 unseen under trees.
+- The build's profile lists the ecoregion source (`resolve.ecoregions_2017`), and its lock has no parcels.
 - Picture: `docs/evidence/street-realism/groundcover/land-map.jpg`.
 
 ### Not done yet
 
-- **No plants are placed by this route yet.** The mixes and the map reader come in a later part of ADR 0151; until then the route finds no mix and writes no layer.
-- The Kaiapoi numbers and the picture are from a trial build with the mixes and wetland models taken from their own branches, which are not on main yet. They are repeated on main before the merge.
 - **Forest understorey:** forest stays a planted class with a low share, but the mixes name no plant for it yet. The owner would welcome a few (hub #65, 30 December 2026: "Just a few though, as it won't often be seen"); the flora agent makes them.
 - Shrubs (kānuka, mānuka) are not tuft models: they come with the shrub placement of #310, by the same rule.
 - Hard ground that nothing maps (a yard or a quay beside water) can get a few edge plants.

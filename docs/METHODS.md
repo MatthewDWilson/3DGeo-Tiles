@@ -27,7 +27,7 @@ The command `3dgeo-tiles acquire` resolves the sources for an AOI and a source p
 | 8 | `vegetation` | Individual trees and canopy patches |
 | 9 | `barriers` | Fences, hedges and walls |
 | 10 | `furniture` | Street furniture, only when the style has a `furniture` section (section 15) |
-| 11 | `groundcover` | Grass tufts, only when the style has a `groundcover` section (section 16) |
+| 11 | `groundcover` | Grass tufts and other low plants, only when the style has a `groundcover` section or plants are chosen by the land map (section 16) |
 | 12 | `citymodel` | CityJSON and CityGML, only on request (section 13) |
 | 13 | `tiles` | `tileset.json` hierarchy, GLB content, metadata, companion layer |
 
@@ -2814,7 +2814,7 @@ The build is a fixed sequence of stages (`pipeline/build.py:default_pipeline`): 
 | vegetation | prepare, features, terrain, transport, water, context, buildings | 20 | whole profile |
 | barriers | prepare, features, terrain | 5 | sections `barrier`, `road` |
 | furniture | prepare, features, terrain; parking bays from transport | 1 | sections `furniture`, `road` |
-| groundcover | prepare, features, terrain | 1 | sections `groundcover`, `road` |
+| groundcover | prepare, features, terrain; the landcover stage's site record when plants are chosen by the land map | 1 | sections `groundcover`, `road` |
 | citymodel | terrain, buildings, water | 2 | no |
 | tiles | terrain, buildings, transport, water, vegetation, barriers, citymodel; furniture and groundcover when they wrote a layer | 9 | whole profile (it is copied into the product) |
 
@@ -3263,7 +3263,7 @@ One GLB for each L3 cell, the models in `assets/furniture/<version>/`, rows in t
 ## 16. Ground cover
 
 ### Method
-The `groundcover` stage places grass, tussock and similar tufts for close views, only when the style has a `groundcover` section ([ADR 0135](decisions/0135-grass-tufts-on-open-ground.md)). No shipped style has one.
+The `groundcover` stage places grass, tussock and similar tufts for close views ([ADR 0135](decisions/0135-grass-tufts-on-open-ground.md)). It runs in two cases: when the style has a `groundcover` section (no shipped style has one), or when `vegetation.species_from_land` is on (see "Plants chosen by the land map" below).
 
 1. **Where.** The style lists plant models for each class of land, and for `water_edge`, a strip beside water. The tufts are placed in the mapped land of those classes, clear of buildings, streets, paths and water.
 2. **Placing.** Each plant has its own lattice with the spacing that the style gives, starting at the origin of the map projection. A hash of the lattice cell decides whether a tuft stands there, where in the cell, how it is turned and how big it is. So a tuft's place doesn't depend on the tile or the AOI. `clump` sets the pattern: `single`, `grid`, `drift` or `group`.
@@ -3283,6 +3283,23 @@ In the style, under `groundcover.tufts`:
 | `water_edge_m` | 3 | Width of the strip beside water |
 | `far_share` | 0.1 | Share of low tufts in the L3 tile |
 | `scale` | 0.8 to 1.2 | Smallest and largest size against the model |
+
+### Plants chosen by the land map
+
+With `vegetation.species_from_land` on, and a style that names no plants of its own (`groundcover.tufts.by_land`), the stage chooses its plants from the land map ([ADR 0151](decisions/0151-plants-from-land-cover.md) section 5). A style that names its plants wins, with the switch on or off.
+
+1. **Which plants.** The plant mix for the site is picked once, at the AOI's centre: by ecoregion, then country, then biome. Each land class takes the mix's `low` list, a list of model names with weights. The water edge takes the wetland list.
+2. **Where.** The cells of the land map are joined into zones by land class. These rules then apply:
+   - Scrub and wetland are planted. Forest is a planted class, but the mixes name no plant for it yet.
+   - Grassland is planted only where the map says its origin is native. Global land cover gives no origin, so with global data alone no grassland is planted.
+   - Bare land is planted only within 500 m of mapped sea, because the mixes' bare plants are dune plants.
+   - Mapped lawns and fields (park, grass, garden, pitch, golf course, residential, farmland and similar) are not planted.
+   - Built land, cropland, orchard, mangrove, water and unknown cells are not planted.
+3. **Water.** The water edge is a 3 m strip beside water and comes before the land classes. Raupō and kuawa grow in shallow water, so they stand only in a 2 m margin of water at least 5 m wide. Nothing is planted beside drains and ditches.
+4. **How densely.** Each land class has a share of lattice cells that are planted: grassland 0.7, wetland 0.7, scrub 0.6, forest 0.2, bare 0.15. A tall model stands in loose groups 2.5 m apart, any other in drifts 0.8 m apart. These values are estimates.
+5. **Everything else is as for a style:** the clearances, the placing by lattice and hash, the two tile levels and the limits.
+
+The landcover stage's site record, the version of these rules and a digest of the mixes join the stage's fingerprint only when plants are chosen this way. QA gains `from_land`: the mix of each class, models the library does not have, and the area of each zone.
 
 ### Outputs
 GLBs at L3 and L5, the models used in `assets/groundcover/<version>/`, and `groundcover_qa.json`. The companion table has one row for each combination of tile, land class and model, with its tufts as a multipoint.
