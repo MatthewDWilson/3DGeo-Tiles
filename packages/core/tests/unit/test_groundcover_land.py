@@ -360,3 +360,16 @@ def test_the_margin_is_beside_wide_water_only_and_drains_have_no_edge(tmp_path: 
     assert not edge.intersects(shapely.Point(50, 94))  # the drain has none
     assert got["scrub"].contains(shapely.Point(50, 94))  # so its bank is scrub
     assert not got["scrub"].intersects(edge.buffer(-0.01))
+
+
+def test_pools_and_the_sea_have_no_planted_edge() -> None:
+    """The edge plants are freshwater plants of natural banks: none beside a swimming
+    pool, a fountain or a treatment pond, and none along salt water."""
+    planted = land.has_planted_edge
+    assert planted({"class": "river", "subtype": "river"})
+    assert planted({"class": "pond", "subtype": "pond"})
+    assert planted({"class": "lake", "subtype": "lake", "is_salt": False})
+    for cls in ("swimming_pool", "reflecting_pool", "fountain", "wastewater", "drain", "ditch"):
+        assert not planted({"class": cls, "subtype": "human_made"}), cls
+    assert not planted({"class": "bay", "subtype": "ocean"})  # a salt bay
+    assert not planted({"class": "lagoon", "subtype": "lake", "is_salt": True})

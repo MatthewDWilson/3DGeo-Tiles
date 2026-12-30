@@ -3295,7 +3295,7 @@ With `vegetation.species_from_land` on, and a style that names no plants of its 
    - Bare land is planted only within 500 m of mapped sea, because the mixes' bare plants are dune plants.
    - Mapped lawns and fields (park, grass, garden, pitch, golf course, residential, farmland and similar) are not planted.
    - Built land, cropland, orchard, mangrove, water and unknown cells are not planted.
-3. **Water.** The water edge is a 3 m strip beside water and comes before the land classes. Raupō and kuawa grow in shallow water, so they stand only in a 2 m margin of water at least 5 m wide. Nothing is planted beside drains and ditches.
+3. **Water.** The water edge is a 3 m strip beside water and comes before the land classes. Raupō and kuawa grow in shallow water, so they stand only in a 2 m margin of water at least 5 m wide. Nothing is planted beside drains, ditches, swimming pools, reflecting pools, fountains and wastewater ponds, nor along the sea.
 4. **How densely.** Each land class has a share of lattice cells that are planted: grassland 0.7, wetland 0.7, scrub 0.6, forest 0.2, bare 0.15. A tall model stands in loose groups 2.5 m apart, any other in drifts 0.8 m apart. These values are estimates.
 5. **Everything else is as for a style:** the clearances, the placing by lattice and hash, the two tile levels and the limits.
 

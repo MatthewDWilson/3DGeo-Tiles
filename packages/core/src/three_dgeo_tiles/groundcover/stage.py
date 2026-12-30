@@ -564,8 +564,8 @@ class GroundcoverStage:
 
     @staticmethod
     def _planted_water(feats: StageResult, aoi: BaseGeometry) -> dict[str, BaseGeometry]:
-        """For the land route: the water with a planted edge (all but drains and
-        ditches; a mapped line is given a width), and the water areas wide enough for a
+        """For the land route: the water with a planted edge (not the classes
+        kept clear, nor the sea; a mapped line is given a width), and the water areas wide enough for a
         margin of shallow-water plants."""
         none = shapely.Polygon()
         if "water" not in feats.outputs:
@@ -574,7 +574,7 @@ class GroundcoverStage:
         beside, areas = [], []
         for w in _rows(feats.dir / feats.outputs["water"]["file"]):
             g = w["geometry"]
-            if str(w.get("class")) in land_mod.KEPT_CLEAR or not g.intersects(halo):
+            if not land_mod.has_planted_edge(w) or not g.intersects(halo):
                 continue
             g = shapely.clip_by_rect(g, *halo.bounds)
             if g.geom_type.endswith("Polygon"):

@@ -6,8 +6,8 @@ stage chooses its models.
   plants of its own (``groundcover.tufts.by_land``). A style that names them wins.
 - **Where:** the land map's scrub, wetland and bare cells, grassland the map calls
   native, and forest as a thin understorey. Built land, cropland, water and unknown
-  cells are not planted. The water edge stays a zone of its own, without drains and
-  ditches, and plants that grow in shallow water stand only at the margin of wide water.
+  cells are not planted. The water edge stays a zone of its own, without drains,
+  ditches, pools and the sea, and plants that grow in shallow water stand only at the margin of wide water.
 - **What:** the ``low`` list of the plant mix for that land (model name to weight). The
   list says which plants and in what shares; how densely a land class is planted, and
   how a model is arranged, are set here.
@@ -32,7 +32,7 @@ from three_dgeo_tiles.landcover import reader as lc_reader
 from three_dgeo_tiles.vegetation import mixes
 
 #: Bump when anything here changes what is placed, so that cached layers are rebuilt.
-LAND_VERSION = "4"
+LAND_VERSION = "5"
 #: The landcover stage's output that this stage reads: its site record, which carries
 #: the digests of the map and the ecoregions, and the country. The map's band of land
 #: classes.
@@ -52,8 +52,11 @@ EMERGENT = frozenset({"kuawa", "raupo"})
 #: Water at least this wide has a margin, this far out from its edge (estimates).
 WIDE_WATER_M = 5.0
 MARGIN_M = 2.0
-#: Water classes that are kept clear: no plant stands beside them.
-KEPT_CLEAR = frozenset({"ditch", "drain"})
+#: Water classes that are kept clear: no plant stands beside them. Drains and ditches
+#: are mown or cleared; pools, fountains and treatment ponds are built.
+KEPT_CLEAR = frozenset(
+    {"ditch", "drain", "fountain", "reflecting_pool", "swimming_pool", "wastewater"}
+)
 #: The land classes that are planted, each with the share of its lattice cells that hold
 #: a plant when the mix's weights add to one. Forest is an understorey: a low share.
 COVER: dict[str, float] = {
@@ -214,6 +217,12 @@ def is_sea(row: Mapping[str, Any]) -> bool:
     )
 
 
+def has_planted_edge(row: Mapping[str, Any]) -> bool:
+    """Whether plants may stand beside a water feature: not beside the classes that are
+    kept clear, and not beside the sea, because the edge plants are freshwater plants."""
+    return str(row.get("class")) not in KEPT_CLEAR and not is_sea(row)
+
+
 def zones(
     path: Path,
     wanted: set[str] | frozenset[str],
@@ -233,7 +242,7 @@ def zones(
     planted on (lawns, fields, yards); the water edge inside it still is.
 
     ``water`` is all mapped water. ``edge_water`` is the water that has a planted edge
-    (default: all of it; the stage leaves out drains and ditches), and ``wide_water``
+    (default: all of it; the stage leaves out the classes kept clear and the sea), and ``wide_water``
     the water wide enough for a margin of shallow-water plants (default: none). The
     margin is not also planted as the edge."""
     out: dict[str, BaseGeometry] = {}

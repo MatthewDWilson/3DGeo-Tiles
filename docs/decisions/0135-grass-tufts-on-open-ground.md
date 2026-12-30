@@ -175,7 +175,8 @@ A mix's `low` list gives only the plants and their shares. Two things are set in
 - **The water edge, in two zones** (the flora agent's rule; the 5 m and 2 m are its estimates):
   - raupō and kuawa grow in shallow water, so they stand only in a margin 2 m out from water areas at least 5 m wide (a wide reach, a lake or a pond);
   - the other edge plants keep the whole 3 m strip, beside streams too;
-  - drains and ditches are kept clear, so nothing is planted beside them.
+  - drains and ditches are kept clear, so nothing is planted beside them;
+  - nothing is planted beside swimming pools, reflecting pools, fountains and wastewater ponds, which are built, nor along the sea (salt water, or water classed as ocean, sea, bay or strait), because the edge plants are freshwater plants. The review agent found plants around a pool in the Kaiapoi build.
 - **A plant the stage has no model for** is left out and named in QA (`from_land.unknown_models`). Its share is not planted, but the others are scaled to the class's cover.
 
 ### Fingerprint and records
