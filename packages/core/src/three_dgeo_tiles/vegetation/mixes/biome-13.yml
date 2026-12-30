@@ -33,11 +33,11 @@ rows:
     shapes_missing: {conifer: "no conifers in these deserts"}
   - land: [forest, scrub, grassland]
     realm: Australasia
-    trees: &r3 {Vachellia: 0.35, Prosopis: 0.25, Ziziphus: 0.15, Phoenix: 0.10, Juniperus: 0.15}
+    trees: {Eucalyptus: 0.30, Acacia: 0.30, Corymbia: 0.15, Allocasuarina: 0.10, Callitris: 0.15}
     low: {triodia_hummock: 1.00}
     evidence: estimate
   - land: [forest, scrub, grassland]
-    trees: *r3
+    trees: &r3 {Vachellia: 0.35, Prosopis: 0.25, Ziziphus: 0.15, Phoenix: 0.10, Juniperus: 0.15}
     evidence: estimate
   - land: wetland
     trees: *r3
