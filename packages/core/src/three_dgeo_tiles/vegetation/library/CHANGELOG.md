@@ -2,6 +2,18 @@
 
 The `trees` library's own versions (see `README.md`). Package versions are in the repository's `CHANGELOG.md`.
 
+## [1.46.0]
+### Added
+- **Two ferns for the forest floor, generated models of kind `grass`** (`fern_models.py`; ADR 0151 section 5; approved by the owner on hub #65, 30 December 2026):
+
+| Model | Plant | Height | Triangles |
+|---|---|---:|---:|
+| crown_fern | *Lomaria discolor* (piupiu); stands in for male fern and other *Dryopteris* | 0.6 m | 108 |
+| bracken | *Pteridium* | 1.1 m | 72 |
+
+- Fronds are drawn in code. Their sizes are within the ranges of the NZ Flora factsheet and NZPCN. The number of fronds, how far they arch and the greens are judgements, listed in the module.
+- Left out: the crown fern's fertile fronds and short trunk, and bracken's dead winter fronds.
+
 ## [1.45.0]
 ### Added
 - **Wetland plants, 6 generated models of kind `grass`** (`wetland_models.py`), for the wetland and water-edge land classes (V1-PLAN V3s, ADR 0151 section 5):
