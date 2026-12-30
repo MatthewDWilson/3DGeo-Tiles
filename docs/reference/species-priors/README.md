@@ -83,7 +83,7 @@ Twelve datasets are still undecided:
 ## Method
 
 1. **Finding sources:**
-   - the source links of the Global Urban Tree Inventory (GUTI; Ossola et al. 2020, *Global Ecology and Biogeography* 29: 1907–1914). GUTI is CC BY-NC and was used **only to find** the original city datasets. **No GUTI data is in these files.**
+   - the source links of the Global Urban Tree Inventory (GUTI; Ossola et al. 2020, *Global Ecology and Biogeography* 29: 1907–1914). GUTI is CC BY-NC and was used **only to find** the original city datasets. The city names behind the GBIF, OSM and TreeGOER layers (`cities.csv`) also come from its source lists; their centres are from Natural Earth or GeoNames. **No GUTI species records, counts or coordinates are in these files.**
    - the source list of OpenTrees.org, also CC BY-NC and also used only to find sources;
    - direct searches of the publishers' portals.
 
