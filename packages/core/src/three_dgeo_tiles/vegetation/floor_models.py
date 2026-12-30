@@ -15,23 +15,28 @@ ferns of ``fern_models``:
 All are tufts of bent strips (``fern_models.add_fronds``), at most 120 triangles each, so that
 many can stand under trees.
 
-**From the sources** (read 31 December 2026, named in ``catalogue.json``):
+**From the sources**, all CC BY, CC0 or in the public domain (the owner's rule of 30 December
+2026), read 31 December 2026 and named in ``catalogue.json``:
 
-- *C. sylvatica*: 15-60 cm, blades 5-60 cm x 3-7 mm. *E. vaginatum*: stems to 60 cm, leaves
-  shorter, white bristles to 2 cm.
-- *V. myrtillus*: 10-51 cm, leaves 1-3 cm, green stems. *R. ursinus*: 0.6-1.5 m tall and over
-  1.8 m wide, usually 3 leaflets; *R. armeniacus*: leaves 7-20 cm.
-- *P. munitum*: fronds 50-180 cm in a tight clump, leaflets to 15 cm.
-- *P. nervosa*: to 1.5 m (or 4-10 feet), evergreen leaves in pairs, to 15 cm long.
-- *C. elegans*: 2 feet to 7 feet 6 inches tall, 11-20 narrow leaflets to a leaf.
-- *D. esculentum*: fronds to 1.5 m, leaflets about 8 x 2 cm.
+- *C. sylvatica*: 30-70 cm, blades 3-6 (9) mm wide; *C. pensylvanica*: 8-38 cm.
+- *E. vaginatum*: 20-50 (70) cm; *E. angustifolium*: 30-61 cm, bright white bristles 2.5 cm.
+- *V. myrtillus*: 30-50 cm, leaves 1-3 cm, falling in autumn.
+- *R. ursinus*: more or less erect or trailing, canes to 5.5 m, leaflets 2-8 cm;
+  *R. armeniacus* and *R. fruticosus*: to 3 m, canes 1-6 m.
+- *P. munitum*: plants 0.4-1.5 m, fronds 20-81 cm, leaflets 4-6 cm; *P. acrostichoides*:
+  25-80 cm, leaflets 2.5-7 cm.
+- *G. reginae*: over 0.7 m tall, blades over 50 cm; *G. albobracteata*: 0.5-1.1 m, blades
+  14-32 cm wide.
+- *Psychotria*: leaves 6-15 cm; *Palicourea llanurensis*: 1.5-4 m, leaves 7-15 x 2.3-5 cm.
+- *G. brongniartii*: 0.5-3 m, leaf stalks 14-90 cm, the leaf beyond 20-80 cm, up to 19
+  leaflets a side, 16-54 cm long.
+- *D. esculentum*: fronds to 1.3 m with a stalk of 50-70 cm, leaflets 8-10 x 1.5-2 cm.
 
-**Judgements:** the size drawn within each range, the numbers of leaves, all colours, and,
-where no source gave a figure, the whole size of the prayer plant, the width of the wild
-coffee's leaves, and the palm's leaves, drawn longer than *C. elegans*'s (8 inches), as larger
-understorey palms have. Left out:
-flowers and fruit (except the cottongrass's heads), autumn colour, and the bare winter stems
-of bilberry and bramble.
+**Judgements** (no open source gave a figure): the size drawn within each range, the numbers
+of leaves, all colours, the length of the sedge's blades, the width of the cottongrass's heads
+and of the leaves of bilberry, bramble and prayer plant, and the height of the vegetable fern.
+Left out: flowers and fruit (except the cottongrass's heads), autumn colour, and the bare
+winter stems of bilberry and bramble.
 """
 
 from __future__ import annotations
@@ -58,14 +63,14 @@ FORMS: dict[str, FernForm] = {
     "cottongrass": FernForm(0.42, 7, (0.13, 0.30), 0.05, (4, 26), (30, 74), 2, (4, 20), 952),
     "prayer_plant": FernForm(0.85, 8, (0.23, 1.14), 0.07, (4, 24), (50, 92), 3, (8, 26), 953,
                              stalk=0.48, smallest=0.62),
-    "sword_fern": FernForm(0.75, 10, (0.21, 1.15), 0.05, (10, 34), (60, 102), 3, (8, 20), 954),
-    "understorey_palm": FernForm(1.1, 8, (0.62, 1.70), 0.05, (2, 24), (60, 104), 3, (6, 20), 955,
-                                 stalk=0.38, smallest=0.62, stalk_r=0.008),
-    "vegetable_fern": FernForm(0.92, 7, (0.52, 1.40), 0.06, (6, 26), (62, 100), 3, (8, 24), 956,
-                               stalk=0.30, smallest=0.66, stalk_r=0.007),
+    "sword_fern": FernForm(0.65, 10, (0.15, 1.00), 0.05, (10, 34), (60, 102), 3, (8, 20), 954),
+    "understorey_palm": FernForm(1.0, 8, (0.62, 1.40), 0.05, (2, 24), (60, 104), 3, (6, 20), 955,
+                                 stalk=0.45, smallest=0.62, stalk_r=0.008),
+    "vegetable_fern": FernForm(0.92, 7, (0.52, 1.30), 0.06, (6, 26), (62, 100), 3, (8, 24), 956,
+                               stalk=0.42, smallest=0.66, stalk_r=0.007),
     "wild_coffee": FernForm(1.2, 11, (0.44, 1.25), 0.10, (0, 20), (8, 46), 2, (4, 30), 957,
                             smallest=0.6),
-    "woodland_sedge": FernForm(0.28, 9, (0.18, 0.52), 0.03, (8, 38), (76, 124), 3, (5, 18), 958),
+    "woodland_sedge": FernForm(0.3, 9, (0.18, 0.58), 0.03, (8, 38), (76, 124), 3, (5, 18), 958),
 }  # fmt: skip
 
 #: The cottongrass's stems with their white heads.
@@ -157,7 +162,7 @@ def _blades(f: FernForm, h: int, n: int, wide_mm: tuple[float, float],
 @cache
 def _sedge() -> bytes:
     greens = ("#5f8a3a", "#6d9844", "#527a34", "#83a653")
-    return _blades(FORMS["woodland_sedge"], 512, 9, (6.0, 8.0), greens)
+    return _blades(FORMS["woodland_sedge"], 512, 11, (4.5, 6.5), greens)
 
 
 @cache
@@ -260,7 +265,7 @@ def _sword_card() -> bytes:
     pairs = 38
     for k in range(pairs):
         s = k / (pairs - 1)
-        t = 0.12 + 0.865 * s
+        t = 0.18 + 0.805 * s
         reach = min(1.0, 0.62 + 2.2 * s) * min(1.0, 1.75 * (1.0 - s) + 0.05)
         for way in (-1.0, 1.0):
             x, y = _curve(spine, t)
@@ -360,10 +365,10 @@ def _coffee_card() -> bytes:
             t = (0.36 if main else 0.30) + (0.62 if main else 0.68) * k / (n - 1)
             x, y = _curve(line, t)
             for way in (-1.0, 1.0):
-                ln = rng.uniform(118.0, 150.0) / mm
+                ln = rng.uniform(95.0, 145.0) / mm
                 rise = 0.10 + 0.55 * t + rng.uniform(-0.12, 0.12)
                 rgb, g = _pick(rng, greens)
-                _leaf(img, (x, y), (x + way * ln * 0.88, y - ln * rise), 48 / mm, rgb, g, veins=8,
+                _leaf(img, (x, y), (x + way * ln * 0.88, y - ln * rise), 44 / mm, rgb, g, veins=8,
                       blunt=0.25)  # fmt: skip
         x, y = line[2]
         for way in (-1.0, 1.0):

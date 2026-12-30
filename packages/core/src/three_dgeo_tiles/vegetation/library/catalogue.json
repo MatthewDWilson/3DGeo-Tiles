@@ -13192,7 +13192,8 @@
    ],
    "references": [
     "docs/decisions/0151-plants-from-land-cover.md",
-    "https://en.wikipedia.org/wiki/Vaccinium_myrtillus"
+    "https://doi.org/10.3389/fphar.2022.909914",
+    "https://www.gbif.org/species/224054058"
    ],
    "added_in": "1.48.0",
    "status": "own",
@@ -13227,8 +13228,9 @@
    ],
    "references": [
     "docs/decisions/0151-plants-from-land-cover.md",
-    "https://en.wikipedia.org/wiki/Rubus_ursinus",
-    "https://en.wikipedia.org/wiki/Rubus_armeniacus"
+    "https://archive.org/details/manualoffloweri00jeps",
+    "https://www.gbif.org/species/224056392",
+    "https://www.gbif.org/species/224056400"
    ],
    "added_in": "1.48.0",
    "status": "own",
@@ -13264,8 +13266,8 @@
    ],
    "references": [
     "docs/decisions/0151-plants-from-land-cover.md",
-    "https://en.wikipedia.org/wiki/Eriophorum_vaginatum",
-    "https://en.wikipedia.org/wiki/Eriophorum_angustifolium"
+    "https://www.gbif.org/species/224053792",
+    "https://archive.org/details/illustratedflora01britrich"
    ],
    "added_in": "1.48.0",
    "status": "own",
@@ -13276,7 +13278,8 @@
   "prayer_plant": {
    "genus": "Goeppertia",
    "species": [
-    "Goeppertia warszewiczii"
+    "Goeppertia reginae",
+    "Goeppertia albobracteata"
    ],
    "family": "Marantaceae",
    "form": "grass_star",
@@ -13300,8 +13303,8 @@
    ],
    "references": [
     "docs/decisions/0151-plants-from-land-cover.md",
-    "https://en.wikipedia.org/wiki/Goeppertia_warszewiczii",
-    "https://en.wikipedia.org/wiki/Goeppertia"
+    "https://www.gbif.org/species/316581163",
+    "https://www.gbif.org/species/316581164"
    ],
    "added_in": "1.48.0",
    "status": "own",
@@ -13336,20 +13339,19 @@
    ],
    "references": [
     "docs/decisions/0151-plants-from-land-cover.md",
-    "https://en.wikipedia.org/wiki/Polystichum_munitum",
-    "https://en.wikipedia.org/wiki/Polystichum_acrostichoides"
+    "https://archive.org/details/manualoffloweri00jeps",
+    "https://archive.org/details/floraofsoutheast00smal"
    ],
    "added_in": "1.48.0",
    "status": "own",
    "seed": 954,
-   "height_m": 0.75,
+   "height_m": 0.65,
    "version": "1.0.0"
   },
   "understorey_palm": {
    "genus": "Geonoma",
    "species": [
-    "Geonoma",
-    "Chamaedorea elegans"
+    "Geonoma brongniartii"
    ],
    "family": "Arecaceae",
    "form": "grass_star",
@@ -13372,14 +13374,12 @@
    ],
    "references": [
     "docs/decisions/0151-plants-from-land-cover.md",
-    "https://plants.ces.ncsu.edu/plants/chamaedorea-elegans/",
-    "https://en.wikipedia.org/wiki/Geonoma",
-    "https://en.wikipedia.org/wiki/Chamaedorea_elegans"
+    "https://www.gbif.org/species/160342509"
    ],
    "added_in": "1.48.0",
    "status": "own",
    "seed": 955,
-   "height_m": 1.1,
+   "height_m": 1.0,
    "version": "1.0.0"
   },
   "vegetable_fern": {
@@ -13408,7 +13408,7 @@
    ],
    "references": [
     "docs/decisions/0151-plants-from-land-cover.md",
-    "https://en.wikipedia.org/wiki/Diplazium_esculentum"
+    "https://www.gbif.org/species/220351404"
    ],
    "added_in": "1.48.0",
    "status": "own",
@@ -13420,7 +13420,7 @@
    "genus": "Psychotria",
    "species": [
     "Psychotria nervosa",
-    "Palicourea elata"
+    "Palicourea llanurensis"
    ],
    "family": "Rubiaceae",
    "form": "grass_star",
@@ -13445,9 +13445,8 @@
    ],
    "references": [
     "docs/decisions/0151-plants-from-land-cover.md",
-    "https://levypreserve.org/plant-listings/psychotria-nervosa/",
-    "https://gardeningsolutions.ifas.ufl.edu/plants/trees-and-shrubs/shrubs/wild-coffee/",
-    "https://en.wikipedia.org/wiki/Palicourea_elata"
+    "https://doi.org/10.3897/phytokeys.281.206956",
+    "https://archive.org/details/floraofsoutheast00smal"
    ],
    "added_in": "1.48.0",
    "status": "own",
@@ -13482,13 +13481,13 @@
    ],
    "references": [
     "docs/decisions/0151-plants-from-land-cover.md",
-    "https://en.wikipedia.org/wiki/Carex_sylvatica",
-    "https://en.wikipedia.org/wiki/Carex_pensylvanica"
+    "https://www.gbif.org/species/224053937",
+    "https://archive.org/details/illustratedflora01britrich"
    ],
    "added_in": "1.48.0",
    "status": "own",
    "seed": 958,
-   "height_m": 0.28,
+   "height_m": 0.3,
    "version": "1.0.0"
   },
   "alang_alang": {

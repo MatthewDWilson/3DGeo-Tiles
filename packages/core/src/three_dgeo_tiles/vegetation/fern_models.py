@@ -79,7 +79,7 @@ class FernForm:
 
 
 FORMS: dict[str, FernForm] = {
-    "crown_fern": FernForm(0.6, 9, (0.19, 0.95), 0.03, (8, 26), (66, 110), 3, (8, 20), 940),
+    "crown_fern": FernForm(0.6, 9, (0.17, 0.95), 0.03, (8, 26), (66, 110), 3, (8, 20), 940),
     "bracken": FernForm(
         1.1, 7, (0.8, 1.42), 0.42, (0, 7), (58, 92), 3, (18, 32), 941, stalk=0.29, smallest=0.55
     ),

@@ -8,19 +8,21 @@ The `trees` library's own versions (see `README.md`). Package versions are in th
 
 | Model | Plant | Height | Triangles |
 |---|---|---:|---:|
-| woodland_sedge | *Carex* | 0.28 m | 108 |
+| woodland_sedge | *Carex* | 0.3 m | 108 |
 | bilberry | *Vaccinium myrtillus* | 0.36 m | 96 |
 | cottongrass | *Eriophorum* | 0.42 m | 116 |
-| sword_fern | *Polystichum* | 0.75 m | 120 |
+| sword_fern | *Polystichum* | 0.65 m | 120 |
 | bramble | *Rubus* | 0.8 m | 120 |
 | prayer_plant | *Goeppertia*, *Calathea* | 0.85 m | 112 |
 | vegetable_fern | *Diplazium* | 0.92 m | 98 |
-| understorey_palm | *Geonoma*, *Chamaedorea* | 1.1 m | 112 |
+| understorey_palm | *Geonoma*, *Chamaedorea* | 1.0 m | 112 |
 | wild_coffee | *Psychotria*, *Palicourea* | 1.2 m | 88 |
 
-- Drawn in code, within the sizes of the pages each catalogue entry names. No source gave the prayer plant's size, the palm's leaf length or the width of the wild coffee's leaves: those, the colours and the numbers of leaves are judgements.
+- Drawn in code, within the sizes given by the sources each catalogue entry names, all CC BY 4.0, CC0 or in the public domain. Where none gave a figure it is a judgement, listed in `floor_models.py`.
 - Left out: flowers, fruit, autumn colour, and the bare winter stems of bilberry and bramble.
 - Forest rows of the biome mixes 1, 2, 4, 5, 6 and 12, and the wetland rows of tundra (11), name them. New Zealand's rows are unchanged. The shares are estimates.
+### Changed
+- **crown_fern**: fronds 17 cm wide instead of 19, as Flora of New Zealand gives at most 17.5 cm.
 
 ## [1.47.0]
 ### Added
