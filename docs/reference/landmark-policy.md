@@ -671,10 +671,10 @@ Before a model is made or a building is proposed, search for an open one by name
 and by place, with the licence set to CC BY, CC0 or public domain:
 
 - **Sketchfab:** search by hand or through its official search API, to learn which buildings others have
-  modelled. The label is the uploader's own; section 6.1 applies. Its terms forbid scraping, and a
-  download needs the user's own account, so nothing from it goes into builds or the library
-  automatically. **We never take a building's shape from a model there** (owner, hub #65, 30 December
-  2026, 22:16 UTC).
+  modelled. The label is the uploader's own; section 6.1 applies. Its terms forbid scraping (read by
+  the owner, hub #65, 30 December 2026, 22:16 UTC), and a download needs the user's own account, so
+  nothing from it goes into builds or the library automatically. We don't shape our own models from
+  models there ([ADR 0156](../decisions/0156-models-of-single-buildings.md)).
 - **ImmersiveMap** (<https://immersivemap.dev/models/>): made by AI agents from OpenStreetMap outlines and
   photographs, mostly CC0. Its public API (`/api/models`) gives each model's position, licence and, for
   many, its photographs. Read on 31 December 2026: 3,591 models, 3,444 of them CC0. 1,335 have no
