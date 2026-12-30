@@ -171,7 +171,7 @@ A mix's `low` list gives only the plants and their shares. Two things are set in
 - **Wetland plants are tufts too:** the stage takes the library's grass and wetland modules as its models, where the library has them.
 - **Mapped lawns and fields are not planted:** the land map can call a park's lawn or a playing field grassland. Land mapped as park, grass, garden, pitch, golf course, residential, farmland and the like (`KEPT_SHORT` in `groundcover/land.py`) is left out. The water edge inside it is still planted. A lawn that is not mapped, such as a private yard outside a residential polygon, is not caught.
 - **One exception to the arrangement:** pūrei stands as a drift 1.5 m apart (the flora agent's value).
-- **Grassland only where the map says it is native. This is narrower than ADR 0151 section 5,** which lists grassland among the planted classes without a condition. The first Kaiapoi build showed why: the map's grassland there is mostly grazed paddock that nothing maps as farmland, and tufts scattered across a paddock look worse than plain ground. From global data the origin is always unknown, so no grassland is planted until a source gives the origin (in New Zealand, LCDB). The flora agent proposed the rule after seeing the pictures.
+- **Grassland only where the map says it is native. This is narrower than ADR 0151 section 5,** which lists grassland among the planted classes without a condition. The first Kaiapoi build showed why: the map's grassland there is mostly grazed paddock that nothing maps as farmland, and tufts scattered across a paddock look worse than plain ground. From global data the origin is always unknown, so no grassland is planted until a source gives the origin (in New Zealand, LCDB). The flora agent proposed the rule after seeing the pictures. The owner agreed (hub #65, 30 December 2026: "I agree about the grassland. This is a source data issue - and another to flag for the issues register, in case we can think of another solution."). It is in the issues register as a source data issue.
 - **The water edge, in two zones** (the flora agent's rule; the 5 m and 2 m are its estimates):
   - raupō and kuawa grow in shallow water, so they stand only in a margin 2 m out from water areas at least 5 m wide (a wide reach, a lake or a pond);
   - the other edge plants keep the whole 3 m strip, beside streams too;
@@ -203,6 +203,7 @@ A mix's `low` list gives only the plants and their shares. Two things are set in
 
 - **No plants are placed by this route yet.** The mixes and the map reader come in a later part of ADR 0151; until then the route finds no mix and writes no layer.
 - The Kaiapoi numbers and the picture are from a trial build with the mixes and wetland models taken from their own branches, which are not on main yet. They are repeated on main before the merge.
+- **Forest understorey:** forest stays a planted class with a low share, but the mixes name no plant for it yet. The owner would welcome a few (hub #65, 30 December 2026: "Just a few though, as it won't often be seen"); the flora agent makes them.
 - Shrubs (kānuka, mānuka) are not tuft models: they come with the shrub placement of #310, by the same rule.
 - Hard ground that nothing maps (a yard or a quay beside water) can get a few edge plants.
 - One mix for a site: a site that spans two ecoregions takes its centre's.
