@@ -2,7 +2,7 @@
 
 All notable changes to 3DGeo-Tiles are recorded here. The format loosely follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions follow [Semantic Versioning](https://semver.org); see `VERSIONING.md` for the project's policy and why it starts at 0.1.0.
 
-## [0.282.2] - 2026-12-31
+## [0.282.2] — 2026-12-31
 - **The terrain QA checks the ground model against the surface model** (ADR 0153 §1, V3b). The terrain stage result gains `ground_vs_surface`: the medians of the ground (DEM) and surface (DSM) models inside the AOI, and the ground's height above the surface. The QA report fails a ground model whose median lies more than 10 m above the surface's, or more than 30 m below it. A GEDTM30 extract read with its wrong scale tag would lie about 90 m low at Tapajós; one read ten times too high would be far above. Sites without a surface model are not checked. Tiles don't change.
 
 ## [0.282.1] — 2026-12-31
