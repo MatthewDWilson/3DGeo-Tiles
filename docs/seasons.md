@@ -9,8 +9,7 @@ product without it shows the panel disabled, with a pointer to this page.
 Add `--season time-slider` to the build (ADR 0103):
 
 ```bash
-pixi run 3dgeo-tiles build --aoi <aoi.geojson> --profile <profile.yml> \
-  --config <pipeline.yml> --season time-slider
+pixi run 3dgeo-tiles build --aoi <aoi.geojson> --profile <profile.yml> --season time-slider
 ```
 
 The build needs the tree models, which are a separate download.
@@ -19,48 +18,30 @@ The build needs the tree models, which are a separate download.
 
 You need these only to *build* a product with the slider, not to view one.
 
-1. **Download the library** from the [3DGeo-Flora releases](https://github.com/MatthewDWilson/3DGeo-Flora/releases), and check that it arrived whole. Use the newest release:
+```bash
+pixi run fetch-library
+```
 
-   ```bash
-   V=1.42.0
-   curl -LO https://github.com/MatthewDWilson/3DGeo-Flora/releases/download/v$V/3dgeo-flora-trees-$V.zip
-   curl -LO https://github.com/MatthewDWilson/3DGeo-Flora/releases/download/v$V/3dgeo-flora-trees-$V.zip.sha256
-   sha256sum -c 3dgeo-flora-trees-$V.zip.sha256
-   unzip 3dgeo-flora-trees-$V.zip -d ~/3dgeo-data/trees
-   ```
+It downloads the models and photo textures from the [3DGeo-Flora](https://github.com/MatthewDWilson/3DGeo-Flora) release that your version of 3DGeo-Tiles was tested with, about 240 MB, into `~/3dgeo-data/library/`. It checks every file. If it is interrupted, run it again: it carries on where it stopped.
 
-   It is 241 MB, and 381 MB unzipped.
-2. **Check that it fits your version of 3DGeo-Tiles:**
+Run it once, and again after an update that uses a newer release; the build tells you when it is needed. Nothing has to be set in the config.
 
-   ```bash
-   T=~/3dgeo-data/trees/3dgeo-flora-trees-$V
-   pixi run python scripts/library_build.py --models-dir $T/models --textures-dir $T/textures
-   ```
+**Checked** on the Kaiapoi sample from [GETTING-STARTED.md](GETTING-STARTED.md), with release 1.45.0: the download took 46 seconds, and the build with `--season time-slider` passed QA.
 
-   The last line should end with `0 errors`. Warnings about triangles are normal. The download's version can be lower than the one shown there: it holds only the exported models and the photo textures, and many library changes don't touch those. If it reports errors, look for a newer release.
-3. **Copy `config/pipeline.yml`** and set these two lines in the copy. Pass the whole file with `--config`: it replaces the standard settings, so a file with only these lines won't work.
-
-   ```yaml
-   vegetation:
-     instancing:
-       models_dir: ~/3dgeo-data/trees/3dgeo-flora-trees-1.42.0/models
-       textures_dir: ~/3dgeo-data/trees/3dgeo-flora-trees-1.42.0/textures
-   ```
-
-**Checked** with the 1.42.0 download on the Kaiapoi sample from [GETTING-STARTED.md](GETTING-STARTED.md), on 0.260.0: the library check gave `trees 1.42.0: 853 files, 0 errors`, and the build with `--season time-slider` took 70 seconds and passed QA. (The 1.38.0 check also confirmed in the viewer that the trees change with the slider.)
+**To use your own models instead,** for work on the library, copy `config/pipeline.yml`, set `vegetation.instancing.models_dir` and `textures_dir` in the copy, and pass it with `--config`. Pass the whole file: it replaces the standard settings.
 
 **The product is large:** the build copies the whole library into it, about 390 MB, however small the area.
 
-**Credit:** the models and textures are CC BY 4.0. The download's `ATTRIBUTION.md` lists every source.
+**Credit:** the models and textures are CC BY 4.0. The product's `ATTRIBUTION.md` lists every source.
 
 ### What the switch does
 
 The switch does three things:
 
 1. **Detailed trees:** it turns vegetation instancing on. The build makes some of the tree
-   models itself, and reads the others from the folder named by
-   `vegetation.instancing.models_dir` in the pipeline config (ADR 0082, 0086). Without that
-   setting it stops at once and says so. It needs all the models, whatever the site.
+   models itself, and reads the others from the fetched library (ADR 0082, 0086, 0149).
+   If the library is missing or damaged, the build stops at once and says so. It needs all
+   the models, whatever the site.
 
 2. **The style:** it sets the style's season mode to the slider. Any `--style` works. A
    style without a season block gets Canterbury's deciduous shares and leaf-off colours;
@@ -143,6 +124,7 @@ vegetation:
 
 - **Inside a polygon:** its species replace the style's, and its share decides any tree whose species doesn't. The first polygon in the file wins where polygons overlap.
 - **Credits:** the file is credited in the product's ATTRIBUTION.md, and in each tree's `licence_refs`.
+- **Licence:** use only open data for now, not a file with a non-commercial licence ([why, and the alternative](licences.md#adding-your-own-data)).
 - **Errors:** a species name the table doesn't know stops the build, with the name shown.
 - **Example:** `docs/examples/porirua-native-bush.geojson`.
 

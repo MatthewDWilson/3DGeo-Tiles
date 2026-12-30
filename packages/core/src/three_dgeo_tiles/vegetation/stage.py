@@ -861,10 +861,11 @@ def library_inputs(inst_cfg: Mapping[str, Any]) -> dict[str, Any]:
     model file and the texture records, and of the code that generates models and
     textures (ADR 0090). In the fingerprint when instancing is on, so a new library
     version, model, texture or generator rebuilds the detail tiles."""
+    from three_dgeo_tiles.vegetation import flora
     from three_dgeo_tiles.vegetation import instancing as inst
 
     lib_cfg = inst_cfg.get("library") or {}
-    mdir = Path(str(inst_cfg["models_dir"])).expanduser()
+    mdir, tdir = flora.source_dirs(inst_cfg)
     files: dict[str, str] = {}
     for name, _leaf, _bark in EXPORTED_MODELS:
         meta = mdir / f"{name}.json"
@@ -874,11 +875,8 @@ def library_inputs(inst_cfg: Mapping[str, Any]) -> dict[str, Any]:
                 files[f] = hashlib.sha256((mdir / f).read_bytes()).hexdigest()
     here = Path(__file__).parent
     generators = [*sorted(here.glob("*_models.py")), here / "instancing.py"]
-    tdir = inst_cfg.get("textures_dir")
     textures = (
-        hashlib.sha256((Path(str(tdir)).expanduser() / "textures.json").read_bytes()).hexdigest()
-        if tdir
-        else "generated"
+        hashlib.sha256((tdir / "textures.json").read_bytes()).hexdigest() if tdir else "generated"
     )
     return {
         # what the stage writes about the library: 2 adds the texture credits (ADR 0088)
@@ -1907,9 +1905,11 @@ class VegetationStage:
         quarter over ``max_triangles`` is replaced by its own quarters, down to
         ``max_depth`` levels below L3."""
         from three_dgeo_tiles.crs import enu_to_gltf, nztm_to_enu
+        from three_dgeo_tiles.vegetation import flora
         from three_dgeo_tiles.vegetation import instancing as inst
 
-        mdir = Path(str(cfg["models_dir"])).expanduser()
+        # photo textures (A2, ADR 0088); None: generated
+        mdir, tdir = flora.source_dirs(cfg)
         models = [inst.build_model(m, mdir, inst.GENERATED_MODELS) for m in TREE_MODELS]
         mr_cfg = cfg.get("mid_range") or {}
         mid_range = bool(mr_cfg.get("enabled"))
@@ -1917,8 +1917,7 @@ class VegetationStage:
             models = models + [inst.mid_model(m) for m in models]
         heights = MODEL_HEIGHTS
         sets = DETAIL_MODELS
-        tdir = cfg.get("textures_dir")  # photo textures (A2, ADR 0088); None: generated
-        textures = inst.texture_files(Path(str(tdir)).expanduser() if tdir else None)
+        textures = inst.texture_files(tdir)
         if mid_range:
             textures = inst.with_mid_texture(textures)
         lib_cfg = cfg.get("library") or {}

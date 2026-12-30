@@ -959,7 +959,7 @@ Per surface (a planar polygon with holes):
 2. The plane normal is computed by Newell's method from the exterior ring.
 3. The rings are projected onto an orthonormal basis of the plane, triangulated with earcut (`mapbox_earcut` 2.1.*), and mapped back; every triangle is wound like the exterior ring.
 4. Ground surfaces are dropped. Zero-area surfaces (zero Newell normal) are skipped, not fatal.
-5. The triangles must reproduce the surface's Newell area within 1 % (`area_tol` = 0.01); otherwise the whole LoD is rejected (non-planar or self-intersecting rings).
+5. The triangles must reproduce the surface's Newell area within 1 % (`area_tol` = 0.01); otherwise the whole LoD is rejected (non-planar or self-intersecting rings). Both areas are taken near the surface itself, not from map coordinates: until algorithm version 31 the Newell area was summed about the map origin, where rounding is a few cm², and one roof sliver of that size could reject a whole model.
 
 A surface without a semantic value is treated as a wall.
 
@@ -978,6 +978,13 @@ Every footprint also gets LoD1 heights, used as the fallback and to classify uno
 | Overture `height` above ground | `overture` | 0.4 |
 | Overture `num_floors` × 3.0 m above ground | `overture` | 0.4 |
 | 6.0 m above ground | `default` | 0.2 |
+
+- **Check of the first rule** ([#335](https://github.com/MatthewDWilson/3DGeo-Tiles/issues/335)): the building points can lie on a small tall part of the footprint, or on something taller beside it.
+  - Each 1 m cell of the footprint gets one height: the median of its class-6 points, or the DSM where it has none.
+  - If less than `MIN_REACH` = 0.3 of the cells come within 2 m of the points' P70 or above it, the roof is the P70 of the cell heights instead, with `height_source` `dsm`. That value then stands for the points and the DSM together, not for the DSM alone.
+  - If that would be less than `MIN_COMBINED_M` = 2.0 m above ground, too low for a building, the points' P70 stays. The footprint is then empty, or its building is newer than the LiDAR.
+  - `buildings_qa.json` counts both cases for plain blocks (`lod1_reach`: `replaced`, `kept`).
+  - The DSM is not used alone, because it leaves out glass canopies and falls to the ground in dark roofs that return few points.
 
 Plan §6.5 fixes only the `default` confidence; the others are the project's choice ([ADR 0016](decisions/0016-m6-buildings-roofer.md) item 10).
 
@@ -2984,7 +2991,10 @@ Results from version 0.260.2, both sites built without their official buildings 
 | Official minus LiDAR surface, median | −0.16 m | −0.46 m |
 
 - **Large errors:** 194 buildings at Zurich and 55 at Luxembourg are more than 1 m off in height. Where only one of the two disagrees with the LiDAR surface by more than 1 m, it is ours 65 and 21 times, and the official model 70 and 15 times. One building of ours at each site among those is a full LiDAR roof (LoD2.2). The others are simpler fallback shapes.
-- **Known fault:** a plain block (LoD1) takes its height from the points classed as building. Where those cover only a small, tall part of the footprint, the whole block gets that height. 46 buildings at Zurich and 71 at Luxembourg stand more than 3 m above the median LiDAR surface in their footprint.
+- **Plain blocks (LoD1), since corrected:** the tables above are from products built before the check of section 5.4 (#335). A block then took its height from the building points even where they covered only a small, tall part of the footprint. With the check, over the plain blocks that match an official building:
+  - Zurich: the mean height error goes from 3.94 to 2.96 m, and the blocks more than 3 m too tall from 40 to 25.
+  - Luxembourg: 2.01 to 1.11 m, and 12 to 5.
+  - Blocks more than 3 m too low stay at 6 and 2.
 - **Code:** `scripts/evaluate/score_buildings.py`; tests in `packages/core/tests/unit/test_score_buildings.py`.
 
 #### Terrain scored against LiDAR ground

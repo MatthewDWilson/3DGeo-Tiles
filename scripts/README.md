@@ -19,7 +19,6 @@ Run these from the repository root. Python scripts need `pixi run python scripts
 | `catalogue/` (the others) | Pictures and tables for the pages in `docs/catalogue/` |
 | `spike_instancing/` | Exports tree models from EZ-Tree and prepares their textures |
 | `phenology/build_profiles.py` | Writes the table of seasonal colours |
-| `guti_species_areas.py` | Writes a species-area file from the Global Urban Tree Inventory |
 
 **Testing and evidence**
 

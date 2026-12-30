@@ -2,6 +2,85 @@
 
 All notable changes to 3DGeo-Tiles are recorded here. The format loosely follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions follow [Semantic Versioning](https://semver.org); see `VERSIONING.md` for the project's policy and why it starts at 0.1.0.
 
+## [0.272.0] — 2026-12-30
+
+### Added
+- **`pixi run fetch-library`** (ADR 0149, V3f b; PR #373): one command downloads the plant library that builds with detailed trees or the season slider need, from the 3DGeo-Flora release pinned in `flora.lock.json` (1.45.0), and checks every file. No zip to unpack and no config to edit. `models_dir` and `textures_dir` still work for your own folders.
+
+### Changed
+- **Builds with detailed trees** and no `models_dir` in the config use the fetched library, and stop with the command to run if it is missing or damaged. They draw the library's photo textures for grass tufts too. Default products don't change.
+- **Photo credits** in those products use each source's own full wording.
+
+## [0.271.0] — 2026-12-30
+
+### Added
+- **The ecoregion source, RESOLVE Ecoregions 2017 (ADR 0151 step 3, part 1 of 2; PR #366).** The species mixes that come next are keyed by ecoregion, then country, then biome.
+  - **Source:** `resolve.ecoregions_2017` (`config/sources/defaults.yml`), with a new role `ecoregion`: 846 ecoregions in 14 biomes, CC BY 4.0 (Dinerstein et al. 2017, *BioScience* 67(6), doi:10.1093/biosci/bix014). One 149 MB zip, fetched over `http_file` and cached. It is `required: false` and in no profile yet.
+  - **Credit:** the role is credited with the vegetation layer, and `licences.py` has the short credit "RESOLVE Ecoregions 2017 (Dinerstein et al.)".
+  - **The `landcover` stage**, when `vegetation.species_from_land` is on and the source is locked: it reads the ecoregions meeting the AOI by bounding box, clips them to the frame and merges each one's parts. It writes them to `landcover_ecoregions.geojson` and lists them in `landcover_qa.json`, each with its biome and share of the frame. Without the source, QA notes "mixes by country only". New module `landcover/ecoregion.py`.
+  - **[verify] done:** the URL, size, date, sha256, CRS and fields are recorded in `docs/STATUS.md` (M12), and ADR 0151's [verify] sentence is replaced.
+- **What re-runs:** the `landcover` stage's algorithm version goes from 1 to 2, so it re-runs once on each site's next build. With the switch off, as at every site today, that run reads and writes nothing. No stage has `landcover` upstream yet, so nothing downstream rebuilds, and product ids don't change. The only visible difference is the new `landcover` fingerprint in each product's `qa/stages.json`. Output format unchanged.
+- **Checks:** a Kaiapoi sample with the switch on passed QA. It found ecoregion 190 (Canterbury-Otago tussock grasslands, biome 8) at share 1.0, and its `ATTRIBUTION.md` credits RESOLVE. Bounding-box reads gave Tapajós 476 and 507 (biome 1) and Franz Josef 180 (biome 4) and 194 (biome 10).
+
+## [0.270.6] — 2026-12-30
+
+### Changed
+- **The automatic tests run in two jobs side by side (ADR 0056 amendment; PR #369).** No product changes.
+  - The single job ran lint, unit tests and integration tests one after the other. It took 17 to 30 minutes, and one run was cancelled at the old 30-minute limit.
+  - They are now `lint + unit tests (ubuntu-latest)` and `integration tests + doctor (ubuntu-latest)`, which took 10 and 8 minutes in the first run. No test is dropped, and each job has a 45-minute limit.
+  - The merge gate is still every check green. With the viewer suite that is three checks.
+
+## [0.270.5] — 2026-12-30
+
+- Docs: interim advice on your own data files (#371), at the owner's request. Until the OSM Foundation answers, add only open data, or leave out OpenStreetMap; `licences.md` says how, with the steps tested on the Kaiapoi sample.
+
+## [0.270.4] — 2026-12-30
+
+### Removed
+- **The GUTI add-in** (#370; the owner, hub #65). `scripts/guti_species_areas.py`, `vegetation/guti.py` and their test are gone. They read a GUTI spreadsheet that a user downloaded, and no default build, profile or config used them. ADR 0105 §5 is amended with the reason: the open species priors (ADR 0113) do the same job from openly licensed inventories. GUTI stays cited as a paper, since its source lists gave the 480 city names behind the GBIF, OSM and TreeGOER layers. No part of the pipeline reads GUTI's data. The licence gate for a user's own non-commercial file is unchanged. No output changes.
+
+## [0.270.3] — 2026-12-30
+
+### Changed
+- **Documentation only: ADR 0154, building parts, parked** (#358, v1.0 plan item V2 b). The spike's counts at every built site and at Musina, why reading Overture's `building_part` records would change little at the v1.0 sites, and the condition for adding them later: parts are extra geometry inside the same building feature. The owner parked the decision (hub #65, 30 December 2026). No code or product changes.
+
+## [0.270.2] — 2026-12-30
+- **Draft land-cover mappings for the United States and Canada (ADR 0151, V1 plan V3s; PR #353).** `usgs.nlcd_2021.yml` (NLCD 2021, all 20 classes) and `nrcan.land_cover_2020.yml` (NRCan 2020 Land Cover of Canada, all 15 classes), both `status: draft`, so they are read only with `--landcover-drafts`; no build changes. Only what a class's definition states is set: NLCD forests set the leaf habit, Canada's needleleaf and broadleaf forests the leaf type; `origin` is native for NLCD 71 and 72 and planted for 81, and unknown elsewhere. A new test loads every shipped mapping and pins the NLCD origin values.
+
+## [0.270.1] — 2026-12-30
+- **The stored validator report is short:** `qa/validator-report.json` keeps every error and warning with its full tree, and replaces the info-only branches with a count of each info message (`infoMessages`). The validator repeats each info per tile, so the report was 2.8 MB at Kaiapoi and 27 MB with seasons; it is now under 1 KB there. The error, warning and info totals are unchanged, and the QA report reads only those.
+- **Zero-area triangles get a defined normal in quantized tiles:** their normal (NaN) is written as 0 explicitly. It was written as 0 before by an undefined cast, which logged `invalid value encountered in cast`; the bytes are unchanged.
+
+## [0.270.0] — 2026-12-30
+
+### Changed
+- **Detailed roofs no longer rejected for rounding (ADR 0016 amendment; #359, PR #360).** Default products change at sites with LiDAR, mostly for large city buildings, which were drawn as one flat block (LoD1.2).
+  - The check that a roof surface's triangles match its area to 1% took the area from full map coordinates, where rounding is a few cm². It now takes it near the surface itself. The 1% limit is unchanged.
+  - Of the models the check had rejected, those that now pass are Auckland 573 of 665, Zurich 56 of 100 (built without the official models), Christchurch 26 of 44, Tucson 18 of 38 and Basel tripoint 3 of 7. The rest have a real mismatch and stay blocks.
+  - In a Zurich test build without the official models, the 65 buildings that went from a block to a detailed roof have a mean roof error of 1.19 m, down from 4.03 m.
+  - The buildings stage's algorithm version is 31, so its cached results are rebuilt.
+
+## [0.269.0] — 2026-12-30
+
+### Added
+- **Wetland plants for New Zealand** (v1.0 plan, V3s; ADR 0151 section 5; PR #356): raupō, with and without its brown spikes, kuawa, pūrei, wīwī and oioi, in tree library 1.45.0. The owner approved them on hub #65 (29 December 2026). Nothing places them yet, so products are unchanged until the land-cover mixes use them.
+
+## [0.268.1] — 2026-12-30
+- **CI: the "lint + tests" job may run for 45 minutes** (was 30). On pull requests it took 28 min 34 s (#345), 29 min 34 s (#355) and 30 min 2 s (#365, cancelled at the limit after every step had passed); on `main` it takes 20 to 22 minutes. The viewer job keeps 30 minutes.
+
+## [0.268.0] — 2026-12-30
+
+### Changed
+- **Plain block buildings no taller than their footprint supports (ADR 0016 amendment; #335, PR #350).** Default products change at sites with LiDAR, for buildings drawn as a plain block (LoD1).
+  - Where less than 30% of the footprint reaches the height of the LiDAR's building points, the block takes its height from the whole footprint: the building points, and the surface model where there are none. Such a height is recorded as `dsm`.
+  - It keeps the old height where the new one would be under 2 m, because such a building is probably newer than the LiDAR.
+  - Against the official models (test builds without them), the mean height error of plain blocks falls from 3.94 to 2.96 m at Zurich and from 2.01 to 1.11 m at Luxembourg. Among the blocks with a height from LiDAR points, weighted by area, Zurich's error rises from 3.40 to 3.78 m, because of four building sites (without them it falls from 2.93 to 2.05 m).
+  - `buildings_qa.json` gains the block `lod1_reach`. The buildings stage's algorithm version is 30, so its cached results are rebuilt.
+
+## [0.267.1] — 2026-12-30
+
+- **Zenodo draft texts, and the ground error without LiDAR** (documentation only). `docs/ZENODO.md` has draft texts for the software and example-product records of version 1.0 (V9), with placeholders for the authors, the statement on the use of AI and the DOIs. `docs/ADD-A-LOCATION.md` gives the ground error under forest from ten sites, in place of two, and points to the shipped Emmendingen profile.
+
 ## [0.267.0] — 2026-12-30
 
 - **Texture credits with the source's title and its own wording** (ADR 0150 part 1; tree library 1.44.0): each product's `attribution.json` asset entries gain `title` and `credit`, and `ATTRIBUTION.md` credits each photo or print texture as "title (link), credit, licence". CC BY 2.0 and 3.0, the licences of about a hundred of the textures, ask for the work's title where one is given; products gave only the author's short name and the link. Credits are now as the source words them, e.g. iNaturalist's "(c) Name, some rights reserved (CC BY)", or a herbarium's line with its specimen number.
