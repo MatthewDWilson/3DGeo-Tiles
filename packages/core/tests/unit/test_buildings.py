@@ -26,6 +26,7 @@ from three_dgeo_tiles.buildings.cityjson import (
     newell_normal,
     parse_feature,
     read_cityjsonseq,
+    surface_area,
     triangulate_surface,
 )
 from three_dgeo_tiles.buildings.lod1 import (
@@ -157,6 +158,32 @@ def test_zero_area_surface_is_skipped() -> None:
     part["semantics"]["values"][0].append(2)
     m = mesh_lod(parse_feature(doc, TF), "2.2")
     assert tri_area(m, m.kind == WALL) == pytest.approx(32 * 6.0)
+
+
+@pytest.mark.parametrize(
+    "origin", [(X0, Y0), (1_758_748.017, 5_915_410.455), (2_683_000.0, 1_247_000.0)]
+)
+def test_surface_area_does_not_depend_on_map_coordinates(origin: tuple[float, float]) -> None:
+    # Slivers of 5 to 150 cm2, as roofer leaves between roof planes.
+    rng = np.random.default_rng(1)
+    for _ in range(200):
+        a, b = rng.uniform(0.3, 3.0), rng.uniform(0.003, 0.01)
+        ring = np.array([[0, 0, 5], [a, 0, 5], [a, b, 5.002], [0, b, 5.002]], float)
+        far = np.round(ring + np.array([*origin, 0.0]), 3)
+        near = far - far[0]
+        assert surface_area([far]) == pytest.approx(surface_area([near]), rel=1e-4)
+
+
+def test_a_small_sliver_does_not_reject_the_whole_model() -> None:
+    doc = box_feature()
+    part = doc["CityObjects"]["bldg:test:1-0"]["geometry"][0]
+    n = len(doc["vertices"])
+    # A 1.5 m x 3 mm roof triangle (about 20 cm2), inside the box.
+    doc["vertices"] += [[3000, 2000, 8000], [4500, 2001, 8000], [4500, 2004, 8000]]
+    part["boundaries"][0].append([[n, n + 1, n + 2]])
+    part["semantics"]["values"][0].append(1)
+    m = mesh_lod(parse_feature(doc, TF), "2.2")
+    assert tri_area(m, m.kind == ROOF) == pytest.approx(60.0, abs=0.01)
 
 
 def test_read_cityjsonseq(tmp_path: Path) -> None:
