@@ -71,7 +71,7 @@ the terms of anything you add.
 
 > Ossola, A., Hoeppner, M. J., Burley, H. M., Gallagher, R. V., Beaumont, L. J. and Leishman, M. R. (2020). The Global Urban Tree Inventory: A database of the diverse tree flora that inhabits the world's cities. *Global Ecology and Biogeography* 29(11), 1907–1914. [doi:10.1111/geb.13169](https://doi.org/10.1111/geb.13169)
 
-GUTI's own data are not used anywhere. An earlier opt-in script that read the GUTI spreadsheet was removed at the owner's request (ADR 0105 §5, amended 30 December 2026). A tree list of your own under a non-commercial licence still works, through the [licence gate](#sources-with-restricted-licences).
+No part of the pipeline reads GUTI's data. An earlier opt-in script that read the GUTI spreadsheet was removed at the owner's request (ADR 0105 §5, amended 30 December 2026). The [licence gate](#sources-with-restricted-licences) still accepts a tree list of your own under a non-commercial licence.
 
 ## Generated assets (workstream H)
 
