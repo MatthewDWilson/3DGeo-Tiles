@@ -2,6 +2,13 @@
 
 All notable changes to 3DGeo-Tiles are recorded here. The format loosely follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions follow [Semantic Versioning](https://semver.org); see `VERSIONING.md` for the project's policy and why it starts at 0.1.0.
 
+## [0.266.1] — 2026-12-30
+
+- **Terrain without LiDAR scored at ten forests and five cities (v1.0 plan, V5b; PR #351).** Scripts, region files and documentation only; no product changes.
+  - `scripts/evaluate/score_terrain.py` leaves buildings out, reads compound coordinate systems, and includes the height step between NAD83 and the global system. `forest_terrain_rules.py` is the script behind the forest comparison.
+  - New regions for three forest sites: `no-utm32` (Nordmarka), `us-utm10` (H.J. Andrews) and `my-utm50` (Sabah).
+  - ADR 0097 records the owner's decision that the ground without LiDAR comes from one source: the rule that took the lower of two models under tall trees is not adopted. METHODS keeps the comparison as evidence.
+
 ## [0.266.0] — 2026-12-30
 
 ### Changed
