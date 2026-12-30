@@ -59,6 +59,7 @@ def test_inputs_are_openly_licensed_and_traceable(name: str) -> None:
         assert i.url.startswith("https://") and i.author and i.used_for
         assert i.kind != "photograph" or i.sha1
     assert r.decision.outcome != "do not use"
+    assert r.decision.second_check or r.decision.open_points, "an unchecked record says so"
 
 
 def test_sky_tower_matches_its_measurements() -> None:

@@ -3,7 +3,9 @@
 - **Status:** proposed. The owner asked for the models and approved the pilot on the agent hub (#65, 15:39 and 16:00 UTC, 30 December 2026): "we can find and create iconic building models, based on images under CC-BY or CC0, or in the public domain"; "Let's create the models first."
 - **Date:** 31 December 2026
 - **Related:** ADR 0133 and ADR 0136 (landmark looks), ADR 0154 (building parts), `docs/reference/landmark-policy.md`
-- **Amends:** the scope lines of ADR 0133 and ADR 0136, which say that a landmark look never models one building. That stays true of looks. This ADR adds models as a separate thing.
+- **Amends:** the scope lines of ADR 0133 and ADR 0136, which say that a landmark look never models one building. That stays true of looks. This ADR adds models as a separate thing. It also amends two rules of the landmark policy, for models that we make ourselves:
+  - section 1, check 3, which allows a design still in copyright only with permission, or where a lawyer has confirmed that freedom of panorama reaches 3D models;
+  - section 7.2, which assumes no freedom of panorama.
 
 ## Context
 The buildings stage extrudes or reconstructs a shape inside a footprint. That fails for a tower whose pod overhangs its shaft. In our Auckland build the Sky Tower is a ragged block 196 m high, with an RMSE of 96.4 m against the LiDAR: the worst of the 1,740 named buildings there. The real tower is 328 m high by its published height.
@@ -18,18 +20,23 @@ The survey of existing models (`docs/reference/3d-buildings-landmarks.md`) found
   2. photographs under CC BY, CC0 or in the public domain, for what LiDAR can't see, and for colours;
   3. published dimensions, as a check.
 - **What it is never made from:** another 3D model, unless that model has an open licence and a clear origin and the record names it; Google, Apple or Bing imagery; or photographs under any other licence, including share-alike.
-- **What a model leaves out:** signs, logos, artworks and night lighting. No photograph is used as a texture.
+- **OpenStreetMap:** a record names the building's OpenStreetMap ids for matching only. No model takes its geometry from OpenStreetMap, whose licence (ODbL) has terms of its own. A building that OpenStreetMap's parts describe well enough should use ADR 0154 instead.
+- **What a model leaves out:** signs, logos, artworks and night lighting. No photograph is used as a texture. The building's name and shape are not used in our branding, product names, logos or thumbnails.
+- **Credit:** the record credits every input. A product that uses a model also credits the LiDAR and any CC BY photograph.
 - **Shape:** a list of closed solids, each of one plain material, at most 15,000 triangles in all. The foot goes a little below the anchor, so that no gap shows on uneven ground.
 - **Record:** `models.Record` checks it. It holds:
   - the OpenStreetMap, Wikidata and Overture ids that a build can match on;
   - the anchor, in WGS84 and in the region's map grid, with its height and height system;
   - every input, with its author, licence, address, date and use;
-  - which parts were measured, which were read from photographs, and how far off they may be;
+  - how the shape was captured, which parts were measured, which were read from photographs, and how far off they may be;
   - who made it, and with what AI model;
   - the rights checks of the policy's section 6.3, and the decision with its conditions. The conditions are fields, not only text: what lets us model the design, opt-in, removed on request, and whether the model may be released on its own. A record of a design in copyright doesn't load without the conditions below, so later code can rely on them.
 - **Tests, for every model:** watertight; the same bytes on every run; within the triangle limit; the record agrees with the shape; and every input has an open licence and an address.
 - **Licence:** our work is CC BY 4.0, and the code is AGPL-3.0-or-later. Neither covers the building's design, which may still be in copyright.
-- **Buildings still in copyright:** a model may be made where the Wikimedia Commons freedom-of-panorama table allows commercial use for buildings (the owner's rule, 27 December 2026). It is opt-in and removed on request. It is not released on its own, for example on Zenodo, before we have written to the architects and the owner of the building.
+- **Buildings still in copyright:** a model may be made where the Wikimedia Commons freedom-of-panorama table allows commercial use for buildings. This is the owner's rule: "We should be guided by this for Freedon of Panorama rules" (hub #24, 02:03 UTC 27 December 2026), confirmed for these models "with the panorama license issue noted" (hub #65, 16:00 UTC 30 December 2026). Such a model is opt-in and removed on request. It is not released on its own, for example on Zenodo, before we have written to the architects and the owner of the building.
+
+- **Trade marks:** the national register is searched before a model is made, by name, and by the owner's picture and shape marks. A live mark that shows the building goes to the project's owner to decide, and the record lists it under `open_points`.
+- **Open points:** no build may use a model whose record has any, or that has no second check.
 
 ## The pilot: the Sky Tower
 The 2024 Auckland LiDAR (CC BY 4.0) covers the whole tower, up to its top at 355.2 m NZVD2016. The model has 11,192 triangles. This is how far the LiDAR points are from its surface, in metres:
@@ -54,6 +61,9 @@ The 2024 Auckland LiDAR (CC BY 4.0) covers the whole tower, up to its top at 355
 - **A mesh from photographs** (photogrammetry): it needs many photographs, brings their textures and licences with it, and gives a heavier and less regular shape than the measured one.
 
 ## Consequences
+- **Publishing everywhere:** the Commons table answers only for the country where the building stands. A product on the web can be opened in countries with narrower rules, and no court decision on a 3D city model was found. The owner has accepted this risk. The opt-in and the removal on request limit it.
+- **The code is public:** this repository is open, so merging a model publishes its shape as code, before any letter is sent. "Not released on its own" means no separate download, such as a file on Zenodo.
+- **The Sky Tower's trade marks:** SkyCity has a live picture mark of the tower's silhouette (New Zealand 1116462). It names casino-gaming software and data media, not maps or 3D models. Whether to ask SkyCity before any use is open.
 - Each model takes work by hand, so the list stays short. The candidate list gives the order.
 - The LiDAR has to be dense enough on the building. Where it isn't, a model rests on photographs and published dimensions, and its record must say so.
 - A model shows the building on the date of its LiDAR and photographs. Later changes need a new version.

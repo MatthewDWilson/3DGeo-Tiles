@@ -28,6 +28,7 @@
  "height_m": 325.4,
  "model_licence": "CC-BY-4.0",
  "model_credit": "3DGeo-Tiles building models",
+ "capture_method": "Measured from LiDAR and modelled in code.",
  "made_by": "Written as code by the project's docs agent (Claude Opus 5.6) from the inputs listed here, 31 December 2026. No other 3D model was used or opened.",
  "inputs": [
   {
@@ -113,11 +114,13 @@
     "note": "No death was found; treated as in copyright."
    }
   ],
-  "design_copyright": "In copyright. New Zealand's term is life plus 50 years (Copyright Act 1994, s 22).",
-  "panorama_table": "Wikimedia Commons, Freedom of panorama table, New Zealand, Buildings: yes (read 31 December 2026). By the owner's rule of 27 December 2026 this table decides. The Act itself is narrower: s 73 allows graphic works, photographs, films and visual images, and does not name 3D models.",
+  "design_copyright": "In copyright, both by New Zealand's term, life plus 50 years (Copyright Act 1994, s 22), and by the policy's default test, life plus 70.",
+  "panorama_table": "Wikimedia Commons, Freedom of panorama table, New Zealand, Buildings: yes (read 31 December 2026). By the owner's rule this table decides (hub #24, 02:03 UTC 27 December 2026; confirmed for our own models on hub #65, 16:00 UTC 30 December 2026). Checked against the Act on 31 December 2026 (version as at 13 November 2025): s 73(2) allows 'making a graphic work representing it', 'making a photograph or film of it' and 'communicating to the public a visual image of the work'. It doesn't mention making a 3D model. The words 'models for buildings' in s 73(1)(b) name a kind of work that the section covers, not something it allows.",
   "heritage_law": "None known.",
-  "trademarks": "Not searched. SkyCity is the building's owner.",
-  "other": "No signs, logos or night lighting are modelled."
+  "trademarks": "New Zealand register searched on 31 December 2026 (IPONZ; title 'sky tower', and image and 3D marks owned by SkyCity). Owner of all: SkyCity Entertainment Group Limited. (1) SKY TOWER is a registered word mark in several classes; 274003 in class 9 lists amusement machines, cameras, video tapes, compact discs and magnets. (2) 1116462, registered, due for renewal in 2029, is a picture of the tower's silhouette. Its class 9 names 'computer software for casino gaming' and media for storing and reproducing data and images; it also covers printed matter, posters and toys. (3) 278176 and others, registered, show a cartoon character shaped like the tower. (4) No 3D shape mark was found. Other countries' registers were not searched.",
+  "other": "No signs, logos or night lighting are modelled.",
+  "owner_terms": "Not read. The legal page on skycityauckland.co.nz sits behind a check against automated reading. The Sky Tower page has no terms for images.",
+  "archived": "Copies of the photographs' licence pages and of the trade mark search, read on 31 December 2026, are kept by the docs agent outside the repository."
  },
  "decision": {
   "outcome": "use with conditions",
@@ -126,10 +129,17 @@
   "remove_on_request": true,
   "release_alone": "after letters",
   "conditions": [
-   "Letters go to the architects and to SkyCity before the model is released on its own, for example on Zenodo."
+   "Letters go to the architects and to SkyCity before the model is released on its own, for example on Zenodo.",
+   "The tower's name and shape are not used in the project's branding, product names, logos or thumbnails."
   ],
-  "decided_by": "The owner (hub #65, 30 December 2026, 16:00 UTC), for the pilot",
-  "second_check": null
+  "filled_by": "docs agent, 31 December 2026",
+  "approved_by": "The owner, for the pilot (hub #65, 16:00 UTC 30 December 2026), before the trade mark search was made",
+  "second_check": null,
+  "open_points": [
+   "The owner has to decide whether trade mark 1116462 means asking SkyCity before any use.",
+   "Someone has to read SkyCity's terms.",
+   "Second check: pending (styles agent)."
+  ]
  },
  "checked": "2026-12-31"
 }

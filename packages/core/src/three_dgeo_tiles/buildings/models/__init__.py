@@ -83,7 +83,9 @@ class Rights(_Strict):
     panorama_table: str
     heritage_law: str
     trademarks: str
+    owner_terms: str
     other: str
+    archived: str = Field(description="Where copies of the pages read are kept")
 
 
 class Decision(_Strict):
@@ -98,8 +100,12 @@ class Decision(_Strict):
         description="Whether the model may be published by itself, outside a product"
     )
     conditions: list[str]
-    decided_by: str
-    second_check: str | None
+    filled_by: str
+    approved_by: str | None = Field(description="The owner's approval, with where and when")
+    second_check: str | None = Field(
+        description="Who checked the record without having filled it in; none while open"
+    )
+    open_points: list[str] = Field(description="What must be settled before a build uses it")
 
     @model_validator(mode="after")
     def _in_copyright(self) -> Decision:
@@ -128,6 +134,7 @@ class Record(_Strict):
     height_m: float = Field(description="Top of the model above the anchor")
     model_licence: str
     model_credit: str
+    capture_method: str
     made_by: str
     inputs: list[Input]
     accuracy: list[str]
