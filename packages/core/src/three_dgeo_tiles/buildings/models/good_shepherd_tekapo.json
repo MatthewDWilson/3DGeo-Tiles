@@ -1,0 +1,129 @@
+{
+ "name": "good_shepherd_tekapo",
+ "title": "Church of the Good Shepherd",
+ "city": "Lake Tekapo",
+ "country": "NZL",
+ "completed": 1935,
+ "ids": {
+  "osm": [
+   "w88254064"
+  ],
+  "wikidata": "Q31359665",
+  "overture": []
+ },
+ "anchor": {
+  "lon": 170.4824619,
+  "lat": -44.0033484,
+  "region": "nz",
+  "horizontal_crs": "EPSG:2193",
+  "easting": 1398167.613,
+  "northing": 5124673.811,
+  "vertical_crs": "EPSG:7839",
+  "height_m": 714.9,
+  "height_reference": "NZVD2016; the ground beside the walls (between 714.6 and 715.2 m), rounded",
+  "method": "The middle of the ridge: both roof slopes fitted to the LiDAR points, and the gable ends"
+ },
+ "height_m": 6.7,
+ "model_licence": "CC-BY-4.0",
+ "model_credit": "3DGeo-Tiles building models",
+ "capture_method": "Measured from LiDAR and modelled in code.",
+ "made_by": "Written as code by the project's docs agent (Claude Opus 5.6) from the inputs listed here, 31 December 2026. No other 3D model was used or opened.",
+ "inputs": [
+  {
+   "kind": "lidar",
+   "title": "Canterbury, New Zealand 2016-2017 (NZ16_Canterbury), tile CL2_BY17_2016_2000_2103",
+   "author": "Environment Canterbury Regional Council, Toitū Te Whenua Land Information New Zealand (2019); collected by AAM New Zealand, distributed by OpenTopography and LINZ",
+   "licence": "CC-BY-4.0",
+   "url": "https://doi.org/10.5069/G9707ZJH",
+   "date": "2016 to 2017",
+   "used_for": "position, direction, both roof slopes, gable ends and the bell gable"
+  },
+  {
+   "kind": "photograph",
+   "title": "Church of the Good Shepherd, Tekapo.jpg",
+   "author": "Christian Michel",
+   "licence": "CC-BY-2.0",
+   "url": "https://commons.wikimedia.org/wiki/File:Church_of_the_Good_Shepherd,_Tekapo.jpg",
+   "date": "2010-02-10",
+   "used_for": "the door end and the bell gable",
+   "sha1": "f50de0f2db49c62dc1fb1045dcb14e9b27dbe70a"
+  },
+  {
+   "kind": "photograph",
+   "title": "Church of the Good Sheperd - panoramio.jpg",
+   "author": "Annette Teng",
+   "licence": "CC-BY-3.0",
+   "url": "https://commons.wikimedia.org/wiki/File:Church_of_the_Good_Sheperd_-_panoramio.jpg",
+   "date": "2012-05-29",
+   "used_for": "the lake end with its window and cross",
+   "sha1": "41cb55c24947f6d25430a382bb9b5fed80d307d5"
+  },
+  {
+   "kind": "photograph",
+   "title": "ChurchOfTheGoodShepherd1 gobeirne.jpg",
+   "author": "Greg O'Beirne",
+   "licence": "CC-BY-2.5",
+   "url": "https://commons.wikimedia.org/wiki/File:ChurchOfTheGoodShepherd1_gobeirne.jpg",
+   "date": "2005-08-09",
+   "used_for": "the east side",
+   "sha1": "ed05ce385357662f264ca99fd1d268726ae864e8"
+  },
+  {
+   "kind": "photograph",
+   "title": "Lake Tekapo Church of the Good Shepherd 003.JPG",
+   "author": "Mattinbgn",
+   "licence": "CC-BY-3.0",
+   "url": "https://commons.wikimedia.org/wiki/File:Lake_Tekapo_Church_of_the_Good_Shepherd_003.JPG",
+   "date": "2011-11-24",
+   "used_for": "the west side: spacing of buttresses and windows",
+   "sha1": "ec1c31232168a1ddb4831358cd43c65dfa3d9718"
+  }
+ ],
+ "accuracy": [
+  "Against the survey used for the shape (2016 to 2017, 340 points on the church): a median of 0.02 m, 90% within 0.09 m, and an RMSE of 0.07 m.",
+  "Against a survey that was not used for the shape (Mackenzie 2015, CC BY 4.0, https://doi.org/10.5069/G99G5JWQ, 116 points on the church): a median of 0.07 m, 90% within 0.16 m, and an RMSE of 0.10 m. This is an independent test.",
+  "Buttresses, windows, door, bell and cross: read from photographs, about 0.2 m. The east side repeats the west side's spacing; a photograph shows the same number of each.",
+  "The cross ends 6.7 m above the anchor. The LiDAR points don't show it, so its size comes from photographs."
+ ],
+ "rights": {
+  "architects": [
+   {
+    "name": "Richard Strachan De Renzy Harman",
+    "died": 1953,
+    "note": "Architect (Heritage New Zealand, List No. 311, which gives his years as 1896 to 1953)."
+   },
+   {
+    "name": "Esther Hope",
+    "died": 1975,
+    "note": "Artist; the design was 'based on drawings and a model' by her (Heritage New Zealand, which gives her years as 1885 to 1975)."
+   }
+  ],
+  "design_copyright": "In copyright by the policy's test, life plus 70: to the end of 2045, counting Esther Hope as a designer. By New Zealand's term, life plus 50 years, it ended with 2025. The policy's longer test decides. The only later change to the outside that Heritage New Zealand names is slate in place of wooden shingles on the roof (1957).",
+  "panorama_table": "Needed: by the policy's test the design is in copyright. Wikimedia Commons, Freedom of panorama table, New Zealand, Buildings: yes (read 31 December 2026). By the owner's rule this table decides (hub #24, 02:03 UTC 27 December 2026; confirmed for our own models on hub #65, 16:00 UTC 30 December 2026). Section 73 of the Copyright Act 1994 allows drawings, photographs and films of a building; it doesn't mention making a 3D model (see the Sky Tower's record).",
+  "heritage_law": "Historic Place Category 1, List No. 311 (Heritage New Zealand). The listing states no limit on images of the building.",
+  "trademarks": "New Zealand register searched on 31 December 2026 (IPONZ), by title (the phrase 'good shepherd', and 'tekapo*') and by owner (the phrases 'good shepherd' and 'anglican*'). None of the marks found is for this church by its title: the 'Good Shepherd' marks belong to a welfare organisation and a wine company, and the 'Tekapo' marks to local businesses. Two marks of the welfare organisation (995616 and 1192711) and possibly others are pictures, which were not opened. A picture mark of another owner can't be found by its look. Other countries' registers were not searched.",
+  "other": "A church in use. Only the outside is modelled. The church does not allow filming inside, and nothing of the inside was used. The plaque beside the door is not modelled.",
+  "owner_terms": "An Anglican church. Its website (churchofthegoodshepherd.org.nz, read 31 December 2026) asks for a paid permit for commercial photography and filming on its grounds, bans drones over the church, and says that permission should be sought for its website's content and images. By the owner's ruling, terms like these bind people on the site, not work from open LiDAR and open photographs (policy section 5.7). Nothing from the website was used, and the project took no photographs there.",
+  "archived": "Copies of the photographs' licence details and the trade mark searches, read on 31 December 2026, are kept by the docs agent outside the repository."
+ },
+ "decision": {
+  "outcome": "use with conditions",
+  "design": "freedom of panorama",
+  "opt_in": true,
+  "remove_on_request": true,
+  "release_alone": "after letters",
+  "conditions": [
+   "A letter goes to the church before the model is released on its own, for example on Zenodo. It mentions the church's permit for commercial photography, and asks whether they mind.",
+   "The church's name and shape are not used in the project's branding, product names, logos or thumbnails.",
+   "Only the outside is modelled."
+  ],
+  "filled_by": "docs agent, 31 December 2026",
+  "approved_by": "The project's owner, in general: 'I would like us to do a range of models for key buildings' (hub #65, 22:16 UTC 30 December 2026). The finished model has not been shown yet.",
+  "second_check": null,
+  "open_points": [
+   "Second check: pending (styles agent).",
+   "The owner has not seen the pictures yet."
+  ]
+ },
+ "checked": "2026-12-31"
+}

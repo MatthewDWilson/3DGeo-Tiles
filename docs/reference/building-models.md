@@ -12,6 +12,7 @@ Models of well-known buildings that the project has made itself. [ADR 0156](../d
 | Dunedin Railway Station | Dunedin | 0.15 m | 0.70 m | 13,796 | Out of copyright |
 | The Beehive (Executive Wing) | Wellington | 0.28 m; 0.11 m without railings | 0.44 m | 14,884 | In copyright, perhaps the Crown's; its rights are still being checked: opt-in, removed on request |
 | Larnach Castle | Otago Peninsula, Dunedin | 0.22 m | 0.41 m | 4,216 | Out of copyright; the name is a registered trade mark |
+| Church of the Good Shepherd | Lake Tekapo | 0.07 m; 0.10 m on a survey not used for the shape | 0.25 m on both | 1,744 | In copyright by our test: opt-in, removed on request |
 
 "What we draw today" is the shape the current code makes from the same LiDAR. Every model has a record beside its code, in `packages/core/src/three_dgeo_tiles/buildings/models/`, with its position, sources, credits, accuracy and rights.
 
@@ -127,3 +128,21 @@ The castle isn't in one of our sites. For the comparison, we ran the project's r
 - **Read from photographs:** the front's windows, door, verandah and colours, from three open photographs, each listed in the record.
 - **Plain:** the sides, the back and the low wings, which no open photograph we found shows.
 - **Left out:** the stone lions and eagles, lace ironwork, lamps, the garden and the flag.
+
+## Church of the Good Shepherd, Lake Tekapo
+
+![Left, a plain grey house shape. Right, the model with its stone gables, slate roof, bell gable, buttresses and arched windows](../evidence/building-models/good-shepherd-current-code.jpg)
+
+*From the south-west. Left: the shape that today's code makes, without colours. Right: the model. Drawn with a simple script, not in the viewer. Contains data sourced from Environment Canterbury and Toitū Te Whenua Land Information New Zealand, CC BY 4.0.*
+
+Lake Tekapo isn't one of our sites. For the comparison, we ran the project's roof reconstruction on the church's OpenStreetMap outline, with the 2016 to 2017 Canterbury LiDAR prepared by the rule a build uses. Distance from each survey's points on the church, in metres (both CC BY 4.0):
+
+| Survey | Points | Model: median | 90% within | RMSE | Today: median | 90% within | RMSE |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Canterbury 2016 to 2017, used for the shape | 340 | 0.02 | 0.09 | **0.07** | 0.06 | 0.37 | **0.25** |
+| Mackenzie 2015, **not used for the shape** | 116 | 0.07 | 0.16 | **0.10** | 0.12 | 0.27 | **0.25** |
+
+- **The second row is an independent test,** though with few points.
+- **The gain is in the detail:** the raised gable ends, bell gable, buttresses, windows and door. Today's code already draws the plain roof well.
+- **Read from photographs:** everything below the roof, and all colours, from four open photographs that show all four sides, each listed in the record.
+- **Left out:** single stones, glazing bars, the plaque, paving and boulders. The inside, where the church does not allow filming, isn't modelled.

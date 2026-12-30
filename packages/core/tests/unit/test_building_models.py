@@ -9,11 +9,12 @@ import pytest
 from three_dgeo_tiles.buildings import models
 from three_dgeo_tiles.buildings.models import mesh
 
-OPEN = ("CC0-1.0", "CC-BY-4.0", "CC-BY-3.0", "CC-BY-2.0", "public domain")
+OPEN = ("CC0-1.0", "CC-BY-4.0", "CC-BY-3.0", "CC-BY-2.5", "CC-BY-2.0", "public domain")
 #: A changed shape must be a decision: update this with the model.
 DIGESTS = {
     "beehive": "d1600c600a60801e",
     "dunedin_station": "807a1ef02f83cd0c",
+    "good_shepherd_tekapo": "91c5eef6d5968ac2",
     "larnach_castle": "68e3e99d33470830",
     "sky_tower": "dd53224ae8aba9a2",
     "st_matthews_auckland": "2d104bf534ae923e",
@@ -145,6 +146,19 @@ def test_larnach_castle_matches_its_measurements() -> None:
     a = np.radians(17.2)
     roof = next(s for s in m.solids if np.isclose(s.vertices[:, 2].min(), 306.7 - 299.5))
     assert np.ptp(roof.vertices @ [-np.sin(a), np.cos(a), 0]) == pytest.approx(26.25, abs=0.01)
+
+
+def test_the_good_shepherd_matches_its_measurements() -> None:
+    """The ridge is 6.03 m above the anchor, right over it, and the roof slopes 46 degrees."""
+    m = models.build("good_shepherd_tekapo")
+    slate = np.concatenate([s.vertices for s in m.solids if s.material == "slate"])
+    ridge = slate[np.isclose(slate[:, 2], 720.93 - 714.9)]
+    assert np.hypot(*ridge[:, :2].mean(axis=0)) == pytest.approx(0, abs=0.03)
+    a = np.radians(74.75)
+    across = np.abs(slate @ [-np.sin(a), np.cos(a), 0])
+    assert across.max() == pytest.approx(3.32, abs=0.001)
+    low = slate[np.isclose(across, 3.32, atol=0.001), 2].max()
+    assert (6.03 - low) / 3.32 == pytest.approx(1.042, abs=0.001)
 
 
 def test_a_prism_faces_outwards_either_way_round() -> None:
