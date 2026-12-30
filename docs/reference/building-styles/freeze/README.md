@@ -78,6 +78,8 @@ Each region gets a note and a provenance file in `../photos/`, and the record ab
 **Done since the freeze** (`packs.csv` shows the current state):
 - Switzerland (library 0.46.2): all 7 regional packs and the 25 national looks they share (`national/che.json`), 280 photos; notes `../photos/CHE-<REGION>.md` and `../photos/CHE-NATIONAL.md`.
 - Luxembourg (library 0.46.3): all 3 regional packs and the national looks they share (`national/lux.json`), 120 photos; notes `../photos/LUX-<REGION>.md` and `../photos/LUX-NATIONAL.md`.
+- United States, batch A (library 0.46.4): the 6 eastern and central regional packs (`usa-new-england`, `usa-mid-atlantic`, `usa-southeast`, `usa-florida`, `usa-midwest`, `usa-south-central`) and the national looks they share (`national/usa.json`), 240 photos; notes `../photos/USA-<REGION>.md` and `../photos/USA-NATIONAL.md`.
+- United States, batch B (library 0.46.5): the 6 western regional packs (`usa-mountain-west`, `usa-southwest`, `usa-california`, `usa-pacific-northwest`, `usa-alaska`, `usa-hawaii`), 231 photos; notes `../photos/USA-<REGION>.md` and `../photos/USA-NATIONAL-WEST.md`, which finds the national looks agree with the West, so `national/usa.json` is unchanged.
 
 **Limits:**
 - Commons favours heritage and tourist buildings.

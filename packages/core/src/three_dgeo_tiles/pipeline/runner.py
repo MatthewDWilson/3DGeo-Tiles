@@ -321,6 +321,13 @@ def _lock_inputs(ctx: BuildContext, roles: tuple[str, ...]) -> list[dict[str, An
     return out
 
 
+def _lock_roles(stage: Stage, ctx: BuildContext) -> tuple[str, ...]:
+    """The lock roles that count for this build: ``lock_roles``, less any the stage
+    leaves out for it (``lock_roles_for(ctx)``, e.g. a role read only behind a switch)."""
+    pick = getattr(stage, "lock_roles_for", None)
+    return tuple(pick(ctx)) if pick is not None else stage.lock_roles
+
+
 def _side_tables(
     stage: Stage, ctx: BuildContext, upstream: Mapping[str, StageResult]
 ) -> dict[str, Any]:
@@ -359,7 +366,7 @@ def fingerprint_inputs(
         # the stage's fingerprint: this stage re-runs when the table changes, and one
         # without the table keeps the fingerprint it had.
         **_side_tables(stage, ctx, upstream),
-        "lock": _lock_inputs(ctx, stage.lock_roles),
+        "lock": _lock_inputs(ctx, _lock_roles(stage, ctx)),
         "config": _stage_config(stage, ctx),
         "aoi": {"sha256": ctx.aoi.sha256, "halo_m": ctx.halo_m},
         "grid": ctx.grid.fingerprint(),

@@ -240,18 +240,18 @@ tza-country,country,Tanzania,0.3.1,low,49,35,TZA.md,1e1ed779872fc9b6c60e5b70e82f
 uga-country,country,Uganda,0.3.1,low,49,31,UGA.md,5de3f55df56bbb333d047df7530d7332f61e4630c74c57d80aaf6069801595ef
 ukr-country,country,Ukraine,0.3.1,low,49,31,UKR.md,9e40b4913c975b5ab6090306a1fad3aff2c71d4ae43a2429513c45a11d55f73c
 ury-country,country,Uruguay,0.3.1,medium,49,28,URY.md,b3a009bba4d13132add698bec76eaf7f1f097eea87c31cf123c7b08c21eed2d9
-usa-alaska,regional,"Alaska, United States",0.1.1,low,48,10,,a99d007ab548889cf5d2eeb635bce761e1360bb41cded3f6107abe5df79160ad
-usa-california,regional,"California, United States",0.1.1,low,50,22,,d87ae5d2f48ce60d784c3b67815e74ce120e68d95ef2b1e66b55fafa51e02521
-usa-florida,regional,"Florida, United States",0.1.1,low,53,19,,6114598db63a787ed53b67f7f4e6aefb0d4f12e8d6f56ef8d2cb794e50b32cfa
-usa-hawaii,regional,"Hawaii, United States",0.1.1,low,51,14,,50f7b323d2a18e72cc296e2b59327fbaef4f985354ca68c13aa331b8e158940d
-usa-mid-atlantic,regional,"Mid-Atlantic, United States",0.1.1,low,55,15,,ce2fb84945f7fb18219500575661b472c4b59fcf7cb61010818397b5fe0bdb15
-usa-midwest,regional,"Midwest and Great Plains, United States",0.1.1,low,46,6,,df97bdf8b860c0f869ff8a20ecab07e04449665cd955f2dafc0364b78315141b
-usa-mountain-west,regional,"Mountain West, United States",0.1.1,low,54,8,,58dbcd738447221bb736cd7f3bb87ff3cd1cbbbb2e95b09271b7f6f9fb6cc2e3
-usa-new-england,regional,"New England, United States",0.1.1,low,52,12,,c705d666c992c87d378aa33b3c3e4227e79409667fe5a34f51ea6f0c644d83f5
-usa-pacific-northwest,regional,"Pacific Northwest, United States",0.1.1,low,53,9,,bf8fea2a7b05ba3d26f5eb6c74349f4c557a688951df083b04fa131d5a8c31f3
-usa-south-central,regional,"Texas and the South Central states, United States",0.1.1,low,50,10,,13b92e17e99c2aae93a4e41dcb099ded7bd94c8215468485621be22b8b5e10a5
-usa-southeast,regional,"Southeast, United States",0.1.1,low,50,8,,92b65cde88ca6069481361aecfbbe9ccb26fd25c411f4116259441127d7cd951
-usa-southwest,regional,"Southwest, United States",0.1.1,low,52,18,,6ba466575f253797b1b7f5156763c1f6aa7f65466d0a7c16757d5f0ffa2a40c4
+usa-alaska,regional,"Alaska, United States",0.1.2,low,48,10,USA-ALASKA.md;USA-NATIONAL-WEST.md,cfa4f77f7b0682f67350c21d391d18ccf878b947099d5729a5522f5f8d64b03b
+usa-california,regional,"California, United States",0.1.2,low,50,22,USA-CALIFORNIA.md;USA-NATIONAL-WEST.md,7b396c3937f71c88e4ab0f672373301ba866fc0b402e1decb7693c5903a2afd6
+usa-florida,regional,"Florida, United States",0.1.2,low,53,19,USA-FLORIDA.md;USA-NATIONAL.md,4a04e3613142d11a9b0b292d7753a4252d95e79fae15c464c7c77b8a7f884d2d
+usa-hawaii,regional,"Hawaii, United States",0.1.2,low,51,14,USA-HAWAII.md;USA-NATIONAL-WEST.md,62967eaf34fe19280a919a938ff27aa719f066916f958cb6a0a50b65e72751e3
+usa-mid-atlantic,regional,"Mid-Atlantic, United States",0.1.2,low,55,15,USA-MID-ATLANTIC.md;USA-NATIONAL.md,caff9be044505f459ed328e3816a365ad20384b3a0226bfdb73a5d7527c96e49
+usa-midwest,regional,"Midwest and Great Plains, United States",0.1.2,low,46,6,USA-MIDWEST.md;USA-NATIONAL.md,5cc36023055ed638180675dac6b708bd96a3027d48ae7ea2da127715f3d570f4
+usa-mountain-west,regional,"Mountain West, United States",0.1.2,low,54,8,USA-MOUNTAIN-WEST.md;USA-NATIONAL-WEST.md,1ce74cd9df030245e05a80e58865a6e4c2e6fc2bb2babb7bb6962aa13b3cbd98
+usa-new-england,regional,"New England, United States",0.1.2,low,52,12,USA-NEW-ENGLAND.md;USA-NATIONAL.md,2b69b3ad73024044e10b814b8f20962b600fb2d4963b60a12c335c006847ba65
+usa-pacific-northwest,regional,"Pacific Northwest, United States",0.1.2,low,53,9,USA-PACIFIC-NORTHWEST.md;USA-NATIONAL-WEST.md,f4a7e70178d39f415124e4f3518c215b42ce03cdb2dcc78f551522899f3e9267
+usa-south-central,regional,"Texas and the South Central states, United States",0.1.2,low,50,10,USA-SOUTH-CENTRAL.md;USA-NATIONAL.md,bd7f99048e9dac23ce907ad20d14268109679eadcfb4cebb25b40a27be82a2f0
+usa-southeast,regional,"Southeast, United States",0.1.2,low,50,8,USA-SOUTHEAST.md;USA-NATIONAL.md,0a7fcceb2fa3657af967a7ec957df8f849ef3dde3f0e180227fcfe8416483ea6
+usa-southwest,regional,"Southwest, United States",0.1.2,low,52,18,USA-SOUTHWEST.md;USA-NATIONAL-WEST.md,199d7cc4165761cbd359733fed0b94634fec16ade28f03e0d79ebca734367071
 uzb-country,country,Uzbekistan,0.3.1,medium,49,31,UZB.md,d7bc8a77e9f6915b356cef256526baec77a954e3322496eabd216661d8565071
 ven-country,country,Venezuela,0.3.1,low,49,29,VEN.md,bb890efc4998c967414a8a1c2794968f7a128d8d4704693fc1e021178c7aadbf
 vnm-country,country,Vietnam,0.4.0,low,50,28,VNM.md,e417d029c835c4ee118bd685088c49d6d8626ad35ecfa0cc2235ab5856bb7dc6
