@@ -201,10 +201,10 @@ FORMS: dict[str, TuftForm] = {
         0.45,
         3,
         lean_deg=16.0,
-        heads=4,
+        heads=6,
         head_height_m=0.65,
-        head_width_m=0.34,
-        head_lean_deg=(2.0, 18.0),
+        head_width_m=0.28,
+        head_lean_deg=(2.0, 12.0),
     ),
 }
 
