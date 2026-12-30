@@ -6,6 +6,7 @@ All notable changes to 3DGeo-Tiles are recorded here. The format loosely follows
 - **GEDTM30 v1.2, the global ground model, as an optional source** (ADR 0153 §1, V3b). `opengeohub.gedtm30_v1_2` (role `dem`, `url_cog`, CC BY 4.0): a window of OpenGeoHub's 30 m global COG, heights EGM2008. It is in no profile yet; the default for sites without LiDAR follows in the next PR, with the terrain QA check. The file is tagged with a scale of 0.1 although its values are metres. So `url_cog` gains `params.expect`: before a download, acquire reads the remote file's data type, nodata and scale tag and stops if any differs from the recorded value. The extract keeps the raw values (tested).
 - **The NAD83 step for global-geoid heights** (ADR 0153 §4). PROJ treats NAD83 and WGS 84 as one ellipsoid, so an EGM2008 (or EGM96) height converted into a NAD83 region comes out too low by the NAD83 step. Prepare adds the step at the AOI's centre to such a source's valid cells, and records it as `ellipsoid_step_m` under the source's `converted` entry. Other sources and regions are unchanged.
 
+## [0.276.0] — 2026-12-30
 
 ### Changed
 - **Newer roofer: 1.0.0 → 1.1.0-beta.2** (PR #372; study #363; the owner approved the upgrade and the pictures on 30 December 2026). It gives the same result on every run, and fewer buildings fall back to a plain block. Zurich built without the official models: 229 blocks → 62, roof error 1.54 → 1.43 m with the rule below. **Run `pixi run install-roofer` after updating.** The stable 1.1.0 replaces the pre-release when it is out.
