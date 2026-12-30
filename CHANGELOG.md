@@ -2,6 +2,23 @@
 
 All notable changes to 3DGeo-Tiles are recorded here. The format loosely follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions follow [Semantic Versioning](https://semver.org); see `VERSIONING.md` for the project's policy and why it starts at 0.1.0.
 
+## [0.288.2] — 2026-12-31
+
+### Changed
+- **The landmark policy follows ADR 0156 and the owner's decisions:** only CC BY, CC0 and public domain models, none that is share-alike or non-commercial, and none made from share-alike photographs. A building qualifies if it matters for recognising its place. New sections cover models we make ourselves and where to search for open ones first.
+
+## [0.288.1] — 2026-12-31
+- **The plant library records the licence of each source** (ADR 0158; the owner, hub #65: sources only under CC BY 4.0, CC0 or in the public domain). `vegetation/library/reference_licences.json`, with a schema, gives a licence per host or per item, the judgement calls for models with no open source, and the references from before the rule as `unchecked` (1,530 in 444 models). A Wikipedia page may be cited only beside an open source. `test_reference_licences.py` makes new models and references follow the rule. No product changes.
+
+## [0.288.0] — 2026-12-31
+
+### Added
+- **Desert plants: 13 generated models** (tree library 1.47.0; asked for and approved by the owner on hub #65, 30 December 2026): barrel, hedgehog and organ pipe cactus, tree and cushion euphorbia, yucca, sotol, tamarisk, sagebrush, brittlebush, ruschia, calotropis and a desert bunchgrass. Four shrubs have low versions. The desert's plant mix (biome 13) names the low ones.
+### Changed
+- Records of *Stenocereus*, *Tamarix*, *Yucca*, *Atriplex*, *Encelia* and five tree *Euphorbia* species are drawn with the new models.
+### Known limits
+- Desert ground planted from the land map gets only the bunchgrass until shrubs can be placed (#310). From a few hundred metres the organ pipe cactus is drawn as a round crown.
+
 ## [0.287.0] — 2026-12-31
 
 ### Fixed
