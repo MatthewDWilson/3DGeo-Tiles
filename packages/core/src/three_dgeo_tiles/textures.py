@@ -126,7 +126,8 @@ def opening(
     storey), glazing bars for ``panes`` (across, up) and a sill. ``arch``: the top part
     of the height (a share of the storey) taken by the head's curve: two arcs to a
     point, as a lancet's (``pointed``), or half a circle; 0 is a flat head.
-    ``shutter``: the width of a darker panel each side (a share of the bay). ``width`` 0 draws plain wall. Tones as :func:`facade`."""
+    ``shutter``: the width of a darker panel each side (a share of the bay).
+    ``width`` 0 draws plain wall. Tones as :func:`facade`."""
     rng = np.random.Generator(np.random.PCG64(seed))
     render = 0.96 + 0.04 * _field(rng, size, size / 64)
     rgb = np.stack([render, render, render], axis=-1)
