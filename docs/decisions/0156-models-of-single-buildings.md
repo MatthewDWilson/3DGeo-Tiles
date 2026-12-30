@@ -1,6 +1,6 @@
 # ADR 0156: models of single buildings
 
-- **Status:** proposed. The owner asked for the models and approved the pilot on the agent hub (#65, 15:39 and 16:00 UTC, 30 December 2026): "we can find and create iconic building models, based on images under CC-BY or CC0, or in the public domain"; "Let's create the models first."
+- **Status:** accepted, 31 December 2026: "Merge #397, it is our model and known provenance" (hub #65, 20:02 UTC 30 December). The owner asked for the models and approved the pilot on the agent hub (#65, 15:39 and 16:00 UTC, 30 December 2026): "we can find and create iconic building models, based on images under CC-BY or CC0, or in the public domain"; "Let's create the models first."
 - **Date:** 31 December 2026
 - **Related:** ADR 0133 and ADR 0136 (landmark looks), ADR 0154 (building parts), `docs/reference/landmark-policy.md`
 - **Amends:** the scope lines of ADR 0133 and ADR 0136, which say that a landmark look never models one building. That stays true of looks. This ADR adds models as a separate thing. It also amends two rules of the landmark policy, for models that we make ourselves:
@@ -39,6 +39,8 @@ Our survey of existing models (`docs/reference/3d-buildings-landmarks.md`) liste
 
 - **Trade marks:** the national register is searched before a model is made, by name, and by the owner's picture and shape marks. A live mark that shows the building goes to the project's owner to decide, and the record lists it under `open_points`.
 - **Search first:** before a model is made, look for an open one on Sketchfab, ImmersiveMap, the OpenStreetMap 3D Model Repository and Wikimedia Commons, by name, by other spellings and by place. The record says what was found and why it was or wasn't used.
+- **Third-party models:** one may be used if its licence is CC BY, CC0 or public domain, and what it was made from is known and carries no share-alike terms. It is fitted to our LiDAR first, which gives its position and scale and shows how good it is. Its record says whose it is, and a build can leave out all third-party models.
+- **No share-alike models,** in builds or in the library: the owner's decision (hub #65, 20:02 UTC 30 December 2026), because their terms don't fit with OpenStreetMap's (ODbL). Loading such models live, outside the tiles, is a possible later development. ImmersiveMap's list still shows which buildings to look at, to make our own from open photographs.
 - **Open points:** no build may use a model whose record has any, or that has no second check.
 
 ## The pilot: the Sky Tower
@@ -79,7 +81,7 @@ The 2024 Auckland LiDAR (CC BY 4.0) covers the whole tower, up to its top at 355
 ## Consequences
 - **Publishing everywhere:** the Commons table answers only for the country where the building stands. A product on the web can be opened in countries with narrower rules, and no court decision on a 3D city model was found. The owner has accepted this risk. The opt-in and the removal on request limit it.
 - **The code is public:** this repository is open, so merging a model publishes its shape as code, before any letter is sent. "Not released on its own" means no separate download, such as a file on Zenodo.
-- **The Sky Tower's trade marks:** SkyCity has a live picture mark of the tower's silhouette (New Zealand 1116462). It names casino-gaming software and data media, not maps or 3D models. Whether to ask SkyCity before any use is open.
+- **The Sky Tower's trade marks:** SkyCity has a live picture mark of the tower's silhouette (New Zealand 1116462). It names casino-gaming software and data media, not maps or 3D models. The owner approved the merge knowing of the mark, on the terms that the model is opt-in and removed on request. SkyCity gets a letter before the model is released on its own.
 - Each model takes work by hand, so the list stays short. The candidate list gives the order.
 - The LiDAR has to be dense enough on the building. Where it isn't, a model rests on photographs and published dimensions, and its record must say so.
 - A model shows the building on the date of its LiDAR and photographs. Later changes need a new version.
