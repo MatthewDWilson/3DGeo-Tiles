@@ -196,7 +196,7 @@ def test_a_product_copies_only_the_files_its_tiles_use(tmp_path: Path, embed: bo
         pl = [inst.Placement(name, (0.0, 0.0, 0.0), 0.0, (1.0, 1.0, 1.0), 0)]
         inst.instanced_glb(tmp_path / "t" / f"{tile}.glb", pl, rows, lib, library_uri="../lib/",
                            texture_set=textures, embed=embed, used=used)  # fmt: skip
-    digest, credits = inst.write_used_library(models, tmp_path / "lib", "1", textures, used)
+    digest, credits = inst.write_used_library(lib, tmp_path / "lib", "1", textures, used)
     files = {p.name for p in (tmp_path / "lib").iterdir()} - {"library.json"}
     assert files == used and {f for f in used if f.endswith(".bin")} == {"a.bin", "c.bin"}
     doc = json.loads((tmp_path / "lib" / "library.json").read_text())
@@ -1434,7 +1434,7 @@ def test_textures_only_a_season_shows_are_copied_too(tmp_path: Path) -> None:
                                library_uri="../lib/", seasonal=seasonal, used=used, **kw)  # type: ignore[arg-type]  # fmt: skip
         extra[name] = sets[True] - sets[False]
         assert extra[name] == {texture}
-        inst.write_used_library(models, tmp_path / name, "1", inst.texture_files(), sets[True])
+        inst.write_used_library(lib, tmp_path / name, "1", inst.texture_files(), sets[True])
         assert (tmp_path / name / texture).is_file()
 
 

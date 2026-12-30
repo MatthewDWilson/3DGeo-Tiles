@@ -2368,7 +2368,7 @@ class VegetationStage:
             out[cell] = kids
         if not shared:
             qa["library"]["sha256"], qa["texture_credits"] = inst.write_used_library(
-                models, ws.path / lib_dir_uri, version, textures, used
+                lib, ws.path / lib_dir_uri, version, textures, used
             )
         tiles = qa["tiles"].values()
         qa["summary"] = {

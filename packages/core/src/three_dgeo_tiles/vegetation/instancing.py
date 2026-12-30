@@ -1573,18 +1573,19 @@ def write_library(
 
 
 def write_used_library(
-    models: Sequence[Model],
+    library: Mapping[str, LibraryModel],
     directory: Path,
     version: str,
     textures: TextureSet,
     used: Set[str],
 ) -> tuple[str, list[dict[str, Any]]]:
     """The part of the tree library a product's tiles use (ADR 0149 section 4): ``used``
-    is the set :func:`instanced_glb` filled. Returns the digest of what was written and
-    the credits of the photo textures in it, so the files, ``library.json`` and
-    ``ATTRIBUTION.md`` all come from the one set."""
+    is the set :func:`instanced_glb` filled from the same ``library``. Returns the digest
+    of what was written and the credits of the photo textures in it, so the files,
+    ``library.json`` and ``ATTRIBUTION.md`` all come from the one set."""
     kept = textures.only(used)
-    write_library([m for m in models if f"{m.name}.bin" in used], directory, version, kept)
+    models = [lm.model for lm in library.values() if lm.bin_name in used]
+    write_library(models, directory, version, kept)
     return library_digest(directory), texture_credits(kept)
 
 
