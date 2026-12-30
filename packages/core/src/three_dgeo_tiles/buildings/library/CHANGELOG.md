@@ -1,5 +1,9 @@
 # Building style library: changelog
 
+## Unreleased
+
+- **`built_years` on landmark entries** (register row 47): `[from, to]`, inclusive, `null` for no bound. When set and a footprint's built year is known (the building register, or OSM `start_date`), an entry whose range excludes it is skipped. A reversed range, or two entries with the same `match` whose ranges overlap in one file, are refused when the library loads. No entry has it yet, so no look changes. The descriptive `eras` is still not read.
+
 ## 0.46.5 — 2026-12-31
 
 - **Western US regional packs checked against photographs** (batch B: 231 Wikimedia Commons photos, 40 a region, Hawaii 31; notes `docs/reference/building-styles/photos/USA-<REGION>.md` and `USA-NATIONAL-WEST.md`). Palettes only; no look added or removed, no weight, material or roof form changed. `national/usa.json` is unchanged: the West agrees with batch A's national palettes, and where a region differs it keeps its own override.
