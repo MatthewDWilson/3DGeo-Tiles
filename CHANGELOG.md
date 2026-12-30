@@ -2,7 +2,7 @@
 
 All notable changes to 3DGeo-Tiles are recorded here. The format loosely follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions follow [Semantic Versioning](https://semver.org); see `VERSIONING.md` for the project's policy and why it starts at 0.1.0.
 
-## [0.276.0] — 2026-12-30
+## [0.275.0] — 2026-12-30
 
 ### Added
 - **`osm.trees`: OpenStreetMap trees that name their species (ADR 0151 step 2, part a; PR #379).** A new source role, `tree_points`, for trees that name their species or genus, and a new optional source `osm.trees`. It uses the `overpass` adapter, is ODbL with the OpenStreetMap credit, and is in no shipped profile.
