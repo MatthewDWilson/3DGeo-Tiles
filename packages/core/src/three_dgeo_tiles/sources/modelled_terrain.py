@@ -30,6 +30,12 @@ stage runs unchanged:
   returns (class 9) at it, so the water stage takes its level from them (as from LiDAR)
   with the bed clear below. At Mamirauá the river is a third of the AOI and had dragged
   the várzea floor down to low water (ADR 0097).
+- **Ground from a ground model (``ground_url``; ADR 0153 §2):** where the descriptor
+  names a global ground model (GEDTM30), the terrain is that model's window, warped to
+  the grid, instead of the surface model minus a share of the canopy; water keeps its
+  nominal bed below the surface model's water height. The surface and points are then
+  built on that ground, so one product has one ground. ``ground_expect`` is checked as
+  ``url_cog``'s ``expect`` is (data type, nodata, scale tag) before the window is read.
 - **Surface (``output: dsm``):** terrain plus canopy height.
 - **Points (``output: points``):** LAZ tiles of ``tile_m``, in the region's CRS: ground
   (class 2) on a 2 m grid, and ``veg_per_axis``² vegetation points (class 5) per 1 m
@@ -187,6 +193,36 @@ def flat_water(
             resampling=Resampling.nearest,
         )
     return out.astype(bool)
+
+
+def check_ground(ground: F32, surface: F32, source_id: str) -> None:
+    """ADR 0153 §1, at the modelled sites: the ground model's median must lie no more than
+    the QA limits above or below the surface model's (GLO-30), compared before the
+    surface is rebuilt on the ground (which would hide a scale error)."""
+    from three_dgeo_tiles.qa.report import GROUND_ABOVE_SURFACE_MAX_M, GROUND_BELOW_SURFACE_MAX_M
+
+    g, s = ground[np.isfinite(ground)], surface[np.isfinite(surface)]
+    if not len(g) or not len(s):
+        raise CoverageError(f"{source_id}: no ground or surface heights in the window")
+    d = float(np.median(g) - np.median(s))
+    if d > GROUND_ABOVE_SURFACE_MAX_M or -d > GROUND_BELOW_SURFACE_MAX_M:
+        raise CoverageError(
+            f"{source_id}: the ground model's median is {d:+.1f} m from the surface model's"
+            f" (limits +{GROUND_ABOVE_SURFACE_MAX_M:g} and -{GROUND_BELOW_SURFACE_MAX_M:g} m):"
+            " a wrong unit, scale or datum (ADR 0153 §1)"
+        )
+
+
+def ground_terrain(
+    ground: F32, dsm: F32, p: dict[str, float], water: npt.NDArray[np.bool_] | None = None
+) -> F32:
+    """Ground heights from a ground model's window (``ground``, on the grid), with
+    ``water`` at its nominal bed below the surface model's water height, as in
+    :func:`model_terrain` (ADR 0153 §2)."""
+    if water is None or not water.any():
+        return ground.astype(np.float32)
+    bed = float(p.get("water_bed_m", DEFAULTS["water_bed_m"]))
+    return np.where(water & np.isfinite(dsm), dsm - bed, ground).astype(np.float32)
 
 
 def model_terrain(
@@ -385,7 +421,7 @@ class ModelledTerrain:
         if output not in OUTPUTS:
             raise CoverageError(f"{desc.id}: output {output!r} is not one of {OUTPUTS}")
         inputs = {}
-        for key in ("dsm_url", "chm_url"):
+        for key in ("dsm_url", "chm_url", *(("ground_url",) if p.get("ground_url") else ())):
             url = str(p[key])
             h = ctx.http.head_headers(url, ("content-length", "etag"))
             if h["content-length"] is None:
@@ -401,6 +437,8 @@ class ModelledTerrain:
             "inputs": inputs,
             "window_crs84": list(bounds),
         }
+        if p.get("ground_url"):  # ADR 0153 §2: absent in older locks, which build as before
+            version["ground_expect"] = p.get("ground_expect")
         asset = LockedAsset(id=f"{output}#{bbox_key(bounds)}", url=None, role="data")
         return LockEntry.model_validate(
             {
@@ -421,6 +459,10 @@ class ModelledTerrain:
         for k, inp in sorted(v["inputs"].items()):
             dest = work / f"{k.removesuffix('_url')}_{bbox_key(bounds)}.tif"
             if not dest.is_file():
+                if k == "ground_url" and v.get("ground_expect"):
+                    from three_dgeo_tiles.sources.url_cog import check_file
+
+                    check_file(inp["url"], v["ground_expect"], desc.id)
                 ctx.downloads.append(inp["url"])
                 extract_window(inp["url"], bounds, dest)
             raw[k] = dest
@@ -434,7 +476,12 @@ class ModelledTerrain:
             # locks resolved before algorithm 5 have no water_min_cells
             min_cells = float(p.get("water_min_cells", DEFAULTS["water_min_cells"]))
             water = flat_water(raw["dsm_url"], window, p["res_m"], min_cells)
-            dtm = model_terrain(dsm, chm, p, water)
+            if "ground_url" in raw:
+                ground = _warp(raw["ground_url"], window, p["res_m"])
+                check_ground(ground, dsm, desc.id)
+                dtm = ground_terrain(ground, dsm, p, water)
+            else:
+                dtm = model_terrain(dsm, chm, p, water)
             surface = np.where(water & np.isfinite(dsm), dsm, np.nan).astype(np.float32)
             if output == "points":
                 files = write_points(dtm, chm, window, p, outdir, surface)

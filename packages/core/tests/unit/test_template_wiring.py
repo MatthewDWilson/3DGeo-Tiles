@@ -190,7 +190,8 @@ def test_the_city_model_rebuilds_a_closed_lod2_solid(tmp_path: Path) -> None:
 
 
 def test_fingerprint_gains_the_template_settings_with_a_pack(tmp_path: Path) -> None:
-    extra = BuildingsStage().extra_fingerprint(SimpleNamespace(style=_style(tmp_path)))  # type: ignore[arg-type]
+    ctx = SimpleNamespace(style=_style(tmp_path), config={"buildings": {}})
+    extra = BuildingsStage().extra_fingerprint(ctx)  # type: ignore[arg-type]
     assert extra is not None
     assert extra["building_templates"]["max_overhang"] == TEMPLATE_MAX_OVERHANG
 
