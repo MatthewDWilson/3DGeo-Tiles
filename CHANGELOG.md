@@ -2,6 +2,10 @@
 
 All notable changes to 3DGeo-Tiles are recorded here. The format loosely follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions follow [Semantic Versioning](https://semver.org); see `VERSIONING.md` for the project's policy and why it starts at 0.1.0.
 
+## [0.267.1] — 2026-12-30
+
+- **Zenodo draft texts, and the ground error without LiDAR** (documentation only). `docs/ZENODO.md` has draft texts for the software and example-product records of version 1.0 (V9), with placeholders for the authors, the statement on the use of AI and the DOIs. `docs/ADD-A-LOCATION.md` gives the ground error under forest from ten sites, in place of two, and points to the shipped Emmendingen profile.
+
 ## [0.267.0] — 2026-12-30
 
 - **Texture credits with the source's title and its own wording** (ADR 0150 part 1; tree library 1.44.0): each product's `attribution.json` asset entries gain `title` and `credit`, and `ATTRIBUTION.md` credits each photo or print texture as "title (link), credit, licence". CC BY 2.0 and 3.0, the licences of about a hundred of the textures, ask for the work's title where one is given; products gave only the author's short name and the link. Credits are now as the source words them, e.g. iNaturalist's "(c) Name, some rights reserved (CC BY)", or a herbarium's line with its specimen number.
