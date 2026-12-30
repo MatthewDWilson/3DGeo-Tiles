@@ -209,3 +209,29 @@ The new model is better than the first at 27 of the 30, and better than the bloc
 - A site without a surface model has no check.
 - On an unfinished building the rule leaves what the LiDAR saw of it, which can be far below the finished building.
 - Thin parts far above the rest of a roof stay (issue #375). At Zurich 36 of them stand more than 12 m above it. Against the official buildings 3 are mostly wrong, 11 are real and 22 are the edge of a taller neighbour at its true height. A rule that left such edge points out made more roofs worse than better.
+
+## Amendment: buildings under a bridge (31 December 2026)
+**The fault** (issue #381). LiDAR points on a bridge deck fall inside the outline of a building below it. roofer takes them for the roof and makes a tower up to the deck: 72 m tall under the Grande-Duchesse Charlotte bridge at Luxembourg, 37 m under Grafton Bridge at Auckland. The surface check does not notice, because the surface model shows the deck there too.
+
+**The rule** (`buildings/decks.py`, config `buildings.deck_check`). The bridges come from the `features` stage's transport lines, and their deck heights from the `transport` stage's own `deck_profile`. For a building within `reach_m` (6 m) of a mapped bridge's edge, the points from `below_m` (2 m) under the deck upwards are left out, and roofer runs again on that building, when all of these hold:
+1. The deck is more than `min_height_m` (5 m) above the ground, and the model reaches it.
+2. The `gap_m` (6 m) below that is empty: at most `max_gap_share` (2%) as many points as on the deck.
+3. At least `min_level_share` (half) of the upper points are within `level_m` (1.5 m) of the deck's height, and at most `max_above_share` (10%) are more than `above_m` (4 m) over it, for railings and masts.
+4. At most `max_away_share` (10%) of them are out of the bridge's reach.
+5. At least `min_points` (20) are left below to make a roof from.
+
+The mapped bridge only says where to look; every height still comes from the building's own LiDAR points. The surface model is not used for the fallback height or the roof comparison of these buildings, because it shows the deck. `points_left_out` counts the points, and `buildings_qa.json` lists the buildings under `under_deck`.
+
+**The evidence.** 574 buildings at five sites stand within reach of a mapped bridge. The rule acts on five, and all five are real cases:
+
+| Site | Near a bridge | Changed |
+|---|---|---|
+| Auckland | 329 | 2 |
+| Zurich | 118 | 0 |
+| Christchurch | 111 | 0 |
+| Luxembourg | 14 | 3 |
+| Tucson | 2 | 0 |
+
+- **Why the empty gap:** the Pfaffenthal lift tower at Luxembourg stands at a footbridge and is as tall as the deck, but it has points at every height. A rule on height alone would remove it.
+- **Why the deck's height:** a building at Zurich has its roof 2 to 4 m above a footbridge, with a gap below. Its official model confirms the height of about 20 m. In the five real cases 71 to 100% of the upper points are within 1.5 m of the deck, and at this building none is.
+- **The limit:** a bridge that is not mapped as one is not found.
