@@ -97,7 +97,7 @@ A build starts from three inputs: an AOI polygon, a **source profile** that list
 
 #### Roles and how stages select sources
 
-A role says what a source is used for. The roles defined are `lidar`, `dem`, `dsm`, `imagery`, `buildings`, `buildings_3d`, `transport`, `water`, `land_use`, `land_cover`, `infrastructure`, `geoid`, `building_outlines`, `building_register`, `parcels`, `land_cover_grid`, `lcz_grid`, `forest_type_grid`, `satellite_series`, `canopy_height_grid`, `osm_tags`, `osm_boundaries` and `admin_boundaries`.
+A role says what a source is used for. The roles defined are `lidar`, `dem`, `dsm`, `imagery`, `buildings`, `buildings_3d`, `transport`, `water`, `land_use`, `land_cover`, `infrastructure`, `geoid`, `building_outlines`, `building_register`, `parcels`, `land_cover_grid`, `lcz_grid`, `forest_type_grid`, `satellite_series`, `canopy_height_grid`, `osm_tags`, `osm_boundaries`, `admin_boundaries`, `ecoregion` and `tree_points`.
 
 Stages look up sources by role (`BuildContext.entry_by_role`). **For most roles, a lock may hold only one source**: if it holds two, the lookup fails. For example, `linz.imagery.waimakariri_2025_0.25m` is described as a fallback, but no profile lists it next to the 0.04 m collection. To use an alternative, change the profile.
 
