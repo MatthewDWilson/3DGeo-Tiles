@@ -44,6 +44,7 @@ The method itself is defined in METHODS; this page shows what it produces. For t
 | `roof_colour_observed` | True when the roof colour was measured in the orthophoto. |
 | `style_choices` | JSON holding every appearance choice: `archetype`, `archetype_confidence`, `archetype_evidence`, `context`, `facade_group`, `facade_variant`, `roof_pattern` and the colours. |
 | `fallback_reason` | Why a building did not get roofer's LoD2.2, when it did not. |
+| `reconstruction_params` | roofer's own measures for the building (`rf_*`), as JSON. `points_left_out`, only where the surface check made the roof again, is the number of LiDAR building points left out as a crane's. |
 
 **Renders.** Every render uses the viewer's settings for the E3 render comparisons ([ADR 0085](../decisions/0085-render-comparisons-per-context.md)):
 - the fixed sun (March equinox, 11:00 local solar time), no HDR and no shadows;

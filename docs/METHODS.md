@@ -1009,7 +1009,7 @@ Plan §6.5 fixes only the `default` confidence; the others are the project's cho
 | roofer LoD1.2 | `LoD1.2` | `roofer 1.1.0-beta.2 LoD1.2` | `lidar_roofer` | 0.9 if `rf_rmse_lod12` < 0.5 m, else 0.7 |
 | our LoD1 | `LoD1` | `lod1 extrusion (P70)` | from section 5.4 | from section 5.4 |
 
-`height_m` is the highest roof vertex minus `ground_elev_m`. `roof_elev_at_point_m` is the roof height at the footprint's representative point. All `rf_*` attributes except `rf_t_run` (a timing that varies between runs) are stored as JSON in the companion column `reconstruction_params`.
+`height_m` is the highest roof vertex minus `ground_elev_m`. `roof_elev_at_point_m` is the roof height at the footprint's representative point. All `rf_*` attributes except `rf_t_run` (a timing that varies between runs) are stored as JSON in the companion column `reconstruction_params`. A building made again by the surface check also has `points_left_out` there: how many LiDAR building points were left out as a crane's.
 
 #### 5.6 Official 3D buildings (role `buildings_3d`)
 
