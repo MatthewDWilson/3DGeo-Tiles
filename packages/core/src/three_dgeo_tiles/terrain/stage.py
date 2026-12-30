@@ -592,6 +592,23 @@ def dem_at(dem: Path, x: float, y: float) -> float:
     return float(top * (1 - fr) + bottom * fr)
 
 
+def ground_vs_surface(dem: Path, dsm: Path, aoi: BaseGeometry) -> dict[str, float]:
+    """The medians of the ground (DEM) and surface (DSM) models inside ``aoi``, and the
+    ground's height above the surface (negative: below)."""
+    import rasterio
+    from rasterio.mask import mask as clip
+
+    def median(path: Path) -> float:
+        with rasterio.open(path) as ds:
+            a, _ = clip(ds, [aoi], crop=True, filled=False)
+            v = a.compressed()
+            v = v[np.isfinite(v)]
+        return round(float(np.median(v)), 3) if len(v) else float("nan")
+
+    g, s = median(dem), median(dsm)
+    return {"dem_median_m": g, "dsm_median_m": s, "dem_above_dsm_m": round(g - s, 3)}
+
+
 def anchor_check(stage_dir: Path, dem: Path, anchor: Anchor, ctx: BuildContext) -> dict[str, Any]:
     """Terrain height at the anchor (plan §7 M5): ellipsoidal h of the L3 mesh there
     should be the geoid separation (about 12 m) plus the DEM height."""
@@ -826,6 +843,11 @@ class TerrainStage:
         qa: dict[str, Any] = {"thresholds": dict(cfg["qa"])}
         outlier_m = float(cfg["qa"].get("outlier_m", 1.0))
         qa["anchor_check"] = anchor_check(ws.path, dem, anchor, ctx)
+        dsm_out = prep.outputs.get("dsm")
+        if dsm_out:  # ADR 0153 §1: a ground model in the wrong unit or datum is caught here
+            qa["ground_vs_surface"] = ground_vs_surface(
+                dem, prep.dir / dsm_out["file"], ctx.aoi.nztm
+            )
         if burns:  # ADR 0097 amendment: left out of the LiDAR comparison
             qa["lowered_under_water"] = [
                 {"area_m2": round(g.area, 1), "height_m": round(z, 3)} for g, z in burns

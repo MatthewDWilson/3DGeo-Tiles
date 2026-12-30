@@ -56,7 +56,7 @@ Example to read: `core/sources/overpass.py`, with its test `test_sources_overpas
 
 ## Plants from land cover
 
-With `vegetation.species_from_land: true`, a build chooses tree species by the land they stand on ([ADR 0151](decisions/0151-plants-from-land-cover.md)). It is off by default while it is tested. Two kinds of YAML file drive it, and neither needs code:
+With `vegetation.species_from_land: true`, a build chooses tree species by the land they stand on, and plants low plants on scrub, wetland and beside fresh water ([ADR 0151](decisions/0151-plants-from-land-cover.md)). It is off by default while it is tested. Two kinds of YAML file drive it, and neither needs code:
 
 - **a mapping** says what each class of a land cover source means;
 - **a species mix** says which plants grow on that land in one region.
@@ -121,7 +121,7 @@ With `vegetation.species_from_land: true`, a build chooses tree species by the l
 
 ### A species mix
 
-The shipped mixes cover nine of the world's 14 biomes, and all of them are estimates. A mix for your country or ecoregion replaces them there, and builds use it as soon as it is merged as `reviewed`.
+The shipped mixes cover all 14 of the world's biomes, and all of them are estimates. A mix for your country or ecoregion replaces them there, and builds use it as soon as it is merged as `reviewed`.
 
 1. **Choose the area.** A build looks for the ecoregion's file first, then the country's, then the biome's. Within a file, a row that fits better wins. If no row fits the land, the next file is tried, so a file may hold only the rows you know about.
 
@@ -137,7 +137,7 @@ The shipped mixes cover nine of the world's 14 biomes, and all of them are estim
    - `origin`: `native` (the default) or `planted`. Land of unknown origin takes the native row;
    - `leaf_type`: optional, for forest;
    - `trees`: genera or species with weights. Each name must be in `taxa.json`;
-   - `low`: small plants with shares that add up to 1. Use the names in the library's `models.json`, without the flowering versions. No build places them from a mix yet;
+   - `low`: small plants with shares that add up to 1. Use the names in the library's `models.json`, without the flowering versions. The wetland row also serves the edges of rivers and ponds. [METHODS section 16](METHODS.md#plants-chosen-by-the-land-map) says where they are planted, and where not;
    - `evidence`: a citation, or `estimate`.
 3. **Cover the common shapes.** A tree gets only species whose form matches its shape. Give each row at least one round broadleaf and one conifer, or say in `shapes_missing` why there is none, such as `{conifer: "no native conifers"}`. The test checks this.
 
@@ -151,7 +151,9 @@ The shipped mixes cover nine of the world's 14 biomes, and all of them are estim
    ```
    In the vegetation stage's `vegetation_qa.json`, `species_from_land` shows which mixes were used and for how many trees. `no_shape_match` counts the trees that a mix had no matching shape for. If it is high, add species of the missing shape.
 
-The stage files are under `$THREEDGEO_DATA_DIR/work/<aoi_id>/landcover/` and `.../vegetation/`.
+   In the ground cover stage's `groundcover_qa.json`, `from_land` shows the mix used for each kind of land. `unknown_models` lists the low plants that the stage couldn't place. Today that includes the two ferns that the shipped mixes name for temperate forest, so forest gets no low plants yet.
+
+The stage files are under `$THREEDGEO_DATA_DIR/work/<aoi_id>/`, in `landcover/`, `vegetation/` and `groundcover/`.
 
 ## A tree species, without a new model
 

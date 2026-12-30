@@ -102,6 +102,29 @@ def mark_modelled(thresholds: list[dict[str, Any]], lock: Mapping[str, Any]) -> 
     return modelled
 
 
+EXPECTED_ERROR_FILE = Path(__file__).parents[1] / "terrain" / "expected_error.yml"
+
+
+def expected_ground_error(lock: Mapping[str, Any]) -> list[dict[str, Any]]:
+    """ADR 0153 §5: for each ground (``dem``) source of the lock with scored errors in
+    ``terrain/expected_error.yml``, its entry with the source id: the source itself, or a
+    modelled terrain whose ``ground_url`` is one of the entry's ``urls``."""
+    import yaml
+
+    table = yaml.safe_load(EXPECTED_ERROR_FILE.read_text(encoding="utf-8")) or {}
+    by_url = {u: k for k, t in table.items() for u in t.get("urls", ())}
+    out = []
+    for e in sorted(lock["entries"], key=lambda e: e["source_id"]):
+        if e.get("role") != "dem":
+            continue
+        ground = ((e.get("version") or {}).get("inputs") or {}).get("ground_url") or {}
+        key = e["source_id"] if e["source_id"] in table else by_url.get(ground.get("url"))
+        if key is not None:
+            entry = {k: v for k, v in table[key].items() if k != "urls"}
+            out.append({"source_id": e["source_id"], "ground_source": key, **entry})
+    return out
+
+
 def _load(path: Path) -> Any:
     return json.loads(path.read_text(encoding="utf-8")) if path.is_file() else None
 
@@ -117,6 +140,15 @@ def _status(
     if warn is not None and (value <= warn if upper else value >= warn):
         return "warn"
     return "fail"
+
+
+#: ADR 0153 §1: the ground model's median may lie at most this far above the surface
+#: model's, or this far below it, inside the AOI. The surface is above the ground by the
+#: buildings and trees, so the second limit is wider. A GEDTM30 extract read with its
+#: wrong 0.1 scale tag lies about 90 m low at Tapajós; one read ten times too high is
+#: far above.
+GROUND_ABOVE_SURFACE_MAX_M = 10.0
+GROUND_BELOW_SURFACE_MAX_M = 30.0
 
 
 def _threshold(
@@ -139,6 +171,29 @@ def _threshold(
         "status": _status(value, limit, upper=upper, warn=warn),
         "source": source,
     }
+
+
+def ground_surface_thresholds(gs: Mapping[str, Any]) -> list[dict[str, Any]]:
+    """ADR 0153 §1: the ground model checked against the surface model on both sides."""
+    if "dem_above_dsm_m" not in gs:
+        return []
+    d = gs["dem_above_dsm_m"]
+    return [
+        _threshold(
+            "terrain.ground_above_surface",
+            "Median ground model above median surface model, in the AOI (m)",
+            d,
+            GROUND_ABOVE_SURFACE_MAX_M,
+            source="ADR 0153 §1",
+        ),
+        _threshold(
+            "terrain.ground_below_surface",
+            "Median ground model below median surface model, in the AOI (m)",
+            round(-d, 3),
+            GROUND_BELOW_SURFACE_MAX_M,
+            source="ADR 0153 §1",
+        ),
+    ]
 
 
 def _du(path: Path) -> int:
@@ -470,6 +525,7 @@ def build_report(
                     source="ADR 0043",
                 )
             )
+        thresholds += ground_surface_thresholds(tq.get("ground_vs_surface", {}))
         ac = tq.get("anchor_check", {})
         if "h_minus_dem_m" in ac:
             dev = round(abs(ac["h_minus_dem_m"] - ac["geoid_N_m"]), 4)
@@ -657,6 +713,7 @@ def build_report(
         },
         "sources": sources,
         "modelled_sources": modelled,
+        "expected_ground_error": expected_ground_error(lock),
         "source_bytes": int(sum(s["bytes"] for s in sources)),
         "missing_source_roles": sorted(set(EXPECTED_ROLES) - roles),
         "empty_layers": sorted(set(EXPECTED_LAYERS) - set(layer_out)),
@@ -710,6 +767,16 @@ def report_markdown(r: Mapping[str, Any]) -> str:
             + ", ".join(f"`{m}`" for m in r["modelled_sources"])
             + ". Terrain, surface and points are inferred from global rasters; the checks"
             " against LiDAR ground and roofs are reported as info."
+        )
+    for g in r.get("expected_ground_error") or []:
+        rows = "; ".join(
+            f"{c['land']}: median {c['median_m'][0]:+.1f} to {c['median_m'][1]:+.1f} m,"
+            f" RMSE {c['rmse_m'][0]:.1f} to {c['rmse_m'][1]:.1f} m ({c['sites']} sites)"
+            for c in g["classes"]
+        )
+        lines.append(
+            f"- **Expected ground error (ADR 0153):** `{g['source_id']}` ({g['title']}),"
+            f" against LiDAR on {g['blocks_m']} m blocks: {rows}. Source: {g['source']}."
         )
     v = r["validator"]
     lines.append(

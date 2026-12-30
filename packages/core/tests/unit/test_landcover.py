@@ -91,6 +91,11 @@ def test_worldcover_sets_land_and_forest_type_only_leaf_in_forest() -> None:
     assert lm.unmapped == {"esa.worldcover_2021": {99: 1}}
     assert lm.filled["esa.worldcover_2021"]["land"] == 4
     assert lm.filled["copernicus.cgls_lc100_forest_type_2019"]["leaf_type"] == 2
+    # ADR 0151 §9: which source gave each cell, for the trees' licence_refs
+    assert lm.order == ["copernicus.cgls_lc100_forest_type_2019", "esa.worldcover_2021"]
+    assert lm.source_of["land"].tolist() == [[2, 2, 2], [2, 0, 0]]
+    assert lm.source_of["leaf_type"].tolist() == [[1, 1, 0], [0, 0, 0]]
+    assert lm.source_of["origin"].tolist() == [[0, 0, 0], [0, 0, 0]]
 
 
 def test_an_earlier_source_wins_and_a_later_one_fills_its_gaps() -> None:
@@ -216,3 +221,34 @@ def test_ecoregion_role_is_credited_with_the_vegetation() -> None:
     assert "ecoregion" in get_args(Role) and "ecoregion" in LAYER_SOURCES["vegetation"]
     assert "ecoregion" in LandcoverStage.lock_roles
     assert licences.SHORT_CREDITS["resolve"].startswith("RESOLVE")
+
+
+def test_the_site_gives_each_points_source(tmp_path: Path) -> None:
+    """ADR 0151 §9: the map's source bands name, per point and property, the source
+    that gave the value; a map without them (older builds) names none."""
+    import rasterio
+    from rasterio.transform import from_origin
+
+    from three_dgeo_tiles.landcover.reader import BANDS, Site
+
+    wc = np.array([[10, 30]], dtype=np.uint8)
+    ft = np.array([[4, 4]], dtype=np.uint8)
+    lm = landmap.build([(FT, ft), (WC, wc)])
+    tf = from_origin(0.0, 10.0, 10.0, 10.0)
+    full, old = tmp_path / "full.tif", tmp_path / "old.tif"
+    for path, count in ((full, 2 * len(BANDS)), (old, len(BANDS))):
+        with rasterio.open(
+            path, "w", driver="GTiff", dtype="uint8", count=count, width=2, height=1,
+            crs="EPSG:2193", transform=tf,
+        ) as dst:  # fmt: skip
+            for i, prop in enumerate(BANDS, start=1):
+                dst.write(lm.grids[prop], i)
+                if count > len(BANDS):
+                    dst.write(lm.source_of[prop], len(BANDS) + i)
+    site = Site(country="NZ", map_path=full, sources=lm.order)
+    got = site.sources_at([5.0, 15.0], [5.0, 5.0])
+    assert got["land"] == ["esa.worldcover_2021", "esa.worldcover_2021"]
+    assert got["leaf_type"] == ["copernicus.cgls_lc100_forest_type_2019", ""]  # grass: none
+    assert got["origin"] == ["", ""]
+    old_site = Site(country="NZ", map_path=old, sources=lm.order)
+    assert old_site.sources_at([5.0], [5.0])["land"] == [""]

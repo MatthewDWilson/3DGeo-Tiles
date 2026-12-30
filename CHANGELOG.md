@@ -2,6 +2,56 @@
 
 All notable changes to 3DGeo-Tiles are recorded here. The format loosely follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions follow [Semantic Versioning](https://semver.org); see `VERSIONING.md` for the project's policy and why it starts at 0.1.0.
 
+## [0.285.0] — 2026-12-31
+- **GEDTM30 is the ground of sites without LiDAR** (ADR 0153 §2 and its amendment, V3b). New builds of Tapajós, Mamirauá and Emmendingen take their terrain from GEDTM30 v1.2. The modelled surface and point cloud are built on it, so each product has one ground. New sources `model.<site>_g30_{dtm,dsm,points}` (adapter `modelled_terrain` with `ground_url`) are named by the three profiles. The old corrected-model sources stay, so **products built from existing locks don't change**. A profile that names no ground source takes `opengeohub.gedtm30_v1_2`.
+- **At the modelled sites the ground is checked against GLO-30 before the surface is built on it** (ADR 0153 §1): the same two-sided limits, so GEDTM30 read with its scale tag stops the acquire (review agent, #403).
+- **A product says how far its ground may be off** (ADR 0153 §5). The QA report gains `expected_ground_error` for a GEDTM30 ground: median and RMSE by land class, against LiDAR on 30 m blocks, from `terrain/expected_error.yml`. METHODS has the same table.
+
+## [0.284.0] — 2026-12-31
+- **Landmark looks are found again when walls are drawn** (ADR 0133, 0136; the owner on hub #65, 30 December: the Grossmünster drew office windows). `buildings.stage._look_of` found only a pack's class looks, so a church, castle or mosque with a landmark look lost its look's eaves and could never use its windows. It now finds the pack's own and the library's generic landmark looks by their recorded source and index, and a new `look_windows` gives the look's `windows` block for the facade code (procgen's half draws them). Only styled builds with a pack change: landmark buildings take their look's eaves. The buildings fingerprint carries `look_of` with a pack, so default products don't change.
+## [0.283.0] — 2026-12-31
+
+### Added
+- **Plant mixes for the five missing biomes** (V1 plan, V3s; ADR 0151; with flora). Every one of RESOLVE's 14 biomes now has a mix, by realm: tropical dry broadleaf forest (biome 2), tropical conifer forest (3), flooded grassland (9), mountain grassland (10) and tundra (11). m12 wrote the tree rows and flora the low plant lists. Rows without a native conifer or broadleaf say so in `shapes_missing`, so no lone species takes every tree of a shape. Six genera join `taxa.json` with existing forms: *Polylepis*, *Hagenia*, *Hyphaene*, *Borassus*, *Copernicia* and *Papuacedrus*. Tundra wetlands and Kinabalu's summit zone have no wetland plants yet, because the library's shortest is 1.1 m. METHODS notes that the New Zealand plant names stand for their genus elsewhere (`raupo` for any *Typha*, `kuawa` for any *Schoenoplectus*).
+
+### Fixed
+- **No *Podocarpus* in South American savanna:** biome 7's Neotropic rows had the same lone-conifer flaw that 0.281.1 fixed in biome 1. Its weight goes to *Handroanthus*.
+
+Products change only with `species_from_land` on.
+## [0.282.2] — 2026-12-31
+- **The terrain QA checks the ground model against the surface model** (ADR 0153 §1, V3b). The terrain stage result gains `ground_vs_surface`: the medians of the ground (DEM) and surface (DSM) models inside the AOI, and the ground's height above the surface. The QA report fails a ground model whose median lies more than 10 m above the surface's, or more than 30 m below it. A GEDTM30 extract read with its wrong scale tag would lie about 90 m low at Tapajós; one read ten times too high would be far above. Sites without a surface model are not checked. Tiles don't change.
+
+## [0.282.1] — 2026-12-31
+
+### Changed
+- **US building styles (west) checked against photographs** (building-styles library 0.46.5; #395). 231 Wikimedia Commons photographs of the Mountain West, Southwest, California, Pacific Northwest, Alaska and Hawaii (about 190 usable houses) changed 59 wall and roof palettes in the six western `usa-*` packs (0.1.1 → 0.1.2):
+  - Mountain West: sided walls whiter, brick red-led;
+  - Southwest: block walls white-led, roofs light and blue-grey;
+  - California: pink stucco, grey-led roofs, pastel Spanish revival;
+  - Pacific Northwest: more blue and a cream-yellow;
+  - Alaska and Hawaii: roofs only.
+  The national file and every look's weights, materials and roof forms are unchanged. It only affects builds with `--style`. Notes and provenance are in `docs/reference/building-styles/photos/`.
+
+## [0.282.0] — 2026-12-31
+
+### Fixed
+- **Trees credit the sources that decided their species or leaf habit** (ADR 0151 §9, ADR 0104; found by docs while testing #393). A tree's `licence_refs` named only the LiDAR and the DEM, even when another source chose its species. Those sources were credited only for the product as a whole. Now a tree also lists:
+  - a tree list (`tree_points`: `osm.trees`, which is ODbL, or a user's file), when it took its species from a matched point;
+  - the land cover sources that gave its cell's land, its origin where known, and its leaf type where the mix row asks for one, and the ecoregions where they picked the mix, when a land-cover mix chose its species;
+  - the Copernicus forest type, in a seasonal build, where it gave the tree's deciduous share;
+  - a user's species areas, **now only on the trees whose species or leaf habit the area decided**. Before, every tree inside an area listed it.
+
+  A tree that kept today's choice lists none of these. The land map records which source gave each cell's values (bands 5 to 8 of `landcover_map.tif`; the landcover stage's algorithm version goes from 3 to 4). There is one fixture test per source.
+- **Default products don't change:** the Kaiapoi small fixture gives the same vegetation fingerprint, the same companion (`licence_refs` and `style_choices`) and the same GLB bytes as 0.281.1. Products change only with `species_from_land` on, with a season and a forest type, or with species areas.
+## [0.281.2] — 2026-12-31
+
+### Changed
+- **Docs: a list of named trees, and low plants from the land map** (V1 plan, V9; PR #393). `ADD-A-LOCATION.md` explains how to give the build your own list of trees with their species. `EXTENDING.md`, `METHODS.md` and the settings page say that low plants are now chosen by the land map. The `build --until` help text lists the `landcover` stage.
+
+## [0.281.1] — 2026-12-31
+
+### Fixed
+- **No *Podocarpus* in tropical lowland forest** (V1 plan, V3s; ADR 0151). The biome 1 mixes (tropical moist broadleaf forest) gave *Podocarpus*, a montane conifer, to the Neotropic, Afrotropic, Indomalayan and no-realm rows. It took every conifer-shaped tree, because a sole candidate of a shape takes all trees of that shape. It is removed: its weight goes to *Mauritia* in the Neotropic, *Khaya* in the Afrotropic, *Agathis* in the Indomalayan rows, and *Terminalia* and *Syzygium* where there is no realm. Those rows say `shapes_missing: {conifer: ...}`, so conifer-shaped trees keep the generic draw. Tapajós check (species from land cover on): *Podocarpus* falls from 16,426 trees to none, and generic trees rise from 6,380 to 22,806. With `species_from_land` off nothing changes. ADR 0151 also notes that `landcover.drafts: true` allows draft mixes, for testing.
 ## [0.281.0] — 2026-12-31
 
 ### Changed

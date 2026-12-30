@@ -71,6 +71,8 @@ def test_osm_and_user_points_are_read_and_unnamed_ones_counted(tmp_path: Path) -
                         "user.trees": {"points": 2, "no_name": 1}}  # fmt: skip
     assert pts.ids == ["osm.trees:n5", "osm.trees:n7", "user.trees:0"]
     assert pts.names == ["Quercus robur", "Pinus", "Platanus x acerifolia"]
+    # each point keeps its source, for the matched tree's licence_refs (ADR 0151 §9)
+    assert pts.sources == ["osm.trees", "osm.trees", "user.trees"]
     assert 1.5e6 < pts.x[0] < 1.6e6 and 5.1e6 < pts.y[0] < 5.2e6  # NZTM
 
 
