@@ -134,4 +134,4 @@ Section 4 is done for products that hold their own library (`library.mode: bundl
 - **QA** checks that every texture a detail tile links to is there, as it already did for the models.
 - **Shared mode** keeps the whole library, because several products use one copy.
 - **Not done:** the fingerprint still covers the whole library, so any library change rebuilds the detailed trees of every site. That part waits until after v1.0 (`docs/V1-PLAN.md`, section 7).
-- **Kaiapoi seasons sample:** SIZES
+- **Kaiapoi seasons sample:** the product went from 409.1 MB to 12.5 MB, and its library from 1,302 files (405.9 MB) to 29 (10.2 MB). Every tile, model and texture is byte-identical, and two separate builds gave the same files. The credits went from 335 photo textures to the 9 in the product.
