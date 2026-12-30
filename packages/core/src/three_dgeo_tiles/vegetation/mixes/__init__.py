@@ -19,6 +19,18 @@ citation, or ``estimate``) and, where a common shape has no candidate, ``shapes_
 with the reason. Files carry ``author``, ``date`` and ``status`` (draft or reviewed):
 only reviewed files are used unless drafts are allowed.
 
+**The low plants** (``low``) are estimates, chosen by these rules:
+
+- Names are base models of the tree library, never a flowering variant. Shares add to 1;
+  how densely a land is planted is the ground cover stage's choice, not the mix's.
+- Global maps call pasture and lawns grassland, so rough pasture grass leads there and
+  native tussock keeps a small share. Scrub holds more of the native plants.
+- Closed forest and true desert have an empty ``low``: the library has no forest-floor
+  or desert-floor plant yet, and a wrong one is worse than none.
+- ``bare`` rows hold dune plants and no trees. They suit sand by the sea only, not
+  riverbeds or rock, which the map does not tell apart.
+- Australasian rows of biomes 4 and 8 are written for New Zealand.
+
 **The lookup** (:meth:`MixTable.pick`): the ecoregion's file, then the country's, then
 the biome's; for mangrove cells, finally the mangrove biome. Within a file the most
 specific matching row wins (realm, then leaf type).

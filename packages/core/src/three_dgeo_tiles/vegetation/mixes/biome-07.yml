@@ -6,20 +6,45 @@ author: m12
 date: "2026-12-30"
 status: reviewed
 rows:
-  - land: [forest, scrub, grassland, wetland]
+  - land: [forest, scrub, grassland]
     realm: Afrotropic
-    trees: {Colophospermum: 0.25, Vachellia: 0.25, Combretum: 0.15, Sclerocarya: 0.10, Terminalia: 0.10, Adansonia: 0.05, Kigelia: 0.05, Ziziphus: 0.05}
+    trees: &r1 {Colophospermum: 0.25, Vachellia: 0.25, Combretum: 0.15, Sclerocarya: 0.10, Terminalia: 0.10, Adansonia: 0.05, Kigelia: 0.05, Ziziphus: 0.05}
+    low: {alang_alang: 1.00}
     evidence: estimate
     shapes_missing: {conifer: "no conifers in the savanna woodlands of this realm"}
-  - land: [forest, scrub, grassland, wetland]
+  - land: wetland
+    realm: Afrotropic
+    trees: *r1
+    low: {raupo: 0.70, kuawa: 0.30}
+    evidence: estimate
+    shapes_missing: {conifer: "no conifers in the savanna woodlands of this realm"}
+  - land: [forest, scrub, grassland]
     realm: Australasia
-    trees: {Eucalyptus: 0.45, Corymbia: 0.30, Acacia: 0.15, Callitris: 0.05, Livistona: 0.05}
+    trees: &r2 {Eucalyptus: 0.45, Corymbia: 0.30, Acacia: 0.15, Callitris: 0.05, Livistona: 0.05}
+    low: {triodia_hummock: 0.50, alang_alang: 0.50}
     evidence: estimate
-  - land: [forest, scrub, grassland, wetland]
+  - land: wetland
+    realm: Australasia
+    trees: *r2
+    low: {raupo: 0.70, kuawa: 0.30}
+    evidence: estimate
+  - land: [forest, scrub, grassland]
     realm: Neotropic
-    trees: {Handroanthus: 0.25, Inga: 0.15, Terminalia: 0.15, Prosopis: 0.10, Mauritia: 0.15, Attalea: 0.10, Podocarpus: 0.10}
+    trees: &r3 {Handroanthus: 0.25, Inga: 0.15, Terminalia: 0.15, Prosopis: 0.10, Mauritia: 0.15, Attalea: 0.10, Podocarpus: 0.10}
+    low: {alang_alang: 0.60, paspalum: 0.40}
     evidence: estimate
-  - land: [forest, scrub, grassland, wetland]
-    trees: {Vachellia: 0.35, Terminalia: 0.25, Combretum: 0.20, Ziziphus: 0.10, Phoenix: 0.10}
+  - land: wetland
+    realm: Neotropic
+    trees: *r3
+    low: {raupo: 0.70, kuawa: 0.30}
+    evidence: estimate
+  - land: [forest, scrub, grassland]
+    trees: &r4 {Vachellia: 0.35, Terminalia: 0.25, Combretum: 0.20, Ziziphus: 0.10, Phoenix: 0.10}
+    low: {alang_alang: 1.00}
+    evidence: estimate
+    shapes_missing: {conifer: "savannas have almost no conifers"}
+  - land: wetland
+    trees: *r4
+    low: {raupo: 0.70, kuawa: 0.30}
     evidence: estimate
     shapes_missing: {conifer: "savannas have almost no conifers"}

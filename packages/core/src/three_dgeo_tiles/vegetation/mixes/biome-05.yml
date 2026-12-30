@@ -14,6 +14,14 @@ rows:
     realm: Nearctic
     trees: {Pseudotsuga: 0.30, Pinus: 0.25, Tsuga: 0.15, Abies: 0.10, Thuja: 0.05, Picea: 0.05, Acer: 0.05, Alnus: 0.05}
     evidence: estimate
-  - land: [forest, scrub, grassland, wetland]
-    trees: {Pinus: 0.45, Picea: 0.15, Abies: 0.10, Juniperus: 0.10, Betula: 0.10, Quercus: 0.10}
+  - land: forest
+    trees: &r3 {Pinus: 0.45, Picea: 0.15, Abies: 0.10, Juniperus: 0.10, Betula: 0.10, Quercus: 0.10}
+    evidence: estimate
+  - land: [scrub, grassland]
+    trees: *r3
+    low: {grass_rough: 1.00}
+    evidence: estimate
+  - land: wetland
+    trees: *r3
+    low: {raupo: 0.50, wiwi: 0.30, kuawa: 0.20}
     evidence: estimate

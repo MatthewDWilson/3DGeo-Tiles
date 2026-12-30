@@ -2,10 +2,12 @@
 
 from __future__ import annotations
 
+import json
 from pathlib import Path
 
 import pytest
 
+from three_dgeo_tiles.vegetation import instancing as inst
 from three_dgeo_tiles.vegetation import mixes
 from three_dgeo_tiles.vegetation import stage as vs
 
@@ -22,6 +24,35 @@ def test_shipped_mixes_load_and_every_tree_name_resolves() -> None:
             for shape in mixes.COMMON_SHAPES:
                 assert shape in shapes or shape in r.shapes_missing, (name, r.land, r.realm, shape)
             assert r.evidence
+
+
+def test_low_plants_are_base_models_of_the_library() -> None:
+    """Every low plant is a grass or shrub of the library, never a variant, and the
+    shares of a row add to one."""
+    doc = json.loads(inst.MODELS_PATH.read_text(encoding="utf-8"))["models"]
+    base = {
+        m["name"]
+        for m in doc
+        if m.get("kind") in ("grass", "shrub") and "variant_of" not in m and "low_of" not in m
+    }
+    listed = 0
+    for name, rs in mixes.all_rows().items():
+        for r in rs:
+            assert set(r.low) <= base, (name, r.land, r.realm)
+            assert not r.low or sum(r.low.values()) == pytest.approx(1.0), (name, r.land)
+            listed += bool(r.low)
+    assert listed
+
+
+def test_wetlands_have_wetland_plants() -> None:
+    """Every wetland row but the mangroves' plants raupo's genus, which grows on every
+    continent; bare rows have low plants and no trees."""
+    for name, rs in mixes.all_rows().items():
+        for r in rs:
+            if "wetland" in r.land and name != "biome-14.yml":
+                assert "raupo" in r.low, (name, r.land, r.realm)
+            if "bare" in r.land:
+                assert r.low and not r.trees, (name, r.realm)
 
 
 def _file(tmp: Path, name: str, text: str) -> Path:

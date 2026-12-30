@@ -7,27 +7,57 @@ author: m12
 date: "2026-12-30"
 status: reviewed
 rows:
-  - land: [forest, wetland]
+  - land: forest
     realm: Neotropic
-    trees: {Bertholletia: 0.06, Ceiba: 0.06, Hevea: 0.08, Swietenia: 0.05, Cedrela: 0.08, Inga: 0.16, Cecropia: 0.10, Terminalia: 0.08, Handroanthus: 0.06, Carapa: 0.07, Ficus: 0.06, Euterpe: 0.06, Attalea: 0.04, Mauritia: 0.02, Podocarpus: 0.02}
+    trees: &r1 {Bertholletia: 0.06, Ceiba: 0.06, Hevea: 0.08, Swietenia: 0.05, Cedrela: 0.08, Inga: 0.16, Cecropia: 0.10, Terminalia: 0.08, Handroanthus: 0.06, Carapa: 0.07, Ficus: 0.06, Euterpe: 0.06, Attalea: 0.04, Mauritia: 0.02, Podocarpus: 0.02}
+    evidence: estimate
+    shapes_missing: {}
+  - land: wetland
+    realm: Neotropic
+    trees: *r1
+    low: {raupo: 0.60, kuawa: 0.30, wiwi: 0.10}
     evidence: estimate
     shapes_missing: {}
   - land: [scrub, grassland]
     realm: Neotropic
     trees: {Cecropia: 0.35, Inga: 0.25, Handroanthus: 0.10, Attalea: 0.15, Mauritia: 0.05, Podocarpus: 0.10}
+    low: {paspalum: 0.60, alang_alang: 0.40}
     evidence: estimate
-  - land: [forest, wetland]
+  - land: forest
     realm: Afrotropic
-    trees: {Ficus: 0.20, Terminalia: 0.20, Albizia: 0.15, Ceiba: 0.10, Syzygium: 0.15, Elaeis: 0.10, Podocarpus: 0.10}
+    trees: &r3 {Ficus: 0.20, Terminalia: 0.20, Albizia: 0.15, Ceiba: 0.10, Syzygium: 0.15, Elaeis: 0.10, Podocarpus: 0.10}
     evidence: estimate
-  - land: [forest, wetland]
+  - land: wetland
+    realm: Afrotropic
+    trees: *r3
+    low: {raupo: 0.70, kuawa: 0.30}
+    evidence: estimate
+  - land: forest
     realm: Indomalayan
-    trees: {Anisoptera: 0.25, Ficus: 0.20, Syzygium: 0.20, Terminalia: 0.10, Artocarpus: 0.10, Podocarpus: 0.10, Areca: 0.05}
+    trees: &r4 {Anisoptera: 0.25, Ficus: 0.20, Syzygium: 0.20, Terminalia: 0.10, Artocarpus: 0.10, Podocarpus: 0.10, Areca: 0.05}
     evidence: estimate
-  - land: [forest, wetland]
+  - land: wetland
+    realm: Indomalayan
+    trees: *r4
+    low: {raupo: 0.70, kuawa: 0.30}
+    evidence: estimate
+  - land: forest
     realm: Australasia
-    trees: {Syzygium: 0.25, Ficus: 0.20, Agathis: 0.10, Acmena: 0.15, Alstonia: 0.10, Araucaria: 0.10, Archontophoenix: 0.10}
+    trees: &r5 {Syzygium: 0.25, Ficus: 0.20, Agathis: 0.10, Acmena: 0.15, Alstonia: 0.10, Araucaria: 0.10, Archontophoenix: 0.10}
     evidence: estimate
-  - land: [forest, wetland, scrub, grassland]
-    trees: {Ficus: 0.30, Terminalia: 0.25, Syzygium: 0.25, Podocarpus: 0.10, Elaeis: 0.10}
+  - land: wetland
+    realm: Australasia
+    trees: *r5
+    low: {raupo: 0.60, kuawa: 0.30, wiwi: 0.10}
+    evidence: estimate
+  - land: forest
+    trees: &r6 {Ficus: 0.30, Terminalia: 0.25, Syzygium: 0.25, Podocarpus: 0.10, Elaeis: 0.10}
+    evidence: estimate
+  - land: wetland
+    trees: *r6
+    low: {raupo: 0.70, kuawa: 0.30}
+    evidence: estimate
+  - land: [scrub, grassland]
+    trees: *r6
+    low: {alang_alang: 1.00}
     evidence: estimate

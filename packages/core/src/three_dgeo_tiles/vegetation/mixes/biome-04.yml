@@ -18,10 +18,12 @@ rows:
   - land: [scrub, grassland]
     realm: Palearctic
     trees: {Crataegus: 0.30, Prunus: 0.15, Corylus: 0.15, Quercus: 0.15, Betula: 0.10, Fraxinus: 0.05, Ilex: 0.05, Pinus: 0.05}
+    low: {grass_rough: 1.00}
     evidence: estimate
   - land: wetland
     realm: Palearctic
     trees: {Alnus: 0.40, Salix: 0.35, Betula: 0.15, Fraxinus: 0.05, Pinus: 0.05}
+    low: {raupo: 0.50, wiwi: 0.30, kuawa: 0.20}
     evidence: estimate
   - land: forest
     realm: Nearctic
@@ -32,18 +34,61 @@ rows:
     leaf_type: needleleaf
     trees: {Pinus: 0.35, Tsuga: 0.25, Picea: 0.15, Abies: 0.05, Thuja: 0.05, Acer: 0.10, Betula: 0.05}
     evidence: estimate
-  - land: [scrub, grassland, wetland]
+  - land: [scrub, grassland]
     realm: Nearctic
-    trees: {Acer: 0.25, Salix: 0.20, Betula: 0.15, Crataegus: 0.15, Quercus: 0.10, Juniperus: 0.10, Thuja: 0.05}
+    trees: &r7 {Acer: 0.25, Salix: 0.20, Betula: 0.15, Crataegus: 0.15, Quercus: 0.10, Juniperus: 0.10, Thuja: 0.05}
+    low: {grass_rough: 0.70, bluestem_little: 0.30}
+    evidence: estimate
+  - land: wetland
+    realm: Nearctic
+    trees: *r7
+    low: {raupo: 0.60, wiwi: 0.20, kuawa: 0.20}
     evidence: estimate
   - land: forest
     realm: Australasia
     trees: {Nothofagus: 0.35, Weinmannia: 0.15, Metrosideros: 0.10, Beilschmiedia: 0.10, Eucalyptus: 0.10, Dacrydium: 0.10, Podocarpus: 0.05, Dacrycarpus: 0.05}
     evidence: estimate
-  - land: [scrub, grassland, wetland]
+  - land: grassland
     realm: Australasia
-    trees: {Kunzea: 0.35, Leptospermum: 0.35, Eucalyptus: 0.10, Podocarpus: 0.10, Dacrycarpus: 0.10}
+    trees: &r9 {Kunzea: 0.35, Leptospermum: 0.35, Eucalyptus: 0.10, Podocarpus: 0.10, Dacrycarpus: 0.10}
+    low: {grass_rough: 0.60, paspalum: 0.20, kikuyu: 0.20}
     evidence: estimate
-  - land: [forest, scrub, grassland, wetland]
-    trees: {Quercus: 0.30, Acer: 0.20, Betula: 0.15, Fraxinus: 0.10, Salix: 0.05, Pinus: 0.15, Picea: 0.05}
+  - land: scrub
+    realm: Australasia
+    trees: *r9
+    low: {grass_rough: 0.35, tussock_silver: 0.30, toetoe: 0.20, harakeke: 0.15}
     evidence: estimate
+  - land: wetland
+    realm: Australasia
+    trees: *r9
+    low: {raupo: 0.30, purei: 0.20, wiwi: 0.20, harakeke: 0.10, kuawa: 0.10, toetoe: 0.05, oioi: 0.05}
+    evidence: estimate
+  - land: forest
+    trees: &r10 {Quercus: 0.30, Acer: 0.20, Betula: 0.15, Fraxinus: 0.10, Salix: 0.05, Pinus: 0.15, Picea: 0.05}
+    evidence: estimate
+  - land: [scrub, grassland]
+    trees: *r10
+    low: {grass_rough: 1.00}
+    evidence: estimate
+  - land: wetland
+    trees: *r10
+    low: {raupo: 0.50, wiwi: 0.30, kuawa: 0.20}
+    evidence: estimate
+  - land: bare
+    realm: Palearctic
+    trees: {}
+    low: {marram: 1.00}
+    evidence: estimate
+    shapes_missing: {round_broadleaf: "low plants only", conifer: "low plants only"}
+  - land: bare
+    realm: Nearctic
+    trees: {}
+    low: {marram: 1.00}
+    evidence: estimate
+    shapes_missing: {round_broadleaf: "low plants only", conifer: "low plants only"}
+  - land: bare
+    realm: Australasia
+    trees: {}
+    low: {spinifex: 0.50, marram: 0.30, pingao: 0.20}
+    evidence: estimate
+    shapes_missing: {round_broadleaf: "low plants only", conifer: "low plants only"}

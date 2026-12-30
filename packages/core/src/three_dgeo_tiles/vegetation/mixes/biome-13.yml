@@ -6,15 +6,40 @@ author: m12
 date: "2026-12-30"
 status: reviewed
 rows:
-  - land: [forest, scrub, grassland, wetland]
+  - land: grassland
     realm: Nearctic
-    trees: {Prosopis: 0.28, Parkinsonia: 0.18, Olneya: 0.08, Larrea: 0.14, Carnegiea: 0.10, Opuntia: 0.08, Juniperus: 0.05, Populus: 0.05, Salix: 0.04}
+    trees: &r1 {Prosopis: 0.28, Parkinsonia: 0.18, Olneya: 0.08, Larrea: 0.14, Carnegiea: 0.10, Opuntia: 0.08, Juniperus: 0.05, Populus: 0.05, Salix: 0.04}
+    low: {deergrass: 1.00}
     evidence: estimate
-  - land: [forest, scrub, grassland, wetland]
+  - land: [forest, scrub]
+    realm: Nearctic
+    trees: *r1
+    evidence: estimate
+  - land: wetland
+    realm: Nearctic
+    trees: *r1
+    low: {raupo: 0.70, kuawa: 0.30}
+    evidence: estimate
+  - land: [forest, scrub, grassland]
     realm: Afrotropic
-    trees: {Vachellia: 0.40, Colophospermum: 0.20, Aloidendron: 0.15, Ziziphus: 0.15, Adansonia: 0.10}
+    trees: &r2 {Vachellia: 0.40, Colophospermum: 0.20, Aloidendron: 0.15, Ziziphus: 0.15, Adansonia: 0.10}
     evidence: estimate
     shapes_missing: {conifer: "no conifers in these deserts"}
-  - land: [forest, scrub, grassland, wetland]
-    trees: {Vachellia: 0.35, Prosopis: 0.25, Ziziphus: 0.15, Phoenix: 0.10, Juniperus: 0.15}
+  - land: wetland
+    realm: Afrotropic
+    trees: *r2
+    low: {raupo: 0.70, kuawa: 0.30}
+    evidence: estimate
+    shapes_missing: {conifer: "no conifers in these deserts"}
+  - land: [forest, scrub, grassland]
+    realm: Australasia
+    trees: &r3 {Vachellia: 0.35, Prosopis: 0.25, Ziziphus: 0.15, Phoenix: 0.10, Juniperus: 0.15}
+    low: {triodia_hummock: 1.00}
+    evidence: estimate
+  - land: [forest, scrub, grassland]
+    trees: *r3
+    evidence: estimate
+  - land: wetland
+    trees: *r3
+    low: {raupo: 0.70, kuawa: 0.30}
     evidence: estimate
