@@ -1,5 +1,16 @@
 # Building style library: changelog
 
+## 0.46.5 — 2026-12-31
+
+- **Western US regional packs checked against photographs** (batch B: 231 Wikimedia Commons photos, 40 a region, Hawaii 31; notes `docs/reference/building-styles/photos/USA-<REGION>.md` and `USA-NATIONAL-WEST.md`). Palettes only; no look added or removed, no weight, material or roof form changed. `national/usa.json` is unchanged: the West agrees with batch A's national palettes, and where a region differs it keeps its own override.
+  - `usa-mountain-west` 0.1.2: the sided override is whiter, bluer and greener, with less brown and dark (20 sided fronts); the brick override leads with red instead of buff (red on 10 of 11 brick fronts); the roof override shifts a little towards grey (31 roofs).
+  - `usa-southwest` 0.1.2: the block ranch is white-led with red-orange brick (14 ranches); block ranch and duplex roofs lead with light and blue-grey asphalt, brown cut to .12 (27 pitched roofs).
+  - `usa-california` 0.1.2: the stucco ranch, townhouse row and duplex add a pink-salmon and more white; the Craftsman bungalow and the sided houses are whiter, greyer and yellower, with less brown and green; house roofs lead with grey (brown .48 to .24); the Spanish revival bungalow, courtyard block and tile shop are pastel rather than white-led.
+  - `usa-pacific-northwest` 0.1.2: the sided override and its Craftsman and split-entry looks are bluer, with a cream-yellow and less brown; their roofs carry more mid grey; the cedar-shingle house and shingled townhouse add painted shingle (sage, aubergine, cream).
+  - `usa-alaska` 0.1.2: sided-house roofs carry lighter greys and more red and green metal (22 roofs).
+  - `usa-hawaii` 0.1.2: sided and hip-roof house roofs are greyer and add a blue metal (18 roofs).
+  - Not changed: Alaska and Hawaii walls and the Hawaii plantation roofs (Southeast-Alaska and rural-Hawaii samples, or 2 photos); the Southwest stucco tile-roof looks, Pacific Northwest and Mountain West apartments, log and modern looks, mobile homes and dark modern houses (few or no photos); roof forms (Southwest: pitched 27, flat with parapet 9) and look weights.
+
 ## 0.46.4 — 2026-12-31
 
 - **Eastern and central US regional packs checked against photographs** (batch A: 240 Wikimedia Commons photos, 40 a region; notes `docs/reference/building-styles/photos/USA-<REGION>.md` and `USA-NATIONAL.md`). Palettes only; no look added or removed, no weight changed.
