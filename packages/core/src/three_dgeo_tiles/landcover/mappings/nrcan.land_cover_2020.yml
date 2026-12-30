@@ -10,6 +10,7 @@
 #   - 11 to 13 (polar shrubland, grassland and barren with lichen and moss) follow
 #     WorldCover's practice: shrub as scrub, grass as grassland, barren as bare;
 #   - 19 snow and ice is bare, as in WorldCover.
+#   - origin is left unknown: no class name says native or planted.
 # Not yet settled: the no-data value of the distributed raster (not stated in the class
 # index or on the dataset page), and the source's catalogue entry (ADR 0141).
 source_id: nrcan.land_cover_2020

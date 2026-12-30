@@ -9,6 +9,8 @@
 #     so its trees draw from the built mix, as street and garden trees do;
 #   - 81 "Pasture/Hay" is managed grassland; 82 "Cultivated Crops" includes orchards and
 #     vineyards, which this source cannot separate.
+#   - origin (m12's rule): 71 and 72 are defined as not intensively managed, so native;
+#     81 "Pasture/Hay" is planted; the forests and 82 do not say, so stay unknown.
 # Not yet settled: the no-data value of the distributed rasters (not stated on the legend
 # page), and the source's catalogue entry (ADR 0141), which does not exist yet.
 source_id: usgs.nlcd_2021
@@ -29,11 +31,11 @@ classes:
   43: {name: Mixed Forest, land: forest, leaf_habit: mixed}
   51: {name: Dwarf Scrub, land: scrub}
   52: {name: Shrub/Scrub, land: scrub}
-  71: {name: Grassland/Herbaceous, land: grassland}
-  72: {name: Sedge/Herbaceous, land: grassland}
+  71: {name: Grassland/Herbaceous, land: grassland, origin: native}
+  72: {name: Sedge/Herbaceous, land: grassland, origin: native}
   73: {name: Lichens, land: bare}
   74: {name: Moss, land: bare}
-  81: {name: Pasture/Hay, land: grassland}
+  81: {name: Pasture/Hay, land: grassland, origin: planted}
   82: {name: Cultivated Crops, land: cropland}
   90: {name: Woody Wetlands, land: wetland}
   95: {name: Emergent Herbaceous Wetlands, land: wetland}

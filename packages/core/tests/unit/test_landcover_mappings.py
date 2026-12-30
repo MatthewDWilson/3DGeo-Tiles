@@ -20,3 +20,12 @@ def test_drafts_are_not_used_by_default():
     reviewed = lcm.shipped()
     assert all(m.status == "reviewed" for m in reviewed.values())
     assert set(reviewed) <= set(lcm.shipped(drafts=True))
+
+
+def test_nlcd_origin_follows_the_class_definitions():
+    m = lcm.shipped(drafts=True)["usgs.nlcd_2021"]
+    assert m.classes[71].origin == "native"
+    assert m.classes[72].origin == "native"
+    assert m.classes[81].origin == "planted"
+    assert m.classes[82].origin is None
+    assert all(m.classes[k].origin is None for k in (41, 42, 43))
