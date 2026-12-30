@@ -160,6 +160,8 @@ The Overture and `esa.worldcover_2021` sources work anywhere. A profile may also
 
 **Files you already have.** To use a local file in place of a download, change that source's adapter to `local_file` and give its path. [`examples/kaiapoi-small.yml`](examples/kaiapoi-small.yml) does this for every source. For a change that only your machine needs, use `config/sources/user.yml`, which git ignores; `user.example.yml` shows the form. Every source named there must be in the profile you build, or the command stops.
 
+**Add only open data for now.** Whether non-commercial data may be combined with OpenStreetMap data, which almost every build uses, is still to be confirmed. [Adding your own data](licences.md#adding-your-own-data) has the advice and the alternative.
+
 **A worked example** is Porirua: `aois/porirua.geojson` and `nz-porirua.yml`. It needed four descriptors and a profile, and nothing else.
 
 ## C. A new country or map zone

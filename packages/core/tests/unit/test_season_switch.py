@@ -153,7 +153,8 @@ def test_slider_config_turns_instancing_on_and_adds_the_site() -> None:
     assert cfg["vegetation"]["instancing"]["enabled"] is False  # input not changed
 
 
-def test_slider_config_keeps_given_temperatures_and_needs_models() -> None:
+def test_slider_config_keeps_given_temperatures_and_needs_models(monkeypatch, tmp_path) -> None:
+    monkeypatch.setenv("THREEDGEO_DATA_DIR", str(tmp_path))
     given = {"monthly_c": MONTHLY, "source": "profile"}
     cfg = {"vegetation": {"instancing": {"models_dir": "/m"}, "phenology": given}}
 
@@ -169,7 +170,7 @@ def test_slider_config_keeps_given_temperatures_and_needs_models() -> None:
         resolve=lambda la, lo: (None, "latitude"),
     )
     assert how == "latitude" and "phenology" not in out["vegetation"]
-    with pytest.raises(slider.SeasonSetupError, match="models_dir"):
+    with pytest.raises(slider.SeasonSetupError, match="fetch-library"):
         slider.slider_config({"vegetation": {"instancing": {}}}, 0.0, 0.0)
 
 
@@ -197,5 +198,5 @@ def test_the_cli_switch_sets_style_and_config(monkeypatch, tmp_path) -> None:
     assert out.style.doc["tree"]["season"]["mode"] == "time_slider"
     with pytest.raises(typer.BadParameter):
         cli._season_context(ctx, "autumn")
-    with pytest.raises(typer.BadParameter, match="models_dir"):
+    with pytest.raises(typer.BadParameter, match="fetch-library"):
         cli._season_context(Ctx({"vegetation": {}}, None, aoi), "time-slider")
