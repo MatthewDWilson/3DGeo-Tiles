@@ -2,6 +2,19 @@
 
 All notable changes to 3DGeo-Tiles are recorded here. The format loosely follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions follow [Semantic Versioning](https://semver.org); see `VERSIONING.md` for the project's policy and why it starts at 0.1.0.
 
+## [0.288.3] — 2026-12-31
+
+### Changed
+- **Adding a site without LiDAR:** the guide describes GEDTM30 as the ground, with its accuracy, the check when data is fetched, the credits, and how to keep the earlier ground model. It warns to pick an area inside one tile of each dataset. The picture of the example town is new.
+
+## [0.288.2] — 2026-12-31
+
+### Changed
+- **The landmark policy follows ADR 0156 and the owner's decisions:** only CC BY, CC0 and public domain models, none that is share-alike or non-commercial, and none made from share-alike photographs. A building qualifies if it matters for recognising its place. New sections cover models we make ourselves and where to search for open ones first.
+
+## [0.288.1] — 2026-12-31
+- **The plant library records the licence of each source** (ADR 0158; the owner, hub #65: sources only under CC BY 4.0, CC0 or in the public domain). `vegetation/library/reference_licences.json`, with a schema, gives a licence per host or per item, the judgement calls for models with no open source, and the references from before the rule as `unchecked` (1,530 in 444 models). A Wikipedia page may be cited only beside an open source. `test_reference_licences.py` makes new models and references follow the rule. No product changes.
+
 ## [0.288.0] — 2026-12-31
 
 ### Added

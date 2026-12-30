@@ -5,7 +5,9 @@
 - **Applies to:** a possible future stage that replaces the reconstructed shape of a famous
   building with a detailed third-party 3D model ("landmark replacement"). The stage does not exist
   yet (see [3D building reference](3d-buildings.md) and its
-  [landmark table](3d-buildings-landmarks.md): 396 models surveyed).
+  [landmark table](3d-buildings-landmarks.md): 396 models surveyed). It also covers models that we
+  make ourselves ([section 6.4](#64-models-we-make-ourselves),
+  [ADR 0156](../decisions/0156-models-of-single-buildings.md)), added on 31 December 2026.
 - **Not legal advice.** This page records what the project intends to publish and why. It was
   written by desk research, not by a lawyer. A lawyer should review it before any landmark stage
   ships in a commercial product ([section 9](#9-limits-and-open-questions)).
@@ -46,9 +48,10 @@ Apply these in order to one candidate model. Stop at the first "do not use".
 
 1. **Is the model's licence one we can use?**
    - CC BY, CC0, Public Domain Mark, or an official open licence (for example PLATEAU's): go on.
-   - Share-alike or non-commercial: only through the licence gate
-     ([ADR 0105](../decisions/0105-licence-gate.md)), never in a default product:
-     **use with conditions**, and go on.
+   - Share-alike: **do not use**, in builds or in the library. The owner decided this on 30 December
+     2026 (hub #65, [ADR 0156](../decisions/0156-models-of-single-buildings.md)), because the terms
+     don't fit with OpenStreetMap's (ODbL).
+   - Non-commercial: **do not use**. ADR 0156 allows only CC BY, CC0 and the public domain.
    - No-derivatives, view-only, store terms, or no stated licence: **do not use**.
 2. **Did the uploader have the right to grant that licence?** ([section 6](#6-provenance-check-for-each-model))
    - Any red flag (game rip, map-service capture, re-upload, store asset) that evidence does not
@@ -549,9 +552,14 @@ Any one means **do not use**, unless evidence clears it.
    default description.
 6. **Kit-bashed or AI-generated models.** Parts taken from other people's models keep their
    licences. A model generated from others' photographs or by a generative tool has unclear
-   authorship and often no real-world accuracy. Treat as unknown.
+   authorship and often no real-world accuracy. Treat as unknown. Our own models are written with
+   an AI agent's help too: [section 6.4](#64-models-we-make-ourselves) says what clears them.
 7. **Models built from other people's photographs or video** (tourist video, stock photos)
    without their licence.
+   The same goes for a model whose maker worked from share-alike photographs. Whether a shape measured
+   from a photograph is derived from it is not settled, so an open label on such a model may not be the
+   maker's to give. **Do not use** such a model; make our own from open sources instead (owner, hub #65,
+   30 December 2026).
 8. **A licence that changed** after the model became popular, or one stated only in a comment.
 
 ### 6.2 What counts as good provenance
@@ -564,7 +572,9 @@ Any one means **do not use**, unless evidence clears it.
   publishing on its own site or verified account (PLATEAU; the Finnish Heritage Agency; the
   National Trust).
 - A **publication record** with named authors (a paper, a Zenodo record with a DOI).
-- The model is **to scale** or georeferenced, and matches the building's known dimensions.
+- The model is **to scale** or georeferenced, and matches the building's known dimensions. **Before a
+  third-party model is used, it is fitted to our LiDAR.** The fit gives its position, turn and scale. The
+  record keeps the median distance, the distance that 90% of the points are within, and the RMSE.
 - For hand-built models: a known author with an edit history, and no match in the stores.
 
 ### 6.3 What to record for each model
@@ -589,6 +599,86 @@ One row per model, kept with the region's landmark list.
 | Provenance | clear, flagged (which flags), unknown |
 | Decision | use, use with conditions (which), do not use; one-line reason |
 | Decided by | who filled the row in, who made the second check, and when |
+
+### 6.4 Models we make ourselves
+
+The owner asked for these on hub #65 (30 December 2026).
+[ADR 0156](../decisions/0156-models-of-single-buildings.md) has the rules for making one. Making the
+model ourselves settles checks 1 and 2 of section 1, because the licence and the origin are ours to
+state. **It settles nothing about the building:** checks 3 and 4 apply in full.
+
+**Red flag 6, AI-generated models.** Our models are written as code by an AI agent, so the flag has to
+be answered for each one. It is about models whose origin and accuracy nobody can check. Ours is
+cleared when all of these hold, and the record shows it:
+
+- **The sources are named.** Each measurement and photograph is listed with its author, licence, address
+  and date, and what it was used for.
+- **The shape can be traced.** The model is readable code with its dimensions in it, not the output of a
+  generator that makes a mesh from a picture or a sentence. Anyone can compare a number with the LiDAR.
+- **The fit is measured,** and the record says which parts were read from photographs instead.
+- **No one else's 3D model was used,** unless it has an open licence and a clear origin and the record
+  names it.
+- **The AI's part is stated:** which model wrote the code, and when.
+
+**Who owns such a model** is not settled everywhere: some countries give no copyright to work without a
+human author. Offering it under CC BY 4.0 does no harm where there is nothing to license.
+
+**Red flag 7, other people's photographs.** Only photographs under CC BY, CC0 or in the public domain
+are used, and only to look at: for shapes that LiDAR can't see, and for colours. None is copied into the
+model as a texture. We credit every photograph in the record, including those whose licence doesn't ask
+for it. The licence on Wikimedia Commons is the uploader's statement, so the record also keeps the
+file's checksum and the day we read it.
+
+**Buildings still in copyright.** The owner decided on 30 December 2026 (hub #65) that the Commons table
+([section 4](#4-freedom-of-panorama-by-country)) covers our own detailed models too. The conditions are:
+
+- opt-in, and removed on request ([section 7.4](#74-takedown));
+- no signs, logos, artworks or night lighting;
+- the building's name and shape not used in our branding, product names, logos or thumbnails, which is
+  also our answer to a picture mark ([section 5.1](#51-trademarks-in-building-shapes-and-names));
+- the building owner's terms read ([section 5.7](#57-venue-and-owner-terms));
+- not released on its own, for example on Zenodo, before letters to the architects and the building's
+  owner;
+- the national trade mark register searched first, by name and by the owner's picture and shape marks, as
+  far as the register allows. A picture mark without words can't be found by its look, so the record says
+  what could not be searched. A live mark that shows the building goes to the project's owner;
+- no use in a build before the owner's approval, or while the record has open points or lacks its second
+  check.
+
+This replaces, for our own models only, the stricter wording of section 1, check 3, and of section 7.2.
+
+**The risk that remains:** the table is about photographs and other pictures of buildings. New Zealand's
+section 73, for example, lists graphic works, photographs, films and visual images, and doesn't name 3D
+models [1]. We found no court decision on a 3D city model. The owner accepted this for the pilot, with
+the risk noted.
+
+**Which buildings.** The owner's key rule (hub #65, 30 December 2026): a building qualifies if it is a
+landmark that matters for recognising its place. Buildings with something to check go on the
+[issues register](https://github.com/MatthewDWilson/3DGeo-Tiles/issues/361).
+
+**Everyone who shaped the design counts,** not only the architect usually named. The Church of the Good
+Shepherd at Lake Tekapo is credited to Richard Harman, who died in 1953, but he worked from sketches by
+Esther Hope, who died in 1975. Life + 70 therefore runs to the end of 2045, not 2023. Look for artists,
+partners, successors and later alterations to the outside.
+
+### 6.5 Where to search
+
+Before a model is made or a building is proposed, search for an open one by name, by other spellings
+and by place, with the licence set to CC BY, CC0 or public domain:
+
+- **Sketchfab:** the label is the uploader's own; section 6.1 applies.
+- **ImmersiveMap** (<https://immersivemap.dev/models/>): made by AI agents from OpenStreetMap outlines and
+  photographs, mostly CC0. Its public API (`/api/models`) gives each model's position, licence and, for
+  many, its photographs. Read on 31 December 2026: 3,591 models, 3,444 of them CC0. 1,335 have no
+  photograph list, 503 list one without a licence, and 1,775 list a share-alike one. All the listed
+  photographs are CC0, CC BY or public domain for 101 (the groups overlap: 127 models have both an
+  unlicensed and a share-alike photograph); only those can be considered. OpenStreetMap's own
+  licence stays with the outlines. The whole list is still useful for choosing buildings to model
+  ourselves.
+- **The OpenStreetMap 3D Model Repository** and **Wikimedia Commons** (3D files).
+
+The survey of 23 December 2026 missed two openly labelled models of the Sky Tower, so it is a start,
+not the answer.
 
 ## 7. How this applies to 3DGeo-Tiles products
 
@@ -615,6 +705,9 @@ LiDAR and footprints and gives it generic generated facades.
 second author, a licence, provenance, and a far more complete copy of the design. It is a
 deliberate choice to feature one building. All four checks in section 1 apply.
 
+**(iii) Inserting a detailed model that we made** ([section 6.4](#64-models-we-make-ourselves)). The second
+author falls away, but the copy of the design is just as complete, so checks 3 and 4 apply as in (ii).
+
 ### 7.2 Published in many countries at once
 
 - A tileset on the web can be opened anywhere. Under the Berne Convention the extent of
@@ -637,9 +730,8 @@ deliberate choice to feature one building. All four checks in section 1 apply.
    model that is not on it.
 3. **Two people.** One agent or contributor fills in the row. A `use` decision needs a second
    check by someone who did not fill it in. The first rows for each country go to the owner.
-4. **Licence gate.** Share-alike and non-commercial models declare their licence terms, so the
-   gate of [ADR 0105](../decisions/0105-licence-gate.md) refuses the build unless the user accepts
-   them.
+4. **Open licences only.** Share-alike and non-commercial models never go on the list (section 1,
+   check 1), so the licence gate of [ADR 0105](../decisions/0105-licence-gate.md) has none to ask about.
 5. **Separable content.** Each landmark is its own tile content with its own metadata: source,
    author, licence, attribution text and placement error. The reconstructed building it replaces
    is kept, flagged, so a correction can switch back without a full rebuild.
@@ -679,7 +771,7 @@ decision. "Models" refers to the rows in the [landmark table](3d-buildings-landm
 | **Colosseum** (ITA, 1st century) | None. | Italian heritage code arts. 107 and 108: reproduction for profit needs permission and a fee [57]; courts enforce it for artworks [58][59]. No freedom of panorama. | Three; one marked `no` despite its CC BY label; one CC0 on OSM footprints. | **Use with conditions:** permission from the Italian authority, or keep it out of products that allow commercial reuse. Otherwise leave it out. |
 | **Empire State Building** (USA, 1931) | United States: none as an architectural work (built before 1 December 1990) [4][6]. Elsewhere: the last of the three named partners (Harmon) died in 1958, so a life + 70 term would run to the end of 2028; whether foreign law protects it at all is untested. | Owner reported to hold many marks, including on the building's image [56]. *Gentile* suggests a depiction in context is not trademark use [51]. | Four; three marked `no` despite open labels. | **Use with conditions:** a clean model only; never in branding, thumbnails or as a stand-alone asset; trademark search first. Simplest to wait until 2029. |
 | **A United States tower finished after 1990** | In copyright. § 120(a) covers "pictorial representations" [3]; a 3D model is untested. | Often a trademark too. | n/a | **Do not use** without permission. |
-| **Sky Tower, Auckland** (NZ, 1997) | In copyright. Designed by Gordon Moller of Craig Craig Moller. Section 73 lists graphic works, photographs and films, not 3D models [1]. | Owner's brand. | Two, both under proprietary terms. | **Do not use** without permission from the architect's firm and the owner. A good candidate for a permission letter. |
+| **Sky Tower, Auckland** (NZ, 1997) | In copyright. Designed by Gordon Moller of Craig Craig Moller. Section 73 lists graphic works, photographs and films, not 3D models [1]. The Commons table shows ✓ for buildings in New Zealand [77], which decides (section 4). | SkyCity has a live picture mark of the tower's silhouette, 1116462, and SKY TOWER as a word mark (New Zealand register, searched 31 December 2026). No 3D shape mark was found; other countries' registers were not searched. SkyCity's website terms say nothing about images or models of the building (read by the owner, 30 December 2026). | Two under proprietary terms: **do not use**. ImmersiveMap (CC0): its only listed photographs, on the websites of Beca and SkyCity, have no licence: **do not use**. Sketchfab, "City campus with Skytower" (CC BY 4.0): it doesn't say where the tower came from, so its provenance is unknown, and the owner judged it not worth taking: **do not use**. | **Use with conditions,** for our own model only (owner, hub #65, 30 December 2026): opt-in, removed on request, its name and shape not used in our branding, product names, logos or thumbnails, and not released on its own before letters to the architects and SkyCity. The owner approved it knowing of the picture mark. It is the pilot of [ADR 0156](../decisions/0156-models-of-single-buildings.md). |
 | **Atomium** (BEL, 1958) | In copyright. André Waterkeyn died 2005; the architects André and Jean Polak also count (death years not verified). Belgium's 2016 exception is open-worded [15]. | The operator states that every use of the image needs its permission [72], which sits badly with the 2016 exception. Past worldwide claims by the collecting society are reported. | Two (CC BY). | **Do not use** by default. A hard case: possible **use with conditions** after legal advice or with permission. |
 | **Burj Khalifa** (ARE) | In copyright (SOM; lead designer Adrian Smith, born 1944). No usable exception in UAE law (not verified against the statute). | Emaar prohibits use of its buildings' visuals in advertising, media or branding, including CGI [73]. | Three (CC0, CC BY). | **Do not use** without Emaar's permission. |
 
@@ -689,7 +781,8 @@ What the examples show:
 
 - The **clear yes** cases are old buildings, outside the heritage-law countries, with a clean
   model. They exist, but the clean model is the scarce part.
-- **Most famous modern landmarks are a no** without permission.
+- **Most famous modern landmarks are a no** without permission, unless the Commons table allows them
+  and we make the model ourselves.
 - **Old does not rescue** the Colosseum (heritage law), the Louvre court (modern addition) or
   the Eiffel Tower at night (lighting).
 
