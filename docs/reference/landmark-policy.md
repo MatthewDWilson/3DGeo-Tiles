@@ -628,7 +628,12 @@ file's checksum and the day we read it.
 - opt-in, and removed on request ([section 7.4](#74-takedown));
 - no signs, logos, artworks or night lighting;
 - not released on its own, for example on Zenodo, before letters to the architects and the building's
-  owner.
+  owner;
+- the national trade mark register searched first, by name and by the owner's picture and shape marks. A
+  live mark that shows the building goes to the project's owner;
+- no use in a build while the record has open points or lacks its second check.
+
+This replaces, for our own models only, the stricter wording of section 1, check 3, and of section 7.2.
 
 **The risk that remains:** the table is about photographs and other pictures of buildings. New Zealand's
 section 73, for example, lists graphic works, photographs, films and visual images, and doesn't name 3D
@@ -727,7 +732,7 @@ decision. "Models" refers to the rows in the [landmark table](3d-buildings-landm
 | **Colosseum** (ITA, 1st century) | None. | Italian heritage code arts. 107 and 108: reproduction for profit needs permission and a fee [57]; courts enforce it for artworks [58][59]. No freedom of panorama. | Three; one marked `no` despite its CC BY label; one CC0 on OSM footprints. | **Use with conditions:** permission from the Italian authority, or keep it out of products that allow commercial reuse. Otherwise leave it out. |
 | **Empire State Building** (USA, 1931) | United States: none as an architectural work (built before 1 December 1990) [4][6]. Elsewhere: the last of the three named partners (Harmon) died in 1958, so a life + 70 term would run to the end of 2028; whether foreign law protects it at all is untested. | Owner reported to hold many marks, including on the building's image [56]. *Gentile* suggests a depiction in context is not trademark use [51]. | Four; three marked `no` despite open labels. | **Use with conditions:** a clean model only; never in branding, thumbnails or as a stand-alone asset; trademark search first. Simplest to wait until 2029. |
 | **A United States tower finished after 1990** | In copyright. § 120(a) covers "pictorial representations" [3]; a 3D model is untested. | Often a trademark too. | n/a | **Do not use** without permission. |
-| **Sky Tower, Auckland** (NZ, 1997) | In copyright. Designed by Gordon Moller of Craig Craig Moller. Section 73 lists graphic works, photographs and films, not 3D models [1]. The Commons table shows ✓ for buildings in New Zealand [77], which decides (section 4). | Owner's brand; trademarks not searched. | Two, both under proprietary terms: **do not use**. | **Use with conditions,** for our own model only (owner, hub #65, 30 December 2026): opt-in, removed on request, and not released on its own before letters to the architects and SkyCity. It is the pilot of [ADR 0156](../decisions/0156-models-of-single-buildings.md). |
+| **Sky Tower, Auckland** (NZ, 1997) | In copyright. Designed by Gordon Moller of Craig Craig Moller. Section 73 lists graphic works, photographs and films, not 3D models [1]. The Commons table shows ✓ for buildings in New Zealand [77], which decides (section 4). | SkyCity has a live picture mark of the tower's silhouette, 1116462, and SKY TOWER as a word mark (New Zealand register, searched 31 December 2026). Its image terms are unread. | Two, both under proprietary terms: **do not use**. | **Use with conditions,** for our own model only (owner, hub #65, 30 December 2026): opt-in, removed on request, and not released on its own before letters to the architects and SkyCity. **Open:** whether the picture mark means asking SkyCity before any use. It is the pilot of [ADR 0156](../decisions/0156-models-of-single-buildings.md). |
 | **Atomium** (BEL, 1958) | In copyright. André Waterkeyn died 2005; the architects André and Jean Polak also count (death years not verified). Belgium's 2016 exception is open-worded [15]. | The operator states that every use of the image needs its permission [72], which sits badly with the 2016 exception. Past worldwide claims by the collecting society are reported. | Two (CC BY). | **Do not use** by default. A hard case: possible **use with conditions** after legal advice or with permission. |
 | **Burj Khalifa** (ARE) | In copyright (SOM; lead designer Adrian Smith, born 1944). No usable exception in UAE law (not verified against the statute). | Emaar prohibits use of its buildings' visuals in advertising, media or branding, including CGI [73]. | Three (CC0, CC BY). | **Do not use** without Emaar's permission. |
 
