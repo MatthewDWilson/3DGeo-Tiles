@@ -134,10 +134,8 @@
   ],
   "filled_by": "docs agent, 31 December 2026",
   "approved_by": "The project's owner: the pilot (hub #65, 16:00 UTC 30 December 2026), and the merge, after reading of trade mark 1116462 and of the two published models: 'I would approve a merge. We can remove if requested.' (17:43 UTC) and 'Merge #397, it is our model and known provenance.' (20:02 UTC)",
-  "second_check": null,
-  "open_points": [
-   "Second check: pending (styles agent)."
-  ]
+  "second_check": "styles agent, 31 December 2026: passed. Record and ADR read at 605e0bda; the six photographs' licences, authors and sha1 confirmed against the Commons API.",
+  "open_points": []
  },
  "checked": "2026-12-31"
 }
