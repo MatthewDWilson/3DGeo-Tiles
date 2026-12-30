@@ -1,4 +1,4 @@
-"""A look's own windows on the walls (ADR 0156).
+"""A look's own windows on the walls (ADR 0157).
 
 A building-style look (ADR 0115) carries a ``windows`` block: the bay and storey it
 repeats in, and the window's shape, width, height and sill. The stage draws walls with

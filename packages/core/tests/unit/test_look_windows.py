@@ -1,4 +1,4 @@
-"""A landmark look's own windows as a facade texture (ADR 0156)."""
+"""A landmark look's own windows as a facade texture (ADR 0157)."""
 
 from __future__ import annotations
 
@@ -118,3 +118,41 @@ def test_the_library_schemas_take_the_new_shapes(shape: str, tmp_path: Path) -> 
         text = (library / f"{name}.schema.json").read_text(encoding="utf-8")
         assert f'"{shape}"' in text, name
     assert shape in lookwin.SHAPES
+
+
+def test_the_drawing_key_stays_out_of_the_product(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """``_look_wall`` is set on a building's record for the drawing only: the companion
+    table and the tiles' properties are written from named columns, none of them it."""
+    import pyarrow.parquet as pq
+    import shapely
+
+    from three_dgeo_tiles.buildings import stage
+    from three_dgeo_tiles.tiles.grid import Cell
+
+    assert stage.LOOK_WALL.startswith("_")
+    assert stage.LOOK_WALL not in stage.PROPERTY_KEYS
+    assert not [k for k in stage.PROPERTY_KEYS if k.startswith("_")]
+
+    class Grid:
+        def tile_id(self, cell: Any) -> str:
+            return "t"
+
+    record: dict[str, Any] = dict.fromkeys(stage.PROPERTY_KEYS)
+    record.update(
+        feature_id="b1", l3=Cell(3, 0, 0), geometry=shapely.box(0, 0, 10, 10),
+        ground_elev_m=1.0, base_elev_m=1.0, roof_elev_max_m=9.0, roof_elev_at_point_m=9.0,
+        source_release="r", source_properties="{}", roofer={}, fallback_reason=None,
+        roof_rgba=(1, 2, 3, 255), roof_colour_observed=False, style_seed=1,
+        style_choices="{}", roof_dsm_median_abs_m=None, base_gap_max_m=None, area_m2=100.0,
+        licence_refs=["x"],
+    )  # fmt: skip
+    record[stage.LOOK_WALL] = "look-abc"
+    record["_party"] = None
+    out = tmp_path / "_companion.parquet"
+    monkeypatch.setenv("THREEDGEO_REGION", "nz")
+    monkeypatch.setattr(stage, "_licence_refs", lambda r, lock: "x")
+    stage.BuildingsStage._write_companion(out, [record], Grid(), None)
+    names = pq.read_table(out).schema.names
+    assert not [n for n in names if n.startswith("_")], names

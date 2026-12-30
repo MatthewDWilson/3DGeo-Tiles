@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
-"""Closed solids for the models of single buildings (ADR 0156).
+"""Closed solids for the models of single buildings (ADR 0157).
 
 A model is a list of closed solids, each of one material. Every solid is watertight by
 itself: each edge is shared by exactly two triangles that run along it in opposite

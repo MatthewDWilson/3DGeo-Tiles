@@ -102,7 +102,7 @@
   }
  ],
  "accuracy": [
-  "Measured parts (shaft, legs, collar, ring, roofs, cones, mast): a median of 0.10 m from the LiDAR points, and 90% of the points within 0.31 m (ADR 0156).",
+  "Measured parts (shaft, legs, collar, ring, roofs, cones, mast): a median of 0.10 m from the LiDAR points, and 90% of the points within 0.31 m (ADR 0157).",
   "Bands of cladding and glass between 183 and 220 m, and the glass under the upper disc: read from photographs, about 1 m in height and 0.5 m in radius.",
   "The top is the highest LiDAR point, 325.4 m above the anchor. The published height is 328 m; what that is measured from was not checked."
  ],

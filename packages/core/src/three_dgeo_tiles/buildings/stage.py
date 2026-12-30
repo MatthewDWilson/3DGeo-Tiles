@@ -1313,7 +1313,7 @@ class Texturing:
         self, group: str | None, variant: int | None = None, look: str | None = None
     ) -> tuple[str, WallTexture]:
         """(primitive key, texture) of a building's walls: its look's own windows
-        (``look``: a key of :func:`look_walls`, ADR 0156), else its group's variant
+        (``look``: a key of :func:`look_walls`, ADR 0157), else its group's variant
         (issue #31), else its group's texture (ADR 0029), else the shared one."""
         if look is not None and look in self.groups:
             return f"walls-{look}", self.groups[look]
@@ -1455,7 +1455,7 @@ LOOK_WALL = "_look_wall"
 def look_walls(
     records: Sequence[dict[str, Any]], style: Style, ft: Mapping[str, Any], roughness: float
 ) -> dict[str, WallTexture]:
-    """The facade textures of the landmark looks' own windows (ADR 0156), by key, for
+    """The facade textures of the landmark looks' own windows (ADR 0157), by key, for
     the buildings in ``records``; each such record gains its key as ``LOOK_WALL``.
     Class looks, and looks whose windows are not drawn this way, keep their group's."""
     out: dict[str, WallTexture] = {}
@@ -2642,7 +2642,7 @@ class BuildingsStage:
             }
             extra["gable"] = walls_mod.GABLE_VERSION  # ADR 0146: gable ends, with a pack
             extra["look_of"] = LOOK_OF_VERSION  # landmark looks found for drawing too
-            if bstyle.get("facade_texture"):  # ADR 0156: a landmark look's own windows
+            if bstyle.get("facade_texture"):  # ADR 0157: a landmark look's own windows
                 extra["look_windows"] = lookwin_mod.LOOKWIN_VERSION
             if style.pack_has_porch:  # ADR 0143: only where a look of the pack has one
                 extra["porch"] = {
@@ -3161,7 +3161,7 @@ class BuildingsStage:
         textured = bool(ft)
         wall_tex = wall_textures(ft, float(bstyle["facade_roughness"])) if ft else None
         if wall_tex is not None and ft and (style.pack_id is not None or style.pack_auto):
-            # ADR 0156: a landmark look's own windows (a church's lancets)
+            # ADR 0157: a landmark look's own windows (a church's lancets)
             own = look_walls(records, style, ft, float(bstyle["facade_roughness"]))
             wall_tex = (wall_tex[0], {**wall_tex[1], **own})
         roof_tex = roof_textures(bstyle.get("roof_texture"), float(bstyle["roof_roughness"]))

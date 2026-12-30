@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
-"""Models of single buildings (ADR 0156): well-known shapes that the reconstruction
+"""Models of single buildings (ADR 0157): well-known shapes that the reconstruction
 from LiDAR and footprints gets wrong, such as towers and shells.
 
 Each building is a module that builds its shape in code, with a record beside it
@@ -117,7 +117,7 @@ class Decision(_Strict):
             and self.remove_on_request
             and self.release_alone != "yes"
         ):
-            raise ValueError("a design in copyright needs the owner's conditions (ADR 0156)")
+            raise ValueError("a design in copyright needs the owner's conditions (ADR 0157)")
         return self
 
 

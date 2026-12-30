@@ -120,7 +120,7 @@ def opening(
     shutter: float = 0.0,
     pointed: bool = True,
 ) -> bytes:
-    """One facade bay by one storey with a look's own window (ADR 0115, ADR 0156): a
+    """One facade bay by one storey with a look's own window (ADR 0115, ADR 0157): a
     pane ``width`` of the bay wide and centred, from ``sill`` of the storey up by
     ``height``, with a light frame (``frame``: its width as shares of the bay and of the
     storey), glazing bars for ``panes`` (across, up) and a sill. ``arch``: the top part
