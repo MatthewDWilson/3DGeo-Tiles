@@ -66,7 +66,7 @@ Each cell holds four codes:
 - author, date and `status: draft | reviewed`;
 - for every class code in the source, its four properties. A property the class can't say is `unknown`.
 
-Only `reviewed` mappings are used by default. `--landcover-drafts` allows drafts, for testing.
+Only `reviewed` mappings are used by default. The setting `landcover.drafts: true` allows drafts, for testing.
 
 **The order for each property.** It runs one property at a time, so a later source fills only what an earlier one left `unknown`:
 1. a **national source** with a reviewed mapping (LCDB v6.0 in New Zealand first; then the United States, Canada, Luxembourg and Brazil);
