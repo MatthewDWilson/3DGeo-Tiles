@@ -85,3 +85,9 @@ def test_a_flat_twin_is_refused(monkeypatch: pytest.MonkeyPatch) -> None:
     monkeypatch.setattr(inst, "_own_twins", lambda: {"organ_pipe_cactus": flat})
     with pytest.raises(ValueError, match="no height"):
         inst.mid_model(inst.GENERATED_MODELS["organ_pipe_cactus"]())
+
+
+def test_lifts_are_for_own_twins_only() -> None:
+    lifts = inst._own_lifts()
+    assert set(lifts) <= set(OWN)
+    assert all(0.0 <= v <= inst.MID_NORMAL_LIFT for v in lifts.values())

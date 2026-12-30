@@ -693,6 +693,9 @@ MID_TWINS: dict[str, Callable[[], Builder]] = {
     "organ_pipe_cactus": _organ_pipe_twin,
     "yucca_soaptree": _yucca_twin,
 }
+#: Half the crowns' lift: at 150 m the columns were 7% brighter than the full model with all of
+#: it, and 28% darker with none.
+MID_LIFTS: dict[str, float] = {"organ_pipe_cactus": 0.5}
 MODELS: dict[str, Callable[[], Model]] = {
     "barrel_cactus": barrel_cactus,
     "candelabra_euphorbia": candelabra_euphorbia,

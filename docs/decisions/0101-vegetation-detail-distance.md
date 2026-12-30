@@ -134,6 +134,9 @@ another. The cholla was one cylinder about 5 m wide.
 - **First users:** `organ_pipe_cactus` (eight thick columns, 128 triangles),
   `yucca_soaptree` (three stems with a head each, 120 triangles) and `cholla` (its own
   trunk and arms with thick joints, 364 triangles; drawn by the M12 agent). The limit stays 700.
+- **Light:** the crowns' normals are lifted towards the sky (`MID_NORMAL_LIFT`), which is too
+  much for upright columns. A module may give a smaller lift in `MID_LIFTS`: none for the
+  cholla, half for the organ pipe cactus. Measured through the viewer at 150 m, sunlit side.
 - **Everything else is unchanged:** the twins of the other generated models are byte for byte
   the same (`test_mid_twins.py`).
 - **`MID_VERSION` is 7**, so every site with twins builds its vegetation layer once more. No

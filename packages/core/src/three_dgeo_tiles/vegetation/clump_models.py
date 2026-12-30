@@ -276,5 +276,7 @@ def _cholla_twin(seed: int = 42) -> Builder:
 
 #: Mid-range twins drawn here instead of by ``instancing.mid_model``'s general rule.
 MID_TWINS: dict[str, Callable[[], Builder]] = {"cholla": _cholla_twin}
+#: With the crowns' lift it was 28% brighter than the full model at 150 m; 9% darker without.
+MID_LIFTS: dict[str, float] = {"cholla": 0.0}
 #: Each model's maker, by name (the registration in ``instancing.GENERATED_MODELS``).
 MODELS: dict[str, Callable[[], Model]] = {"bamboo": bamboo, "cholla": cholla}

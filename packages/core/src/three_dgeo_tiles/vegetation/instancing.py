@@ -891,7 +891,7 @@ def mid_model(m: Model) -> Model:
 
     own = _own_twins().get(m.name)
     if own is not None:
-        return _mid(m, _to_height_of(m, own()))
+        return _mid(m, _to_height_of(m, own()), _own_lifts().get(m.name, MID_NORMAL_LIFT))
     leaves = [q for q in m.parts if q.name.startswith("leaves")]
     if not leaves:  # a twin never carries fruit or flowers (near tiles only)
         kept = tuple(q for q in m.parts if not q.name.startswith(SEASONAL_PREFIXES))
@@ -932,6 +932,15 @@ def _own_twins() -> dict[str, Any]:
     return out
 
 
+def _own_lifts() -> dict[str, float]:
+    """The normals' lift (:data:`MID_NORMAL_LIFT`) of twins that are not crowns, from the
+    modules' ``MID_LIFTS``, by model name: upright columns catch too much light with it."""
+    out: dict[str, float] = {}
+    for mod in _form_modules():
+        out |= getattr(mod, "MID_LIFTS", {})
+    return out
+
+
 def _to_height_of(m: Model, b: Any) -> Any:
     """``b`` moved and scaled to stand from the model's lowest point to its highest, flowers
     and fruit apart (:func:`_normalised`)."""
@@ -954,11 +963,11 @@ def _to_height_of(m: Model, b: Any) -> Any:
 MID_NORMAL_LIFT = 1.0
 
 
-def _mid(m: Model, b: Any) -> Model:
+def _mid(m: Model, b: Any, lift: float = MID_NORMAL_LIFT) -> Model:
     for mat, q in b.parts.items():
         if mat == "leaves_mid":
             n = np.concatenate(q[1]).astype(np.float64)
-            n[:, 1] += MID_NORMAL_LIFT
+            n[:, 1] += lift
             norm = vm.norm(n, axis=1, keepdims=True)
             n = np.where(norm > 1e-6, n / np.maximum(norm, 1e-9), [0.0, 1.0, 0.0])  # the pole
             q[1][:] = [n]
