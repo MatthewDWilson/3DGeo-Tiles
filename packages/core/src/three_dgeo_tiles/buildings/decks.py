@@ -96,8 +96,9 @@ def deck_limit(
     cfg: Mapping[str, Any],
 ) -> float | None:
     """The height above which the building's ``points`` (x, y, z) are a deck's; None when
-    they are not. ``ground`` is the DEM at each point and ``top`` the model's highest
-    vertex. See the module docstring for the conditions."""
+    they are not. ``ground`` is the DEM at each point. ``top`` is the model's highest
+    vertex, or the highest point of a building without a model. See the module docstring
+    for the conditions."""
     if not len(points) or not decks:
         return None
     z = points[:, 2]

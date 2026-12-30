@@ -101,8 +101,12 @@ def _raster(path: Path, z: np.ndarray) -> str:
     return str(path)
 
 
-def test_check_decks_makes_the_roof_again(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
-    """The deck is measured on the DSM; only the building below it is made again."""
+@pytest.mark.parametrize("first", ["tower", "empty", "none"])
+def test_check_decks_makes_the_roof_again(
+    first: str, tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """The deck is measured on the DSM; only the building below it is made again, also when
+    roofer gave it an empty model or none (Grafton Bridge)."""
     surface = np.zeros((60, 200))
     surface[30:40, :] = 40.0  # the deck, y from 0 to 10
     job = {
@@ -126,6 +130,10 @@ def test_check_decks_makes_the_roof_again(tmp_path: Path, monkeypatch: pytest.Mo
 
     features = {"under": model("under", under, 42.0), "away": model("away", away, 12.0)}
     class6 = {"under": _points([(300, 9, 11), (200, 39.8, 42)]), "away": _points([(300, 9, 11)])}
+    if first == "empty":
+        features["under"] = Feature("under", {}, np.zeros((0, 3)), {})
+    elif first == "none":
+        del features["under"]
     seen: dict[str, Any] = {}
 
     def clean(_laz: Any, polys: Any, limits: Any, path: Path) -> None:

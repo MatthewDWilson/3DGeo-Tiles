@@ -929,12 +929,14 @@ def check_decks(
     ]
     limits: dict[str, float] = {}
     removed: dict[str, int] = {}
-    for fid in sorted(features):
+    for fid in sorted(polys):
         pts = class6.get(fid)
-        if pts is None or fid not in polys or not len(features[fid].vertices):
+        if pts is None or not len(pts):
             continue
         at = [d for d in all_decks if shapely.dwithin(d.line, polys[fid], d.reach_m)]
-        top = float(features[fid].vertices[:, 2].max())
+        # Without a model the building is a block, whose height comes from these points.
+        feat = features.get(fid)
+        top = float((feat.vertices if feat and len(feat.vertices) else pts)[:, 2].max())
         limit = decks.deck_limit(pts, dem(pts[:, 0], pts[:, 1]), top, at, cfg)
         if limit is not None:
             limits[fid] = limit
