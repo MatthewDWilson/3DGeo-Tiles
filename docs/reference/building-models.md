@@ -39,6 +39,10 @@ Distance from all 5,494 points of the 2024 Auckland LiDAR (CC BY 4.0) on the bui
 
 *From the north-west. Left: the shape that today's code makes, without colours. Right: the model. Drawn with a simple script, not in the viewer. Contains data sourced from Toitū Te Whenua Land Information New Zealand and partners, CC BY 4.0.*
 
+![The church in the Auckland product: left, a white block with rows of windows; right, the model with its pinnacled tower and tall windows](../evidence/building-models/st-matthews-viewer.jpg)
+
+*In the viewer, from the north-west. Left: our December build of Auckland, made before the fixes to roofs and tall blocks (#350, #360, #372). Right: the model in the building's place. © OpenStreetMap contributors and Overture Maps Foundation (ODbL). Contains data sourced from Auckland Council, Regional Software Holdings Limited and Toitū Te Whenua Land Information New Zealand, CC BY 4.0.*
+
 Distance from all 21,366 points of the 2024 Auckland LiDAR (CC BY 4.0) on the building, in metres, by height above the lowest ground beside it:
 
 | Part | Points | Model: median | 90% within | RMSE | Today: median | 90% within | RMSE |
