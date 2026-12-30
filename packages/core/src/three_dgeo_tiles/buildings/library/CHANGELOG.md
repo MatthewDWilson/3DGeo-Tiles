@@ -1,5 +1,9 @@
 # Building style library: changelog
 
+## 0.47.0 — 2026-12-31
+
+- **Two window shapes: `lancet` and `arched`** (`shared.schema.json`, `windows.shape`; ADR 0157). Both are tall openings sized by `width`, `height` and `sill_m` as `portrait` is. `lancet` has a pointed head (two arcs, rising 0.87 of the window's width), `arched` a round one (a semicircle, rising half the width). The schema owner approved both. No look uses them yet: the church looks are switched in a later release, from the photograph count in ADR 0157 (round-headed about twice as common as pointed).
+
 ## 0.46.5 — 2026-12-31
 
 - **Western US regional packs checked against photographs** (batch B: 231 Wikimedia Commons photos, 40 a region, Hawaii 31; notes `docs/reference/building-styles/photos/USA-<REGION>.md` and `USA-NATIONAL-WEST.md`). Palettes only; no look added or removed, no weight, material or roof form changed. `national/usa.json` is unchanged: the West agrees with batch A's national palettes, and where a region differs it keeps its own override.

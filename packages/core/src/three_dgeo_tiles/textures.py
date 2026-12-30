@@ -118,14 +118,15 @@ def opening(
     arch: float = 0.0,
     contrast: float = 0.5,
     shutter: float = 0.0,
+    pointed: bool = True,
 ) -> bytes:
     """One facade bay by one storey with a look's own window (ADR 0115, ADR 0156): a
     pane ``width`` of the bay wide and centred, from ``sill`` of the storey up by
     ``height``, with a light frame (``frame``: its width as shares of the bay and of the
     storey), glazing bars for ``panes`` (across, up) and a sill. ``arch``: the top part
-    of the height (a share of the storey) that narrows to a point, as a lancet's two
-    arcs do; 0 is a flat head. ``shutter``: the width of a darker panel each side (a
-    share of the bay). ``width`` 0 draws plain wall. Tones as :func:`facade`."""
+    of the height (a share of the storey) taken by the head's curve: two arcs to a
+    point, as a lancet's (``pointed``), or half a circle; 0 is a flat head.
+    ``shutter``: the width of a darker panel each side (a share of the bay). ``width`` 0 draws plain wall. Tones as :func:`facade`."""
     rng = np.random.Generator(np.random.PCG64(seed))
     render = 0.96 + 0.04 * _field(rng, size, size / 64)
     rgb = np.stack([render, render, render], axis=-1)
@@ -143,10 +144,13 @@ def opening(
         box = (x <= half) & (v >= sill - grow_v) & (v <= spring)
         if arch <= 0:
             return box | ((x <= half) & (v > spring) & (v <= top + grow_v))
-        # Two arcs, each centred on the other side's springing point: the half-width
-        # falls from the full one at the springing to none at the point.
+        # Pointed: two arcs, each centred on the other side's springing point, so the
+        # half-width falls from the full one at the springing to none at the point.
         t = np.clip((v - spring) / (arch + grow_v), 0.0, 1.0)
-        narrow = half * (np.sqrt(1.0 - 0.75 * t * t) - 0.5) / 0.5
+        if pointed:
+            narrow = half * (np.sqrt(1.0 - 0.75 * t * t) - 0.5) / 0.5
+        else:
+            narrow = half * np.sqrt(1.0 - t * t)
         return box | ((v > spring) & (v <= top + grow_v) & (x <= narrow))
 
     pane = inside(0.0, 0.0)

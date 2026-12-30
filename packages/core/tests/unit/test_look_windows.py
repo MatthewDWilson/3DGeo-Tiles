@@ -46,6 +46,20 @@ def test_a_lancet_is_tall_narrow_and_pointed() -> None:
     assert flat.sum(axis=1)[int(0.84 * len(g))] > 0.8 * flat.sum(axis=1)[int(0.5 * len(g))]
 
 
+def test_an_arched_window_has_a_round_head() -> None:
+    def widths(shape: str) -> np.ndarray:
+        return (_grey(lookwin.wall({**CHURCH, "shape": shape}, 7, 0.5).jpeg) < 0.75).sum(axis=1)
+
+    lancet, arched, flat = widths("lancet"), widths("arched"), widths("portrait")
+    n = len(flat)
+    full = flat[int(0.5 * n)]
+    # 1.1 m wide on an 8 m storey: the round head rises 0.55 m, the pointed one 0.95 m
+    assert arched[int(0.79 * n)] > 0.9 * full  # still full width below its springing
+    assert lancet[int(0.79 * n)] < 0.9 * full  # the lancet has begun to narrow
+    assert arched[int(0.84 * n)] < 0.6 * full
+    assert lookwin.key_of({**CHURCH, "shape": "arched"}) != lookwin.key_of(CHURCH)
+
+
 def test_the_plain_spot_and_the_window_box_match_the_drawing() -> None:
     for w in (
         CHURCH,

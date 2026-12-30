@@ -25,12 +25,11 @@ from three_dgeo_tiles import textures
 LOOKWIN_VERSION = "1"
 
 #: Shapes drawn as one opening in each bay. ``none`` is plain wall.
-SHAPES = frozenset({"portrait", "landscape", "square", "ribbon", "lancet", "none"})
-#: Shapes with a pointed head.
-POINTED = frozenset({"lancet"})
-#: A pointed head is this many times as high as the window is wide (two arcs, each
-#: centred on the other side's springing point), and at most half the window.
-ARCH_RISE = 0.866
+SHAPES = frozenset({"portrait", "landscape", "square", "ribbon", "lancet", "arched", "none"})
+#: How high a curved head rises, as a share of the window's width: a lancet's two arcs
+#: (each centred on the other side's springing point) and a round arch's half circle.
+#: The head takes at most half the window's height.
+ARCH_RISE = {"lancet": 0.866, "arched": 0.5}
 #: The window's top stays this far (m) below the next storey, as in the gallery.
 TOP_CLEAR_M = 0.05
 #: Shutters are drawn where at least this share of a look's buildings have them.
@@ -84,8 +83,8 @@ def wall(windows: Mapping[str, Any], seed: int, contrast: float) -> LookWall:
     frame_m = float(windows.get("frame_m", 0.06))
     frame = (frame_m / bay, frame_m / storey)
     arch = 0.0
-    if shape in POINTED:
-        arch = min(ARCH_RISE * width * bay / storey, height / 2)
+    if shape in ARCH_RISE:
+        arch = min(ARCH_RISE[shape] * width * bay / storey, height / 2)
     shutter = 0.0
     if float(windows.get("shutters") or 0.0) >= SHUTTER_SHARE:
         shutter = min(SHUTTER_WIDTH * width, max((1 - width) / 2 - 2 * frame[0], 0.0))
@@ -93,6 +92,7 @@ def wall(windows: Mapping[str, Any], seed: int, contrast: float) -> LookWall:
     jpeg = textures.opening(
         seed, width=width, height=height, sill=sill, frame=frame,
         panes=(panes[0], panes[1]), arch=arch, contrast=contrast, shutter=shutter,
+        pointed=shape != "arched",
     )  # fmt: skip
     half = (1 - width) / 2
     reach = 2 * frame[0] + shutter  # the sill ledge, or the shutter
