@@ -51,7 +51,7 @@ def test_own_twins_stand_where_the_model_stands(name: str) -> None:
     assert b[:, 1].max() == pytest.approx(a[:, 1].max(), abs=1e-3)
     wide = [float(np.percentile(np.hypot(p[:, 0], p[:, 2]), 95)) for p in (a, b)]
     assert wide[1] == pytest.approx(wide[0], rel=0.25)
-    assert 60 <= twin.triangles <= 200 < inst.TRIANGLE_BUDGETS["mid"]
+    assert 60 <= twin.triangles <= 500 < inst.TRIANGLE_BUDGETS["mid"]
     assert twin.name == name + inst.MID_SUFFIX and _digest(twin) == _digest(again)
     assert all(not inst.MATERIALS[q.name]["alpha"] for q in twin.parts)
 
@@ -69,5 +69,5 @@ def test_the_organ_pipe_cactus_is_columns_and_not_a_ball() -> None:
 
 
 def test_own_twins_name_models_of_their_module() -> None:
-    assert OWN == ["organ_pipe_cactus", "yucca_soaptree"]
+    assert OWN == ["cholla", "organ_pipe_cactus", "yucca_soaptree"]
     assert set(OWN) <= set(inst.GENERATED_MODELS)

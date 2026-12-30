@@ -214,5 +214,27 @@ def cholla(seed: int = 42) -> Model:
     return b.model("cholla", f"three_dgeo_tiles.vegetation.clump_models.cholla(seed={seed})")
 
 
+def _blob(b: Builder, centre: F, rx: float, ry: float, sides: int, rings: int) -> None:
+    """A closed rounded lump: a tube up its axis whose radius follows a half sine."""
+    t = np.linspace(0.0, math.pi, rings)
+    path = centre + np.outer(-np.cos(t) * ry, UP)
+    b.tube("leaves_mid", path, np.maximum(np.sin(t) * rx, 0.01), sides)
+
+
+def _cholla_twin() -> Builder:
+    """The cholla from mid range: a short woody trunk under a dense rounded head, lumpy
+    rather than a smooth cylinder (about as wide as it is tall)."""
+    b = Builder()
+    b.tube("bark", np.array([np.zeros(3), UP * 0.45]), np.array([0.075, 0.05]), 6)
+    _blob(b, UP * 0.85, 0.46, 0.38, 10, 9)
+    for i in range(4):  # side lumps: the arms' chains of joints
+        a = 0.3 + i * math.pi / 2
+        out = np.array([math.cos(a), 0.0, math.sin(a)])
+        _blob(b, UP * (0.72 + 0.08 * (i % 2)) + out * 0.38, 0.23, 0.21, 8, 6)
+    return b
+
+
+#: Mid-range twins drawn here instead of by ``instancing.mid_model``'s general rule.
+MID_TWINS: dict[str, Callable[[], Builder]] = {"cholla": _cholla_twin}
 #: Each model's maker, by name (the registration in ``instancing.GENERATED_MODELS``).
 MODELS: dict[str, Callable[[], Model]] = {"bamboo": bamboo, "cholla": cholla}

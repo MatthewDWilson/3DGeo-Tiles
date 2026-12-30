@@ -126,13 +126,14 @@ form beyond. The frame rate is capped at 60 by vsync; one earlier Ottawa 300 m r
 
 The owner asked for the organ pipe cactus to be fixed (hub #65, 30 December 2026). The general
 rule drew its sixteen columns as one ball on a trunk, and the soaptree yucca's three heads as
-another.
+another. The cholla was one cylinder about 5 m wide.
 
 - **The hook:** a generated model's module may name a function for a model in `MID_TWINS`.
   `mid_model` uses it, scaled to the model's full height so nothing jumps at the switch, and
   otherwise follows the general rule as before.
-- **First users:** `organ_pipe_cactus` (eight thick columns, 128 triangles) and
-  `yucca_soaptree` (three stems with a head each, 120 triangles). The limit stays 700.
+- **First users:** `organ_pipe_cactus` (eight thick columns, 128 triangles),
+  `yucca_soaptree` (three stems with a head each, 120 triangles) and `cholla` (a lumpy head
+  on a short trunk, 492 triangles; drawn by the M12 agent). The limit stays 700.
 - **Everything else is unchanged:** the twins of the other generated models are byte for byte
   the same (`test_mid_twins.py`).
 - **`MID_VERSION` is 7**, so every site with twins builds its vegetation layer once more. No
