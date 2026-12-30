@@ -2,6 +2,11 @@
 
 All notable changes to 3DGeo-Tiles are recorded here. The format loosely follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions follow [Semantic Versioning](https://semver.org); see `VERSIONING.md` for the project's policy and why it starts at 0.1.0.
 
+## [0.288.3] — 2026-12-31
+
+### Changed
+- **Adding a site without LiDAR:** the guide describes GEDTM30 as the ground, with its accuracy, the check when data is fetched, the credits, and how to keep the earlier ground model. It warns to pick an area inside one tile of each dataset. The picture of the example town is new.
+
 ## [0.288.2] — 2026-12-31
 
 ### Changed
