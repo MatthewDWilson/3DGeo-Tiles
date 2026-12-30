@@ -56,8 +56,13 @@ buildings:          # plan §6.5, §6.6; roofer pinned in ADR 0016
     min_eaves_share: 0.6       # faces lower than this share of a storey don't set the eaves
     vertical_max_nz: 0.3       # |normal z| above this is not a wall
     top_fit_share: 0.65        # with a style pack: a cut top window is fitted into this share of a storey or more
-  roofer_version: 1.0.0
-  roofer_sha256: 85834b289467b0e583e2b9c59a725c97ef39dc03c0c0a12417a8a0666e1aa0a1
+  roofer_version: 1.1.0-beta.2
+  roofer_sha256: d9535d349c20ec87e2b7525e9bbe48b84a5913d67c65e77005a855eecb1b17a1
+  # Cranes and stray points (ADR 0016, amended): a roofer model more than over_m above the
+  # highest surface model (DSM) cell of its footprint. If at most max_point_share of its
+  # LiDAR building points are more than margin_m above that cell, roofer runs again without
+  # them; with a larger share the building is newer than the DSM and is kept. null: off.
+  surface_check: {over_m: 5.0, margin_m: 1.0, max_point_share: 0.25}
   # Footprints the LiDAR does not confirm (ADR 0016 item 14, ADR 0042, #54):
   # - no building (LOD1 from the DSM, under max_height_m tall): `mode`;
   # - a roofer roof the DSM disagrees with by more than dsm_conflict_m (median: tree
