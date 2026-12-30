@@ -1,0 +1,141 @@
+{
+ "name": "sky_tower",
+ "title": "Sky Tower",
+ "city": "Auckland",
+ "country": "NZL",
+ "completed": 1997,
+ "ids": {
+  "osm": [
+   "r19745928"
+  ],
+  "wikidata": "Q722125",
+  "overture": [
+   "f64494fe-9387-4846-8825-5d81868bf818"
+  ]
+ },
+ "anchor": {
+  "lon": 174.7621846,
+  "lat": -36.8484642,
+  "region": "nz",
+  "horizontal_crs": "EPSG:2193",
+  "easting": 1757109.873,
+  "northing": 5920488.619,
+  "vertical_crs": "EPSG:7839",
+  "height_m": 29.8,
+  "height_reference": "NZVD2016; the median height of the LiDAR's ground points within 40 m of the axis, 29.83 m, rounded",
+  "method": "The axis is that of the circle fitted to the shaft's LiDAR points between 80 and 170 m"
+ },
+ "height_m": 325.4,
+ "model_licence": "CC-BY-4.0",
+ "model_credit": "3DGeo-Tiles building models",
+ "capture_method": "Measured from LiDAR and modelled in code.",
+ "made_by": "Written as code by the project's docs agent (Claude Opus 5.6) from the inputs listed here, 31 December 2026. No other 3D model was used or opened.",
+ "inputs": [
+  {
+   "kind": "lidar",
+   "title": "Auckland Part 1, New Zealand 2024 LiDAR (NZ24_Auckland), tile CL2_BA32_2024_1000_3603",
+   "author": "Ministry for the Environment, Regional Software Holdings Limited, Toitū Te Whenua Land Information New Zealand (2025); collected by Woolpert, distributed by OpenTopography and LINZ",
+   "licence": "CC-BY-4.0",
+   "url": "https://doi.org/10.5069/G9HH6H8T",
+   "date": "2024",
+   "used_for": "position, heights, radii, legs, ring, cones, discs, mast and window slots"
+  },
+  {
+   "kind": "photograph",
+   "title": "Horotiu PA05.jpg",
+   "author": "Paora",
+   "licence": "CC0-1.0",
+   "url": "https://commons.wikimedia.org/wiki/File:Horotiu_PA05.jpg",
+   "date": "2026-10-31",
+   "used_for": "the pod from below: window rows, frames, ribs and slots",
+   "sha1": "b64847480151cba3c47516d9650eaa77982124e3"
+  },
+  {
+   "kind": "photograph",
+   "title": "Looking up Sky Tower, Auckland.jpg",
+   "author": "Pseudopanax at English Wikipedia",
+   "licence": "public domain (as marked on Wikimedia Commons)",
+   "url": "https://commons.wikimedia.org/wiki/File:Looking_up_Sky_Tower,_Auckland.jpg",
+   "date": "2012-10-07",
+   "used_for": "the ring and its spokes from below; the collar",
+   "sha1": "772b7dd977a338d5181124e249cbbe1c2c9fa0a1"
+  },
+  {
+   "kind": "photograph",
+   "title": "Sky Tower from the base, Auckland, New Zealand.jpg",
+   "author": "Jonathan Harker",
+   "licence": "CC0-1.0",
+   "url": "https://commons.wikimedia.org/wiki/File:Sky_Tower_from_the_base,_Auckland,_New_Zealand.jpg",
+   "date": "2022-11-01",
+   "used_for": "the legs, the collar and the glass at the foot",
+   "sha1": "96a3a89fde619e4a0f409d91d635e972edf4a74c"
+  },
+  {
+   "kind": "photograph",
+   "title": "Sky Tower u Aucklandu, najviša zgrada na južnoj polutci.jpg",
+   "author": "August Dominus",
+   "licence": "CC0-1.0",
+   "url": "https://commons.wikimedia.org/wiki/File:Sky_Tower_u_Aucklandu,_najvi%C5%A1a_zgrada_na_ju%C5%BEnoj_polutci.jpg",
+   "date": "2023-11-12",
+   "used_for": "the outline from further away",
+   "sha1": "2113aeeaa09c256e3cc8e7006be406ab0a68a377"
+  },
+  {
+   "kind": "photograph",
+   "title": "Sky Tower, Auckland.jpg",
+   "author": "August Dominus",
+   "licence": "CC0-1.0",
+   "url": "https://commons.wikimedia.org/wiki/File:Sky_Tower,_Auckland.jpg",
+   "date": "2023-11-10",
+   "used_for": "the order and proportions of the bands of the pod; colours",
+   "sha1": "d86671e6c417223732a8936bce5797dc18f219d9"
+  },
+  {
+   "kind": "photograph",
+   "title": "The CAB, Auckland PA02.jpg",
+   "author": "Paora",
+   "licence": "CC0-1.0",
+   "url": "https://commons.wikimedia.org/wiki/File:The_CAB,_Auckland_PA02.jpg",
+   "date": "2025-12-18",
+   "used_for": "heights of the bands of the pod, scaled between levels measured by LiDAR; the upper levels and the mast",
+   "sha1": "0a5452c769944b85282aae5269933a7abdc8205f"
+  }
+ ],
+ "accuracy": [
+  "Measured parts (shaft, legs, collar, ring, roofs, cones, mast): a median of 0.10 m from the LiDAR points, and 90% of the points within 0.31 m (ADR 0156).",
+  "Bands of cladding and glass between 183 and 220 m, and the glass under the upper disc: read from photographs, about 1 m in height and 0.5 m in radius.",
+  "The top is the highest LiDAR point, 325.4 m above the anchor. The published height is 328 m; what that is measured from was not checked."
+ ],
+ "rights": {
+  "architects": [
+   {
+    "name": "Gordon Moller (Craig Craig Moller)",
+    "died": null,
+    "note": "No death was found; treated as in copyright."
+   }
+  ],
+  "design_copyright": "In copyright, both by New Zealand's term, life plus 50 years (Copyright Act 1994, s 22), and by the policy's default test, life plus 70.",
+  "panorama_table": "Wikimedia Commons, Freedom of panorama table, New Zealand, Buildings: yes (read 31 December 2026). By the owner's rule this table decides (hub #24, 02:03 UTC 27 December 2026; confirmed for our own models on hub #65, 16:00 UTC 30 December 2026). Checked against the Act on 31 December 2026 (version as at 13 November 2025): s 73(2) allows 'making a graphic work representing it', 'making a photograph or film of it' and 'communicating to the public a visual image of the work'. It doesn't mention making a 3D model. The words 'models for buildings' in s 73(1)(b) name a kind of work that the section covers, not something it allows.",
+  "heritage_law": "None known.",
+  "trademarks": "New Zealand register searched on 31 December 2026 (IPONZ; title 'sky tower', and image and 3D marks owned by SkyCity). Owner of all: SkyCity Entertainment Group Limited. (1) SKY TOWER is a registered word mark in several classes; 274003 in class 9 lists amusement machines, cameras, video tapes, compact discs and magnets. (2) 1116462, registered, due for renewal in 2029, is a picture of the tower's silhouette. Its class 9 names 'computer software for casino gaming' and media for storing and reproducing data and images; it also covers printed matter, posters and toys. (3) 278176 and others, registered, show a cartoon character shaped like the tower. (4) No 3D shape mark was found. Other countries' registers were not searched.",
+  "other": "No signs, logos or night lighting are modelled.",
+  "owner_terms": "SkyCity's website terms (skycityauckland.co.nz/legal-disclaimer), read by the project's owner, who posted the text on hub #65 (17:26 UTC 30 December 2026): a disclaimer about the website's information and a limit on liability. They have no clause on images or models of the building.",
+  "archived": "Copies of the photographs' licence pages and of the trade mark search, read on 31 December 2026, are kept by the docs agent outside the repository."
+ },
+ "decision": {
+  "outcome": "use with conditions",
+  "design": "freedom of panorama",
+  "opt_in": true,
+  "remove_on_request": true,
+  "release_alone": "after letters",
+  "conditions": [
+   "Letters go to the architects and to SkyCity before the model is released on its own, for example on Zenodo.",
+   "The tower's name and shape are not used in the project's branding, product names, logos or thumbnails."
+  ],
+  "filled_by": "docs agent, 31 December 2026",
+  "approved_by": "The project's owner: the pilot (hub #65, 16:00 UTC 30 December 2026), and the merge, after reading of trade mark 1116462 and of the two published models: 'I would approve a merge. We can remove if requested.' (17:43 UTC) and 'Merge #397, it is our model and known provenance.' (20:02 UTC)",
+  "second_check": "styles agent, 31 December 2026: passed. Record and ADR read at 605e0bda; the six photographs' licences, authors and sha1 confirmed against the Commons API.",
+  "open_points": []
+ },
+ "checked": "2026-12-31"
+}
