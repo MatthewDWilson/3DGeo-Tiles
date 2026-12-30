@@ -2,6 +2,12 @@
 
 All notable changes to 3DGeo-Tiles are recorded here. The format loosely follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions follow [Semantic Versioning](https://semver.org); see `VERSIONING.md` for the project's policy and why it starts at 0.1.0.
 
+## [0.286.0] — 2026-12-31
+
+### Added
+- **A model of the Sky Tower, made by the project** (ADR 0156): the first in `three_dgeo_tiles.buildings.models`, built in code from the open 2024 Auckland LiDAR, with CC0 and public domain photographs for the colours and bands. Its record gives every source and the rights checks. **No build uses it yet.**
+- **Rules for models of single buildings** (ADR 0156): what they may be made from, what the record must hold, and no share-alike models.
+
 ## [0.285.0] — 2026-12-31
 - **GEDTM30 is the ground of sites without LiDAR** (ADR 0153 §2 and its amendment, V3b). New builds of Tapajós, Mamirauá and Emmendingen take their terrain from GEDTM30 v1.2. The modelled surface and point cloud are built on it, so each product has one ground. New sources `model.<site>_g30_{dtm,dsm,points}` (adapter `modelled_terrain` with `ground_url`) are named by the three profiles. The old corrected-model sources stay, so **products built from existing locks don't change**. A profile that names no ground source takes `opengeohub.gedtm30_v1_2`.
 - **At the modelled sites the ground is checked against GLO-30 before the surface is built on it** (ADR 0153 §1): the same two-sided limits, so GEDTM30 read with its scale tag stops the acquire (review agent, #403).
