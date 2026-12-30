@@ -19,8 +19,11 @@ from three_dgeo_tiles.landcover.stage import BANDS
 SIZES = {"grass_rough": "", "tussock_silver": "", "toetoe": "tall"}
 
 
-def write_map(path: Path, land_names: list[list[str]], cell: float = 10.0) -> None:
-    """A land map like the landcover stage's: one band per property, codes as uint8."""
+def write_map(
+    path: Path, land_names: list[list[str]], cell: float = 10.0, origin: str = "native"
+) -> None:
+    """A land map like the landcover stage's: one band per property, codes as uint8.
+    Every cell has the one ``origin``."""
     import rasterio
     from rasterio.transform import from_origin
 
@@ -33,7 +36,8 @@ def write_map(path: Path, land_names: list[list[str]], cell: float = 10.0) -> No
         crs="EPSG:2193", transform=from_origin(0.0, h * cell, cell, cell),
     ) as dst:  # fmt: skip
         for i, prop in enumerate(BANDS, start=1):
-            dst.write(codes if prop == "land" else np.zeros_like(codes), i)
+            other = lcm.PROPERTIES["origin"].index(origin) if prop == "origin" else 0
+            dst.write(codes if prop == "land" else np.full_like(codes, other), i)
             dst.set_band_description(i, prop)
 
 
@@ -290,3 +294,54 @@ def test_mapped_lawns_and_fields_are_not_planted(tmp_path: Path) -> None:
     assert got[place.WATER_EDGE].area == pytest.approx(40 * 5, abs=1.0)
     assert {"park", "grass", "pitch", "residential", "farmland"} <= land.KEPT_SHORT
     assert not {"grassland", "scrub", "wetland", "meadow", "heath"} & land.KEPT_SHORT
+
+
+def test_grassland_is_planted_only_where_the_map_calls_it_native(tmp_path: Path) -> None:
+    """Grassland of unknown origin is mostly paddock: it stays plain. Other classes do
+    not need an origin."""
+    rows = [["grassland", "scrub"], ["grassland", "wetland"]]
+    for origin, want in (
+        ("unknown", ["scrub", "wetland"]),
+        ("planted", ["scrub", "wetland"]),
+        ("native", ["grassland", "scrub", "wetland"]),
+    ):
+        path = tmp_path / f"{origin}.tif"
+        write_map(path, rows, origin=origin)
+        assert sorted(land.read_zones(path, {"grassland", "scrub", "wetland"})) == want
+
+
+def test_shallow_water_plants_go_to_the_margin_and_the_rest_to_the_edge() -> None:
+    sizes = {"raupo": "", "kuawa": "", "wiwi": "", "purei": "", "toetoe": "tall"}
+    low = {"raupo": 3.0, "kuawa": 1.0, "wiwi": 2.0, "purei": 1.0, "toetoe": 1.0}
+    out, unknown = land.by_land({place.WATER_EDGE: low}, sizes)
+    assert unknown == {}
+    assert [e["model"] for e in out[land.WATER_MARGIN]] == ["kuawa", "raupo"]
+    assert [e["model"] for e in out[place.WATER_EDGE]] == ["purei", "toetoe", "wiwi"]
+    for key in (land.WATER_MARGIN, place.WATER_EDGE):  # each zone is fully planted
+        assert sum(e["weight"] for e in out[key]) == pytest.approx(1.0)
+    assert out[land.WATER_MARGIN][1]["weight"] == pytest.approx(0.75)
+
+
+def test_the_margin_is_beside_wide_water_only_and_drains_have_no_edge(tmp_path: Path) -> None:
+    path = tmp_path / "landcover_map.tif"
+    write_map(path, [["scrub"] * 10] * 10)  # 100 m square
+    aoi = shapely.box(0, 0, 100, 100)
+    river = shapely.box(0, 40, 100, 50)  # 10 m wide
+    stream = shapely.box(0, 70, 100, 72)  # 2 m wide
+    drain = shapely.box(0, 90, 100, 92)
+    water = shapely.union_all([river, stream, drain])
+    blocked = water  # no plant in the water itself
+    wide = land.wide_part(shapely.union_all([river, stream]))
+    assert wide.area == pytest.approx(river.area, rel=0.01)  # the stream is too narrow
+    got = land.zones(
+        path, {"scrub", place.WATER_EDGE, land.WATER_MARGIN}, aoi, water, blocked, 3.0,
+        edge_water=shapely.union_all([river, stream]), wide_water=wide,
+    )  # fmt: skip
+    margin, edge = got[land.WATER_MARGIN], got[place.WATER_EDGE]
+    assert margin.area == pytest.approx(2 * 100 * land.MARGIN_M, rel=0.02)  # the river's banks
+    assert not margin.intersects(stream.buffer(1.5))
+    assert edge.intersects(shapely.Point(50, 74))  # the stream has an edge
+    assert not edge.intersects(margin.buffer(-0.01))  # the margin is not planted twice
+    assert not edge.intersects(shapely.Point(50, 94))  # the drain has none
+    assert got["scrub"].contains(shapely.Point(50, 94))  # so its bank is scrub
+    assert not got["scrub"].intersects(edge.buffer(-0.01))

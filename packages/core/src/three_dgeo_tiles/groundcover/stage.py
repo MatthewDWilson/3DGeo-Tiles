@@ -206,6 +206,8 @@ class GroundcoverStage:
                 n: str(m.get("size") or "") for n, m in entries.items() if "variant_of" not in m
             }
             cfg["by_land"], unknown = land_mod.by_land(lows, sizes_of)
+            if place.WATER_EDGE in mixes:
+                mixes[land_mod.WATER_MARGIN] = mixes[place.WATER_EDGE]
             # a model with a flowering form flowers by the default share, unless the
             # style sets one
             base = {e["model"] for es in cfg["by_land"].values() for e in es}
@@ -235,6 +237,7 @@ class GroundcoverStage:
             zones = land_mod.zones(
                 site.map_path, set(cfg["by_land"]), aoi, water, blocked, cfg["water_edge_m"],
                 sea=self._sea(feats, aoi), kept_short=self._kept_short(feats, aoi),
+                **self._planted_water(feats, aoi),
             )  # fmt: skip
         else:
             zones = self._zones(feats, aoi, cfg, water, blocked)
@@ -549,6 +552,31 @@ class GroundcoverStage:
             and w["geometry"].intersects(halo)
         ]
         return shapely.union_all(parts) if parts else shapely.Polygon()
+
+    @staticmethod
+    def _planted_water(feats: StageResult, aoi: BaseGeometry) -> dict[str, BaseGeometry]:
+        """For the land route: the water with a planted edge (all but drains and
+        ditches; a mapped line is given a width), and the water areas wide enough for a
+        margin of shallow-water plants."""
+        none = shapely.Polygon()
+        if "water" not in feats.outputs:
+            return {"edge_water": none, "wide_water": none}
+        halo = aoi.buffer(30.0)
+        beside, areas = [], []
+        for w in _rows(feats.dir / feats.outputs["water"]["file"]):
+            g = w["geometry"]
+            if str(w.get("class")) in land_mod.KEPT_CLEAR or not g.intersects(halo):
+                continue
+            g = shapely.clip_by_rect(g, *halo.bounds)
+            if g.geom_type.endswith("Polygon"):
+                beside.append(g)
+                areas.append(g)
+            else:
+                beside.append(g.buffer(STREAM_HALF_M))
+        return {
+            "edge_water": shapely.union_all(beside) if beside else none,
+            "wide_water": land_mod.wide_part(shapely.union_all(areas)) if areas else none,
+        }
 
     @staticmethod
     def _kept_short(feats: StageResult, aoi: BaseGeometry) -> BaseGeometry:

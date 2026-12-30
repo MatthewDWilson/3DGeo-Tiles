@@ -4,9 +4,10 @@ stage chooses its models.
 
 - **When:** ``vegetation.species_from_land`` is on and the build's style names no
   plants of its own (``groundcover.tufts.by_land``). A style that names them wins.
-- **Where:** the land map's scrub, grassland, wetland and bare cells, and forest as a
-  thin understorey. Built land, cropland, water and unknown cells are not planted. The
-  water edge stays a zone of its own.
+- **Where:** the land map's scrub, wetland and bare cells, grassland the map calls
+  native, and forest as a thin understorey. Built land, cropland, water and unknown
+  cells are not planted. The water edge stays a zone of its own, without drains and
+  ditches, and plants that grow in shallow water stand only at the margin of wide water.
 - **What:** the ``low`` list of the plant mix for that land (model name to weight). The
   list says which plants and in what shares; how densely a land class is planted, and
   how a model is arranged, are set here.
@@ -36,7 +37,22 @@ LAND_VERSION = "1"
 #: classes.
 SITE_OUTPUT = "site"
 LAND_BAND = "land"
+ORIGIN_BAND = "origin"
 BARE = "bare"
+#: Land classes planted only where the map gives one of these origins. Grassland of
+#: unknown origin is mostly grazed pasture, and tufts scattered on a paddock look worse
+#: than plain ground: it is planted only where a source says it is native.
+ORIGIN_NEEDED: dict[str, tuple[str, ...]] = {"grassland": ("native",)}
+#: The margin of wide water: a zone beside the water edge for the plants that grow in
+#: shallow water. Not a land class; a feature id carries it as the edge's is carried.
+WATER_MARGIN = "water_margin"
+#: Models that stand only there (raupō and kuawa grow in shallow water, not on a bank).
+EMERGENT = frozenset({"kuawa", "raupo"})
+#: Water at least this wide has a margin, this far out from its edge (estimates).
+WIDE_WATER_M = 5.0
+MARGIN_M = 1.0
+#: Water classes that are kept clear: no plant stands beside them.
+KEPT_CLEAR = frozenset({"ditch", "drain"})
 #: Added by a later part of ADR 0151; until then the land route places nothing.
 MIXES_MODULE = "three_dgeo_tiles.vegetation.mixes"
 READER_MODULE = "three_dgeo_tiles.landcover.reader"
@@ -128,14 +144,25 @@ def by_land(
     out: dict[str, list[dict[str, Any]]] = {}
     unknown: dict[str, list[str]] = {}
     for land in sorted(lows):
-        cover = 1.0 if land == place.WATER_EDGE else COVER.get(land)
-        if cover is None:
+        if land == place.WATER_EDGE:
+            # the shallow-water plants to the margin of wide water, the others to the edge
+            low = lows[land]
+            parts = {
+                WATER_MARGIN: {n: w for n, w in low.items() if n in EMERGENT},
+                place.WATER_EDGE: {n: w for n, w in low.items() if n not in EMERGENT},
+            }
+        elif land in COVER:
+            parts = {land: dict(lows[land])}
+        else:
             continue
-        es, missing = entries(lows[land], sizes, cover)
-        if missing:
-            unknown[land] = missing
-        if es:
-            out[land] = es
+        for key in sorted(parts):
+            es, missing = entries(
+                parts[key], sizes, 1.0 if land == place.WATER_EDGE else COVER[land]
+            )
+            if missing:
+                unknown[key] = missing
+            if es:
+                out[key] = es
     return out, unknown
 
 
@@ -151,12 +178,18 @@ def read_zones(path: Path, wanted: set[str] | frozenset[str]) -> dict[str, BaseG
             raise ValueError(f"{path.name}: no {LAND_BAND!r} band")
         grid = src.read(band)
         transform = src.transform
+        oband = next((i for i, d in enumerate(src.descriptions, start=1) if d == ORIGIN_BAND), None)
+        origin = src.read(oband) if oband is not None else None
     names = lcm.PROPERTIES[LAND_BAND]
+    origins = lcm.PROPERTIES[ORIGIN_BAND]
     zones: dict[str, BaseGeometry] = {}
     for code, name in enumerate(names):
         if name not in wanted:
             continue
         mask = grid == code
+        if name in ORIGIN_NEEDED:
+            ok = [origins.index(o) for o in ORIGIN_NEEDED[name]]
+            mask &= np.isin(origin, ok) if origin is not None else False
         if not mask.any():
             continue
         parts = [
@@ -166,6 +199,13 @@ def read_zones(path: Path, wanted: set[str] | frozenset[str]) -> dict[str, BaseG
         ]
         zones[name] = shapely.union_all(parts)
     return zones
+
+
+def wide_part(area: BaseGeometry) -> BaseGeometry:
+    """The part of a water area at least ``WIDE_WATER_M`` across (a narrow reach of a
+    river is dropped, a pond or a wide reach kept)."""
+    half = WIDE_WATER_M / 2
+    return area.buffer(-half).buffer(half)
 
 
 def is_sea(row: Mapping[str, Any]) -> bool:
@@ -184,17 +224,30 @@ def zones(
     water_edge_m: float,
     sea: BaseGeometry | None = None,
     kept_short: BaseGeometry | None = None,
+    edge_water: BaseGeometry | None = None,
+    wide_water: BaseGeometry | None = None,
 ) -> dict[str, BaseGeometry]:
     """For each wanted key, the ground its plants may stand on, inside the AOI. As with
     mapped land (ADR 0135), the water edge comes first: land beside water is not also
     planted as its class. Bare land is planted only within ``SEA_REACH_M`` of ``sea``
     (nowhere when there is none). ``kept_short``: mapped land that no land class is
-    planted on (lawns, fields, yards); the water edge inside it still is."""
+    planted on (lawns, fields, yards); the water edge inside it still is.
+
+    ``water`` is all mapped water. ``edge_water`` is the water that has a planted edge
+    (default: all of it; the stage leaves out drains and ditches), and ``wide_water``
+    the water wide enough for a margin of shallow-water plants (default: none). The
+    margin is not also planted as the edge."""
     out: dict[str, BaseGeometry] = {}
     edge: BaseGeometry = shapely.Polygon()
-    if place.WATER_EDGE in wanted and not water.is_empty:
-        edge = shapely.intersection(water.buffer(water_edge_m), aoi)
-        out[place.WATER_EDGE] = shapely.difference(edge, blocked)
+    beside = water if edge_water is None else edge_water
+    margin: BaseGeometry = shapely.Polygon()
+    if WATER_MARGIN in wanted and wide_water is not None and not wide_water.is_empty:
+        margin = shapely.intersection(wide_water.buffer(MARGIN_M), aoi)
+        out[WATER_MARGIN] = shapely.difference(margin, blocked)
+    if place.WATER_EDGE in wanted and not beside.is_empty:
+        edge = shapely.intersection(beside.buffer(water_edge_m), aoi)
+        out[place.WATER_EDGE] = shapely.difference(edge, shapely.union_all([blocked, margin]))
+    edge = shapely.union_all([edge, margin])
     taken = shapely.union_all([blocked, edge, *([] if kept_short is None else [kept_short])])
     for land, ground in sorted(read_zones(path, wanted).items()):
         if land == BARE:
