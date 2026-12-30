@@ -67,3 +67,53 @@ def test_every_tag_points_to_a_listed_class(doc: Any) -> None:
         if ov is None or "," in ov["class"]:
             continue
         assert (ov["type"], ov["class"]) in classes, t["tag"]
+
+
+@pytest.fixture(scope="module")
+def models(cov: Any) -> Any:
+    return json.loads((ROOT / cov.FURNITURE_MODELS).read_text(encoding="utf-8"))
+
+
+def test_every_furniture_model_is_in_the_list(cov: Any, doc: Any, models: Any) -> None:
+    """A model added to the furniture library must be entered in the list too."""
+    assert cov.model_problems(doc, models) == []
+    more = copy.deepcopy(models)
+    more["models"]["phone_box"] = {"class": "telephone", "variant": "default"}
+    more["models"]["car_new"] = {"class": "parked_car", "variant": "default"}  # no feature
+    found = cov.model_problems(doc, more)
+    assert [f.split(":")[0] for f in found] == ["infrastructure/telephone"]
+    assert "phone_box" in found[0]
+
+
+def test_a_tag_has_its_classes_status_or_a_reason(cov: Any, doc: Any) -> None:
+    assert cov.tag_problems(doc) == []
+    changed = copy.deepcopy(doc)
+    tag = next(t for t in changed["tags"] if t["tag"] == "amenity=bench")
+    tag["status"] = "not_drawn"
+    assert [f.split(":")[0] for f in cov.tag_problems(changed)] == ["amenity=bench"]
+
+
+def test_features_are_counted_by_their_classes_status(cov: Any, doc: Any) -> None:
+    rows = [
+        ("building", None, None, 7),
+        ("segment", "road", "residential", 5),
+        ("segment", "road", None, 1),  # a road without a class is 'unknown'
+        ("segment", "rail", "tram", 2),
+        ("segment", "water", None, 3),  # a ferry route
+        ("infrastructure", "barrier", "gate", 4),
+        ("infrastructure", "utility", "no_such_class", 9),
+    ]
+    got, unlisted = cov.tally(doc, rows)
+    assert got == {
+        "building": {"drawn": 7},
+        "segment": {"drawn": 6, "partial": 2, "not_applicable": 3},
+        "infrastructure": {"optional": 4},
+    }
+    assert unlisted == ["infrastructure/no_such_class: 9 features, not in the JSON"]
+
+
+def test_an_areas_box_is_read_from_its_aoi_file(cov: Any) -> None:
+    for area in cov.AREAS:
+        xmin, ymin, xmax, ymax = cov.aoi_bbox(ROOT / f"aois/{area}.geojson")
+        assert -180 <= xmin < xmax <= 180 and -90 <= ymin < ymax <= 90
+        assert xmax - xmin < 0.2 and ymax - ymin < 0.2

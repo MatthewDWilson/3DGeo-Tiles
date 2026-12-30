@@ -1,7 +1,7 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 """roofer batch runner (plan §6.6 steps 1-3, ADR 0016).
 
-roofer 1.0.0 is a pinned release binary (``scripts/install_roofer.sh``), run as a
+roofer 1.1.0-beta.2 is a pinned release binary (``scripts/install_roofer.sh``), run as a
 separate program. Each batch is the footprints owned by one L2 cell, written to a
 GeoPackage in the region's horizontal CRS (``crs.horizontal_crs()``) with
 ``feature_id``, plus the reclassified LAZ tiles that overlap them; roofer writes
@@ -31,9 +31,9 @@ from three_dgeo_tiles.logging import get_logger
 
 log = get_logger(__name__)
 
-ROOFER_VERSION = "1.0.0"
+ROOFER_VERSION = "1.1.0-beta.2"
 #: sha256 of the release tarball (GitHub asset digest); see scripts/install_roofer.sh.
-ROOFER_SHA256 = "85834b289467b0e583e2b9c59a725c97ef39dc03c0c0a12417a8a0666e1aa0a1"
+ROOFER_SHA256 = "d9535d349c20ec87e2b7525e9bbe48b84a5913d67c65e77005a855eecb1b17a1"
 #: Context around a batch when choosing LAZ tiles (roofer uses a 4 m ground buffer).
 LAZ_MARGIN_M = 20.0
 #: A batch that takes longer than base + per-building seconds + the largest-footprint
@@ -84,7 +84,7 @@ def roofer_version(path: Path | None = None) -> str:
             check=True,
             cwd=cwd,
         ).stdout
-    # "roofer 1.0.0 (bb2a85a)"
+    # "roofer 1.1.0-beta.2 (4c7e18312c4e...)"
     parts = out.split()
     return parts[1] if len(parts) > 1 else out.strip()
 

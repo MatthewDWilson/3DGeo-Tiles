@@ -216,7 +216,7 @@ def check_node_tools() -> CheckResult:
 
 
 #: The pinned roofer release (ADR 0016); kept equal to buildings.roofer.ROOFER_VERSION.
-ROOFER_PINNED = "1.0.0"
+ROOFER_PINNED = "1.1.0-beta.2"
 
 
 def check_roofer() -> CheckResult:

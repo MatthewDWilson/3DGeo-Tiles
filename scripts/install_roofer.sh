@@ -10,9 +10,9 @@
 # redistributed by this repository.
 set -euo pipefail
 
-VERSION="v1.0.0"
+VERSION="v1.1.0-beta.2"
 ASSET="roofer-linux-x86_64-${VERSION}.tar.gz"
-SHA256="85834b289467b0e583e2b9c59a725c97ef39dc03c0c0a12417a8a0666e1aa0a1"
+SHA256="d9535d349c20ec87e2b7525e9bbe48b84a5913d67c65e77005a855eecb1b17a1"
 URL="https://github.com/3DBAG/roofer/releases/download/${VERSION}/${ASSET}"
 
 repo="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"

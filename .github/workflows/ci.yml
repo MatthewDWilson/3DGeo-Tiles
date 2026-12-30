@@ -69,7 +69,7 @@ jobs:
         id: roofer-cache
         uses: actions/cache@v6
         with:
-          path: tools/roofer-v1.0.0
+          path: tools/roofer-v1.1.0-beta.2
           key: roofer-${{ hashFiles('scripts/install_roofer.sh') }}
 
       - name: Install pinned roofer (ADR 0016)
