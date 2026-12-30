@@ -42,7 +42,8 @@ So the styles agent switches the generic church to `arched` in its own release, 
 - Unit tests (`test_look_windows.py`): a lancet is tall, narrow and pointed where the look says; an arched head is round; the window box and the plain spot that the wall fitting uses match the drawing, for four kinds of block; `none` is plain wall; equal windows share a texture; the drawing is repeatable.
 - The fingerprint test for a pack carries `look_windows`.
 - **Zurich** (the styles agent's build of this branch, with the Swiss building register and OpenStreetMap's tags, and the generic church set to `arched` in its own copy; product `762221f49192547e`, QA pass): the Grossmünster has tall, narrow, round-headed windows in place of the office grid, and so has a second church in the view. The ordinary buildings in the Limmat and Niederdorf views are unchanged. The eight glasshouses, Zurich's only other landmarks, keep their glass walls. Pictures: hub #65, 31 December 2026.
-- CHRISTCHURCH_PLACEHOLDER
+- **Christchurch, the central square** (500 m, `--style auto`, 142 buildings, one landmark: a former church, tagged `building=church`, 13.7 m tall; products `f892a266c9d8cdce` on main 0.284.0 and `e32fe4eff10a16dc` with this change, both QA pass). Before: two rows of wide windows on 3 m storeys. With the change: one row of tall, narrow windows with glazing bars, flat-headed because the look still says `portrait`. The glazed building beside it is unchanged. Picture: `docs/evidence/street-realism/look-windows/christchurch-church.jpg`.
+- Not built: a look with `lancet`, with shutters, or with `none` on a real site; those are covered by the unit tests only.
 
 ## Limits
 
