@@ -1328,7 +1328,9 @@ class TextureSet:
 def texture_files(textures_dir: Path | None = None) -> TextureSet:
     """Generated textures, with the photo textures in ``textures_dir`` (its
     ``textures.json``, written by ``make_textures.py``) in place of the generated ones.
-    Each listed file is checked against its sha256."""
+    Each listed file is checked against its sha256. A ``textures.json`` that says
+    ``finished`` holds the cards as they are drawn (a fetched release, ADR 0149); in any
+    other, the blossom cards get their colour here."""
     files = {
         "bark.png": bark_texture(),
         "bark_pine.png": bark_texture(seed=3, base=(84, 72, 66)),
@@ -1392,7 +1394,8 @@ def texture_files(textures_dir: Path | None = None) -> TextureSet:
             files[name] = data
             records[name] = {k: v for k, v in rec.items() if k != "sha256"}
             kind = name.removeprefix("leaf_").removesuffix("_blossom.png")
-            if name.endswith("_blossom.png") and kind in _DATA_KINDS["blossom"]:
+            blossom = name.endswith("_blossom.png") and kind in _DATA_KINDS["blossom"]
+            if blossom and not doc.get("finished"):
                 files[name] = card_to_colour(
                     data, _DATA_KINDS["blossom"][kind], rec.get("leaf_hue")
                 )

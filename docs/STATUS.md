@@ -82,7 +82,8 @@ Each agent keeps its own section: what it is doing, what is parked, and what com
 - **Done:** kānuka and mānuka models (#333, 0.263.0, tree library 1.43.0).
 - **Done:** the script that packs the library for 3DGeo-Flora (#354, 0.264.3); m12 publishes with it.
 - **Done:** wetland plants (#356, 0.269.0, tree library 1.45.0), approved by the owner on hub #65, 29 December.
-- **Under way:** the low-plant lists for the land-cover mixes are written and go in with m12's mixes PR. The first Kaiapoi trial build with procgen's #368 has been checked, and is being changed before the owner sees it.
+- **Library fetch (V3f b, PR #373):** `pixi run fetch-library` downloads and checks the library release pinned in `flora.lock.json` (3DGeo-Flora v1.45.0; 624 files, 46 s here). A Kaiapoi sample with the season slider, built from it and from named folders, has identical tiles, models and textures.
+- **Under way:** two forest-floor ferns, waiting for the owner's approval. The low-plant lists for the land-cover mixes go in with m12's mixes PR.
 
 ### Documentation (`docs`)
 - **Leads:** V9.
