@@ -24,7 +24,11 @@ from pathlib import Path
 from typing import Any
 
 import numpy as np
+import numpy.typing as npt
+import rasterio
 import shapely
+from rasterio.windows import from_bounds
+from scipy import ndimage
 from shapely.geometry.base import BaseGeometry
 
 from three_dgeo_tiles.groundcover import place
@@ -33,7 +37,7 @@ from three_dgeo_tiles.landcover import reader as lc_reader
 from three_dgeo_tiles.vegetation import mixes
 
 #: Bump when anything here changes what is placed, so that cached layers are rebuilt.
-LAND_VERSION = "6"
+LAND_VERSION = "7"
 #: The landcover stage's output that this stage reads: its site record, which carries
 #: the digests of the map and the ecoregions, and the country. The map's band of land
 #: classes.
@@ -270,6 +274,50 @@ def zones(
                 continue
             ground = shapely.intersection(ground, sea.buffer(SEA_REACH_M))
         out[land] = shapely.difference(shapely.intersection(ground, aoi), taken)
+    return out
+
+
+#: The land class whose plants are an understorey: they stand only under or beside trees.
+FOREST = "forest"
+#: A surface this far above the ground is a tree crown (buildings are kept clear anyway).
+CANOPY_MIN_M = 3.0
+#: How far from a crown's edge an understorey plant may still stand.
+CANOPY_REACH_M = 2.0
+
+
+def under_canopy(
+    x: npt.NDArray[np.float64], y: npt.NDArray[np.float64], dsm: Path, dem: Path
+) -> npt.NDArray[np.bool_]:
+    """Which points stand under a tree crown or within ``CANOPY_REACH_M`` of one: where
+    the surface model is at least ``CANOPY_MIN_M`` above the ground. The land map's
+    forest cells are coarse (10 m to 100 m) and take in clearings, verges and paddock
+    edges, and a fern in an open paddock is wrong. Points off either grid are not under
+    canopy."""
+    if not len(x):
+        return np.zeros(0, dtype=bool)
+    pad = CANOPY_REACH_M + 2.0
+    box = (float(x.min()) - pad, float(y.min()) - pad, float(x.max()) + pad, float(y.max()) + pad)
+    with rasterio.open(dsm) as top, rasterio.open(dem) as ground:
+        win = from_bounds(*box, transform=top.transform).round_offsets().round_lengths()
+        tf = top.window_transform(win)
+        surface = top.read(1, window=win, boundless=True, fill_value=np.nan, out_dtype="float64")
+        if top.nodata is not None:
+            surface[surface == top.nodata] = np.nan
+        gwin = from_bounds(*rasterio.windows.bounds(win, top.transform), transform=ground.transform)
+        earth = ground.read(
+            1, window=gwin, boundless=True, fill_value=np.nan, out_dtype="float64",
+            out_shape=surface.shape,
+        )  # fmt: skip
+        if ground.nodata is not None:
+            earth[earth == ground.nodata] = np.nan
+    tall = np.nan_to_num(surface - earth, nan=0.0) >= CANOPY_MIN_M
+    cells = max(1, round(CANOPY_REACH_M / abs(tf.a)))
+    near = ndimage.binary_dilation(tall, iterations=cells)
+    col = np.floor((x - tf.c) / tf.a).astype(np.int64)
+    row = np.floor((y - tf.f) / tf.e).astype(np.int64)
+    inside = (row >= 0) & (row < near.shape[0]) & (col >= 0) & (col < near.shape[1])
+    out = np.zeros(len(x), dtype=bool)
+    out[inside] = near[row[inside], col[inside]]
     return out
 
 

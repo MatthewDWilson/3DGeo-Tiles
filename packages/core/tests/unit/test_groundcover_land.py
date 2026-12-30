@@ -388,3 +388,31 @@ def test_ferns_are_tufts_with_their_own_spacing() -> None:
     assert unknown == []
     by = {e["model"]: (e["clump"], e["spacing_m"]) for e in es}
     assert by == {"bracken": ("drift", 2.0), "crown_fern": ("group", 1.0)}
+
+
+def test_an_understorey_stands_only_under_or_beside_a_crown(tmp_path: Path) -> None:
+    """The land map's forest cells take in open ground; the surface model says where
+    the trees are."""
+    import rasterio
+    from rasterio.transform import from_origin
+
+    def grid(name: str, values: np.ndarray) -> Path:
+        path = tmp_path / name
+        with rasterio.open(
+            path, "w", driver="GTiff", width=40, height=40, count=1, dtype="float32",
+            crs="EPSG:2193", transform=from_origin(1000.0, 2040.0, 1.0, 1.0), nodata=-9999.0,
+        ) as dst:  # fmt: skip
+            dst.write(values.astype("float32"), 1)
+        return path
+
+    ground = np.full((40, 40), 5.0)
+    surface = ground.copy()
+    surface[10:20, 10:20] = 15.0  # a crown: x 1010 to 1020, y 2020 to 2030
+    surface[30, 30] = 6.5  # a bush, lower than a tree
+    dsm, dem = grid("dsm.tif", surface), grid("dem.tif", ground)
+    x = np.array([1015.0, 1021.5, 1024.5, 1030.5, 990.0])
+    y = np.array([2025.0, 2025.0, 2025.0, 2009.5, 2025.0])
+    got = land.under_canopy(x, y, dsm, dem)
+    # Under the crown; 1.5 m from its edge; 4.5 m from it; at the bush; off the grid.
+    assert got.tolist() == [True, True, False, False, False]
+    assert land.under_canopy(np.zeros(0), np.zeros(0), dsm, dem).tolist() == []

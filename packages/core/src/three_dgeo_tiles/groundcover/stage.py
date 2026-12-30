@@ -265,6 +265,24 @@ class GroundcoverStage:
             tall,
             tall_keep_out,
         )
+        # An understorey stands under trees: the map's forest cells also take in open
+        # ground. Without a surface model (no LiDAR) the map is all there is.
+        off_canopy: int | None = None
+        if by_map and "dsm" in prep.outputs:
+            before = sum(len(g) for g in groups)
+            groups = [
+                g.take(
+                    land_mod.under_canopy(
+                        g.x, g.y,
+                        prep.dir / prep.outputs["dsm"]["file"],
+                        prep.dir / prep.outputs["dem"]["file"],
+                    )
+                )
+                if g.land == land_mod.FOREST
+                else g
+                for g in groups
+            ]  # fmt: skip
+            off_canopy = before - sum(len(g) for g in groups)
         placed = sum(len(g) for g in groups)
         if not placed:
             log.info("groundcover: no tufts in the AOI")
@@ -487,6 +505,7 @@ class GroundcoverStage:
                     "from_land": {
                         "mixes": dict(sorted(mixes.items())),
                         "unknown_models": dict(sorted(unknown.items())),
+                        "forest_off_canopy": off_canopy,
                         "zone_area_m2": {
                             k: round(float(g.area), 1) for k, g in sorted(zones.items())
                         },
