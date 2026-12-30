@@ -6,7 +6,7 @@ from __future__ import annotations
 import hashlib
 import importlib
 import json
-from collections.abc import Mapping
+from collections.abc import Iterable, Mapping
 from pathlib import Path
 from typing import Any
 
@@ -15,7 +15,8 @@ from three_dgeo_tiles.vegetation import instancing as inst
 
 #: The modules of generated models that are tufts: grasses, and wetland plants where the
 #: library has them (ADR 0151 section 5).
-TUFT_MODULES = ("grass_models", "wetland_models")
+GRASS_MODULE = "grass_models"
+TUFT_MODULES = (GRASS_MODULE, "wetland_models")
 
 
 def tuft_modules() -> list[Any]:
@@ -33,15 +34,28 @@ def tuft_forms() -> dict[str, Any]:
 
 
 def generator_digest() -> str:
-    """A digest of the code that makes the tufts: a change to it rebuilds the layer. With
-    the grass module alone it is that file's own digest, as it has always been."""
-    files = [Path(str(mod.__file__)).read_bytes() for mod in tuft_modules()]
-    if len(files) == 1:
-        return hashlib.sha256(files[0]).hexdigest()
-    h = hashlib.sha256()
-    for data in files:
-        h.update(hashlib.sha256(data).digest())
-    return h.hexdigest()
+    """The digest of the grass module's file, as it has always been: a change to the
+    code that makes the grass tufts rebuilds the layer. It must not change form, or
+    every ground cover layer made with a style would be rebuilt."""
+    from three_dgeo_tiles.vegetation import grass_models
+
+    return hashlib.sha256(Path(grass_models.__file__).read_bytes()).hexdigest()
+
+
+def other_generators_digest(names: Iterable[str] | None) -> str | None:
+    """A digest of the other tuft modules (not the grasses) that make any of ``names``,
+    or of all of them when ``names`` is None. None when there is no such module, so that
+    a build with grasses only keeps its fingerprint."""
+    wanted = None if names is None else set(names)
+    h, found = hashlib.sha256(), False
+    for mod in tuft_modules():
+        if mod.__name__.rsplit(".", 1)[-1] == GRASS_MODULE:
+            continue
+        if wanted is not None and not wanted & set(mod.FORMS):
+            continue
+        h.update(hashlib.sha256(Path(str(mod.__file__)).read_bytes()).digest())
+        found = True
+    return h.hexdigest() if found else None
 
 
 def tuft_entries() -> dict[str, dict[str, Any]]:

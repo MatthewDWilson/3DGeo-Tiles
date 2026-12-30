@@ -15,6 +15,7 @@ from three_dgeo_tiles.groundcover import stage as gc_stage
 from three_dgeo_tiles.groundcover.stage import GroundcoverStage
 from three_dgeo_tiles.landcover import mapping as lcm
 from three_dgeo_tiles.landcover.stage import BANDS
+from three_dgeo_tiles.vegetation import instancing as inst
 
 SIZES = {"grass_rough": "", "tussock_silver": "", "toetoe": "tall"}
 
@@ -247,19 +248,42 @@ def test_the_sea_is_salt_water_or_classed_as_sea() -> None:
     assert not land.is_sea({"class": "basin", "subtype": "reservoir"})
 
 
-def test_the_generator_digest_is_the_grass_files_own_without_other_tuft_modules() -> None:
-    """So a build of a library with grasses only keeps its ground cover fingerprint."""
+def test_a_grass_only_style_keeps_its_fingerprint_inputs(monkeypatch: pytest.MonkeyPatch) -> None:
+    """With the switch off and a style of grasses, the stage's fingerprint inputs are
+    the keys and the generator value they have always been: no cached layer is rebuilt."""
     import hashlib
 
     from three_dgeo_tiles.groundcover import models
     from three_dgeo_tiles.vegetation import grass_models
-    from three_dgeo_tiles.vegetation import instancing as inst
 
     own = hashlib.sha256(Path(grass_models.__file__).read_bytes()).hexdigest()
+    assert models.generator_digest() == own
+    assert models.other_generators_digest(["grass_rough", "tussock_red"]) is None
+    monkeypatch.setattr(gc_stage, "style_of", lambda c: c.style)
+    monkeypatch.setattr(GroundcoverStage, "_textures_dir", staticmethod(lambda c: None))
+    monkeypatch.setattr(GroundcoverStage, "_seasonal", staticmethod(lambda c: False))
+    stage = GroundcoverStage()
+
+    def keys(config: dict[str, Any], doc: dict[str, Any]) -> dict[str, Any]:
+        c = ctx(config, doc)
+        c.style.section = lambda name: {}
+        return stage.extra_fingerprint(c) or {}
+
+    def style(model: str) -> dict[str, Any]:
+        entry = {"model": model, "spacing_m": 1.0}
+        return {"groundcover": {"tufts": {"by_land": {"grass": [entry]}}}}
+
+    old = ["generator", "library", "library_version", "placement", "seasonal", "textures"]
+    on = {"vegetation": {"species_from_land": True}}
+    for config in ({}, on):  # the style names its plants, so the switch changes nothing
+        got = keys(config, style("grass_rough"))
+        assert sorted(got) == old and got["generator"] == own
     if "wetland_models" in inst.FORM_MODULES:
-        assert models.generator_digest() != own
-    else:
-        assert models.generator_digest() == own
+        wet = keys({}, style("raupo"))  # a style that names a wetland plant
+        assert sorted(wet) == sorted([*old, "generators_more"]) and wet["generator"] == own
+        land_route = keys(on, {})
+        assert sorted(land_route) == sorted([*old, "generators_more", "land", "mixes"])
+        assert land_route["generators_more"] == wet["generators_more"]
     forms = models.tuft_forms()
     assert set(forms) == set(models.tuft_entries())
     assert all(f.height_m > 0 for f in forms.values())

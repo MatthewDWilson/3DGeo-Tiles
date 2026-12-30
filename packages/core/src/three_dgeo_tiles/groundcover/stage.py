@@ -42,6 +42,7 @@ from three_dgeo_tiles.groundcover import place
 from three_dgeo_tiles.groundcover.models import (
     check_models,
     generator_digest,
+    other_generators_digest,
     tuft_entries,
     tuft_forms,
     variants_of,
@@ -144,6 +145,13 @@ class GroundcoverStage:
         if not enabled(ctx):
             return None
         tdir = self._textures_dir(ctx)
+        by_map = from_land(ctx)
+        named = {
+            str(e["model"])
+            for es in place.settings(style_of(ctx).doc.get(SECTION) or {})["by_land"].values()
+            for e in es
+        }
+        more = other_generators_digest(None if by_map else named)
         return {
             "placement": place.PLACEMENT_VERSION,
             "library": inst.LIBRARY_ID,
@@ -157,11 +165,9 @@ class GroundcoverStage:
             ),
             "seasonal": self._seasonal(ctx),
             # ADR 0151: the land route's rules and the mixes, only when it is taken
-            **(
-                {"land": land_mod.LAND_VERSION, "mixes": land_mod.mixes_digest()}
-                if from_land(ctx)
-                else {}
-            ),
+            **({"land": land_mod.LAND_VERSION, "mixes": land_mod.mixes_digest()} if by_map else {}),
+            # tufts that are not grasses: only where the land route or the style uses them
+            **({"generators_more": more} if more is not None else {}),
         }
 
     @staticmethod
