@@ -43,6 +43,7 @@ Not run in CI.
 from __future__ import annotations
 
 import argparse
+import copy
 import json
 import subprocess
 import sys
@@ -112,7 +113,7 @@ def variant_config(base: Mapping[str, Any], name: str) -> dict[str, Any]:
     (``ch-zurich-global.yml``): typical buildings where no LiDAR can show one, and a
     coarse ortho where the imagery is 10 m."""
     v = VARIANTS[name]
-    out: dict[str, Any] = json.loads(json.dumps(base))
+    out: dict[str, Any] = copy.deepcopy(dict(base))
     if set(G_LIDAR) <= set(v.stand_ins):
         out["buildings"]["unobserved"]["mode"] = "procedural"
     if set(G_IMAGERY) <= set(v.stand_ins):
@@ -121,7 +122,7 @@ def variant_config(base: Mapping[str, Any], name: str) -> dict[str, Any]:
 
 
 def variant_style(base: Mapping[str, Any], name: str) -> dict[str, Any]:
-    out: dict[str, Any] = json.loads(json.dumps(base))
+    out: dict[str, Any] = copy.deepcopy(dict(base))
     if VARIANTS[name].pack:
         out["building"]["pack"] = {"id": PACK}
     return out
