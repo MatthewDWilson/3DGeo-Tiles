@@ -122,3 +122,16 @@ The owner decided (hub #65, 28 December):
 - **Coloured cards:** the fetched `textures.json` says `finished`, and the 17 blossom cards are then drawn as released. In a named `textures_dir` they still get their colour when they are loaded.
 - **When a new release is due:** a test fails if the release in `flora.lock.json` doesn't hold every exported model and photo texture as the library here has them. So the release is made from the pull request that changes them, and its lock goes into that same pull request. A change to a generated model needs no release, but must raise the model's version. The steps, agreed with m12, are in the library's `README.md`.
 - **Checked on the Kaiapoi sample:** the tiles, models and textures are the same bytes as with the folders the release was made from. Only the credits differ: they now use each source's own wording.
+
+## Amendment, 31 December 2026: only the models a site uses
+
+Section 4 is done for products that hold their own library (`library.mode: bundle`, the default), as agreed with the coordinator.
+
+- **How the set is made:** `instanced_glb` adds a file's name to the set where it writes the link to it, so the set can't differ from the links. Textures that only a season shows, such as blossom, are linked in the tile and so are in it.
+- **What comes from the set:** the files copied, `library.json`, and the photo credits in `ATTRIBUTION.md` and `attribution.json`. The library is written after the tiles.
+- **What doesn't change:** the choice of model for each tree, the links and the tiles. All models are still read at build time, because the choice compares them.
+- **The `sha256` of the library** in the vegetation QA report is now that of the product's own `library.json`.
+- **QA** checks that every texture a detail tile links to is there, as it already did for the models.
+- **Shared mode** keeps the whole library, because several products use one copy.
+- **Not done:** the fingerprint still covers the whole library, so any library change rebuilds the detailed trees of every site. That part waits until after v1.0 (`docs/V1-PLAN.md`, section 7).
+- **Kaiapoi seasons sample:** the product went from 409.1 MB to 12.5 MB, and its library from 1,302 files (405.9 MB) to 29 (10.2 MB). Every tile, model and texture is byte-identical, and two separate builds gave the same files. The credits went from 335 photo textures to the 9 in the product.

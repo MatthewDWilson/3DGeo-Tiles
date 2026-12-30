@@ -2,6 +2,36 @@
 
 All notable changes to 3DGeo-Tiles are recorded here. The format loosely follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions follow [Semantic Versioning](https://semver.org); see `VERSIONING.md` for the project's policy and why it starts at 0.1.0.
 
+## [0.282.0] — 2026-12-31
+
+### Fixed
+- **Trees credit the sources that decided their species or leaf habit** (ADR 0151 §9, ADR 0104; found by docs while testing #393). A tree's `licence_refs` named only the LiDAR and the DEM, even when another source chose its species. Those sources were credited only for the product as a whole. Now a tree also lists:
+  - a tree list (`tree_points`: `osm.trees`, which is ODbL, or a user's file), when it took its species from a matched point;
+  - the land cover sources that gave its cell's land, its origin where known, and its leaf type where the mix row asks for one, and the ecoregions where they picked the mix, when a land-cover mix chose its species;
+  - the Copernicus forest type, in a seasonal build, where it gave the tree's deciduous share;
+  - a user's species areas, **now only on the trees whose species or leaf habit the area decided**. Before, every tree inside an area listed it.
+
+  A tree that kept today's choice lists none of these. The land map records which source gave each cell's values (bands 5 to 8 of `landcover_map.tif`; the landcover stage's algorithm version goes from 3 to 4). There is one fixture test per source.
+- **Default products don't change:** the Kaiapoi small fixture gives the same vegetation fingerprint, the same companion (`licence_refs` and `style_choices`) and the same GLB bytes as 0.281.1. Products change only with `species_from_land` on, with a season and a forest type, or with species areas.
+## [0.281.2] — 2026-12-31
+
+### Changed
+- **Docs: a list of named trees, and low plants from the land map** (V1 plan, V9; PR #393). `ADD-A-LOCATION.md` explains how to give the build your own list of trees with their species. `EXTENDING.md`, `METHODS.md` and the settings page say that low plants are now chosen by the land map. The `build --until` help text lists the `landcover` stage.
+
+## [0.281.1] — 2026-12-31
+
+### Fixed
+- **No *Podocarpus* in tropical lowland forest** (V1 plan, V3s; ADR 0151). The biome 1 mixes (tropical moist broadleaf forest) gave *Podocarpus*, a montane conifer, to the Neotropic, Afrotropic, Indomalayan and no-realm rows. It took every conifer-shaped tree, because a sole candidate of a shape takes all trees of that shape. It is removed: its weight goes to *Mauritia* in the Neotropic, *Khaya* in the Afrotropic, *Agathis* in the Indomalayan rows, and *Terminalia* and *Syzygium* where there is no realm. Those rows say `shapes_missing: {conifer: ...}`, so conifer-shaped trees keep the generic draw. Tapajós check (species from land cover on): *Podocarpus* falls from 16,426 trees to none, and generic trees rise from 6,380 to 22,806. With `species_from_land` off nothing changes. ADR 0151 also notes that `landcover.drafts: true` allows draft mixes, for testing.
+## [0.281.0] — 2026-12-31
+
+### Changed
+- **Products with detailed trees hold only the plant models they use** (ADR 0149 section 4, V3f d; PR #389), not the whole library. The Kaiapoi seasons sample went from 409.1 MB to 12.5 MB, and its library from 1,302 files to 29. The tiles are byte-identical. What you will see in such a product:
+  - `layers/vegetation/assets/trees/<version>/` has only the models and textures its tiles link to, and `library.json` lists only those;
+  - `ATTRIBUTION.md` and `attribution.json` credit only the photo textures the product holds;
+  - the library's `sha256` in the vegetation QA report is that of the product's own `library.json`.
+- **Shared libraries** (`library.mode: shared`) stay whole. Default products don't change.
+- **QA** now reports a detail tile whose texture file is missing, as it already did for models.
+
 ## [0.280.1] — 2026-12-31
 - **US building styles (east) checked against photographs (V1 plan, regional photo checks; PR #387).** Building style library 0.46.3 → 0.46.4. Wall and roof palettes only, in the six eastern `usa-*` packs (0.1.1 → 0.1.2) and 10 national USA looks, from 240 Wikimedia Commons photographs. Sided houses are whiter, with light grey and barn red; roofs are lighter and greyer, with less brown (brown 14% of about 140 roofs), and the brick-ranch and brick-two-storey roofs are grey-led. Southeast houses gain metal roofs; Florida gains coral render and more red tile; Mid-Atlantic porch rows gain formstone grey. Roof forms were confirmed, not changed. Affects only builds with `--style`; the western packs inherit the national changes and are checked next. Notes: `docs/reference/building-styles/photos/USA-*.md`.
 

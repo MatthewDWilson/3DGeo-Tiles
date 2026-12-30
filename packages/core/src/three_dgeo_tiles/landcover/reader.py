@@ -28,6 +28,9 @@ class Site:
     country: str | None
     map_path: Path | None
     ecoregions: list[tuple[Any, dict[str, Any]]] = field(default_factory=list)
+    #: the map's sources in order, and the ecoregions' source (ADR 0151 §9)
+    sources: list[str] = field(default_factory=list)
+    ecoregion_source: str | None = None
 
     @property
     def iso3(self) -> str | None:
@@ -50,6 +53,31 @@ class Site:
             for i, p in enumerate(BANDS, start=1):
                 band = src.read(i)
                 out[p][inside] = band[r[inside], c[inside]]
+        return out
+
+    def sources_at(self, x: npt.ArrayLike, y: npt.ArrayLike) -> dict[str, list[str]]:
+        """Per property, the source id that gave each point's value ("" where none did,
+        or the map predates the source bands)."""
+        xs, ys = np.asarray(x, dtype=float), np.asarray(y, dtype=float)
+        out = {p: [""] * xs.size for p in BANDS}
+        if self.map_path is None or xs.size == 0:
+            return out
+        import rasterio
+
+        with rasterio.open(self.map_path) as src:
+            if src.count < 2 * len(BANDS):
+                return out
+            rows, cols = rasterio.transform.rowcol(src.transform, xs, ys)
+            r, c = np.asarray(rows), np.asarray(cols)
+            inside = (r >= 0) & (r < src.height) & (c >= 0) & (c < src.width)
+            for i, p in enumerate(BANDS, start=len(BANDS) + 1):
+                band = src.read(i)
+                idx = np.zeros(xs.shape, dtype=np.int64)
+                idx[inside] = band[r[inside], c[inside]]
+                out[p] = [
+                    self.sources[k - 1] if 0 < k <= len(self.sources) else ""
+                    for k in idx.ravel().tolist()
+                ]
         return out
 
     @staticmethod
@@ -94,4 +122,7 @@ def open_site(result: Any) -> Site | None:
             g = shapely.geometry.shape(f["geometry"])
             shapely.prepare(g)
             ecos.append((g, f["properties"]))
-    return Site(country=doc.get("country"), map_path=map_path, ecoregions=ecos)
+    return Site(
+        country=doc.get("country"), map_path=map_path, ecoregions=ecos,
+        sources=list(doc.get("sources") or []), ecoregion_source=doc.get("ecoregion_source"),
+    )  # fmt: skip

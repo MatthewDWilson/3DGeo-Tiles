@@ -66,7 +66,7 @@ Each cell holds four codes:
 - author, date and `status: draft | reviewed`;
 - for every class code in the source, its four properties. A property the class can't say is `unknown`.
 
-Only `reviewed` mappings are used by default. `--landcover-drafts` allows drafts, for testing.
+Only `reviewed` mappings are used by default. The setting `landcover.drafts: true` allows drafts, for testing.
 
 **The order for each property.** It runs one property at a time, so a later source fills only what an earlier one left `unknown`:
 1. a **national source** with a reviewed mapping (LCDB v6.0 in New Zealand first; then the United States, Canada, Luxembourg and Brazil);
@@ -204,6 +204,10 @@ These follow from the sections above and change none of their rules.
 - **Matching is ADR 0091 §2's:** within `max(crown radius, 1.5 m)`, one to one, greedy by distance, ties by `feature_id` and then the point's id. An unmatched point adds no tree.
 - **The record sets the archetype** (ADR 0091 §1, taxon over shape): a recorded *Washingtonia* on a crown the rules called round becomes a palm. Shape doesn't limit a record as it limits a draw, because a record is evidence, not an estimate.
 - **A name that resolves to no archetype** is reported in QA, and the tree goes on to the next step.
+- **A tree credits the sources that chose its species** in its own `licence_refs` (0.282.0; before, only the product credited them). The species is an attribute taken from them, and OpenStreetMap's points are ODbL, so per-feature provenance must name them.
+  - A tree named from a point lists the point's source. A matched point whose name resolves to nothing gives no attribute and isn't listed.
+  - A tree whose species a mix chose lists the map source that gave its cell's land; the source of its origin, where one gave it; the source of its leaf type, where the chosen row asks for one; and the ecoregions, where they picked the file (ecoregion or biome) or the row (realm). The land map records, per cell and property, which source gave the value (bands 5 to 8 of `landcover_map.tif`), and the site record lists the sources in order.
+  - A tree that kept today's choice (a city context, land without a mix, or no matching shape) lists none of them.
 - **QA** (`species_from_land.recorded`): the points read per source, the named points, the matched share, the resolved and unresolved counts, and the 20 commonest unresolved names.
 
 ## Order of work, each a small PR

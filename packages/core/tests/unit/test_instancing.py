@@ -160,17 +160,55 @@ def test_detail_tile_ids_parse(tmp_path: Path) -> None:
 
 
 def test_external_buffers_are_checked(tmp_path: Path) -> None:
-    from three_dgeo_tiles.companion import _external_buffers
+    from three_dgeo_tiles.companion import _external_files
 
     write_model(tmp_path, "m")
     lib = inst.write_library([inst.load_exported(tmp_path, "m", "broadleaf")], tmp_path / "a")
     pl = [inst.Placement("m", (0.0, 0.0, 0.0), 0.0, (1.0, 1.0, 1.0), 0)]
     rows = [{"feature_id": "tree:t:0", "feature_type": "tree"}]
     inst.instanced_glb(tmp_path / "t" / "x.glb", pl, rows, lib, library_uri="../a/")
-    ext = _external_buffers(tmp_path / "t" / "x.glb")
+    ext = _external_files(tmp_path / "t" / "x.glb")
     assert ext is not None and all(f.is_file() and f.stat().st_size >= n for f, n in ext)
+    assert {f.suffix for f, _ in ext} == {".bin", ".png"}  # a missing texture is found too
     inst.instanced_glb(tmp_path / "t" / "y.glb", pl, rows, lib, library_uri="../a/", embed=True)
-    assert _external_buffers(tmp_path / "t" / "y.glb") is None
+    assert _external_files(tmp_path / "t" / "y.glb") is None
+
+
+@pytest.mark.parametrize("embed", [False, True])
+def test_a_product_copies_only_the_files_its_tiles_use(tmp_path: Path, embed: bool) -> None:
+    """ADR 0149 section 4: the used set is filled where a link is written, over all tiles;
+    the library's files, its list and its credits are that set, and nothing dangles."""
+    from three_dgeo_tiles.companion import _external_files
+
+    for n in ("a", "b", "c"):
+        write_model(tmp_path, n)
+    models = [inst.load_exported(tmp_path, n, "broadleaf") for n in ("a", "b", "c")]
+    models.append(inst.cabbage_tree())
+    lib = {m.name: inst.library_model(m) for m in models}
+    drawn = inst.texture_files()
+    photo = {"licence": "CC-BY-4.0", "author": "x", "source": "y"}
+    textures = inst.TextureSet(
+        drawn.files, {**drawn.records, "leaf_broadleaf.png": photo, "leaf_oak.png": photo}
+    )
+    rows = [{"feature_id": "tree:t:0", "feature_type": "tree"}]
+    used: set[str] = set()
+    for tile, name in (("1", "a"), ("2", "c"), ("3", "a")):
+        pl = [inst.Placement(name, (0.0, 0.0, 0.0), 0.0, (1.0, 1.0, 1.0), 0)]
+        inst.instanced_glb(tmp_path / "t" / f"{tile}.glb", pl, rows, lib, library_uri="../lib/",
+                           texture_set=textures, embed=embed, used=used)  # fmt: skip
+    digest, credits = inst.write_used_library(lib, tmp_path / "lib", "1", textures, used)
+    files = {p.name for p in (tmp_path / "lib").iterdir()} - {"library.json"}
+    assert files == used and {f for f in used if f.endswith(".bin")} == {"a.bin", "c.bin"}
+    doc = json.loads((tmp_path / "lib" / "library.json").read_text())
+    assert set(doc["files"]) == used and set(doc["models"]) == {"a", "c"}
+    assert [c["file"] for c in credits] == ["leaf_broadleaf.png"]  # not the unused oak card
+    assert digest == inst.library_digest(tmp_path / "lib")
+    linked = [_external_files(p) for p in sorted((tmp_path / "t").glob("*.glb"))]
+    if embed:
+        assert linked == [None] * 3
+    else:
+        assert {f.name for ext in linked for f, _ in ext or ()} == used
+        assert all(f.is_file() for ext in linked for f, _ in ext or ())
 
 
 # -- phase 1 (ADR 0086) -----------------------------------------------------------------
@@ -1375,6 +1413,30 @@ def test_flower_parts_load_and_never_move_the_tree(tmp_path: Path) -> None:
     ys = f.parts[3].positions[:, 1]
     assert ys.min() == pytest.approx(-8 * k) and ys.max() == pytest.approx(70 * k)
     assert f.crown_radius_m == pytest.approx(plain.crown_radius_m)
+
+
+def test_textures_only_a_season_shows_are_copied_too(tmp_path: Path) -> None:
+    """ADR 0149 section 4: a blossom card is drawn only on the days a tree flowers, and
+    flowers only in their window; a seasonal tile links to both, so a product holds them."""
+    models = [inst.cabbage_tree(), inst.GENERATED_MODELS["manuka"]()]
+    write_model(tmp_path, "m")
+    models.append(inst.load_exported(tmp_path, "m", "broadleaf"))
+    lib = {m.name: inst.library_model(m) for m in models}
+    rows = [{"feature_id": "tree:t:0", "feature_type": "tree"}]
+    extra = {}
+    for name, kw, texture in (
+        ("m", {"blossom_cards": {"m": "jacaranda"}}, "leaf_jacaranda_blossom.png"),
+        ("manuka", {"flowers": {"manuka": "leptospermum"}}, "flower_manuka.png"),
+    ):
+        pl = [inst.Placement(name, (0.0, 0.0, 0.0), 0.0, (1.0, 1.0, 1.0), 0)]
+        sets: dict[bool, set[str]] = {False: set(), True: set()}
+        for seasonal, used in sets.items():
+            inst.instanced_glb(tmp_path / "t" / f"{name}{seasonal}.glb", pl, rows, lib,
+                               library_uri="../lib/", seasonal=seasonal, used=used, **kw)  # type: ignore[arg-type]  # fmt: skip
+        extra[name] = sets[True] - sets[False]
+        assert extra[name] == {texture}
+        inst.write_used_library(lib, tmp_path / name, "1", inst.texture_files(), sets[True])
+        assert (tmp_path / name / texture).is_file()
 
 
 def test_flower_needs_its_part_and_a_blossom_window(tmp_path: Path) -> None:
