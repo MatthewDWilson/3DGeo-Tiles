@@ -90,15 +90,24 @@ from three_dgeo_tiles.transport import crossings as crossings_mod
 from three_dgeo_tiles.transport import mapped as mapped_mod
 from three_dgeo_tiles.transport import parking as parking_mod
 from three_dgeo_tiles.transport.bridges import (
+    BESIDE,
     DECK,
+    FILLED,
     GROUND,
+    OPEN_ROOFS,
+    ROOFED,
+    TOUCH_M,
     TUNNEL,
+    DeckHeights,
+    DeckLine,
     DeckProfile,
     Part,
     RasterProbe,
-    deck_profile,
+    deck_lines,
     extend_decks,
     low_zone,
+    mapped_level,
+    open_roofs_on_decks,
     profile_sampler,
     skirt,
     split_parts,
@@ -527,7 +536,9 @@ class TransportStage:
     # mouths and give-way lines (issue #31); 9: bridge ends follow the DSM where the
     # DEM dips under the abutment (#18)
     # 10: licence_refs as source IDs (#62); give-way side per region
-    algorithm_version = "11"  # 11: every style roughness used, one primitive each (issue 5)
+    # 11: every style roughness used, one primitive each (issue 5)
+    # 12: a deck under an open roof takes the height of the deck beside it (ADR 0020)
+    algorithm_version = "12"
     writes_tileset = True  # tiles.version enters the fingerprint (ADR 0087)
     upstream: tuple[str, ...] = ("prepare", "features", "terrain")
     lock_roles: tuple[str, ...] = ()
@@ -540,6 +551,9 @@ class TransportStage:
         fingerprints."""
         road = style_of(ctx).section("road")
         extra: dict[str, Any] = {}
+        roof_cfg = ctx.config["buildings"].get("bridge_roof")
+        if roof_cfg:  # which open roofs stand on a bridge (ADR 0016), for the deck heights
+            extra["open_roofs"] = {k: roof_cfg[k] for k in ("min_share", "margin_m")}
         if road.get("detail"):
             extra["road_detail"] = DETAIL_VERSION
         if road.get("kerb"):  # ADR 0112
@@ -565,9 +579,9 @@ class TransportStage:
         cfg = style_config(ctx.config["transport"], style_of(ctx))
         prep, feats, terr = upstream["prepare"], upstream["features"], upstream["terrain"]
         grid, aoi = ctx.grid, ctx.aoi.nztm
-        gdf = apply_street_widths(
-            gpd.read_parquet(feats.dir / feats.outputs["transport"]["file"]), street_widths(terr)
-        )
+        mapped = gpd.read_parquet(feats.dir / feats.outputs["transport"]["file"])
+        roofs = self._open_roofs(ctx, feats, mapped, cfg)
+        gdf = apply_street_widths(mapped, street_widths(terr))
         rows: dict[str, dict[str, Any]] = {}
         skipped: dict[str, str] = {}
         tunnel_m: dict[str, float] = {}
@@ -586,6 +600,7 @@ class TransportStage:
             [r for r in recs if any(p.kind == DECK for p in split.get(r["feature_id"], []))],
             cfg,
             prep,
+            roofs,
         )
         for rec in recs:
             fid = rec["feature_id"]
@@ -617,11 +632,12 @@ class TransportStage:
                         "_deck": f"{fid}#{k}",
                         "_range": (p.start, p.end),
                         "_extended": p.extended_m,
+                        "_level": max(p.level, 1),
                     }
                 )
 
         bcfg = cfg["bridges"]
-        profiles = self._profiles(deck_rows, cfg, prep, rail_profiles)
+        profiles, under_roof = self._profiles(deck_rows, cfg, prep, rail_profiles, roofs)
         deck_surfaces = road_surfaces(deck_rows, cfg, halo, key=lambda r: r["_deck"])
         deck_info = {r["_deck"]: r for r in deck_rows}
         low = shapely.union_all(
@@ -911,6 +927,12 @@ class TransportStage:
             "fallback_decks": sorted(
                 k for b in bridges.values() for k in b["decks"] if profiles[k].source == "fallback"
             ),
+            "under_roof": {  # decks under an open roof, by where their height comes from
+                how: sorted(
+                    k for b in bridges.values() for k in b["decks"] if under_roof.get(k) == how
+                )
+                for how in (BESIDE, FILLED, ROOFED)
+            },
             "max_height_m": round(max((b["deck_height_max_m"] for b in bridges.values()),
                                       default=0.0), 2),
             "tunnel_parts_skipped_m": round(sum(tunnel_m.values()), 1),
@@ -1258,18 +1280,64 @@ class TransportStage:
         return nodsm, dem
 
     @staticmethod
+    def _open_roofs(
+        ctx: BuildContext, feats: StageResult, mapped: gpd.GeoDataFrame, cfg: Mapping[str, Any]
+    ) -> list[BaseGeometry]:
+        """Outlines of the open roofs on mapped bridges (``buildings.bridge_roof``): the
+        DSM shows them, not the deck below. Also with ``mode: keep``: the deck is as low."""
+        roof_cfg = ctx.config["buildings"].get("bridge_roof")
+        if not roof_cfg or "buildings" not in feats.outputs:
+            return []
+        lines = deck_lines(
+            mapped.to_dict("records"), cfg["width_by_class"], float(cfg["default_width_m"])
+        )
+        if not lines:
+            return []
+        b = gpd.read_parquet(
+            feats.dir / feats.outputs["buildings"]["file"],
+            columns=["feature_id", "class", "source_properties", "geometry"],
+        ).sort_values("feature_id")
+        b = b[b["class"].isin(OPEN_ROOFS)]
+        found = open_roofs_on_decks(
+            (
+                (str(f), str(c), mapped_level(p), g)
+                for f, c, p, g in zip(
+                    b["feature_id"], b["class"], b["source_properties"], b.geometry.values,
+                    strict=True,
+                )
+            ),
+            lines,
+            float(roof_cfg["min_share"]),
+            float(roof_cfg["margin_m"]),
+        )  # fmt: skip
+        return [g for f, g in zip(b["feature_id"], b.geometry.values, strict=True) if f in found]
+
+    @staticmethod
     def _deck_extender(
-        recs: list[dict[str, Any]], cfg: Mapping[str, Any], prep: StageResult
+        recs: list[dict[str, Any]],
+        cfg: Mapping[str, Any],
+        prep: StageResult,
+        roofs: Sequence[BaseGeometry] = (),
     ) -> Callable[[Mapping[str, Any], list[Part]], list[Part]]:
         """``(rec, parts) -> parts`` with deck ends moved to the abutments."""
         if not recs:
             return lambda rec, parts: parts
         dsm, dem = TransportStage._samplers([r["geometry"] for r in recs], prep)
         bcfg = cfg["bridges"]
+        heights = DeckHeights(
+            [
+                DeckLine(p.line, width_for(r, cfg), max(p.level, 1))
+                for r in (recs if roofs else [])
+                if r.get("subtype") != "rail"
+                for p in split_parts(r)
+                if p.kind == DECK
+            ],
+            roofs, dsm, dem, bcfg, TOUCH_M,
+        )  # fmt: skip
 
         def run(rec: Mapping[str, Any], parts: list[Part]) -> list[Part]:
             def ends(p: Part) -> tuple[float, float, float, float]:
-                pr = deck_profile(p.line, width_for(rec, cfg), dsm, dem, bcfg)
+                pr, _ = heights.profile(DeckLine(p.line, width_for(rec, cfg), max(p.level, 1)))
                 return float(pr.z[0]), float(pr.z[-1]), *pr.end_step_m
 
             return extend_decks(rec["geometry"], parts, ends, dem, bcfg, dsm=dsm)
@@ -1282,24 +1350,33 @@ class TransportStage:
         cfg: Mapping[str, Any],
         prep: StageResult,
         rail_profiles: Mapping[str, list[dict[str, Any]]] | None = None,
-    ) -> dict[str, DeckProfile]:
+        roofs: Sequence[BaseGeometry] = (),
+    ) -> tuple[dict[str, DeckProfile], dict[str, str]]:
         """Deck profile of every bridge part, from the prepared DSM and DEM; rail decks
-        follow their rail profile (ADR 0024)."""
+        follow their rail profile (ADR 0024). Second, how each of the others was found
+        (:class:`DeckHeights`)."""
         if not deck_rows:
-            return {}
+            return {}, {}
         rail_profiles = rail_profiles or {}
         dsm, dem = TransportStage._samplers([r["geometry"] for r in deck_rows], prep)
         bcfg = cfg["bridges"]
-        return {
-            r["_deck"]: (
-                deck_profile_from_rail(
+        lines = {
+            r["_deck"]: DeckLine(r["geometry"], width_for(r, cfg), r["_level"])
+            for r in deck_rows
+            if r["feature_id"] not in rail_profiles
+        }
+        heights = DeckHeights(list(lines.values()), roofs, dsm, dem, bcfg, TOUCH_M)
+        out: dict[str, DeckProfile] = {}
+        how: dict[str, str] = {}
+        for r in deck_rows:
+            k = r["_deck"]
+            if k in lines:
+                out[k], how[k] = heights.profile(lines[k])
+            else:
+                out[k] = deck_profile_from_rail(
                     r["geometry"], rail_profiles[r["feature_id"]], dem, float(bcfg["station_m"])
                 )
-                if r["feature_id"] in rail_profiles
-                else deck_profile(r["geometry"], width_for(r, cfg), dsm, dem, bcfg)
-            )
-            for r in deck_rows
-        }
+        return out, how
 
     @staticmethod
     def _rail_profiles(

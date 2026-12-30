@@ -1409,6 +1409,14 @@ The prepared point cloud has no bridge-deck class, so deck height comes from the
 5. **Grade limit:** the profile is replaced by its lower envelope with slope `max_grade` (0.08), min_j(z_j + grade·|s − s_j|). This removes what the DSM sees above the deck, such as an overpass or trees, and keeps real ramps. Stations more than 0.5 m above the envelope (`OCCLUDED_M`), except pinned ends, are treated as occluded. They are re-interpolated from the other stations, and the envelope is taken again. The share of clipped stations is recorded as `grade_clipped_share`.
 6. **No DSM:** a deck with no DSM sample at all is flat between its ground heights at the two ends, and recorded as `fallback`.
 
+**Decks under an open roof** (`DeckHeights`): where a shelter covers a footpath on a bridge, the DSM shows the roof, not the deck. The roofs are the open roofs on mapped bridges of section 5.7 (`open_roofs_on_decks`: class, mapped level and share over the deck; the settings are `buildings.bridge_roof`), widened by 0.5 m. A DSM sample under one is replaced:
+
+1. **A deck beside it:** by the height of the nearest deck at the same level that touches this one along at least half its length (within the two half widths plus 2 m) and has no roof over its centreline.
+2. **No such deck:** by nothing, so the stations are filled in from the others, as in step 3 above.
+3. **Nothing left to measure:** the profile stays as the DSM gives it.
+
+A deck that no roof reaches is measured as before. QA lists the decks by case (`bridges.under_roof`: `beside`, `filled`, `roofed`). Of 1,788 decks at 18 sites, 24 lie under such a roof and four move by more than 0.3 m, all at Auckland: the two footpaths of Grafton Bridge, by up to 3.1 m, and two pavements under bus shelters, by up to 4.4 m.
+
 **Moving ends to the abutment** (`extend_decks`): Overture's bridge range often stops a few metres before the bank.
 
 - **First test:** an end more than `end_pin_m` above the DEM moves outward along the segment in 1 m steps, up to `max_extend_m` (15 m), to the first point where the DEM is within `end_pin_m` of the deck-end height.
