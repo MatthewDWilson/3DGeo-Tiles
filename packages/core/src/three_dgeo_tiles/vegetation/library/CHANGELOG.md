@@ -24,6 +24,7 @@ The `trees` library's own versions (see `README.md`). Package versions are in th
 ### Changed
 - **crown_fern**: fronds 17 cm wide instead of 19, as Flora of New Zealand gives at most 17.5 cm.
 - **Four desert plants, after a check against open sources:** hedgehog_cactus 0.3 m tall (was 0.39), candelabra_euphorbia's crown 15% wider, ruschia 0.6 m (was 0.5), desert_bunchgrass 0.3 m with heads to 0.55 m (was 0.35 and 0.65).
+- **yucca_soaptree, sotol**: more and narrower leaves on each card (about 9 mm and 17 mm wide). The yucca's heads disappeared at about 150 m, because so little of each card was leaf.
 - **References** of the 13 desert plants: open sources instead of Wikipedia and pages without an open licence.
 
 ## [1.47.0]

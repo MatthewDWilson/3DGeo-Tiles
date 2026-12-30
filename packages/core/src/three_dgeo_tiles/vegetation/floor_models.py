@@ -262,7 +262,7 @@ def _sword_card() -> bytes:
     h, w = img.shape[:2]
     greens = ("#3f6e30", "#4a7b37", "#386429", "#55873f")
     spine = ((w * 0.5, h - 1.0), (w * 0.5, h * 0.5), (w * 0.5, 4.0))
-    pairs = 38
+    pairs = 32
     for k in range(pairs):
         s = k / (pairs - 1)
         t = 0.18 + 0.805 * s

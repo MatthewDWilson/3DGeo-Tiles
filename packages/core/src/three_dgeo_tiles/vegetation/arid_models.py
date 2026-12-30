@@ -49,6 +49,7 @@ from three_dgeo_tiles.vegetation.fern_models import _frond
 from three_dgeo_tiles.vegetation.grass_models import F, _cross, _horizontal, _rgb, _stroke, _unit
 from three_dgeo_tiles.vegetation.shrub_models import _finish, _funnel, _petal, _shade
 from three_dgeo_tiles.vegetation.wetland_models import Img
+from three_dgeo_tiles.vegetation.wetland_models import _finish as _fringed
 
 if TYPE_CHECKING:
     from three_dgeo_tiles.vegetation.instancing import Model
@@ -516,7 +517,11 @@ def _cushion_stems() -> bytes:
 def _blades(seed: int, size: tuple[int, int], blades: int, foot: float, width: float,
             colours: tuple[str, ...], edge: str) -> bytes:  # fmt: skip
     """Narrow stiff leaves side by side, fanning a little from the foot of the card to
-    points at uneven heights; ``edge``: the colour of the toothed or thready margin."""
+    points at uneven heights; ``edge``: the colour of the toothed or thready margin.
+
+    About half of the card is leaf, and the texels beside a leaf keep some alpha: with 37%
+    leaf and none, the whole head fell below the alpha cut-off at about 150 m, where a card
+    is a pixel or two wide, and only the yucca's stems were left."""
     w, h = size
     rng = np.random.default_rng([seed, 11])
     img = np.zeros((h, w, 4), dtype=np.uint8)
@@ -530,24 +535,24 @@ def _blades(seed: int, size: tuple[int, int], blades: int, foot: float, width: f
         line = ((x0, h - 1.0), (x1, h * 0.5), (x2, y2))
         _stroke(img, line, width * 1.35, 4.0, _rgb(edge), 0.6 * g, 1.0 * g)
         _stroke(img, line, width, 2.0, rgb, 0.62 * g, 1.08 * g)
-    return _cut(img)
+    return _fringed(img, 1.0, 1)
 
 
 @cache
 def _sotol_leaves() -> bytes:
     greens = ("#8fa085", "#9dac92", "#82957c")
-    return _blades(955, (256, 512), 9, 0.30, 17.0, greens, "#b9a878")
+    return _blades(955, (256, 512), 14, 0.34, 18.0, greens, "#b9a878")
 
 
 @cache
 def _yucca_leaves() -> bytes:
     greens = ("#8a9c70", "#99a97c", "#7b9068")
-    return neutral(_blades(956, (192, 512), 8, 0.35, 13.0, greens, "#d6d2b4"))
+    return neutral(_blades(956, (192, 512), 14, 0.45, 10.5, greens, "#d6d2b4"))
 
 
 @cache
 def _yucca_skirt() -> bytes:
-    return _blades(957, (192, 384), 8, 0.6, 14.0, ("#b09c78", "#9c8a6a", "#c2b08c"), "#8a795c")
+    return _blades(957, (192, 384), 10, 0.6, 14.0, ("#b09c78", "#9c8a6a", "#c2b08c"), "#8a795c")
 
 
 @cache
