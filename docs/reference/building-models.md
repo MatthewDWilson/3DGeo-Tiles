@@ -8,6 +8,7 @@ Models of well-known buildings that the project has made itself. [ADR 0156](../d
 |---|---|---:|---:|---:|---|
 | Sky Tower | Auckland | 0.32 m ([ADR 0156](../decisions/0156-models-of-single-buildings.md#the-pilot-the-sky-tower)) | 1.27 m | 11,192 | In copyright: opt-in, removed on request |
 | St Patrick's Cathedral | Auckland | 0.17 m | 0.90 m | 6,648 | Mostly out of copyright; one annex may not be: opt-in, removed on request |
+| St Matthew-in-the-City | Auckland | 0.14 m | 0.66 m | 8,916 | Out of copyright |
 
 "What we draw today" is the shape the current code makes from the same LiDAR. Every model has a record beside its code, in `packages/core/src/three_dgeo_tiles/buildings/models/`, with its position, sources, credits, accuracy and rights.
 
@@ -31,3 +32,24 @@ Distance from all 5,494 points of the 2024 Auckland LiDAR (CC BY 4.0) on the bui
 - **This isn't an independent test:** the model was shaped from the same points. Against the older 2016 to 2018 survey, a 1 m grid, the model and today's shape do about equally well on the roofs (median differences of 0.31 and 0.27 m).
 - **Read from photographs:** windows, doors, buttresses and colours. Twelve photographs by Bjankuloski06 on Wikimedia Commons, CC BY 4.0, each listed in the record.
 - **Plain:** the parts behind the transepts, which no open photograph shows.
+
+## St Matthew-in-the-City, Auckland
+
+![Left, a plain grey church with a flat-topped tower. Right, the model with four pinnacles on the tower, turrets, windows and slate roofs](../evidence/building-models/st-matthews-current-code.jpg)
+
+*From the north-west. Left: the shape that today's code makes, without colours. Right: the model. Drawn with a simple script, not in the viewer. Contains data sourced from Toitū Te Whenua Land Information New Zealand and partners, CC BY 4.0.*
+
+Distance from all 21,366 points of the 2024 Auckland LiDAR (CC BY 4.0) on the building, in metres, by height above the lowest ground beside it:
+
+| Part | Points | Model: median | 90% within | RMSE | Today: median | 90% within | RMSE |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Whole building | 21,366 | 0.05 | 0.16 | **0.14** | 0.04 | 0.46 | **0.66** |
+| Walls and porch, below 9 m | 650 | 0.13 | 0.39 | 0.25 | 0.23 | 0.45 | 0.32 |
+| Aisles and low roofs, 9 to 18 m | 7,850 | 0.06 | 0.21 | 0.16 | 0.04 | 0.34 | 0.22 |
+| Main roofs, 18 to 27 m | 10,955 | 0.04 | 0.11 | 0.11 | 0.04 | 0.18 | 0.49 |
+| Tower, above 27 m | 1,911 | 0.06 | 0.23 | 0.14 | 0.46 | 3.59 | 1.81 |
+
+- **The gain is in the tower,** with its pinnacles, and in the turrets and porch. The main roofs are already drawn well today.
+- **This isn't an independent test:** the model was shaped from the same points. Against the older 2016 to 2018 survey, a 1 m grid, both shapes have a median difference of 0.06 m on the roofs.
+- **Read from photographs:** windows, doors, buttresses and colours, from nine open photographs, each listed in the record.
+- **Least certain:** the south and east sides, which no open photograph shows from outside.

@@ -11,7 +11,11 @@ from three_dgeo_tiles.buildings.models import mesh
 
 OPEN = ("CC0-1.0", "CC-BY-4.0", "CC-BY-3.0", "CC-BY-2.0", "public domain")
 #: A changed shape must be a decision: update this with the model.
-DIGESTS = {"sky_tower": "dd53224ae8aba9a2", "st_patricks_auckland": "29d05a2c73f5728b"}
+DIGESTS = {
+    "sky_tower": "dd53224ae8aba9a2",
+    "st_matthews_auckland": "2d104bf534ae923e",
+    "st_patricks_auckland": "29d05a2c73f5728b",
+}
 
 
 def test_every_model_has_a_digest_here() -> None:
@@ -86,6 +90,18 @@ def test_st_patricks_matches_its_measurements() -> None:
     end = ridge[np.hypot(ridge[:, 0], ridge[:, 1]).argmax()]
     assert np.hypot(end[0], end[1]) == pytest.approx(43.85, abs=0.01)
     assert np.degrees(np.arctan2(end[1], end[0])) == pytest.approx(158 - 180, abs=0.5)
+
+
+def test_st_matthews_matches_its_measurements() -> None:
+    """The tower's four pinnacles stand evenly around the anchor and end 42.95 m up; the
+    nave's ridge is 24.5 m up."""
+    m = models.build("st_matthews_auckland")
+    v = np.concatenate([s.vertices for s in m.solids])
+    tips = v[v[:, 2] > 42.9]
+    assert np.hypot(*tips[:, :2].mean(axis=0)) == pytest.approx(0, abs=0.01)
+    assert np.hypot(tips[:, 0], tips[:, 1]) == pytest.approx(3.24 * 2**0.5, abs=0.08)
+    slate = np.concatenate([s.vertices for s in m.solids if s.material == "slate"])
+    assert slate[:, 2].max() == pytest.approx(24.5, abs=0.001)
 
 
 def test_a_prism_faces_outwards_either_way_round() -> None:

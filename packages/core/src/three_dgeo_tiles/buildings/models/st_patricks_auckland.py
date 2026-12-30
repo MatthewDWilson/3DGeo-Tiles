@@ -22,8 +22,8 @@ glass entrance on the south side, lamps, fences, signs and statues.
 from __future__ import annotations
 
 import itertools
-import math
 
+from three_dgeo_tiles.buildings.models.church import Church
 from three_dgeo_tiles.buildings.models.mesh import Model
 
 #: The tower's axis, which is the anchor, in the cathedral's own axes.
@@ -52,49 +52,8 @@ MATERIALS: dict[str, tuple[str, float]] = {
     "cross": ("#b09a50", 0.5),
 }
 
-Section = list[tuple[float, float]]
 
-
-def _lancet(half: float, sill: float, spring: float) -> Section:
-    """A pointed opening: two arcs that spring at ``spring`` and meet over the middle."""
-    right = [(half, sill), (half, spring)]
-    for deg in (20, 40):
-        a = math.radians(deg)
-        right.append((-half + 2 * half * math.cos(a), spring + 2 * half * math.sin(a)))
-    top = (0.0, spring + 2 * half * math.sin(math.radians(60)))
-    return [*right, top, *((-x, z) for x, z in reversed(right))]
-
-
-def _disc(radius: float, height: float) -> Section:
-    ring = [2 * math.pi * (k + 0.5) / 12 for k in range(12)]
-    return [(radius * math.cos(a), height + radius * math.sin(a)) for a in ring]
-
-
-class _Church:
-    """Adds the parts of a church to a model. ``axis`` is the way a roof runs, or the way
-    a wall faces; ``out`` is +1 or -1, the side of the wall that is outdoors."""
-
-    def __init__(self, model: Model) -> None:
-        self.m = model
-
-    def body(
-        self, axis: str, c: float, half: float, eave: float, ridge: float, lo: float, hi: float,
-        inset: float = 0.45, thick: float = 0.35,
-    ) -> None:  # fmt: skip
-        """The walls and gables under a pitched roof."""
-        w = half - inset
-        z = ridge - (ridge - eave) / half * w - thick
-        self.m.prism("wall", [(c - w, FOOT), (c + w, FOOT), (c + w, z), (c, ridge - thick),
-                              (c - w, z)], axis, lo + 0.15, hi - 0.15)  # fmt: skip
-
-    def roof(
-        self, axis: str, c: float, half: float, eave: float, ridge: float, lo: float, hi: float,
-        thick: float = 0.35,
-    ) -> None:  # fmt: skip
-        for s in (1, -1):
-            self.m.prism("slate", [(c, ridge - thick), (c + s * half, eave - thick),
-                                   (c + s * half, eave), (c, ridge)], axis, lo, hi)  # fmt: skip
-
+class _Cathedral(Church):
     def bands(self, axis: str, c: float, lo: float, hi: float) -> None:
         """The two rows of green slates on each side of the main roofs."""
         for s in (1, -1):
@@ -103,55 +62,6 @@ class _Church:
                 self.m.prism("slate_green", [(c + s * d0, z0 - 0.1), (c + s * d1, z1 - 0.1),
                                              (c + s * d1, z1 + 0.03), (c + s * d0, z0 + 0.03)],
                              axis, lo, hi)  # fmt: skip
-
-    def coping(
-        self, axis: str, c: float, half: float, eave: float, ridge: float, lo: float, hi: float,
-        up: float = 0.35,
-    ) -> None:  # fmt: skip
-        """The raised edge along the top of a gable wall."""
-        w, drop = half + 0.1, 0.1 * (ridge - eave) / half
-        for s in (1, -1):
-            self.m.prism("trim", [(c, ridge - 0.4), (c + s * w, eave - 0.4 - drop),
-                                  (c + s * w, eave + up - drop), (c, ridge + up)],
-                         axis, lo, hi)  # fmt: skip
-
-    def plate(
-        self, material: str, section: Section, axis: str, at: float, face: float, out: int,
-        depth: float,
-    ) -> None:  # fmt: skip
-        """A flat shape on a wall, standing ``depth`` in front of it."""
-        self.m.prism(material, [(at + u, z) for u, z in section], axis, face - 0.1 * out,
-                     face + depth * out)  # fmt: skip
-
-    def opening(
-        self, axis: str, at: float, face: float, out: int, half: float, sill: float,
-        spring: float, material: str = "glass", frame: float = 0.14, mullion: bool = False,
-    ) -> None:  # fmt: skip
-        """A pointed window or door in its frame."""
-        self.plate("trim", _lancet(half + frame, sill - frame, spring), axis, at, face, out, 0.07)
-        self.plate(material, _lancet(half, sill, spring), axis, at, face, out, 0.11)
-        if mullion:
-            top = spring + 1.2 * half
-            bar = [(-0.05, sill), (0.05, sill), (0.05, top), (-0.05, top)]
-            self.plate("trim", bar, axis, at, face, out, 0.15)
-
-    def round_window(
-        self, axis: str, at: float, z: float, face: float, out: int, radius: float,
-        material: str = "glass",
-    ) -> None:  # fmt: skip
-        self.plate("trim", _disc(radius + 0.13, z), axis, at, face, out, 0.07)
-        self.plate(material, _disc(radius, z), axis, at, face, out, 0.11)
-
-    def buttress(self, axis: str, at: float, face: float, out: int, top: float) -> None:
-        """A buttress in two steps, each with a sloping top."""
-        deep = 0.85
-        along = "y" if axis == "x" else "x"
-        lower = [(0.0, FOOT), (deep, FOOT), (deep, top * 0.42), (deep * 0.55, top * 0.55),
-                 (0.0, top * 0.62)]  # fmt: skip
-        upper = [(0.0, FOOT), (deep * 0.55, FOOT), (deep * 0.55, top * 0.8), (0.0, top)]
-        for part in (lower, upper):
-            section = [(face + out * (d if d else -0.1), z) for d, z in part]
-            self.m.prism("wall", section, along, at - 0.32, at + 0.32)
 
     def vent(self, x: float, side: int) -> None:
         """A small three-sided vent on the nave's roof."""
@@ -164,7 +74,7 @@ class _Church:
         self.m.add("trim", v, t if side < 0 else [(a, c, b) for a, b, c in t])
 
 
-def _transepts(k: _Church) -> None:
+def _transepts(k: _Cathedral) -> None:
     m, y0, y1 = k.m, -16.6, 17.5
     k.body("y", CROSS_X, HALF, EAVE, RIDGE, y0, y1)
     k.roof("y", CROSS_X, HALF, EAVE, RIDGE, y0 + 0.2, y1 - 0.2)
@@ -191,7 +101,7 @@ def _transepts(k: _Church) -> None:
         m.prism("slate", [(-22.0, 5.25), (-17.5, 8.25), (-17.5, 8.6), (-22.0, 5.6)], "y", lo, hi)
 
 
-def _nave(k: _Church) -> None:
+def _nave(k: _Cathedral) -> None:
     m = k.m
     k.body("x", NAVE_Y, HALF, EAVE, RIDGE, -21.9, 19.6)
     k.roof("x", NAVE_Y, HALF, EAVE, RIDGE, -21.9, 19.4)
@@ -233,7 +143,7 @@ def _nave(k: _Church) -> None:
     k.opening("x", -12.9, 3.3, 1, 0.6, 1.6, 4.4, mullion=True)
 
 
-def _tower(k: _Church) -> None:
+def _tower(k: _Cathedral) -> None:
     m, (x0, y0) = k.m, TOWER
     # wings on both sides of the tower, and the porch in front
     k.body("y", x0, 2.75, 8.6, 11.2, -4.0, 9.3, 0.2)
@@ -276,7 +186,7 @@ def _tower(k: _Church) -> None:
             "x", x0 - 0.05, x0 + 0.05)  # fmt: skip
 
 
-def _crossing(k: _Church) -> None:
+def _crossing(k: _Cathedral) -> None:
     """The small spire where the roofs meet."""
     m, c = k.m, (CROSS_X, NAVE_Y)
     m.tapered("lead", c, [(1.5, 15.4), (1.05, 17.6)])
@@ -293,7 +203,7 @@ def _crossing(k: _Church) -> None:
 def build() -> Model:
     """The cathedral on the map grid, with the spire's axis and the anchor height at 0."""
     m = Model("st_patricks_auckland")
-    k = _Church(m)
+    k = _Cathedral(m, FOOT)
     _nave(k)
     _transepts(k)
     _tower(k)
