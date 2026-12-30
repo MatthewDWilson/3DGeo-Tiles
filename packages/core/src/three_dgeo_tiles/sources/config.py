@@ -77,6 +77,8 @@ Role = Literal[
     "osm_boundaries",
     #: Natural Earth admin-1 boundaries (ADR 0144): --style auto without OSM data.
     "admin_boundaries",
+    #: RESOLVE Ecoregions 2017 (ADR 0151): the scopes of the species mixes.
+    "ecoregion",
 ]
 
 

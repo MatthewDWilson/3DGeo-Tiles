@@ -2,6 +2,17 @@
 
 All notable changes to 3DGeo-Tiles are recorded here. The format loosely follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions follow [Semantic Versioning](https://semver.org); see `VERSIONING.md` for the project's policy and why it starts at 0.1.0.
 
+## [0.271.0] — 2026-12-30
+
+### Added
+- **The ecoregion source, RESOLVE Ecoregions 2017 (ADR 0151 step 3, part 1 of 2; PR #366).** The species mixes that come next are keyed by ecoregion, then country, then biome.
+  - **Source:** `resolve.ecoregions_2017` (`config/sources/defaults.yml`), with a new role `ecoregion`: 846 ecoregions in 14 biomes, CC BY 4.0 (Dinerstein et al. 2017, *BioScience* 67(6), doi:10.1093/biosci/bix014). One 149 MB zip, fetched over `http_file` and cached. It is `required: false` and in no profile yet.
+  - **Credit:** the role is credited with the vegetation layer, and `licences.py` has the short credit "RESOLVE Ecoregions 2017 (Dinerstein et al.)".
+  - **The `landcover` stage**, when `vegetation.species_from_land` is on and the source is locked: it reads the ecoregions meeting the AOI by bounding box, clips them to the frame and merges each one's parts. It writes them to `landcover_ecoregions.geojson` and lists them in `landcover_qa.json`, each with its biome and share of the frame. Without the source, QA notes "mixes by country only". New module `landcover/ecoregion.py`.
+  - **[verify] done:** the URL, size, date, sha256, CRS and fields are recorded in `docs/STATUS.md` (M12), and ADR 0151's [verify] sentence is replaced.
+- **What re-runs:** the `landcover` stage's algorithm version goes from 1 to 2, so it re-runs once on each site's next build. With the switch off, as at every site today, that run reads and writes nothing. No stage has `landcover` upstream yet, so nothing downstream rebuilds, and product ids don't change. The only visible difference is the new `landcover` fingerprint in each product's `qa/stages.json`. Output format unchanged.
+- **Checks:** a Kaiapoi sample with the switch on passed QA. It found ecoregion 190 (Canterbury-Otago tussock grasslands, biome 8) at share 1.0, and its `ATTRIBUTION.md` credits RESOLVE. Bounding-box reads gave Tapajós 476 and 507 (biome 1) and Franz Josef 180 (biome 4) and 194 (biome 10).
+
 ## [0.270.6] — 2026-12-30
 
 ### Changed
