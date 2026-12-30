@@ -41,6 +41,7 @@ import shapely.affinity
 from shapely.geometry.base import BaseGeometry
 
 from three_dgeo_tiles import crs, detail, provenance, textures
+from three_dgeo_tiles.barriers import porches as barrier_porches
 from three_dgeo_tiles.buildings import archetypes as arch_mod
 from three_dgeo_tiles.buildings import balcony as balcony_mod
 from three_dgeo_tiles.buildings import colour, landmarks, looks_colour
@@ -210,9 +211,16 @@ def appearance(
         fallback = pick_colour(rng, b["roof_fallback_palette"])
         roof = hex_rgba(fallback)
         choices["roof_fallback_colour"] = fallback
+    doors: list[Mapping[str, Any]] = list(b["door"]["palette"]) if b.get("door") else []
     if style.pack_id is not None:  # ADR 0115: a look from the style's pack (opt-in)
         facade, roof = _pack_look(style, feature_id, b, group, context, archetype, roof_observed,
-                                  facade, roof, choices, tags)  # fmt: skip
+                                  facade, roof, choices, tags, doors)  # fmt: skip
+    if "door_colour" in choices:
+        # Against the wall as drawn, once, after any pack look: a door almost the colour
+        # of its wall takes another of the palette it came from (review on #327).
+        choices["door_colour"] = door_mod.colour_clear_of_wall(
+            choices["door_colour"], facade, doors
+        )
     return hex_rgba(facade), roof, choices  # type: ignore[return-value]
 
 
@@ -228,6 +236,7 @@ def _pack_look(
     roof: tuple[int, ...],
     choices: dict[str, Any],
     tags: Mapping[str, str] | None = None,
+    doors: list[Mapping[str, Any]] | None = None,
 ) -> tuple[str, tuple[int, ...]]:
     """The facade colour and roof colour with a look from the style's pack (ADR 0115),
     updating ``choices``; unchanged when the pack has no list for the building.
@@ -274,6 +283,8 @@ def _pack_look(
     if "door_colour" in choices and look.get("door"):
         door_rng = style.rng(f"{feature_id}/pack-door")
         choices["door_colour"] = pick_colour(door_rng, look["door"]["palette"])
+        if doors is not None:  # the palette the door came from, for the caller
+            doors[:] = look["door"]["palette"]
     if not roof_observed and not style.roof_palette_measured(b):
         fallback = pick_colour(
             style.rng(f"{feature_id}/pack-roof"), look["roof"]["fallback_palette"]
@@ -1538,6 +1549,10 @@ def _porch_parts(
         keep_clear=clear, cfg=cfg or walls_mod.DEFAULTS,
         door_height_m=height, door_width_m=width, door_s=door_s, door_ground_m=foot,
     )  # fmt: skip
+    if st.get("plan"):  # in the processing CRS, as every other recorded place
+        st["plan"] = [
+            [round(x + float(origin[0]), 3), round(y + float(origin[1]), 3)] for x, y in st["plan"]
+        ]
     stats.append({"feature_id": row["feature_id"], **st})
     if not len(tris):
         return None
@@ -2325,6 +2340,10 @@ class BuildingsStage:
         if bstyle.get("door") and bstyle.get("facade_texture"):
             # the door on its wall face with a plain surround (ADR 0143 amendment)
             extra["door"] = door_mod.DOOR_VERSION
+        elif bstyle.get("door"):
+            # Without a facade texture only the door's colour depends on the door code
+            # (held clear of the wall's, review on #327), so only that version counts.
+            extra["door_colour"] = door_mod.DOOR_COLOUR_VERSION
         if style.pack_auto:  # P2-57, ADR 0144: any pack may be chosen, so the whole library
             from three_dgeo_tiles.buildings import packs
 
@@ -2916,12 +2935,17 @@ class BuildingsStage:
                     for j in ptree.query(pgeoms[i], predicate="dwithin", distance=PORCH_REACH_M)
                     if int(j) != i
                 ]
-                if around:
-                    in_the_way = shapely.buffer(
-                        shapely.union_all(pgeoms[sorted(around)]), -BALCONY_OVERLAP_M
-                    )
-                    if not in_the_way.is_empty:
-                        records[i]["_porch_clear"] = in_the_way
+                in_the_way = (
+                    shapely.buffer(shapely.union_all(pgeoms[sorted(around)]), -BALCONY_OVERLAP_M)
+                    if around
+                    else shapely.Polygon()
+                )
+                # A porch keeps out of the carriageway too (review on #327).
+                roads = porch_mod.roads_in_reach(pgeoms[i], pieces, street_tree, PORCH_REACH_M)
+                if roads is not None:
+                    in_the_way = shapely.union(in_the_way, roads)
+                if not in_the_way.is_empty:
+                    records[i]["_porch_clear"] = in_the_way
         for tiles in (by_l1, by_l3):
             for cell in sorted(tiles):
                 uri = content_uri(cell)
@@ -3098,9 +3122,26 @@ class BuildingsStage:
             "hung_at_exit": sum(bool(r["roofer"].get("hung_at_exit")) for r in results.values()),
         }
         write_json(ws.path / "buildings_qa.json", qa)
+        # Where a porch stands, for the barriers stage (review on #327): written only
+        # when one is drawn, so that a product without porches keeps its barriers.
+        plans = sorted(
+            (
+                (str(e["feature_id"]), shapely.Polygon(e["plan"]))
+                for e in porch_qa or []
+                if e["triangles"] > 0 and e.get("plan")
+            ),
+            key=lambda r: r[0],
+        )
+        porches_out: dict[str, Any] = {}
+        if plans:
+            barrier_porches.write(plans, ws.path / barrier_porches.FILE)
+            porches_out = {
+                barrier_porches.OUTPUT: {"file": barrier_porches.FILE, "count": len(plans)}
+            }
         layer_box = Box.union(c.box for c in contents.values())
         log.info("buildings done", buildings=len(records), **qa["summary"])
         return {
+            **porches_out,
             "tileset": "tileset.json",
             "box": [list(layer_box.min), list(layer_box.max)],
             "root_error": doc["root"]["geometricError"],
