@@ -83,6 +83,7 @@ LAYER_SOURCES: dict[str, tuple[str, ...]] = {
         "lcz_grid",
         "forest_type_grid",
         "ecoregion",  # ADR 0151: the scopes of the species mixes (landcover stage)
+        "tree_points",  # ADR 0151, step 2: recorded species
     ),
     # Fences, hedges and walls (issue #31, ADR 0038): mapped OSM barriers, and rule
     # lines from land use, footprints and streets, with photo and nDSM evidence.
