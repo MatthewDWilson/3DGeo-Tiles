@@ -189,10 +189,20 @@ A mix's `low` list gives only the plants and their shares. Two things are set in
 - Kaiapoi with the evidence ground cover style and the switch off, built from this branch and from its base on main: the ground cover stage has the same fingerprint (the base build took the branch's cached layer). The bytes were not compared separately.
 - Unit tests cover the rules: the shares, the zones from a map, the AOI and the clearances, and the stage's fingerprint inputs with the switch off.
 
+### First build with the switch on (trial, Kaiapoi)
+
+- 19,327 low plants; none dropped by the site budget, 111 by the tile budget; validator 0 errors and 0 warnings.
+- Water margin (1.7 ha): raupō 9,813, of which 3,957 with spikes (40%), and kuawa 3,350.
+- Water edge (1.2 ha): wīwī 3,269, pūrei 918, oioi 788, harakeke 97, toetoe 52.
+- Wetland (0.19 ha): 670. Scrub (0.11 ha): 370.
+- Grassland: none, because the global map gives no native origin. Forest: none, because the mix has no low plant that fits. Bare: none, because no sea is mapped at this site.
+- The flora agent checked the plants in two rounds of pictures. An earlier trial without these rules put 39,766 tufts on paddocks and 8,576 unseen under trees.
+- Picture: `docs/evidence/street-realism/groundcover/land-map.jpg`.
+
 ### Not done yet
 
 - **No plants are placed by this route yet.** The mixes and the map reader come in a later part of ADR 0151; until then the route finds no mix and writes no layer.
-- A first trial build with the switch on (Kaiapoi, with the mixes and wetland models from their branches) led to the grassland and water-edge rules above. No picture for the owner yet.
+- The Kaiapoi numbers and the picture are from a trial build with the mixes and wetland models taken from their own branches, which are not on main yet. They are repeated on main before the merge.
 - Shrubs (kānuka, mānuka) are not tuft models: they come with the shrub placement of #310, by the same rule.
 - Hard ground that nothing maps (a yard or a quay beside water) can get a few edge plants.
 - One mix for a site: a site that spans two ecoregions takes its centre's.
