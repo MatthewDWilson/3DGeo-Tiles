@@ -45,7 +45,7 @@ from three_dgeo_tiles.vegetation.grass_models import (
     _stroke,
     _unit,
 )
-from three_dgeo_tiles.vegetation.wetland_models import FINE_HALO, GAIN, Img, _curve, _finish
+from three_dgeo_tiles.vegetation.wetland_models import GAIN, Img, _curve, _finish
 
 if TYPE_CHECKING:
     from three_dgeo_tiles.vegetation.instancing import Model
@@ -64,29 +64,37 @@ class FernForm:
     start_deg: tuple[float, float]
     end_deg: tuple[float, float]
     segments: int
+    #: How far a frond is tilted to one side, or it vanishes when seen edge-on.
+    roll_deg: tuple[float, float]
     seed: int
 
 
 FORMS: dict[str, FernForm] = {
-    "crown_fern": FernForm(0.6, 9, (0.19, 0.95), 0.03, (8, 26), (66, 110), 3, 940),
-    "bracken": FernForm(1.0, 6, (0.8, 1.35), 0.42, (0, 7), (58, 92), 3, 941),
+    "crown_fern": FernForm(0.6, 9, (0.19, 0.95), 0.03, (8, 26), (66, 110), 3, (8, 20), 940),
+    "bracken": FernForm(1.1, 6, (0.8, 1.35), 0.42, (0, 7), (58, 92), 3, (18, 32), 941),
 }
 
+
+#: How far around a leaflet the empty texels keep some alpha (``wetland_models._finish``):
+#: 3 closed the gaps between leaflets, 1 darkened the fronds at a distance.
+HALO = 2
 
 #: How far a frond's normals lean towards up.
 UP_LEAN = 0.75
 
 
-def _frond(b: Builder, mat: str, path: F, width: float, side: F) -> None:
+def _frond(b: Builder, mat: str, path: F, width: float, level: F,
+           roll: float) -> None:  # fmt: skip
     """A strip along ``path``, front and back, sharing its normals where the pieces meet.
-    v runs from 1 at the foot to 0 at the tip."""
+    v runs from 1 at the foot to 0 at the tip. ``level`` points across the frond; from the
+    first bend on it is tilted by ``roll``, and at the foot it stays level, on the ground."""
     n = len(path)
-    half = side * width / 2
     pos, face, uv = [], [], []
     for i in range(n):
+        side = level * math.cos(roll) + UP * math.sin(roll) if i else level
         along = _unit(path[min(i + 1, n - 1)] - path[max(i - 1, 0)])
         for way in (-1.0, 1.0):
-            pos.append(path[i] + half * way)
+            pos.append(path[i] + side * way * width / 2)
             face.append(_unit(_cross(side, along)))
             uv.append([(way + 1) / 2, max(TIP_INSET, 1.0 - i / (n - 1))])
     p, f = np.array(pos), np.array(face)
@@ -115,8 +123,9 @@ def fern(name: str) -> Model:
             a = a0 + (a1 - a0) * i / (f.segments - 1)
             step = (UP * math.cos(a) + out * math.sin(a)) * length * size / f.segments
             path.append(path[-1] + step)
-        side = _horizontal(az + math.pi / 2)
-        _frond(b, f"leaves_{name}", np.array(path), width * size, side)
+        roll = math.radians(rng.uniform(*f.roll_deg)) * (1 if k % 2 else -1)
+        _frond(b, f"leaves_{name}", np.array(path), width * size, _horizontal(az + math.pi / 2),
+               roll)  # fmt: skip
     return b.model(name, "generated (fern_models)")
 
 
@@ -152,7 +161,7 @@ def _crown_frond() -> bytes:
             rgb = _rgb(greens[int(rng.integers(0, 4))])
             _leaflet(img, x, y, way * ln, -ln * 0.3, 15.0 / mm, rgb, rng.uniform(0.9, 1.08))
     _stroke(img, spine, 6.5 / mm, 2.5 / mm, _rgb("#8d7a3e"), 0.75, 1.1)
-    return _finish(img, GAIN, FINE_HALO)
+    return _finish(img, GAIN, HALO)
 
 
 @cache
@@ -177,16 +186,16 @@ def _bracken_frond() -> bytes:
             branch = ((x, y), (x + way * ln * 0.5, y - ln * 0.16), (x + way * ln, y - ln * 0.42))
             n = max(4, int(ln / 17))
             for j in range(n):
-                u = 0.06 + 0.92 * j / (n - 1)
+                u = 0.02 + 0.96 * j / (n - 1)
                 bx, by = _curve(branch, u)
-                small = ln * 0.17 * (1.0 - u) ** 0.7 + 8
+                small = (ln * 0.17 * (1.0 - u) ** 0.7 + 8) * min(1.0, 0.45 + 2.5 * u)
                 rgb = _rgb(greens[int(rng.integers(0, 4))])
                 g = rng.uniform(0.88, 1.08)
                 _leaflet(img, bx, by, way * small * 0.45, -small, 11.0 / mm, rgb, g)
                 _leaflet(img, bx, by, way * small * 0.55, small * 0.8, 11.0 / mm, rgb, g)
             _stroke(img, branch, 4.0 / mm, 2.0 / mm, stem, 0.85, 1.05)
     _stroke(img, spine, 9.0 / mm, 3.0 / mm, stem, 0.7, 1.05)
-    return _finish(img, GAIN, FINE_HALO)
+    return _finish(img, GAIN, HALO)
 
 
 _CARDS: dict[str, Callable[[], bytes]] = {"crown_fern": _crown_frond, "bracken": _bracken_frond}

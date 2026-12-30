@@ -44,6 +44,19 @@ def test_the_catalogue_has_its_true_size(name: str) -> None:
     assert entry["size_m"]["radius"] == pytest.approx(radius, abs=0.011)
 
 
+@pytest.mark.parametrize("name", NAMES)
+def test_no_frond_is_flat_from_the_side(name: str) -> None:
+    """Every frond is tilted, so that one seen edge-on still shows. Its foot is level, on
+    the ground: a tilted foot went below it, and the whole plant was lifted."""
+    (part,) = fm.fern(name).parts
+    pairs = part.positions.astype(np.float64).reshape(-1, fm.FORMS[name].segments + 1, 2, 3)
+    across = pairs[:, :, 1] - pairs[:, :, 0]
+    tilt = np.abs(across[..., 1]) / np.sqrt((across**2).sum(axis=2))
+    assert tilt[:, 1:].min() > 0.13 and tilt[:, 0].max() < 1e-6
+    true = pairs[:, 0, :, 1] * fm.FORMS[name].height_m / inst.REF_HEIGHT_M
+    assert true.max() < 0.03
+
+
 def test_fronds_are_within_the_sources() -> None:
     """The ranges of the pages named in the module, in metres."""
     width, length = fm.FORMS["crown_fern"].frond_m
