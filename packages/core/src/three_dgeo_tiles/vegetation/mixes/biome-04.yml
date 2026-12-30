@@ -1,0 +1,49 @@
+# RESOLVE biome 4. Temperate broadleaf and mixed forests, by realm.
+scope: biome
+id: "04"
+name: Temperate Broadleaf & Mixed Forests
+author: m12
+date: "2026-12-30"
+status: reviewed
+rows:
+  - land: forest
+    realm: Palearctic
+    trees: {Fagus: 0.30, Quercus: 0.18, Carpinus: 0.10, Fraxinus: 0.08, Acer: 0.08, Tilia: 0.04, Betula: 0.05, Prunus: 0.02, Sorbus: 0.02, Picea: 0.07, Abies: 0.04, Pinus: 0.02}
+    evidence: estimate
+  - land: forest
+    realm: Palearctic
+    leaf_type: needleleaf
+    trees: {Picea: 0.45, Abies: 0.20, Pinus: 0.15, Larix: 0.05, Fagus: 0.10, Betula: 0.05}
+    evidence: estimate
+  - land: [scrub, grassland]
+    realm: Palearctic
+    trees: {Crataegus: 0.30, Prunus: 0.15, Corylus: 0.15, Quercus: 0.15, Betula: 0.10, Fraxinus: 0.05, Ilex: 0.05, Pinus: 0.05}
+    evidence: estimate
+  - land: wetland
+    realm: Palearctic
+    trees: {Alnus: 0.40, Salix: 0.35, Betula: 0.15, Fraxinus: 0.05, Pinus: 0.05}
+    evidence: estimate
+  - land: forest
+    realm: Nearctic
+    trees: {Acer: 0.25, Quercus: 0.20, Fagus: 0.08, Betula: 0.08, Carya: 0.06, Fraxinus: 0.06, Tilia: 0.04, Prunus: 0.04, Tsuga: 0.08, Pinus: 0.06, Thuja: 0.05}
+    evidence: estimate
+  - land: forest
+    realm: Nearctic
+    leaf_type: needleleaf
+    trees: {Pinus: 0.35, Tsuga: 0.25, Picea: 0.15, Abies: 0.05, Thuja: 0.05, Acer: 0.10, Betula: 0.05}
+    evidence: estimate
+  - land: [scrub, grassland, wetland]
+    realm: Nearctic
+    trees: {Acer: 0.25, Salix: 0.20, Betula: 0.15, Crataegus: 0.15, Quercus: 0.10, Juniperus: 0.10, Thuja: 0.05}
+    evidence: estimate
+  - land: forest
+    realm: Australasia
+    trees: {Nothofagus: 0.35, Weinmannia: 0.15, Metrosideros: 0.10, Beilschmiedia: 0.10, Eucalyptus: 0.10, Dacrydium: 0.10, Podocarpus: 0.05, Dacrycarpus: 0.05}
+    evidence: estimate
+  - land: [scrub, grassland, wetland]
+    realm: Australasia
+    trees: {Kunzea: 0.35, Leptospermum: 0.35, Eucalyptus: 0.10, Podocarpus: 0.10, Dacrycarpus: 0.10}
+    evidence: estimate
+  - land: [forest, scrub, grassland, wetland]
+    trees: {Quercus: 0.30, Acer: 0.20, Betula: 0.15, Fraxinus: 0.10, Salix: 0.05, Pinus: 0.15, Picea: 0.05}
+    evidence: estimate

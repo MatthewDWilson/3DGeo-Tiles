@@ -1,0 +1,20 @@
+# RESOLVE biome 13. Deserts and xeric shrublands.
+scope: biome
+id: "13"
+name: Deserts & Xeric Shrublands
+author: m12
+date: "2026-12-30"
+status: reviewed
+rows:
+  - land: [forest, scrub, grassland, wetland]
+    realm: Nearctic
+    trees: {Prosopis: 0.28, Parkinsonia: 0.18, Olneya: 0.08, Larrea: 0.14, Carnegiea: 0.10, Opuntia: 0.08, Juniperus: 0.05, Populus: 0.05, Salix: 0.04}
+    evidence: estimate
+  - land: [forest, scrub, grassland, wetland]
+    realm: Afrotropic
+    trees: {Vachellia: 0.40, Colophospermum: 0.20, Aloidendron: 0.15, Ziziphus: 0.15, Adansonia: 0.10}
+    evidence: estimate
+    shapes_missing: {conifer: "no conifers in these deserts"}
+  - land: [forest, scrub, grassland, wetland]
+    trees: {Vachellia: 0.35, Prosopis: 0.25, Ziziphus: 0.15, Phoenix: 0.10, Juniperus: 0.15}
+    evidence: estimate

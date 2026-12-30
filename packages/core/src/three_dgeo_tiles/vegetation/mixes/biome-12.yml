@@ -1,0 +1,19 @@
+# RESOLVE biome 12. Mediterranean forests, woodlands and scrub.
+scope: biome
+id: "12"
+name: Mediterranean Forests, Woodlands & Scrub
+author: m12
+date: "2026-12-30"
+status: reviewed
+rows:
+  - land: [forest, scrub, grassland, wetland]
+    realm: Palearctic
+    trees: {Quercus: 0.40, Olea: 0.15, Pinus: 0.20, Arbutus: 0.10, Ceratonia: 0.05, Cupressus: 0.05, Juniperus: 0.05}
+    evidence: estimate
+  - land: [forest, scrub, grassland, wetland]
+    realm: Australasia
+    trees: {Eucalyptus: 0.50, Corymbia: 0.15, Banksia: 0.15, Allocasuarina: 0.10, Callitris: 0.10}
+    evidence: estimate
+  - land: [forest, scrub, grassland, wetland]
+    trees: {Quercus: 0.40, Olea: 0.10, Arbutus: 0.10, Pinus: 0.25, Juniperus: 0.15}
+    evidence: estimate

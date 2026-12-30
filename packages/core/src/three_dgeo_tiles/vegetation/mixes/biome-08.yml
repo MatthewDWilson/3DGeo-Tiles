@@ -1,0 +1,16 @@
+# RESOLVE biome 8. Temperate grasslands, savannas and shrublands: trees mostly along
+# water and in shelter.
+scope: biome
+id: "08"
+name: Temperate Grasslands, Savannas & Shrublands
+author: m12
+date: "2026-12-30"
+status: reviewed
+rows:
+  - land: [forest, scrub, grassland, wetland]
+    realm: Australasia
+    trees: {Kunzea: 0.30, Leptospermum: 0.25, Podocarpus: 0.10, Salix: 0.15, Pinus: 0.10, Eucalyptus: 0.10}
+    evidence: estimate
+  - land: [forest, scrub, grassland, wetland]
+    trees: {Populus: 0.25, Salix: 0.25, Quercus: 0.15, Ulmus: 0.10, Celtis: 0.10, Juniperus: 0.15}
+    evidence: estimate

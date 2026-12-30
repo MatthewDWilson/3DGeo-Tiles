@@ -1,0 +1,33 @@
+# RESOLVE biome 1. Genus mixes for natural vegetation, by realm where the trees differ.
+# Estimates from the dominant families of each realm's lowland moist forest (ADR 0151 §3).
+scope: biome
+id: "01"
+name: Tropical & Subtropical Moist Broadleaf Forests
+author: m12
+date: "2026-12-30"
+status: reviewed
+rows:
+  - land: [forest, wetland]
+    realm: Neotropic
+    trees: {Bertholletia: 0.06, Ceiba: 0.06, Hevea: 0.08, Swietenia: 0.05, Cedrela: 0.08, Inga: 0.16, Cecropia: 0.10, Terminalia: 0.08, Handroanthus: 0.06, Carapa: 0.07, Ficus: 0.06, Euterpe: 0.06, Attalea: 0.04, Mauritia: 0.02, Podocarpus: 0.02}
+    evidence: estimate
+    shapes_missing: {}
+  - land: [scrub, grassland]
+    realm: Neotropic
+    trees: {Cecropia: 0.35, Inga: 0.25, Handroanthus: 0.10, Attalea: 0.15, Mauritia: 0.05, Podocarpus: 0.10}
+    evidence: estimate
+  - land: [forest, wetland]
+    realm: Afrotropic
+    trees: {Ficus: 0.20, Terminalia: 0.20, Albizia: 0.15, Ceiba: 0.10, Syzygium: 0.15, Elaeis: 0.10, Podocarpus: 0.10}
+    evidence: estimate
+  - land: [forest, wetland]
+    realm: Indomalayan
+    trees: {Anisoptera: 0.25, Ficus: 0.20, Syzygium: 0.20, Terminalia: 0.10, Artocarpus: 0.10, Podocarpus: 0.10, Areca: 0.05}
+    evidence: estimate
+  - land: [forest, wetland]
+    realm: Australasia
+    trees: {Syzygium: 0.25, Ficus: 0.20, Agathis: 0.10, Acmena: 0.15, Alstonia: 0.10, Araucaria: 0.10, Archontophoenix: 0.10}
+    evidence: estimate
+  - land: [forest, wetland, scrub, grassland]
+    trees: {Ficus: 0.30, Terminalia: 0.25, Syzygium: 0.25, Podocarpus: 0.10, Elaeis: 0.10}
+    evidence: estimate

@@ -1,0 +1,134 @@
+"""Species mixes by land and region (ADR 0151 §3)."""
+
+from __future__ import annotations
+
+from pathlib import Path
+
+import pytest
+
+from three_dgeo_tiles.vegetation import mixes
+from three_dgeo_tiles.vegetation import stage as vs
+
+
+def test_shipped_mixes_load_and_every_tree_name_resolves() -> None:
+    """Every file loads; every tree name resolves to an archetype in the taxa table;
+    each row has a candidate for the common shapes, or says why not."""
+    rows = mixes.all_rows()
+    assert rows
+    for name, rs in rows.items():
+        for r in rs:
+            ws = vs._weighted(r.trees)  # raises if a name does not resolve
+            shapes = {w.resolution.archetype for w in ws}
+            for shape in mixes.COMMON_SHAPES:
+                assert shape in shapes or shape in r.shapes_missing, (name, r.land, r.realm, shape)
+            assert r.evidence
+
+
+def _file(tmp: Path, name: str, text: str) -> Path:
+    p = tmp / name
+    p.write_text(text, encoding="utf-8")
+    return p
+
+
+HEAD = 'author: t\ndate: "2026-12-30"\nstatus: reviewed\n'
+
+
+def _table(tmp_path: Path) -> mixes.MixTable:
+    eco = _file(
+        tmp_path, "ecoregion-190.yml",
+        "scope: ecoregion\nid: 190\nname: E\n" + HEAD
+        + "rows:\n  - land: forest\n    trees: {Fagus: 1}\n    evidence: e\n",
+    )  # fmt: skip
+    country = _file(
+        tmp_path, "country-NZ.yml",
+        "scope: country\nid: NZ\nname: C\n" + HEAD
+        + "rows:\n  - land: [forest, scrub]\n    trees: {Kunzea: 1}\n    evidence: e\n"
+        + "  - land: forest\n    origin: planted\n    trees: {Pinus: 1}\n    evidence: e\n",
+    )  # fmt: skip
+    biome = _file(
+        tmp_path, "biome-04.yml",
+        "scope: biome\nid: '04'\nname: B\n" + HEAD
+        + "rows:\n  - land: [forest, wetland]\n    trees: {Quercus: 1}\n    evidence: e\n"
+        + "  - land: forest\n    realm: Palearctic\n    trees: {Fagus: 1}\n    evidence: e\n"
+        + "  - land: forest\n    realm: Palearctic\n    leaf_type: needleleaf\n"
+        + "    trees: {Picea: 1}\n    evidence: e\n",
+    )  # fmt: skip
+    mangrove = _file(
+        tmp_path, "biome-14.yml",
+        "scope: biome\nid: '14'\nname: M\n" + HEAD
+        + "rows:\n  - land: mangrove\n    trees: {Avicennia: 1}\n    evidence: e\n",
+    )  # fmt: skip
+    return mixes.MixTable([mixes.load_file(p) for p in (eco, country, biome, mangrove)])
+
+
+def test_lookup_order_ecoregion_country_biome(tmp_path: Path) -> None:
+    t = _table(tmp_path)
+    kw = {"origin": "unknown", "leaf_type": "unknown", "biome": 4}
+    pick = t.pick(land="forest", eco_id=190, country="NZ", **kw)
+    assert pick is not None and pick.scope == "ecoregion" and pick.trees == {"Fagus": 1}
+    pick = t.pick(land="scrub", eco_id=190, country="NZ", **kw)
+    assert pick is not None and pick.id == "country:NZ/scrub/native"
+    pick = t.pick(land="wetland", eco_id=190, country="NZ", **kw)
+    assert pick is not None and pick.id == "biome:04/wetland/native"
+    assert t.pick(land="grassland", eco_id=190, country="NZ", **kw) is None
+
+
+def test_origin_leaf_type_and_realm(tmp_path: Path) -> None:
+    """Unknown origin takes the native row, a planted cell its planted row; the most
+    specific biome row wins (realm, then leaf type)."""
+    t = _table(tmp_path)
+    planted = t.pick(
+        land="forest", origin="planted", leaf_type=None, eco_id=None, country="NZ", biome=4
+    )
+    assert planted is not None and planted.trees == {"Pinus": 1}
+    base = {"land": "forest", "origin": "unknown", "eco_id": None, "biome": 4}
+    any_realm = t.pick(leaf_type=None, realm="Nearctic", **base)  # type: ignore[arg-type]
+    assert any_realm is not None and any_realm.trees == {"Quercus": 1}
+    pal = t.pick(leaf_type="broadleaf", realm="Palearctic", **base)  # type: ignore[arg-type]
+    assert pal is not None and pal.trees == {"Fagus": 1}
+    needle = t.pick(leaf_type="needleleaf", realm="Palearctic", **base)  # type: ignore[arg-type]
+    assert needle is not None and needle.id == "biome:04/forest/native/needleleaf/Palearctic"
+
+
+def test_mangrove_cells_fall_to_the_mangrove_biome(tmp_path: Path) -> None:
+    t = _table(tmp_path)
+    pick = t.pick(
+        land="mangrove", origin="unknown", leaf_type=None, eco_id=190, country="NZ", biome=4
+    )
+    assert pick is not None and pick.id == "biome:14/mangrove/native"
+
+
+def test_bad_files_are_refused(tmp_path: Path) -> None:
+    with pytest.raises(mixes.MixError, match="name it"):
+        mixes.load_file(_file(tmp_path, "nz.yml", "scope: country\n"))
+    with pytest.raises(mixes.MixError, match="scope and id"):
+        mixes.load_file(
+            _file(
+                tmp_path,
+                "country-AU.yml",
+                "scope: country\nid: NZ\nname: C\n" + HEAD + "rows: []\n",
+            )
+        )
+    with pytest.raises(mixes.MixError, match="unknown land"):
+        mixes.load_file(
+            _file(
+                tmp_path,
+                "country-NZ.yml",
+                "scope: country\nid: NZ\nname: C\n"
+                + HEAD
+                + "rows:\n  - land: jungle\n    trees: {Fagus: 1}\n    evidence: e\n",
+            )
+        )
+
+
+def test_species_from_land_is_off_by_default_and_fingerprints_nothing() -> None:
+    """With the switch off the vegetation stage wants no side table and adds nothing
+    to its fingerprint (ADR 0151: byte-identical products)."""
+    from types import SimpleNamespace
+
+    off = SimpleNamespace(config={"vegetation": {}})
+    on = SimpleNamespace(config={"vegetation": {"species_from_land": True}})
+    stage = vs.VegetationStage()
+    assert stage.side_tables_wanted(off) is False  # type: ignore[arg-type]
+    assert stage.side_tables_wanted(on) is True  # type: ignore[arg-type]
+    assert stage.optional_upstream_outputs == {"landcover": "site"}

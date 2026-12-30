@@ -1,0 +1,25 @@
+# RESOLVE biome 7. Tropical and subtropical grasslands, savannas and shrublands.
+scope: biome
+id: "07"
+name: Tropical & Subtropical Grasslands, Savannas & Shrublands
+author: m12
+date: "2026-12-30"
+status: reviewed
+rows:
+  - land: [forest, scrub, grassland, wetland]
+    realm: Afrotropic
+    trees: {Colophospermum: 0.25, Vachellia: 0.25, Combretum: 0.15, Sclerocarya: 0.10, Terminalia: 0.10, Adansonia: 0.05, Kigelia: 0.05, Ziziphus: 0.05}
+    evidence: estimate
+    shapes_missing: {conifer: "no conifers in the savanna woodlands of this realm"}
+  - land: [forest, scrub, grassland, wetland]
+    realm: Australasia
+    trees: {Eucalyptus: 0.45, Corymbia: 0.30, Acacia: 0.15, Callitris: 0.05, Livistona: 0.05}
+    evidence: estimate
+  - land: [forest, scrub, grassland, wetland]
+    realm: Neotropic
+    trees: {Handroanthus: 0.25, Inga: 0.15, Terminalia: 0.15, Prosopis: 0.10, Mauritia: 0.15, Attalea: 0.10, Podocarpus: 0.10}
+    evidence: estimate
+  - land: [forest, scrub, grassland, wetland]
+    trees: {Vachellia: 0.35, Terminalia: 0.25, Combretum: 0.20, Ziziphus: 0.10, Phoenix: 0.10}
+    evidence: estimate
+    shapes_missing: {conifer: "savannas have almost no conifers"}
