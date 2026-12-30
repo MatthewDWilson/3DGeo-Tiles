@@ -2,7 +2,7 @@
 
 Which OpenStreetMap features 3DGeo-Tiles draws, and which it leaves out. This page is generated from [`osm-coverage.json`](osm-coverage.json) by `scripts/catalogue/osm_coverage.py`. Edit the JSON file, not this page.
 
-Checked on 2026-12-25 with version 0.140.0 (commit `5779276`), the default style and Overture release 2026-12-16.0.
+Checked on 2026-12-31 with version 0.276.0 (commit `6b45eac`), the default style and Overture release 2026-12-16.0.
 
 ## Summary
 
@@ -11,8 +11,8 @@ Checked on 2026-12-25 with version 0.140.0 (commit `5779276`), the default style
 | Drawn | Drawn by the default style. | 132 |
 | Shown from other data | Present in the model, but built from other data such as LiDAR or the terrain model, not from the mapped feature. | 11 |
 | Partly drawn | Drawn in part or in simplified form. | 37 |
-| Optional, off by default | Supported, but off in every supplied style. | 16 |
-| Received, not drawn | Received from Overture, but not drawn. | 154 |
+| Optional, off by default | Supported, but off in every supplied style. | 35 |
+| Received, not drawn | Received from Overture, but not drawn. | 135 |
 | Not received | Not found in the Overture data that the project reads. | 175 |
 | No physical form | No physical form of its own, such as a business, a label or a boundary. The building is drawn if one is mapped. | 164 |
 
@@ -32,8 +32,8 @@ Overture features whose bounding box meets the area, counted by the status of th
 | Water | 291 | 0 | 0 | 0 | 0 |
 | Land use | 3,570 | 0 | 0 | 0 | 20 |
 | Land cover, trees and landforms | 483 | 5,312 | 0 | 0 | 25 |
-| Infrastructure and street objects | 4,480 | 0 | 188 | 4,844 | 3,315 |
-| **All** | **41,868 (75%)** | **5,312 (9%)** | **317 (1%)** | **4,844 (9%)** | **3,577 (6%)** |
+| Infrastructure and street objects | 4,480 | 0 | 188 | 6,573 | 1,586 |
+| **All** | **41,868 (75%)** | **5,312 (9%)** | **317 (1%)** | **6,573 (12%)** | **1,848 (3%)** |
 
 ### Zurich
 
@@ -45,8 +45,8 @@ Overture features whose bounding box meets the area, counted by the status of th
 | Water | 42 | 0 | 0 | 0 | 0 |
 | Land use | 415 | 0 | 0 | 0 | 0 |
 | Land cover, trees and landforms | 31 | 2,720 | 0 | 0 | 51 |
-| Infrastructure and street objects | 1,743 | 0 | 317 | 4,113 | 4,736 |
-| **All** | **13,445 (50%)** | **2,720 (10%)** | **1,390 (5%)** | **4,113 (15%)** | **5,110 (19%)** |
+| Infrastructure and street objects | 1,743 | 0 | 317 | 6,011 | 2,838 |
+| **All** | **13,445 (50%)** | **2,720 (10%)** | **1,390 (5%)** | **6,011 (22%)** | **3,212 (12%)** |
 
 ## Tags by status
 
@@ -136,16 +136,23 @@ Supported, but off in every supplied style.
 
 | Key | Values | Notes |
 | --- | --- | --- |
-| `amenity` | bench, bicycle_parking, waste_basket | A model exists. It is placed only when the style has a furniture section, and no supplied style has one. |
+| `amenity` | bench, bicycle_parking, charging_station, drinking_water, post_box, recycling, vending_machine, waste_basket, waste_disposal | A model exists. It is placed only when the style has a furniture section, and no supplied style has one. |
+| `barrier` | block, cycle_barrier, gate, lift_gate | A model exists. It is placed across the way only when the style has a furniture.gates section, and no supplied style has one. |
 | `barrier` | bollard | A model exists. It is placed only when the style has a furniture section, and no supplied style has one. |
+| `emergency` | fire_hydrant | A model exists. It is placed only when the style has a furniture section, and no supplied style has one. |
 | `highway` | bus_stop | A model exists. It is placed only when the style has a furniture section, and no supplied style has one. |
 | `highway` | street_lamp | A model exists. It is placed only when the style has a furniture section, and no supplied style has one. The same section can also place lamps by rule along streets with no mapped lamp nearby. |
 | `highway` | give_way, stop | A model exists. The sign is placed only when the style has a furniture.signs section, and no supplied style has one. |
 | `highway` | traffic_signals | A model exists. The signal is placed only when the style has a furniture.signals section, and no supplied style has one. |
 | `highway` | crossing | Painted only when the style switches crossings on, and only where the marking type is mapped. |
+| `man_made` | charge_point, street_cabinet, water_tap | A model exists. It is placed only when the style has a furniture section, and no supplied style has one. |
+| `man_made` | cairn | Overture gives a cairn the class information, so a style with a furniture section that names that class places its information board here. |
+| `man_made` | water_well | Overture gives a well the class drinking_water, so a style with a furniture section that names that class places its drinking fountain here. |
 | `power` | pole | A model exists. It is placed only when the style has a furniture section, and no supplied style has one. |
+| `power` | line, minor_line | Wires are drawn between mapped poles that the furniture layer has placed, only when the style has a furniture.wires section, and no supplied style has one. Pylons are not drawn. |
 | `public_transport` | platform | A model exists. It is placed only when the style has a furniture section, and no supplied style has one. |
 | `railway` | crossing, tram_crossing, tram_level_crossing | Painted only when the style switches crossings on, and only where the marking type is mapped. |
+| `tourism` | information | A model exists. It is placed only when the style has a furniture section, and no supplied style has one. |
 | `traffic_calming` | table | Painted only when the style switches crossings on, and only where the marking type is mapped. |
 
 ### Received, not drawn
@@ -156,29 +163,29 @@ Received from Overture, but not drawn.
 | --- | --- | --- |
 | `aerialway` | cable_car, chair_lift, drag_lift, gondola, goods, j-bar\*, magic_carpet, mixed_lift, platter, pylon, rope_tow, station, t-bar, zip_line |  |
 | `aeroway` | aerodrome, apron, gate, helipad, runway, taxiway, terminal\* |  |
-| `amenity` | atm, bicycle_rental, bus_station, charging_station, drinking_water, ferry_terminal, fountain, motorcycle_parking, parking_entrance, post_box, recycling, toilets, vending_machine, waste_disposal |  |
-| `barrier` | block, border_control, bump_gate, bus_trap, cable_barrier, cattle_grid, chain, cycle_barrier, ditch, entrance, full-height_turnstile, gate, hampshire_gate, handrail, height_restrictor, jersey_barrier, kerb, kissing_gate, lift_gate, log, motorcycle_barrier, planter, rope, sally_port, spikes, stile, swing_gate, toll_booth, turnstile, wicket_gate, yes |  |
+| `amenity` | atm, bicycle_rental, bus_station, ferry_terminal, fountain, motorcycle_parking, parking_entrance, toilets |  |
+| `barrier` | border_control, bump_gate, bus_trap, cable_barrier, cattle_grid, chain, ditch, entrance, full-height_turnstile, hampshire_gate, handrail, height_restrictor, jersey_barrier, kerb, kissing_gate, log, motorcycle_barrier, planter, rope, sally_port, spikes, stile, swing_gate, toll_booth, turnstile, wicket_gate, yes |  |
 | `building:part` | any | Overture supplies building parts, but the project does not read them. The whole footprint is still drawn. |
-| `emergency` | fire_hydrant, siren, water_tank |  |
+| `emergency` | siren, water_tank |  |
 | `highway` | milestone, motorway_junction |  |
 | `highway` | construction | Left out: Overture flags it as under construction (ADR 0152). A road built at one end keeps its built part. |
 | `landuse` | aquaculture, military, religious, winter_sports | No ground material is assigned, so the area looks like its surroundings. |
 | `leisure` | bird_hide |  |
 | `leisure` | nature_reserve, water_park | No ground material is assigned, so the area looks like its surroundings. |
-| `man_made` | antenna, breakwater, cairn, charge_point, cutline, gasometer, goods_conveyor, manhole, mast, obelisk, pier, pipeline, quay, reservoir_covered, silo, storage_tank, street_cabinet, tower, utility_pole, water_tap, water_tower, water_well |  |
+| `man_made` | antenna, breakwater, cutline, gasometer, goods_conveyor, manhole, mast, obelisk, pier, pipeline, quay, reservoir_covered, silo, storage_tank, tower, utility_pole, water_tower |  |
 | `manhole` | drain, gas, power, sewer, telecom, water |  |
 | `military` | checkpoint |  |
 | `military` | airfield, barracks, base, bunker, danger_area, obstacle_course\*, range, training_area, trench | No ground material is assigned, so the area looks like its surroundings. |
 | `natural` | glacier, reef | No ground material is assigned, so the area looks like its surroundings. |
 | `natural` | cave_entrance, shrub | Only a point in OpenStreetMap, and points are not read from this layer. |
 | `piste:type` | any | Ski runs reach the project as land-use areas and have no ground material. |
-| `power` | cable, catenary_mast, generator, line, minor_line, plant, portal, substation, switch, terminal, tower, transformer |  |
+| `power` | cable, catenary_mast, generator, plant, portal, substation, switch, terminal, tower, transformer |  |
 | `public_transport` | station, stop_position |  |
 | `railway` | halt, platform, station, stop, tram_stop |  |
 | `railway` | abandoned | Left out: Overture flags it as abandoned, and the track is usually gone (ADR 0152). |
 | `railway` | construction | Left out: Overture flags it as under construction (ADR 0152). |
 | `roller_coaster` | track |  |
-| `tourism` | artwork, information, viewpoint |  |
+| `tourism` | artwork, viewpoint |  |
 | `tourism` | camp_site, theme_park, zoo | No ground material is assigned, so the area looks like its surroundings. |
 | `waterway` | dam, milestone\*, weir |  |
 

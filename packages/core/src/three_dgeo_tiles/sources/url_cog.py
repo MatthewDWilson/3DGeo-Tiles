@@ -26,6 +26,36 @@ from three_dgeo_tiles.sources.zenodo_cog import bbox_key, extract_window
 HEADERS = ("content-length", "etag", "last-modified")
 
 
+def check_file(url: str, expect: Any, source_id: str) -> None:
+    """Stop unless the remote file's data type, nodata value and scale tag are the ones
+    the descriptor records (``params.expect``; ADR 0153 §1). GEDTM30's 30 m file is tagged
+    with a scale of 0.1 although its values are metres; the extract keeps the raw values,
+    and this check makes sure a new version of the file is looked at before it is used."""
+    import math
+
+    import rasterio
+
+    from three_dgeo_tiles.sources.http import USER_AGENT
+
+    env = {"GDAL_HTTP_USERAGENT": USER_AGENT, "GDAL_DISABLE_READDIR_ON_OPEN": "EMPTY_DIR"}
+    path = "/vsicurl/" + url if url.startswith(("http://", "https://")) else url
+    with rasterio.Env(**env), rasterio.open(path) as src:
+        got = {"dtype": src.dtypes[0], "nodata": src.nodata, "scale": src.scales[0]}
+    want = {k: expect[k] for k in ("dtype", "nodata", "scale") if k in expect}
+    for k, v in want.items():
+        g = got[k]
+        same = (
+            g == v
+            if isinstance(v, str) or v is None or g is None
+            else math.isclose(float(g), float(v), rel_tol=1e-9)
+        )
+        if not same:
+            raise CoverageError(
+                f"{source_id}: the file's {k} is {g!r}, not the {v!r} recorded for it; "
+                "look at the new version before using it (ADR 0153)"
+            )
+
+
 class UrlCog:
     def resolve(self, desc: SourceDescriptor, ctx: Context) -> LockEntry:
         url = str(desc.params["url"])
@@ -62,6 +92,8 @@ class UrlCog:
                 out.append(a)
                 continue
             if not (dest.is_file() and a.sha256 and sha256_file(dest) == a.sha256):
+                if desc.params.get("expect"):
+                    check_file(a.url, desc.params["expect"], desc.id)
                 ctx.downloads.append(a.url)
                 extract_window(a.url, bounds, dest)
             sha = sha256_file(dest)

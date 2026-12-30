@@ -97,8 +97,13 @@ def height_mosaic(
                 "shift_at_aoi_centre_m": round(shift, 3),
             }  # fmt: skip
         path = dest if len(entries) == 1 else dest.with_name(f"{dest.stem}_{k}.tif")
+        step = global_height_step(entry, ctx) if src_srs is not None else 0.0
+        if step:
+            info["converted"][entry.source_id]["ellipsoid_step_m"] = step
         with atomic_output(path) as tmp:
-            warp_elevation(data_sources(entry, ctx.cache_root), tmp, bounds, res, src_srs)
+            warp_elevation(
+                data_sources(entry, ctx.cache_root), tmp, bounds, res, src_srs, add_m=step
+            )
         paths.append(path)
     if len(entries) == 1:
         return info
@@ -356,3 +361,22 @@ class PrepareStage:
             "reclassified": hist["reclassified"],
         }
         return out
+
+
+#: Heights on a global geoid (EGM2008, EGM96), whose ellipsoid is the global one.
+GLOBAL_VERTICAL = frozenset({"EPSG:3855", "EPSG:5773"})
+
+
+def global_height_step(entry: Any, ctx: BuildContext) -> float:
+    """What PROJ leaves out when it converts a global-geoid height into a NAD83 region's
+    (ADR 0153 §4): it treats NAD83 and WGS 84 as one ellipsoid, so the result is too low
+    by the NAD83 step. The step at the AOI's centre (it changes by millimetres across a
+    site); 0 for other sources and regions."""
+    if entry.vertical_crs not in GLOBAL_VERTICAL:
+        return 0.0
+    import pyproj
+
+    c = ctx.aoi.nztm.centroid
+    to_ll = pyproj.Transformer.from_crs(crs.horizontal_crs(), "EPSG:4326", always_xy=True)
+    lon, lat = to_ll.transform(c.x, c.y, errcheck=True)
+    return round(float(crs.ellipsoid_step([lon], [lat])[0]), 4)
