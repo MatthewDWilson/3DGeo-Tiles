@@ -87,7 +87,7 @@ Each agent keeps its own section: what it is doing, what is parked, and what com
 
 ### Documentation (`docs`)
 - **Leads:** V9.
-- **Next:** the Zenodo texts for the software and the example products are drafted, and are filled in after V6. The contributor guide gets a section on land cover mappings when builds can use national ones (ADR 0151, steps 5 and 7).
+- **Next:** the Zenodo texts for the software and the example products are drafted, and are filled in after V6. The guide to land cover mappings and species mixes is in `EXTENDING.md`; it is updated when builds can use national sources (ADR 0151, steps 5 and 7).
 
 ## Milestones
 

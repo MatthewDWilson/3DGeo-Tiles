@@ -9,7 +9,7 @@ AOI + source profile ──acquire──▶ source lock + cached files
                                         │
              style + settings ──────────┤
                                         ▼
-                                 build: 13 stages ──▶ QA ──▶ product, latest.json
+                                 build: 14 stages ──▶ QA ──▶ product, latest.json
 ```
 
 Four ideas explain most of the code:
@@ -58,8 +58,9 @@ They run in this order, in one process. Work inside a stage is shared among `run
 | `transport` | Roads, rail and bridges | prepare, features, terrain |
 | `water` | Water surfaces and dry beds | prepare, features, terrain |
 | `context` | Labels for neighbourhoods and land. Not a layer | prepare, features, terrain, transport, water |
+| `landcover` | A map of the land, for choosing plants, if the settings ask. Not a layer | prepare, and the lock |
 | `buildings` | Buildings | prepare, features, terrain, context |
-| `vegetation` | Trees and canopy | All of the above |
+| `vegetation` | Trees and canopy | All of the above; `landcover` only when it is on |
 | `barriers` | Fences, hedges and walls | prepare, features, terrain |
 | `furniture` | Street furniture, if the style asks | prepare, features, terrain, and parking bays from transport |
 | `groundcover` | Grass tufts, if the style asks | prepare, features, terrain |
