@@ -145,3 +145,70 @@ def test_landcover_is_upstream_of_no_stage_yet() -> None:
             *s.upstream, *getattr(s, "optional_upstream", ()),
             *getattr(s, "optional_upstream_outputs", {}),
         )  # fmt: skip
+
+
+def _resolve_zip(tmp_path: Path) -> Path:
+    """A RESOLVE-shaped shapefile in a zip: two ecoregions side by side, one in two parts."""
+    import zipfile
+
+    import geopandas as gpd
+    import shapely
+
+    t = gpd.GeoDataFrame(
+        {
+            "ECO_ID": [190, 180, 180],
+            "ECO_NAME": ["Grassland A", "Forest B", "Forest B"],
+            "BIOME_NUM": [8.0, 4.0, 4.0],
+            "BIOME_NAME": ["Temperate Grasslands", "Temperate Broadleaf", "Temperate Broadleaf"],
+            "REALM": ["Australasia"] * 3,
+            "LICENSE": ["CC-BY 4.0"] * 3,
+        },
+        geometry=[
+            shapely.box(172.0, -44.0, 172.5, -43.0),
+            shapely.box(172.5, -44.0, 173.0, -43.5),
+            shapely.box(172.5, -43.5, 173.0, -43.0),
+        ],
+        crs=4326,
+    )
+    d = tmp_path / "shp"
+    d.mkdir()
+    t.to_file(d / "Ecoregions2017.shp")
+    z = tmp_path / "Ecoregions2017.zip"
+    with zipfile.ZipFile(z, "w") as zf:
+        for f in sorted(d.iterdir()):
+            zf.write(f, f.name)
+    return z
+
+
+def test_ecoregions_are_clipped_merged_and_shared(tmp_path: Path) -> None:
+    """ADR 0151 §3: the ecoregions meeting the frame, one piece each (parts merged),
+    sorted by id, with their biome and share of the frame."""
+    import shapely
+
+    from three_dgeo_tiles.landcover import ecoregion
+
+    z = _resolve_zip(tmp_path)
+    frame = shapely.box(172.25, -43.75, 172.75, -43.25)  # half in each
+    ps = ecoregion.pieces(z, (172.2, -43.8, 172.8, -43.2), frame, 4326)
+    assert [p.eco_id for p in ps] == [180, 190]
+    assert ps[0].biome == 4 and ps[1].biome_name == "Temperate Grasslands"
+    shares = ecoregion.shares(ps, frame)
+    assert [s["share"] for s in shares] == [0.5, 0.5]
+    doc = ecoregion.to_geojson(ps)
+    assert [f["properties"]["eco_id"] for f in doc["features"]] == [180, 190]
+    assert doc["features"][0]["geometry"]["type"] == "Polygon"  # the two parts merged
+    away = ecoregion.pieces(z, (10.0, 10.0, 10.1, 10.1), shapely.box(10, 10, 10.1, 10.1), 4326)
+    assert away == []
+
+
+def test_ecoregion_role_is_credited_with_the_vegetation() -> None:
+    """The ecoregion source is credited (ADR 0151 §6) and has a short credit."""
+    from typing import get_args
+
+    from three_dgeo_tiles import licences
+    from three_dgeo_tiles.sources.config import Role
+    from three_dgeo_tiles.tiles.stage import LAYER_SOURCES
+
+    assert "ecoregion" in get_args(Role) and "ecoregion" in LAYER_SOURCES["vegetation"]
+    assert "ecoregion" in LandcoverStage.lock_roles
+    assert licences.SHORT_CREDITS["resolve"].startswith("RESOLVE")

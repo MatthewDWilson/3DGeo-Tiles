@@ -53,7 +53,9 @@ Each agent keeps its own section: what it is doing, what is parked, and what com
 
 ### M12, the EDDIE plugin and the tree library (`m12`)
 - **Leads:** V3s, V7.
-- **Under way:** #331, the design for species from land cover (ADR 0151), and #334, the land cover stage.
+- **Done:** #331, the design for species from land cover (ADR 0151); #334, the land cover stage (0.261.0); #344, model versions and credits (0.263.1); #355, texture credits with source titles (0.267.0, library 1.44.0).
+- **Under way:** ADR 0151 step 3, in two PRs: first the RESOLVE ecoregion source, then the mixes and the vegetation stage.
+- **Verified (2026-12-30), RESOLVE Ecoregions 2017:** `https://storage.googleapis.com/teow2016/Ecoregions2017.zip`, 149,248,653 bytes, last modified 2019-05-07, sha256 `be36d6209e443038d02e309f0447c6e7f2a62f5fe60c605ffe90d064952f2a60`. One shapefile in EPSG:4326 with fields `ECO_ID`, `ECO_NAME`, `BIOME_NUM`, `BIOME_NAME`, `REALM` and `LICENSE` ("CC-BY 4.0"; the Earth Engine catalogue and ecoregions.appspot.com agree). Cite Dinerstein et al. 2017, *BioScience* 67(6): 534–545, doi:10.1093/biosci/bix014. A bounding-box read takes 1 to 3 s a site. Kaiapoi: Canterbury-Otago tussock grasslands (190, biome 8); Tapajós: Madeira-Tapajós (476) and Tapajós-Xingu (507) moist forests, biome 1; Franz Josef: Westland temperate forests (180, biome 4) and South Island montane grasslands (194, biome 10).
 - **Later:** more testing and development of the EDDIE plugin, after the v1.0 work.
 
 ### Workstream H, street-level realism (`procgen`)
