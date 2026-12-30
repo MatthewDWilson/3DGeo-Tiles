@@ -101,12 +101,12 @@ def _raster(path: Path, z: np.ndarray) -> str:
     return str(path)
 
 
-@pytest.mark.parametrize("first", ["tower", "empty", "none"])
+@pytest.mark.parametrize("first", ["tower", "footprint", "empty", "none"])
 def test_check_decks_makes_the_roof_again(
     first: str, tmp_path: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:
     """The deck is measured on the DSM; only the building below it is made again, also when
-    roofer gave it an empty model or none (Grafton Bridge)."""
+    roofer gave it no model: only the flat footprint (Grafton Bridge), or nothing."""
     surface = np.zeros((60, 200))
     surface[30:40, :] = 40.0  # the deck, y from 0 to 10
     job = {
@@ -122,15 +122,21 @@ def test_check_decks_makes_the_roof_again(
     line = shapely.LineString([(X + 5, Y + 5), (X + 195, Y + 5)])
     job["decks"] = [(shapely.to_wkb(line, hex=True), 10.0)]
 
+    made = {"rf_success": True, "rf_extrusion_mode": "standard"}
+
     def model(fid: str, g: Any, top: float) -> Feature:
         xy = np.asarray(g.exterior.coords)[:4]
         return Feature(
-            fid, {}, np.column_stack([np.tile(xy, (2, 1)), np.repeat([0.0, top], 4)]), {}
+            fid, dict(made), np.column_stack([np.tile(xy, (2, 1)), np.repeat([0.0, top], 4)]), {}
         )
 
     features = {"under": model("under", under, 42.0), "away": model("away", away, 12.0)}
     class6 = {"under": _points([(300, 9, 11), (200, 39.8, 42)]), "away": _points([(300, 9, 11)])}
-    if first == "empty":
+    if first == "footprint":
+        flat = features["under"].vertices[:4]
+        skipped = {"rf_success": True, "rf_extrusion_mode": "skip"}
+        features["under"] = Feature("under", skipped, flat, {})
+    elif first == "empty":
         features["under"] = Feature("under", {}, np.zeros((0, 3)), {})
     elif first == "none":
         del features["under"]

@@ -906,6 +906,14 @@ def roofer_again(
     path.unlink()
 
 
+def _has_model(feat: Feature) -> bool:
+    """Whether roofer made a building model; when it skips one, the feature is only the
+    flat footprint at the ground."""
+    a = feat.attributes
+    standard = bool(a.get("rf_success")) and a.get("rf_extrusion_mode") == "standard"
+    return standard and len(feat.vertices) > 0
+
+
 def check_decks(
     job: Mapping[str, Any],
     batch_dir: Path,
@@ -936,7 +944,7 @@ def check_decks(
         at = [d for d in all_decks if shapely.dwithin(d.line, polys[fid], d.reach_m)]
         # Without a model the building is a block, whose height comes from these points.
         feat = features.get(fid)
-        top = float((feat.vertices if feat and len(feat.vertices) else pts)[:, 2].max())
+        top = float((feat.vertices if feat and _has_model(feat) else pts)[:, 2].max())
         limit = decks.deck_limit(pts, dem(pts[:, 0], pts[:, 1]), top, at, cfg)
         if limit is not None:
             limits[fid] = limit
