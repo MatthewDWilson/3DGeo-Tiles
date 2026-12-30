@@ -16634,7 +16634,8 @@
    ],
    "references": [
     "docs/decisions/0132-grass-tufts.md",
-    "https://en.wikipedia.org/wiki/Ferocactus_wislizeni"
+    "https://archive.org/details/cactaceaedescri03brit",
+    "https://archive.org/details/floweringplantsf423kear"
    ],
    "added_in": "1.47.0",
    "status": "own",
@@ -16668,13 +16669,12 @@
    ],
    "references": [
     "docs/decisions/0132-grass-tufts.md",
-    "https://en.wikipedia.org/wiki/Echinocereus_engelmannii",
-    "https://en.wikipedia.org/wiki/Copiapoa_cinerea"
+    "https://archive.org/details/cactaceaedescri03brit"
    ],
    "added_in": "1.47.0",
    "status": "own",
    "seed": 951,
-   "height_m": 0.39,
+   "height_m": 0.3,
    "version": "1.0.0"
   },
   "cushion_euphorbia": {
@@ -16702,7 +16702,7 @@
    ],
    "references": [
     "docs/decisions/0132-grass-tufts.md",
-    "https://en.wikipedia.org/wiki/Euphorbia_resinifera"
+    "https://archive.org/details/sukkulenteeupho00berggoog"
    ],
    "added_in": "1.47.0",
    "status": "own",
@@ -16735,7 +16735,7 @@
    ],
    "references": [
     "docs/decisions/0132-grass-tufts.md",
-    "https://en.wikipedia.org/wiki/Dasylirion_wheeleri"
+    "https://archive.org/details/mobot39088011696853"
    ],
    "added_in": "1.47.0",
    "status": "own",
@@ -16772,9 +16772,8 @@
    ],
    "references": [
     "docs/decisions/0132-grass-tufts.md",
-    "https://en.wikipedia.org/wiki/Artemisia_tridentata",
-    "https://en.wikipedia.org/wiki/Atriplex_canescens",
-    "https://en.wikipedia.org/wiki/Ambrosia_dumosa"
+    "https://archive.org/details/floraofnewmexico00woot",
+    "https://archive.org/details/mobot39088011696853"
    ],
    "added_in": "1.47.0",
    "status": "own",
@@ -16809,8 +16808,8 @@
    ],
    "references": [
     "docs/decisions/0132-grass-tufts.md",
-    "https://en.wikipedia.org/wiki/Encelia_farinosa",
-    "https://nrcs.usda.gov/plantmaterials/azpmcpg14222.pdf"
+    "https://archive.org/details/mobot39088011696853",
+    "https://archive.org/details/floweringplantsf423kear"
    ],
    "added_in": "1.47.0",
    "status": "own",
@@ -16845,13 +16844,12 @@
    ],
    "references": [
     "docs/decisions/0132-grass-tufts.md",
-    "https://en.wikipedia.org/wiki/Ruschia",
-    "https://pza.sanbi.org/ruschia"
+    "https://archive.org/details/mobot31753003354039"
    ],
    "added_in": "1.47.0",
    "status": "own",
    "seed": 1024,
-   "height_m": 0.5,
+   "height_m": 0.6,
    "version": "1.0.0"
   },
   "calotropis": {
@@ -16882,7 +16880,7 @@
    ],
    "references": [
     "docs/decisions/0132-grass-tufts.md",
-    "https://en.wikipedia.org/wiki/Calotropis_procera",
+    "https://doi.org/10.3390/plants14030318",
     "https://doi.org/10.1371/journal.pone.0341425"
    ],
    "added_in": "1.47.0",
@@ -16918,13 +16916,13 @@
    ],
    "references": [
     "docs/decisions/0132-grass-tufts.md",
-    "https://en.wikipedia.org/wiki/Aristida_purpurea",
-    "https://www.kew.org/data/grasses-db/www/gen00612.htm"
+    "https://archive.org/details/manualofgrasseso00hitcrich",
+    "https://archive.org/details/floracapensisbe00hillgoog"
    ],
    "added_in": "1.47.0",
    "status": "own",
    "seed": 922,
-   "height_m": 0.35,
+   "height_m": 0.3,
    "version": "1.0.0"
   },
   "organ_pipe_cactus": {
@@ -16955,8 +16953,8 @@
    ],
    "references": [
     "docs/decisions/0132-grass-tufts.md",
-    "https://en.wikipedia.org/wiki/Stenocereus_thurberi",
-    "https://en.wikipedia.org/wiki/Eulychnia"
+    "https://archive.org/details/mobot39088011696853",
+    "https://archive.org/details/cactaceaedescrip02brit"
    ],
    "added_in": "1.47.0",
    "status": "own",
@@ -16993,7 +16991,8 @@
    ],
    "references": [
     "docs/decisions/0132-grass-tufts.md",
-    "https://en.wikipedia.org/wiki/Euphorbia_ingens"
+    "https://archive.org/details/floraoftropicala06oliv",
+    "https://archive.org/details/sukkulenteeupho00berggoog"
    ],
    "added_in": "1.47.0",
    "status": "own",
@@ -17028,7 +17027,8 @@
    ],
    "references": [
     "docs/decisions/0132-grass-tufts.md",
-    "https://en.wikipedia.org/wiki/Yucca_elata"
+    "https://archive.org/details/rangeplanthandbo00unitrich",
+    "https://archive.org/details/mobot39088011696853"
    ],
    "added_in": "1.47.0",
    "status": "own",
@@ -17067,7 +17067,7 @@
    ],
    "references": [
     "docs/decisions/0132-grass-tufts.md",
-    "https://en.wikipedia.org/wiki/Tamarix_ramosissima"
+    "https://doi.org/10.7717/peerj.20059"
    ],
    "added_in": "1.47.0",
    "status": "own",
@@ -17104,9 +17104,8 @@
    ],
    "references": [
     "docs/decisions/0132-grass-tufts.md",
-    "https://en.wikipedia.org/wiki/Artemisia_tridentata",
-    "https://en.wikipedia.org/wiki/Atriplex_canescens",
-    "https://en.wikipedia.org/wiki/Ambrosia_dumosa"
+    "https://archive.org/details/floraofnewmexico00woot",
+    "https://archive.org/details/mobot39088011696853"
    ],
    "added_in": "1.47.0",
    "status": "own",
@@ -17141,8 +17140,8 @@
    ],
    "references": [
     "docs/decisions/0132-grass-tufts.md",
-    "https://en.wikipedia.org/wiki/Encelia_farinosa",
-    "https://nrcs.usda.gov/plantmaterials/azpmcpg14222.pdf"
+    "https://archive.org/details/mobot39088011696853",
+    "https://archive.org/details/floweringplantsf423kear"
    ],
    "added_in": "1.47.0",
    "status": "own",
@@ -17177,13 +17176,12 @@
    ],
    "references": [
     "docs/decisions/0132-grass-tufts.md",
-    "https://en.wikipedia.org/wiki/Ruschia",
-    "https://pza.sanbi.org/ruschia"
+    "https://archive.org/details/mobot31753003354039"
    ],
    "added_in": "1.47.0",
    "status": "own",
    "seed": 1024,
-   "height_m": 0.5,
+   "height_m": 0.6,
    "version": "1.0.0"
   },
   "calotropis_low": {
@@ -17214,7 +17212,7 @@
    ],
    "references": [
     "docs/decisions/0132-grass-tufts.md",
-    "https://en.wikipedia.org/wiki/Calotropis_procera",
+    "https://doi.org/10.3390/plants14030318",
     "https://doi.org/10.1371/journal.pone.0341425"
    ],
    "added_in": "1.47.0",
