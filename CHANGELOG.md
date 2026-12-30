@@ -2,6 +2,9 @@
 
 All notable changes to 3DGeo-Tiles are recorded here. The format loosely follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions follow [Semantic Versioning](https://semver.org); see `VERSIONING.md` for the project's policy and why it starts at 0.1.0.
 
+## [0.274.2] — 2026-12-30
+- **CI: the viewer job may take 45 minutes, not 30** (ADR 0056). In ten recent runs its test step took 11 to 22 minutes. On #372 a slow runner spent 16 minutes downloading system packages, and the job was cancelled at 30 minutes with 7 of 25 tests done, all passed. The tests themselves are unchanged.
+
 ## [0.274.1] — 2026-12-30
 - **Docs: ADR 0153, the global ground without LiDAR and height datums** (v1.0 plan V3b, V3c). GEDTM30 v1.2 becomes the default ground where there is no LiDAR or national model, with three checks on its wrong scale tag; the corrected Copernicus model stays selectable; no mixed rule under forest (owner); the NAD83 step (done in 0.274.0); expected errors by land class in the QA report.
 
