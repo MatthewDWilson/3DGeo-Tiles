@@ -162,7 +162,7 @@ These adapters are not in the table yet:
 | `ept` | USGS point clouds in Entwine format |
 | `tnm` | USGS 1 m ground-model tiles |
 | `arcgis_image` | Orthophotos from an ArcGIS ImageServer |
-| `modelled_terrain` | Ground, surface and points modelled from global rasters, for sites without LiDAR (ADR 0097) |
+| `modelled_terrain` | Ground, surface and points modelled from global rasters, for sites without LiDAR (ADR 0097). With `ground_url`, the ground is that model (GEDTM30, ADR 0153) and the rest is built on it |
 | `overpass` | OpenStreetMap tags and boundaries at a fixed date (ADR 0131, ADR 0142) |
 
 Notes on specific adapters:

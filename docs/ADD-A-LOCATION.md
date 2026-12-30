@@ -223,11 +223,16 @@ This is developer work. Read [ADR 0039](decisions/0039-region-profiles.md) on re
 
 ## D. No LiDAR, or only some
 
-Where there is no LiDAR, the pipeline can model the ground and the trees from two global datasets: the Copernicus 30 m surface model (GLO-30) and the Meta/WRI 1 m canopy heights ([ADR 0097](decisions/0097-br-region-and-no-lidar-sites.md)).
+Where there is no LiDAR, the pipeline models the site from three global datasets ([ADR 0097](decisions/0097-br-region-and-no-lidar-sites.md), [ADR 0153](decisions/0153-global-ground-and-height-datums.md)):
+- **GEDTM30** (30 m) gives the ground.
+- **The Meta/WRI canopy heights** (1 m) are added to that ground to make the surface and the trees.
+- **Copernicus GLO-30** (30 m) shows where the water is, and how high.
 
 **What to expect.** This is much less accurate than LiDAR.
-- **Ground under forest** is usually too high, because the global models keep part of the canopy. Checked against LiDAR at ten forests, it was too high at eight, by up to 12.6 m (median, in the tall rainforest of Danum Valley). The RMSE was from 3.6 to 16.2 m ([the figures](METHODS.md#terrain-scored-against-lidar-ground), share 0.85).
-- **Ground under large buildings:** a very large building leaves a mound in the ground under it, which can show through its roof: in the example below, the ground rises 9.6 m under a hall of 1.9 ha ([issue 321](https://github.com/MatthewDWilson/3DGeo-Tiles/issues/321)).
+- **Ground under forest** is usually too high, because the global models keep part of the canopy. Checked against LiDAR at ten forests, GEDTM30 was too high at eight, by up to 13.4 m (median, in the tall rainforest of Danum Valley). The RMSE was from 3.8 to 16.3 m ([the figures](METHODS.md#terrain-scored-against-lidar-ground)).
+- **Open ground** is closer. At 13 sites the median error was from 5.0 m too low to 2.1 m too high, and the RMSE from 1.2 to 4.4 m.
+- **Your QA report repeats these figures** under "Expected ground error". They come from other sites: they are what to expect, not a measurement of yours.
+- **Ground under large buildings:** a very large building leaves a mound in the ground under it, which can show through its roof: in the example below, the ground rises 11.6 m under a hall of 1.9 ha. In the default style, whose buildings are lower, it comes through the roof, and the stream that crosses the hall's site is drawn over the top ([issue 321](https://github.com/MatthewDWilson/3DGeo-Tiles/issues/321)).
 - **Trees:** tall forest comes out too low.
 - **Buildings:** a 30 m surface model can't show a building, so none of their heights or roof shapes is measured. They come from the building style pack, or are a standard 6 m block.
 - **Labels:** `height_source` is `procedural` for an estimated building, and `model` for a height measured on the modelled data, such as a tree's. A user of the product can tell them from surveyed heights.
@@ -236,7 +241,7 @@ Where there is no LiDAR, the pipeline can model the ground and the trees from tw
 
 Copy a shipped example: `de-emmendingen.yml` for a town, or `br-tapajos.yml` for forest. Both are in `config/sources/profiles/`.
 
-1. **Three modelled sources** in `defaults.yml`, with the adapter `modelled_terrain`. They have the roles `dem`, `dsm` and `lidar`, and the `output` values `dtm`, `dsm` and `points`. Copy the three `model.tap_a03_...` entries. Change `crs` to your region's projection in all three (`sources check` doesn't notice a wrong one), and the two URLs to the tiles that hold your area:
+1. **Three modelled sources** in `defaults.yml`, with the adapter `modelled_terrain`. They have the roles `dem`, `dsm` and `lidar`, and the `output` values `dtm`, `dsm` and `points`. Copy the three `model.tap_a03_g30_...` entries. Change `crs` to your region's projection in all three (`sources check` doesn't notice a wrong one), and `dsm_url` and `chm_url` to the tiles that hold your area. Leave `ground_url` and `ground_expect` as they are: one GEDTM30 file covers the world.
    - `dsm_url`: GLO-30 tiles are named by the latitude and longitude of their south-west corner, for example `Copernicus_DSM_COG_10_S04_00_W055_00_DEM`.
    - `chm_url`: canopy-height tiles are named by zoom-9 quadkey, for example `210110201.tif`. To get the name for a longitude and latitude:
 
@@ -252,7 +257,9 @@ Copy a shipped example: `de-emmendingen.yml` for a town, or `br-tapajos.yml` for
 
    Each source takes one tile of each kind, so check that both cover your whole area.
 
-   Keep the Copernicus notice in `attribution`; its licence requires it.
+   Keep the whole `attribution`: the licences of Copernicus, GEDTM30 and the canopy heights all require credit.
+
+   `acquire` stops if the ground's median is more than 10 m above GLO-30's or more than 30 m below it. That usually means a wrong unit or height system.
 2. **Imagery:** a cloud-free Sentinel-2 true-colour scene, with the adapter `url_cog`. Copy `copernicus.sentinel2_tci_21mys_20240714`, then change the `id`, `title`, `crs`, the year in `attribution`, and the URL. This lists the clearest scenes of a summer over an area (west, south, east, north). Each line gives the share of cloud in percent, the EPSG code for `crs`, and the URL:
 
    ```bash
@@ -267,7 +274,7 @@ Copy a shipped example: `de-emmendingen.yml` for a town, or `br-tapajos.yml` for
    ```
 
    The cloud share is for the whole 110 km scene, so look at the picture over your own area before you choose.
-3. **A region whose heights are EGM2008,** the height system of GLO-30: today `br-utm20`, `br-utm21` or `ch-utm32`. Elsewhere, add one as in case C.
+3. **A region whose heights are EGM2008,** the height system of GEDTM30 and GLO-30: today `br-utm20`, `br-utm21` or `ch-utm32`. Elsewhere, add one as in case C.
 4. **The profile,** with the Overture sources, `proj.egm2008` and these settings:
    ```yaml
    pipeline:
@@ -286,17 +293,21 @@ Copy a shipped example: `de-emmendingen.yml` for a town, or `br-tapajos.yml` for
 | default | 6.0 m (all the same) | None |
 | `--style auto` | 6.5 m (most between 3.5 and 12.6 m) | 507 |
 
-![The same town twice. Left: the default style, where every building is a flat-roofed block of the same height. Right: with --style auto, buildings of different heights, many with pitched and tiled roofs](img/no-lidar-town.jpg)
+![The same town twice. Left: the default style, where every building is a flat-roofed block of the same height, and bare ground bulges through the roof of a large hall. Right: with --style auto, buildings of different heights, many with pitched and tiled roofs](img/no-lidar-town.jpg)
 
-*Left: the default style. Right: `--style auto`. Contains modified Copernicus Sentinel data (2025); terrain produced using Copernicus WorldDEM-30 © DLR e.V. 2010–2014 and © Airbus Defence and Space GmbH 2014–2018, provided under COPERNICUS by the European Union and ESA, all rights reserved; canopy heights by Meta and World Resources Institute, CC BY 4.0; map data © OpenStreetMap contributors, Overture Maps Foundation.*
+*Left: the default style. Right: `--style auto`. Contains modified Copernicus Sentinel data (2025); ground from GEDTM30 (Ho and Hengl, 2026), CC BY 4.0; water levels produced using Copernicus WorldDEM-30 © DLR e.V. 2010–2014 and © Airbus Defence and Space GmbH 2014–2018, provided under COPERNICUS by the European Union and ESA, all rights reserved; canopy heights by Meta and World Resources Institute, CC BY 4.0; map data © OpenStreetMap contributors, Overture Maps Foundation.*
 
 These are typical heights for the region, not the real height of any building.
+
+### The earlier ground model
+
+Before version 0.285.0, the ground was GLO-30 minus a share of the canopy height. Neither model is better everywhere: at the ten forests, the earlier one had the lower RMSE at six and GEDTM30 at four, and their mean RMSE is about the same (9.4 and 9.3 m). To use the earlier one, leave `ground_url` and `ground_expect` out of all three entries, or name the older `model.<site>_dtm`, `_dsm` and `_points` sources of a shipped site. Always take all three from the same model, so that the trees stand on the ground that is drawn. A build from an older `source_lock.json` keeps the ground it had.
 
 ### A site with LiDAR for part of the area
 
 A profile may list one measured and one modelled source for each of `lidar`, `dem` and `dsm`. The measured source is used where it has data, and the modelled one fills the rest ([ADR 0145](decisions/0145-partial-lidar-mosaic.md)). `ch-basel-tripoint.yml` is the example: Swiss LiDAR on the Swiss side, modelled data in France and Germany.
 
-1. List the modelled sources as above, and the measured ones beside them. If you list both kinds of `lidar`, list both kinds of `dem` too.
+1. List the modelled sources as above, and the measured ones beside them. (Basel still uses the earlier ground model outside Switzerland; this is under review.) If you list both kinds of `lidar`, list both kinds of `dem` too.
 2. Lower the coverage that the measured sources must have:
    ```yaml
    overrides:
