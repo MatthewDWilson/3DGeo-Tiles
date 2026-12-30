@@ -1,24 +1,37 @@
 # RESOLVE biome 3. Tropical and subtropical coniferous forests.
 # Pine and pine-oak forests of Mexico, Central America, the Caribbean and southern Asia.
+# Trees by m12; low plants by flora (all estimates).
 scope: biome
 id: "03"
 name: Tropical & Subtropical Coniferous Forests
-author: m12
+author: m12, flora
 date: "2026-12-31"
 status: reviewed
 rows:
-  - land: [forest, scrub, grassland]
+  - land: forest
     realm: Neotropic
     trees: &r1 {Pinus: 0.45, Quercus: 0.30, Arbutus: 0.10, Alnus: 0.10, Abies: 0.05}
+    low: {deergrass: 0.60, bracken: 0.40}
+    evidence: estimate
+  - land: [scrub, grassland]
+    realm: Neotropic
+    trees: *r1
+    low: {deergrass: 1.00}
     evidence: estimate
   - land: wetland
     realm: Neotropic
     trees: *r1
     low: {raupo: 0.70, kuawa: 0.30}
     evidence: estimate
-  - land: [forest, scrub, grassland]
+  - land: forest
     realm: Nearctic
     trees: &r2 {Pinus: 0.50, Quercus: 0.30, Juniperus: 0.10, Arbutus: 0.10}
+    low: {deergrass: 0.60, bracken: 0.40}
+    evidence: estimate
+  - land: [scrub, grassland]
+    realm: Nearctic
+    trees: *r2
+    low: {deergrass: 0.70, bluestem_little: 0.30}
     evidence: estimate
   - land: wetland
     realm: Nearctic
@@ -28,6 +41,7 @@ rows:
   - land: [forest, scrub, grassland]
     realm: Indomalayan
     trees: &r3 {Pinus: 0.55, Quercus: 0.20, Rhododendron: 0.10, Alnus: 0.05, Myrica: 0.05, Ficus: 0.05}
+    low: {alang_alang: 1.00}
     evidence: estimate
   - land: wetland
     realm: Indomalayan
