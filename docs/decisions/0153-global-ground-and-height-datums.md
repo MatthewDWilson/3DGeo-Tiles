@@ -20,8 +20,11 @@ The review agent's terrain scores (V5, #346 and #351) established the facts this
 
 ### 1. GEDTM30 as a source
 
-- A new source entry, `opengeohub.gedtm30_v1_2`, role `dem`, with adapter `url_cog`, CRS EPSG:4326 and vertical CRS EPSG:3855. Its title says "GEDTM30 v1.2 (the 30 m files linked from the v1.3.1 record)". Licence CC BY 4.0, with the citation the record asks for.
-- **The scale tag is ignored:** the adapter reads the stored values as metres, whatever the tag says. A unit test pins this with a small raster that carries the wrong tag, and a check at `acquire` computes the median at the AOI with and without the tag and refuses the file if the version *with* the tag is nearer to GLO-30's median. Near sea level the two can't be told apart, so the pinned v1.2 address and the unit test cover that case.
+- A new source entry, `opengeohub.gedtm30_v1_2`, role `dem`, with adapter `url_cog`, CRS EPSG:4326 and vertical CRS EPSG:3855. It reads the single global 30 m file on OpenGeoHub's bucket (`s3.opengeohub.org/global/dtm/v1.2/gedtm_rf_m_30m_s_20060101_20151231_go_epsg.4326.3855_v1.2.tif`: float32, 1 arc second, 65° S to 85° N, 432 GB, read as an AOI window). The Zenodo record (25388087, v1.3.1) lists only the 240 m files, so it is cited, not read. Its title says "GEDTM30 v1.2 (the 30 m files linked from the v1.3.1 record)". Licence CC BY 4.0, with the citation the record asks for.
+- **The scale tag is ignored:** the file is tagged with a scale of 0.1, but its values are already metres. The window extract writes the raw values without the tag, so nothing applies it. Three checks keep it that way:
+  - **At `acquire`, an exact check:** the build stops if the file's data type, nodata value or scale tag is not the one recorded here (float32; 3.4028234663852886e+38; 0.1). A new file version must be looked at before it is used. This check works at any height, including near sea level.
+  - **A unit test:** `extract_window` on a small raster tagged with scale 0.1 writes the raw values.
+  - **In the terrain stage's QA, a one-sided check:** the build fails if the ground's median at the site is more than 10 m above the surface model's (GLO-30). Over the review agent's 15 sites GEDTM30's median is always below GLO-30's, by up to 21.3 m in tall conifers (H.J. Andrews), so a ground above the surface is wrong. It catches a tenfold error everywhere; a tenth would not show near sea level, which the exact check covers.
 - The uncertainty file is not fetched.
 
 ### 2. The default ground without LiDAR
