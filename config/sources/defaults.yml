@@ -951,6 +951,19 @@ sources:
     params:
       levels: [2, 4, 5, 6]
 
+  # Trees that name their species or genus (natural=tree nodes), for the recorded
+  # species of ADR 0151 step 2. Optional, and listed in no shipped profile: a profile
+  # adds it with vegetation.species_from_land.
+  - id: osm.trees
+    adapter: overpass
+    role: tree_points
+    title: "OpenStreetMap trees with a species or genus (Overpass API, pinned date)"
+    crs: OGC:CRS84
+    licence: ODbL-1.0
+    attribution: "© OpenStreetMap contributors (ODbL)"
+    required: false
+    params: {}
+
   - id: proj.nzgeoid2016
     adapter: local_file
     role: geoid
@@ -1089,6 +1102,30 @@ sources:
     params:
       record: "3939050"
       file: PROBAV_LC100_global_v3.0.1_2019-nrt_Forest-Type-layer_EPSG-4326.tif
+
+  # GEDTM30 v1.2 (OpenGeoHub; ADR 0153): the global ground model, 30 m (1 arc second),
+  # fitted to GEDI and ICESat-2 ground returns; heights EGM2008. One global COG on
+  # OpenGeoHub's bucket (432 GB; read as an AOI window). The Zenodo record (25388087,
+  # v1.3.1) lists only the 240 m files, so it is cited, not read. The file is tagged with
+  # a scale of 0.1 although its values are metres: the extract keeps the raw values, and
+  # `expect` stops acquire if the file's type, nodata or tag change. [verify] by the
+  # review agent, 30 December 2026 (V5 scores, #346, #351).
+  - id: opengeohub.gedtm30_v1_2
+    adapter: url_cog
+    role: dem
+    native_res_m: 30.0
+    title: "GEDTM30 v1.2, global ground model, 30 m (the 30 m files linked from the v1.3.1 record)"
+    crs: EPSG:4326
+    vertical_crs: EPSG:3855
+    licence: CC-BY-4.0
+    attribution: >-
+      Ho, Y. and Hengl, T. (2026). Global Ensemble Digital Terrain Model 30m (GEDTM30),
+      v1.3.1. Zenodo, https://doi.org/10.5281/zenodo.25388087 (all versions:
+      https://doi.org/10.5281/zenodo.14900180). The 30 m heights used are v1.2. CC BY 4.0.
+    required: false
+    params:
+      url: https://s3.opengeohub.org/global/dtm/v1.2/gedtm_rf_m_30m_s_20060101_20151231_go_epsg.4326.3855_v1.2.tif
+      expect: {dtype: float32, nodata: 3.4028234663852886e+38, scale: 0.1}
 
   # Tapajós TAP_A03, the first site without LiDAR (plan M14, ADR 0097): global open
   # rasters read as AOI windows (url_cog), no keys. GLO-30 licence checked 2026-12-22:

@@ -42,6 +42,15 @@ the same rules, for choosing a regional style where no style is named:
   The cached answer is the record. A later fetch that differs (a code or a boundary
   changed since) fails like any other changed content.
 
+A descriptor with the role ``tree_points`` (ADR 0151, step 2) fetches one more thing,
+again with the same rules:
+
+- ``trees``: the nodes tagged ``natural=tree`` that name what they are
+  (``params.tree_select``: a ``species``, ``genus``, ``taxon`` or ``species:wikidata``
+  tag), with their position and the tags in ``params.tree_keys``. A tree without a
+  name says nothing about its species and is not fetched. No trees in the box is not
+  an error.
+
 The lock's ``query`` holds ``date`` (the requested date), ``bbox_crs84`` (the halo
 plus ``params.pad_m``), ``halo_m``, ``pad_m`` and ``elements`` (the number of elements
 per asset).
@@ -76,6 +85,20 @@ ROAD_KEYS = (
 AREA_SELECT = ("building", "historic", "castle_type", "barrier=city_wall")
 AREA_KEYS = ("building", "historic", "barrier", "castle_type", "ruins", "name")
 KINDS = ("roads", "areas")
+#: The role, the fetch and the defaults of the tree points source (ADR 0151, step 2).
+TREE_ROLE = "tree_points"
+TREE_KINDS = ("trees",)
+#: Each a set of tags a fetched node has: trees that name their species or genus.
+TREE_SELECT = (
+    ("natural=tree", "species"),
+    ("natural=tree", "genus"),
+    ("natural=tree", "taxon"),
+    ("natural=tree", "species:wikidata"),
+)
+TREE_KEYS = (
+    "natural", "species", "genus", "taxon", "species:wikidata", "genus:wikidata",
+    "leaf_type", "leaf_cycle", "height", "diameter_crown",
+)  # fmt: skip
 #: The role, the fetches and the defaults of the boundaries source (ADR 0142).
 BOUNDARY_ROLE = "osm_boundaries"
 BOUNDARY_KINDS = ("boundaries", "cells")
@@ -119,6 +142,12 @@ def query_text(
     head = f'[out:json][timeout:{int(p.get("timeout_s", 120))}][date:"{date}"];'
     if kind == "roads":
         return f'{head}way["highway"]{box};out tags meta;'
+    if kind == "trees":
+        nodes = "".join(
+            "node" + "".join(_filters(tags)) + box + ";"
+            for tags in p.get("tree_select", TREE_SELECT)
+        )
+        return f"{head}({nodes});out meta;"
     if kind in BOUNDARY_KINDS:
         levels = "|".join(str(int(v)) for v in p.get("levels", LEVELS))
         admin = f'["boundary"="administrative"]["admin_level"~"^({levels})$"]'
@@ -169,6 +198,8 @@ def clean(kind: str, raw: Mapping[str, Any], keys: Iterable[str]) -> dict[str, A
     if kind == "cells":
         return {"kind": kind, "elements": _containers(raw["elements"], list(keys))}
     keep = set(keys)
+    if kind == "trees":
+        return {"kind": kind, "elements": _trees(raw["elements"], keep)}
     out = []
     for el in raw["elements"]:
         t = {"way": "w", "relation": "r"}.get(el.get("type"))
@@ -194,6 +225,25 @@ def clean(kind: str, raw: Mapping[str, Any], keys: Iterable[str]) -> dict[str, A
         out.append(row)
     out.sort(key=lambda r: (r["type"], r["id"]))
     return {"kind": kind, "elements": out}
+
+
+def _trees(elements: Iterable[Mapping[str, Any]], keep: set[str]) -> list[dict[str, Any]]:
+    """Tree nodes: id, version, position and the allow-listed tags, sorted by id (a node
+    matched by several selections is kept once)."""
+    out: dict[int, dict[str, Any]] = {}
+    for el in elements:
+        if el.get("type") != "node" or "lat" not in el or "lon" not in el:
+            continue
+        tags = el.get("tags") or {}
+        out[int(el["id"])] = {
+            "type": "n",
+            "id": int(el["id"]),
+            "version": int(el.get("version", 0)),
+            "lon": round(float(el["lon"]), COORD_DP),
+            "lat": round(float(el["lat"]), COORD_DP),
+            "tags": {k: str(tags[k]) for k in sorted(tags) if k in keep},
+        }
+    return [out[i] for i in sorted(out)]
 
 
 def _containers(elements: Iterable[Mapping[str, Any]], points: list[Any]) -> list[dict[str, Any]]:
@@ -261,6 +311,8 @@ def _keys(kind: str, p: Mapping[str, Any]) -> tuple[Any, ...]:
         return ()
     if kind == "roads":
         return tuple(p.get("road_keys", ROAD_KEYS))
+    if kind == "trees":
+        return tuple(p.get("tree_keys", TREE_KEYS))
     return tuple(p.get("area_keys", AREA_KEYS))
 
 
@@ -291,9 +343,10 @@ class Overpass:
         pad = float(p.get("pad_m", PAD_M))
         bbox = tuple(round(v, 6) for v in ctx.aoi.halo_crs84(ctx.halo_m + pad).bounds)
         boundaries = desc.role == BOUNDARY_ROLE
+        trees = desc.role == TREE_ROLE
         assets, counts = [], {}
         extra: dict[str, Any] = {}
-        for kind in BOUNDARY_KINDS if boundaries else KINDS:
+        for kind in BOUNDARY_KINDS if boundaries else TREE_KINDS if trees else KINDS:
             data = self._fetch(kind, bbox, date, p, ctx)
             if kind == "boundaries":  # the cells to ask about, the largest first
                 found = cells(json.loads(data)["elements"], bbox)
@@ -316,12 +369,12 @@ class Overpass:
                     size=len(data), checksum_source="download", role="data",
                 )
             )  # fmt: skip
-        if not boundaries and counts["roads"] == 0:
+        if not (boundaries or trees) and counts["roads"] == 0:
             raise OverpassError(f"{desc.id}: no roads in the area at {date}")
         log.info("overpass resolved", source=desc.id, date=date, **counts)
         return LockEntry.model_validate(
             {
-                **base_entry(desc, ctx, {"date": date, "keys": _key_digest(p)}),
+                **base_entry(desc, ctx, {"date": date, "keys": _key_digest(p, trees=trees)}),
                 "query": {
                     "date": date,
                     "bbox_crs84": list(bbox),
@@ -368,9 +421,15 @@ class Overpass:
         return entry.model_copy(update={"assets": out})
 
 
-def _key_digest(p: Mapping[str, Any]) -> str:
+def _key_digest(p: Mapping[str, Any], *, trees: bool = False) -> str:
     """A short digest of what is selected and kept, so a changed allow-list is a new
     version of the source."""
+    if trees:
+        spec_t = {
+            "tree_keys": sorted(_keys("trees", p)),
+            "tree_select": sorted(list(t) for t in p.get("tree_select", TREE_SELECT)),
+        }
+        return hashlib.sha256(json.dumps(spec_t, sort_keys=True).encode()).hexdigest()[:12]
     spec = {
         "road_keys": sorted(_keys("roads", p)),
         "area_keys": sorted(_keys("areas", p)),

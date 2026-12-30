@@ -63,7 +63,8 @@ Each agent keeps its own section: what it is doing, what is parked, and what com
 - **Done (0.262.0):** #341, route flags (ADR 0152): roads, paths and railways that Overture flags as abandoned, under construction or indoor are left out. Kaiapoi: 13 of 1,196 segments, 833 m of 206.9 km; validator 0 errors and 0 warnings with the rule off and on.
 - **Done (0.265.0):** #348, the #327 fixes (ADR 0143 amendment): a porch keeps out of the carriageway, no fence runs through a porch, and a door too close in colour to its wall takes another. Kaiapoi, Canterbury pack, main against the change: doors closer than 15 to their wall 573 to 2 of 4,642; 96 fence lines cut (213 m); validator 0 errors and 0 warnings for both. Default products change (door colours).
 - **Parked by the owner (0.270.3):** #358, building parts (ADR 0154). The spike found few buildings with parts at the v1.0 sites without LiDAR; the decision comes back later (register #361, row 22).
-- **Under way:** #368, low plants chosen by the land map (ADR 0151 step 6); it waits for the plant mixes.
+- **Done (0.279.0):** #368, low plants chosen by the land map (ADR 0151 step 6; v1.0 plan item 7). With `vegetation.species_from_land` on, the ground cover stage plants the site's mix on scrub, wetland and the water edge. Kaiapoi: 19,290 low plants, validator 0 errors and 0 warnings. Grassland from global land cover is not planted (register #361, row 23); the forest-floor ferns follow in their own PR.
+- **Under way:** #386, the OpenStreetMap coverage list checked again (V2 c).
 - **Parked:** #310, shrubs on open ground. It returns as part of V3s.
 
 ### Workstream I, regional building styles (`styles`)
@@ -83,11 +84,12 @@ Each agent keeps its own section: what it is doing, what is parked, and what com
 - **Done:** the script that packs the library for 3DGeo-Flora (#354, 0.264.3); m12 publishes with it.
 - **Done:** wetland plants (#356, 0.269.0, tree library 1.45.0), approved by the owner on hub #65, 29 December.
 - **Library fetch (V3f b, PR #373):** `pixi run fetch-library` downloads and checks the library release pinned in `flora.lock.json` (3DGeo-Flora v1.45.0; 624 files, 46 s here). A Kaiapoi sample with the season slider, built from it and from named folders, has identical tiles, models and textures.
-- **Under way:** two forest-floor ferns, waiting for the owner's approval. The low-plant lists for the land-cover mixes go in with m12's mixes PR.
+- **Done:** two forest-floor ferns and the forest plant lists (#382, 0.278.0, tree library 1.46.0), approved by the owner on hub #65, 30 December.
+- **Under way:** products that hold only the plant models they use (V3f d). Shrubs join the scrub lists after #310.
 
 ### Documentation (`docs`)
 - **Leads:** V9.
-- **Next:** the Zenodo texts for the software and the example products are drafted, and are filled in after V6. The contributor guide gets a section on land cover mappings when builds can use national ones (ADR 0151, steps 5 and 7).
+- **Next:** the Zenodo texts for the software and the example products are drafted, and are filled in after V6. The guide to land cover mappings and species mixes is in `EXTENDING.md`; it is updated when builds can use national sources (ADR 0151, steps 5 and 7).
 
 ## Milestones
 

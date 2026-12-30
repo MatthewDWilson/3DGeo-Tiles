@@ -27,9 +27,9 @@ All archetypes are generated in code (`vegetation/archetypes.py`, AGPL-3.0-or-la
 | **Desert shrub** (`desert_shrub`) | A mound from the ground. | `sonoran`: 0–4 m 45% | 40 / 80 | `creosote`, `prickly_pear`, `ocotillo` | ![desert_shrub](vegetation/tucson-archetype-desert_shrub.jpg)<br>tucson-central, 3.3 m |
 | **Columnar succulent** (`columnar_succulent`) | Saguaro: a green column with two arms, 0.035 × height wide (0.2–0.4 m). | `sonoran`: 0–4 m 10%, 4–10 m 5% | 124 / 160 | `saguaro` | ![columnar_succulent](vegetation/tucson-archetype-columnar_succulent.jpg)<br>tucson-central, 5.3 m |
 
-## The tree library's models (library 1.45.0)
+## The tree library's models (library 1.46.0)
 
-425 models of 220 genera in 73 families: 357 trees, 40 shrubs and 28 grasses and other tufts.
+427 models of 222 genera in 75 families: 357 trees, 40 shrubs and 30 grasses and other tufts.
 
 - **Kind:** `tree`, `shrub` or `grass`, as in `models.json`.
 - **Made:** *exported* models are made with EZ-Tree, apart from the jacaranda, which is from Poly Haven. *Generated* models come from this project's own code.
@@ -101,6 +101,7 @@ All archetypes are generated in code (`vegetation/archetypes.py`, AGPL-3.0-or-la
 | Bignoniaceae | *Kigelia* | `kigelia_sausage` | tree | broad round | medium | Africa | generated | CC-BY-4.0 | 1.24.0 |
 | Bignoniaceae | *Tecoma* | `tecoma_medium` | tree | small multistem | medium | – | exported | CC-BY-4.0 | 1.13.0 |
 | Bignoniaceae | *Tecoma* | `tecoma_small` | tree | small multistem | small | – | exported | CC-BY-4.0 | 1.13.0 |
+| Blechnaceae | *Lomaria* | `crown_fern` | grass | grass star | shrub | Oceania, Europe, North America | generated | CC-BY-4.0 | 1.46.0 |
 | Burseraceae | *Protium* | `canopy_filler_0` | tree | broad round | medium | South America | generated | CC-BY-4.0 | 1.4.0 |
 | Buxaceae | *Buxus* | `buxus` | shrub | dense dome | shrub | Europe, North America, Oceania | generated | CC-BY-4.0 | 1.38.0 |
 | Buxaceae | *Buxus* | `buxus_ball` | shrub | dense dome | shrub | Europe, North America, Oceania | generated | CC-BY-4.0 | 1.38.0 |
@@ -147,6 +148,7 @@ All archetypes are generated in code (`vegetation/archetypes.py`, AGPL-3.0-or-la
 | Cyperaceae | *Ficinia* | `pingao` | grass | grass crossed | shrub | Oceania | generated | CC-BY-4.0 | 1.38.0 |
 | Cyperaceae | *Ficinia* | `pingao_flowering` | grass | grass crossed | shrub | Oceania | generated | CC-BY-4.0 | 1.38.0 |
 | Cyperaceae | *Schoenoplectus* | `kuawa` | grass | grass crossed | shrub | Oceania | generated | CC-BY-4.0 | 1.45.0 |
+| Dennstaedtiaceae | *Pteridium* | `bracken` | grass | grass star | shrub | Oceania, Europe, North America | generated | CC-BY-4.0 | 1.46.0 |
 | Dipterocarpaceae | *Dipterocarpus* | `keruing` | tree | tall emergent | large | Asia | generated | CC-BY-4.0 | 1.24.0 |
 | Dipterocarpaceae | *Dryobalanops* | `kapur` | tree | tall emergent | large | Asia | generated | CC-BY-4.0 | 1.25.0 |
 | Dipterocarpaceae | *Hopea* | `hopea_subcanopy` | tree | broad round | medium | Asia | generated | CC-BY-4.0 | 1.25.0 |

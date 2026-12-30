@@ -98,7 +98,7 @@ An architecture decision record (ADR) states one decision, why it was made, what
 | ADR | Title | Status | Decision | Changed by |
 |---|---|---|---|---|
 | [0005](0005-buildings-roofer.md) | Buildings: roofer for LOD2, own LOD1 baseline, no 3dfier | accepted, 2026-12-09 | Reconstruct LoD2 buildings with roofer, and extrude our own LoD1 blocks where it fails. | 0016, 0042 and 0044 (official buildings first) |
-| [0016](0016-m6-buildings-roofer.md) | M6 buildings: roofer pin, verified CLI, fallbacks and deviations | accepted, 2026-12-10 | Pins roofer 1.0.0, sets the fallback chain, and compares buildings within a tolerance because roofer is not bit-reproducible. | 0028 (time limit), 0042 (unobserved footprints), 0045 (newer footprints) |
+| [0016](0016-m6-buildings-roofer.md) | M6 buildings: roofer pin, verified CLI, fallbacks and deviations | accepted, 2026-12-10 | Pins roofer (1.1.0-beta.2 since 30 December 2026) and sets the fallback chain. Amended: repeat builds are exact, and a surface check keeps cranes off roofs. | 0028 (time limit), 0042 (unobserved footprints), 0045 (newer footprints) |
 | [0035](0035-m10-streets-guide-layout.md) | Public streets guide the layout of buildings and trees | accepted, 2026-12-12 | Drop a building that lies 25% or more on a public street, and move trees off streets. | — |
 | [0044](0044-swissbuildings3d-source.md) | swissBUILDINGS3D 3.0 as a building source for Zurich | accepted, 2026-12-13 | Zurich uses swissBUILDINGS3D 3.0 as its default building source. | — |
 
@@ -223,6 +223,7 @@ An architecture decision record (ADR) states one decision, why it was made, what
 | [0111](0111-tree-library-folder.md) | The tree library as a sub-product in its own folder | accepted, 2026-12-22 | The tree library has its own folder, version, lock file, catalogue and triangle budgets. | Own amendment, 2026-12-24; 0149 (models fetched from 3DGeo-Flora) |
 | [0149](0149-flora-library-and-model-provenance.md) | The plant library in its own repository, and each model's version, hash and credit in the product | accepted, 2026-12-29 | The models move to 3DGeo-Flora releases, pinned by a lock and fetched by `acquire`, and each tree, manifest and ATTRIBUTION records its model's version, digest and credit. | |
 | [0150](0150-v1-output-fields.md) | One combined change to the output fields for v1.0 | accepted, 2026-12-30 | Licence, credits, version and commit on every product; tree model version, digest and species source; four evidence-type columns; `recipe_id`; supplied buildings; a global height. One approval and one rebuild. | |
+| [0153](0153-global-ground-and-height-datums.md) | The global ground without LiDAR, and height datums (V3b, V3c) | proposed, 2026-12-30 | GEDTM30 v1.2 (30 m; its scale tag ignored) as the default ground without LiDAR, the corrected Copernicus model selectable; no mixed ground under forest (owner); the NAD83 ellipsoid step, and North American placement (#347, owner approved); each product states its expected ground error. | |
 | [0113](0113-species-priors.md) | Species priors from open city tree inventories | accepted, 2026-12-23 | A command writes the species mix of the nearest city's tree inventory for a site. | — |
 
 ## Numbers not in this folder

@@ -2,6 +2,55 @@
 
 All notable changes to 3DGeo-Tiles are recorded here. The format loosely follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions follow [Semantic Versioning](https://semver.org); see `VERSIONING.md` for the project's policy and why it starts at 0.1.0.
 
+## [0.279.0] — 2026-12-31
+
+### Added
+- **Low plants chosen by the land map (ADR 0151 step 6; ADR 0135 amendment).** With `vegetation.species_from_land` on and a style that names no ground cover plants of its own, the ground cover stage plants the `low` list of the site's plant mix on the land map's scrub and wetland, on grassland the map calls native, on bare land within 500 m of mapped sea, and along the water edge (raupō and kuawa only in a 2 m margin of water at least 5 m wide; nothing beside drains, ditches, pools, fountains and wastewater ponds, nor along the sea). Mapped lawns and fields are not planted. A style that names its plants wins. With the switch off nothing changes: a ground cover style of grasses keeps its fingerprint inputs (the wetland models' code has its own input, `generators_more`, only where it is used). Kaiapoi with the switch on: 19,290 low plants, validator 0 errors and 0 warnings. Grassland from global land cover alone is not planted (register #361, row 23); forest has no low plants yet.
+
+## [0.278.1] — 2026-12-31
+
+- Docs: how to write a land cover mapping and a species mix (#384, v1.0 plan V9, ADR 0151), in `EXTENDING.md`. The `landcover` stage is now described in `METHODS.md` (section 17) and `ARCHITECTURE.md`.
+
+## [0.278.0] — 2026-12-31
+
+### Added
+- **Two ferns for the forest floor** (tree library 1.46.0; V3s, ADR 0151 section 5; PR #382): a crown fern (piupiu, *Lomaria discolor*; 0.6 m, 108 triangles), which stands in for male fern in northern woods, and bracken (*Pteridium*; 1.1 m, 72 triangles). Both are drawn in code. The owner approved the pictures on 30 December.
+- **Ferns in the forest plant lists** (`vegetation/mixes`): temperate forest, New Zealand's tussock-country forest and Australia's Mediterranean-climate forest. Bracken also joins New Zealand scrub. Tropical and boreal forest stay without low plants, because neither fern is typical there. Trees are unchanged.
+- Default products don't change. The lists take effect when ground cover plants by the land map (PR #368).
+
+## [0.277.0] — 2026-12-31
+- **GEDTM30 v1.2, the global ground model, as an optional source** (ADR 0153 §1, V3b). `opengeohub.gedtm30_v1_2` (role `dem`, `url_cog`, CC BY 4.0): a window of OpenGeoHub's 30 m global COG, heights EGM2008. It is in no profile yet; the default for sites without LiDAR follows in the next PR, with the terrain QA check. The file is tagged with a scale of 0.1 although its values are metres. So `url_cog` gains `params.expect`: before a download, acquire reads the remote file's data type, nodata and scale tag and stops if any differs from the recorded value. The extract keeps the raw values (tested).
+- **The NAD83 step for global-geoid heights** (ADR 0153 §4). PROJ treats NAD83 and WGS 84 as one ellipsoid, so an EGM2008 (or EGM96) height converted into a NAD83 region comes out too low by the NAD83 step. Prepare adds the step at the AOI's centre to such a source's valid cells, and records it as `ellipsoid_step_m` under the source's `converted` entry. Other sources and regions are unchanged.
+
+## [0.276.0] — 2026-12-30
+
+### Changed
+- **Newer roofer: 1.0.0 → 1.1.0-beta.2** (PR #372; study #363; the owner approved the upgrade and the pictures on 30 December 2026). It gives the same result on every run, and fewer buildings fall back to a plain block. Zurich built without the official models: 229 blocks → 62, roof error 1.54 → 1.43 m with the rule below. **Run `pixi run install-roofer` after updating.** The stable 1.1.0 replaces the pre-release when it is out.
+- **The repeat-build tests are exact again:** two builds of the fixture must be byte-identical, buildings and the feature table included.
+- The buildings stage's algorithm version is 32, so buildings are rebuilt at every site that uses roofer.
+
+### Fixed
+- **Cranes no longer become towers on roofs.** A model that stands more than 5 m above the surface model is looked at again: if at most half of its LiDAR points are that high, roofer runs again without them (`buildings.surface_check`). `buildings_qa.json` lists the buildings the rule touched, and `reconstruction_params.points_left_out` counts the points. Cranes that the surface model shows as well, and thin blades beside a taller neighbour, remain (#375).
+
+## [0.275.0] — 2026-12-30
+
+### Added
+- **`osm.trees`: OpenStreetMap trees that name their species (ADR 0151 step 2, part a; PR #379).** A new source role, `tree_points`, for trees that name their species or genus, and a new optional source `osm.trees`. It uses the `overpass` adapter, is ODbL with the OpenStreetMap credit, and is in no shipped profile.
+  - **What it fetches:** one dated query for `natural=tree` nodes with a `species`, `genus`, `taxon` or `species:wikidata` tag. It keeps each node's id, version and position, and an allow-list of tags: the names, `leaf_type`, `leaf_cycle`, `height` and `diameter_crown`. No contributor details are kept. An area with no named trees is not an error.
+  - **Unchanged:** the existing roads, areas and boundaries queries.
+  - **Live check:** Zurich central has 235 named trees (213 with a species), Porirua 115 and Christchurch central 2, each answered in under 2 s.
+  - **No product changes:** no stage reads the role yet. Part b matches the points to the LiDAR trees in the vegetation stage, behind `species_from_land`.
+
+## [0.274.2] — 2026-12-30
+- **CI: the viewer job may take 45 minutes, not 30** (ADR 0056). In ten recent runs its test step took 11 to 22 minutes. On #372 a slow runner spent 16 minutes downloading system packages, and the job was cancelled at 30 minutes with 7 of 25 tests done, all passed. The tests themselves are unchanged.
+
+## [0.274.1] — 2026-12-30
+- **Docs: ADR 0153, the global ground without LiDAR and height datums** (v1.0 plan V3b, V3c). GEDTM30 v1.2 becomes the default ground where there is no LiDAR or national model, with three checks on its wrong scale tag; the corrected Copernicus model stays selectable; no mixed rule under forest (owner); the NAD83 step (done in 0.274.0); expected errors by land class in the QA report.
+
+## [0.274.0] — 2026-12-30
+- **North American products sit at their true place on the globe** (ADR 0153 §4; #347; the owner approved the fix on 29 December 2026). GEOID18 and CGG2013n83 give heights above the NAD83 ellipsoid, which PROJ treats as the same as WGS 84. NAD83's ellipsoid is not centred on the Earth, so products were about 1 m too high: 1.13 m at Burlington, 0.92 m at Tucson, 0.40 m in Oregon, 1.11 m at Ottawa. The anchor now takes off PROJ's NAD83(2011) to ITRF2014 step at epoch 2010.0, which moves each product's root transform; nothing inside a tile changes (below 0.2 mm across a kilometre). The manifest's `anchor` gains `ellipsoid_step_m` where the step applies. Other regions have no step and don't change.
+- The step and the EGM2008-to-region height offset move from `scripts/evaluate/score_terrain.py` into `crs.py` (`ellipsoid_step`, `height_offset`, `EGM2008_GRID`), for the GEDTM30 ground (V3) to use; the script imports them.
+
 ## [0.273.0] — 2026-12-30
 
 ### Added

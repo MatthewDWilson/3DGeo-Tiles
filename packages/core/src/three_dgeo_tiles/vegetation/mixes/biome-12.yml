@@ -28,6 +28,7 @@ rows:
   - land: forest
     realm: Australasia
     trees: *r2
+    low: {bracken: 1.00}
     evidence: estimate
   - land: wetland
     realm: Australasia

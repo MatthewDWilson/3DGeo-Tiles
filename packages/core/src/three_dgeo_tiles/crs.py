@@ -257,6 +257,65 @@ def assert_geoid_available(
     return float(h)
 
 
+#: The global geoid grid (EGM2008), for sources whose heights are EGM2008 (EPSG:3855).
+EGM2008_GRID = "us_nga_egm08_25.tif"
+#: Larger NAD83 steps than this are refused: the largest expected is about 1.6 m (Miami).
+MAX_ELLIPSOID_STEP_M = 2.0
+
+
+def ellipsoid_step(lon: npt.ArrayLike, lat: npt.ArrayLike) -> FloatArray:
+    """The region's ellipsoidal height minus the global (ITRF) one (ADR 0153 §4).
+
+    NAD83 is not centred on the Earth as ITRF is, and the geoid grids of North America are
+    made for it. Its heights are 1.13 m greater at Burlington, 0.92 m at Tucson and 0.40 m
+    in Oregon; in Alaska the sign turns. PROJ treats NAD83 to WGS 84 as no change, so the
+    step is taken here, from its NAD83(2011) to ITRF2014 operation at epoch 2010.0
+    (NAD83(CSRS) is the same frame to a few centimetres). The other regions' datums follow
+    ITRF within about a decimetre: no step. Refuses a "Ballpark" operation or a step of
+    :data:`MAX_ELLIPSOID_STEP_M` or more."""
+    lon_a = np.asarray(lon, dtype=np.float64)
+    lat_a = np.asarray(lat, dtype=np.float64)
+    geodetic = pyproj.CRS.from_user_input(horizontal_crs()).geodetic_crs
+    if geodetic is None or not geodetic.name.startswith("NAD83"):
+        return np.zeros_like(lon_a)
+    to_itrf = Transformer.from_crs("EPSG:6319", "EPSG:7912", always_xy=True, only_best=True)
+    if "Ballpark" in to_itrf.description:
+        raise GeoidGridError(f"PROJ has no real NAD83 step here: {to_itrf.description}")
+    zero = np.zeros_like(lon_a)
+    _, _, h, _ = to_itrf.transform(lon_a, lat_a, zero, zero + 2010.0, errcheck=True)
+    step: FloatArray = -np.asarray(h, dtype=np.float64)
+    if not (np.isfinite(step).all() and np.abs(step).max() < MAX_ELLIPSOID_STEP_M):
+        raise GeoidGridError(f"implausible NAD83 step: {step.min()} to {step.max()} m")
+    return step
+
+
+def height_offset(x: npt.ArrayLike, y: npt.ArrayLike) -> FloatArray:
+    """What to add to an EGM2008 height at ``x``, ``y`` (processing CRS) for the region's
+    height: up to the ellipsoid with EGM2008's grid, across to the region's own ellipsoid
+    (:func:`ellipsoid_step`), and down with the region's grid. Both grids must be on
+    PROJ's path (``fetch-geoid``)."""
+    xa, ya = np.asarray(x, dtype=np.float64), np.asarray(y, dtype=np.float64)
+    transformer = vertical_transformer()  # checks the region's grid, registers the folder
+    folder = register_grid_dir()
+    if not (folder / EGM2008_GRID).is_file():
+        raise GeoidGridError(
+            f"{EGM2008_GRID} is missing: run `pixi run fetch-geoid --region <region>`"
+        )
+    if region().geoid_grid == EGM2008_GRID:
+        return np.zeros_like(xa)
+    lon, lat, region_n = transformer.transform(xa, ya, np.zeros_like(xa), errcheck=True)
+    egm = Transformer.from_pipeline(
+        "proj=pipeline step proj=unitconvert xy_in=deg xy_out=rad "
+        f"step inv proj=vgridshift grids={EGM2008_GRID} multiplier=-1 "
+        "step proj=unitconvert xy_in=rad xy_out=deg"
+    )
+    _, _, egm_n = egm.transform(lon, lat, np.zeros_like(lon), errcheck=True)
+    offset: FloatArray = np.asarray(egm_n) - np.asarray(region_n) + ellipsoid_step(lon, lat)
+    if not np.isfinite(offset).all() or np.abs(offset).max() > 10:
+        raise GeoidGridError(f"implausible height offset: {offset.min()} to {offset.max()} m")
+    return offset
+
+
 @dataclass(frozen=True)
 class Anchor:
     """The shared ENU origin: AOI centroid at H = 0 m in the region's height system."""
@@ -268,6 +327,11 @@ class Anchor:
     lat: float
     h: float
     ecef: tuple[float, float, float]
+    #: The region's ellipsoidal height minus the global one at the anchor
+    #: (:func:`ellipsoid_step`; 0 outside North America). Subtracted from every
+    #: ellipsoidal height before it becomes ECEF, so the product sits at its true place
+    #: on the globe (ADR 0153 §4, #347); ``h`` stays the region's own.
+    step: float = 0.0
 
     @property
     def rotation(self) -> FloatArray:
@@ -305,9 +369,17 @@ def ecef_to_geodetic(xyz: npt.ArrayLike) -> FloatArray:
 
 def make_anchor(x: float, y: float, transformer: Transformer, H: float = 0.0) -> Anchor:
     lon, lat, h = transformer.transform(x, y, H, errcheck=True)
-    e = geodetic_to_ecef(lon, lat, h)
+    step = round(float(ellipsoid_step(np.array([float(lon)]), np.array([float(lat)]))[0]), 4)
+    e = geodetic_to_ecef(lon, lat, h - step)
     return Anchor(
-        x, y, H, float(lon), float(lat), float(h), (float(e[0]), float(e[1]), float(e[2]))
+        x,
+        y,
+        H,
+        float(lon),
+        float(lat),
+        float(h),
+        (float(e[0]), float(e[1]), float(e[2])),
+        step,
     )
 
 
@@ -361,7 +433,7 @@ def nztm_to_enu(
     transformer = transformer or vertical_transformer()
     p = np.asarray(xyz, dtype=np.float64)
     lon, lat, h = transformer.transform(p[..., 0], p[..., 1], p[..., 2], errcheck=True)
-    return ecef_to_enu(geodetic_to_ecef(lon, lat, h), anchor)
+    return ecef_to_enu(geodetic_to_ecef(lon, lat, np.asarray(h) - anchor.step), anchor)
 
 
 def enu_to_gltf(enu: npt.ArrayLike) -> npt.NDArray[np.float32]:
