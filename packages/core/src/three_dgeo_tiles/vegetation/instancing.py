@@ -1500,10 +1500,16 @@ GENERATED_MODELS: dict[str, Any] = {
 
 def texture_credits(textures: TextureSet) -> list[dict[str, Any]]:
     """The textures that are not generated here, with what their licences ask to be
-    credited (source, author, licence), sorted by file."""
+    credited (source, author, licence), sorted by file. ``title`` (the source's own) and
+    ``credit`` (as the source words it) come with texture sets that carry them: CC BY 2.0
+    and 3.0 ask for both."""
     keys = ("description", "author", "licence", "licence_url", "source")
     return [
-        {"file": n, **{k: r.get(k) for k in keys}}
+        {
+            "file": n,
+            **{k: r.get(k) for k in keys},
+            **{k: r[k] for k in ("title", "credit") if k in r},
+        }
         for n, r in sorted(textures.records.items())
         if r.get("licence") != GENERATED_TEXTURES
     ]
