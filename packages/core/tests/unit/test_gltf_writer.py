@@ -573,11 +573,13 @@ def test_slots_validate_in_every_encoding(tmp_path: Path, enc: GltfEncoding) -> 
 #: SHA-256 of GLBs written with no normal or occlusion slot and no second UV set, with the
 #: generator string fixed. They were computed with the writer as it was before those
 #: fields existed (0.58.0), so a change to default output fails here.
+#: ADR 0150 part 2: the schema declares four tree fields. Only the schema moved: the binary
+#: chunk and the rest of the glTF JSON are as before (checked against 0.283.0).
 PINNED = {
-    "boxes": "1a412b9c65f2fd5eaab10c1dd46c4ef25b3927783abf7bdce66a22b0b697283d",
-    "boxes-quantized-meshopt": "e78c9710c29a5506ebf90928cdaee81f10b7110534947fc00bdf1176f2511adc",
-    "terrain": "27a4b09e1bd1ee193a85f4b6c4c276ed7b2b562e1b02f4b437383db64a976d1d",
-    "season-set": "c42e344e1032061960603b0c55595238ca142af89b959737e2534528a5c1dabd",
+    "boxes": "bf9f19692f7062969715972e8f23ca68017a7c15365125bf5f6735bb04f61706",
+    "boxes-quantized-meshopt": "bedf167366bec6b2a1c2550d6278605d1e8818ea6925ea71b247cb36b7ded79c",
+    "terrain": "d7bb12a5833b3a0b912a57e9a71282812679b480b29ffe9e0686b5106886a977",
+    "season-set": "7aefea2570a942ffbe84289ce0b99788c83bbbe4b3d125a52dfbda529cc930c3",
 }
 
 

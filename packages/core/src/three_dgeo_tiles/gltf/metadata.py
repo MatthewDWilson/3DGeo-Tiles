@@ -46,6 +46,11 @@ FEATURE_COLUMNS: dict[str, PropertyType] = {
     "reconstruction_method": "STRING",
     "synthetic_appearance": "UINT8",
     "style_profile": "STRING",
+    # trees (ADR 0150 part 2); "" on other features
+    "species_source": "STRING",
+    "model_name": "STRING",
+    "model_version": "STRING",
+    "model_sha256": "STRING",
 }
 
 HEIGHT_SOURCES = (
@@ -71,6 +76,12 @@ _DESCRIPTIONS = {
     "lod": "|".join(LODS),
     "synthetic_appearance": "1 if colours/appearance are style-inferred, not observed",
     "style_profile": "<profile id>@<version>",
+    "species_source": (
+        "trees: user | recorded | city | local_land_cover | global_land_cover | generic"
+    ),
+    "model_name": "trees: the library model drawn in the detail tiles (empty without one)",
+    "model_version": "trees: the model's version in the pinned 3DGeo-Flora release",
+    "model_sha256": "trees: the model's digest, model_sha256 (ADR 0149)",
 }
 
 #: Little-endian dtype strings for the integer property types.

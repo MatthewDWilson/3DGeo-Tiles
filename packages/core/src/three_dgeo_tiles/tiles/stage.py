@@ -326,6 +326,11 @@ class TilesStage:
             ),
             key=lambda d: (d["id"], d["version"]),
         )
+        # ADR 0150 part 2: the library models the trees use, from the vegetation layer
+        used = {
+            m["name"]: m for layer in layers for m in upstream[layer].outputs.get("tree_models", ())
+        }
+        tree_models = [used[n] for n in sorted(used)]
         files = {
             str(p.relative_to(ws.path)): _sha256(p)
             for p in sorted(ws.path.rglob("*"))
@@ -363,6 +368,7 @@ class TilesStage:
             # Shared model libraries the tiles reference, published beside the product
             # (``<output>/libraries/<id>/<version>/``, ADR 0086); only when used.
             **({"libraries": libraries} if libraries else {}),
+            **({"models": tree_models} if tree_models else {}),
             # ADR 0105: the restricted licence the user accepted; only when there is one.
             **({"output_licence": attr["output_licence"]} if "output_licence" in attr else {}),
             # ADR 0150 part 1
