@@ -1,0 +1,19 @@
+# RESOLVE biome 6. Boreal forests and taiga.
+scope: biome
+id: "06"
+name: Boreal Forests/Taiga
+author: m12
+date: "2026-12-30"
+status: reviewed
+rows:
+  - land: forest
+    trees: &r1 {Picea: 0.45, Pinus: 0.20, Larix: 0.10, Abies: 0.05, Betula: 0.15, Populus: 0.05}
+    evidence: estimate
+  - land: [scrub, grassland]
+    trees: *r1
+    low: {grass_rough: 1.00}
+    evidence: estimate
+  - land: wetland
+    trees: *r1
+    low: {wiwi: 0.50, raupo: 0.25, kuawa: 0.25}
+    evidence: estimate
