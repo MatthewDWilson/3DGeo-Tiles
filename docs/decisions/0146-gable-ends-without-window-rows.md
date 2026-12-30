@@ -137,3 +137,25 @@ on. Validator: 0 errors, 0 warnings in both.
   decides otherwise at the H review.
 - **No site with large template gables was built here.** The Basel building that
   prompted this is in the Phase 2 agent's data; the rule is the same for templates.
+
+## Amendment (30 December 2026): whole windows at the top of a wall
+From the review of the merged facade work (#327), behind the same switch (`gable_plain`, so only with a style pack).
+
+The storeys come from the building's lowest eaves. On a taller wall of the same building, or beside a step in a wall, the top edge cut through a row of windows. Now, one bay wide and one storey high:
+
+- **Fitted:** where at least 0.65 of a storey (`top_fit_share`) is there and its top is nearly level (within a fifth of that height), the storey is drawn to the height that is there, so its window is whole and a little lower. A first version left these windows out too, and the pictures showed two-storey walls that lost their upper windows.
+- **Plain:** with less than that, or under a slope or a step, there is no window.
+
+Gables keep their own rules above, and shared walls theirs (ADR 0078). A window cut only from below, by rising ground, stays.
+
+**Results at Kaiapoi** with a style pack, main (0.260.5) against this change:
+
+| | Before | After |
+|---|---|---|
+| Buildings with a plain wall top | none | 2,647 of 4,642 |
+| Wall made plain at the top | none | 37,850 m² (the gable rule: 49,901 m²) |
+| Buildings with a fitted top storey | none | 378 (7,417 m²) |
+| Building tiles | 25.45 MB | 26.48 MB |
+| Validator errors | 0 | 0 |
+
+`GABLE_VERSION` is 7.

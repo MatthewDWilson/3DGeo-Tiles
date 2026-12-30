@@ -208,3 +208,21 @@ def test_the_plain_bay_keeps_to_the_walls_own_shape() -> None:
     p = door.place(door.fit_of(box, 0.0, 3.0, 3.0, w.DEFAULTS), (4.0, 0.0, 5.0, 0.0), 1.0)
     tall, _ = door.bay_panel(p, 0.0, 0.0, 1.8, walls=box, door_top=2.1)
     assert tall[..., 2].max() == pytest.approx(2.1 + door.PANEL_OVER_DOOR_M)
+
+
+def test_a_door_too_close_to_its_wall_takes_the_next_colour_that_is_not() -> None:
+    """Review on #327: a door almost the colour of its wall is not seen."""
+    palette = [{"colour": c, "weight": 1} for c in ("#f2f0ea", "#eeeeee", "#243a55", "#7a2a26")]
+    assert door.colour_difference("#000000", "#ffffff") == pytest.approx(100.0, abs=0.1)
+    assert door.colour_difference("#f2f0ea", "#f2f0ea") == 0.0
+    # clear of the wall: kept
+    assert door.colour_clear_of_wall("#243a55", "#f0ede6", palette) == "#243a55"
+    # a white door on an off-white wall: the next in the palette is as pale, so the one after
+    assert door.colour_difference("#f2f0ea", "#f0ede6") < door.MIN_WALL_CONTRAST
+    assert door.colour_clear_of_wall("#f2f0ea", "#f0ede6", palette) == "#243a55"
+    # the last of the palette goes round to the first
+    assert door.colour_clear_of_wall("#7a2a26", "#7c2c28", palette) == "#f2f0ea"
+    # none far enough: the furthest; a one-colour palette keeps its colour
+    pale = palette[:2]
+    assert door.colour_clear_of_wall("#f2f0ea", "#f0f0f0", pale) in {"#f2f0ea", "#eeeeee"}
+    assert door.colour_clear_of_wall("#f2f0ea", "#f2f0ea", pale[:1]) == "#f2f0ea"
