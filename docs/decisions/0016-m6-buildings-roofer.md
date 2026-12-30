@@ -208,3 +208,4 @@ The new model is better than the first at 27 of the 30, and better than the bloc
 - A surface model made from the same LiDAR can hold the crane too, and then the rule finds nothing.
 - A site without a surface model has no check.
 - On an unfinished building the rule leaves what the LiDAR saw of it, which can be far below the finished building.
+- Thin parts far above the rest of a roof stay (issue #375). At Zurich 36 of them stand more than 12 m above it. Against the official buildings 3 are mostly wrong, 11 are real and 22 are the edge of a taller neighbour at its true height. A rule that left such edge points out made more roofs worse than better.
