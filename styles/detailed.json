@@ -3,7 +3,7 @@
   "version": "1.17.0",
   "scope": "global",
   "provisional": false,
-  "description": "The detailed preset (v1.0 plan V1, ADR 0155): the default profile plus a building style pack per building by region (--style auto) and the street detail: mapped street furniture, signs, parked cars in painted bays, kerbs, raised footpaths, mapped crossings, fine surface relief, contact shadows and waves. Seasons and species from land cover stay separate switches.",
+  "description": "The detailed preset (v1.0 plan V1, ADR 0155): the default profile plus a building style pack per building by region (--style auto) and the street detail: mapped street furniture, signs, parked cars in mapped spaces and car parks, kerbs, raised footpaths, mapped crossings, fine surface relief, contact shadows and waves. Seasons and species from land cover stay separate switches.",
   "global_seed": 0,
   "building": {
     "facade_palette": {

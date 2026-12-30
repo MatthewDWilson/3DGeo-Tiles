@@ -18,7 +18,7 @@ Procgen measured a draft at Kaiapoi (30 December): the street detail added 9% to
 1. **The preset is a style file,** `styles/detailed.json`, chosen with `--style detailed` on the command line, or style `detailed` in an API request. It is today's `styles/default.json` with nothing changed, plus:
    - `building.pack: {id: auto, boundaries: osm}`: a building style pack for each building, chosen by the OpenStreetMap boundary it stands in, as `--style auto` does;
    - the street detail as procgen measured it:
-     - `furniture`: mapped street lamps, power poles, benches, bollards, waste baskets, bus stops (with a shelter where tagged) and bicycle parking; give-way and stop signs; parked cars filling 55% of painted bays;
+     - `furniture`: mapped street lamps, power poles, benches, bollards, waste baskets, bus stops (with a shelter where tagged) and bicycle parking; give-way and stop signs; parked cars in mapped parking spaces and in rows generated in paved car parks (ADR 0116);
      - `road.kerb`, `road.footpath`, `road.markings.crossings` and `road.detail`;
      - `ground.detail` and `ground.contact_shadow`;
      - `water.waves`.
@@ -26,6 +26,7 @@ Procgen measured a draft at Kaiapoi (30 December): the street detail added 9% to
    - **`furniture.rule_lamps`** (lamps every 45 m on streets with none mapped): the preset draws what is mapped, and the spacing was set on New Zealand streets.
    - **Seasons:** they stay their own switch. They add about 50% at Kaiapoi, twice the 25% budget. This departs from the plan's wording; see Consequences.
    - **Species from land cover and the low plants placed by it** (ADR 0151): they stay their own switch (`vegetation.species_from_land`). The switch changes the trees too, it needs land-cover sources that no shipped profile lists yet, and outside the biomes with low-plant lists it plants nothing. A later preset can add it once the profiles carry those sources.
+   - **Kerbside parked cars** (ADR 0134).
    - The furniture classes procgen didn't measure (gates, signals, wires and the newer models such as post boxes).
 3. **Its sources are fetched with it.** `acquire --style detailed` adds `osm.boundaries`, which the pack by region chooses by, and `osm.way_tags`, which the landmark looks match (church, castle, mosque, stadium; ADR 0131, 0133, 0136). Before this, no shipped profile listed `osm.way_tags`, so every styled build gave its landmarks ordinary looks: the owner saw the Grossmünster in Zurich with office windows (hub #65, 30 December). `sources.config.style_sources` now reads any style file or preset, and adds:
    - for a style with building packs (`--style auto`, a preset, or a file naming a pack): `osm.way_tags`;
