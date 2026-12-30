@@ -1,0 +1,15 @@
+# Region profile (ADR 0097 pattern; v1.0 plan V4, V5b): Sabah, Malaysia, in WGS 84 / UTM
+# zone 50N with EGM2008 heights, for the Danum Valley and Sepilok forests.
+id: my-utm50
+country: MY
+horizontal_crs: EPSG:32650
+horizontal_name: WGS 84 / UTM zone 50N
+vertical_crs: EPSG:3855   # EGM2008 height, the height system of Copernicus GLO-30
+vertical_name: EGM2008
+geoid_grid: us_nga_egm08_25.tif
+geoid_sha256: 4191d471eefebf24091b56dbc604353cb3b8cf8cc70e448bb9ae56a272bef17a
+geoid_operation: compose
+separation_range: [40.0, 60.0]   # h - H at the check point
+check_point: [587000.0, 548000.0]   # Danum Valley
+grid: config/tiling/my-utm50n-quadtree.yml
+traffic_side: left

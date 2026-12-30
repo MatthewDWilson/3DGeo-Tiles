@@ -2,6 +2,36 @@
 
 All notable changes to 3DGeo-Tiles are recorded here. The format loosely follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions follow [Semantic Versioning](https://semver.org); see `VERSIONING.md` for the project's policy and why it starts at 0.1.0.
 
+## [0.266.1] — 2026-12-30
+
+- **Terrain without LiDAR scored at ten forests and five cities (v1.0 plan, V5b; PR #351).** Scripts, region files and documentation only; no product changes.
+  - `scripts/evaluate/score_terrain.py` leaves buildings out, reads compound coordinate systems, and includes the height step between NAD83 and the global system. `forest_terrain_rules.py` is the script behind the forest comparison.
+  - New regions for three forest sites: `no-utm32` (Nordmarka), `us-utm10` (H.J. Andrews) and `my-utm50` (Sabah).
+  - ADR 0097 records the owner's decision that the ground without LiDAR comes from one source: the rule that took the lower of two models under tall trees is not adopted. METHODS keeps the comparison as evidence.
+
+## [0.266.0] — 2026-12-30
+
+### Changed
+- **Windows on shared walls, and storeys fitted too low (ADR 0078 and ADR 0146 amendments; PR #338).** Default products change where buildings have facade textures.
+  - **Shared walls:** the part of a wall that a neighbour covers has no windows, in whole window bays. Before, each wall triangle was judged by its centre, so windows were cut on the diagonal, and a neighbour's corner could remove a window.
+  - **Thin storeys:** a low step or wall no longer sets the storey height of the whole building, which drew its windows as stripes.
+  - **Wall tops, only with a style pack (`gable_plain`):** a window that the top of a wall would cut is fitted to the wall, or left out where there is no room.
+  - The buildings stage's fingerprint gains `WALLS_VERSION`, and `buildings_qa.json` gains the block `plain_walls`. Nothing changes in the feature table.
+
+## [0.265.0] — 2026-12-30
+
+### Changed
+- **Porches, fences and door colours (ADR 0143 amendment; review on #327).** A porch keeps out of the carriageway as well as other buildings (`PORCH_VERSION` 7). The buildings stage writes the footprints of the porches it draws to `_porches.parquet` (only when it draws one; not part of the product), and the barriers stage leaves out the piece of each fence, hedge or wall line inside a footprint, with the QA block `porch_gaps`; a product without porches keeps its barriers. A door less than 15 (CIE76) from its wall as drawn takes the next clear colour of its own palette, with no random draw (`DOOR_VERSION` 6); this changes about 14% of door colours in the default style too. Kaiapoi, Canterbury pack: doors close to their wall 573 to 2 of 4,642; 96 fence lines cut, 213 m; 4 porches that stood in a road are left out.
+
+## [0.264.4] — 2026-12-30
+
+- **Licence pages** (V9 of the v1.0 plan; documentation only). `docs/licences.md` explains the overall licence that every product now states, and what it lets you do. `docs/PRODUCTS.md` describes the new licence, version and commit fields. The Global Urban Tree Inventory is cited as a paper that helped to find sources; the credit goes to the city tree inventories used. The pages on product IDs say that a new commit gives a new ID.
+
+## [0.264.3] — 2026-12-30
+
+### Added
+- **Release files for 3DGeo-Flora** (ADR 0149 section 1, with an amendment; v1.0 plan, V3f; PR #354): `scripts/library_release.py` packs the plant library as one zip per model, one file per texture, `library-lock.json` and `ATTRIBUTION.md`, for exported and generated models alike. With `--previous` it packs only what changed, and fails if a model changed but its version didn't. `--check` compares the generated models here with a published lock. Products are unchanged.
+
 ## [0.264.2] — 2026-12-30
 - **Fix: `product_id` in the root `tileset.json`** named the stage's temporary folder (`.partial-<id>`), not the product (found by the docs agent). It now matches the product folder and `latest.json`; an integration test checks it. **Fix: the one-line `credits`** named a user file by its ID prefix ("user"); it now uses the file's title, as `ATTRIBUTION.md` does.
 

@@ -1,0 +1,16 @@
+# Region profile (v1.0 plan V4, V5b): the United States, UTM zone 10N, for the H.J. Andrews
+# Experimental Forest, Oregon. As us-utm12 and us-utm18 (ADR 0065, 0094) in another zone.
+id: us-utm10
+country: US
+horizontal_crs: EPSG:6339
+horizontal_name: NAD83(2011) / UTM zone 10N
+vertical_crs: EPSG:5703   # NAVD88, the height system of 3DEP LiDAR and DEMs
+vertical_name: NAVD88
+geoid_grid: us_noaa_g2018u0.tif   # GEOID18 (CONUS)
+geoid_operation: compose
+# sha256 of the grid fetched from cdn.proj.org on 2026-12-17 (16,742,155 bytes).
+geoid_sha256: fa9a407ac7ee3f5a3694008e4bcd09ce9cc250452f0c3b11700a4960340abce2
+separation_range: [-23.0, -20.0]   # h - H at the check point
+check_point: [565000.0, 4897000.0]   # H.J. Andrews
+grid: config/tiling/us-utm10n-quadtree.yml
+traffic_side: right

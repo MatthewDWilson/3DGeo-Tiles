@@ -1,0 +1,15 @@
+# Region profile (ADR 0097 pattern; v1.0 plan V4, V5b): southern Norway in ETRS89 / UTM
+# zone 32N with NN2000 heights, Kartverket's national systems. For Nordmarka, Oslo.
+id: no-utm32
+country: "NO"
+horizontal_crs: EPSG:25832
+horizontal_name: ETRS89 / UTM zone 32N
+vertical_crs: EPSG:5941   # NN2000 height
+vertical_name: NN2000
+geoid_grid: no_kv_HREF2018B_NN2000_EUREF89.tif   # Kartverket, PROJ-data
+geoid_sha256: 112a42506e079a9c3f7a7a134729e4160494b101f5a9a8bcd6f5e99852b52275
+geoid_operation: compose
+separation_range: [38.0, 41.0]   # h - H at the check point
+check_point: [591000.0, 6657000.0]   # Nordmarka
+grid: config/tiling/no-utm32n-quadtree.yml
+traffic_side: right
