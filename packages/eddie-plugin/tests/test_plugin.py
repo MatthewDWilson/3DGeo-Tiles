@@ -401,7 +401,7 @@ MARK = {
     "restricted": True,
     "licences": ["CC-BY-NC-4.0"],
     "reasons": ["non-commercial"],
-    "sources": ["guti"],
+    "sources": ["user.species_areas.trees"],
     "notice": "Non-commercial use only (CC-BY-NC-4.0).",
 }
 
