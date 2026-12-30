@@ -316,6 +316,20 @@ def test_a_roof_over_part_of_a_lone_deck_is_filled_in() -> None:
     assert np.allclose(prof.z, 30.0 + 0.04 * prof.stations, atol=0.1)
 
 
+def test_a_roof_without_surface_values_and_no_deck_beside_it_is_bridged() -> None:
+    """The DSM itself has no value under the roof: the gap is interpolated."""
+    roof = shapely.box(30, 4, 60, 6)
+    h = _heights([PATH], [roof])
+    with_roof = h.dsm
+    h.dsm = lambda x, y: np.where(shapely.contains_xy(roof, x, y), np.nan, with_roof(x, y))
+    prof, how = h.profile(PATH)
+    assert how == FILLED
+    assert np.isfinite(prof.z).all()
+    under = (prof.stations > 30) & (prof.stations < 60)
+    assert under.sum() > 10
+    assert np.allclose(prof.z[under], 30.0 + 0.04 * prof.stations[under], atol=0.1)
+
+
 def test_a_roofed_deck_with_nothing_to_go_by_stays_as_measured() -> None:
     roof = shapely.box(-1, 4, 101, 6)
     level_2 = DeckLine(ROAD.line, ROAD.width_m, 2)  # another bridge, not this one
