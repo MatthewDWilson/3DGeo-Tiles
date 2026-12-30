@@ -16641,7 +16641,10 @@
    "genus": "Euphorbia",
    "species": [
     "Euphorbia ingens",
-    "Euphorbia candelabrum"
+    "Euphorbia candelabrum",
+    "Euphorbia abyssinica",
+    "Euphorbia ampliphylla",
+    "Euphorbia cooperi"
    ],
    "family": "Euphorbiaceae",
    "form": "candelabra_succulent",

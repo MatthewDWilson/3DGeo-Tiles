@@ -311,6 +311,26 @@
   "Cupressus sempervirens": {
    "form": "columnar_conifer"
   },
+  "Euphorbia abyssinica": {
+   "form": "candelabra_succulent",
+   "leaf": "E"
+  },
+  "Euphorbia ampliphylla": {
+   "form": "candelabra_succulent",
+   "leaf": "E"
+  },
+  "Euphorbia candelabrum": {
+   "form": "candelabra_succulent",
+   "leaf": "E"
+  },
+  "Euphorbia cooperi": {
+   "form": "candelabra_succulent",
+   "leaf": "E"
+  },
+  "Euphorbia ingens": {
+   "form": "candelabra_succulent",
+   "leaf": "E"
+  },
   "Ficus benghalensis": {
    "form": "banyan",
    "leaf": "E"
@@ -1174,10 +1194,6 @@
   },
   "Euonymus": {
    "form": "small_multistem",
-   "leaf": "E"
-  },
-  "Euphorbia": {
-   "form": "candelabra_succulent",
    "leaf": "E"
   },
   "Euterpe": {

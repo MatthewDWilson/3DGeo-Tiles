@@ -14,6 +14,7 @@ from PIL import Image
 from three_dgeo_tiles.vegetation import arid_models as am
 from three_dgeo_tiles.vegetation import instancing as inst
 from three_dgeo_tiles.vegetation import phenology as ph
+from three_dgeo_tiles.vegetation import taxa
 
 NAMES = sorted(am.MODELS)
 ENTRIES = {m["name"]: m for m in json.loads(inst.MODELS_PATH.read_text(encoding="utf-8"))["models"]}
@@ -110,3 +111,18 @@ def test_flowers_have_a_window() -> None:
             assert ENTRIES[name]["flower"]["part"] in {
                 p.name for p in inst.GENERATED_MODELS[name]().parts
             }
+
+
+def test_a_bare_euphorbia_is_not_drawn_as_a_tree() -> None:
+    """In a city inventory it is more often a poinsettia or a pencil cactus (the M12 agent,
+    31 December 2026), so only the tree species are named."""
+    table, index = taxa.load_table(), taxa.model_index(list(ENTRIES.values()))
+    shapes = {n: e["shapes"] for n, e in ENTRIES.items()}
+
+    def drawn(name: str) -> taxa.Resolution:
+        return taxa.resolve(taxa.parse(name), table, index, shapes)
+
+    ingens = drawn("Euphorbia ingens")
+    assert (ingens.model, ingens.leaf) == ("candelabra_euphorbia", "E")
+    for name in ("Euphorbia", "Euphorbia pulcherrima", "Euphorbia tirucalli"):
+        assert drawn(name) == taxa.NONE, name
