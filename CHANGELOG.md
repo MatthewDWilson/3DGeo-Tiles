@@ -2,6 +2,19 @@
 
 All notable changes to 3DGeo-Tiles are recorded here. The format loosely follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions follow [Semantic Versioning](https://semver.org); see `VERSIONING.md` for the project's policy and why it starts at 0.1.0.
 
+## [0.270.4] — 2026-12-30
+
+### Removed
+- **The GUTI add-in** (#370; the owner, hub #65). `scripts/guti_species_areas.py`, `vegetation/guti.py` and their test are gone. They read a GUTI spreadsheet that a user downloaded, and no default build, profile or config used them. ADR 0105 §5 is amended with the reason: the open species priors (ADR 0113) do the same job from openly licensed inventories. GUTI stays cited as a paper, since its source lists gave the 480 city names behind the GBIF, OSM and TreeGOER layers. No part of the pipeline reads GUTI's data. The licence gate for a user's own non-commercial file is unchanged. No output changes.
+
+## [0.270.3] — 2026-12-30
+
+### Changed
+- **Documentation only: ADR 0154, building parts, parked** (#358, v1.0 plan item V2 b). The spike's counts at every built site and at Musina, why reading Overture's `building_part` records would change little at the v1.0 sites, and the condition for adding them later: parts are extra geometry inside the same building feature. The owner parked the decision (hub #65, 30 December 2026). No code or product changes.
+
+## [0.270.2] — 2026-12-30
+- **Draft land-cover mappings for the United States and Canada (ADR 0151, V1 plan V3s; PR #353).** `usgs.nlcd_2021.yml` (NLCD 2021, all 20 classes) and `nrcan.land_cover_2020.yml` (NRCan 2020 Land Cover of Canada, all 15 classes), both `status: draft`, so they are read only with `--landcover-drafts`; no build changes. Only what a class's definition states is set: NLCD forests set the leaf habit, Canada's needleleaf and broadleaf forests the leaf type; `origin` is native for NLCD 71 and 72 and planted for 81, and unknown elsewhere. A new test loads every shipped mapping and pins the NLCD origin values.
+
 ## [0.270.1] — 2026-12-30
 - **The stored validator report is short:** `qa/validator-report.json` keeps every error and warning with its full tree, and replaces the info-only branches with a count of each info message (`infoMessages`). The validator repeats each info per tile, so the report was 2.8 MB at Kaiapoi and 27 MB with seasons; it is now under 1 KB there. The error, warning and info totals are unchanged, and the QA report reads only those.
 - **Zero-area triangles get a defined normal in quantized tiles:** their normal (NaN) is written as 0 explicitly. It was written as 0 before by an undefined cast, which logged `invalid value encountered in cast`; the bytes are unchanged.
