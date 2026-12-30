@@ -125,6 +125,10 @@ class Mix:
     low: dict[str, float]
     evidence: str
     status: str
+    #: whether the row was chosen by the cell's leaf type or the ecoregions (the biome,
+    #: realm or ecoregion), for the tree's licence_refs (ADR 0151 §9)
+    by_leaf_type: bool = False
+    by_ecoregions: bool = False
 
 
 def _key(scope: str, ident: object) -> str:
@@ -173,14 +177,14 @@ class MixTable:
         lt = None if leaf_type in ("unknown", "", None) else leaf_type
         cc = country or iso3
         tries = (
-            ("ecoregion", None if not eco_id else str(eco_id)),
-            ("country", cc),
-            ("biome", None if not biome else _key("biome", biome)),
+            ("ecoregion", None if not eco_id else str(eco_id), True),
+            ("country", cc, False),
+            ("biome", None if not biome else _key("biome", biome), True),
             # mangroves have a biome of their own: a mangrove cell in another biome
             # (a harbour in a temperate ecoregion) takes it last
-            ("biome", MANGROVE_BIOME if land == "mangrove" else None),
+            ("biome", MANGROVE_BIOME if land == "mangrove" else None, False),
         )
-        for scope, ident in tries:
+        for scope, ident, by_eco in tries:
             f = self.files.get((scope, ident)) if ident else None
             if f is None:
                 continue
@@ -202,7 +206,8 @@ class MixTable:
                 parts += [r.realm] if r.realm else []
                 return Mix(
                     id="/".join(parts), scope=scope, trees=dict(r.trees), low=dict(r.low),
-                    evidence=r.evidence, status=f.status,
+                    evidence=r.evidence, status=f.status, by_leaf_type=bool(r.leaf_type),
+                    by_ecoregions=by_eco or bool(r.realm),
                 )  # fmt: skip
         return None
 

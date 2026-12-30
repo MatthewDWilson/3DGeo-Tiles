@@ -162,7 +162,7 @@ The Overture and `esa.worldcover_2021` sources work anywhere. A profile may also
 
 **Add only open data for now.** Whether non-commercial data may be combined with OpenStreetMap data, which almost every build uses, is still to be confirmed. [Adding your own data](licences.md#adding-your-own-data) has the advice and the alternative.
 
-**A list of trees with their species.** If you have one, such as a council's tree survey, the build can give those trees their species. Each tree matched to a name that the build recognises takes the shape of that species, and its record names the species (`taxon_drawn`). This needs no land cover data.
+**A list of trees with their species.** If you have one, such as a council's tree survey, the build can give those trees their species. Each tree matched to a name that the build recognises takes the shape of that species, and its record names the species (`taxon_drawn`), and its `licence_refs` name the list. This needs no land cover data.
 
 1. **Prepare the file:** points in a GeoJSON, GeoPackage or shapefile, with a column `species` or `genus` that holds the scientific name. Without a map projection in the file, the points are read as longitude and latitude.
 2. **Add a descriptor** to `config/sources/defaults.yml`, with the file's true licence and credit:

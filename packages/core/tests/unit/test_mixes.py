@@ -46,10 +46,13 @@ def test_low_plants_are_base_models_of_the_library() -> None:
 
 def test_wetlands_have_wetland_plants() -> None:
     """Every wetland row but the mangroves' plants raupo's genus, which grows on every
-    continent; bare rows have low plants and no trees."""
+    continent; bare rows have low plants and no trees. Mountain grassland (biome 10) and
+    tundra (biome 11) are exempt: their wet ground is sedge, rush and cottongrass, which
+    raupo doesn't stand for, and tundra's are shorter than any wetland plant we have."""
+    exempt = {"biome-14.yml", "biome-10.yml", "biome-11.yml"}
     for name, rs in mixes.all_rows().items():
         for r in rs:
-            if "wetland" in r.land and name != "biome-14.yml":
+            if "wetland" in r.land and name not in exempt:
                 assert "raupo" in r.low, (name, r.land, r.realm)
             if "bare" in r.land:
                 assert r.low and not r.trees, (name, r.realm)
@@ -139,6 +142,45 @@ def test_mangrove_cells_fall_to_the_mangrove_biome(tmp_path: Path) -> None:
         land="mangrove", origin="unknown", leaf_type=None, eco_id=190, country="NZ", biome=4
     )
     assert pick is not None and pick.id == "biome:14/mangrove/native"
+    # ADR 0151 §9: this fallback is the cell's land, not the ecoregions
+    assert not pick.by_ecoregions
+
+
+def test_a_pick_says_whether_leaf_type_or_ecoregions_chose_it(tmp_path: Path) -> None:
+    """ADR 0151 §9: for the tree's licence_refs."""
+    t = _table(tmp_path)
+    kw = {"origin": "unknown", "leaf_type": None, "country": "NZ"}
+    eco = t.pick(land="forest", eco_id=190, biome=4, **kw)  # type: ignore[arg-type]
+    assert eco is not None and eco.by_ecoregions and not eco.by_leaf_type
+    country = t.pick(land="scrub", eco_id=None, biome=4, **kw)  # type: ignore[arg-type]
+    assert country is not None and not country.by_ecoregions
+    biome = t.pick(land="wetland", eco_id=None, biome=4, **kw)  # type: ignore[arg-type]
+    assert biome is not None and biome.by_ecoregions
+    base = {"land": "forest", "origin": "unknown", "eco_id": None, "biome": 4}
+    needle = t.pick(leaf_type="needleleaf", realm="Palearctic", **base)  # type: ignore[arg-type]
+    assert needle is not None and needle.by_leaf_type and needle.by_ecoregions
+
+
+def test_a_tree_credits_the_sources_that_chose_its_mix() -> None:
+    """ADR 0151 §9: the land's source always, the origin's where known, the leaf type's
+    where the row asked for one, the ecoregions where they chose."""
+    import numpy as np
+
+    from three_dgeo_tiles.landcover.reader import Site
+
+    site = Site(country="NZ", map_path=None, sources=["a", "b"], ecoregion_source="eco")
+    props = {"land": np.array([1, 1]), "origin": np.array([0, 2]), "leaf_type": np.array([1, 1])}
+    srcs = {"land": ["b", "b"], "origin": ["", "a"], "leaf_type": ["a", "a"]}
+
+    def mix(**kw: bool) -> mixes.Mix:
+        return mixes.Mix(id="m", scope="biome", trees={}, low={}, evidence="", status="", **kw)
+
+    assert vs._mix_refs(site, mix(), props, srcs, 0) == {"b"}  # type: ignore[arg-type]
+    assert vs._mix_refs(site, mix(), props, srcs, 1) == {"a", "b"}  # type: ignore[arg-type]
+    both = mix(by_leaf_type=True, by_ecoregions=True)
+    assert vs._mix_refs(site, both, props, srcs, 0) == {"a", "b", "eco"}  # type: ignore[arg-type]
+    no_eco = Site(country="NZ", map_path=None, sources=["a", "b"])
+    assert vs._mix_refs(no_eco, both, props, srcs, 0) == {"a", "b"}  # type: ignore[arg-type]
 
 
 def test_bad_files_are_refused(tmp_path: Path) -> None:

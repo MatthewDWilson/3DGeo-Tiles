@@ -30,6 +30,10 @@ class LandMap:
     filled: dict[str, dict[str, int]] = field(default_factory=dict)
     #: source id -> class code -> cells, for codes the mapping does not list
     unmapped: dict[str, dict[int, int]] = field(default_factory=dict)
+    #: the sources in order, and per property which one gave each cell (1-based index
+    #: into ``order``, 0 none): a tree credits the sources that chose it (ADR 0151 §9)
+    order: list[str] = field(default_factory=list)
+    source_of: dict[str, npt.NDArray[np.uint8]] = field(default_factory=dict)
 
     def at(self, rows: npt.NDArray[np.int64], cols: npt.NDArray[np.int64]) -> dict[str, list[str]]:
         """Each property's value name at the given cells; cells off the map are unknown."""
@@ -73,6 +77,7 @@ def build(layers: Sequence[tuple[SourceMapping, Grid]]) -> LandMap:
         if g.shape != shape:
             raise ValueError(f"{m.source_id}: grid shape {g.shape}, expected {shape}")
     grids = {p: np.zeros(shape, dtype=np.uint8) for p in PROPERTIES}
+    source_of = {p: np.zeros(shape, dtype=np.uint8) for p in PROPERTIES}
     filled: dict[str, dict[str, int]] = {m.source_id: {} for m, _ in layers}
     unmapped: dict[str, dict[int, int]] = {}
     for m, g in layers:
@@ -87,7 +92,7 @@ def build(layers: Sequence[tuple[SourceMapping, Grid]]) -> LandMap:
         if missing:
             unmapped[m.source_id] = missing
     for prop in PROPERTIES:  # land first: where_land reads it
-        for m, g in layers:
+        for n, (m, g) in enumerate(layers, start=1):
             if prop == "land" and m.where_land is not None:
                 continue
             lookup = m.lookup(prop)
@@ -102,5 +107,9 @@ def build(layers: Sequence[tuple[SourceMapping, Grid]]) -> LandMap:
             if m.where_land is not None:
                 take &= np.isin(grids["land"], [code("land", v) for v in m.where_land])
             grids[prop][take] = values[take]
+            source_of[prop][take] = n
             filled[m.source_id][prop] = int(take.sum())
-    return LandMap(grids=grids, filled=filled, unmapped=unmapped)
+    return LandMap(
+        grids=grids, filled=filled, unmapped=unmapped,
+        order=[m.source_id for m, _ in layers], source_of=source_of,
+    )  # fmt: skip

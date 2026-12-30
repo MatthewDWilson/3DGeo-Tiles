@@ -121,7 +121,7 @@ With `vegetation.species_from_land: true`, a build chooses tree species by the l
 
 ### A species mix
 
-The shipped mixes cover nine of the world's 14 biomes, and all of them are estimates. A mix for your country or ecoregion replaces them there, and builds use it as soon as it is merged as `reviewed`.
+The shipped mixes cover all 14 of the world's biomes, and all of them are estimates. A mix for your country or ecoregion replaces them there, and builds use it as soon as it is merged as `reviewed`.
 
 1. **Choose the area.** A build looks for the ecoregion's file first, then the country's, then the biome's. Within a file, a row that fits better wins. If no row fits the land, the next file is tried, so a file may hold only the rows you know about.
 
