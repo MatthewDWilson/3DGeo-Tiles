@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
-"""The models of single buildings (ADR 0157): every model and its record."""
+"""The models of single buildings (ADR 0156): every model and its record."""
 
 from __future__ import annotations
 

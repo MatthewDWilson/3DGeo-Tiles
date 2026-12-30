@@ -3,7 +3,7 @@
 - **Status:** proposed (it changes styled builds only; it waits for the owner's look at the pictures)
 - **Date:** 31 December 2026
 - **Workstream:** procedural (`procgen`) for the drawing; the buildings stage and the style schema are the Phase 2 agent's, who reviews; the looks are the styles agent's
-- **Related:** ADR 0115 (looks and their `windows` block), ADR 0133 and 0136 (landmark looks), ADR 0029 (a facade texture per group), ADR 0078 (walls fitted in whole bays), register #361 row 42
+- **Related:** ADR 0115 (looks and their `windows` block), ADR 0133 and 0136 (landmark looks), ADR 0029 (a facade texture per group), ADR 0078 (walls fitted in whole bays), register #361 row 45
 
 ## Context
 
@@ -47,7 +47,7 @@ So the styles agent switches the generic church to `arched` in its own release, 
 
 ## Limits
 
-- **Tall storeys.** A wall is fitted in whole storeys, so a church wall lower than its look's 8 m storey has no window row, and one of 12 m has one row with plain wall above.
+- **Tall storeys.** A wall is fitted in whole storeys, and always gets at least one: a church wall lower than its look's 8 m storey has one window row, squeezed to the wall's height, and one of 12 m has one row stretched over it. All 24 churches in the Zurich build have a row (the review agent's count).
 - **One window for every bay.** A church with a tower, a rose window or a porch is still a block with rows of equal windows.
 - **Frame colours and stained glass** are not drawn.
 - **Class looks** still take their windows from the facade group.

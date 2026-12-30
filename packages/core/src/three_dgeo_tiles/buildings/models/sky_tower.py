@@ -5,7 +5,7 @@ The record beside this file, ``sky_tower.json``, gives the position, the sources
 rights. Heights here are metres in NZVD2016, as measured; :func:`build` shifts them so
 that the anchor is at 0.
 
-**Measured** in the open 2024 Auckland LiDAR (ADR 0157 has the method):
+**Measured** in the open 2024 Auckland LiDAR (ADR 0156 has the method):
 
 - the shaft, a cylinder 6.02 m in radius;
 - eight raking legs 1.0 m in radius, 24.4 degrees north of east and every 45 degrees on,
