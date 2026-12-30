@@ -3,14 +3,14 @@
 # and Overture, in zone 20S. INPE's EBA transect 1012 (CC BY 4.0) crosses the AOI and is the
 # LiDAR comparison, not a build input.
 id: br-mamiraua
-description: Mamirauá várzea on EBA transect 1012, Amazonas, Brazil, about 8.7 km² AOI; modelled from GLO-30 and Meta/WRI canopy height (no LiDAR) and Overture
+description: Mamirauá várzea on EBA transect 1012, Amazonas, Brazil, about 8.7 km² AOI; modelled from GEDTM30 ground, GLO-30 water and Meta/WRI canopy height (no LiDAR; ADR 0153) and Overture
 aoi_id: mamiraua-eba-1012
 region: br-utm20
 halo_m: 50
 sources:
-  - model.mam_eba1012_dtm
-  - model.mam_eba1012_dsm
-  - model.mam_eba1012_points
+  - model.mam_eba1012_g30_dtm
+  - model.mam_eba1012_g30_dsm
+  - model.mam_eba1012_g30_points
   - copernicus.sentinel2_tci_20mkb_20240818   # ground colour evidence (10 m)
   - overture.buildings
   - overture.transportation

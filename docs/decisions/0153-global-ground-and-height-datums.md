@@ -1,6 +1,6 @@
 # ADR 0153: The global ground without LiDAR, and height datums (v1.0 plan V3b, V3c)
 
-- **Status:** proposed, 30 December 2026. The design follows the plan the owner approved on 29 December 2026 (V1-PLAN V3). The owner answered its two open questions on hub #65 (29 December 2026, 20:35Z): no mixed rule under forest (section 3), and yes to fixing the placement of North American products (section 4).
+- **Status:** accepted, 31 December 2026. Its decisions are the v1.0 plan's item V3b and V3c, which the owner approved on 29 December 2026 ([hub #65, 13:05Z](https://github.com/MatthewDWilson-agent/agent-hub/issues/65#issuecomment-8186434579): "Plan approved"). The owner answered its two open questions on 29 December 2026 ([hub #65, 20:35Z](https://github.com/MatthewDWilson-agent/agent-hub/issues/65#issuecomment-8199080953)): no mixed rule under forest (section 3), and yes to fixing the placement of North American products (section 4). The amendment of 31 December (section 2) carries out the plan's "one source per ground" at the modelled sites, and changes no decision.
 - **Related:** ADR 0097 (modelled terrain, corrected 30 December 2026), ADR 0065 (North American regions), ADR 0141 (the official-sources catalogue), ADR 0150 part 6 (a global height), V5 terrain scores (#346, #351).
 
 ## Context
@@ -33,6 +33,13 @@ The review agent's terrain scores (V5, #346 and #351) established the facts this
 - **The corrected Copernicus model stays selectable:** `terrain.global_ground: corrected` in the pipeline config, or the existing `model.*_dtm` sources in a profile. Its canopy share stays a setting, `terrain.canopy_share`, default **0.85**. In the ten closed forests 1.05 is better at eight and 0.85 at two (Nordmarka and Northland), but old locks and towns depend on 0.85: of seven mostly urban sites, 1.05 was better at three and 0.85 at four. Changing it would change existing products for little gain outside closed forest.
 - **Old locks build as they do now:** a lock that names `model.*_dtm` keeps it, so the Amazon products and Emmendingen don't change until they are rebuilt from a new lock.
 - **The surface model** (`dsm`) is unchanged: GLO-30, or the modelled surface where a profile names it.
+- **Amendment, 31 December 2026: one ground per product at the modelled sites.** At the sites without LiDAR (Tapajós, Mamirauá, Emmendingen) the surface and the point cloud are not separate sources. The `modelled_terrain` adapter builds them on its own terrain: surface = terrain + canopy height, and ground points on the terrain. Swapping only the `dem` to GEDTM30 would put the trees and roofs on one ground and the terrain on another, many metres apart under forest. So:
+  - the adapter takes an optional `ground_url` (with `ground_expect`, checked as in section 1). With it, the terrain is the ground model's window, and the surface and points are built on that. Water keeps its nominal bed below GLO-30's flattened water, as before;
+  - new sources `model.<site>_g30_{dtm,dsm,points}` carry it, credit GEDTM30 beside Copernicus and Meta/WRI, and are named by the three profiles. The old `model.<site>_{dtm,dsm,points}` sources stay, so old locks find them and build as before;
+  - a profile that names no ground source at all takes `opengeohub.gedtm30_v1_2` (`sources.config.GLOBAL_GROUND`). Every shipped profile names its ground, so this applies only to new sites;
+  - the corrected model is chosen by naming its `model.*_dtm` sources in a profile. A pipeline key alone (`terrain.global_ground`) can't choose it, because the corrected model needs a site's own GLO-30 and canopy tiles, so that key is not added.
+  - **The two-sided check moves into the adapter at these sites.** The terrain stage's check would compare GEDTM30 with GEDTM30 plus the canopy, which is blind: with the scale tag applied by mistake it still passes at Tapajós (−8.3 m) and Mamirauá (−19.3 m). So the adapter compares the ground model's median with GLO-30's before the surface is built on it, with the same limits, and stops on failure. With the tag applied, that is −99.9 m at Tapajós and −38.0 m at Mamirauá (review agent, #403). Where the surface comes from LiDAR or a national model, the terrain stage's check compares two independent sources as before.
+  - **The expected error** (section 5) is stated for these sources too: `expected_error.yml` lists GEDTM30's file, and a modelled terrain whose `ground_url` is that file matches it.
 
 ### 3. Under forest: no mixed rule (owner, 29 December 2026)
 
@@ -60,7 +67,7 @@ The review agent's scores showed that the lower of GEDTM30 and the corrected mod
 1. This ADR (proposed; sections 3 and 4 decided by the owner).
 2. GEDTM30 source and adapter, with the scale-tag test and the `acquire` check.
 3. The NAD83 step in `crs.py`, with its tests, and the placement fix: **done in 0.274.0 (PR #377, #347 closed).**
-4. `terrain.global_ground` and the expected-error file; METHODS.
+4. The default ground, the GEDTM30-ground modelled sources and the expected-error file; METHODS (amendment above).
 5. Kaiapoi with its LiDAR removed and Emmendingen, built with GEDTM30 and with the corrected model, and compared with the V0 baselines.
 
 ## Consequences

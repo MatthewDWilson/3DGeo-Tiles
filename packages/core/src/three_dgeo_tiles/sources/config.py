@@ -197,6 +197,12 @@ def style_sources(style: str | None) -> list[str]:
     return [sid] if sid else []
 
 
+#: ADR 0153 §2: the ground of a site whose profile names none (no LiDAR, no national
+#: model). The corrected Copernicus model (ADR 0097) is chosen by naming its
+#: ``model.*_dtm`` source in the profile instead.
+GLOBAL_GROUND = "opengeohub.gedtm30_v1_2"
+
+
 def resolve_profile(
     profile_path: Path,
     defaults_path: Path | None = None,
@@ -205,7 +211,8 @@ def resolve_profile(
     extra: Sequence[str] = (),
 ) -> tuple[Profile, list[SourceDescriptor]]:
     """Profile plus the fully merged descriptors it selects (defaults <- profile <- user).
-    ``extra``: source ids added to the profile's (e.g. :func:`style_sources`)."""
+    ``extra``: source ids added to the profile's (e.g. :func:`style_sources`). A profile
+    that names no ground (``dem``) source takes :data:`GLOBAL_GROUND` (ADR 0153 §2)."""
     profile = Profile.model_validate(_read_yaml(profile_path))
     more = [s for s in extra if s not in profile.sources]
     if more:
@@ -218,6 +225,9 @@ def resolve_profile(
     user_over: dict[str, dict[str, Any]] = {}
     if user_path is not None and user_path.is_file():
         user_over = (_read_yaml(user_path) or {}).get("overrides", {}) or {}
+    no_ground = not any(raw.get(sid, {}).get("role") == "dem" for sid in profile.sources)
+    if no_ground and GLOBAL_GROUND in raw:
+        profile = profile.model_copy(update={"sources": [*profile.sources, GLOBAL_GROUND]})
     descs = []
     for sid in profile.sources:
         if sid not in raw:
