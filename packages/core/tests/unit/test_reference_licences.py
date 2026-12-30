@@ -1,6 +1,6 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 """Every source of a plant model is openly licensed, or recorded as a judgement call
-(ADR 0157; the owner, hub #65, 30 December 2026)."""
+(ADR 0158; the owner, hub #65, 30 December 2026)."""
 
 from __future__ import annotations
 

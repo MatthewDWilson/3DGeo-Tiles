@@ -1,4 +1,4 @@
-# ADR 0157: the licences of the plant library's sources
+# ADR 0158: the licences of the plant library's sources
 
 - **Status:** accepted (the owner, hub #65, 30 December 2026: "please always verify against sources, keeping track of those sources (which should only be CC-BY-4.0, CC0, or public domain). Where there are no sources, we can make a judgement call."; the format agreed with the Phase 2 agent, 31 December 2026)
 - **Date:** 31 December 2026

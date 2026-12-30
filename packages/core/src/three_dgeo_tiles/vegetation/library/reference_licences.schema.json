@@ -1,6 +1,6 @@
 {
  "$schema": "https://json-schema.org/draft/2020-12/schema",
- "title": "3DGeo-Tiles plant library reference licences (ADR 0157)",
+ "title": "3DGeo-Tiles plant library reference licences (ADR 0158)",
  "type": "object",
  "additionalProperties": false,
  "required": [
