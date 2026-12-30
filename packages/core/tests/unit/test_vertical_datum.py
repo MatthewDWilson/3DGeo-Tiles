@@ -5,6 +5,9 @@ applying it once the grid directory is on their path."""
 from __future__ import annotations
 
 import json
+import os
+import subprocess
+import sys
 from pathlib import Path
 from types import SimpleNamespace
 
@@ -23,7 +26,10 @@ EGM_GRID = "us_nga_egm08_25.tif"
 def basel(monkeypatch: pytest.MonkeyPatch) -> None:
     grids = proj_grid_dir().expanduser()
     if not ((grids / LN02_GRID).is_file() and (grids / EGM_GRID).is_file()):
-        pytest.skip("CHGeo2004 or EGM2008 grid not fetched")
+        why = "CHGeo2004 or EGM2008 grid not fetched (pixi run fetch-geoid --region ch, ch-utm32)"
+        if os.environ.get("THREEDGEO_REQUIRE_GRIDS"):  # CI: these tests must not go quiet
+            pytest.fail(why)
+        pytest.skip(why)
     monkeypatch.setenv(crs.REGION_ENV, "ch-utm32")
 
 
@@ -39,9 +45,23 @@ def test_ln02_to_egm2008_at_basel_is_about_half_a_metre_down(basel: None) -> Non
     assert -0.6 < dz < -0.4
 
 
+def _alone(check: str, *args: str) -> None:
+    """Run one of the checks below in a process of its own. GDAL keeps a coordinate
+    conversion from its first use, so one that another test made before
+    :func:`vertical.use_grids` would be used again here, without the grids."""
+    done = subprocess.run(
+        [sys.executable, __file__, check, *args], capture_output=True, text=True, timeout=300
+    )
+    assert done.returncode == 0, done.stderr[-3000:]
+
+
 def test_gdal_and_pdal_apply_the_shift_with_the_grids_on_their_path(
     basel: None, tmp_path: Path
 ) -> None:
+    _alone("gdal_and_pdal", str(tmp_path))
+
+
+def _gdal_and_pdal(tmp_path: Path) -> None:
     import pdal
     from osgeo import gdal
 
@@ -71,6 +91,10 @@ def test_a_dropped_vertical_step_is_caught(basel: None) -> None:
 
 
 def test_the_gdal_probe_passes_with_grids(basel: None) -> None:
+    _alone("gdal_probe")
+
+
+def _gdal_probe() -> None:
     vertical.use_grids()
     x, y = vertical.source_point("EPSG:2056+5728", 393937.0, 5271663.0)
     assert 2_600_000 < x < 2_620_000 and 1_260_000 < y < 1_280_000
@@ -121,3 +145,12 @@ def test_several_source_tiles_are_all_warped(basel: None, tmp_path: Path) -> Non
     assert (a > 0).all()
     assert float(a[:, 0].mean()) == pytest.approx(100.0, abs=0.5)
     assert float(a[:, -1].mean()) == pytest.approx(200.0, abs=0.5)
+
+
+if __name__ == "__main__":  # a check in a process of its own, see _alone
+    if sys.argv[1] == "gdal_and_pdal":
+        _gdal_and_pdal(Path(sys.argv[2]))
+    elif sys.argv[1] == "gdal_probe":
+        _gdal_probe()
+    else:
+        raise SystemExit(f"no such check: {sys.argv[1]}")
