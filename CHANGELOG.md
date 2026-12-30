@@ -2,8 +2,17 @@
 
 All notable changes to 3DGeo-Tiles are recorded here. The format loosely follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions follow [Semantic Versioning](https://semver.org); see `VERSIONING.md` for the project's policy and why it starts at 0.1.0.
 
-## [0.267.2] — 2026-12-30
+## [0.268.1] — 2026-12-30
 - **CI: the "lint + tests" job may run for 45 minutes** (was 30). On pull requests it took 28 min 34 s (#345), 29 min 34 s (#355) and 30 min 2 s (#365, cancelled at the limit after every step had passed); on `main` it takes 20 to 22 minutes. The viewer job keeps 30 minutes.
+
+## [0.268.0] — 2026-12-30
+
+### Changed
+- **Plain block buildings no taller than their footprint supports (ADR 0016 amendment; #335, PR #350).** Default products change at sites with LiDAR, for buildings drawn as a plain block (LoD1).
+  - Where less than 30% of the footprint reaches the height of the LiDAR's building points, the block takes its height from the whole footprint: the building points, and the surface model where there are none. Such a height is recorded as `dsm`.
+  - It keeps the old height where the new one would be under 2 m, because such a building is probably newer than the LiDAR.
+  - Against the official models (test builds without them), the mean height error of plain blocks falls from 3.94 to 2.96 m at Zurich and from 2.01 to 1.11 m at Luxembourg. Among the blocks with a height from LiDAR points, weighted by area, Zurich's error rises from 3.40 to 3.78 m, because of four building sites (without them it falls from 2.93 to 2.05 m).
+  - `buildings_qa.json` gains the block `lod1_reach`. The buildings stage's algorithm version is 30, so its cached results are rebuilt.
 
 ## [0.267.1] — 2026-12-30
 
