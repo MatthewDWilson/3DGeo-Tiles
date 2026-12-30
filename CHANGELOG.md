@@ -2,6 +2,10 @@
 
 All notable changes to 3DGeo-Tiles are recorded here. The format loosely follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions follow [Semantic Versioning](https://semver.org); see `VERSIONING.md` for the project's policy and why it starts at 0.1.0.
 
+## [0.269.1] — 2026-12-30
+
+- Docs: interim advice on your own data files, at the owner's request. Until the OSM Foundation answers, add only open data, or leave out OpenStreetMap; `licences.md` says how, with the steps tested on the Kaiapoi sample.
+
 ## [0.269.0] — 2026-12-30
 
 ### Added
