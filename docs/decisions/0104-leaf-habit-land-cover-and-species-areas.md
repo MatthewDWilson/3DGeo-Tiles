@@ -50,7 +50,7 @@ vegetation:
 - **A source of the product:**
   - its sha256 is in the vegetation fingerprint;
   - it is credited in `attribution.json` and `ATTRIBUTION.md` with its licence;
-  - every tree drawn inside it lists its id in `licence_refs`;
+  - every tree whose species or leaf habit it decided lists its id in `licence_refs` (amended in 0.282.0: a tree that only stands inside an area, in a build without seasons and with no `species_weights`, takes nothing from it and doesn't list it). In a seasonal build the Copernicus forest type is listed in the same way, on the trees whose deciduous share it gave;
   - `vegetation_qa.json` records it with tree counts per area.
 - **Species points** (a mapped tree with its own species) would still win inside an area once they exist (ADR 0091 step 3).
 - **Example:** `docs/examples/porirua-native-bush.geojson`, drawn over the LINZ orthophoto around Porirua's hillside gully. It lists kānuka, māhoe, karamū, tree ferns and pittosporum, with a deciduous share of 0.02.

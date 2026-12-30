@@ -1071,6 +1071,26 @@ def _land_mix(
     )
 
 
+def _mix_refs(
+    site: land_reader.Site,
+    mix: mixes_mod.Mix,
+    props: Mapping[str, npt.NDArray[np.uint8]],
+    srcs: Mapping[str, Sequence[str]],
+    i: int,
+) -> set[str]:
+    """The sources that chose tree ``i``'s mix (ADR 0151 §9): the map source of its land,
+    of its origin where known, and of its leaf type where the row asks for one; and the
+    ecoregions where they picked the file or the row."""
+    out = {srcs["land"][i]}
+    if int(props["origin"][i]):
+        out.add(srcs["origin"][i])
+    if mix.by_leaf_type:
+        out.add(srcs["leaf_type"][i])
+    if mix.by_ecoregions and site.ecoregion_source:
+        out.add(site.ecoregion_source)
+    return {s for s in out if s}
+
+
 def _shares(counts: Mapping[str, int]) -> dict[str, float]:
     total = sum(counts.values()) or 1
     return {k: round(v / total, 4) for k, v in sorted(counts.items())}
@@ -1426,6 +1446,7 @@ class VegetationStage:
         areas = species_areas_of(ctx)
         tree_area = areas.at(txs, tys) if areas else [None] * len(all_trees)
         forest_cls = None
+        fe = None
         if season_cfg and (cfg.get("leaf_habit") or {}).get("land_cover", True):
             fe = ctx.entry_by_role("forest_type_grid", required=False)
             if fe is not None:
@@ -1437,9 +1458,9 @@ class VegetationStage:
                 )
         leaf_counts: dict[str, int] = {}
         area_counts: dict[str, int] = {}
-        in_area: set[str] = set()
-        # ADR 0151 §9: a tree named from a tree list credits that list's source
-        recorded_from: dict[str, str] = {}
+        # ADR 0104, ADR 0151 §9: per tree, the sources that decided one of its
+        # attributes (species, leaf habit) beyond the LiDAR and the DEM
+        tree_refs: dict[str, set[str]] = {}
         # ADR 0151: species from the land map and the mixes, when the switch is on
         land_site = (
             land_reader.open_site(upstream.get("landcover")) if species_from_land(ctx) else None
@@ -1451,6 +1472,7 @@ class VegetationStage:
         if land_site is not None:
             tree_props = land_site.properties_at(txs, tys)
             tree_eco, tree_biome = land_site.ecoregion_at(txs, tys)
+            tree_srcs = land_site.sources_at(txs, tys)
         # ADR 0151 step 2: recorded species, matched one to one (ADR 0091 §2)
         rec_pts, rec_match = _recorded_points(ctx, lidar_src, all_trees)
         rec_qa: dict[str, Any] = {"resolved": 0, "unresolved": {}}
@@ -1488,7 +1510,6 @@ class VegetationStage:
                 )
                 if area is not None:
                     area_counts[area.name] = area_counts.get(area.name, 0) + 1
-                    in_area.add(fid)
                 source = "user" if area is not None and area.species_weights else ""
                 if not source and ti in rec_match:
                     name = rec_pts.names[rec_match[ti]]
@@ -1502,7 +1523,7 @@ class VegetationStage:
                         taxon_leaf = got.resolution.leaf
                         taxa_drawn[taxon] = taxa_drawn.get(taxon, 0) + 1
                         source = "recorded"
-                        recorded_from[fid] = rec_pts.sources[rec_match[ti]]
+                        tree_refs.setdefault(fid, set()).add(rec_pts.sources[rec_match[ti]])
                 if land_site is not None and land_mixes is not None and not source:
                     mix = _land_mix(
                         land_site, land_mixes, vctx, tree_props, tree_eco, tree_biome, ti
@@ -1520,6 +1541,9 @@ class VegetationStage:
                             taxon_leaf = _leaf_of(mix.trees).get(taxon, "")
                             mixes_used[mix.id] = mixes_used.get(mix.id, 0) + 1
                             source = "global_land_cover"
+                            tree_refs.setdefault(fid, set()).update(
+                                _mix_refs(land_site, mix, tree_props, tree_srcs, ti)
+                            )
                 if weights and taxon is None:
                     pick = taxa.draw(
                         style.rng(f"{fid}/species"), kind, t["height"],
@@ -1543,6 +1567,7 @@ class VegetationStage:
                     crown_hex = scaled_hex(crown_hex, CROWN_GAIN[taxon_models[0]])
                 leaf_off = False
                 deciduous = False
+                how = ""
                 if season_cfg:
                     # Its own draw, so the other choices of every tree stay as they were.
                     # Drawn in every season, so a tree is deciduous (and its model the
@@ -1561,10 +1586,18 @@ class VegetationStage:
                     deciduous = season_mod.deciduous_of(srng, kind, {kind: share}, taxon_leaf)
                     how = "taxon" if taxon_leaf else how
                     leaf_counts[how] = leaf_counts.get(how, 0) + 1
+                    if how == "land_cover" and fe is not None:
+                        tree_refs.setdefault(fid, set()).add(fe.source_id)
                     if draw_off and deciduous:
                         crown_hex = pick_colour(srng, season_cfg["leaf_off_palette"])
                         leaf_off = True
                         leaf_off_trees += 1
+                if (
+                    areas is not None
+                    and area is not None
+                    and (source == "user" or how == "species_area")
+                ):  # ADR 0104: only where the area decided the species or leaf habit
+                    tree_refs.setdefault(fid, set()).add(areas.source_id)
                 pheno_code = 0
                 # an evergreen blossom or a dry-season window (phenology.steady_profile_of)
                 bloom_pid = phenology.steady_profile_of(taxon) if slider and not deciduous else None
@@ -1844,9 +1877,7 @@ class VegetationStage:
             c["licence_refs"] = provenance.refs(
                 lidar_src,
                 provenance.role_ids(ctx.lock, "dem"),
-                # ADR 0104: a tree drawn inside a user species area credits it
-                areas.source_id if areas and c["feature_id"] in in_area else None,
-                recorded_from.get(c["feature_id"]),
+                tree_refs.get(c["feature_id"], ()),
             )
             c["algorithm_version"] = self.algorithm_version
             params: dict[str, Any] = {

@@ -916,13 +916,78 @@ def test_style_auto_gives_each_building_its_pack_with_doors_on(
     assert set(rows["style_profile"]) == {style.ref}
 
 
+def _lock_extra(ctx: Any, sid: str, role: str, path: Path) -> Any:
+    """``ctx.lock`` with one more local file entry (``path`` under the cache root)."""
+    from three_dgeo_tiles.sources.http import sha256_file
+    from three_dgeo_tiles.sources.lock import LockedAsset, LockEntry
+
+    entry = LockEntry(
+        source_id=sid,
+        adapter="local_file",
+        role=role,
+        version={"version": "1"},
+        licence="CC-BY-4.0",
+        attribution=f"test {sid}",
+        retrieved_at="2026-01-01T00:00:00Z",
+        assets=[
+            LockedAsset(
+                id=path.name,
+                path=str(path.relative_to(ctx.cache_root)),
+                sha256=sha256_file(path),
+                size=path.stat().st_size,
+                checksum_source="local_file",
+            )
+        ],
+    )
+    return ctx.lock.model_copy(update={"entries": [*ctx.lock.entries, entry]})
+
+
+def _uniform_grid(ctx: Any, path: Path, value: int) -> Path:
+    """A CRS84 GeoTIFF of one class over the AOI and halo, at about 10 m, as the
+    WorldCover and forest type tiles are."""
+    import rasterio
+    from rasterio.transform import from_origin
+
+    x0, y0, x1, y1 = ctx.aoi.halo_crs84(ctx.halo_m + 500).bounds
+    d = 1e-4
+    w, h = int((x1 - x0) / d) + 1, int((y1 - y0) / d) + 1
+    path.parent.mkdir(parents=True, exist_ok=True)
+    with rasterio.open(
+        path, "w", driver="GTiff", dtype="uint8", count=1, width=w, height=h,
+        crs="EPSG:4326", transform=from_origin(x0, y1, d, d),
+    ) as dst:  # fmt: skip
+        dst.write(np.full((1, h, w), value, dtype=np.uint8))
+    return path
+
+
+def _season_style(tmp_path: Path) -> Any:
+    from three_dgeo_tiles.style import default_style_path, load_style
+
+    doc = json.loads(default_style_path().read_text(encoding="utf-8"))
+    doc["tree"]["season"] = {
+        "mode": "leaf_on",
+        "deciduous_share": {"round_broadleaf": 0.5},
+        "leaf_off_palette": [{"colour": "#7a6e60", "weight": 1}],
+    }
+    (tmp_path / "schema.json").write_bytes(
+        (default_style_path().parent / "schema.json").read_bytes()
+    )
+    (tmp_path / "season.json").write_text(json.dumps(doc))
+    return load_style(tmp_path / "season.json")
+
+
+def _tree_refs(res: Any) -> dict[str, list[str]]:
+    v = res["vegetation"]
+    comp = gpd.read_parquet(v.dir / v.outputs["companion"])
+    trees = comp[comp["feature_type"] == "tree"]
+    pairs = zip(trees["feature_id"], trees["licence_refs"], strict=True)
+    return {f: json.loads(r) for f, r in pairs}
+
+
 def test_trees_named_from_a_tree_list_credit_it(built: dict[str, Any], tmp_path: Path) -> None:
     """ADR 0151 §9: a tree that takes its species from a ``tree_points`` source names that
     source in its own ``licence_refs``; trees not named from it don't."""
     import dataclasses
-
-    from three_dgeo_tiles.sources.http import sha256_file
-    from three_dgeo_tiles.sources.lock import LockedAsset, LockEntry
 
     ctx = built["ctx"]
     v = built["res"]["vegetation"]
@@ -936,25 +1001,7 @@ def test_trees_named_from_a_tree_list_credit_it(built: dict[str, Any], tmp_path:
     dest = ctx.cache_root / "tree_points" / "trees.geojson"
     dest.parent.mkdir(parents=True, exist_ok=True)
     pts.to_file(dest, driver="GeoJSON")
-    entry = LockEntry(
-        source_id="test.tree_list",
-        adapter="local_file",
-        role="tree_points",
-        version={"version": "1"},
-        licence="CC-BY-4.0",
-        attribution="test tree list",
-        retrieved_at="2026-01-01T00:00:00Z",
-        assets=[
-            LockedAsset(
-                id="trees.geojson",
-                path="tree_points/trees.geojson",
-                sha256=sha256_file(dest),
-                size=dest.stat().st_size,
-                checksum_source="local_file",
-            )
-        ],
-    )
-    lock = ctx.lock.model_copy(update={"entries": [*ctx.lock.entries, entry]})
+    lock = _lock_extra(ctx, "test.tree_list", "tree_points", dest)
     veg = {**ctx.config["vegetation"], "species_from_land": True}
     ctx2 = dataclasses.replace(ctx, lock=lock, config={**ctx.config, "vegetation": veg})
     res = default_pipeline().run(ctx2)
@@ -966,3 +1013,92 @@ def test_trees_named_from_a_tree_list_credit_it(built: dict[str, Any], tmp_path:
     for fid, row in got[got["feature_type"] == "tree"].iterrows():
         refs = json.loads(row["licence_refs"])
         assert ("test.tree_list" in refs) == (fid in named), fid
+
+
+def test_trees_from_the_land_map_credit_its_sources(built: dict[str, Any]) -> None:
+    """ADR 0151 §9: a tree whose species a land-cover mix chose credits the map source
+    of its land and the ecoregions that chose the mix; a tree that kept today's choice
+    (a garden or street tree, or no matching shape) credits neither."""
+    import dataclasses
+    import zipfile
+
+    ctx = built["ctx"]
+    wc = _uniform_grid(ctx, ctx.cache_root / "wc" / "worldcover.tif", 10)  # tree cover
+    lock = _lock_extra(ctx, "esa.worldcover_2021", "land_cover_grid", wc)
+    eco_dir = ctx.cache_root / "eco"
+    eco_dir.mkdir(parents=True, exist_ok=True)
+    halo = ctx.aoi.halo_crs84(ctx.halo_m + 500)
+    gpd.GeoDataFrame(
+        {"ECO_ID": [999], "ECO_NAME": ["Test"], "BIOME_NUM": [4],
+         "BIOME_NAME": ["Temperate"], "REALM": ["Australasia"]},
+        geometry=[halo], crs="EPSG:4326",
+    ).to_file(eco_dir / "eco.shp")  # fmt: skip
+    zpath = eco_dir / "resolve.zip"
+    with zipfile.ZipFile(zpath, "w") as z:
+        for f in sorted(eco_dir.glob("eco.*")):
+            z.write(f, f.name)
+    ctx_l = dataclasses.replace(ctx, lock=lock)
+    lock = _lock_extra(ctx_l, "resolve.ecoregions_2017", "ecoregion", zpath)
+    veg = {**ctx.config["vegetation"], "species_from_land": True}
+    ctx2 = dataclasses.replace(ctx, lock=lock, config={**ctx.config, "vegetation": veg})
+    res = default_pipeline().run(ctx2)
+    qa = json.loads((res["vegetation"].dir / "vegetation_qa.json").read_text())
+    n_land = qa["species_from_land"]["trees"].get("global_land_cover", 0)
+    assert n_land > 0, qa["species_from_land"]
+    refs = _tree_refs(res)
+    by_wc = {f for f, r in refs.items() if "esa.worldcover_2021" in r}
+    by_eco = {f for f, r in refs.items() if "resolve.ecoregions_2017" in r}
+    assert len(by_wc) == n_land and by_eco == by_wc  # biome 4's rows: by the ecoregions
+
+
+def test_trees_whose_leaf_habit_the_forest_type_decided_credit_it(
+    built: dict[str, Any], tmp_path: Path
+) -> None:
+    """ADR 0104: in a seasonal build a tree whose deciduous share came from the
+    Copernicus forest type credits it, and no other tree does."""
+    import dataclasses
+
+    ctx = built["ctx"]
+    ft = _uniform_grid(ctx, ctx.cache_root / "ft" / "forest_type.tif", 4)  # deciduous broad
+    lock = _lock_extra(ctx, "copernicus.cgls_lc100_forest_type_2019", "forest_type_grid", ft)
+    ctx2 = dataclasses.replace(ctx, lock=lock, style=_season_style(tmp_path))
+    res = default_pipeline().run(ctx2, until="vegetation")
+    qa = json.loads((res["vegetation"].dir / "vegetation_qa.json").read_text())
+    n = qa["leaf_habit"].get("land_cover", 0)
+    assert n > 0, qa["leaf_habit"]
+    refs = _tree_refs(res)
+    assert sum("copernicus.cgls_lc100_forest_type_2019" in r for r in refs.values()) == n
+
+
+def test_trees_whose_leaf_habit_a_species_area_decided_credit_it(
+    built: dict[str, Any], tmp_path: Path
+) -> None:
+    """ADR 0104: a tree credits a user's species area only where the area decided its
+    leaf habit or species, not for standing inside it."""
+    import dataclasses
+
+    import shapely
+
+    ctx = built["ctx"]
+    x0, y0, x1, y1 = ctx.aoi.halo_crs84(ctx.halo_m + 100).bounds
+    west = shapely.box(x0, y0, (x0 + x1) / 2, y1)
+    path = tmp_path / "areas.geojson"
+    path.write_text(json.dumps({"type": "FeatureCollection", "features": [
+        {"type": "Feature", "properties": {"name": "west", "deciduous_share": 0.5},
+         "geometry": shapely.geometry.mapping(west)},
+    ]}))  # fmt: skip
+    sa = {"path": str(path), "licence": "CC-BY-4.0", "attribution": "test", "id": "test.areas"}
+    veg = {**ctx.config["vegetation"], "species_areas": sa}
+    ctx2 = dataclasses.replace(
+        ctx, config={**ctx.config, "vegetation": veg}, style=_season_style(tmp_path)
+    )
+    res = default_pipeline().run(ctx2, until="vegetation")
+    qa = json.loads((res["vegetation"].dir / "vegetation_qa.json").read_text())
+    n = qa["leaf_habit"].get("species_area", 0)
+    assert n > 0, qa["leaf_habit"]
+    refs = _tree_refs(res)
+    assert sum("test.areas" in r for r in refs.values()) == n
+    # without a season the area decides nothing, so no tree credits it
+    ctx3 = dataclasses.replace(ctx, config={**ctx.config, "vegetation": veg})
+    refs = _tree_refs(default_pipeline().run(ctx3, until="vegetation"))
+    assert not any("test.areas" in r for r in refs.values())
