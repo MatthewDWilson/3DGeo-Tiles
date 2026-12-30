@@ -30,7 +30,7 @@ Run it once, and again after an update that uses a newer release; the build tell
 
 **To use your own models instead,** for work on the library, copy `config/pipeline.yml`, set `vegetation.instancing.models_dir` and `textures_dir` in the copy, and pass it with `--config`. Pass the whole file: it replaces the standard settings.
 
-**The product is large:** the build copies the whole library into it, about 390 MB, however small the area.
+**What the product holds:** only the models and textures its trees use, in `layers/vegetation/assets/trees/<version>/`. SIZES
 
 **Credit:** the models and textures are CC BY 4.0. The product's `ATTRIBUTION.md` lists every source.
 
