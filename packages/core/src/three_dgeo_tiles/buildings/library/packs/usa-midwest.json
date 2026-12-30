@@ -1,14 +1,14 @@
 {
  "format": 1,
  "id": "usa-midwest",
- "version": "0.1.1",
+ "version": "0.1.2",
  "region": "usa-midwest",
  "name": "Midwest and Great Plains, United States",
  "description": "Ohio to Kansas and the Dakotas: sided one- and two-storey houses on basements under asphalt-shingle gables, Foursquares, brick bungalows, flats and courtyard blocks in the Great Lakes cities, brick main streets, metal sheds, and the farm landscape of red barns and steel machine sheds.",
  "evidence": {
   "survey": "docs/reference/building-styles/USA.md",
   "confidence": "low",
-  "note": "House, row-house and apartment look weights are the compiler's judgement, guided by the Census Survey of Construction's published tables and the literature: the survey's residential shares rest on RECS 2020 microdata and were set aside while decision P2-36 is open. Shop and shed wall and roof shares follow the published CBECS 2018 tables. Offices, towers and farm buildings, and all colours, windows, doors, porches and sizes, are judgement, not yet checked by a person. The no_lidar entry for outbuildings (sheds, garages, stores; ADR 0115 step 3) is judgement: one storey (a tenth two) of 2.6 m, with the roof forms and pitch of the pack's farm_building entry (its hip share counted as gable)."
+  "note": "House, row-house and apartment look weights are the compiler's judgement, guided by the Census Survey of Construction's published tables and the literature: the survey's residential shares rest on RECS 2020 microdata and were set aside while decision P2-36 is open. Shop and shed wall and roof shares follow the published CBECS 2018 tables. Offices, towers and farm buildings, and windows, doors, porches and sizes, are judgement, not yet checked by a person. The no_lidar entry for outbuildings (sheds, garages, stores; ADR 0115 step 3) is judgement: one storey (a tenth two) of 2.6 m, with the roof forms and pitch of the pack's farm_building entry (its hip share counted as gable). Wall and roof colours of its commoner looks and of the national US looks they use were checked against 40 Wikimedia Commons photographs of the region (December 2026; docs/reference/building-styles/photos/USA-MIDWEST.md); the other colours are still judgement."
  },
  "looks": {
   "detached_house": [
@@ -163,11 +163,11 @@
      "palette": [
       {
        "colour": "#9c4a38",
-       "weight": 0.3
+       "weight": 0.26
       },
       {
        "colour": "#7d3a2c",
-       "weight": 0.22
+       "weight": 0.2
       },
       {
        "colour": "#b08968",
@@ -178,12 +178,16 @@
        "weight": 0.12
       },
       {
-       "colour": "#5e3b30",
+       "colour": "#a0664a",
        "weight": 0.1
       },
       {
-       "colour": "#4a3a34",
+       "colour": "#5e3b30",
        "weight": 0.08
+      },
+      {
+       "colour": "#4a3a34",
+       "weight": 0.06
       }
      ]
     },
@@ -294,19 +298,19 @@
      "palette": [
       {
        "colour": "#f2f0ea",
-       "weight": 0.28
+       "weight": 0.36
       },
       {
        "colour": "#c9b99a",
-       "weight": 0.22
+       "weight": 0.16
       },
       {
        "colour": "#9a9c98",
-       "weight": 0.18
+       "weight": 0.1
       },
       {
        "colour": "#6f8597",
-       "weight": 0.09
+       "weight": 0.1
       },
       {
        "colour": "#e6d9a8",
@@ -317,12 +321,20 @@
        "weight": 0.08
       },
       {
+       "colour": "#d3d4d2",
+       "weight": 0.05
+      },
+      {
+       "colour": "#7d2f2a",
+       "weight": 0.03
+      },
+      {
        "colour": "#b08968",
-       "weight": 0.04
+       "weight": 0.02
       },
       {
        "colour": "#4a4f55",
-       "weight": 0.03
+       "weight": 0.02
       }
      ]
     },
@@ -392,19 +404,31 @@
       },
       {
        "colour": "#3a3a3c",
-       "weight": 0.3
+       "weight": 0.26
+      },
+      {
+       "colour": "#8a8a88",
+       "weight": 0.12
       },
       {
        "colour": "#5a4a3c",
-       "weight": 0.22
+       "weight": 0.12
       },
       {
        "colour": "#2b2b2d",
-       "weight": 0.1
+       "weight": 0.06
+      },
+      {
+       "colour": "#a9adb0",
+       "weight": 0.06
       },
       {
        "colour": "#8a7a66",
-       "weight": 0.08
+       "weight": 0.04
+      },
+      {
+       "colour": "#9a9188",
+       "weight": 0.04
       }
      ],
      "eaves_m": 0.5

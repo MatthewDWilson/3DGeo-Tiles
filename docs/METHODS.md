@@ -1973,7 +1973,7 @@ Off by default (`vegetation.instancing.enabled: false`). The spike is in [ADR 00
 - **Tint:** leaf textures are neutral (mean 0.85). Each crown colour gets one leaf material with `baseColorFactor = colour / 0.85`, so a detail tree has its merged tree's colour, seasonal palettes included. Leaf-off trees draw their bark only.
 - **Budget:** at most `max_triangles` (2 M) per detail tile. A quarter over budget is split into its quarters, up to `max_depth` 2. Tiles still over budget are listed in the QA.
 - **Textures:** generated, or photo textures from `textures_dir` (`scripts/spike_instancing/make_textures.py`, sources from anywhere, CC0, CC BY or public domain, no share-alike without the owner's approval): needle cards from a *Pinus radiata* herbarium scan; oak, aspen and ash leaves from herbarium sheets and a botanical plate; fine leaflets (desert plants and jacaranda) from a velvet mesquite leaf; saguaro skin and prickly pear pads (opaque, made neutral so the crown colour tints them); pine, tī kōuka, broadleaf and mesquite bark. Each is listed with its source, author and licence in `library.json`, and credited in the product's `ATTRIBUTION.md` and `attribution.json` (`assets`). Every material has a generated default.
-- **Library:** the models and textures are a versioned library (`trees`, its version in `vegetation/library/VERSION`, ADR 0111) with a sha256 per file; a version is written once. With instancing on, the stage fingerprint includes the library version, every model file, `tree_models.json`, the texture records and the code that generates models and textures, so a library change rebuilds the detail tiles. `bundle` mode copies it into the layer (`assets/trees/<version>/`). `shared` mode keeps one copy per data directory, which publish places at `<output>/libraries/trees/<version>/`; the manifest lists it under `libraries`.
+- **Library:** the models and textures are a versioned library (`trees`, its version in `vegetation/library/VERSION`, ADR 0111) with a sha256 per file; a version is written once. With instancing on, the stage fingerprint includes the library version, every model file, `tree_models.json`, the texture records and the code that generates models and textures, so a library change rebuilds the detail tiles. `bundle` mode copies the files the tiles use into the layer (`assets/trees/<version>/`), with a `library.json` that lists only those (ADR 0149 section 4). The set is filled where each tile writes a link, so every link has its file, and the photo credits come from the same set. `shared` mode keeps one whole copy per data directory, which publish places at `<output>/libraries/trees/<version>/`; the manifest lists it under `libraries`.
 
 ### Inputs and outputs
 
@@ -1990,7 +1990,7 @@ Outputs, in `work/vegetation/<fp16>/`:
 - `_steps/*.json`: resumable step results per LAZ tile and per L2 cell. They hold the trees and patches (WKB hex, relief grids base64), so a killed run resumes.
 - `tiles/<level>/<ix>_<iy>.glb`: one GLB per L3 cell, plus one per L1 and L2 cell with a canopy surface.
 - `tileset.json`: the layer tileset (explicit quadtree; REPLACE with the mid-level surfaces, ADD without).
-- `_companion.parquet`: GeoParquet (zstd) with one row per feature. Trees are trunk points and patches polygons, with `ground_elev_m`, `base_elev_m`, `top_elev_m`, `area_m2` and `tile_ids`. Trees also have `crown_radius_m`, `crown_area_m2`, `surface_elev_at_point_m` (the tree top), `style_seed` and `style_choices` (archetype, detail, crown colour). `reconstruction_params` records `chm_res_m` and `classes`. `licence_refs` lists the LiDAR and DEM sources.
+- `_companion.parquet`: GeoParquet (zstd) with one row per feature. Trees are trunk points and patches polygons, with `ground_elev_m`, `base_elev_m`, `top_elev_m`, `area_m2` and `tile_ids`. Trees also have `crown_radius_m`, `crown_area_m2`, `surface_elev_at_point_m` (the tree top), `style_seed` and `style_choices` (archetype, detail, crown colour). `reconstruction_params` records `chm_res_m` and `classes`. `licence_refs` lists the LiDAR and DEM sources, and for a tree the sources that decided its species or leaf habit (§11, *Licence provenance*).
 - `vegetation_qa.json` records:
   - counts of points, detected tops, crowns under 4 m², trees by archetype and by height band (3–6, 6–15, ≥ 15 m);
   - trees dropped in buildings, and trees moved or dropped by the street rule;
@@ -2648,7 +2648,7 @@ Licences are traced at two levels:
 | Buildings (official 3D) | the 3D source and the DEM; the imagery when the roof colour was observed |
 | Roads, paths, rail | the transport source and the DEM; the DSM for bridge decks |
 | Water | the water source and the DEM; the LiDAR when the level came from class-9 points |
-| Trees, canopy patches, canopy surfaces | the LiDAR and the DEM |
+| Trees, canopy patches, canopy surfaces | the LiDAR and the DEM. A tree also lists the sources that decided its species or leaf habit: a tree list (`tree_points`), the land cover sources and the ecoregions that chose its mix, the forest type that gave its deciduous share, and a user's species areas ([ADR 0151](decisions/0151-plants-from-land-cover.md) §9, [ADR 0104](decisions/0104-leaf-habit-land-cover-and-species-areas.md)) |
 | Barriers | mapped: the infrastructure source and the DEM; rule-based: the land-use, buildings, transport, imagery, DSM and parcels sources present, and the DEM |
 
 Rules:
@@ -3292,7 +3292,7 @@ With `vegetation.species_from_land` on, and a style that names no plants of its 
 
 1. **Which plants.** The plant mix for the site is picked once, at the AOI's centre: by ecoregion, then country, then biome. Each land class takes the mix's `low` list, a list of model names with weights. The water edge takes the wetland list.
 2. **Where.** The cells of the land map are joined into zones by land class. These rules then apply:
-   - Scrub and wetland are planted. Forest is planted as an understorey (two ferns in the temperate mixes), and only under or beside trees: where the surface model is at least 3 m above the ground, or within 2 m of such a place. The land map's forest cells are coarse and take in clearings and paddock edges. A site without a surface model keeps every forest plant.
+   - Scrub and wetland are planted. Forest is planted as an understorey (two ferns in the temperate mixes), and only under or beside trees: where the surface model is at least 3 m above the ground, or within 2 m of such a place. The land map's forest cells are coarse and take in clearings and paddock edges. Where there is no surface model, or it has a hole, the forest plants stay.
    - Grassland is planted only where the map says its origin is native. Global land cover gives no origin, so with global data alone no grassland is planted.
    - Bare land is planted only within 500 m of mapped sea, because the mixes' bare plants are dune plants.
    - Mapped lawns and fields (park, grass, garden, pitch, golf course, residential, farmland and similar) are not planted.
@@ -3317,7 +3317,7 @@ With `vegetation.species_from_land: true`, tree species follow the land they sta
 1. **The land map.** The `landcover` stage makes a 10 m grid over the AOI and halo with four properties for each cell: `land`, `origin`, `leaf_type` and `leaf_habit`. A mapping file for each source turns its class codes into these properties.
 2. **Sources,** most preferred first: the Copernicus forest type, which gives the leaf type and habit in forest cells only, then ESA WorldCover, which gives the land. A later source fills only what is still unknown. National sources are planned.
 3. **Ecoregions.** The stage cuts the RESOLVE 2017 ecoregions to the same area.
-4. **Species.** For a tree without species from a user's file, the `vegetation` stage takes a species mix for its land: the ecoregion's, then the country's, then the biome's. The draw is seeded and limited to species whose form matches the tree's shape.
+4. **Species.** For a tree without species from a user's file, a named point comes next: a tree matched to a point with a species or genus (OpenStreetMap's `natural=tree` through `osm.trees`, or an inventory file), within max(crown radius, 1.5 m), one to one and nearest first, takes that species, and the record sets the tree's shape. Otherwise the `vegetation` stage takes a species mix for its land: the ecoregion's, then the country's, then the biome's. The draw is seeded and limited to species whose form matches the tree's shape.
 5. **Trees that keep today's choice:** street, garden and park trees, and trees on built, bare, orchard or unknown land. So do trees for which no mix has a matching shape.
 6. **Adjustments:** a tree in a water cell takes the wetland mix, and one in cropland the grassland mix.
 
@@ -3330,13 +3330,14 @@ With `vegetation.species_from_land: true`, tree species follow the land they sta
 | `landcover.drafts` | `false` | Also uses mappings and mixes marked `draft` |
 
 ### Outputs
-- **In the work folder:** `landcover_map.tif`, `landcover_preview.png`, `landcover_ecoregions.geojson` and `landcover_qa.json`, which lists the sources used, the share of each value and any class codes without a mapping.
-- **In `vegetation_qa.json`:** `species_from_land`, with the number of trees from each kind of source, the mixes used, and the trees for which a mix had no matching shape.
+- **In the work folder:** `landcover_map.tif` (the four properties, and in bands 5 to 8 which source gave each), `landcover_preview.png`, `landcover_ecoregions.geojson` and `landcover_qa.json`, which lists the sources used, the share of each value and any class codes without a mapping.
+- **In `vegetation_qa.json`:** `species_from_land`, with the number of trees from each kind of source (`recorded` among them), the named points read, matched and not resolved to a taxon, the mixes used, and the trees for which a mix had no matching shape.
 
 ### Code
 `three_dgeo_tiles/landcover/`: `stage.py`, `mapping.py` (mapping files), `landmap.py` (merging sources), `ecoregion.py` and `reader.py`. The mixes are in `three_dgeo_tiles/vegetation/mixes/`. [EXTENDING.md](EXTENDING.md#plants-from-land-cover) explains how to add to them.
 
 ### Limitations
 - **Origin is unknown** with global sources, which can't tell native forest from plantations. Such land takes the mix for native vegetation.
-- **The shipped mixes are estimates,** for nine of the 14 biomes.
+- **The shipped mixes are estimates,** one for each of the 14 biomes, by realm.
+- **Low plants stand for their genus or kind outside New Zealand.** The models carry New Zealand names: `raupo` is drawn for any *Typha* (cattail), `kuawa` for any *Schoenoplectus* (bulrush), `wiwi` for other rushes and sawgrass, and `tussock_silver` for the bunchgrasses of the puna and the African mountains (*Festuca*, *Stipa*, *Calamagrostis*). Both wetland genera grow on every continent.
 - **The forest type** has 100 m cells and WorldCover 10 m cells, so a tree near an edge can get the wrong land.

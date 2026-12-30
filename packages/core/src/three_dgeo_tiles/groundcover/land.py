@@ -37,7 +37,7 @@ from three_dgeo_tiles.landcover import reader as lc_reader
 from three_dgeo_tiles.vegetation import mixes
 
 #: Bump when anything here changes what is placed, so that cached layers are rebuilt.
-LAND_VERSION = "7"
+LAND_VERSION = "8"
 #: The landcover stage's output that this stage reads: its site record, which carries
 #: the digests of the map and the ecoregions, and the country. The map's band of land
 #: classes.
@@ -291,8 +291,9 @@ def under_canopy(
     """Which points stand under a tree crown or within ``CANOPY_REACH_M`` of one: where
     the surface model is at least ``CANOPY_MIN_M`` above the ground. The land map's
     forest cells are coarse (10 m to 100 m) and take in clearings, verges and paddock
-    edges, and a fern in an open paddock is wrong. Points off either grid are not under
-    canopy."""
+    edges, and a fern in an open paddock is wrong. Where either model has no value (a
+    hole, or off its grid) nothing is known, and the point stays, as it does at a site
+    without a surface model."""
     if not len(x):
         return np.zeros(0, dtype=bool)
     pad = CANOPY_REACH_M + 2.0
@@ -310,13 +311,14 @@ def under_canopy(
         )  # fmt: skip
         if ground.nodata is not None:
             earth[earth == ground.nodata] = np.nan
-    tall = np.nan_to_num(surface - earth, nan=0.0) >= CANOPY_MIN_M
+    above = surface - earth
+    tall = np.nan_to_num(above, nan=0.0) >= CANOPY_MIN_M
     cells = max(1, round(CANOPY_REACH_M / abs(tf.a)))
-    near = ndimage.binary_dilation(tall, iterations=cells)
+    near = ndimage.binary_dilation(tall, iterations=cells) | np.isnan(above)
     col = np.floor((x - tf.c) / tf.a).astype(np.int64)
     row = np.floor((y - tf.f) / tf.e).astype(np.int64)
     inside = (row >= 0) & (row < near.shape[0]) & (col >= 0) & (col < near.shape[1])
-    out = np.zeros(len(x), dtype=bool)
+    out = np.ones(len(x), dtype=bool)
     out[inside] = near[row[inside], col[inside]]
     return out
 

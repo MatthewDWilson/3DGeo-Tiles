@@ -39,6 +39,18 @@ EXTRA_NOTES = {
     "mlt-country": ["MLT-balconies.md"],
     "nzl-provincial-north": ["NZL-NORTHLAND-2.md", "NZL-GISBORNE-2.md", "NZL-HAWKES-BAY-2.md"],
     "nzl-otago-southland": ["NZL-SOUTHLAND-2.md"],
+    "usa-alaska": ["USA-NATIONAL-WEST.md"],
+    "usa-california": ["USA-NATIONAL-WEST.md"],
+    "usa-florida": ["USA-NATIONAL.md"],
+    "usa-hawaii": ["USA-NATIONAL-WEST.md"],
+    "usa-mid-atlantic": ["USA-NATIONAL.md"],
+    "usa-midwest": ["USA-NATIONAL.md"],
+    "usa-mountain-west": ["USA-NATIONAL-WEST.md"],
+    "usa-new-england": ["USA-NATIONAL.md"],
+    "usa-pacific-northwest": ["USA-NATIONAL-WEST.md"],
+    "usa-south-central": ["USA-NATIONAL.md"],
+    "usa-southeast": ["USA-NATIONAL.md"],
+    "usa-southwest": ["USA-NATIONAL-WEST.md"],
 }
 FIELDS = [
     "pack",

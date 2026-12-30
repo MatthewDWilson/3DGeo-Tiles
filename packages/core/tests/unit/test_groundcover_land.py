@@ -413,6 +413,10 @@ def test_an_understorey_stands_only_under_or_beside_a_crown(tmp_path: Path) -> N
     x = np.array([1015.0, 1021.5, 1024.5, 1030.5, 990.0])
     y = np.array([2025.0, 2025.0, 2025.0, 2009.5, 2025.0])
     got = land.under_canopy(x, y, dsm, dem)
-    # Under the crown; 1.5 m from its edge; 4.5 m from it; at the bush; off the grid.
-    assert got.tolist() == [True, True, False, False, False]
+    # Under the crown; 1.5 m from its edge; 4.5 m from it; at the bush; off the grid
+    # (nothing known there, so it stays).
+    assert got.tolist() == [True, True, False, False, True]
+    surface[25:30, 5:10] = -9999.0  # a hole in the surface model: nothing known
+    holed = grid("dsm_hole.tif", surface)
+    assert land.under_canopy(np.array([1007.5]), np.array([2012.5]), holed, dem).tolist() == [True]
     assert land.under_canopy(np.zeros(0), np.zeros(0), dsm, dem).tolist() == []

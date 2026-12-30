@@ -119,6 +119,15 @@ def _status(
     return "fail"
 
 
+#: ADR 0153 §1: the ground model's median may lie at most this far above the surface
+#: model's, or this far below it, inside the AOI. The surface is above the ground by the
+#: buildings and trees, so the second limit is wider. A GEDTM30 extract read with its
+#: wrong 0.1 scale tag lies about 90 m low at Tapajós; one read ten times too high is
+#: far above.
+GROUND_ABOVE_SURFACE_MAX_M = 10.0
+GROUND_BELOW_SURFACE_MAX_M = 30.0
+
+
 def _threshold(
     tid: str,
     metric: str,
@@ -139,6 +148,29 @@ def _threshold(
         "status": _status(value, limit, upper=upper, warn=warn),
         "source": source,
     }
+
+
+def ground_surface_thresholds(gs: Mapping[str, Any]) -> list[dict[str, Any]]:
+    """ADR 0153 §1: the ground model checked against the surface model on both sides."""
+    if "dem_above_dsm_m" not in gs:
+        return []
+    d = gs["dem_above_dsm_m"]
+    return [
+        _threshold(
+            "terrain.ground_above_surface",
+            "Median ground model above median surface model, in the AOI (m)",
+            d,
+            GROUND_ABOVE_SURFACE_MAX_M,
+            source="ADR 0153 §1",
+        ),
+        _threshold(
+            "terrain.ground_below_surface",
+            "Median ground model below median surface model, in the AOI (m)",
+            round(-d, 3),
+            GROUND_BELOW_SURFACE_MAX_M,
+            source="ADR 0153 §1",
+        ),
+    ]
 
 
 def _du(path: Path) -> int:
@@ -470,6 +502,7 @@ def build_report(
                     source="ADR 0043",
                 )
             )
+        thresholds += ground_surface_thresholds(tq.get("ground_vs_surface", {}))
         ac = tq.get("anchor_check", {})
         if "h_minus_dem_m" in ac:
             dev = round(abs(ac["h_minus_dem_m"] - ac["geoid_N_m"]), 4)

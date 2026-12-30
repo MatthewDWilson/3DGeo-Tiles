@@ -75,6 +75,8 @@ LIBRARY_ID = "groundcover"
 #: Kept clear around a building, and half the width cleared along a path.
 BUILDING_CLEAR_M = 0.5
 PATH_HALF_M = 1.2
+#: Minor road classes that are drawn as carriageways, and so kept clear at their width.
+MINOR_DRAWN = frozenset({"living_street", "service"})
 #: Streams and drains mapped as lines: half the width taken as water.
 STREAM_HALF_M = 1.0
 
@@ -241,7 +243,17 @@ class GroundcoverStage:
         widths, default_w = road["width_by_class"], float(road["default_width_m"])
         streets = street_surfaces(transport, widths, default_w, clip=aoi.buffer(30.0))
         water = self._water(feats, aoi)
-        blocked = self._blocked(feats, transport, streets, water, aoi, cfg["clear_m"])
+        # Living streets and service roads are drawn at their width too, so their whole
+        # carriageway is kept clear, not only a path's width along the centre line.
+        drawn = shapely.union_all(
+            [
+                streets,
+                street_surfaces(
+                    transport, widths, default_w, clip=aoi.buffer(30.0), also=MINOR_DRAWN
+                ),
+            ]
+        )
+        blocked = self._blocked(feats, transport, drawn, water, aoi, cfg["clear_m"])
         if site is not None and site.map_path is not None:
             zones = land_mod.zones(
                 site.map_path, set(cfg["by_land"]), aoi, water, blocked, cfg["water_edge_m"],

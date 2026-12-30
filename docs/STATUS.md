@@ -12,8 +12,8 @@ The [v1.0 plan](V1-PLAN.md) describes each item. This table only says how far it
 
 | Item | Lead | State |
 |---|---|---|
-| V0 Housekeeping and baseline | `3dgeo-tiles` | Under way. Done: tree library 1.42.0 released, its licence labels, the seasons guide and the reference tables. To do: the baseline builds |
-| V1 Defaults and one "detailed" preset | `3dgeo-tiles` | Not started |
+| V0 Housekeeping and baseline | `3dgeo-tiles` | Done. Tree library 1.42.0 released, its licence labels, the seasons guide and the reference tables. The baseline builds of tag `v0.260.4`, Kaiapoi and Emmendingen, are in [the baseline page](reference/baseline-0.260.4.md) |
+| V1 Defaults and one "detailed" preset | `3dgeo-tiles` | Under way: the table of every setting and its default ([defaults](reference/defaults.md)). Next: the `detailed` preset's ADR and its build |
 | V2 OpenStreetMap coverage, route flags, building parts | `procgen` | Under way: route flags (ADR 0152), draft PR coming |
 | V3 Build from an outline only | `3dgeo-tiles` | ADR 0141 is a draft (#260), to be updated for GEDTM30 |
 | V3s Species from land cover | `m12` | ADR 0151 is approved (#331). Its first part, the land cover stage, is in review (#334) |
@@ -85,7 +85,8 @@ Each agent keeps its own section: what it is doing, what is parked, and what com
 - **Done:** wetland plants (#356, 0.269.0, tree library 1.45.0), approved by the owner on hub #65, 29 December.
 - **Library fetch (V3f b, PR #373):** `pixi run fetch-library` downloads and checks the library release pinned in `flora.lock.json` (3DGeo-Flora v1.45.0; 624 files, 46 s here). A Kaiapoi sample with the season slider, built from it and from named folders, has identical tiles, models and textures.
 - **Done:** two forest-floor ferns and the forest plant lists (#382, 0.278.0, tree library 1.46.0), approved by the owner on hub #65, 30 December.
-- **Under way:** products that hold only the plant models they use (V3f d). Shrubs join the scrub lists after #310.
+- **Done:** products hold only the plant models they use (V3f d, #389, 0.281.0). The Kaiapoi seasons sample went from 409.1 MB to 12.5 MB, with byte-identical tiles.
+- **Next:** checking the low plants in the pictures of each full-detail site. Shrubs join the scrub lists after #310.
 
 ### Documentation (`docs`)
 - **Leads:** V9.
