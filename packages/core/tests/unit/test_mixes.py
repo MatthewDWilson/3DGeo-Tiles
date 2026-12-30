@@ -55,6 +55,18 @@ def test_wetlands_have_wetland_plants() -> None:
                 assert r.low and not r.trees, (name, r.realm)
 
 
+def test_temperate_forest_has_ferns_and_other_forest_does_not() -> None:
+    """The two ferns are the library's only forest-floor plants, and suit temperate forest."""
+    ferns = {"crown_fern", "bracken"}
+    for name, rs in mixes.all_rows().items():
+        for r in rs:
+            if r.land == ["forest"]:
+                if name in ("biome-04.yml", "biome-05.yml"):
+                    assert set(r.low) == ferns, (name, r.realm, r.leaf_type)
+                elif name in ("biome-01.yml", "biome-06.yml"):
+                    assert not r.low, (name, r.realm)
+
+
 def _file(tmp: Path, name: str, text: str) -> Path:
     p = tmp / name
     p.write_text(text, encoding="utf-8")

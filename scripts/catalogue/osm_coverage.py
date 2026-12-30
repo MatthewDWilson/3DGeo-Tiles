@@ -6,8 +6,10 @@ the default style, so that a class added to the style is not left out of the pag
 
     pixi run python scripts/catalogue/osm_coverage.py [--check] [--json F] [--style F] [--out F]
 
-``--check`` writes nothing and exits 1 when the JSON disagrees with the style or the page
-is out of date.
+``--check`` writes nothing and exits 1 when the JSON disagrees with the style or the
+furniture library, or the page is out of date. ``--recount DATE VERSION COMMIT`` counts
+the features of the measured areas again from Overture's public bucket (network) and
+writes them, with the check's date and version, into the JSON.
 """
 
 from __future__ import annotations
@@ -68,6 +70,155 @@ def problems(doc: dict[str, Any], style: dict[str, Any]) -> list[str]:
         if t["status"] not in doc["statuses"]:
             out.append(f"{t['tag']}: unknown status {t['status']}")
     return out
+
+
+FURNITURE_MODELS = "packages/core/src/three_dgeo_tiles/furniture/library/models.json"
+
+
+def all_problems(doc: dict[str, Any], style: dict[str, Any], models: dict[str, Any]) -> list[str]:
+    """Every disagreement: with the default style, the furniture library and itself."""
+    return [*problems(doc, style), *model_problems(doc, models), *tag_problems(doc)]
+
+
+#: The Overture theme of each counted type.
+THEMES = {
+    "building": "buildings",
+    "building_part": "buildings",
+    "segment": "transportation",
+    "water": "base",
+    "land_use": "base",
+    "land": "base",
+    "infrastructure": "base",
+}
+#: Model classes of the furniture library that stand for no mapped feature.
+NO_FEATURE = frozenset({"parked_car"})
+
+
+def model_problems(doc: dict[str, Any], models: dict[str, Any]) -> list[str]:
+    """Furniture models whose mapped class the JSON does not list as drawn or optional:
+    a model added to the library must be entered here too."""
+    classes = {c["class"]: c["status"] for c in doc["overture_classes"] if c["layer"]}
+    out = []
+    for name, m in sorted(models["models"].items()):
+        cls = m["class"]
+        if cls not in NO_FEATURE and classes.get(cls) not in ("drawn", "optional"):
+            out.append(
+                f"infrastructure/{cls}: the furniture library has the model {name}, "
+                "the JSON does not say drawn or optional"
+            )
+    return out
+
+
+def tag_problems(doc: dict[str, Any]) -> list[str]:
+    """Tags whose status differs from their Overture class's, without a reason in
+    ``differs`` (a tag that is one case of a wider class)."""
+    classes = {(c["type"], c["class"]): c["status"] for c in doc["overture_classes"]}
+    out = []
+    for t in doc["tags"]:
+        ov = t["overture"]
+        if ov is None or (ov["type"], ov["class"]) not in classes:
+            continue
+        if classes[(ov["type"], ov["class"])] != t["status"] and not t.get("differs"):
+            out.append(
+                f"{t['tag']}: {t['status']}, but its class {ov['type']}/{ov['class']} is "
+                f"{classes[(ov['type'], ov['class'])]}"
+            )
+    return out
+
+
+def class_key(type_: str, subtype: str | None, cls: str | None) -> str:
+    """The ``class`` of the JSON's ``overture_classes`` for an Overture feature."""
+    if type_ in ("building", "building_part"):
+        return "*"
+    if type_ == "segment":
+        if subtype == "rail":
+            return f"{cls or 'unknown'} (rail)"
+        if subtype == "water":
+            return "ferry"
+        return cls or "unknown"
+    return cls or "unknown"
+
+
+def tally(
+    doc: dict[str, Any], rows: list[tuple[str, str | None, str | None, int]]
+) -> tuple[dict[str, dict[str, int]], list[str]]:
+    """Counted features by type and status, and the classes the JSON does not list.
+    ``rows`` are ``(type, subtype, class, count)``."""
+    classes = {(c["type"], c["class"]): c["status"] for c in doc["overture_classes"]}
+    out: dict[str, dict[str, int]] = {}
+    unlisted: list[str] = []
+    for type_, subtype, cls, n in rows:
+        key = class_key(type_, subtype, cls)
+        status = classes.get((type_, key))
+        if status is None:
+            unlisted.append(f"{type_}/{key}: {n} features, not in the JSON")
+            continue
+        by = out.setdefault(type_, {})
+        by[status] = by.get(status, 0) + n
+    order = list(doc["statuses"])
+    ordered = {t: {st: out[t][st] for st in order if st in out[t]} for t in THEMES if t in out}
+    return ordered, sorted(unlisted)
+
+
+def count_area(
+    release: str, bbox: tuple[float, float, float, float]
+) -> list[tuple[str, str | None, str | None, int]]:
+    """Overture features whose bounding box meets ``bbox`` (lon/lat), counted by type,
+    subtype and class. Reads the release from Overture's public bucket (network)."""
+    import duckdb
+
+    xmin, ymin, xmax, ymax = bbox
+    rows: list[tuple[str, str | None, str | None, int]] = []
+    con = duckdb.connect()
+    try:
+        con.install_extension("httpfs")
+        con.load_extension("httpfs")
+        con.execute("SET s3_region='us-west-2'")
+        for type_, theme in THEMES.items():
+            src = f"s3://overturemaps-us-west-2/release/{release}/theme={theme}/type={type_}/*"
+            keys = "NULL, NULL" if type_.startswith("building") else "subtype, class"
+            got = con.execute(
+                f"""SELECT {keys}, count(*) FROM read_parquet('{src}')
+                    WHERE bbox.xmin < {xmax} AND bbox.xmax > {xmin}
+                      AND bbox.ymin < {ymax} AND bbox.ymax > {ymin}
+                    GROUP BY ALL ORDER BY ALL"""
+            ).fetchall()
+            rows += [(type_, st, cls, int(n)) for st, cls, n in got]
+    finally:
+        con.close()
+    return rows
+
+
+def aoi_bbox(path: Path) -> tuple[float, float, float, float]:
+    """The lon/lat bounding box of an AOI file."""
+    xs: list[float] = []
+    ys: list[float] = []
+
+    def walk(c: Any) -> None:
+        if isinstance(c[0], (int, float)):
+            xs.append(float(c[0]))
+            ys.append(float(c[1]))
+        else:
+            for part in c:
+                walk(part)
+
+    for f in json.loads(path.read_text(encoding="utf-8"))["features"]:
+        walk(f["geometry"]["coordinates"])
+    return min(xs), min(ys), max(xs), max(ys)
+
+
+def recount(doc: dict[str, Any], checked: dict[str, str]) -> list[str]:
+    """Count the features of every measured area again (network) and record with which
+    version the list was checked. Returns the classes the JSON does not list."""
+    unlisted: list[str] = []
+    for area in doc["measured"]["areas"]:
+        rows = count_area(
+            doc["checked"]["overture_release"], aoi_bbox(ROOT / f"aois/{area}.geojson")
+        )
+        doc["measured"]["areas"][area], missing = tally(doc, rows)
+        unlisted += [f"{area}: {m}" for m in missing]
+    doc["checked"].update(checked)
+    return unlisted
 
 
 def _table(head: list[str], rows: list[list[str]]) -> list[str]:
@@ -170,10 +321,25 @@ def main() -> int:
     ap.add_argument("--check", action="store_true")
     ap.add_argument("--json", type=Path, default=ROOT / "docs/reference/osm-coverage.json")
     ap.add_argument("--style", type=Path, default=ROOT / "styles/default.json")
+    ap.add_argument("--models", type=Path, default=ROOT / FURNITURE_MODELS)
     ap.add_argument("--out", type=Path, default=ROOT / "docs/reference/osm-coverage.md")
+    ap.add_argument(
+        "--recount",
+        nargs=3,
+        metavar=("DATE", "VERSION", "COMMIT"),
+        help="count the measured areas again from Overture (network) and record the check",
+    )
     a = ap.parse_args()
     doc = json.loads(a.json.read_text(encoding="utf-8"))
-    bad = problems(doc, json.loads(a.style.read_text(encoding="utf-8")))
+    bad = all_problems(
+        doc,
+        json.loads(a.style.read_text(encoding="utf-8")),
+        json.loads(a.models.read_text(encoding="utf-8")),
+    )
+    if a.recount and not a.check:
+        date, version, commit = a.recount
+        bad += recount(doc, {"date": date, "software_version": version, "commit": commit})
+        a.json.write_text(json.dumps(doc, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
     page = render(doc)
     if a.check:
         if not a.out.is_file() or a.out.read_text(encoding="utf-8") != page:

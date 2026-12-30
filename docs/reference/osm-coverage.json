@@ -2,9 +2,9 @@
  "schema_version": 1,
  "title": "OpenStreetMap coverage of 3DGeo-Tiles",
  "checked": {
-  "date": "2026-12-25",
-  "software_version": "0.140.0",
-  "commit": "5779276",
+  "date": "2026-12-31",
+  "software_version": "0.276.0",
+  "commit": "6b45eac",
   "overture_release": "2026-12-16.0",
   "tag_list": "@openstreetmap/id-tagging-schema 7.4.0 (ISC licence)",
   "style": "styles/default.json"
@@ -590,13 +590,13 @@
   },
   {
    "tag": "amenity=charging_station",
-   "status": "not_drawn",
+   "status": "optional",
    "overture": {
     "type": "infrastructure",
     "class": "charging_station"
    },
-   "layer": null,
-   "note": null,
+   "layer": "furniture",
+   "note": "A model exists. It is placed only when the style has a furniture section, and no supplied style has one.",
    "evidence": "sample"
   },
   {
@@ -762,13 +762,13 @@
   },
   {
    "tag": "amenity=drinking_water",
-   "status": "not_drawn",
+   "status": "optional",
    "overture": {
     "type": "infrastructure",
     "class": "drinking_water"
    },
-   "layer": null,
-   "note": null,
+   "layer": "furniture",
+   "note": "A model exists. It is placed only when the style has a furniture section, and no supplied style has one.",
    "evidence": "sample"
   },
   {
@@ -1246,13 +1246,13 @@
   },
   {
    "tag": "amenity=post_box",
-   "status": "not_drawn",
+   "status": "optional",
    "overture": {
     "type": "infrastructure",
     "class": "post_box"
    },
-   "layer": null,
-   "note": null,
+   "layer": "furniture",
+   "note": "A model exists. It is placed only when the style has a furniture section, and no supplied style has one.",
    "evidence": "sample"
   },
   {
@@ -1321,13 +1321,13 @@
   },
   {
    "tag": "amenity=recycling",
-   "status": "not_drawn",
+   "status": "optional",
    "overture": {
     "type": "infrastructure",
     "class": "recycling"
    },
-   "layer": null,
-   "note": null,
+   "layer": "furniture",
+   "note": "A model exists. It is placed only when the style has a furniture section, and no supplied style has one.",
    "evidence": "sample"
   },
   {
@@ -1541,13 +1541,13 @@
   },
   {
    "tag": "amenity=vending_machine",
-   "status": "not_drawn",
+   "status": "optional",
    "overture": {
     "type": "infrastructure",
     "class": "vending_machine"
    },
-   "layer": null,
-   "note": null,
+   "layer": "furniture",
+   "note": "A model exists. It is placed only when the style has a furniture section, and no supplied style has one.",
    "evidence": "sample"
   },
   {
@@ -1579,13 +1579,13 @@
   },
   {
    "tag": "amenity=waste_disposal",
-   "status": "not_drawn",
+   "status": "optional",
    "overture": {
     "type": "infrastructure",
     "class": "waste_disposal"
    },
-   "layer": null,
-   "note": null,
+   "layer": "furniture",
+   "note": "A model exists. It is placed only when the style has a furniture section, and no supplied style has one.",
    "evidence": "sample"
   },
   {
@@ -1646,13 +1646,13 @@
   },
   {
    "tag": "barrier=block",
-   "status": "not_drawn",
+   "status": "optional",
    "overture": {
     "type": "infrastructure",
     "class": "block"
    },
-   "layer": null,
-   "note": null,
+   "layer": "furniture",
+   "note": "A model exists. It is placed across the way only when the style has a furniture.gates section, and no supplied style has one.",
    "evidence": "sample"
   },
   {
@@ -1745,13 +1745,13 @@
   },
   {
    "tag": "barrier=cycle_barrier",
-   "status": "not_drawn",
+   "status": "optional",
    "overture": {
     "type": "infrastructure",
     "class": "cycle_barrier"
    },
-   "layer": null,
-   "note": null,
+   "layer": "furniture",
+   "note": "A model exists. It is placed across the way only when the style has a furniture.gates section, and no supplied style has one.",
    "evidence": "sample"
   },
   {
@@ -1800,13 +1800,13 @@
   },
   {
    "tag": "barrier=gate",
-   "status": "not_drawn",
+   "status": "optional",
    "overture": {
     "type": "infrastructure",
     "class": "gate"
    },
-   "layer": null,
-   "note": null,
+   "layer": "furniture",
+   "note": "A model exists. It is placed across the way only when the style has a furniture.gates section, and no supplied style has one.",
    "evidence": "sample"
   },
   {
@@ -1899,13 +1899,13 @@
   },
   {
    "tag": "barrier=lift_gate",
-   "status": "not_drawn",
+   "status": "optional",
    "overture": {
     "type": "infrastructure",
     "class": "lift_gate"
    },
-   "layer": null,
-   "note": null,
+   "layer": "furniture",
+   "note": "A model exists. It is placed across the way only when the style has a furniture.gates section, and no supplied style has one.",
    "evidence": "sample"
   },
   {
@@ -2308,13 +2308,13 @@
   },
   {
    "tag": "emergency=fire_hydrant",
-   "status": "not_drawn",
+   "status": "optional",
    "overture": {
     "type": "infrastructure",
     "class": "fire_hydrant"
    },
-   "layer": null,
-   "note": null,
+   "layer": "furniture",
+   "note": "A model exists. It is placed only when the style has a furniture section, and no supplied style has one.",
    "evidence": "sample"
   },
   {
@@ -2635,7 +2635,8 @@
    },
    "layer": "transport",
    "note": "Left out: Overture flags it as under construction (ADR 0152). A road built at one end keeps its built part.",
-   "evidence": "overture docs"
+   "evidence": "overture docs",
+   "differs": "One case of a wider Overture class."
   },
   {
    "tag": "highway=corridor",
@@ -4168,13 +4169,13 @@
   },
   {
    "tag": "man_made=cairn",
-   "status": "not_drawn",
+   "status": "optional",
    "overture": {
     "type": "infrastructure",
     "class": "information"
    },
-   "layer": null,
-   "note": null,
+   "layer": "furniture",
+   "note": "Overture gives a cairn the class information, so a style with a furniture section that names that class places its information board here.",
    "evidence": "sample"
   },
   {
@@ -4195,13 +4196,13 @@
   },
   {
    "tag": "man_made=charge_point",
-   "status": "not_drawn",
+   "status": "optional",
    "overture": {
     "type": "infrastructure",
     "class": "charging_station"
    },
-   "layer": null,
-   "note": null,
+   "layer": "furniture",
+   "note": "A model exists. It is placed only when the style has a furniture section, and no supplied style has one.",
    "evidence": "sample"
   },
   {
@@ -4565,13 +4566,13 @@
   },
   {
    "tag": "man_made=street_cabinet",
-   "status": "not_drawn",
+   "status": "optional",
    "overture": {
     "type": "infrastructure",
     "class": "street_cabinet"
    },
-   "layer": null,
-   "note": null,
+   "layer": "furniture",
+   "note": "A model exists. It is placed only when the style has a furniture section, and no supplied style has one.",
    "evidence": "sample"
   },
   {
@@ -4657,13 +4658,13 @@
   },
   {
    "tag": "man_made=water_tap",
-   "status": "not_drawn",
+   "status": "optional",
    "overture": {
     "type": "infrastructure",
     "class": "drinking_water"
    },
-   "layer": null,
-   "note": null,
+   "layer": "furniture",
+   "note": "A model exists. It is placed only when the style has a furniture section, and no supplied style has one.",
    "evidence": "sample"
   },
   {
@@ -4679,13 +4680,13 @@
   },
   {
    "tag": "man_made=water_well",
-   "status": "not_drawn",
+   "status": "optional",
    "overture": {
     "type": "infrastructure",
     "class": "drinking_water"
    },
-   "layer": null,
-   "note": null,
+   "layer": "furniture",
+   "note": "Overture gives a well the class drinking_water, so a style with a furniture section that names that class places its drinking fountain here.",
    "evidence": "sample"
   },
   {
@@ -5458,24 +5459,24 @@
   },
   {
    "tag": "power=line",
-   "status": "not_drawn",
+   "status": "optional",
    "overture": {
     "type": "infrastructure",
     "class": "power_line"
    },
-   "layer": null,
-   "note": null,
+   "layer": "furniture",
+   "note": "Wires are drawn between mapped poles that the furniture layer has placed, only when the style has a furniture.wires section, and no supplied style has one. Pylons are not drawn.",
    "evidence": "sample"
   },
   {
    "tag": "power=minor_line",
-   "status": "not_drawn",
+   "status": "optional",
    "overture": {
     "type": "infrastructure",
     "class": "minor_line"
    },
-   "layer": null,
-   "note": null,
+   "layer": "furniture",
+   "note": "Wires are drawn between mapped poles that the furniture layer has placed, only when the style has a furniture.wires section, and no supplied style has one. Pylons are not drawn.",
    "evidence": "sample"
   },
   {
@@ -5616,7 +5617,8 @@
    },
    "layer": "transport",
    "note": "Left out: Overture flags it as abandoned, and the track is usually gone (ADR 0152).",
-   "evidence": "overture docs"
+   "evidence": "overture docs",
+   "differs": "One case of a wider Overture class."
   },
   {
    "tag": "railway=buffer_stop",
@@ -5635,7 +5637,8 @@
    },
    "layer": "transport",
    "note": "Left out: Overture flags it as under construction (ADR 0152).",
-   "evidence": "overture docs"
+   "evidence": "overture docs",
+   "differs": "One case of a wider Overture class."
   },
   {
    "tag": "railway=crossing",
@@ -5665,7 +5668,8 @@
    },
    "layer": "transport",
    "note": "Drawn as track (bed, sleepers and rails), because the track is usually still there. Counted in the features QA (ADR 0152).",
-   "evidence": "overture docs"
+   "evidence": "overture docs",
+   "differs": "One case of a wider Overture class."
   },
   {
    "tag": "railway=funicular",
@@ -6116,13 +6120,13 @@
   },
   {
    "tag": "tourism=information",
-   "status": "not_drawn",
+   "status": "optional",
    "overture": {
     "type": "infrastructure",
     "class": "information"
    },
-   "layer": null,
-   "note": null,
+   "layer": "furniture",
+   "note": "A model exists. It is placed only when the style has a furniture section, and no supplied style has one.",
    "evidence": "sample"
   },
   {
@@ -6605,9 +6609,9 @@
   {
    "type": "infrastructure",
    "class": "block",
-   "status": "not_drawn",
-   "layer": null,
-   "note": null
+   "status": "optional",
+   "layer": "furniture",
+   "note": "A model exists. It is placed across the way only when the style has a furniture.gates section, and no supplied style has one."
   },
   {
    "type": "infrastructure",
@@ -6759,9 +6763,9 @@
   {
    "type": "infrastructure",
    "class": "charging_station",
-   "status": "not_drawn",
-   "layer": null,
-   "note": null
+   "status": "optional",
+   "layer": "furniture",
+   "note": "A model exists. It is placed only when the style has a furniture section, and no supplied style has one."
   },
   {
    "type": "infrastructure",
@@ -6829,9 +6833,9 @@
   {
    "type": "infrastructure",
    "class": "cycle_barrier",
-   "status": "not_drawn",
-   "layer": null,
-   "note": null
+   "status": "optional",
+   "layer": "furniture",
+   "note": "A model exists. It is placed across the way only when the style has a furniture.gates section, and no supplied style has one."
   },
   {
    "type": "infrastructure",
@@ -6878,9 +6882,9 @@
   {
    "type": "infrastructure",
    "class": "drinking_water",
-   "status": "not_drawn",
-   "layer": null,
-   "note": null
+   "status": "optional",
+   "layer": "furniture",
+   "note": "A model exists. It is placed only when the style has a furniture section, and no supplied style has one."
   },
   {
    "type": "infrastructure",
@@ -6906,9 +6910,9 @@
   {
    "type": "infrastructure",
    "class": "fire_hydrant",
-   "status": "not_drawn",
-   "layer": null,
-   "note": null
+   "status": "optional",
+   "layer": "furniture",
+   "note": "A model exists. It is placed only when the style has a furniture section, and no supplied style has one."
   },
   {
    "type": "infrastructure",
@@ -6934,9 +6938,9 @@
   {
    "type": "infrastructure",
    "class": "gate",
-   "status": "not_drawn",
-   "layer": null,
-   "note": null
+   "status": "optional",
+   "layer": "furniture",
+   "note": "A model exists. It is placed across the way only when the style has a furniture.gates section, and no supplied style has one."
   },
   {
    "type": "infrastructure",
@@ -7032,9 +7036,9 @@
   {
    "type": "infrastructure",
    "class": "information",
-   "status": "not_drawn",
-   "layer": null,
-   "note": null
+   "status": "optional",
+   "layer": "furniture",
+   "note": "A model exists. It is placed only when the style has a furniture section, and no supplied style has one."
   },
   {
    "type": "infrastructure",
@@ -7088,9 +7092,9 @@
   {
    "type": "infrastructure",
    "class": "lift_gate",
-   "status": "not_drawn",
-   "layer": null,
-   "note": null
+   "status": "optional",
+   "layer": "furniture",
+   "note": "A model exists. It is placed across the way only when the style has a furniture.gates section, and no supplied style has one."
   },
   {
    "type": "infrastructure",
@@ -7144,9 +7148,9 @@
   {
    "type": "infrastructure",
    "class": "minor_line",
-   "status": "not_drawn",
-   "layer": null,
-   "note": null
+   "status": "optional",
+   "layer": "furniture",
+   "note": "Wires are drawn between mapped poles that the furniture layer has placed, only when the style has a furniture.wires section, and no supplied style has one. Pylons are not drawn."
   },
   {
    "type": "infrastructure",
@@ -7291,16 +7295,16 @@
   {
    "type": "infrastructure",
    "class": "post_box",
-   "status": "not_drawn",
-   "layer": null,
-   "note": null
+   "status": "optional",
+   "layer": "furniture",
+   "note": "A model exists. It is placed only when the style has a furniture section, and no supplied style has one."
   },
   {
    "type": "infrastructure",
    "class": "power_line",
-   "status": "not_drawn",
-   "layer": null,
-   "note": null
+   "status": "optional",
+   "layer": "furniture",
+   "note": "Wires are drawn between mapped poles that the furniture layer has placed, only when the style has a furniture.wires section, and no supplied style has one. Pylons are not drawn."
   },
   {
    "type": "infrastructure",
@@ -7361,9 +7365,9 @@
   {
    "type": "infrastructure",
    "class": "recycling",
-   "status": "not_drawn",
-   "layer": null,
-   "note": null
+   "status": "optional",
+   "layer": "furniture",
+   "note": "A model exists. It is placed only when the style has a furniture section, and no supplied style has one."
   },
   {
    "type": "infrastructure",
@@ -7480,9 +7484,9 @@
   {
    "type": "infrastructure",
    "class": "street_cabinet",
-   "status": "not_drawn",
-   "layer": null,
-   "note": null
+   "status": "optional",
+   "layer": "furniture",
+   "note": "A model exists. It is placed only when the style has a furniture section, and no supplied style has one."
   },
   {
    "type": "infrastructure",
@@ -7592,9 +7596,9 @@
   {
    "type": "infrastructure",
    "class": "vending_machine",
-   "status": "not_drawn",
-   "layer": null,
-   "note": null
+   "status": "optional",
+   "layer": "furniture",
+   "note": "A model exists. It is placed only when the style has a furniture section, and no supplied style has one."
   },
   {
    "type": "infrastructure",
@@ -7627,9 +7631,9 @@
   {
    "type": "infrastructure",
    "class": "waste_disposal",
-   "status": "not_drawn",
-   "layer": null,
-   "note": null
+   "status": "optional",
+   "layer": "furniture",
+   "note": "A model exists. It is placed only when the style has a furniture section, and no supplied style has one."
   },
   {
    "type": "infrastructure",
@@ -9229,63 +9233,63 @@
   "note": "Overture features whose bounding box meets the area, counted by the status of their class. These are upper bounds: points, tunnels and small pieces inside a drawn class are not taken out.",
   "areas": {
    "christchurch-central": {
-    "infrastructure": {
-     "drawn": 4480,
-     "partial": 188,
-     "optional": 4844,
-     "not_drawn": 3315
+    "building": {
+     "drawn": 23432
+    },
+    "building_part": {
+     "not_drawn": 217
+    },
+    "segment": {
+     "drawn": 9612,
+     "partial": 129
+    },
+    "water": {
+     "drawn": 291
+    },
+    "land_use": {
+     "drawn": 3570,
+     "not_drawn": 20
     },
     "land": {
      "drawn": 483,
      "other_source": 5312,
      "not_drawn": 25
     },
-    "land_use": {
-     "drawn": 3570,
-     "not_drawn": 20
-    },
-    "water": {
-     "drawn": 291
-    },
-    "segment": {
-     "drawn": 9612,
-     "partial": 129
-    },
-    "building": {
-     "drawn": 23432
-    },
-    "building_part": {
-     "not_drawn": 217
+    "infrastructure": {
+     "drawn": 4480,
+     "partial": 188,
+     "optional": 6573,
+     "not_drawn": 1586
     }
    },
    "zurich-central": {
-    "infrastructure": {
-     "drawn": 1743,
-     "partial": 317,
-     "optional": 4113,
-     "not_drawn": 4736
+    "building": {
+     "drawn": 5100
     },
-    "land": {
-     "drawn": 31,
-     "other_source": 2720,
-     "not_drawn": 51
-    },
-    "land_use": {
-     "drawn": 415
-    },
-    "water": {
-     "drawn": 42
+    "building_part": {
+     "not_drawn": 323
     },
     "segment": {
      "drawn": 6114,
      "partial": 1073,
      "not_applicable": 11
     },
-    "building": {
-     "drawn": 5100
+    "water": {
+     "drawn": 42
     },
-    "building_part": {
-     "not_drawn": 323
+    "land_use": {
+     "drawn": 415
+    },
+    "land": {
+     "drawn": 31,
+     "other_source": 2720,
+     "not_drawn": 51
+    },
+    "infrastructure": {
+     "drawn": 1743,
+     "partial": 317,
+     "optional": 6011,
+     "not_drawn": 2838
     }
    }
   }

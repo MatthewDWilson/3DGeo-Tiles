@@ -252,15 +252,16 @@ def _tile_id(product: Path, glb: Path, grid_id: str = "nztm-q") -> str | None:
     return f"{grid_id}/{rel.parts[3]}/{ix}/{iy}"
 
 
-def _external_buffers(glb: Path) -> list[tuple[Path, int]] | None:
-    """The external buffers of an instanced detail GLB (ADR 0082) as (file, byteLength),
-    or None for a self-contained GLB."""
+def _external_files(glb: Path) -> list[tuple[Path, int]] | None:
+    """The library files an instanced detail GLB links to (ADR 0082), as (file, least
+    size): its model buffers and its textures. None for a self-contained GLB."""
     import struct
 
     data = glb.read_bytes()
     (n,) = struct.unpack("<I", data[12:16])
     doc = json.loads(data[20 : 20 + n])
     ext = [(glb.parent / b["uri"], int(b["byteLength"])) for b in doc["buffers"] if "uri" in b]
+    ext += [(glb.parent / i["uri"], 1) for i in doc.get("images", ()) if "uri" in i]
     return ext or None
 
 
@@ -299,11 +300,11 @@ def check_product(product: Path) -> ProductCheck:
         check.glbs += 1
         check.glb_bytes[rel] = glb.stat().st_size
         try:
-            external = _external_buffers(glb)
+            external = _external_files(glb)
             if external is None:
                 read_glb(glb)  # parses every primitive and accessor
             elif any(not f.is_file() or f.stat().st_size < n for f, n in external):
-                raise ValueError("external buffer missing or short")
+                raise ValueError("external model or texture missing or short")
             table = read_property_table(glb)
         except Exception:  # any parse failure is reported, never raised
             check.unreadable_glbs.append(rel)

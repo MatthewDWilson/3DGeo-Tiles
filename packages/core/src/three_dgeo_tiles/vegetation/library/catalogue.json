@@ -13096,6 +13096,76 @@
    "height_m": 1.7,
    "version": "1.0.0"
   },
+  "crown_fern": {
+   "genus": "Lomaria",
+   "species": [
+    "Lomaria discolor",
+    "Dryopteris filix-mas"
+   ],
+   "family": "Blechnaceae",
+   "form": "grass_star",
+   "size": "shrub",
+   "regions": [
+    "Oceania",
+    "Europe",
+    "North America"
+   ],
+   "season": [
+    "leaf_on"
+   ],
+   "source": "generator",
+   "recipe": "three_dgeo_tiles.vegetation.fern_models.fern('crown_fern')",
+   "licence": "CC-BY-4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+   "credit": "3DGeo-Flora contributors",
+   "textures": [
+    "leaf_crown_fern.png"
+   ],
+   "references": [
+    "docs/decisions/0151-plants-from-land-cover.md",
+    "https://www.nzflora.info/factsheet/taxon/Blechnum-discolor.html"
+   ],
+   "added_in": "1.46.0",
+   "status": "own",
+   "seed": 940,
+   "height_m": 0.6,
+   "version": "1.0.0"
+  },
+  "bracken": {
+   "genus": "Pteridium",
+   "species": [
+    "Pteridium esculentum",
+    "Pteridium aquilinum"
+   ],
+   "family": "Dennstaedtiaceae",
+   "form": "grass_star",
+   "size": "shrub",
+   "regions": [
+    "Oceania",
+    "Europe",
+    "North America"
+   ],
+   "season": [
+    "leaf_on"
+   ],
+   "source": "generator",
+   "recipe": "three_dgeo_tiles.vegetation.fern_models.fern('bracken')",
+   "licence": "CC-BY-4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+   "credit": "3DGeo-Flora contributors",
+   "textures": [
+    "leaf_bracken.png"
+   ],
+   "references": [
+    "docs/decisions/0151-plants-from-land-cover.md",
+    "https://www.nzpcn.org.nz/flora/species/pteridium-esculentum/"
+   ],
+   "added_in": "1.46.0",
+   "status": "own",
+   "seed": 941,
+   "height_m": 1.1,
+   "version": "1.0.0"
+  },
   "alang_alang": {
    "genus": "Imperata",
    "species": [
