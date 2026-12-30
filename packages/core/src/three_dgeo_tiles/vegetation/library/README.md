@@ -9,6 +9,7 @@ The instanced tree, palm, shrub and plant models that the vegetation stage place
 | `taxa.json` | Taxon to crown form to archetype (ADR 0091): cultivar rules, species and genus forms, spelling fixes. |
 | `catalogue.json` | The description of each model for people, the coverage table and the gallery: genus, family, regions, size, source and recipe, licence, texture credits, references. Measured values are not kept here. |
 | `library.lock` | The sha256 of every file of the built library. A rebuild of this `VERSION` must give these bytes. |
+| `flora.lock.json` | The 3DGeo-Flora release that builds fetch (`3dgeo-tiles fetch-library`): a copy of its `library-lock.json`, never edited by hand. A new exported model or photo texture needs a new release and its lock here. |
 | `LICENCE.md` | The licences of the models and textures. |
 
 **Built library:** the stage writes it once per version to `$THREEDGEO_DATA_DIR/libraries/trees/<VERSION>/`, as model buffers, textures and `library.json`. `library.json` holds each file's sha256 and each model's triangles, licence and source, plus the texture credits.
@@ -16,6 +17,12 @@ The instanced tree, palm, shrub and plant models that the vegetation stage place
 **Rebuilding:** generated models come from the `*_models.py` generators and `GENERATED_MODELS` in `instancing.py`. A unit test rebuilds all of them and checks them against `library.lock`. EZ-Tree models and photo textures are made by `scripts/spike_instancing/` (`eztree_export.mjs`, `make_textures.py`) into a models and textures folder outside the repository (`vegetation.instancing.models_dir`, `textures_dir`). **Build and check:** `pixi run python scripts/library_build.py --models-dir DIR --textures-dir DIR` builds the whole library and compares every file with `library.lock`. It also runs the catalogue check and the triangle budgets; models from 1.5.0 on fail when over budget. For a new version, bump `VERSION`, add a CHANGELOG entry and run it with `--update-lock`. `--zip FILE` writes the whole library as one zip.
 
 **Release files for 3DGeo-Flora** (ADR 0149): `pixi run python scripts/library_release.py --models-dir DIR --textures-dir DIR --out DIR --previous LOCK` writes one zip per new or changed model, the new textures, `library-lock.json` and `ATTRIBUTION.md`. It fails if a model changed but its `version` in `catalogue.json` didn't. `--check LOCK` compares the generated models and textures here with a published lock.
+
+**When a release is needed:** when an exported model or a photo texture changes. `test_flora_library.py` fails until `flora.lock.json` names a release that holds it. A change to a generated model needs no release, but must raise the model's `version` in `catalogue.json`. The steps:
+
+1. **Release last.** Make the release after the pull request is approved, from the branch as it will be merged, together with the version files. Then copy its `library-lock.json` to `flora.lock.json` in the same pull request. If the library changes after that, delete the release and make it again before merging.
+2. **Keep it a pre-release until the merge.** Its tag is the library version, which belongs to that pull request only. If the pull request is closed without merging, delete the release.
+3. **Never replace a file of a release that `flora.lock.json` on `main` names** (no `gh release upload --clobber`). A published address always gives the same bytes; a fix is a new version.
 
 **Triangle budgets** per near model, by catalogue `size` (ADR 0111):
 
