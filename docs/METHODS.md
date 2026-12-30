@@ -959,7 +959,7 @@ Per surface (a planar polygon with holes):
 2. The plane normal is computed by Newell's method from the exterior ring.
 3. The rings are projected onto an orthonormal basis of the plane, triangulated with earcut (`mapbox_earcut` 2.1.*), and mapped back; every triangle is wound like the exterior ring.
 4. Ground surfaces are dropped. Zero-area surfaces (zero Newell normal) are skipped, not fatal.
-5. The triangles must reproduce the surface's Newell area within 1 % (`area_tol` = 0.01); otherwise the whole LoD is rejected (non-planar or self-intersecting rings).
+5. The triangles must reproduce the surface's Newell area within 1 % (`area_tol` = 0.01); otherwise the whole LoD is rejected (non-planar or self-intersecting rings). Both areas are taken near the surface itself, not from map coordinates: until algorithm version 31 the Newell area was summed about the map origin, where rounding is a few cm², and one roof sliver of that size could reject a whole model.
 
 A surface without a semantic value is treated as a wall.
 

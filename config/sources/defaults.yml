@@ -1276,6 +1276,25 @@ sources:
     params:
       url: https://naciscdn.org/naturalearth/10m/cultural/ne_10m_admin_1_states_provinces.zip
 
+  # RESOLVE Ecoregions 2017 (ADR 0151 §3): 846 ecoregions in 14 biomes, the scopes of the
+  # species mixes. CC BY 4.0 (the file's own LICENSE field, the Earth Engine catalogue and
+  # ecoregions.appspot.com). [verify] done 2026-12-30: 149,248,653 bytes, last modified
+  # 2019-05-07, sha256 be36d620...2a60; one shapefile in a zip, EPSG:4326, fields ECO_ID,
+  # ECO_NAME, BIOME_NUM, BIOME_NAME, REALM. Read by bounding box (1 to 3 s a site).
+  - id: resolve.ecoregions_2017
+    adapter: http_file
+    role: ecoregion
+    title: "RESOLVE Ecoregions 2017"
+    crs: EPSG:4326
+    licence: CC-BY-4.0
+    attribution: >-
+      Dinerstein, E. et al. (2017). An Ecoregion-Based Approach to Protecting Half the
+      Terrestrial Realm. BioScience 67(6), 534-545. https://doi.org/10.1093/biosci/bix014.
+      RESOLVE Ecoregions 2017, CC BY 4.0.
+    required: false
+    params:
+      url: https://storage.googleapis.com/teow2016/Ecoregions2017.zip
+
   # Basel, where Switzerland, France and Germany meet (P2-57, the --style auto test; owner,
   # hub #41, 27 December 2026): global sources only, as for Tapajós (ADR 0097), so one
   # build spans three countries without any national data. GLO-30 tile N47 E007 and Meta

@@ -112,7 +112,7 @@ Each row gives:
 - **`evidence`:** a citation, or `estimate` when there isn't one;
 - **author and status:** the same draft and reviewed rule as the mappings.
 
-**Ecoregions:** RESOLVE Ecoregions 2017 (Dinerstein et al. 2017, CC BY 4.0) becomes a source role, `ecoregion`. It's a global vector file of 846 ecoregions in 14 biomes, fetched once and cached. Its download URL, size and licence are **[verify]** in the first code PR. The role gets an attribution entry in `licences.py`, and a source catalogue entry once ADR 0141 merges.
+**Ecoregions:** RESOLVE Ecoregions 2017 (Dinerstein et al. 2017, CC BY 4.0) becomes a source role, `ecoregion`. It's a global vector file of 846 ecoregions in 14 biomes, fetched once and cached. Its download URL, size and licence were verified on 30 December 2026 (`docs/STATUS.md`, M12): `resolve.ecoregions_2017`, 149 MB, CC BY 4.0. The `landcover` stage reads the ecoregions meeting the site and writes them beside the map, for the mixes. The role gets an attribution entry in `licences.py`, and a source catalogue entry once ADR 0141 merges.
 
 **Species for each tree:** the first of these that applies.
 

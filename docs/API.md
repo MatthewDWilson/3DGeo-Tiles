@@ -20,7 +20,7 @@ The reply (202) has `job_id` and `status_url`. Poll `GET /api/v1/jobs/<job_id>` 
   - With `bbox`, you get every profile whose map projection covers the box. Any box in New Zealand gives all the New Zealand profiles. It doesn't mean that the profile's data covers your area; `3dgeo-tiles sources check` tells you that.
   - `auto` and `auto-naturalearth` are accepted as styles too, though the list leaves them out.
 - **`aoi_id`:** lower-case letters, digits and `-`, up to 63 characters. Unlike the command line, it doesn't accept `_`.
-- **`accept_licences`** (optional): a list of restricted licences that you accept for this product, such as `["CC-BY-NC-4.0"]`. A build that needs one you didn't list fails (ADR 0105).
+- **`accept_licences`** (optional): a list of restricted licences that you accept for this product, such as `["CC-BY-NC-4.0"]`. A build that needs one you didn't list fails (ADR 0105). See the [interim advice](licences.md#adding-your-own-data) before you accept one.
 - **Options:** `gpkg`, `validate_tiles`, `mid_canopy`, `unobserved_mode`, `conflict_mode` (`drop`, `flag` or `procedural`).
 - **Not available through the API:** the season slider and the city model. Use the command line.
 - **Limits:** AOI 25 km², request body 1 MB.

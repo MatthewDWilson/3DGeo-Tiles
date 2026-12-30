@@ -124,6 +124,7 @@ vegetation:
 
 - **Inside a polygon:** its species replace the style's, and its share decides any tree whose species doesn't. The first polygon in the file wins where polygons overlap.
 - **Credits:** the file is credited in the product's ATTRIBUTION.md, and in each tree's `licence_refs`.
+- **Licence:** use only open data for now, not a file with a non-commercial licence ([why, and the alternative](licences.md#adding-your-own-data)).
 - **Errors:** a species name the table doesn't know stops the build, with the name shown.
 - **Example:** `docs/examples/porirua-native-bush.geojson`.
 
