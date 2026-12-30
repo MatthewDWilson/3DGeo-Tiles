@@ -27,7 +27,7 @@ from rasterio.windows import Window, from_bounds
 from shapely.geometry.base import BaseGeometry
 
 from three_dgeo_tiles import crs, provenance
-from three_dgeo_tiles.barriers import rules
+from three_dgeo_tiles.barriers import porches, rules
 from three_dgeo_tiles.barriers.mesh import WallMesh, hedge_cards, wall_mesh
 from three_dgeo_tiles.crs import Anchor, enu_to_gltf, nztm_to_enu, vertical_transformer
 from three_dgeo_tiles.features import overture as ov
@@ -191,6 +191,9 @@ class BarriersStage:
     algorithm_version = "5"
     writes_tileset = True  # tiles.version enters the fingerprint (ADR 0087)
     upstream: tuple[str, ...] = ("prepare", "features", "terrain")
+    # The porch footprints of the buildings stage (review on #327), only when it wrote
+    # them: a product without porches keeps this stage's fingerprint.
+    optional_upstream_outputs: Mapping[str, str] = {"buildings": porches.OUTPUT}
     lock_roles: tuple[str, ...] = ("infrastructure", "parcels")
     config_key = "barriers"
     style_sections: tuple[str, ...] = ("barrier", "road")
@@ -301,8 +304,9 @@ class BarriersStage:
 
         # Clip to the AOI exactly; unique IDs (two lines can share a midpoint).
         lines: dict[str, rules.Boundary] = {}
+        porch_gaps = porches.PorchGaps(porches.read(upstream.get("buildings")))
         for b in sorted(mapped + found, key=lambda b: (b.feature_id, b.line.wkt[:64])):
-            g = rules.inter(b.line, aoi)
+            g = porch_gaps.cut(rules.inter(b.line, aoi))
             parts = rules.lines_of(g)
             if not parts:
                 continue
@@ -534,6 +538,7 @@ class BarriersStage:
                 "polygons": 0 if parcels is None else len(parcels),
                 "plots_from_parcels": n_from_parcels,
             },
+            **({"porch_gaps": dict(porch_gaps.summary())} if porch_gaps.footprints else {}),
             "tiles": len(sizes),
             "glb_bytes_max": max(sizes.values()),
             "glb_bytes_total": sum(sizes.values()),
