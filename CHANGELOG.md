@@ -2,9 +2,21 @@
 
 All notable changes to 3DGeo-Tiles are recorded here. The format loosely follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions follow [Semantic Versioning](https://semver.org); see `VERSIONING.md` for the project's policy and why it starts at 0.1.0.
 
-## [0.273.0] — 2026-12-30
+## [0.274.0] — 2026-12-30
 - **North American products sit at their true place on the globe** (ADR 0153 §4; #347; the owner approved the fix on 29 December 2026). GEOID18 and CGG2013n83 give heights above the NAD83 ellipsoid, which PROJ treats as the same as WGS 84. NAD83's ellipsoid is not centred on the Earth, so products were about 1 m too high: 1.13 m at Burlington, 0.92 m at Tucson, 0.40 m in Oregon, 1.11 m at Ottawa. The anchor now takes off PROJ's NAD83(2011) to ITRF2014 step at epoch 2010.0, which moves each product's root transform; nothing inside a tile changes (below 0.2 mm across a kilometre). The manifest's `anchor` gains `ellipsoid_step_m` where the step applies. Other regions have no step and don't change.
 - The step and the EGM2008-to-region height offset move from `scripts/evaluate/score_terrain.py` into `crs.py` (`ellipsoid_step`, `height_offset`, `EGM2008_GRID`), for the GEDTM30 ground (V3) to use; the script imports them.
+
+## [0.272.1] — 2026-12-30
+- **Docs: the v1.0 plan records the owner's answers of 30 December** (hub #65): the open question for the OpenStreetMap Foundation with the interim advice (§4), building parts parked (V2b), and the five answers in §8.
+
+## [0.272.0] — 2026-12-30
+
+### Added
+- **`pixi run fetch-library`** (ADR 0149, V3f b; PR #373): one command downloads the plant library that builds with detailed trees or the season slider need, from the 3DGeo-Flora release pinned in `flora.lock.json` (1.45.0), and checks every file. No zip to unpack and no config to edit. `models_dir` and `textures_dir` still work for your own folders.
+
+### Changed
+- **Builds with detailed trees** and no `models_dir` in the config use the fetched library, and stop with the command to run if it is missing or damaged. They draw the library's photo textures for grass tufts too. Default products don't change.
+- **Photo credits** in those products use each source's own full wording.
 
 ## [0.271.0] — 2026-12-30
 

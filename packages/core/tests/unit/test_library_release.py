@@ -204,13 +204,18 @@ def test_check_finds_a_generated_model_that_differs(
     monkeypatch.setattr(rel, "TREE_MODELS", ENTRIES)
     monkeypatch.setattr(inst, "texture_files", lambda: TEXTURES)
     lock = json.loads(json.dumps(_release(tmp_path / "a", models_dir)))
-    assert rel.check(lock) == []
+    assert rel.check(lock, CATALOGUE) == []
     monkeypatch.setitem(inst.GENERATED_MODELS, "made", lambda: _model("made", top=9.0))
-    assert rel.check(lock) == ["made: differs from the released 1.0.0"]
+    assert rel.check(lock, CATALOGUE) == ["made: differs from the released 1.0.0"]
     other = inst.TextureSet({**TEXTURES.files, "leaf_broadleaf.png": b"?"}, TEXTURES.records)
     monkeypatch.setattr(inst, "texture_files", lambda: other)
-    assert "leaf_broadleaf.png: differs from the released texture" in rel.check(lock)
-    assert "digest_version 0" in rel.check({**lock, "digest_version": 0})[0]
+    assert "leaf_broadleaf.png: differs from the released texture" in rel.check(lock, CATALOGUE)
+    newer = {**CATALOGUE, "made": {**CATALOGUE["made"], "version": "1.0.1"}}
+    # the model has changed since the release and says so; the card also serves another
+    assert rel.check(lock, newer) == ["leaf_broadleaf.png: differs from the released texture"]
+    monkeypatch.setattr(inst, "texture_files", lambda: TEXTURES)
+    assert rel.check(lock, newer) == []
+    assert "digest_version 0" in rel.check({**lock, "digest_version": 0}, CATALOGUE)[0]
 
 
 def test_an_exported_model_needs_its_folder(tmp_path: Path) -> None:
