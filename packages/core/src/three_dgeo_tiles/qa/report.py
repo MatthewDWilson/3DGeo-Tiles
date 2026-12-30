@@ -281,6 +281,18 @@ def _features(product: Path) -> dict[str, Any]:
             return {}
         return {str(k): int(v) for k, v in sorted(Counter(frame[col].dropna()).items())}
 
+    from three_dgeo_tiles.evidence import COLUMNS as EVIDENCE
+
+    if all(c in df for c in EVIDENCE):  # ADR 0150 §3: the share of each value per layer
+        out["evidence"] = {
+            str(ftype): {
+                c.removeprefix("evidence_"): {
+                    k: round(n / len(g), 4) for k, n in sorted(Counter(g[c].dropna()).items())
+                }
+                for c in EVIDENCE
+            }
+            for ftype, g in sorted(df.groupby("feature_type"), key=lambda kv: str(kv[0]))
+        }
     b = df[df["feature_type"] == "building"]
     if len(b):
         hs = counts(b, "height_source")

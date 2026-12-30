@@ -2,6 +2,10 @@
 
 All notable changes to 3DGeo-Tiles are recorded here. The format loosely follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions follow [Semantic Versioning](https://semver.org); see `VERSIONING.md` for the project's policy and why it starts at 0.1.0.
 
+## [Unreleased]
+- **Evidence types on every feature** (ADR 0150 §3, V5a part 3). Four new properties, `evidence_position`, `evidence_shape`, `evidence_height` and `evidence_appearance`, each `observed`, `modelled` or `invented`, are in every tile's property table (so the viewer can filter by them) and in the companion layer. They are derived from fields every layer already writes, by one table in `three_dgeo_tiles/evidence.py`. Examples: a LiDAR roof is observed, a template roof invented, a building on a modelled point cloud modelled, a plot fence invented, a mapped bench observed in position with an invented shape. The QA report gives the share of each value per layer.
+- **Feature metadata schema 1.6.0** (seasonal tiles 1.7.0). ADR 0150 named 1.5.0, which the seasonal schema already used, so it is renumbered. Every change is an addition. **All products change** (each GLB's property table), so every layer rebuilds once. Geometry doesn't change.
+
 ## [0.285.0] — 2026-12-31
 - **GEDTM30 is the ground of sites without LiDAR** (ADR 0153 §2 and its amendment, V3b). New builds of Tapajós, Mamirauá and Emmendingen take their terrain from GEDTM30 v1.2. The modelled surface and point cloud are built on it, so each product has one ground. New sources `model.<site>_g30_{dtm,dsm,points}` (adapter `modelled_terrain` with `ground_url`) are named by the three profiles. The old corrected-model sources stay, so **products built from existing locks don't change**. A profile that names no ground source takes `opengeohub.gedtm30_v1_2`.
 - **At the modelled sites the ground is checked against GLO-30 before the surface is built on it** (ADR 0153 §1): the same two-sided limits, so GEDTM30 read with its scale tag stops the acquire (review agent, #403).

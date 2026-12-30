@@ -44,6 +44,15 @@ FIELDS: dict[str, tuple[str, str, str]] = {
     "reconstruction_method": ("string", "*", "How the geometry was made, in words."),
     "synthetic_appearance": ("int8", "*", "1 when colour/material is generated, not observed."),
     "style_profile": ("string", "*", "Style profile used, `<id>@<version>` (§5.10)."),
+    # ADR 0150 §3: derived from the fields above by three_dgeo_tiles.evidence
+    "evidence_position": ("string", "*", "observed, modelled or invented: where it is."),
+    "evidence_shape": ("string", "*", "observed, modelled or invented: its outline or form."),
+    "evidence_height": ("string", "*", "observed, modelled or invented: its height."),
+    "evidence_appearance": (
+        "string",
+        "*",
+        "observed, modelled or invented: its colour and material.",
+    ),
     # geometry and placement
     "geometry": (
         "geometry",

@@ -371,12 +371,12 @@ def test_encoding_census(tmp_path: Path) -> None:
 
 
 def test_metadata_schema_lists_every_height_source() -> None:
-    """Schema 1.4.0 documents the official and procedural height sources (ADR 0046) and
+    """Schema 1.4.0 (and later) documents the official and procedural height sources (ADR 0046) and
     model (ADR 0108)."""
     from three_dgeo_tiles.gltf.metadata import HEIGHT_SOURCES, SCHEMA_VERSION, feature_schema
 
     schema = feature_schema()
-    assert schema["version"] == SCHEMA_VERSION == "1.4.0"
+    assert schema["version"] == SCHEMA_VERSION == "1.6.0"
     desc = schema["classes"]["feature"]["properties"]["height_source"]["description"]
     assert set(desc.split("|")) == set(HEIGHT_SOURCES)
     assert {"not_observed", "official", "procedural", "model"} <= set(HEIGHT_SOURCES)
@@ -573,11 +573,11 @@ def test_slots_validate_in_every_encoding(tmp_path: Path, enc: GltfEncoding) -> 
 #: SHA-256 of GLBs written with no normal or occlusion slot and no second UV set, with the
 #: generator string fixed. They were computed with the writer as it was before those
 #: fields existed (0.58.0), so a change to default output fails here.
-PINNED = {
-    "boxes": "1a412b9c65f2fd5eaab10c1dd46c4ef25b3927783abf7bdce66a22b0b697283d",
-    "boxes-quantized-meshopt": "e78c9710c29a5506ebf90928cdaee81f10b7110534947fc00bdf1176f2511adc",
-    "terrain": "27a4b09e1bd1ee193a85f4b6c4c276ed7b2b562e1b02f4b437383db64a976d1d",
-    "season-set": "c42e344e1032061960603b0c55595238ca142af89b959737e2534528a5c1dabd",
+PINNED = {  # 1.6.0 (ADR 0150 §3): the four evidence columns in every table
+    "boxes": "84c07b14a9dede6076d1ab20c4727e705b150a4d7ecf2b9894ee41f0b1c3fd5e",
+    "boxes-quantized-meshopt": "a222bf3628eab469adf42896a149b18488b4c3225b99970ab072b2ebe8e33b67",
+    "terrain": "7f47a3324126e1594d535957a9028cdf485c24299a34d4fb5b5049d723ade029",
+    "season-set": "08b51819ec115e4f69b5926bdd4e9f51c7c6d84ed4b62258f0f2feb81825108e",
 }
 
 
