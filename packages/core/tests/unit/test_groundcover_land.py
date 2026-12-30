@@ -128,7 +128,7 @@ def test_a_map_without_a_land_band_is_refused(tmp_path: Path) -> None:
         crs="EPSG:2193", transform=from_origin(0, 20, 10, 10),
     ) as dst:  # fmt: skip
         dst.write(np.zeros((2, 2), dtype=np.uint8), 1)
-    with pytest.raises(ValueError, match="no 'land' band"):
+    with pytest.raises(ValueError, match="not a land map"):
         land.read_zones(path, {"grassland"})
 
 
@@ -140,15 +140,6 @@ def test_the_low_lists_carry_their_mixes_ids() -> None:
     lows, ids = land.site_lows(mixes.get, ("forest", "grassland", "scrub"))
     assert lows == {"grassland": {"grass_rough": 1.0}}
     assert ids == {"grassland": "eco:190/grassland/unknown"}
-
-
-def test_without_the_mixes_nothing_is_chosen(monkeypatch: pytest.MonkeyPatch) -> None:
-    monkeypatch.setattr(land, "MIXES_MODULE", "three_dgeo_tiles.vegetation.no_such_mixes")
-    assert land.mixes_digest() == "none"
-    lookup = land.mix_lookup(object(), 0.0, 0.0)
-    assert lookup("grassland") is None
-    monkeypatch.setattr(land, "READER_MODULE", "three_dgeo_tiles.landcover.no_such_reader")
-    assert land.open_site(object()) is None
 
 
 def test_the_mix_is_asked_for_by_ecoregion_country_biome_and_realm(
@@ -166,7 +157,7 @@ def test_the_mix_is_asked_for_by_ecoregion_country_biome_and_realm(
         ecoregion_at=lambda x, y: (np.array([190]), np.array([8])),
         realm_of=lambda eco: "Australasia" if eco == 190 else None,
     )
-    monkeypatch.setattr(land, "_module", lambda name: SimpleNamespace(load=Table))
+    monkeypatch.setattr(land, "mixes", SimpleNamespace(load=Table))
     lookup = land.mix_lookup(site, 1.0, 2.0)
     lookup("grassland")
     lookup(place.WATER_EDGE)

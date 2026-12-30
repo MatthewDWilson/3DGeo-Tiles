@@ -18,7 +18,6 @@ No files are written here, and nothing is read but the land map.
 from __future__ import annotations
 
 import hashlib
-import importlib
 from collections.abc import Callable, Mapping
 from pathlib import Path
 from typing import Any
@@ -29,9 +28,11 @@ from shapely.geometry.base import BaseGeometry
 
 from three_dgeo_tiles.groundcover import place
 from three_dgeo_tiles.landcover import mapping as lcm
+from three_dgeo_tiles.landcover import reader as lc_reader
+from three_dgeo_tiles.vegetation import mixes
 
 #: Bump when anything here changes what is placed, so that cached layers are rebuilt.
-LAND_VERSION = "3"
+LAND_VERSION = "4"
 #: The landcover stage's output that this stage reads: its site record, which carries
 #: the digests of the map and the ecoregions, and the country. The map's band of land
 #: classes.
@@ -53,9 +54,6 @@ WIDE_WATER_M = 5.0
 MARGIN_M = 2.0
 #: Water classes that are kept clear: no plant stands beside them.
 KEPT_CLEAR = frozenset({"ditch", "drain"})
-#: Added by a later part of ADR 0151; until then the land route places nothing.
-MIXES_MODULE = "three_dgeo_tiles.vegetation.mixes"
-READER_MODULE = "three_dgeo_tiles.landcover.reader"
 #: The land classes that are planted, each with the share of its lattice cells that hold
 #: a plant when the mix's weights add to one. Forest is an understorey: a low share.
 COVER: dict[str, float] = {
@@ -168,18 +166,20 @@ def by_land(
 
 def read_zones(path: Path, wanted: set[str] | frozenset[str]) -> dict[str, BaseGeometry]:
     """The ground of each wanted land class, as the union of its map cells, in the map's
-    CRS (the processing CRS). A class with no cell is left out."""
+    CRS (the processing CRS). A class with no cell is left out. The codes are read
+    through the land map's reader, at the centre of every cell."""
     import rasterio
     from rasterio import features
 
     with rasterio.open(path) as src:
-        band = next((i for i, d in enumerate(src.descriptions, start=1) if d == LAND_BAND), None)
-        if band is None:
-            raise ValueError(f"{path.name}: no {LAND_BAND!r} band")
-        grid = src.read(band)
-        transform = src.transform
-        oband = next((i for i, d in enumerate(src.descriptions, start=1) if d == ORIGIN_BAND), None)
-        origin = src.read(oband) if oband is not None else None
+        transform, height, width = src.transform, src.height, src.width
+        if src.count < len(lc_reader.BANDS):
+            raise ValueError(f"{path.name}: not a land map ({src.count} bands)")
+    cols, rows = np.meshgrid(np.arange(width), np.arange(height))
+    xs, ys = rasterio.transform.xy(transform, rows.ravel(), cols.ravel())
+    codes = lc_reader.Site(country=None, map_path=path).properties_at(xs, ys)
+    grid = codes[LAND_BAND].reshape(height, width)
+    origin = codes[ORIGIN_BAND].reshape(height, width)
     names = lcm.PROPERTIES[LAND_BAND]
     origins = lcm.PROPERTIES[ORIGIN_BAND]
     zones: dict[str, BaseGeometry] = {}
@@ -188,8 +188,7 @@ def read_zones(path: Path, wanted: set[str] | frozenset[str]) -> dict[str, BaseG
             continue
         mask = grid == code
         if name in ORIGIN_NEEDED:
-            ok = [origins.index(o) for o in ORIGIN_NEEDED[name]]
-            mask &= np.isin(origin, ok) if origin is not None else False
+            mask &= np.isin(origin, [origins.index(o) for o in ORIGIN_NEEDED[name]])
         if not mask.any():
             continue
         parts = [
@@ -282,46 +281,27 @@ def map_roles() -> tuple[str, ...]:
     return tuple(role for role, _ in GRID_ROLES)
 
 
-def _module(name: str) -> Any | None:
-    """A module of this package that a later version adds, or None."""
-    try:
-        return importlib.import_module(name)
-    except ModuleNotFoundError as exc:
-        if exc.name != name:
-            raise
-        return None
-
-
 def mixes_digest() -> str:
-    """A digest of the plant mixes' files (their code and tables), for the fingerprint.
-    ``none`` in a version without them."""
-    mod = _module(MIXES_MODULE)
-    if mod is None:
-        return "none"
+    """A digest of the plant mixes' files (their code and tables), for the fingerprint."""
     h = hashlib.sha256()
-    root = Path(str(mod.__file__)).parent
+    root = Path(str(mixes.__file__)).parent
     for f in sorted(p for p in root.rglob("*") if p.is_file() and "__pycache__" not in p.parts):
         h.update(f.relative_to(root).as_posix().encode())
         h.update(f.read_bytes())
     return h.hexdigest()
 
 
-def open_site(landcover: Any) -> Any | None:
+def open_site(landcover: Any) -> lc_reader.Site | None:
     """The landcover stage's site (its map, ecoregions and country), or None: the stage
-    was off, found no source, or this version has no reader."""
-    reader = _module(READER_MODULE)
-    return None if reader is None else reader.open_site(landcover)
+    was off or found no source."""
+    return lc_reader.open_site(landcover)
 
 
 def mix_lookup(site: Any, x: float, y: float) -> Callable[[str], Any]:
     """``land class -> plant mix`` for a site, chosen at one point (its centre) in the
     order ecoregion, country, biome (the biome's row for the ecoregion's realm). Low
     plants have no origin of their own yet, so the mix for an unknown origin is asked
-    for, which is the native one. The water edge takes the wetland mix. In a version
-    without the mixes every answer is None."""
-    mixes = _module(MIXES_MODULE)
-    if mixes is None or site is None:
-        return lambda land: None
+    for, which is the native one. The water edge takes the wetland mix."""
     eco, biome = site.ecoregion_at(np.array([x]), np.array([y]))
     eco_id, biome_id = int(eco[0]) or None, int(biome[0]) or None
     realm = site.realm_of(eco_id) if eco_id is not None else None

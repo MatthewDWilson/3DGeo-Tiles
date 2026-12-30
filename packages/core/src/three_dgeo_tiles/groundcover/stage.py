@@ -236,7 +236,7 @@ class GroundcoverStage:
         streets = street_surfaces(transport, widths, default_w, clip=aoi.buffer(30.0))
         water = self._water(feats, aoi)
         blocked = self._blocked(feats, transport, streets, water, aoi, cfg["clear_m"])
-        if site is not None:
+        if site is not None and site.map_path is not None:
             zones = land_mod.zones(
                 site.map_path, set(cfg["by_land"]), aoi, water, blocked, cfg["water_edge_m"],
                 sea=self._sea(feats, aoi), kept_short=self._kept_short(feats, aoi),

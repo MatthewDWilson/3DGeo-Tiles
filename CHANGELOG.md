@@ -2,6 +2,21 @@
 
 All notable changes to 3DGeo-Tiles are recorded here. The format loosely follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions follow [Semantic Versioning](https://semver.org); see `VERSIONING.md` for the project's policy and why it starts at 0.1.0.
 
+## [0.273.0] — 2026-12-30
+
+### Added
+- **Species from land cover: the mix tables and vegetation steps 5 and 6 (ADR 0151 step 3, part 2; PR #376).** Everything runs behind `vegetation.species_from_land`, which stays off by default.
+  - **Mix tables** (`vegetation/mixes/`): one YAML file per ecoregion, country or biome. Each row covers one land class and origin (native or planted), with an optional leaf type and realm, and gives tree genera with weights and a `low` list of low plants. Lookup goes ecoregion, then country, then biome, with mangrove land falling back to biome 14. Shipped: biomes 1, 4, 5, 6, 7, 8, 12, 13 and 14, as reviewed estimates. The low-plant lists are flora's. Grassland lists apply only where the origin is native, and closed forest in biomes 8 and 12 has none yet. Biomes 4 and 8 Australasia lean on New Zealand until the New Zealand ecoregion files arrive with LCDB.
+  - **Land-map reader** (`landcover/reader.py`): the land properties, ecoregion and biome at a point, and an ecoregion's realm.
+  - **`landcover` stage** (algorithm 3): it also writes the site record `landcover_site.json` (the map's and ecoregions' sha256 and the country). Vegetation reads it as a side table (ADR 0134).
+  - **`vegetation` stage, switch on:** a tree with no user weights draws its taxon from the mix for its land and origin. Water counts as wetland and cropland as grassland. Street, garden and park trees, and trees on land with no mix, keep the style's weights or the generic draw. QA gains `species_from_land`: the source shares, the mixes used, `no_shape_match` and the country, or a `skipped` note when there is no land map.
+  - **ADR 0151 §8** records the details settled in the code.
+- **What re-runs:** `landcover` runs once on each site's next build and, with the switch off, still reads and writes nothing. With the switch off, every content stage's fingerprint is unchanged (checked at Kaiapoi against main), so nothing downstream rebuilds and product ids don't change.
+- **Checks:** Kaiapoi with the switch on passed QA, and 114 of its 291 trees (39%) took species from land cover: Kunzea, Leptospermum, Salix, Pinus, Podocarpus and Eucalyptus.
+
+## [0.272.1] — 2026-12-30
+- **Docs: the v1.0 plan records the owner's answers of 30 December** (hub #65): the open question for the OpenStreetMap Foundation with the interim advice (§4), building parts parked (V2b), and the five answers in §8.
+
 ## [0.272.0] — 2026-12-30
 
 ### Added

@@ -15,6 +15,9 @@
   locked, the ecoregions and biomes meeting the AOI and halo, clipped to that frame, go
   into ``landcover_ecoregions.geojson`` and their shares into QA. They are the scopes
   of the species mixes.
+- **The site record** (``landcover_site.json``, output ``site``): the sha256 of the map
+  and of the ecoregions, and the region's country. The stages that read the map take
+  this file's digest as a side table (ADR 0134), so they re-run when either changes.
 """
 
 from __future__ import annotations
@@ -69,8 +72,8 @@ def settings(ctx: BuildContext) -> dict[str, Any]:
 
 class LandcoverStage:
     name = "landcover"
-    #: 1: WorldCover and the forest type (ADR 0151, PR 1); 2: ecoregions
-    algorithm_version = "2"
+    #: 1: WorldCover and the forest type (ADR 0151, PR 1); 2: ecoregions; 3: the site record
+    algorithm_version = "3"
     upstream: tuple[str, ...] = ("prepare",)
     lock_roles: tuple[str, ...] = (*(r for r, _ in GRID_ROLES), "ecoregion")
     config_key = "landcover"
@@ -125,7 +128,7 @@ class LandcoverStage:
             qa["note"] = "no land cover source with a mapping: every tree falls back"
             write_json(ws.path / "landcover_qa.json", qa)
             log.warning("landcover: no source", skipped=len(skipped))
-            return {"qa": "landcover_qa.json", "cells": 0, **out_eco}
+            return {"qa": "landcover_qa.json", "cells": 0, **out_eco, **_site(ws, out_eco)}
         lm = landmap.build(layers)
         height, width = lm.grids["land"].shape
         profile = {
@@ -159,7 +162,25 @@ class LandcoverStage:
             "qa": "landcover_qa.json",
             "cells": qa["cells"],
             **out_eco,
+            **_site(ws, out_eco, "landcover_map.tif"),
         }
+
+
+def _site(ws: Workspace, out_eco: Mapping[str, Any], map_file: str | None = None) -> dict[str, Any]:
+    """``landcover_site.json``: what the readers' fingerprints follow."""
+    from three_dgeo_tiles.pipeline.runner import sha256_file
+
+    doc = {
+        "map": {"file": map_file, "sha256": sha256_file(ws.path / map_file)} if map_file else None,
+        "ecoregions": (
+            {"file": f, "sha256": sha256_file(ws.path / f)}
+            if (f := (out_eco.get("ecoregions") or {}).get("file"))
+            else None
+        ),
+        "country": crs.region().country,
+    }
+    write_json(ws.path / "landcover_site.json", doc)
+    return {"site": {"file": "landcover_site.json"}}
 
 
 def _ecoregions(

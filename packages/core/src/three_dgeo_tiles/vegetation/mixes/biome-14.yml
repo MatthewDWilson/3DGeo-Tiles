@@ -1,0 +1,12 @@
+# RESOLVE biome 14. Mangroves.
+scope: biome
+id: "14"
+name: Mangroves
+author: m12
+date: "2026-12-30"
+status: reviewed
+rows:
+  - land: [mangrove, wetland, forest]
+    trees: {Rhizophora: 0.50, Avicennia: 0.40, Sonneratia: 0.10}
+    evidence: estimate
+    shapes_missing: {round_broadleaf: "mangrove trees take the mangrove shape", conifer: "no conifers in mangroves"}
