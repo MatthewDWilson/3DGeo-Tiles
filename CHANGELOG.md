@@ -2,6 +2,10 @@
 
 All notable changes to 3DGeo-Tiles are recorded here. The format loosely follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions follow [Semantic Versioning](https://semver.org); see `VERSIONING.md` for the project's policy and why it starts at 0.1.0.
 
+## [0.273.0] — 2026-12-30
+- **North American products sit at their true place on the globe** (ADR 0153 §4; #347; the owner approved the fix on 29 December 2026). GEOID18 and CGG2013n83 give heights above the NAD83 ellipsoid, which PROJ treats as the same as WGS 84. NAD83's ellipsoid is not centred on the Earth, so products were about 1 m too high: 1.13 m at Burlington, 0.92 m at Tucson, 0.40 m in Oregon, 1.11 m at Ottawa. The anchor now takes off PROJ's NAD83(2011) to ITRF2014 step at epoch 2010.0, which moves each product's root transform; nothing inside a tile changes (below 0.2 mm across a kilometre). The manifest's `anchor` gains `ellipsoid_step_m` where the step applies. Other regions have no step and don't change.
+- The step and the EGM2008-to-region height offset move from `scripts/evaluate/score_terrain.py` into `crs.py` (`ellipsoid_step`, `height_offset`, `EGM2008_GRID`), for the GEDTM30 ground (V3) to use; the script imports them.
+
 ## [0.271.0] — 2026-12-30
 
 ### Added
