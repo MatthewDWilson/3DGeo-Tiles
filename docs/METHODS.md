@@ -3317,7 +3317,7 @@ With `vegetation.species_from_land: true`, tree species follow the land they sta
 1. **The land map.** The `landcover` stage makes a 10 m grid over the AOI and halo with four properties for each cell: `land`, `origin`, `leaf_type` and `leaf_habit`. A mapping file for each source turns its class codes into these properties.
 2. **Sources,** most preferred first: the Copernicus forest type, which gives the leaf type and habit in forest cells only, then ESA WorldCover, which gives the land. A later source fills only what is still unknown. National sources are planned.
 3. **Ecoregions.** The stage cuts the RESOLVE 2017 ecoregions to the same area.
-4. **Species.** For a tree without species from a user's file, the `vegetation` stage takes a species mix for its land: the ecoregion's, then the country's, then the biome's. The draw is seeded and limited to species whose form matches the tree's shape.
+4. **Species.** For a tree without species from a user's file, a named point comes next: a tree matched to a point with a species or genus (OpenStreetMap's `natural=tree` through `osm.trees`, or an inventory file), within max(crown radius, 1.5 m), one to one and nearest first, takes that species, and the record sets the tree's shape. Otherwise the `vegetation` stage takes a species mix for its land: the ecoregion's, then the country's, then the biome's. The draw is seeded and limited to species whose form matches the tree's shape.
 5. **Trees that keep today's choice:** street, garden and park trees, and trees on built, bare, orchard or unknown land. So do trees for which no mix has a matching shape.
 6. **Adjustments:** a tree in a water cell takes the wetland mix, and one in cropland the grassland mix.
 
@@ -3331,7 +3331,7 @@ With `vegetation.species_from_land: true`, tree species follow the land they sta
 
 ### Outputs
 - **In the work folder:** `landcover_map.tif`, `landcover_preview.png`, `landcover_ecoregions.geojson` and `landcover_qa.json`, which lists the sources used, the share of each value and any class codes without a mapping.
-- **In `vegetation_qa.json`:** `species_from_land`, with the number of trees from each kind of source, the mixes used, and the trees for which a mix had no matching shape.
+- **In `vegetation_qa.json`:** `species_from_land`, with the number of trees from each kind of source (`recorded` among them), the named points read, matched and not resolved to a taxon, the mixes used, and the trees for which a mix had no matching shape.
 
 ### Code
 `three_dgeo_tiles/landcover/`: `stage.py`, `mapping.py` (mapping files), `landmap.py` (merging sources), `ecoregion.py` and `reader.py`. The mixes are in `three_dgeo_tiles/vegetation/mixes/`. [EXTENDING.md](EXTENDING.md#plants-from-land-cover) explains how to add to them.
