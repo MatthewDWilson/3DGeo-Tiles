@@ -12,6 +12,7 @@ from three_dgeo_tiles.buildings.models import mesh
 OPEN = ("CC0-1.0", "CC-BY-4.0", "CC-BY-3.0", "CC-BY-2.0", "public domain")
 #: A changed shape must be a decision: update this with the model.
 DIGESTS = {
+    "beehive": "d1600c600a60801e",
     "dunedin_station": "807a1ef02f83cd0c",
     "sky_tower": "dd53224ae8aba9a2",
     "st_matthews_auckland": "2d104bf534ae923e",
@@ -118,6 +119,17 @@ def test_dunedin_station_matches_its_measurements() -> None:
     tile = np.concatenate([s.vertices for s in m.solids if s.material == "tile"])
     behind = tile[tile[:, 0] * np.cos(a) + tile[:, 1] * np.sin(a) < 1.0]
     assert behind[:, 2].max() == pytest.approx(18.08 - 2.3, abs=0.001)
+
+
+def test_the_beehive_matches_its_measurements() -> None:
+    """The top floor edge is 18.5 m from the axis, the terrace 27.6 m, and the roof ends
+    49.26 m up."""
+    m = models.build("beehive")
+    v = np.concatenate([s.vertices for s in m.solids])
+    r = np.hypot(v[:, 0], v[:, 1])
+    assert r[np.isclose(v[:, 2], 45.56 - 10.6)].max() == pytest.approx(18.5, abs=0.001)
+    assert r[np.isclose(v[:, 2], 16.54 - 10.6)].max() == pytest.approx(27.6, abs=0.001)
+    assert v[(r > 8.5) & (r < 9.5), 2].max() == pytest.approx(59.86 - 10.6, abs=0.001)
 
 
 def test_a_prism_faces_outwards_either_way_round() -> None:

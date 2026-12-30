@@ -10,6 +10,7 @@ Models of well-known buildings that the project has made itself. [ADR 0156](../d
 | St Patrick's Cathedral | Auckland | 0.17 m | 0.90 m | 6,648 | Mostly out of copyright; one annex may not be: opt-in, removed on request |
 | St Matthew-in-the-City | Auckland | 0.14 m | 0.66 m | 8,916 | Out of copyright |
 | Dunedin Railway Station | Dunedin | 0.15 m | 0.70 m | 13,796 | Out of copyright |
+| The Beehive (Executive Wing) | Wellington | 0.28 m; 0.11 m without railings | 0.44 m | 14,884 | In copyright, perhaps the Crown's; its rights are still being checked: opt-in, removed on request |
 
 "What we draw today" is the shape the current code makes from the same LiDAR. Every model has a record beside its code, in `packages/core/src/three_dgeo_tiles/buildings/models/`, with its position, sources, credits, accuracy and rights.
 
@@ -78,3 +79,26 @@ Dunedin isn't one of our sites. For the comparison, we ran the project's roof re
 - **Read from photographs:** arches, columns, windows, clocks and colours, from seven open photographs, each listed in the record.
 - **Left out:** the platform and its long canopy, the footbridge, statues, carving and the frieze.
 - **Least certain:** the side towards the tracks, and the windows of the north wing.
+
+## The Beehive (Executive Wing)
+
+![Left, a grey cone broken into many small blocks. Right, the model: five storeys of fins under a copper crown, on a ring of columns, with a flagpole](../evidence/building-models/beehive-current-code.jpg)
+
+*From the north-east. Left: the shape that today's code makes, without colours. Right: the model. Drawn with a simple script, not in the viewer. Contains data sourced from Wellington City Council and Toitū Te Whenua Land Information New Zealand, CC BY 4.0.*
+
+Wellington isn't one of our sites. For the comparison, we ran the project's roof reconstruction on three OpenStreetMap outlines: the round part, the podium and the long block behind. Distance in metres from a random 20,000 of the 107,944 points of the 2019 to 2020 Wellington City LiDAR (CC BY 4.0) inside those outlines:
+
+| Part | Points | Model: median | 90% within | RMSE | Today: median | 90% within | RMSE |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| All points | 20,000 | 0.03 | 0.19 | **0.28** | 0.07 | 0.55 | **0.44** |
+| Without the railings | 18,993 | 0.03 | 0.13 | **0.11** | 0.06 | 0.45 | **0.41** |
+| Podium and rear block | 7,008 | 0.05 | 0.16 | 0.11 | 0.05 | 0.15 | 0.10 |
+| Terrace to balcony | 3,012 | 0.02 | 0.13 | 0.08 | 0.05 | 0.78 | 0.55 |
+| Storeys | 5,044 | 0.02 | 0.08 | 0.05 | 0.12 | 0.64 | 0.37 |
+| Crown and roof | 3,890 | 0.02 | 0.15 | 0.17 | 0.09 | 0.43 | 0.29 |
+
+- **Railings:** the model leaves them out, so LiDAR points on them count against it. That is why the first row is worse than the second.
+- **An independent test:** the 2025 Wellington City survey (a 1 m grid, CC BY 4.0) wasn't used for the shape. Away from edges, the median difference is 0.05 m for the model and 0.06 m for today's shape. A 1 m grid can't show the fins and floor edges, where the two differ most.
+- **Counted:** 30 columns and six groups of 11 fins on the crown, from LiDAR. The 140 to 180 fins on each storey come from few points and could be a few out.
+- **Read from photographs:** the depth of the bands and beams, the rear block's windows and all colours, from six open photographs, each listed in the record.
+- **Left out:** railings, entrances, vents, stairs, retaining walls and the flag. It is a government building in use, so the model shows only what open LiDAR and public photographs show of its outside.
