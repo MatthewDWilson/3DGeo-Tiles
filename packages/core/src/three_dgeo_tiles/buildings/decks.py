@@ -24,12 +24,17 @@ at the deck and above it are left out when
 
 Only heights of the building's own LiDAR points are used for the roof that is made
 again; the mapped bridge only says where to look.
+
+The other way round, a shelter that stands **on** a bridge is a roof on posts, and the
+stage draws every footprint as walls down to the ground: 37 m of them under Grafton
+Bridge's shelters at Auckland. :func:`roofs_on_bridges` finds those, and the stage leaves
+them out until it can draw a raised roof (owner, 30 December 2026).
 """
 
 from __future__ import annotations
 
 import json
-from collections.abc import Iterable, Mapping, Sequence
+from collections.abc import Callable, Iterable, Mapping, Sequence
 from dataclasses import dataclass
 from typing import Any
 
@@ -39,9 +44,15 @@ import pandas as pd
 import shapely
 from shapely.geometry.base import BaseGeometry
 
-from three_dgeo_tiles.transport.bridges import DECK, DeckProfile, split_parts
+from three_dgeo_tiles.transport.bridges import DECK, DeckProfile, deck_profile, split_parts
 
 FloatArray = npt.NDArray[np.float64]
+Heights = Callable[[FloatArray, FloatArray], FloatArray]
+
+#: buildings.bridge_roof.mode.
+BRIDGE_ROOF_MODES = ("drop", "keep")
+#: Overture building classes that are a roof on posts, without walls.
+OPEN_ROOFS = frozenset({"roof", "shelter", "carport"})
 
 
 @dataclass(frozen=True)
@@ -143,3 +154,54 @@ def deck_limit(
     if (high & ~near).sum() > float(cfg["max_away_share"]) * n:
         return None
     return bottom - float(cfg["gap_m"])
+
+
+def roofs_on_bridges(
+    footprints: Iterable[tuple[str, str | None, int, BaseGeometry]],
+    lines: Sequence[DeckLine],
+    probes: Callable[[tuple[float, float, float, float]], tuple[Heights, Heights]],
+    profile_cfg: Mapping[str, Any],
+    cfg: Mapping[str, Any],
+) -> dict[str, float]:
+    """The open roofs that stand on a raised bridge, with the deck's height above the
+    ground there (m).
+
+    ``footprints`` are ``(feature id, class, mapped level, outline)``. One counts when
+
+    - its class is an open roof (:data:`OPEN_ROOFS`): a building with walls may well
+      reach the ground beside or through a bridge;
+    - at least ``min_share`` of it lies on bridges mapped at its own level or lower (a
+      roof mapped below the bridge is under it), within ``margin_m`` of their edges;
+    - the highest of those decks is at least ``min_height_m`` above the ground.
+
+    ``probes`` gives the surface and the ground model for a bounding box.
+    """
+    if not lines:
+        return {}
+    areas = [d.line.buffer(d.width_m / 2 + float(cfg["margin_m"])) for d in lines]
+    tree = shapely.STRtree(areas)
+    out: dict[str, float] = {}
+    for fid, cls, level, geom in footprints:
+        if cls not in OPEN_ROOFS or level < 1 or geom.area <= 0:
+            continue
+        near = [int(i) for i in np.sort(tree.query(geom, predicate="intersects"))]
+        carry = [i for i in near if lines[i].level <= level]
+        if not carry:
+            continue
+        on = geom.intersection(shapely.union_all([areas[i] for i in carry])).area
+        if on < float(cfg["min_share"]) * geom.area:
+            continue
+        at = geom.representative_point()
+        above = 0.0
+        for i in carry:
+            d = lines[i]
+            if not areas[i].covers(at):
+                continue
+            box = shapely.union_all([d.line, geom]).buffer(5.0).bounds
+            dsm, dem = probes(box)
+            prof = deck_profile(d.line, d.width_m, dsm, dem, profile_cfg)
+            deck = float(np.interp(d.line.project(at), prof.stations, prof.z))
+            above = max(above, deck - float(dem(np.array([at.x]), np.array([at.y]))[0]))
+        if above >= float(cfg["min_height_m"]):
+            out[fid] = round(above, 1)
+    return out
