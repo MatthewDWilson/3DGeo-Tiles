@@ -95,7 +95,7 @@ from three_dgeo_tiles.tiles.tileset import (
 from three_dgeo_tiles.transport.stage import terrain_meshes
 from three_dgeo_tiles.vegetation import archetypes as arch
 from three_dgeo_tiles.vegetation import contexts as vcx
-from three_dgeo_tiles.vegetation import leaf_habit, phenology, taxa
+from three_dgeo_tiles.vegetation import leaf_habit, phenology, recorded, taxa
 from three_dgeo_tiles.vegetation import mixes as mixes_mod
 from three_dgeo_tiles.vegetation import season as season_mod
 from three_dgeo_tiles.vegetation.chm import (
@@ -931,8 +931,9 @@ FAR_SEASONS_VERSION = "1"
 LEAF_HABIT_VERSION = "1"
 
 
-#: ADR 0151: the species-from-land draw's own version (steps 5 and 6).
-SPECIES_FROM_LAND_ALGORITHM = "1"
+#: ADR 0151: the species-from-land draw's own version. 1: steps 5 and 6; 2: step 2,
+#: recorded species.
+SPECIES_FROM_LAND_ALGORITHM = "2"
 #: Tree contexts that keep the city route (ADR 0151 §2: the context wins at the tree).
 CITY_CONTEXTS = frozenset({"street_tree", "garden", "park"})
 #: Land values read as another for the tree draw: a tree in a 10 m water cell stands at
@@ -952,13 +953,21 @@ def land_qa(
     sources: Mapping[str, int],
     mixes: Mapping[str, int],
     no_shape: Mapping[str, int],
+    recorded_part: Mapping[str, Any] | None = None,
 ) -> dict[str, Any]:
     """QA ``species_from_land`` (ADR 0151): nothing when off; a ``skipped`` note when on
-    but there is no land map, so the result is never silent."""
+    but there is no land map, so the result is never silent. ``recorded`` (step 2) is
+    there when the lock has tree points."""
     if not on:
         return {}
+    rec = {"recorded": dict(recorded_part)} if recorded_part else {}
     if site is None:
-        return {"species_from_land": {"skipped": NO_LAND_MAP}}
+        counts = (
+            {"species_source": _shares(sources), "trees": dict(sorted(sources.items()))}
+            if sources and rec
+            else {}
+        )
+        return {"species_from_land": {"skipped": NO_LAND_MAP, **counts, **rec}}
     return {
         "species_from_land": {
             "species_source": _shares(sources),
@@ -967,8 +976,61 @@ def land_qa(
             "no_shape_match": dict(sorted(no_shape.items())),
             "country": site.country,
             **({"skipped": NO_LAND_MAP} if site.map_path is None else {}),
+            **rec,
         }
     }
+
+
+def _recorded_points(
+    ctx: BuildContext, lidar_src: str, trees: Sequence[Mapping[str, Any]]
+) -> tuple[recorded.Points, dict[int, int]]:
+    """The lock's tree points and their one-to-one match to ``trees`` (ADR 0151 step 2),
+    when species_from_land is on; none otherwise."""
+    entries = [e for e in ctx.lock.entries if e.role == "tree_points"]
+    if not species_from_land(ctx) or not entries:
+        return recorded.Points(np.zeros(0), np.zeros(0), [], []), {}
+
+    def files(e: Any) -> list[Any]:
+        return [ctx.asset_file(e, i) for i, a in enumerate(e.assets) if a.role == "data"]
+
+    pts = recorded.load(entries, files, crs.region().horizontal_crs)
+    fids = [tree_id(lidar_src, t.get("peak_x", t["x"]), t.get("peak_y", t["y"])) for t in trees]
+    m = recorded.match(
+        [t["x"] for t in trees], [t["y"] for t in trees],
+        [t["crown_radius"] for t in trees], fids, pts,
+    )  # fmt: skip
+    return pts, m
+
+
+def recorded_qa(
+    pts: recorded.Points, matched: Mapping[int, int], counts: Mapping[str, Any]
+) -> dict[str, Any]:
+    """QA of step 2: points read and named, the match rate, and names that resolve to
+    no archetype (the 20 most common)."""
+    if not pts.read:
+        return {}
+    unres = dict(counts.get("unresolved") or {})
+    top = sorted(unres.items(), key=lambda kv: (-kv[1], kv[0]))[:20]
+    return {
+        "sources": dict(sorted(pts.read.items())),
+        "named_points": len(pts),
+        "matched": len(matched),
+        "points_matched_share": round(len(matched) / len(pts), 4) if len(pts) else 0.0,
+        "resolved": int(counts.get("resolved", 0)),
+        "unresolved": sum(unres.values()),
+        "unresolved_names": dict(top),
+    }
+
+
+@lru_cache(maxsize=4096)
+def _recorded_of(name: str) -> taxa.Weighted | None:
+    """A recorded name's taxon (ADR 0091 §1), or None when it resolves to no archetype."""
+    table = taxa.load_table()
+    r = taxa.resolve(
+        taxa.parse(name, fixes=table.fixes), table, taxa.model_index(TREE_MODELS),
+        {m["name"]: tuple(m["shapes"]) for m in TREE_MODELS}, taxa.size_groups(TREE_MODELS),
+    )  # fmt: skip
+    return None if r.archetype is None else taxa.Weighted(name, 1.0, r)
 
 
 def species_from_land(ctx: BuildContext) -> bool:
@@ -1125,7 +1187,8 @@ class VegetationStage:
         "context",
         "buildings",
     )
-    lock_roles: tuple[str, ...] = ()
+    #: ADR 0151 step 2: trees that name their species, read only with species_from_land
+    lock_roles: tuple[str, ...] = ("tree_points",)
     config_key = "vegetation"
     consumes_style = True
 
@@ -1382,6 +1445,9 @@ class VegetationStage:
         if land_site is not None:
             tree_props = land_site.properties_at(txs, tys)
             tree_eco, tree_biome = land_site.ecoregion_at(txs, tys)
+        # ADR 0151 step 2: recorded species, matched one to one (ADR 0091 §2)
+        rec_pts, rec_match = _recorded_points(ctx, lidar_src, all_trees)
+        rec_qa: dict[str, Any] = {"resolved": 0, "unresolved": {}}
         ti = -1
         for step in sorted(results):
             for t in results[step]["trees"]:
@@ -1418,6 +1484,18 @@ class VegetationStage:
                     area_counts[area.name] = area_counts.get(area.name, 0) + 1
                     in_area.add(fid)
                 source = "user" if area is not None and area.species_weights else ""
+                if not source and ti in rec_match:
+                    name = rec_pts.names[rec_match[ti]]
+                    got = _recorded_of(name)
+                    if got is None:
+                        rec_qa["unresolved"][name] = rec_qa["unresolved"].get(name, 0) + 1
+                    else:  # taxon over shape (ADR 0091 §1): the record sets the archetype
+                        rec_qa["resolved"] += 1
+                        kind = str(got.resolution.archetype)
+                        taxon, taxon_models = got.name, got.resolution.models
+                        taxon_leaf = got.resolution.leaf
+                        taxa_drawn[taxon] = taxa_drawn.get(taxon, 0) + 1
+                        source = "recorded"
                 if land_site is not None and land_mixes is not None and not source:
                     mix = _land_mix(
                         land_site, land_mixes, vctx, tree_props, tree_eco, tree_biome, ti
@@ -1445,7 +1523,7 @@ class VegetationStage:
                         taxa_drawn[taxon] = taxa_drawn.get(taxon, 0) + 1
                         taxon_leaf = _leaf_of(weights).get(taxon, "")
                         source = source or "city"
-                if land_site is not None:
+                if species_from_land(ctx):
                     key = source or "generic"
                     species_sources[key] = species_sources.get(key, 0) + 1
                 palette = (sec.get("crown_palette_by_archetype") or {}).get(
@@ -1800,7 +1878,12 @@ class VegetationStage:
             "context_rules": dict(sorted(rule_counts.items())),
             **({"taxa_drawn": dict(sorted(taxa_drawn.items()))} if taxa_drawn else {}),
             **land_qa(
-                species_from_land(ctx), land_site, species_sources, mixes_used, no_shape_match
+                species_from_land(ctx),
+                land_site,
+                species_sources,
+                mixes_used,
+                no_shape_match,
+                recorded_qa(rec_pts, rec_match, rec_qa),
             ),
             **({"leaf_habit": dict(sorted(leaf_counts.items()))} if leaf_counts else {}),
             **(
