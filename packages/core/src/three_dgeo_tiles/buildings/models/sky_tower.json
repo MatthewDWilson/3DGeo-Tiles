@@ -119,7 +119,7 @@
   "heritage_law": "None known.",
   "trademarks": "New Zealand register searched on 31 December 2026 (IPONZ; title 'sky tower', and image and 3D marks owned by SkyCity). Owner of all: SkyCity Entertainment Group Limited. (1) SKY TOWER is a registered word mark in several classes; 274003 in class 9 lists amusement machines, cameras, video tapes, compact discs and magnets. (2) 1116462, registered, due for renewal in 2029, is a picture of the tower's silhouette. Its class 9 names 'computer software for casino gaming' and media for storing and reproducing data and images; it also covers printed matter, posters and toys. (3) 278176 and others, registered, show a cartoon character shaped like the tower. (4) No 3D shape mark was found. Other countries' registers were not searched.",
   "other": "No signs, logos or night lighting are modelled.",
-  "owner_terms": "Not read. The legal page on skycityauckland.co.nz sits behind a check against automated reading. The Sky Tower page has no terms for images.",
+  "owner_terms": "SkyCity's website terms (skycityauckland.co.nz/legal-disclaimer), read by the project's owner, who posted the text on hub #65 (17:26 UTC 30 December 2026): a disclaimer about the website's information and a limit on liability. They have no clause on images or models of the building.",
   "archived": "Copies of the photographs' licence pages and of the trade mark search, read on 31 December 2026, are kept by the docs agent outside the repository."
  },
  "decision": {
@@ -136,9 +136,8 @@
   "approved_by": "The owner, for the pilot (hub #65, 16:00 UTC 30 December 2026), before the trade mark search was made",
   "second_check": null,
   "open_points": [
-   "The owner has to decide whether trade mark 1116462 means asking SkyCity before any use.",
-   "Someone has to read SkyCity's terms.",
-   "Second check: pending (styles agent)."
+   "The project's owner is looking into trade mark 1116462 and holds the merge until then (hub #65, 17:26 UTC 30 December 2026).",
+   "Second check: pending (styles agent), after the trade mark is settled."
   ]
  },
  "checked": "2026-12-31"
