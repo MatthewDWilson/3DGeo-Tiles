@@ -601,3 +601,23 @@ def test_default_output_is_pinned(monkeypatch: pytest.MonkeyPatch) -> None:
         "season-set": build_glb([seasonal], table),
     }
     assert {k: hashlib.sha256(v).hexdigest() for k, v in got.items()} == PINNED
+
+
+def test_quantized_normals_of_zero_area_triangles_are_zero() -> None:
+    """A zero-area triangle's normal is NaN. The quantized writer stores it as 0
+    without a cast warning, the same bytes as an explicit 0 normal."""
+    import dataclasses
+    import warnings
+
+    spec, rows = boxes()
+    normals = np.array(spec.normals, dtype=np.float64)
+    zeroed = normals.copy()
+    normals[:3] = np.nan
+    zeroed[:3] = 0.0
+    table = build_property_table(rows)
+    enc = GltfEncoding(quantize=True)
+    with warnings.catch_warnings():
+        warnings.simplefilter("error", RuntimeWarning)
+        nan_glb = build_glb([dataclasses.replace(spec, normals=normals)], table, encoding=enc)
+    zero_glb = build_glb([dataclasses.replace(spec, normals=zeroed)], table, encoding=enc)
+    assert nan_glb == zero_glb

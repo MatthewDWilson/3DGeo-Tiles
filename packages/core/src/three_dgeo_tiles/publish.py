@@ -63,8 +63,36 @@ def run_validation(product: Path) -> dict[str, Any]:
     dest = product / "qa" / "validator-report.json"
     dest.parent.mkdir(parents=True, exist_ok=True)
     result = run_validator(product / "tileset.json", report=dest)
-    dest.write_text(_sanitise(dest.read_text(encoding="utf-8"), product), encoding="utf-8")
+    report = json.loads(_sanitise(dest.read_text(encoding="utf-8"), product))
+    dest.write_text(json.dumps(trim_infos(report), indent=2) + "\n", encoding="utf-8")
     return result
+
+
+def trim_infos(report: dict[str, Any]) -> dict[str, Any]:
+    """The validator report with its info-only branches replaced by a count of each
+    info message (``infoMessages``). Errors and warnings keep their full trees.
+
+    The validator repeats every info per tile ("This object may be unused." on each
+    glb), so a product with many tiles had a report of tens of MB (27 MB with
+    seasons) that said nothing the counts don't."""
+    counts: dict[str, int] = {}
+
+    def keep(issue: dict[str, Any]) -> dict[str, Any] | None:
+        causes = [k for c in issue.get("causes", ()) if (k := keep(c)) is not None]
+        if issue.get("severity") == "INFO" and not causes:
+            if not issue.get("causes"):
+                counts[issue.get("message", "")] = counts.get(issue.get("message", ""), 0) + 1
+            return None
+        out = {k: v for k, v in issue.items() if k != "causes"}
+        if causes:
+            out["causes"] = causes
+        return out
+
+    issues = [k for i in report.get("issues", ()) if (k := keep(i)) is not None]
+    out = {k: v for k, v in report.items() if k != "issues"}
+    out["issues"] = issues
+    out["infoMessages"] = dict(sorted(counts.items()))
+    return out
 
 
 def publish_libraries(product: Path, store: Path, dest_root: Path) -> list[Path]:

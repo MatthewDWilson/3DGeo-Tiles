@@ -38,7 +38,7 @@ def test_declared_terms_win_over_the_id() -> None:
 def test_restrictions_unaccepted_and_marking() -> None:
     sources = [
         {"source_id": "b.osm", "licence": "ODbL-1.0"},
-        {"source_id": "a.guti", "title": "GUTI", "licence": "CC-BY-NC-4.0"},
+        {"source_id": "a.user_nc", "title": "City trees (NC)", "licence": "CC-BY-NC-4.0"},
         {"source_id": "c.lidar", "licence": "CC-BY-4.0"},
         {
             "source_id": "d.user",
@@ -47,16 +47,16 @@ def test_restrictions_unaccepted_and_marking() -> None:
         },
     ]
     found = lic.restrictions(sources)
-    assert [r.source_id for r in found] == ["a.guti", "d.user"]
-    assert [r.source_id for r in lic.unaccepted(found, [])] == ["a.guti", "d.user"]
+    assert [r.source_id for r in found] == ["a.user_nc", "d.user"]
+    assert [r.source_id for r in lic.unaccepted(found, [])] == ["a.user_nc", "d.user"]
     assert [r.source_id for r in lic.unaccepted(found, ["cc by-nc 4.0"])] == ["d.user"]
     assert lic.unaccepted(found, ["CC-BY-NC-4.0", "custom"]) == []
     mark = lic.output_licence(found)
     assert mark["restricted"] is True
     assert mark["licences"] == ["CC-BY-NC-4.0", "Custom"]
     assert mark["reasons"] == ["no derivatives", "non-commercial"]
-    assert mark["sources"] == ["a.guti", "d.user"]
-    assert "GUTI (CC-BY-NC-4.0)" in mark["notice"]
+    assert mark["sources"] == ["a.user_nc", "d.user"]
+    assert "City trees (NC) (CC-BY-NC-4.0)" in mark["notice"]
     assert lic.output_licence([]) == {}
 
 
