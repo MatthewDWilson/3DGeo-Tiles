@@ -31,7 +31,7 @@ from three_dgeo_tiles.groundcover import place
 from three_dgeo_tiles.landcover import mapping as lcm
 
 #: Bump when anything here changes what is placed, so that cached layers are rebuilt.
-LAND_VERSION = "2"
+LAND_VERSION = "3"
 #: The landcover stage's output that this stage reads: its site record, which carries
 #: the digests of the map and the ecoregions, and the country. The map's band of land
 #: classes.
@@ -50,7 +50,7 @@ WATER_MARGIN = "water_margin"
 EMERGENT = frozenset({"kuawa", "raupo"})
 #: Water at least this wide has a margin, this far out from its edge (estimates).
 WIDE_WATER_M = 5.0
-MARGIN_M = 1.0
+MARGIN_M = 2.0
 #: Water classes that are kept clear: no plant stands beside them.
 KEPT_CLEAR = frozenset({"ditch", "drain"})
 #: Added by a later part of ADR 0151; until then the land route places nothing.
