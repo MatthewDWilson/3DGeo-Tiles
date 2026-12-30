@@ -18,6 +18,12 @@ The instanced tree, palm, shrub and plant models that the vegetation stage place
 
 **Release files for 3DGeo-Flora** (ADR 0149): `pixi run python scripts/library_release.py --models-dir DIR --textures-dir DIR --out DIR --previous LOCK` writes one zip per new or changed model, the new textures, `library-lock.json` and `ATTRIBUTION.md`. It fails if a model changed but its `version` in `catalogue.json` didn't. `--check LOCK` compares the generated models and textures here with a published lock.
 
+**When a release is needed:** when an exported model or a photo texture changes. `test_flora_library.py` fails until `flora.lock.json` names a release that holds it. A change to a generated model needs no release, but must raise the model's `version` in `catalogue.json`. The steps:
+
+1. **Release last.** Make the release after the pull request is approved, from the branch as it will be merged, together with the version files. Then copy its `library-lock.json` to `flora.lock.json` in the same pull request. If the library changes after that, delete the release and make it again before merging.
+2. **Keep it a pre-release until the merge.** Its tag is the library version, which belongs to that pull request only. If the pull request is closed without merging, delete the release.
+3. **Never replace a file of a release that `flora.lock.json` on `main` names** (no `gh release upload --clobber`). A published address always gives the same bytes; a fix is a new version.
+
 **Triangle budgets** per near model, by catalogue `size` (ADR 0111):
 
 | Size | Budget |
