@@ -12,7 +12,7 @@ The [v1.0 plan](V1-PLAN.md) describes each item. This table only says how far it
 
 | Item | Lead | State |
 |---|---|---|
-| V0 Housekeeping and baseline | `3dgeo-tiles` | Under way. Done: tree library 1.42.0 released, its licence labels, the seasons guide and the reference tables. To do: the baseline builds |
+| V0 Housekeeping and baseline | `3dgeo-tiles` | Done. Tree library 1.42.0 released, its licence labels, the seasons guide and the reference tables. The baseline builds of tag `v0.260.4`, Kaiapoi and Emmendingen, are in [the baseline page](reference/baseline-0.260.4.md) |
 | V1 Defaults and one "detailed" preset | `3dgeo-tiles` | Under way: the table of every setting and its default ([defaults](reference/defaults.md)). Next: the `detailed` preset's ADR and its build |
 | V2 OpenStreetMap coverage, route flags, building parts | `procgen` | Under way: route flags (ADR 0152), draft PR coming |
 | V3 Build from an outline only | `3dgeo-tiles` | ADR 0141 is a draft (#260), to be updated for GEDTM30 |
