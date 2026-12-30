@@ -10,6 +10,8 @@ What tells a deck from a tall building is the empty space under it. At a mapped 
 :func:`~three_dgeo_tiles.transport.bridges.deck_profile` measures on the DSM), the points
 at the deck and above it are left out when
 
+- the source maps the building at a lower level than the bridge (a roof over the footpath on
+  a bridge is mapped above it, and its points are its own);
 - roofer's model reaches the deck, which is more than ``min_height_m`` above the ground;
 - the ``gap_m`` below the deck is empty: it has at most ``max_gap_share`` as many points
   as the deck itself (a tower beside a bridge has points all the way up);
@@ -26,6 +28,7 @@ again; the mapped bridge only says where to look.
 
 from __future__ import annotations
 
+import json
 from collections.abc import Iterable, Mapping, Sequence
 from dataclasses import dataclass
 from typing import Any
@@ -43,10 +46,11 @@ FloatArray = npt.NDArray[np.float64]
 
 @dataclass(frozen=True)
 class DeckLine:
-    """The centreline of one mapped bridge part and its mapped width."""
+    """The centreline of one mapped bridge part, its mapped width and level."""
 
     line: BaseGeometry
     width_m: float
+    level: int = 1
 
 
 @dataclass(frozen=True)
@@ -56,6 +60,12 @@ class Deck:
     #: narrower than the deck, and railings and masts stand at its edge.
     reach_m: float
     profile: DeckProfile
+    level: int = 1
+
+
+def mapped_level(source_properties: str | None) -> int:
+    """The ``level`` Overture gives a building; 0, the ground, when it gives none."""
+    return int(json.loads(source_properties or "{}").get("level") or 0)
 
 
 def deck_lines(
@@ -72,7 +82,8 @@ def deck_lines(
             if w is not None and not pd.isna(w) and float(w) > 0
             else float(width_by_class.get(str(r.get("class")), default_m))
         )
-        out += [DeckLine(p.line, width) for p in split_parts(r) if p.kind == DECK]
+        # a part mapped as a bridge without a level is above the ground all the same
+        out += [DeckLine(p.line, width, max(p.level, 1)) for p in split_parts(r) if p.kind == DECK]
     return out
 
 

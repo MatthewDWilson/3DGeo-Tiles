@@ -87,6 +87,11 @@ def test_bridge_parts_and_their_widths() -> None:
     ]
     lines = decks.deck_lines(recs, {"primary": 12.0}, 5.0)
     assert [d.width_m for d in lines] == [12.0, 3.0]
+    assert [d.level for d in lines] == [1, 1]
+    no_level = {"geometry": LINE, "class": "primary", "level": 0, "is_bridge": True}
+    assert [d.level for d in decks.deck_lines([no_level], {}, 5.0)] == [1]
+    assert decks.mapped_level('{"level": 2}') == 2
+    assert decks.mapped_level('{"level": null}') == 0 == decks.mapped_level(None)
     near, far = shapely.box(X, Y + 16, X + 5, Y + 20), shapely.box(X, Y + 90, X + 5, Y + 95)
     assert decks.lines_near(lines, [near], 6.0) == lines[:1]  # 11 m away: 12/2 + 6 reaches it
     assert decks.lines_near(lines, [far], 6.0) == [] == decks.lines_near([], [near], 6.0)
@@ -106,7 +111,7 @@ def test_check_decks_makes_the_roof_again(
     first: str, tmp_path: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:
     """The deck is measured on the DSM; only the building below it is made again, also when
-    roofer gave it no model: only the flat footprint (Grafton Bridge), or nothing."""
+    roofer gave it no model: only the flat footprint, or nothing."""
     surface = np.zeros((60, 200))
     surface[30:40, :] = 40.0  # the deck, y from 0 to 10
     job = {
@@ -120,7 +125,8 @@ def test_check_decks_makes_the_roof_again(
         shapely.box(X + 50, Y + 25, X + 60, Y + 35),
     )
     line = shapely.LineString([(X + 5, Y + 5), (X + 195, Y + 5)])
-    job["decks"] = [(shapely.to_wkb(line, hex=True), 10.0)]
+    job["decks"] = [(shapely.to_wkb(line, hex=True), 10.0, 2)]
+    job["levels"] = {"under": 1}
 
     made = {"rf_success": True, "rf_extrusion_mode": "standard"}
 
@@ -152,6 +158,11 @@ def test_check_decks_makes_the_roof_again(
     monkeypatch.setattr(
         stage, "read_cityjsonseq", lambda _p: ({}, iter([model("under", under, 11.0)]))
     )
+    # mapped at the bridge's level or above, it stands on the deck (Grafton Bridge's shelters)
+    for level in (2, 3):
+        on_it = {**job, "levels": {"under": level}}
+        assert not stage.check_decks(on_it, tmp_path, dict(features), {"under": under}, class6)
+        assert not seen and len(class6["under"]) == 500
     removed = stage.check_decks(job, tmp_path, features, {"under": under, "away": away}, class6)
     assert removed == {"under": 200}
     assert seen["polys"] == ["under"]

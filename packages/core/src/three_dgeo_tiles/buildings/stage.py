@@ -924,7 +924,7 @@ def check_decks(
     """Leave a bridge deck's points out of the buildings below it (``decks``) and make
     those roofs again. Returns the number of points left out per building."""
     cfg = job["deck_check"]
-    lines = [decks.DeckLine(shapely.from_wkb(bytes.fromhex(w)), m) for w, m in job["decks"]]
+    lines = [decks.DeckLine(shapely.from_wkb(bytes.fromhex(w)), *m) for w, *m in job["decks"]]
     box = shapely.union_all([d.line for d in lines] + list(polys.values())).buffer(5.0).bounds
     dsm, dem = RasterProbe(job["dsm"], box), RasterProbe(job["dem"], box)
     all_decks = [
@@ -932,6 +932,7 @@ def check_decks(
             d.line,
             d.width_m / 2 + float(cfg["reach_m"]),
             deck_profile(d.line, d.width_m, dsm, dem, job["deck_profile"]),
+            d.level,
         )
         for d in lines
     ]
@@ -941,7 +942,12 @@ def check_decks(
         pts = class6.get(fid)
         if pts is None or not len(pts):
             continue
-        at = [d for d in all_decks if shapely.dwithin(d.line, polys[fid], d.reach_m)]
+        level = job["levels"].get(fid, 0)
+        at = [
+            d
+            for d in all_decks
+            if d.level > level and shapely.dwithin(d.line, polys[fid], d.reach_m)
+        ]
         # Without a model the building is a block, whose height comes from these points.
         feat = features.get(fid)
         top = float((feat.vertices if feat and _has_model(feat) else pts)[:, 2].max())
@@ -2854,11 +2860,19 @@ class BuildingsStage:
                 "roofer": str(roofer),
                 "surface_check": cfg.get("surface_check"),
                 "decks": [
-                    (shapely.to_wkb(d.line, hex=True), d.width_m)
+                    (shapely.to_wkb(d.line, hex=True), d.width_m, d.level)
                     for d in decks.lines_near(
                         bridge_lines, list(geoms), float(deck_cfg["reach_m"]) if deck_cfg else 0.0
                     )
                 ],
+                "levels": {
+                    b["feature_id"]: decks.mapped_level(
+                        base_rows[b["feature_id"]]["source_properties"]
+                    )
+                    for b in bl
+                }
+                if bridge_lines
+                else {},
                 "deck_check": deck_cfg,
                 "deck_profile": ctx.config["transport"]["bridges"],
                 "style": dict(style.doc),
