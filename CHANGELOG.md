@@ -2,6 +2,11 @@
 
 All notable changes to 3DGeo-Tiles are recorded here. The format loosely follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions follow [Semantic Versioning](https://semver.org); see `VERSIONING.md` for the project's policy and why it starts at 0.1.0.
 
+## [0.270.4] — 2026-12-30
+
+### Removed
+- **The GUTI add-in** (#370; the owner, hub #65). `scripts/guti_species_areas.py`, `vegetation/guti.py` and their test are gone. They read a GUTI spreadsheet that a user downloaded, and no default build, profile or config used them. ADR 0105 §5 is amended with the reason: the open species priors (ADR 0113) do the same job from openly licensed inventories. GUTI stays cited as a paper, since its source lists gave the 480 city names behind the GBIF, OSM and TreeGOER layers. No part of the pipeline reads GUTI's data. The licence gate for a user's own non-commercial file is unchanged. No output changes.
+
 ## [0.270.3] — 2026-12-30
 
 ### Changed
