@@ -133,7 +133,7 @@ class GroundcoverStage:
         veg = ctx.config.get("vegetation") or {}
         cfg = veg.get("instancing") or {}
         if cfg.get("enabled"):
-            return flora.source_dirs(cfg, ctx.cache_root.parent)[1]
+            return flora.source_dirs(cfg)[1]
         tdir = cfg.get("textures_dir")
         return Path(str(tdir)).expanduser() if tdir else None
 

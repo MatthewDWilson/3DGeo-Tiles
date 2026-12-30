@@ -25,9 +25,11 @@ import os
 import zipfile
 from collections.abc import Callable, Mapping
 from concurrent.futures import ThreadPoolExecutor
+from functools import cache
 from pathlib import Path
 from typing import TYPE_CHECKING, Any
 
+from three_dgeo_tiles.config import data_dir
 from three_dgeo_tiles.vegetation import library_digest as ld
 from three_dgeo_tiles.vegetation.instancing import LIBRARY_DIR, MODELS_PATH
 
@@ -61,9 +63,10 @@ def read_lock(path: Path = LOCK_PATH) -> Json:
     return lock
 
 
-def folder(data_dir: Path, lock: Mapping[str, Any]) -> Path:
-    """Where a release's files are kept: a new release is a new folder."""
-    return data_dir / "library" / str(lock["release"]).removeprefix("v")
+def folder(root: Path, lock: Mapping[str, Any]) -> Path:
+    """Where a release's files are kept under the data folder: a new release is a new
+    folder."""
+    return root / "library" / str(lock["release"]).removeprefix("v")
 
 
 def exported(lock: Mapping[str, Any]) -> Json:
@@ -116,14 +119,14 @@ def _write(path: Path, data: bytes) -> None:
 
 
 def fetch(
-    data_dir: Path,
+    root: Path,
     lock: Mapping[str, Any],
     http: HttpClient,
     progress: Callable[[int, int], None] | None = None,
 ) -> tuple[Path, int]:
     """Download what is missing or damaged. Returns the folder and the number of files
     downloaded. ``textures.json`` is written last."""
-    where = folder(data_dir, lock)
+    where = folder(root, lock)
     todo = set(damaged(where, lock))
     for sub in ("models", "textures"):
         (where / sub).mkdir(parents=True, exist_ok=True)
@@ -169,22 +172,30 @@ def fetch(
     return where, len(jobs)
 
 
-def source_dirs(inst_cfg: Mapping[str, Any], data_dir: Path) -> tuple[Path, Path | None]:
-    """The folders of the exported models and of the photo textures (None: generated
-    cards) for ``vegetation.instancing``. A ``models_dir`` in the config wins; without
-    one, both come from the fetched library, which must be whole."""
-    named = inst_cfg.get("textures_dir")
-    textures = Path(str(named)).expanduser() if named else None
-    if inst_cfg.get("models_dir"):
-        return Path(str(inst_cfg["models_dir"])).expanduser(), textures
+@cache
+def fetched(where: Path) -> Path:
+    """The folder of the pinned release, once every file in it is checked. A process
+    checks a folder once (about a second); a failure isn't remembered, so a build after
+    the fetch finds the library."""
     lock = read_lock()
-    where = folder(data_dir, lock)
     if bad := damaged(where, lock):
         state = "is not here" if not where.is_dir() else f"has {len(bad)} missing or damaged files"
         raise LibraryError(
             f"the plant library {lock['release']} {state}: run `{COMMAND}`, or name a folder "
             "in vegetation.instancing.models_dir (docs/seasons.md)"
         )
+    return where
+
+
+def source_dirs(inst_cfg: Mapping[str, Any]) -> tuple[Path, Path | None]:
+    """The folders of the exported models and of the photo textures (None: generated
+    cards) for ``vegetation.instancing``. A ``models_dir`` in the config wins; without
+    one, both come from the fetched library in the data folder, which must be whole."""
+    named = inst_cfg.get("textures_dir")
+    textures = Path(str(named)).expanduser() if named else None
+    if inst_cfg.get("models_dir"):
+        return Path(str(inst_cfg["models_dir"])).expanduser(), textures
+    where = fetched(folder(data_dir(), read_lock()))
     return where / "models", textures or where / "textures"
 
 

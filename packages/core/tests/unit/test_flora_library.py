@@ -137,17 +137,36 @@ def test_a_build_reads_the_named_folders_or_the_fetched_ones(
 ) -> None:
     lock, http = release
     monkeypatch.setattr(flora, "read_lock", lambda: lock)
+    monkeypatch.setenv("THREEDGEO_DATA_DIR", str(tmp_path))
     named = {"models_dir": "/m", "textures_dir": "/t"}
-    assert flora.source_dirs(named, tmp_path) == (Path("/m"), Path("/t"))
-    assert flora.source_dirs({"models_dir": "/m"}, tmp_path) == (Path("/m"), None)
+    assert flora.source_dirs(named) == (Path("/m"), Path("/t"))
+    assert flora.source_dirs({"models_dir": "/m"}) == (Path("/m"), None)
     with pytest.raises(flora.LibraryError, match="is not here: run `3dgeo-tiles fetch-library`"):
-        flora.source_dirs({}, tmp_path)
+        flora.source_dirs({})
     where, _ = flora.fetch(tmp_path, lock, http)  # type: ignore[arg-type]
-    assert flora.source_dirs({}, tmp_path) == (where / "models", where / "textures")
-    assert flora.source_dirs({"textures_dir": "/t"}, tmp_path)[1] == Path("/t")
+    assert flora.source_dirs({}) == (where / "models", where / "textures")
+    assert flora.source_dirs({"textures_dir": "/t"})[1] == Path("/t")
+
+
+def test_a_process_checks_the_fetched_files_once(
+    release: tuple[Json, Downloads], tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    lock, http = release
+    monkeypatch.setattr(flora, "read_lock", lambda: lock)
+    monkeypatch.setenv("THREEDGEO_DATA_DIR", str(tmp_path))
+    where, _ = flora.fetch(tmp_path, lock, http)  # type: ignore[arg-type]
+    checks: list[Path] = []
+    whole = flora.damaged
+    monkeypatch.setattr(flora, "damaged", lambda w, k: checks.append(w) or whole(w, k))
     (where / "textures" / CARD).unlink()
-    with pytest.raises(flora.LibraryError, match="1 missing or damaged"):
-        flora.source_dirs({}, tmp_path)
+    for _ in range(2):  # a failure is looked at again
+        with pytest.raises(flora.LibraryError, match="1 missing or damaged"):
+            flora.source_dirs({})
+    flora.fetch(tmp_path, lock, http)  # type: ignore[arg-type]
+    checks.clear()
+    flora.source_dirs({})
+    flora.source_dirs({})
+    assert checks == [where]
 
 
 def test_a_newer_lock_format_is_refused(tmp_path: Path) -> None:

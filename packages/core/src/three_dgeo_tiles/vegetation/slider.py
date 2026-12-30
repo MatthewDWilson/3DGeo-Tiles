@@ -64,11 +64,10 @@ def slider_config(
     ``latitude``)."""
     veg = dict(config.get("vegetation") or {})
     inst = dict(veg.get("instancing") or {})
-    from three_dgeo_tiles.config import data_dir
     from three_dgeo_tiles.vegetation import flora
 
     try:
-        flora.source_dirs(inst, data_dir())
+        flora.source_dirs(inst)
     except flora.LibraryError as exc:
         raise SeasonSetupError(
             f"--season time-slider needs the detailed trees' models: {exc}"

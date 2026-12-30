@@ -856,7 +856,7 @@ EXPORTED_MODELS: tuple[tuple[str, str, str], ...] = tuple(
 )
 
 
-def library_inputs(inst_cfg: Mapping[str, Any], data_dir: Path) -> dict[str, Any]:
+def library_inputs(inst_cfg: Mapping[str, Any]) -> dict[str, Any]:
     """What the tree library is made from (ADR 0088): its version, the sha256 of every
     model file and the texture records, and of the code that generates models and
     textures (ADR 0090). In the fingerprint when instancing is on, so a new library
@@ -865,7 +865,7 @@ def library_inputs(inst_cfg: Mapping[str, Any], data_dir: Path) -> dict[str, Any
     from three_dgeo_tiles.vegetation import instancing as inst
 
     lib_cfg = inst_cfg.get("library") or {}
-    mdir, tdir = flora.source_dirs(inst_cfg, data_dir)
+    mdir, tdir = flora.source_dirs(inst_cfg)
     files: dict[str, str] = {}
     for name, _leaf, _bark in EXPORTED_MODELS:
         meta = mdir / f"{name}.json"
@@ -1058,7 +1058,7 @@ class VegetationStage:
             out["species_areas"] = leaf_habit.file_sha256(Path(str(sa["path"])).expanduser())
         inst_cfg = ctx.config["vegetation"].get("instancing") or {}
         if inst_cfg.get("enabled"):
-            out["tree_library"] = library_inputs(inst_cfg, ctx.cache_root.parent)
+            out["tree_library"] = library_inputs(inst_cfg)
             out["taxa_resolve"] = taxa.RESOLVE_VERSION  # ADR 0091 amendment
             if (inst_cfg.get("patch_shrubs") or {}).get("models"):
                 out["patch_shrubs"] = PATCH_SHRUBS_ALGORITHM
@@ -1909,7 +1909,7 @@ class VegetationStage:
         from three_dgeo_tiles.vegetation import instancing as inst
 
         # photo textures (A2, ADR 0088); None: generated
-        mdir, tdir = flora.source_dirs(cfg, ctx.cache_root.parent)
+        mdir, tdir = flora.source_dirs(cfg)
         models = [inst.build_model(m, mdir, inst.GENERATED_MODELS) for m in TREE_MODELS]
         mr_cfg = cfg.get("mid_range") or {}
         mid_range = bool(mr_cfg.get("enabled"))

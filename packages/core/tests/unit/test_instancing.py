@@ -383,9 +383,7 @@ def test_library_inputs_enter_the_fingerprint_only_when_instancing_is_on(
         cfg = {"enabled": True, "models_dir": str(mdir), **inst_cfg}
         tree = {"season": {"mode": season}} if season else {}
         style = SimpleNamespace(section=lambda name: tree if name == "tree" else {})
-        ctx = SimpleNamespace(
-            config={"vegetation": {"instancing": cfg}}, style=style, cache_root=tmp_path / "sources"
-        )
+        ctx = SimpleNamespace(config={"vegetation": {"instancing": cfg}}, style=style)
         return stage.extra_fingerprint(ctx)
 
     base = extra()
