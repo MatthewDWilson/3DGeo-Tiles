@@ -1,0 +1,36 @@
+# Natural Resources Canada, 2020 Land Cover of Canada, 30 m (Landsat; the Canadian part of
+# the North American Land Change Monitoring System, NALCMS) -> the land map's properties
+# (ADR 0151 §2). Open Government Licence - Canada.
+# DRAFT (styles): pixel values and class names from NRCan's class index (ClassIndex_v2.pdf,
+# linked from the open.canada.ca dataset page, read 29 December 2026). NALCMS classes 3, 4,
+# 7 and 9 (tropical) are left out of the Canadian product.
+# Only what a class's name states is set; the rest stays unknown for later sources:
+#   - classes 1 and 2 name the leaf type but not the habit (larch is deciduous), so the
+#     habit is left to the forest type;
+#   - 11 to 13 (polar shrubland, grassland and barren with lichen and moss) follow
+#     WorldCover's practice: shrub as scrub, grass as grassland, barren as bare;
+#   - 19 snow and ice is bare, as in WorldCover.
+#   - origin is left unknown: no class name says native or planted.
+# Not yet settled: the no-data value of the distributed raster (not stated in the class
+# index or on the dataset page), and the source's catalogue entry (ADR 0141).
+source_id: nrcan.land_cover_2020
+source_version: 2020 Land Cover of Canada
+author: styles
+date: '2026-12-30'
+status: draft
+classes:
+  1: {name: Temperate or sub-polar needleleaf forest, land: forest, leaf_type: needleleaf}
+  2: {name: Sub-polar taiga needleleaf forest, land: forest, leaf_type: needleleaf}
+  5: {name: Temperate or sub-polar broadleaf deciduous forest, land: forest, leaf_type: broadleaf, leaf_habit: deciduous}
+  6: {name: Mixed forest, land: forest, leaf_type: mixed}
+  8: {name: Temperate or sub-polar shrubland, land: scrub}
+  10: {name: Temperate or sub-polar grassland, land: grassland}
+  11: {name: Sub-polar or polar shrubland-lichen-moss, land: scrub}
+  12: {name: Sub-polar or polar grassland-lichen-moss, land: grassland}
+  13: {name: Sub-polar or polar barren-lichen-moss, land: bare}
+  14: {name: Wetland, land: wetland}
+  15: {name: Cropland, land: cropland}
+  16: {name: Barren land, land: bare}
+  17: {name: Urban and built-up, land: built}
+  18: {name: Water, land: water}
+  19: {name: Snow and ice, land: bare}
