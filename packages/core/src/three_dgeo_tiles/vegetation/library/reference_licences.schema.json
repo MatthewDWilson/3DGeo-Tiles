@@ -1,0 +1,87 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "title": "3DGeo-Tiles plant library reference licences (ADR 0157)",
+ "type": "object",
+ "additionalProperties": false,
+ "required": [
+  "version",
+  "allowed",
+  "hosts",
+  "urls",
+  "judgements",
+  "unchecked"
+ ],
+ "properties": {
+  "version": {
+   "type": "string",
+   "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$"
+  },
+  "allowed": {
+   "type": "array",
+   "items": {
+    "type": "string",
+    "pattern": "^[A-Za-z0-9.-]+$"
+   },
+   "uniqueItems": true,
+   "minItems": 1
+  },
+  "hosts": {
+   "type": "object",
+   "description": "A licence for every page of a host",
+   "additionalProperties": {
+    "$ref": "#/$defs/entry"
+   }
+  },
+  "urls": {
+   "type": "object",
+   "description": "A licence for one reference (a URL or doi:), where a host licenses item by item; it wins over the host's",
+   "additionalProperties": {
+    "$ref": "#/$defs/entry"
+   }
+  },
+  "judgements": {
+   "type": "object",
+   "description": "Models with no open source: the reason for the judgement call",
+   "additionalProperties": {
+    "type": "string",
+    "minLength": 1
+   }
+  },
+  "unchecked": {
+   "type": "object",
+   "description": "References from before the rule (hub #65, 30 December 2026), not yet checked, by model",
+   "additionalProperties": {
+    "type": "array",
+    "items": {
+     "type": "string"
+    },
+    "uniqueItems": true
+   }
+  }
+ },
+ "$defs": {
+  "entry": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "licence",
+    "evidence"
+   ],
+   "properties": {
+    "licence": {
+     "type": "string",
+     "pattern": "^[A-Za-z0-9.-]+$"
+    },
+    "evidence": {
+     "type": "string",
+     "minLength": 1,
+     "description": "Where the licence is stated: a URL or a short note"
+    },
+    "alongside_only": {
+     "type": "boolean",
+     "description": "Not an allowed licence: may be cited only beside an allowed source of the same model"
+    }
+   }
+  }
+ }
+}
