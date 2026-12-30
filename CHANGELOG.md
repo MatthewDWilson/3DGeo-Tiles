@@ -2,6 +2,15 @@
 
 All notable changes to 3DGeo-Tiles are recorded here. The format loosely follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions follow [Semantic Versioning](https://semver.org); see `VERSIONING.md` for the project's policy and why it starts at 0.1.0.
 
+## [0.270.0] — 2026-12-30
+
+### Changed
+- **Detailed roofs no longer rejected for rounding (ADR 0016 amendment; #359, PR #360).** Default products change at sites with LiDAR, mostly for large city buildings, which were drawn as one flat block (LoD1.2).
+  - The check that a roof surface's triangles match its area to 1% took the area from full map coordinates, where rounding is a few cm². It now takes it near the surface itself. The 1% limit is unchanged.
+  - Of the models the check had rejected, those that now pass are Auckland 573 of 665, Zurich 56 of 100 (built without the official models), Christchurch 26 of 44, Tucson 18 of 38 and Basel tripoint 3 of 7. The rest have a real mismatch and stay blocks.
+  - In a Zurich test build without the official models, the 65 buildings that went from a block to a detailed roof have a mean roof error of 1.19 m, down from 4.03 m.
+  - The buildings stage's algorithm version is 31, so its cached results are rebuilt.
+
 ## [0.269.0] — 2026-12-30
 
 ### Added
