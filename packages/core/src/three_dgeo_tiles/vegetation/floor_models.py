@@ -12,6 +12,10 @@ ferns of ``fern_models``:
   (*Geonoma*, *Chamaedorea*, young rattans) and **vegetable fern** (*Diplazium*): tropical
   forest.
 
+The prayer plant is an American one. In African and Asian forests it stands in for the
+big-leaved herbs of its family there (Marantaceae), as the wild coffee does for other small
+shrubs.
+
 All are tufts of bent strips (``fern_models.add_fronds``), at most 120 triangles each, so that
 many can stand under trees.
 

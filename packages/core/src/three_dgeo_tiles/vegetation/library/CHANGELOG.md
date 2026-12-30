@@ -20,7 +20,7 @@ The `trees` library's own versions (see `README.md`). Package versions are in th
 
 - Drawn in code, within the sizes given by the sources each catalogue entry names, all CC BY 4.0, CC0 or in the public domain. Where none gave a figure it is a judgement, listed in `floor_models.py`.
 - Left out: flowers, fruit, autumn colour, and the bare winter stems of bilberry and bramble.
-- Forest rows of the biome mixes 1, 2, 4, 5, 6 and 12, and the wetland rows of tundra (11), name them. New Zealand's rows are unchanged. The shares are estimates.
+- Forest rows of the biome mixes 1, 2, 4, 5, 6 and 12, and the tundra (11) and boreal wetland (6) rows, name them. In Africa and Asia the prayer plant stands in for the other big-leaved herbs of its family (Marantaceae). New Zealand's rows are unchanged. The shares are estimates.
 ### Changed
 - **crown_fern**: fronds 17 cm wide instead of 19, as Flora of New Zealand gives at most 17.5 cm.
 - **Four desert plants, after a check against open sources:** hedgehog_cactus 0.3 m tall (was 0.39), candelabra_euphorbia's crown 15% wider, ruschia 0.6 m (was 0.5), desert_bunchgrass 0.3 m with heads to 0.55 m (was 0.35 and 0.65).

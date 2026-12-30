@@ -1,6 +1,6 @@
 # RESOLVE biome 11. Tundra.
 # Trees only in the forest-tundra at its southern edge (birch, willow, spruce, larch), and
-# in the southern rata belt of the Auckland Islands. Its wetlands have sedges and
+# in the southern rata belt of the Auckland Islands. The open ground has sedges, bilberry and
 # cottongrass (library 1.48.0).
 # Trees by m12; low plants by flora (all estimates).
 scope: biome
@@ -13,6 +13,7 @@ rows:
   - land: [forest, scrub, grassland]
     realm: Nearctic
     trees: &r1 {Picea: 0.45, Betula: 0.20, Salix: 0.20, Larix: 0.10, Alnus: 0.05}
+    low: {woodland_sedge: 0.40, bilberry: 0.35, cottongrass: 0.25}
     evidence: estimate
   - land: wetland
     realm: Nearctic
@@ -22,6 +23,7 @@ rows:
   - land: [forest, scrub, grassland]
     realm: Palearctic
     trees: &r2 {Betula: 0.40, Larix: 0.25, Picea: 0.15, Salix: 0.15, Pinus: 0.05}
+    low: {woodland_sedge: 0.40, bilberry: 0.35, cottongrass: 0.25}
     evidence: estimate
   - land: wetland
     realm: Palearctic

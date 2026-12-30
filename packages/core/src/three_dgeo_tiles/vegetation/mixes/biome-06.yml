@@ -16,5 +16,5 @@ rows:
     evidence: estimate
   - land: wetland
     trees: *r1
-    low: {wiwi: 0.50, raupo: 0.25, kuawa: 0.25}
+    low: {cottongrass: 0.40, woodland_sedge: 0.25, wiwi: 0.25, raupo: 0.10}
     evidence: estimate
