@@ -346,6 +346,9 @@ class TilesStage:
                 "lon": anchor.lon,
                 "lat": anchor.lat,
                 "h_ellipsoidal": anchor.h,
+                # North America: the region's ellipsoid minus the global one, taken off
+                # before ECEF (ADR 0153 §4); absent elsewhere.
+                **({"ellipsoid_step_m": anchor.step} if anchor.step else {}),
             },
             "layers": sorted(layers),
             # A disabled city model reads nothing and writes nothing: not listed.

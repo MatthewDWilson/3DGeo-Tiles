@@ -58,7 +58,7 @@ from typing import Any
 
 import numpy as np
 import rasterio
-from pyproj import CRS, Transformer
+from pyproj import CRS
 from rasterio.warp import Resampling, reproject, transform_bounds
 from rasterio.windows import from_bounds
 
@@ -67,9 +67,9 @@ import tapajos_lidar as tl
 from mamiraua_lidar import water_mask
 
 from three_dgeo_tiles import crs
+from three_dgeo_tiles.crs import EGM2008_GRID, ellipsoid_step, height_offset  # noqa: F401
 from three_dgeo_tiles.sources import modelled_terrain as mt
 
-EGM2008_GRID = "us_nga_egm08_25.tif"
 BLOCK_M = 30.0
 MIN_GROUND = 0.5
 #: Slope classes of the 30 m blocks (degrees; lower bound included).
@@ -132,51 +132,6 @@ def grid_of(path: Path) -> Grid:
         if s.crs is not None and not same_horizontal(s.crs.to_wkt(), crs.horizontal_crs()):
             raise ValueError(f"{path.name} is not in the region's CRS, {crs.horizontal_crs()}")
         return Grid(t.c, t.f, t.a, s.width, s.height)
-
-
-def ellipsoid_step(lon: np.ndarray, lat: np.ndarray) -> np.ndarray:
-    """The region's ellipsoidal height minus the global (ITRF) one.
-
-    NAD83 is not centred on the Earth as ITRF is, and the geoid grids of North America are
-    made for it. Its heights are 1.13 m greater at Burlington, 0.92 m at Tucson and 0.40 m
-    in Oregon; in Alaska the sign turns. PROJ treats NAD83 to WGS 84
-    as no change, so the step is taken here, from its NAD83(2011) to ITRF2014 operation
-    (NAD83(CSRS) is the same frame to a few centimetres). The other regions' datums follow
-    ITRF within about a decimetre: no step."""
-    if not CRS.from_user_input(crs.horizontal_crs()).geodetic_crs.name.startswith("NAD83"):
-        return np.zeros_like(np.asarray(lon, dtype=np.float64))
-    to_itrf = Transformer.from_crs("EPSG:6319", "EPSG:7912", always_xy=True, only_best=True)
-    zero = np.zeros_like(lon)
-    _, _, h, _ = to_itrf.transform(lon, lat, zero, zero + 2010.0, errcheck=True)
-    step = -np.asarray(h)
-    if "Ballpark" in to_itrf.description:
-        raise crs.GeoidGridError(f"PROJ has no real NAD83 step here: {to_itrf.description}")
-    if not (np.isfinite(step).all() and np.abs(step).max() < 2.0):
-        raise crs.GeoidGridError(f"implausible NAD83 step: {step.min()} to {step.max()} m")
-    return step
-
-
-def height_offset(x: np.ndarray, y: np.ndarray) -> np.ndarray:
-    """What to add to an EGM2008 height at ``x``, ``y`` for the region's height: up to the
-    ellipsoid with EGM2008's grid, across to the region's own ellipsoid
-    (:func:`ellipsoid_step`), and down with the region's grid."""
-    transformer = crs.vertical_transformer()  # checks the region's grid, and registers the folder
-    folder = crs.register_grid_dir()
-    if not (folder / EGM2008_GRID).is_file():
-        raise crs.GeoidGridError(f"{EGM2008_GRID} is missing: run fetch-geoid --region br-utm21")
-    if crs.region().geoid_grid == EGM2008_GRID:
-        return np.zeros_like(np.asarray(x, dtype=np.float64))
-    lon, lat, region_n = transformer.transform(x, y, np.zeros_like(x), errcheck=True)
-    egm = Transformer.from_pipeline(
-        "proj=pipeline step proj=unitconvert xy_in=deg xy_out=rad "
-        f"step inv proj=vgridshift grids={EGM2008_GRID} multiplier=-1 "
-        "step proj=unitconvert xy_in=rad xy_out=deg"
-    )
-    _, _, egm_n = egm.transform(lon, lat, np.zeros_like(lon), errcheck=True)
-    offset = np.asarray(egm_n) - np.asarray(region_n) + ellipsoid_step(lon, lat)
-    if not np.isfinite(offset).all() or np.abs(offset).max() > 10:
-        raise crs.GeoidGridError(f"implausible height offset: {offset.min()} to {offset.max()} m")
-    return offset
 
 
 def offset_grid(grid: Grid, step_m: float = 500.0) -> np.ndarray:
