@@ -2,8 +2,19 @@
 
 All notable changes to 3DGeo-Tiles are recorded here. The format loosely follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions follow [Semantic Versioning](https://semver.org); see `VERSIONING.md` for the project's policy and why it starts at 0.1.0.
 
-## [Unreleased]
+## [0.284.0] — 2026-12-31
 - **Landmark looks are found again when walls are drawn** (ADR 0133, 0136; the owner on hub #65, 30 December: the Grossmünster drew office windows). `buildings.stage._look_of` found only a pack's class looks, so a church, castle or mosque with a landmark look lost its look's eaves and could never use its windows. It now finds the pack's own and the library's generic landmark looks by their recorded source and index, and a new `look_windows` gives the look's `windows` block for the facade code (procgen's half draws them). Only styled builds with a pack change: landmark buildings take their look's eaves. The buildings fingerprint carries `look_of` with a pack, so default products don't change.
+## [0.283.0] — 2026-12-31
+
+### Added
+- **Plant mixes for the five missing biomes** (V1 plan, V3s; ADR 0151; with flora). Every one of RESOLVE's 14 biomes now has a mix, by realm: tropical dry broadleaf forest (biome 2), tropical conifer forest (3), flooded grassland (9), mountain grassland (10) and tundra (11). m12 wrote the tree rows and flora the low plant lists. Rows without a native conifer or broadleaf say so in `shapes_missing`, so no lone species takes every tree of a shape. Six genera join `taxa.json` with existing forms: *Polylepis*, *Hagenia*, *Hyphaene*, *Borassus*, *Copernicia* and *Papuacedrus*. Tundra wetlands and Kinabalu's summit zone have no wetland plants yet, because the library's shortest is 1.1 m. METHODS notes that the New Zealand plant names stand for their genus elsewhere (`raupo` for any *Typha*, `kuawa` for any *Schoenoplectus*).
+
+### Fixed
+- **No *Podocarpus* in South American savanna:** biome 7's Neotropic rows had the same lone-conifer flaw that 0.281.1 fixed in biome 1. Its weight goes to *Handroanthus*.
+
+Products change only with `species_from_land` on.
+## [0.282.2] — 2026-12-31
+- **The terrain QA checks the ground model against the surface model** (ADR 0153 §1, V3b). The terrain stage result gains `ground_vs_surface`: the medians of the ground (DEM) and surface (DSM) models inside the AOI, and the ground's height above the surface. The QA report fails a ground model whose median lies more than 10 m above the surface's, or more than 30 m below it. A GEDTM30 extract read with its wrong scale tag would lie about 90 m low at Tapajós; one read ten times too high would be far above. Sites without a surface model are not checked. Tiles don't change.
 
 ## [0.282.1] — 2026-12-31
 

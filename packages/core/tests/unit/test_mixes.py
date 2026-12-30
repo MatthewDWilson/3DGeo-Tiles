@@ -46,10 +46,13 @@ def test_low_plants_are_base_models_of_the_library() -> None:
 
 def test_wetlands_have_wetland_plants() -> None:
     """Every wetland row but the mangroves' plants raupo's genus, which grows on every
-    continent; bare rows have low plants and no trees."""
+    continent; bare rows have low plants and no trees. Mountain grassland (biome 10) and
+    tundra (biome 11) are exempt: their wet ground is sedge, rush and cottongrass, which
+    raupo doesn't stand for, and tundra's are shorter than any wetland plant we have."""
+    exempt = {"biome-14.yml", "biome-10.yml", "biome-11.yml"}
     for name, rs in mixes.all_rows().items():
         for r in rs:
-            if "wetland" in r.land and name != "biome-14.yml":
+            if "wetland" in r.land and name not in exempt:
                 assert "raupo" in r.low, (name, r.land, r.realm)
             if "bare" in r.land:
                 assert r.low and not r.trees, (name, r.realm)
