@@ -2,6 +2,9 @@
 
 All notable changes to 3DGeo-Tiles are recorded here. The format loosely follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions follow [Semantic Versioning](https://semver.org); see `VERSIONING.md` for the project's policy and why it starts at 0.1.0.
 
+## [Unreleased]
+- **The terrain QA checks the ground model against the surface model** (ADR 0153 §1, V3b). The terrain stage result gains `ground_vs_surface`: the medians of the ground (DEM) and surface (DSM) models inside the AOI, and the ground's height above the surface. The QA report fails a ground model whose median lies more than 10 m above the surface's, or more than 30 m below it. A GEDTM30 extract read with its wrong scale tag would lie about 90 m low at Tapajós; one read ten times too high would be far above. Sites without a surface model are not checked. Tiles don't change.
+
 ## [0.279.2] — 2026-12-31
 - **The v1.0 baseline recorded** (V0): `docs/reference/baseline-0.260.4.md` gives the two baseline builds of tag `v0.260.4` (Kaiapoi: 144.2 MB, 505 tiles, 4,642 buildings, 412 s; Emmendingen: 17.4 MB, 93 tiles, 801 buildings, 96 s), with size by layer, time by stage and the known changes since. V0 is done.
 - **Every setting and its default, on one page** (v1.0 plan, V1). `docs/reference/defaults.md` lists each of the 201 settings and sections in `config/pipeline.yml` with its default and the reason the file gives (its ADR or plan section), and a table of the optional features: what each one is, how it is turned on and why it is off. `scripts/defaults_table.py` writes the page, and a unit test fails when a setting is added or changed without it. No product changes.
