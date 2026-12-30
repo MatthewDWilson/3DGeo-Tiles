@@ -784,6 +784,10 @@
    "form": "tiered_broadleaf",
    "leaf": "E"
   },
+  "Borassus": {
+   "form": "palm_fan",
+   "leaf": "E"
+  },
   "Brachychiton": {
    "form": "broad_round",
    "leaf": "E"
@@ -950,6 +954,10 @@
   },
   "Cocos": {
    "form": "palm_coconut",
+   "leaf": "E"
+  },
+  "Copernicia": {
+   "form": "palm_fan",
    "leaf": "E"
   },
   "Coprosma": {
@@ -1244,6 +1252,10 @@
    "form": "broad_round",
    "leaf": "D"
   },
+  "Hagenia": {
+   "form": "broad_round",
+   "leaf": "E"
+  },
   "Hakea": {
    "form": "small_multistem",
    "leaf": "E"
@@ -1294,6 +1306,10 @@
   },
   "Hymenosporum": {
    "form": "small_round",
+   "leaf": "E"
+  },
+  "Hyphaene": {
+   "form": "palm_fan",
    "leaf": "E"
   },
   "Ilex": {
@@ -1592,6 +1608,10 @@
    "form": "columnar_cactus",
    "leaf": "E"
   },
+  "Papuacedrus": {
+   "form": "conical_conifer",
+   "leaf": "E"
+  },
   "Paraserianthes": {
    "form": "small_multistem",
    "leaf": "E"
@@ -1682,6 +1702,10 @@
   },
   "Podocarpus": {
    "form": "conical_conifer",
+   "leaf": "E"
+  },
+  "Polylepis": {
+   "form": "small_multistem",
    "leaf": "E"
   },
   "Pomaderris": {
