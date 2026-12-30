@@ -2,6 +2,11 @@
 
 All notable changes to 3DGeo-Tiles are recorded here. The format loosely follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions follow [Semantic Versioning](https://semver.org); see `VERSIONING.md` for the project's policy and why it starts at 0.1.0.
 
+## [0.270.3] — 2026-12-30
+
+### Changed
+- **Documentation only: ADR 0154, building parts, parked** (#358, v1.0 plan item V2 b). The spike's counts at every built site and at Musina, why reading Overture's `building_part` records would change little at the v1.0 sites, and the condition for adding them later: parts are extra geometry inside the same building feature. The owner parked the decision (hub #65, 30 December 2026). No code or product changes.
+
 ## [0.270.2] — 2026-12-30
 - **Draft land-cover mappings for the United States and Canada (ADR 0151, V1 plan V3s; PR #353).** `usgs.nlcd_2021.yml` (NLCD 2021, all 20 classes) and `nrcan.land_cover_2020.yml` (NRCan 2020 Land Cover of Canada, all 15 classes), both `status: draft`, so they are read only with `--landcover-drafts`; no build changes. Only what a class's definition states is set: NLCD forests set the leaf habit, Canada's needleleaf and broadleaf forests the leaf type; `origin` is native for NLCD 71 and 72 and planted for 81, and unknown elsewhere. A new test loads every shipped mapping and pins the NLCD origin values.
 
