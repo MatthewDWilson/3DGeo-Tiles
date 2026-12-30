@@ -197,6 +197,15 @@ These follow from the sections above and change none of their rules.
 - **Grassland low plants need a native origin:** ground cover plants grassland only where the map's origin is native (ADR 0135 amendment). Global maps call pasture and lawns grassland, and tussock across grazed paddocks looks worse than plain ground. So from global data grassland stays unplanted until a national source gives the origin (step 5). The grassland `low` lists are kept for then.
 - **The map's site record:** the `landcover` stage writes `landcover_site.json`, with the digests of the map and the ecoregions and the country. The vegetation and ground cover stages take its digest as a side table (ADR 0134), wanted only when `species_from_land` is on. So with the switch off, their fingerprints and outputs are unchanged.
 
+### 9. Details settled in the code (step 2, recorded species)
+
+- **The points are a source:** role `tree_points`, read by the vegetation stage through the lock, and only with the switch on. `osm.trees` (Overpass) gives OpenStreetMap trees that name a species, genus or taxon. Any other source with the role is a user's vector file of points with a `species` or `genus` column, credited and licence-gated like any lock source.
+- **A tree's name:** an OpenStreetMap tree is named by its `species` tag, else `genus`, else `taxon`. A file's point is named by its `species` column, else `genus`. Points with no name are counted and left out.
+- **Matching is ADR 0091 §2's:** within `max(crown radius, 1.5 m)`, one to one, greedy by distance, ties by `feature_id` and then the point's id. An unmatched point adds no tree.
+- **The record sets the archetype** (ADR 0091 §1, taxon over shape): a recorded *Washingtonia* on a crown the rules called round becomes a palm. Shape doesn't limit a record as it limits a draw, because a record is evidence, not an estimate.
+- **A name that resolves to no archetype** is reported in QA, and the tree goes on to the next step.
+- **QA** (`species_from_land.recorded`): the points read per source, the named points, the matched share, the resolved and unresolved counts, and the 20 commonest unresolved names.
+
 ## Order of work, each a small PR
 
 1. **This ADR,** approved by the owner.

@@ -1,0 +1,331 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+"""Low plants from the land map (ADR 0151, section 5): the second way the ground cover
+stage chooses its models.
+
+- **When:** ``vegetation.species_from_land`` is on and the build's style names no
+  plants of its own (``groundcover.tufts.by_land``). A style that names them wins.
+- **Where:** the land map's scrub, wetland and bare cells, grassland the map calls
+  native, and forest as a thin understorey. Built land, cropland, water and unknown
+  cells are not planted. The water edge stays a zone of its own, without drains,
+  ditches, pools and the sea, and plants that grow in shallow water stand only at the
+  margin of wide water.
+- **What:** the ``low`` list of the plant mix for that land (model name to weight). The
+  list says which plants and in what shares; how densely a land class is planted, and
+  how a model is arranged, are set here.
+
+No files are written here, and nothing is read but the land map.
+"""
+
+from __future__ import annotations
+
+import hashlib
+from collections.abc import Callable, Mapping
+from pathlib import Path
+from typing import Any
+
+import numpy as np
+import shapely
+from shapely.geometry.base import BaseGeometry
+
+from three_dgeo_tiles.groundcover import place
+from three_dgeo_tiles.landcover import mapping as lcm
+from three_dgeo_tiles.landcover import reader as lc_reader
+from three_dgeo_tiles.vegetation import mixes
+
+#: Bump when anything here changes what is placed, so that cached layers are rebuilt.
+LAND_VERSION = "5"
+#: The landcover stage's output that this stage reads: its site record, which carries
+#: the digests of the map and the ecoregions, and the country. The map's band of land
+#: classes.
+SITE_OUTPUT = "site"
+LAND_BAND = "land"
+ORIGIN_BAND = "origin"
+BARE = "bare"
+#: Land classes planted only where the map gives one of these origins. Grassland of
+#: unknown origin is mostly grazed pasture, and tufts scattered on a paddock look worse
+#: than plain ground: it is planted only where a source says it is native.
+ORIGIN_NEEDED: dict[str, tuple[str, ...]] = {"grassland": ("native",)}
+#: The margin of wide water: a zone beside the water edge for the plants that grow in
+#: shallow water. Not a land class; a feature id carries it as the edge's is carried.
+WATER_MARGIN = "water_margin"
+#: Models that stand only there (raupō and kuawa grow in shallow water, not on a bank).
+EMERGENT = frozenset({"kuawa", "raupo"})
+#: Water at least this wide has a margin, this far out from its edge (estimates).
+WIDE_WATER_M = 5.0
+MARGIN_M = 2.0
+#: Water classes that are kept clear: no plant stands beside them. Drains and ditches
+#: are mown or cleared; pools, fountains and treatment ponds are built.
+KEPT_CLEAR = frozenset(
+    {"ditch", "drain", "fountain", "reflecting_pool", "swimming_pool", "wastewater"}
+)
+#: The land classes that are planted, each with the share of its lattice cells that hold
+#: a plant when the mix's weights add to one. Forest is an understorey: a low share.
+COVER: dict[str, float] = {
+    "bare": 0.15,
+    "forest": 0.2,
+    "grassland": 0.7,
+    "scrub": 0.6,
+    "wetland": 0.7,
+}
+#: How a model is arranged, by its size in the library: (clump, spacing in metres).
+FORM: dict[str, tuple[str, float]] = {"tall": ("group", 2.5), "": ("drift", 0.8)}
+#: Models arranged otherwise. Pūrei is a tussock 1.4 m across that stands at the water's
+#: edge: wider apart than a drift of grass, closer than a tall model's groups.
+FORM_OF: dict[str, tuple[str, float]] = {"purei": ("drift", 1.5)}
+#: Mapped land uses that are mown, grazed, cropped, paved or built on. The land map can
+#: call such ground grassland (a lawn, a playing field), and knee-high grass there would
+#: be wrong, so the land route plants none of it.
+KEPT_SHORT = frozenset(
+    {
+        "aerodrome", "airfield", "allotments", "brownfield", "bunker", "cemetery", "college",
+        "commercial", "construction", "dog_park", "driving_range", "fairway", "farmland",
+        "farmyard", "garden", "golf_course", "grass", "green", "hospital", "industrial",
+        "kindergarten", "landfill", "military", "orchard", "park", "parking", "pitch",
+        "plant_nursery", "playground", "quarry", "railway", "recreation_ground",
+        "residential", "retail", "school", "sports_centre", "stadium", "tee", "track",
+        "university", "village_green", "vineyard",
+    }
+)  # fmt: skip
+#: Bare land is planted only this near the mapped sea: the mixes' bare plants are dune
+#: plants, and the map's bare class is also riverbed, quarry and rock.
+SEA_REACH_M = 500.0
+#: Water classes and subtypes that are the sea.
+SEA_NAMES = frozenset({"bay", "ocean", "sea", "strait"})
+#: The share of a model's plants that take its flowering form, where the style sets none
+#: (an estimate; raupō's is the flora agent's).
+FLOWERING: dict[str, float] = {"raupo": 0.4}
+#: A map cell's polygon is grown by this before the cells of a class are joined, so that
+#: cells touching at a corner make one zone. Far below a cell's size.
+JOIN_M = 0.01
+
+
+def switch(config: Mapping[str, Any]) -> bool:
+    """The ADR 0151 switch: ``vegetation.species_from_land``."""
+    return bool((config.get("vegetation") or {}).get("species_from_land", False))
+
+
+def style_names_plants(spec: Mapping[str, Any] | None) -> bool:
+    """Whether a style's ``groundcover`` section lists plants for any land."""
+    return bool(((spec or {}).get("tufts") or {}).get("by_land"))
+
+
+def active(config: Mapping[str, Any], spec: Mapping[str, Any] | None) -> bool:
+    """Whether the stage takes its plants from the land map."""
+    return switch(config) and not style_names_plants(spec)
+
+
+def entries(
+    low: Mapping[str, float], sizes: Mapping[str, str], cover: float
+) -> tuple[list[dict[str, Any]], list[str]]:
+    """A mix's ``low`` list as placement entries, in name order, and the names left out
+    because the stage has no such model. ``sizes``: the known models and their size
+    (``tall`` or empty). The weights are shares: they are scaled to add to ``cover``."""
+    known = {n: float(w) for n, w in low.items() if n in sizes and float(w) > 0}
+    unknown = sorted(n for n in low if n not in sizes)
+    total = sum(known.values())
+    out = []
+    for name in sorted(known):
+        clump, spacing = FORM_OF.get(name) or FORM.get(sizes[name], FORM[""])
+        out.append(
+            {
+                "model": name,
+                "weight": round(cover * known[name] / total, 6),
+                "spacing_m": spacing,
+                "clump": clump,
+            }
+        )
+    return out, unknown
+
+
+def by_land(
+    lows: Mapping[str, Mapping[str, float]], sizes: Mapping[str, str]
+) -> tuple[dict[str, list[dict[str, Any]]], dict[str, list[str]]]:
+    """``by_land`` for the placement, from the ``low`` list of each land class's mix
+    (and of the water edge, when there is one). Returns it with the unknown model names
+    of each class. A class that is not planted, or has no known model, is left out."""
+    out: dict[str, list[dict[str, Any]]] = {}
+    unknown: dict[str, list[str]] = {}
+    for land in sorted(lows):
+        if land == place.WATER_EDGE:
+            # the shallow-water plants to the margin of wide water, the others to the edge
+            low = lows[land]
+            parts = {
+                WATER_MARGIN: {n: w for n, w in low.items() if n in EMERGENT},
+                place.WATER_EDGE: {n: w for n, w in low.items() if n not in EMERGENT},
+            }
+        elif land in COVER:
+            parts = {land: dict(lows[land])}
+        else:
+            continue
+        for key in sorted(parts):
+            es, missing = entries(
+                parts[key], sizes, 1.0 if land == place.WATER_EDGE else COVER[land]
+            )
+            if missing:
+                unknown[key] = missing
+            if es:
+                out[key] = es
+    return out, unknown
+
+
+def read_zones(path: Path, wanted: set[str] | frozenset[str]) -> dict[str, BaseGeometry]:
+    """The ground of each wanted land class, as the union of its map cells, in the map's
+    CRS (the processing CRS). A class with no cell is left out. The codes are read
+    through the land map's reader, at the centre of every cell."""
+    import rasterio
+    from rasterio import features
+
+    with rasterio.open(path) as src:
+        transform, height, width = src.transform, src.height, src.width
+        if src.count < len(lc_reader.BANDS):
+            raise ValueError(f"{path.name}: not a land map ({src.count} bands)")
+    cols, rows = np.meshgrid(np.arange(width), np.arange(height))
+    xs, ys = rasterio.transform.xy(transform, rows.ravel(), cols.ravel())
+    codes = lc_reader.Site(country=None, map_path=path).properties_at(xs, ys)
+    grid = codes[LAND_BAND].reshape(height, width)
+    origin = codes[ORIGIN_BAND].reshape(height, width)
+    names = lcm.PROPERTIES[LAND_BAND]
+    origins = lcm.PROPERTIES[ORIGIN_BAND]
+    zones: dict[str, BaseGeometry] = {}
+    for code, name in enumerate(names):
+        if name not in wanted:
+            continue
+        mask = grid == code
+        if name in ORIGIN_NEEDED:
+            mask &= np.isin(origin, [origins.index(o) for o in ORIGIN_NEEDED[name]])
+        if not mask.any():
+            continue
+        parts = [
+            shapely.geometry.shape(g).buffer(JOIN_M)
+            for g, v in features.shapes(mask.astype(np.uint8), mask=mask, transform=transform)
+            if v
+        ]
+        zones[name] = shapely.union_all(parts)
+    return zones
+
+
+def wide_part(area: BaseGeometry) -> BaseGeometry:
+    """The part of a water area at least ``WIDE_WATER_M`` across (a narrow reach of a
+    river is dropped, a pond or a wide reach kept)."""
+    half = WIDE_WATER_M / 2
+    return area.buffer(-half).buffer(half)
+
+
+def is_sea(row: Mapping[str, Any]) -> bool:
+    """Whether a water feature is the sea: salt water, or classed as ocean or sea."""
+    return bool(row.get("is_salt")) or bool(
+        {str(row.get("class")), str(row.get("subtype"))} & SEA_NAMES
+    )
+
+
+def has_planted_edge(row: Mapping[str, Any]) -> bool:
+    """Whether plants may stand beside a water feature: not beside the classes that are
+    kept clear, and not beside the sea, because the edge plants are freshwater plants."""
+    return str(row.get("class")) not in KEPT_CLEAR and not is_sea(row)
+
+
+def zones(
+    path: Path,
+    wanted: set[str] | frozenset[str],
+    aoi: BaseGeometry,
+    water: BaseGeometry,
+    blocked: BaseGeometry,
+    water_edge_m: float,
+    sea: BaseGeometry | None = None,
+    kept_short: BaseGeometry | None = None,
+    edge_water: BaseGeometry | None = None,
+    wide_water: BaseGeometry | None = None,
+) -> dict[str, BaseGeometry]:
+    """For each wanted key, the ground its plants may stand on, inside the AOI. As with
+    mapped land (ADR 0135), the water edge comes first: land beside water is not also
+    planted as its class. Bare land is planted only within ``SEA_REACH_M`` of ``sea``
+    (nowhere when there is none). ``kept_short``: mapped land that no land class is
+    planted on (lawns, fields, yards); the water edge inside it still is.
+
+    ``water`` is all mapped water. ``edge_water`` is the water that has a planted edge
+    (default: all of it; the stage leaves out the kept-clear classes, the sea), and ``wide_water``
+    the water wide enough for a margin of shallow-water plants (default: none). The
+    margin is not also planted as the edge."""
+    out: dict[str, BaseGeometry] = {}
+    edge: BaseGeometry = shapely.Polygon()
+    beside = water if edge_water is None else edge_water
+    margin: BaseGeometry = shapely.Polygon()
+    if WATER_MARGIN in wanted and wide_water is not None and not wide_water.is_empty:
+        margin = shapely.intersection(wide_water.buffer(MARGIN_M), aoi)
+        out[WATER_MARGIN] = shapely.difference(margin, blocked)
+    if place.WATER_EDGE in wanted and not beside.is_empty:
+        edge = shapely.intersection(beside.buffer(water_edge_m), aoi)
+        out[place.WATER_EDGE] = shapely.difference(edge, shapely.union_all([blocked, margin]))
+    edge = shapely.union_all([edge, margin])
+    taken = shapely.union_all([blocked, edge, *([] if kept_short is None else [kept_short])])
+    for land, ground in sorted(read_zones(path, wanted).items()):
+        if land == BARE:
+            if sea is None or sea.is_empty:
+                continue
+            ground = shapely.intersection(ground, sea.buffer(SEA_REACH_M))
+        out[land] = shapely.difference(shapely.intersection(ground, aoi), taken)
+    return out
+
+
+def site_lows(
+    lookup: Callable[[str], Any], lands: tuple[str, ...]
+) -> tuple[dict[str, dict[str, float]], dict[str, str]]:
+    """The ``low`` list for each land class, from ``lookup(land)`` (a plant mix or
+    None), and the id of the mix it came from. Classes without a mix, or whose mix has
+    no low plants, are left out."""
+    lows: dict[str, dict[str, float]] = {}
+    ids: dict[str, str] = {}
+    for land in lands:
+        mix = lookup(land)
+        low = dict(getattr(mix, "low", None) or {})
+        if low:
+            lows[land] = low
+            ids[land] = str(getattr(mix, "id", ""))
+    return lows, ids
+
+
+def map_roles() -> tuple[str, ...]:
+    """The lock roles of the sources the land map is made from."""
+    from three_dgeo_tiles.landcover.stage import GRID_ROLES
+
+    return tuple(role for role, _ in GRID_ROLES)
+
+
+def mixes_digest() -> str:
+    """A digest of the plant mixes' files (their code and tables), for the fingerprint."""
+    h = hashlib.sha256()
+    root = Path(str(mixes.__file__)).parent
+    for f in sorted(p for p in root.rglob("*") if p.is_file() and "__pycache__" not in p.parts):
+        h.update(f.relative_to(root).as_posix().encode())
+        h.update(f.read_bytes())
+    return h.hexdigest()
+
+
+def open_site(landcover: Any) -> lc_reader.Site | None:
+    """The landcover stage's site (its map, ecoregions and country), or None: the stage
+    was off or found no source."""
+    return lc_reader.open_site(landcover)
+
+
+def mix_lookup(site: Any, x: float, y: float) -> Callable[[str], Any]:
+    """``land class -> plant mix`` for a site, chosen at one point (its centre) in the
+    order ecoregion, country, biome (the biome's row for the ecoregion's realm). Low
+    plants have no origin of their own yet, so the mix for an unknown origin is asked
+    for, which is the native one. The water edge takes the wetland mix."""
+    eco, biome = site.ecoregion_at(np.array([x]), np.array([y]))
+    eco_id, biome_id = int(eco[0]) or None, int(biome[0]) or None
+    realm = site.realm_of(eco_id) if eco_id is not None else None
+    table = mixes.load()
+
+    def pick(land: str) -> Any:
+        return table.pick(
+            land="wetland" if land == place.WATER_EDGE else land,
+            origin="unknown",
+            leaf_type="unknown",
+            eco_id=eco_id,
+            country=site.country,
+            biome=biome_id,
+            realm=realm,
+        )
+
+    return pick

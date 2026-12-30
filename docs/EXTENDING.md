@@ -1,6 +1,6 @@
 # Extend 3DGeo-Tiles
 
-This guide is for adding to the project: a data source, a region, a building style pack, a tree, a small plant or a piece of street furniture. To build a site with what is already here, see [ADD-A-LOCATION.md](ADD-A-LOCATION.md).
+This guide is for adding to the project: a data source, a region, a building style pack, the plants for a kind of land, a tree, a small plant or a piece of street furniture. To build a site with what is already here, see [ADD-A-LOCATION.md](ADD-A-LOCATION.md).
 
 | To add | You need | Effort |
 |---|---|---|
@@ -8,6 +8,8 @@ This guide is for adding to the project: a data source, a region, a building sty
 | [A data source with a new adapter](#a-new-adapter) | Python | A day or more |
 | A region | YAML and a test. See [ADD-A-LOCATION.md, case C](ADD-A-LOCATION.md#c-a-new-country-or-map-zone) | A day |
 | A building style pack | JSON and research. See [ADD-A-STYLE-PACK.md](ADD-A-STYLE-PACK.md) | An hour to several days |
+| [A land cover mapping](#a-land-cover-mapping) | YAML and the source's class list | An hour or two |
+| [A species mix for a region](#a-species-mix) | YAML and knowledge of the plants | Hours |
 | [A tree species, without a new model](#a-tree-species-without-a-new-model) | JSON | Under an hour |
 | [A tree model](#a-tree-model) | EZ-Tree settings, or Python | Hours. A maintainer finishes some of it |
 | [A small plant](#a-small-plant) | Python and JSON | Hours |
@@ -51,6 +53,105 @@ Example to read: `core/sources/overpass.py`, with its test `test_sources_overpas
 7. **Write tests** in `packages/core/tests/unit/test_sources_<name>.py`, with the network replaced by `respx`. Cover `resolve`, `acquire`, a second `acquire` that downloads nothing, and an area with too little coverage. Mark a test that uses the real service with `@pytest.mark.network`.
 
 **Keys:** if the service needs one, name its environment variable under `credential` in the descriptor. A key must never be in a URL that is saved, in the lock, or in a log.
+
+## Plants from land cover
+
+With `vegetation.species_from_land: true`, a build chooses tree species by the land they stand on ([ADR 0151](decisions/0151-plants-from-land-cover.md)). It is off by default while it is tested. Two kinds of YAML file drive it, and neither needs code:
+
+- **a mapping** says what each class of a land cover source means;
+- **a species mix** says which plants grow on that land in one region.
+
+### A land cover mapping
+
+**What works today:** a build reads two global sources, ESA WorldCover and the Copernicus forest type. A mapping for a national source can be written, checked and merged now, but no build uses it yet. Reading national sources comes with a later step of ADR 0151.
+
+1. **Check the licence** of the source first. The [country pages](reference/countries.md) list national land cover for many countries.
+2. **Find the class list** in the provider's own documentation: the codes, the names and what each class means.
+3. **Write the file** `core/landcover/mappings/<source id>.yml`. Its name must be the `source_id` inside it. Copy `usgs.nlcd_2021.yml` or `nrcan.land_cover_2020.yml`:
+   ```yaml
+   source_id: xx.land_cover_2023        # <provider>.<dataset>
+   source_version: Land Cover 2023
+   author: your name
+   date: '2026-12-31'
+   status: draft
+   nodata: 0                            # the raster's code for "no data", if it has one
+   classes:
+     1: {name: Native broadleaf forest, land: forest, origin: native, leaf_type: broadleaf}
+     2: {name: Pine plantation, land: forest, origin: planted, leaf_type: needleleaf, leaf_habit: evergreen}
+     3: {name: Pasture, land: grassland, origin: planted}
+     4: {name: Unclassified}
+   ```
+4. **Set only what the class's definition says.** Leave out the rest: a property that is left out is unknown, and a later source can fill it. A wrong value can't be corrected that way.
+
+   | Property | Values | Take care |
+   |---|---|---|
+   | `land` | `built`, `forest`, `scrub`, `grassland`, `cropland`, `orchard`, `wetland`, `mangrove`, `bare`, `water` | Snow and ice are `bare` |
+   | `origin` | `native`, `planted` | Only a local source can say this. It tells native forest from plantations, and native grassland from pasture |
+   | `leaf_type` | `needleleaf`, `broadleaf`, `mixed` | |
+   | `leaf_habit` | `evergreen`, `deciduous`, `mixed` | "Needleleaf" doesn't mean evergreen: larch loses its needles |
+
+5. **Explain your choices** in comments at the top: where the class list came from, the date you read it, and anything you weren't sure of.
+6. **Check the file against the data.** Save this as `check_mapping.py`. It lists every code in a raster that your file doesn't cover. It is for rasters with whole-number codes from 0 upwards:
+   ```python
+   import sys
+   from pathlib import Path
+
+   import numpy as np
+   import rasterio
+
+   from three_dgeo_tiles.landcover import mapping
+
+   m = mapping.load(Path(sys.argv[1]))
+   counts = np.zeros(65536, dtype=np.int64)
+   with rasterio.open(sys.argv[2]) as src:
+       print("no-data value in the raster:", src.nodata, "- in the mapping:", m.nodata)
+       for _, window in src.block_windows(1):
+           counts += np.bincount(src.read(1, window=window).ravel(), minlength=65536)
+   for value in np.flatnonzero(counts):
+       if value != m.nodata:
+           name = m.classes[value].name if value in m.classes else "NOT IN THE MAPPING"
+           print(value, counts[value], name)
+   ```
+   ```bash
+   pixi run python check_mapping.py packages/core/src/three_dgeo_tiles/landcover/mappings/<source id>.yml <raster>
+   ```
+7. **Run the tests** `test_landcover_mappings.py` and `test_landcover.py`.
+
+**Draft and reviewed:** send it in with `status: draft`. A maintainer changes that to `reviewed` after checking it against the class definitions. Builds read only reviewed files, unless `landcover.drafts` is `true` in the pipeline settings. The same goes for the species mixes below.
+
+### A species mix
+
+The shipped mixes cover nine of the world's 14 biomes, and all of them are estimates. A mix for your country or ecoregion replaces them there, and builds use it as soon as it is merged as `reviewed`.
+
+1. **Choose the area.** A build looks for the ecoregion's file first, then the country's, then the biome's. Within a file, a row that fits better wins. If no row fits the land, the next file is tried, so a file may hold only the rows you know about.
+
+   | Area | File name in `core/vegetation/mixes/` |
+   |---|---|
+   | An ecoregion of [RESOLVE 2017](https://doi.org/10.1093/biosci/bix014) | `ecoregion-<number>.yml` |
+   | A country | `country-<two-letter code>.yml` |
+   | A biome | `biome-<two digits>.yml` |
+
+   To find your ecoregion's number, build a small area with the switch on. `landcover_qa.json` gives it as `eco_id`.
+2. **Write the rows.** Copy a shipped file. Each row has:
+   - `land`: one value or a list, from the table above;
+   - `origin`: `native` (the default) or `planted`. Land of unknown origin takes the native row;
+   - `leaf_type`: optional, for forest;
+   - `trees`: genera or species with weights. Each name must be in `taxa.json`;
+   - `low`: small plants with shares that add up to 1. Use the names in the library's `models.json`, without the flowering versions. No build places them from a mix yet;
+   - `evidence`: a citation, or `estimate`.
+3. **Cover the common shapes.** A tree gets only species whose form matches its shape. Give each row at least one round broadleaf and one conifer, or say in `shapes_missing` why there is none, such as `{conifer: "no native conifers"}`. The test checks this.
+
+   **Don't add a rare species only to fill a shape.** If it is the row's only species of that shape, it gets every tree of that shape, however low its weight. In a test at Tapajós in the Amazon, *Podocarpus* had a weight of 2% and became 36% of all trees. With `shapes_missing`, those trees keep the general choice instead.
+4. **Run the test** `test_mixes.py`.
+5. **Build a small area** with a profile that lists `esa.worldcover_2021`, `copernicus.cgls_lc100_forest_type_2019` and `resolve.ecoregions_2017`, and has this block:
+   ```yaml
+   pipeline:
+     vegetation:
+       species_from_land: true
+   ```
+   In the vegetation stage's `vegetation_qa.json`, `species_from_land` shows which mixes were used and for how many trees. `no_shape_match` counts the trees that a mix had no matching shape for. If it is high, add species of the missing shape.
+
+The stage files are under `$THREEDGEO_DATA_DIR/work/<aoi_id>/landcover/` and `.../vegetation/`.
 
 ## A tree species, without a new model
 

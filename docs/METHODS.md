@@ -13,7 +13,7 @@ The pipeline builds **OGC 3D Tiles 1.1** products (glTF 2.0 binary content with 
 
 ## Pipeline overview
 
-The command `3dgeo-tiles acquire` resolves the sources for an AOI and a source profile, downloads them, and writes a **source lock**. The command `3dgeo-tiles build` then runs 13 stages in a fixed order (`three_dgeo_tiles/pipeline/build.py:default_pipeline`):
+The command `3dgeo-tiles acquire` resolves the sources for an AOI and a source profile, downloads them, and writes a **source lock**. The command `3dgeo-tiles build` then runs 14 stages in a fixed order (`three_dgeo_tiles/pipeline/build.py:default_pipeline`):
 
 | # | Stage | Main output |
 |---|---|---|
@@ -23,13 +23,14 @@ The command `3dgeo-tiles acquire` resolves the sources for an AOI and a source p
 | 4 | `transport` | Draped road, path and rail surfaces, bridge decks and markings |
 | 5 | `water` | Water surfaces, channels and dry beds |
 | 6 | `context` | Labels for neighbourhoods and land, read by buildings and vegetation. Not a layer (section 14) |
-| 7 | `buildings` | LoD2.2, LoD1 and official 3D buildings, with textures |
-| 8 | `vegetation` | Individual trees and canopy patches |
-| 9 | `barriers` | Fences, hedges and walls |
-| 10 | `furniture` | Street furniture, only when the style has a `furniture` section (section 15) |
-| 11 | `groundcover` | Grass tufts, only when the style has a `groundcover` section (section 16) |
-| 12 | `citymodel` | CityJSON and CityGML, only on request (section 13) |
-| 13 | `tiles` | `tileset.json` hierarchy, GLB content, metadata, companion layer |
+| 7 | `landcover` | A map of the land for choosing plants, only with `vegetation.species_from_land`. Not a layer (section 17) |
+| 8 | `buildings` | LoD2.2, LoD1 and official 3D buildings, with textures |
+| 9 | `vegetation` | Individual trees and canopy patches |
+| 10 | `barriers` | Fences, hedges and walls |
+| 11 | `furniture` | Street furniture, only when the style has a `furniture` section (section 15) |
+| 12 | `groundcover` | Grass tufts and other low plants, only when the style has a `groundcover` section or plants are chosen by the land map (section 16) |
+| 13 | `citymodel` | CityJSON and CityGML, only on request (section 13) |
+| 14 | `tiles` | `tileset.json` hierarchy, GLB content, metadata, companion layer |
 
 QA and publishing then run on the result (section 11). Each stage is a pure function of its inputs and its configuration. A stage reruns only when its fingerprint changes (section 12). [ARCHITECTURE.md](ARCHITECTURE.md) gives a shorter account of the stages, caching and seeds.
 
@@ -55,6 +56,7 @@ Each site has a source profile in `config/sources/profiles/`, and most have thei
 14. [Context](#14-context)
 15. [Street furniture](#15-street-furniture)
 16. [Ground cover](#16-ground-cover)
+17. [Land cover, for choosing plants](#17-land-cover-for-choosing-plants)
 
 ## Third-party tools
 
@@ -1971,7 +1973,7 @@ Off by default (`vegetation.instancing.enabled: false`). The spike is in [ADR 00
 - **Tint:** leaf textures are neutral (mean 0.85). Each crown colour gets one leaf material with `baseColorFactor = colour / 0.85`, so a detail tree has its merged tree's colour, seasonal palettes included. Leaf-off trees draw their bark only.
 - **Budget:** at most `max_triangles` (2 M) per detail tile. A quarter over budget is split into its quarters, up to `max_depth` 2. Tiles still over budget are listed in the QA.
 - **Textures:** generated, or photo textures from `textures_dir` (`scripts/spike_instancing/make_textures.py`, sources from anywhere, CC0, CC BY or public domain, no share-alike without the owner's approval): needle cards from a *Pinus radiata* herbarium scan; oak, aspen and ash leaves from herbarium sheets and a botanical plate; fine leaflets (desert plants and jacaranda) from a velvet mesquite leaf; saguaro skin and prickly pear pads (opaque, made neutral so the crown colour tints them); pine, tī kōuka, broadleaf and mesquite bark. Each is listed with its source, author and licence in `library.json`, and credited in the product's `ATTRIBUTION.md` and `attribution.json` (`assets`). Every material has a generated default.
-- **Library:** the models and textures are a versioned library (`trees`, its version in `vegetation/library/VERSION`, ADR 0111) with a sha256 per file; a version is written once. With instancing on, the stage fingerprint includes the library version, every model file, `tree_models.json`, the texture records and the code that generates models and textures, so a library change rebuilds the detail tiles. `bundle` mode copies it into the layer (`assets/trees/<version>/`). `shared` mode keeps one copy per data directory, which publish places at `<output>/libraries/trees/<version>/`; the manifest lists it under `libraries`.
+- **Library:** the models and textures are a versioned library (`trees`, its version in `vegetation/library/VERSION`, ADR 0111) with a sha256 per file; a version is written once. With instancing on, the stage fingerprint includes the library version, every model file, `tree_models.json`, the texture records and the code that generates models and textures, so a library change rebuilds the detail tiles. `bundle` mode copies the files the tiles use into the layer (`assets/trees/<version>/`), with a `library.json` that lists only those (ADR 0149 section 4). The set is filled where each tile writes a link, so every link has its file, and the photo credits come from the same set. `shared` mode keeps one whole copy per data directory, which publish places at `<output>/libraries/trees/<version>/`; the manifest lists it under `libraries`.
 
 ### Inputs and outputs
 
@@ -2814,7 +2816,7 @@ The build is a fixed sequence of stages (`pipeline/build.py:default_pipeline`): 
 | vegetation | prepare, features, terrain, transport, water, context, buildings | 20 | whole profile |
 | barriers | prepare, features, terrain | 5 | sections `barrier`, `road` |
 | furniture | prepare, features, terrain; parking bays from transport | 1 | sections `furniture`, `road` |
-| groundcover | prepare, features, terrain | 1 | sections `groundcover`, `road` |
+| groundcover | prepare, features, terrain; the landcover stage's site record when plants are chosen by the land map | 1 | sections `groundcover`, `road` |
 | citymodel | terrain, buildings, water | 2 | no |
 | tiles | terrain, buildings, transport, water, vegetation, barriers, citymodel; furniture and groundcover when they wrote a layer | 9 | whole profile (it is copied into the product) |
 
@@ -3263,7 +3265,7 @@ One GLB for each L3 cell, the models in `assets/furniture/<version>/`, rows in t
 ## 16. Ground cover
 
 ### Method
-The `groundcover` stage places grass, tussock and similar tufts for close views, only when the style has a `groundcover` section ([ADR 0135](decisions/0135-grass-tufts-on-open-ground.md)). No shipped style has one.
+The `groundcover` stage places grass, tussock and similar tufts for close views ([ADR 0135](decisions/0135-grass-tufts-on-open-ground.md)). It runs in two cases: when the style has a `groundcover` section (no shipped style has one), or when `vegetation.species_from_land` is on (see "Plants chosen by the land map" below).
 
 1. **Where.** The style lists plant models for each class of land, and for `water_edge`, a strip beside water. The tufts are placed in the mapped land of those classes, clear of buildings, streets, paths and water.
 2. **Placing.** Each plant has its own lattice with the spacing that the style gives, starting at the origin of the map projection. A hash of the lattice cell decides whether a tuft stands there, where in the cell, how it is turned and how big it is. So a tuft's place doesn't depend on the tile or the AOI. `clump` sets the pattern: `single`, `grid`, `drift` or `group`.
@@ -3284,8 +3286,57 @@ In the style, under `groundcover.tufts`:
 | `far_share` | 0.1 | Share of low tufts in the L3 tile |
 | `scale` | 0.8 to 1.2 | Smallest and largest size against the model |
 
+### Plants chosen by the land map
+
+With `vegetation.species_from_land` on, and a style that names no plants of its own (`groundcover.tufts.by_land`), the stage chooses its plants from the land map ([ADR 0151](decisions/0151-plants-from-land-cover.md) section 5). A style that names its plants wins, with the switch on or off.
+
+1. **Which plants.** The plant mix for the site is picked once, at the AOI's centre: by ecoregion, then country, then biome. Each land class takes the mix's `low` list, a list of model names with weights. The water edge takes the wetland list.
+2. **Where.** The cells of the land map are joined into zones by land class. These rules then apply:
+   - Scrub and wetland are planted. Forest is a planted class, but the mixes name no plant for it yet.
+   - Grassland is planted only where the map says its origin is native. Global land cover gives no origin, so with global data alone no grassland is planted.
+   - Bare land is planted only within 500 m of mapped sea, because the mixes' bare plants are dune plants.
+   - Mapped lawns and fields (park, grass, garden, pitch, golf course, residential, farmland and similar) are not planted.
+   - Built land, cropland, orchard, mangrove, water and unknown cells are not planted.
+3. **Water.** The water edge is a 3 m strip beside water and comes before the land classes. Raupō and kuawa grow in shallow water, so they stand only in a 2 m margin of water at least 5 m wide. Nothing is planted beside drains, ditches, swimming pools, reflecting pools, fountains and wastewater ponds, nor along the sea.
+4. **How densely.** Each land class has a share of lattice cells that are planted: grassland 0.7, wetland 0.7, scrub 0.6, forest 0.2, bare 0.15. A tall model stands in loose groups 2.5 m apart, any other in drifts 0.8 m apart. These values are estimates.
+5. **Everything else is as for a style:** the clearances, the placing by lattice and hash, the two tile levels and the limits.
+
+The landcover stage's site record, the version of these rules and a digest of the mixes join the stage's fingerprint only when plants are chosen this way. QA gains `from_land`: the mix of each class, models the library does not have, and the area of each zone.
+
 ### Outputs
 GLBs at L3 and L5, the models used in `assets/groundcover/<version>/`, and `groundcover_qa.json`. The companion table has one row for each combination of tile, land class and model, with its tufts as a multipoint.
 
 ### Limitations
 Every tuft is placed by rule. None is an observation, and the mapped land class may be coarse or out of date.
+
+## 17. Land cover, for choosing plants
+
+### Method
+With `vegetation.species_from_land: true`, tree species follow the land they stand on ([ADR 0151](decisions/0151-plants-from-land-cover.md)). It is off by default, and products are then unchanged.
+
+1. **The land map.** The `landcover` stage makes a 10 m grid over the AOI and halo with four properties for each cell: `land`, `origin`, `leaf_type` and `leaf_habit`. A mapping file for each source turns its class codes into these properties.
+2. **Sources,** most preferred first: the Copernicus forest type, which gives the leaf type and habit in forest cells only, then ESA WorldCover, which gives the land. A later source fills only what is still unknown. National sources are planned.
+3. **Ecoregions.** The stage cuts the RESOLVE 2017 ecoregions to the same area.
+4. **Species.** For a tree without species from a user's file, a named point comes next: a tree matched to a point with a species or genus (OpenStreetMap's `natural=tree` through `osm.trees`, or an inventory file), within max(crown radius, 1.5 m), one to one and nearest first, takes that species, and the record sets the tree's shape. Otherwise the `vegetation` stage takes a species mix for its land: the ecoregion's, then the country's, then the biome's. The draw is seeded and limited to species whose form matches the tree's shape.
+5. **Trees that keep today's choice:** street, garden and park trees, and trees on built, bare, orchard or unknown land. So do trees for which no mix has a matching shape.
+6. **Adjustments:** a tree in a water cell takes the wetland mix, and one in cropland the grassland mix.
+
+### Parameters
+
+| Key | Default | Meaning |
+|---|---|---|
+| `vegetation.species_from_land` | `false` | Turns this on |
+| `landcover.res_m` | 10 | Cell size of the map in metres |
+| `landcover.drafts` | `false` | Also uses mappings and mixes marked `draft` |
+
+### Outputs
+- **In the work folder:** `landcover_map.tif`, `landcover_preview.png`, `landcover_ecoregions.geojson` and `landcover_qa.json`, which lists the sources used, the share of each value and any class codes without a mapping.
+- **In `vegetation_qa.json`:** `species_from_land`, with the number of trees from each kind of source (`recorded` among them), the named points read, matched and not resolved to a taxon, the mixes used, and the trees for which a mix had no matching shape.
+
+### Code
+`three_dgeo_tiles/landcover/`: `stage.py`, `mapping.py` (mapping files), `landmap.py` (merging sources), `ecoregion.py` and `reader.py`. The mixes are in `three_dgeo_tiles/vegetation/mixes/`. [EXTENDING.md](EXTENDING.md#plants-from-land-cover) explains how to add to them.
+
+### Limitations
+- **Origin is unknown** with global sources, which can't tell native forest from plantations. Such land takes the mix for native vegetation.
+- **The shipped mixes are estimates,** for nine of the 14 biomes.
+- **The forest type** has 100 m cells and WorldCover 10 m cells, so a tree near an edge can get the wrong land.

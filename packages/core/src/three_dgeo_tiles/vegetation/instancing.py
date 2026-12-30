@@ -45,7 +45,7 @@ import json
 import math
 import os
 import shutil
-from collections.abc import Callable, Mapping, Sequence
+from collections.abc import Callable, Mapping, Sequence, Set
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
@@ -1247,6 +1247,8 @@ FORM_MODULES: dict[str, tuple[str, ...]] = {
     ),
     # wetland plants (V1-PLAN V3s, ADR 0151 section 5)
     "wetland_models": ("kuawa", "oioi", "purei", "raupo", "raupo_flowering", "wiwi"),
+    # ferns for the forest floor (hub #65, 30 Dec 2026)
+    "fern_models": ("bracken", "crown_fern"),
     # garden shrubs and succulent rosettes (hub #65, 28 Dec 2026)
     "shrub_models": (
         "agave_americana",
@@ -1323,6 +1325,13 @@ class TextureSet:
 
     files: Mapping[str, bytes]
     records: Mapping[str, Mapping[str, Any]]
+
+    def only(self, names: Set[str]) -> TextureSet:
+        """The textures among ``names`` (which may hold other files), with their records."""
+        return TextureSet(
+            {n: d for n, d in self.files.items() if n in names},
+            {n: r for n, r in self.records.items() if n in names},
+        )
 
 
 def texture_files(textures_dir: Path | None = None) -> TextureSet:
@@ -1565,6 +1574,23 @@ def write_library(
     return lib
 
 
+def write_used_library(
+    library: Mapping[str, LibraryModel],
+    directory: Path,
+    version: str,
+    textures: TextureSet,
+    used: Set[str],
+) -> tuple[str, list[dict[str, Any]]]:
+    """The part of the tree library a product's tiles use (ADR 0149 section 4): ``used``
+    is the set :func:`instanced_glb` filled from the same ``library``. Returns the digest
+    of what was written and the credits of the photo textures in it, so the files,
+    ``library.json`` and ``ATTRIBUTION.md`` all come from the one set."""
+    kept = textures.only(used)
+    models = [lm.model for lm in library.values() if lm.bin_name in used]
+    write_library(models, directory, version, kept)
+    return library_digest(directory), texture_credits(kept)
+
+
 def library_digest(directory: Path) -> str:
     """The library's identity: the sha256 of its ``library.json`` (which lists the sha256
     of every other file)."""
@@ -1744,6 +1770,7 @@ def instanced_glb(
     fruits: Mapping[str, str] | None = None,
     flowers: Mapping[str, str] | None = None,
     plain: Sequence[PlainMesh] = (),
+    used: set[str] | None = None,
 ) -> tuple[Box, int]:
     """One node per model used, instanced; models and textures by ``uri`` under
     ``library_uri`` (or embedded with ``embed``). Returns the content box (ENU) and the
@@ -1781,7 +1808,11 @@ def instanced_glb(
 
     ``plain`` (ADR 0123): meshes written as they are, one node each after the instanced
     ones, with ``EXT_mesh_features`` naming each vertex's row of the same property
-    table. Without any, the file is what it was."""
+    table. Without any, the file is what it was.
+
+    ``used`` (ADR 0149 section 4): the names of the library files this tile links to, or
+    embeds, are added to it. They are added where the link is written, so a product that
+    copies only these files has every file its tiles ask for."""
     from three_dgeo_tiles.vegetation import phenology
 
     cards = dict(blossom_cards or {}) if seasonal else {}
@@ -1861,6 +1892,8 @@ def instanced_glb(
             return mat_index[key]
         spec = table_of[part]
         if spec["texture"] is not None and spec["texture"] not in tex_index:
+            if used is not None:
+                used.add(spec["texture"])
             if embed:
                 images.append(
                     {"bufferView": local(tex_files[spec["texture"]]), "mimeType": "image/png"}
@@ -1902,6 +1935,8 @@ def instanced_glb(
     part_acc: dict[tuple[str, str], dict[str, int]] = {}
     for n in names:
         lm = library[n]
+        if used is not None:
+            used.add(lm.bin_name)
         if embed:
             buf, base = 0, _aligned(chunks, lm.blob)
         else:

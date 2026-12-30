@@ -109,6 +109,7 @@ These are parked. Items marked "later 0.x" come back after the owner's testing a
 - KTX2 texture compression test;
 - crown detection that adapts to forest type;
 - moving the plant generator code to 3DGeo-Flora;
+- rebuilding only the sites that could use a new or changed plant model (ADR 0149 section 4: today a library change rebuilds the detailed trees of every site);
 - more countries and ecoregion mixes;
 - CityGML input;
 - hardening the web service;
