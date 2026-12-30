@@ -2,6 +2,8 @@
 
 All notable changes to 3DGeo-Tiles are recorded here. The format loosely follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions follow [Semantic Versioning](https://semver.org); see `VERSIONING.md` for the project's policy and why it starts at 0.1.0.
 
+## [0.284.0] — 2026-12-31
+- **Landmark looks are found again when walls are drawn** (ADR 0133, 0136; the owner on hub #65, 30 December: the Grossmünster drew office windows). `buildings.stage._look_of` found only a pack's class looks, so a church, castle or mosque with a landmark look lost its look's eaves and could never use its windows. It now finds the pack's own and the library's generic landmark looks by their recorded source and index, and a new `look_windows` gives the look's `windows` block for the facade code (procgen's half draws them). Only styled builds with a pack change: landmark buildings take their look's eaves. The buildings fingerprint carries `look_of` with a pack, so default products don't change.
 ## [0.283.0] — 2026-12-31
 
 ### Added
