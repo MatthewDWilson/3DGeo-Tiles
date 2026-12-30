@@ -2,6 +2,23 @@
 
 All notable changes to 3DGeo-Tiles are recorded here. The format loosely follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions follow [Semantic Versioning](https://semver.org); see `VERSIONING.md` for the project's policy and why it starts at 0.1.0.
 
+## [0.281.1] — 2026-12-31
+
+### Fixed
+- **No *Podocarpus* in tropical lowland forest** (V1 plan, V3s; ADR 0151). The biome 1 mixes (tropical moist broadleaf forest) gave *Podocarpus*, a montane conifer, to the Neotropic, Afrotropic, Indomalayan and no-realm rows. It took every conifer-shaped tree, because a sole candidate of a shape takes all trees of that shape. It is removed: its weight goes to *Mauritia* in the Neotropic, *Khaya* in the Afrotropic, *Agathis* in the Indomalayan rows, and *Terminalia* and *Syzygium* where there is no realm. Those rows say `shapes_missing: {conifer: ...}`, so conifer-shaped trees keep the generic draw. Tapajós check (species from land cover on): *Podocarpus* falls from 16,426 trees to none, and generic trees rise from 6,380 to 22,806. With `species_from_land` off nothing changes. ADR 0151 also notes that `landcover.drafts: true` allows draft mixes, for testing.
+## [0.281.0] — 2026-12-31
+
+### Changed
+- **Products with detailed trees hold only the plant models they use** (ADR 0149 section 4, V3f d; PR #389), not the whole library. The Kaiapoi seasons sample went from 409.1 MB to 12.5 MB, and its library from 1,302 files to 29. The tiles are byte-identical. What you will see in such a product:
+  - `layers/vegetation/assets/trees/<version>/` has only the models and textures its tiles link to, and `library.json` lists only those;
+  - `ATTRIBUTION.md` and `attribution.json` credit only the photo textures the product holds;
+  - the library's `sha256` in the vegetation QA report is that of the product's own `library.json`.
+- **Shared libraries** (`library.mode: shared`) stay whole. Default products don't change.
+- **QA** now reports a detail tile whose texture file is missing, as it already did for models.
+
+## [0.280.1] — 2026-12-31
+- **US building styles (east) checked against photographs (V1 plan, regional photo checks; PR #387).** Building style library 0.46.3 → 0.46.4. Wall and roof palettes only, in the six eastern `usa-*` packs (0.1.1 → 0.1.2) and 10 national USA looks, from 240 Wikimedia Commons photographs. Sided houses are whiter, with light grey and barn red; roofs are lighter and greyer, with less brown (brown 14% of about 140 roofs), and the brick-ranch and brick-two-storey roofs are grey-led. Southeast houses gain metal roofs; Florida gains coral render and more red tile; Mid-Atlantic porch rows gain formstone grey. Roof forms were confirmed, not changed. Affects only builds with `--style`; the western packs inherit the national changes and are checked next. Notes: `docs/reference/building-styles/photos/USA-*.md`.
+
 ## [0.280.0] — 2026-12-31
 
 ### Added

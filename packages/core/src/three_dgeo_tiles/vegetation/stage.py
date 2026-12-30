@@ -882,8 +882,9 @@ def library_inputs(inst_cfg: Mapping[str, Any]) -> dict[str, Any]:
         hashlib.sha256((tdir / "textures.json").read_bytes()).hexdigest() if tdir else "generated"
     )
     return {
-        # what the stage writes about the library: 2 adds the texture credits (ADR 0088)
-        "outputs": 2,
+        # what the stage writes about the library: 2 adds the texture credits (ADR 0088);
+        # 3 copies only the files the tiles use (ADR 0149 section 4)
+        "outputs": 3,
         "version": str(lib_cfg.get("version") or inst.LIBRARY_VERSION),
         "tree_models": hashlib.sha256(MODELS_PATH.read_bytes()).hexdigest(),
         "models": dict(sorted(files.items())),
@@ -2152,11 +2153,11 @@ class VegetationStage:
             lib, digest = inst.store_library(models, store, version, textures)
             # from the layer dir (<product>/layers/vegetation) up to <output>
             lib_dir_uri = f"../../../../libraries/{inst.LIBRARY_ID}/{version}/"
-        else:
-            lib_dir = ws.path / "assets" / inst.LIBRARY_ID / version
-            lib = inst.write_library(models, lib_dir, version, textures)
-            digest = inst.library_digest(lib_dir)
+        else:  # only the files the tiles use, written after them (ADR 0149 section 4)
+            lib = {m.name: inst.library_model(m) for m in models}
+            digest = ""
             lib_dir_uri = f"assets/{inst.LIBRARY_ID}/{version}/"
+        used: set[str] = set()
         only = cfg.get("only")
         embed = bool(cfg.get("embed", False))
         budget = int(cfg.get("max_triangles", 2_000_000))
@@ -2166,8 +2167,9 @@ class VegetationStage:
             "library": {"id": inst.LIBRARY_ID, "version": version, "sha256": digest,
                         "mode": "shared" if shared else "bundle"},
             "embed": embed, "max_triangles": budget, "tiles": {}, "over_budget": [],
-            # Photo textures to credit with the product (CC BY, ADR 0088)
-            "texture_credits": inst.texture_credits(textures),
+            # Photo textures to credit with the product (CC BY, ADR 0088). A shared library
+            # is whole; a bundled one is written, and credited, after the tiles
+            "texture_credits": inst.texture_credits(textures) if shared else [],
         }  # fmt: skip
 
         def placements_of(inside: list[dict[str, Any]]) -> list[inst.Placement]:
@@ -2358,6 +2360,7 @@ class VegetationStage:
                     blossom_cards=inst.blossom_cards(TREE_MODELS),  # near models (level 2)
                     fruits=FRUIT_PROFILES,  # near models (§5.4 amendment, 0.118.0)
                     flowers=FLOWER_PROFILES,  # near models (§5.4 amendment, hub #47)
+                    used=used,
                 )  # fmt: skip
                 uris.append(uri)
                 boxes.append(box)
@@ -2419,7 +2422,7 @@ class VegetationStage:
                 box, size = inst.instanced_glb(
                     ws.path / uri, placements + shrubs, rows, lib,
                     library_uri=f"{depth_up}{lib_dir_uri}", embed=embed, texture_set=textures,
-                    seasonal=seasonal, roughness=material.roughness,
+                    seasonal=seasonal, roughness=material.roughness, used=used,
                 )  # fmt: skip
                 uris.append(uri)
                 boxes.append(box)
@@ -2450,6 +2453,10 @@ class VegetationStage:
             if mid_range and kids:
                 kids.append(mid_content(cell))
             out[cell] = kids
+        if not shared:
+            qa["library"]["sha256"], qa["texture_credits"] = inst.write_used_library(
+                lib, ws.path / lib_dir_uri, version, textures, used
+            )
         tiles = qa["tiles"].values()
         qa["summary"] = {
             "detail_tiles": len(qa["tiles"]),

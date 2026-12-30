@@ -85,7 +85,8 @@ Each agent keeps its own section: what it is doing, what is parked, and what com
 - **Done:** wetland plants (#356, 0.269.0, tree library 1.45.0), approved by the owner on hub #65, 29 December.
 - **Library fetch (V3f b, PR #373):** `pixi run fetch-library` downloads and checks the library release pinned in `flora.lock.json` (3DGeo-Flora v1.45.0; 624 files, 46 s here). A Kaiapoi sample with the season slider, built from it and from named folders, has identical tiles, models and textures.
 - **Done:** two forest-floor ferns and the forest plant lists (#382, 0.278.0, tree library 1.46.0), approved by the owner on hub #65, 30 December.
-- **Under way:** products that hold only the plant models they use (V3f d). Shrubs join the scrub lists after #310.
+- **Done:** products hold only the plant models they use (V3f d, #389, 0.281.0). The Kaiapoi seasons sample went from 409.1 MB to 12.5 MB, with byte-identical tiles.
+- **Next:** checking the low plants in the pictures of each full-detail site. Shrubs join the scrub lists after #310.
 
 ### Documentation (`docs`)
 - **Leads:** V9.

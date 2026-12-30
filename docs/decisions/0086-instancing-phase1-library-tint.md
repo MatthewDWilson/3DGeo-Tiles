@@ -18,7 +18,7 @@ The spike also covered only two L3 cells, and had no limit on triangles per tile
    - `library.json` records the id, the version, each model's licence and source, and every file's sha256. The library's digest is the sha256 of `library.json`.
    - **A version is written once.** Writing the same version with different content raises `LibraryMismatchError`, so any change to a model or texture must bump the version.
 2. **Two modes** (`vegetation.instancing.library.mode`):
-   - **`bundle` (default):** the library is copied into the product at `layers/vegetation/assets/trees/<version>/`. The product is self-contained.
+   - **`bundle` (default):** the library is copied into the product at `layers/vegetation/assets/trees/<version>/`. The product is self-contained. (Amended by ADR 0149 section 4, 31 December 2026: only the files its tiles use.)
    - **`shared`:**
      - The library is written once to `$THREEDGEO_DATA_DIR/libraries/trees/<version>/`.
      - Publish copies it to `<output>/libraries/trees/<version>/`, beside the products. It is copied once and checked by digest.
