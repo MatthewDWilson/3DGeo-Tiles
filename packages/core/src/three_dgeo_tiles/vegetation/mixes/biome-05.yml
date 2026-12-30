@@ -9,16 +9,16 @@ rows:
   - land: forest
     realm: Palearctic
     trees: {Picea: 0.40, Abies: 0.20, Pinus: 0.20, Larix: 0.05, Fagus: 0.10, Sorbus: 0.05}
-    low: {crown_fern: 0.50, bracken: 0.50}
+    low: {bilberry: 0.50, crown_fern: 0.25, woodland_sedge: 0.15, bracken: 0.10}
     evidence: estimate
   - land: forest
     realm: Nearctic
     trees: {Pseudotsuga: 0.30, Pinus: 0.25, Tsuga: 0.15, Abies: 0.10, Thuja: 0.05, Picea: 0.05, Acer: 0.05, Alnus: 0.05}
-    low: {crown_fern: 0.70, bracken: 0.30}
+    low: {sword_fern: 0.45, bramble: 0.20, crown_fern: 0.20, bracken: 0.15}
     evidence: estimate
   - land: forest
     trees: &r3 {Pinus: 0.45, Picea: 0.15, Abies: 0.10, Juniperus: 0.10, Betula: 0.10, Quercus: 0.10}
-    low: {crown_fern: 0.50, bracken: 0.50}
+    low: {bilberry: 0.40, crown_fern: 0.35, bracken: 0.25}
     evidence: estimate
   - land: [scrub, grassland]
     trees: *r3

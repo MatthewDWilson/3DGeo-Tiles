@@ -17,6 +17,7 @@ rows:
   - land: wetland
     realm: Nearctic
     trees: *r1
+    low: {cottongrass: 0.60, woodland_sedge: 0.40}
     evidence: estimate
   - land: [forest, scrub, grassland]
     realm: Palearctic
@@ -25,6 +26,7 @@ rows:
   - land: wetland
     realm: Palearctic
     trees: *r2
+    low: {cottongrass: 0.60, woodland_sedge: 0.40}
     evidence: estimate
   - land: forest
     realm: Australasia
@@ -47,4 +49,5 @@ rows:
     evidence: estimate
   - land: wetland
     trees: *r3
+    low: {cottongrass: 0.60, woodland_sedge: 0.40}
     evidence: estimate

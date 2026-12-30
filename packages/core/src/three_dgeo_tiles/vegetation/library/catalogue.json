@@ -13166,6 +13166,331 @@
    "height_m": 1.1,
    "version": "1.0.1"
   },
+  "bilberry": {
+   "genus": "Vaccinium",
+   "species": [
+    "Vaccinium myrtillus"
+   ],
+   "family": "Ericaceae",
+   "form": "grass_star",
+   "size": "shrub",
+   "regions": [
+    "Europe",
+    "Asia",
+    "North America"
+   ],
+   "season": [
+    "leaf_on"
+   ],
+   "source": "generator",
+   "recipe": "three_dgeo_tiles.vegetation.floor_models.floor_plant('bilberry')",
+   "licence": "CC-BY-4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+   "credit": "3DGeo-Flora contributors",
+   "textures": [
+    "leaf_bilberry.png"
+   ],
+   "references": [
+    "docs/decisions/0151-plants-from-land-cover.md",
+    "https://en.wikipedia.org/wiki/Vaccinium_myrtillus"
+   ],
+   "added_in": "1.48.0",
+   "status": "own",
+   "seed": 950,
+   "height_m": 0.36,
+   "version": "1.0.0"
+  },
+  "bramble": {
+   "genus": "Rubus",
+   "species": [
+    "Rubus ursinus",
+    "Rubus armeniacus"
+   ],
+   "family": "Rosaceae",
+   "form": "grass_star",
+   "size": "shrub",
+   "regions": [
+    "Europe",
+    "Asia",
+    "North America"
+   ],
+   "season": [
+    "leaf_on"
+   ],
+   "source": "generator",
+   "recipe": "three_dgeo_tiles.vegetation.floor_models.floor_plant('bramble')",
+   "licence": "CC-BY-4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+   "credit": "3DGeo-Flora contributors",
+   "textures": [
+    "leaf_bramble.png"
+   ],
+   "references": [
+    "docs/decisions/0151-plants-from-land-cover.md",
+    "https://en.wikipedia.org/wiki/Rubus_ursinus",
+    "https://en.wikipedia.org/wiki/Rubus_armeniacus"
+   ],
+   "added_in": "1.48.0",
+   "status": "own",
+   "seed": 951,
+   "height_m": 0.8,
+   "version": "1.0.0"
+  },
+  "cottongrass": {
+   "genus": "Eriophorum",
+   "species": [
+    "Eriophorum vaginatum",
+    "Eriophorum angustifolium"
+   ],
+   "family": "Cyperaceae",
+   "form": "grass_star",
+   "size": "shrub",
+   "regions": [
+    "Europe",
+    "Asia",
+    "North America"
+   ],
+   "season": [
+    "leaf_on"
+   ],
+   "source": "generator",
+   "recipe": "three_dgeo_tiles.vegetation.floor_models.floor_plant('cottongrass')",
+   "licence": "CC-BY-4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+   "credit": "3DGeo-Flora contributors",
+   "textures": [
+    "heads_cottongrass.png",
+    "leaf_cottongrass.png"
+   ],
+   "references": [
+    "docs/decisions/0151-plants-from-land-cover.md",
+    "https://en.wikipedia.org/wiki/Eriophorum_vaginatum",
+    "https://en.wikipedia.org/wiki/Eriophorum_angustifolium"
+   ],
+   "added_in": "1.48.0",
+   "status": "own",
+   "seed": 952,
+   "height_m": 0.42,
+   "version": "1.0.0"
+  },
+  "prayer_plant": {
+   "genus": "Goeppertia",
+   "species": [
+    "Goeppertia warszewiczii"
+   ],
+   "family": "Marantaceae",
+   "form": "grass_star",
+   "size": "shrub",
+   "regions": [
+    "South America",
+    "North America",
+    "Africa",
+    "Asia"
+   ],
+   "season": [
+    "leaf_on"
+   ],
+   "source": "generator",
+   "recipe": "three_dgeo_tiles.vegetation.floor_models.floor_plant('prayer_plant')",
+   "licence": "CC-BY-4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+   "credit": "3DGeo-Flora contributors",
+   "textures": [
+    "leaf_prayer_plant.png"
+   ],
+   "references": [
+    "docs/decisions/0151-plants-from-land-cover.md",
+    "https://en.wikipedia.org/wiki/Goeppertia_warszewiczii",
+    "https://en.wikipedia.org/wiki/Goeppertia"
+   ],
+   "added_in": "1.48.0",
+   "status": "own",
+   "seed": 953,
+   "height_m": 0.85,
+   "version": "1.0.0"
+  },
+  "sword_fern": {
+   "genus": "Polystichum",
+   "species": [
+    "Polystichum munitum",
+    "Polystichum acrostichoides"
+   ],
+   "family": "Dryopteridaceae",
+   "form": "grass_star",
+   "size": "shrub",
+   "regions": [
+    "North America",
+    "Asia",
+    "Europe"
+   ],
+   "season": [
+    "leaf_on"
+   ],
+   "source": "generator",
+   "recipe": "three_dgeo_tiles.vegetation.floor_models.floor_plant('sword_fern')",
+   "licence": "CC-BY-4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+   "credit": "3DGeo-Flora contributors",
+   "textures": [
+    "leaf_sword_fern.png"
+   ],
+   "references": [
+    "docs/decisions/0151-plants-from-land-cover.md",
+    "https://en.wikipedia.org/wiki/Polystichum_munitum",
+    "https://en.wikipedia.org/wiki/Polystichum_acrostichoides"
+   ],
+   "added_in": "1.48.0",
+   "status": "own",
+   "seed": 954,
+   "height_m": 0.75,
+   "version": "1.0.0"
+  },
+  "understorey_palm": {
+   "genus": "Geonoma",
+   "species": [
+    "Geonoma",
+    "Chamaedorea elegans"
+   ],
+   "family": "Arecaceae",
+   "form": "grass_star",
+   "size": "shrub",
+   "regions": [
+    "South America",
+    "North America",
+    "Asia"
+   ],
+   "season": [
+    "leaf_on"
+   ],
+   "source": "generator",
+   "recipe": "three_dgeo_tiles.vegetation.floor_models.floor_plant('understorey_palm')",
+   "licence": "CC-BY-4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+   "credit": "3DGeo-Flora contributors",
+   "textures": [
+    "leaf_understorey_palm.png"
+   ],
+   "references": [
+    "docs/decisions/0151-plants-from-land-cover.md",
+    "https://plants.ces.ncsu.edu/plants/chamaedorea-elegans/",
+    "https://en.wikipedia.org/wiki/Geonoma",
+    "https://en.wikipedia.org/wiki/Chamaedorea_elegans"
+   ],
+   "added_in": "1.48.0",
+   "status": "own",
+   "seed": 955,
+   "height_m": 1.1,
+   "version": "1.0.0"
+  },
+  "vegetable_fern": {
+   "genus": "Diplazium",
+   "species": [
+    "Diplazium esculentum"
+   ],
+   "family": "Athyriaceae",
+   "form": "grass_star",
+   "size": "shrub",
+   "regions": [
+    "Asia",
+    "Oceania",
+    "South America"
+   ],
+   "season": [
+    "leaf_on"
+   ],
+   "source": "generator",
+   "recipe": "three_dgeo_tiles.vegetation.floor_models.floor_plant('vegetable_fern')",
+   "licence": "CC-BY-4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+   "credit": "3DGeo-Flora contributors",
+   "textures": [
+    "leaf_vegetable_fern.png"
+   ],
+   "references": [
+    "docs/decisions/0151-plants-from-land-cover.md",
+    "https://en.wikipedia.org/wiki/Diplazium_esculentum"
+   ],
+   "added_in": "1.48.0",
+   "status": "own",
+   "seed": 956,
+   "height_m": 0.92,
+   "version": "1.0.0"
+  },
+  "wild_coffee": {
+   "genus": "Psychotria",
+   "species": [
+    "Psychotria nervosa",
+    "Palicourea elata"
+   ],
+   "family": "Rubiaceae",
+   "form": "grass_star",
+   "size": "shrub",
+   "regions": [
+    "South America",
+    "North America",
+    "Africa",
+    "Asia",
+    "Oceania"
+   ],
+   "season": [
+    "leaf_on"
+   ],
+   "source": "generator",
+   "recipe": "three_dgeo_tiles.vegetation.floor_models.floor_plant('wild_coffee')",
+   "licence": "CC-BY-4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+   "credit": "3DGeo-Flora contributors",
+   "textures": [
+    "leaf_wild_coffee.png"
+   ],
+   "references": [
+    "docs/decisions/0151-plants-from-land-cover.md",
+    "https://levypreserve.org/plant-listings/psychotria-nervosa/",
+    "https://gardeningsolutions.ifas.ufl.edu/plants/trees-and-shrubs/shrubs/wild-coffee/",
+    "https://en.wikipedia.org/wiki/Palicourea_elata"
+   ],
+   "added_in": "1.48.0",
+   "status": "own",
+   "seed": 957,
+   "height_m": 1.2,
+   "version": "1.0.0"
+  },
+  "woodland_sedge": {
+   "genus": "Carex",
+   "species": [
+    "Carex sylvatica",
+    "Carex pensylvanica"
+   ],
+   "family": "Cyperaceae",
+   "form": "grass_star",
+   "size": "shrub",
+   "regions": [
+    "Europe",
+    "Asia",
+    "North America"
+   ],
+   "season": [
+    "leaf_on"
+   ],
+   "source": "generator",
+   "recipe": "three_dgeo_tiles.vegetation.floor_models.floor_plant('woodland_sedge')",
+   "licence": "CC-BY-4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+   "credit": "3DGeo-Flora contributors",
+   "textures": [
+    "leaf_woodland_sedge.png"
+   ],
+   "references": [
+    "docs/decisions/0151-plants-from-land-cover.md",
+    "https://en.wikipedia.org/wiki/Carex_sylvatica",
+    "https://en.wikipedia.org/wiki/Carex_pensylvanica"
+   ],
+   "added_in": "1.48.0",
+   "status": "own",
+   "seed": 958,
+   "height_m": 0.28,
+   "version": "1.0.0"
+  },
   "alang_alang": {
    "genus": "Imperata",
    "species": [

@@ -8,6 +8,7 @@ status: reviewed
 rows:
   - land: forest
     trees: &r1 {Picea: 0.45, Pinus: 0.20, Larix: 0.10, Abies: 0.05, Betula: 0.15, Populus: 0.05}
+    low: {bilberry: 0.60, woodland_sedge: 0.30, crown_fern: 0.10}
     evidence: estimate
   - land: [scrub, grassland]
     trees: *r1

@@ -22,11 +22,14 @@ many can stand under trees.
 - *V. myrtillus*: 10-51 cm, leaves 1-3 cm, green stems. *R. ursinus*: 0.6-1.5 m tall and over
   1.8 m wide, usually 3 leaflets; *R. armeniacus*: leaves 7-20 cm.
 - *P. munitum*: fronds 50-180 cm in a tight clump, leaflets to 15 cm.
-- *P. nervosa*: to 1.5 m, leaves in pairs, 6-15 x 2-5 cm. *G. warszewiczii*: 0.5-1 m.
+- *P. nervosa*: to 1.5 m (or 4-10 feet), evergreen leaves in pairs, to 15 cm long.
+- *C. elegans*: 2 feet to 7 feet 6 inches tall, 11-20 narrow leaflets to a leaf.
 - *D. esculentum*: fronds to 1.5 m, leaflets about 8 x 2 cm.
 
 **Judgements:** the size drawn within each range, the numbers of leaves, all colours, and,
-where no source gave a figure, the leaf size of the prayer plant and of the palm. Left out:
+where no source gave a figure, the whole size of the prayer plant, the width of the wild
+coffee's leaves, and the palm's leaves, drawn longer than *C. elegans*'s (8 inches), as larger
+understorey palms have. Left out:
 flowers and fruit (except the cottongrass's heads), autumn colour, and the bare winter stems
 of bilberry and bramble.
 """
