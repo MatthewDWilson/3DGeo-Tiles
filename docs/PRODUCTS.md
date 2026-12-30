@@ -364,6 +364,7 @@ An empty `{}` means that there is nothing to record.
 | `features` | Counts by type, source of heights, level of detail, and fallbacks |
 | `integrity` | Whether the tiles and the feature table match |
 | `attribution`, `sources`, `modelled_sources` | Credits, sources, and which sources are modelled |
+| `expected_ground_error` | For ground from GEDTM30: its error against LiDAR at other sites, by land class, as the lowest and highest site (median and RMSE, in metres). It is not a measurement of this product. Empty for other ground sources |
 | `validator` | Results of the 3D Tiles validator. Null if it was not run |
 | `output`, `runtime`, `stage_qa` | Sizes, times, and each stage's figures |
 | `source_bytes`, `missing_source_roles`, `empty_layers` | Size of the source data, kinds of source that the build didn't have, and layers with nothing in them |
