@@ -5,6 +5,9 @@ All notable changes to 3DGeo-Tiles are recorded here. The format loosely follows
 ## [0.274.2] — 2026-12-30
 - **CI: the viewer job may take 45 minutes, not 30** (ADR 0056). In ten recent runs its test step took 11 to 22 minutes. On #372 a slow runner spent 16 minutes downloading system packages, and the job was cancelled at 30 minutes with 7 of 25 tests done, all passed. The tests themselves are unchanged.
 
+## [0.274.1] — 2026-12-30
+- **Docs: ADR 0153, the global ground without LiDAR and height datums** (v1.0 plan V3b, V3c). GEDTM30 v1.2 becomes the default ground where there is no LiDAR or national model, with three checks on its wrong scale tag; the corrected Copernicus model stays selectable; no mixed rule under forest (owner); the NAD83 step (done in 0.274.0); expected errors by land class in the QA report.
+
 ## [0.274.0] — 2026-12-30
 - **North American products sit at their true place on the globe** (ADR 0153 §4; #347; the owner approved the fix on 29 December 2026). GEOID18 and CGG2013n83 give heights above the NAD83 ellipsoid, which PROJ treats as the same as WGS 84. NAD83's ellipsoid is not centred on the Earth, so products were about 1 m too high: 1.13 m at Burlington, 0.92 m at Tucson, 0.40 m in Oregon, 1.11 m at Ottawa. The anchor now takes off PROJ's NAD83(2011) to ITRF2014 step at epoch 2010.0, which moves each product's root transform; nothing inside a tile changes (below 0.2 mm across a kilometre). The manifest's `anchor` gains `ellipsoid_step_m` where the step applies. Other regions have no step and don't change.
 - The step and the EGM2008-to-region height offset move from `scripts/evaluate/score_terrain.py` into `crs.py` (`ellipsoid_step`, `height_offset`, `EGM2008_GRID`), for the GEDTM30 ground (V3) to use; the script imports them.
