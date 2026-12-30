@@ -1,6 +1,6 @@
-# ADR 0154: building parts stay unread until after v1.0
+# ADR 0154: building parts, parked for a later decision
 
-- **Status:** proposed (v1.0 plan, item V2 (b); moving it out of v1.0 changes the approved plan, so it waits for the owner's yes)
+- **Status:** parked (owner, hub #65, 30 December 2026: "Park for now and we will revisit - add to the issues list for a decision. It might be good to test for other sites, but not right now. Just as long as adding them after doesn't cause any issues."). Not accepted: this records the spike and the open question.
 - **Date:** 30 December 2026
 - **Workstream:** procedural (`procgen`); the features stage and the source adapters are the Phase 2 agent's, who reviews
 - **Related:** ADR 0152 (route flags, V2 (a)), plan §5.5 (feature IDs), `docs/METHODS.md` ("Building parts unused")
@@ -42,13 +42,19 @@ The v1.0 plan asked for a spike and then a decision (item V2 (b)).
 
 ## Decision
 
-Building parts are not read for v1.0. `has_parts` stays in `buildings.parquet` as it is now. The work moves to v1.x, for the first site that is a city centre with neither LiDAR nor an official model, or sooner if the buildings left as one block after #360 turn out to matter.
+Parked. Building parts are not read now, and `has_parts` stays in `buildings.parquet` as it is. The question comes back for a decision later; it is in the open-decisions register. The owner may want the counts repeated at other sites first.
+
+**The condition for adding them later:** it must not cause any issue for products that exist then. So the parts of a building are extra geometry inside the same building feature:
+
+- the building keeps its feature ID, its one row in the feature table and its fields (plan §5.5); no new ID form and no new feature type;
+- a product built without parts stays valid and reads the same way;
+- reading parts is a new, optional source entry, so a lock without it builds as it does now.
 
 ## What reading them will need (for the later work)
 
 - A `building_part` source entry beside `overture.buildings` in `config/sources/defaults.yml`, in the lock, and in the features stage.
 - A rule for which shape wins: parts only where the building has no official model and no LiDAR roof, and only when the parts cover most of the outline.
-- Feature IDs (plan §5.5): the parts of one building must keep the building's ID, or the contract gains a new ID form, which needs the owner's approval.
+- Feature IDs (plan §5.5): the parts of one building keep the building's ID (the condition above).
 - A count in QA of buildings drawn from parts, and a before-and-after build of a centre without LiDAR.
 
 ## Consequences
