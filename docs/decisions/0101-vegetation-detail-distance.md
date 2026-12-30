@@ -136,7 +136,9 @@ another. The cholla was one cylinder about 5 m wide.
   trunk and arms with thick joints, 364 triangles; drawn by the M12 agent). The limit stays 700.
 - **Light:** the crowns' normals are lifted towards the sky (`MID_NORMAL_LIFT`), which is too
   much for upright columns. A module may give a smaller lift in `MID_LIFTS`: none for the
-  cholla, half for the organ pipe cactus. Measured through the viewer at 150 m, sunlit side.
+  cholla, half for the organ pipe cactus. Brightness against the full model, measured through
+  the viewer at 150 m on the sunlit side: cholla +28% with the crowns' lift, now -9%; organ
+  pipe cactus +7%, now -4%; yucca -5% (it keeps the crowns' lift). The limit is about 16%.
 - **Everything else is unchanged:** the twins of the other generated models are byte for byte
   the same (`test_mid_twins.py`).
 - **`MID_VERSION` is 7**, so every site with twins builds its vegetation layer once more. No
