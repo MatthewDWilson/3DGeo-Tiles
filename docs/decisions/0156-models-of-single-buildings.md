@@ -8,7 +8,9 @@
   - section 7.2, which assumes no freedom of panorama.
 
 ## Context
-The buildings stage extrudes or reconstructs a shape inside a footprint. That fails for a tower whose pod overhangs its shaft. In our Auckland build the Sky Tower is a ragged block 196 m high, with an RMSE of 96.4 m against the LiDAR: the worst of the 1,740 named buildings there. The real tower is 328 m high by its published height.
+The buildings stage extrudes or reconstructs a shape straight up from a footprint. That can't draw a tower whose pod overhangs its shaft. The Sky Tower's published height is 328 m:
+- **In our last Auckland build** (15 December 2026, version 0.1.6) it was a plain block 196 m high.
+- **With the current code** (0.281.2, roofer 1.1.0-beta.2; this batch run by itself on 31 December 2026) it is a stepped tower. Its top is 288 m above the anchor, and it keeps the pod's full width of 40 m down to the ground, where the real shaft is 12 m wide.
 
 The survey of existing models (`docs/reference/3d-buildings-landmarks.md`) found two models of it, both under proprietary terms.
 
@@ -53,12 +55,17 @@ The 2024 Auckland LiDAR (CC BY 4.0) covers the whole tower, up to its top at 355
 - **What was counted:** points within 21 m of the axis, or 10.5 m below a height of 45 m, where the roofs of neighbouring buildings come close. Points under 15 m were left out for the same reason, so the foot is not checked.
 - **Not an independent check:** the model was measured from these same points. The table shows that the simple shapes fit, not that the LiDAR is right.
 - **Where it is worst:** the plant on the pod's roof and most antennas, which the model leaves out.
-- **Neighbours under the pod:** three small structures beneath the overhang are drawn 191 to 192 m high in our Auckland build, because the LiDAR points above them hit the pod. The picture below hides them along with the tower's block. A build that uses the model has to correct them too, not only replace the tower.
+- **Against the current code:** on the same points, the reconstructed shape has a median distance of 0.25 m, 90% within 2.08 m, and an RMSE of 1.27 m, four times the model's. This flatters the reconstruction: the measure doesn't count walls that stand where there is nothing.
+- **Neighbours under the pod:** three small structures beneath the overhang were 191 to 192 m high in the December build, because the LiDAR points above them hit the pod. With the current code, two of them still have parts above 100 m (25 of 90 m², and 143 of 593 m² of roof), and the third gets no detailed shape. A build that uses the model has to correct them too, not only replace the tower.
 - **From photographs:** the bands of glass and cladding on the pod. LiDAR from above sees few of them, so the table says little about them. The record gives our estimate of the error.
 
-![Our Auckland build (left) and the same view with the model (right): from the harbour, level with the pod, and from the south](../evidence/building-models/sky-tower.jpg)
+![Our December build of Auckland (left) and the same view with the model (right): from the harbour, level with the pod, and from the south](../evidence/building-models/sky-tower.jpg)
 
-*Pictures made with `scripts/evaluate/building_model_shots.py`, in the viewer. Left: today's build. Right: the model in place of the block, with the three small neighbours hidden.*
+*Pictures made with `scripts/evaluate/building_model_shots.py`, in the viewer. Left: the December build, made before the fixes to roofs and tall blocks (#350, #360, #372). Right: the model in place of the block, with the three small neighbours hidden.*
+
+![The shape that the current code makes (top) and the model (bottom), from the north-west, level with the pod, and from the south](../evidence/building-models/sky-tower-current-code.jpg)
+
+*Drawn with a simple script, not in the viewer: a new Auckland build has not been made.*
 
 ## Alternatives considered
 - **A third-party model:** the two that we found are under proprietary terms.
