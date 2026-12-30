@@ -118,7 +118,7 @@ def test_an_auto_build_fingerprints_the_library_and_the_boundary_set() -> None:
     from three_dgeo_tiles.buildings.stage import BuildingsStage
 
     def extra(**pack: str) -> Any:
-        ctx = SimpleNamespace(style=_auto_style(**pack))
+        ctx = SimpleNamespace(style=_auto_style(**pack), config={"buildings": {}})
         return BuildingsStage().extra_fingerprint(ctx)  # type: ignore[arg-type]
 
     got = extra()
