@@ -16,7 +16,7 @@ from three_dgeo_tiles.buildings import stage, surface_check
 from three_dgeo_tiles.buildings.cityjson import Feature
 
 X, Y = 1_570_000.0, 5_180_000.0
-CFG = {"over_m": 5.0, "margin_m": 1.0, "max_point_share": 0.25}
+CFG = {"over_m": 5.0, "margin_m": 1.0, "max_point_share": 0.5}
 
 
 def _box(k: int) -> Any:

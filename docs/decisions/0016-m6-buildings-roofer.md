@@ -185,7 +185,7 @@ The owner approved the upgrade, a rule against cranes and tighter tests on 30 De
 
 **The surface check** (`buildings/surface_check.py`, config `buildings.surface_check`) keeps cranes off roofs. LiDAR points on a crane carry the building class, and roofer turns them into a thin tower of up to 50 m. This is not new: 1.0.0 does it on 23 buildings at Zurich.
 1. A model more than `over_m` (5 m) above the highest surface model cell in or within 1 m of its footprint is looked at again.
-2. If at most `max_point_share` (a quarter) of its building points stand more than `margin_m` (1 m) above that cell, those points are left out and roofer runs again on that building.
+2. If at most `max_point_share` (half) of its building points stand more than `margin_m` (1 m) above that cell, those points are left out and roofer runs again on that building.
 3. If a larger share does, the building is newer than the surface model, and its model is kept.
 4. If the model is still that high, or no point is, it is rejected and the fallback chain goes on. roofer's block is used only if it is not that high itself.
 
@@ -201,7 +201,7 @@ The surface model only says where to look; every height still comes from the LiD
 
 The new model is better than the first at 27 of the 30, and better than the block at 28.
 
-- **The limit of a quarter:** the crane buildings have 0.1 to 12% of their points that high; the three buildings that really are taller than the surface model have 79 to 100%.
+- **The limit of half:** the crane buildings have 0.1 to 12% of their points that high, and one building site 34%. The three buildings that really are taller than the surface model have 79 to 100%.
 - **The block is not always safe:** at two building sites roofer's block was itself 54 m and 48 m tall.
 
 **Limits:**

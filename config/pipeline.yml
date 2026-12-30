@@ -62,7 +62,7 @@ buildings:          # plan §6.5, §6.6; roofer pinned in ADR 0016
   # highest surface model (DSM) cell of its footprint. If at most max_point_share of its
   # LiDAR building points are more than margin_m above that cell, roofer runs again without
   # them; with a larger share the building is newer than the DSM and is kept. null: off.
-  surface_check: {over_m: 5.0, margin_m: 1.0, max_point_share: 0.25}
+  surface_check: {over_m: 5.0, margin_m: 1.0, max_point_share: 0.5}
   # Footprints the LiDAR does not confirm (ADR 0016 item 14, ADR 0042, #54):
   # - no building (LOD1 from the DSM, under max_height_m tall): `mode`;
   # - a roofer roof the DSM disagrees with by more than dsm_conflict_m (median: tree

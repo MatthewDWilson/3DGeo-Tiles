@@ -6,9 +6,9 @@ them into a tower up to 50 m tall. The surface model (DSM) is the check: a model
 stands more than ``over_m`` above the highest DSM cell of its footprint is looked at
 again.
 
-- A small part of its points is that high (a crane): those points are left out and
+- Up to half of its points are that high (a crane): those points are left out and
   roofer runs again on the rest, so the roof still comes from the LiDAR alone.
-- Many of its points are that high (built after the DSM): the model is kept.
+- Most of its points are that high (built after the DSM): the model is kept.
 - None is, or the second model is still that high: the model is rejected.
 
 A DSM made from the same points can hold the crane too; then nothing is found.
