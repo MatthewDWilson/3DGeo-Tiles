@@ -2,6 +2,9 @@
 
 All notable changes to 3DGeo-Tiles are recorded here. The format loosely follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions follow [Semantic Versioning](https://semver.org); see `VERSIONING.md` for the project's policy and why it starts at 0.1.0.
 
+## [Unreleased]
+- **Every setting and its default, on one page** (v1.0 plan, V1). `docs/reference/defaults.md` lists each of the 201 settings and sections in `config/pipeline.yml` with its default and the reason the file gives (its ADR or plan section), and a table of the optional features: what each one is, how it is turned on and why it is off. `scripts/defaults_table.py` writes the page, and a unit test fails when a setting is added or changed without it. No product changes.
+
 ## [0.278.0] — 2026-12-31
 
 ### Added
