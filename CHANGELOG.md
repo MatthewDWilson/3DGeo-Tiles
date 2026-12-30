@@ -2,9 +2,8 @@
 
 All notable changes to 3DGeo-Tiles are recorded here. The format loosely follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions follow [Semantic Versioning](https://semver.org); see `VERSIONING.md` for the project's policy and why it starts at 0.1.0.
 
-## [0.275.0] — 2026-12-30
+## [0.276.0] — 2026-12-30
 
-<<<<<<< HEAD
 ### Changed
 - **Newer roofer: 1.0.0 → 1.1.0-beta.2** (PR #372; study #363; the owner approved the upgrade and the pictures on 30 December 2026). It gives the same result on every run, and fewer buildings fall back to a plain block. Zurich built without the official models: 229 blocks → 62, roof error 1.54 → 1.43 m with the rule below. **Run `pixi run install-roofer` after updating.** The stable 1.1.0 replaces the pre-release when it is out.
 - **The repeat-build tests are exact again:** two builds of the fixture must be byte-identical, buildings and the feature table included.
@@ -12,14 +11,15 @@ All notable changes to 3DGeo-Tiles are recorded here. The format loosely follows
 
 ### Fixed
 - **Cranes no longer become towers on roofs.** A model that stands more than 5 m above the surface model is looked at again: if at most half of its LiDAR points are that high, roofer runs again without them (`buildings.surface_check`). `buildings_qa.json` lists the buildings the rule touched, and `reconstruction_params.points_left_out` counts the points. Cranes that the surface model shows as well, and thin blades beside a taller neighbour, remain (#375).
-=======
+
+## [0.275.0] — 2026-12-30
+
 ### Added
 - **`osm.trees`: OpenStreetMap trees that name their species (ADR 0151 step 2, part a; PR #379).** A new source role, `tree_points`, for trees that name their species or genus, and a new optional source `osm.trees`. It uses the `overpass` adapter, is ODbL with the OpenStreetMap credit, and is in no shipped profile.
   - **What it fetches:** one dated query for `natural=tree` nodes with a `species`, `genus`, `taxon` or `species:wikidata` tag. It keeps each node's id, version and position, and an allow-list of tags: the names, `leaf_type`, `leaf_cycle`, `height` and `diameter_crown`. No contributor details are kept. An area with no named trees is not an error.
   - **Unchanged:** the existing roads, areas and boundaries queries.
   - **Live check:** Zurich central has 235 named trees (213 with a species), Porirua 115 and Christchurch central 2, each answered in under 2 s.
   - **No product changes:** no stage reads the role yet. Part b matches the points to the LiDAR trees in the vegetation stage, behind `species_from_land`.
->>>>>>> origin/main
 
 ## [0.274.2] — 2026-12-30
 - **CI: the viewer job may take 45 minutes, not 30** (ADR 0056). In ten recent runs its test step took 11 to 22 minutes. On #372 a slow runner spent 16 minutes downloading system packages, and the job was cancelled at 30 minutes with 7 of 25 tests done, all passed. The tests themselves are unchanged.
