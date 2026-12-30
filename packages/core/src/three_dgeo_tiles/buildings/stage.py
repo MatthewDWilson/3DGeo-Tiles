@@ -2342,7 +2342,8 @@ class BuildingsStage:
     # under mode procedural, nor neighbours; 28: style_choices.pack_version (ADR 0149)
     # 29: a block's height must be reached by enough of the footprint (issue #335)
     # 30: 29 with a 2 m floor, so that a cache from that version is not used
-    algorithm_version = "30"
+    # 31: the area check no longer rejects a model for rounding (ADR 0016)
+    algorithm_version = "31"
     writes_tileset = True  # tiles.version enters the fingerprint (ADR 0087)
     # context (ADR 0072): each building's context label selects its style rule
     upstream: tuple[str, ...] = ("prepare", "features", "terrain", "context")
