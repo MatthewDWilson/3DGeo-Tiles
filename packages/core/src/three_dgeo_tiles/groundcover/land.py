@@ -36,6 +36,7 @@ LAND_VERSION = "1"
 #: classes.
 SITE_OUTPUT = "site"
 LAND_BAND = "land"
+BARE = "bare"
 #: Added by a later part of ADR 0151; until then the land route places nothing.
 MIXES_MODULE = "three_dgeo_tiles.vegetation.mixes"
 READER_MODULE = "three_dgeo_tiles.landcover.reader"
@@ -50,6 +51,14 @@ COVER: dict[str, float] = {
 }
 #: How a model is arranged, by its size in the library: (clump, spacing in metres).
 FORM: dict[str, tuple[str, float]] = {"tall": ("group", 2.5), "": ("drift", 0.8)}
+#: Bare land is planted only this near the mapped sea: the mixes' bare plants are dune
+#: plants, and the map's bare class is also riverbed, quarry and rock.
+SEA_REACH_M = 500.0
+#: Water classes and subtypes that are the sea.
+SEA_NAMES = frozenset({"bay", "ocean", "sea", "strait"})
+#: The share of a model's plants that take its flowering form, where the style sets none
+#: (an estimate; raupō's is the flora agent's).
+FLOWERING: dict[str, float] = {"raupo": 0.4}
 #: A map cell's polygon is grown by this before the cells of a class are joined, so that
 #: cells touching at a corner make one zone. Far below a cell's size.
 JOIN_M = 0.01
@@ -142,6 +151,13 @@ def read_zones(path: Path, wanted: set[str] | frozenset[str]) -> dict[str, BaseG
     return zones
 
 
+def is_sea(row: Mapping[str, Any]) -> bool:
+    """Whether a water feature is the sea: salt water, or classed as ocean or sea."""
+    return bool(row.get("is_salt")) or bool(
+        {str(row.get("class")), str(row.get("subtype"))} & SEA_NAMES
+    )
+
+
 def zones(
     path: Path,
     wanted: set[str] | frozenset[str],
@@ -149,10 +165,12 @@ def zones(
     water: BaseGeometry,
     blocked: BaseGeometry,
     water_edge_m: float,
+    sea: BaseGeometry | None = None,
 ) -> dict[str, BaseGeometry]:
     """For each wanted key, the ground its plants may stand on, inside the AOI. As with
     mapped land (ADR 0135), the water edge comes first: land beside water is not also
-    planted as its class."""
+    planted as its class. Bare land is planted only within ``SEA_REACH_M`` of ``sea``
+    (nowhere when there is none)."""
     out: dict[str, BaseGeometry] = {}
     edge: BaseGeometry = shapely.Polygon()
     if place.WATER_EDGE in wanted and not water.is_empty:
@@ -160,6 +178,10 @@ def zones(
         out[place.WATER_EDGE] = shapely.difference(edge, blocked)
     taken = shapely.union_all([blocked, edge])
     for land, ground in sorted(read_zones(path, wanted).items()):
+        if land == BARE:
+            if sea is None or sea.is_empty:
+                continue
+            ground = shapely.intersection(ground, sea.buffer(SEA_REACH_M))
         out[land] = shapely.difference(shapely.intersection(ground, aoi), taken)
     return out
 

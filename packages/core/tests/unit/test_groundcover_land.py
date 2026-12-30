@@ -228,3 +228,43 @@ def test_the_maps_digest_joins_the_fingerprint_only_on_the_land_route(
     # and without a site record (the landcover stage found no source) nothing is added either
     none = {"landcover": SimpleNamespace(dir=tmp_path, outputs={}, fp="x")}
     assert side(stage, ctx(on, {}), none) == {}  # type: ignore[arg-type]
+
+
+def test_bare_land_is_planted_only_near_the_sea(tmp_path: Path) -> None:
+    """The mixes' bare plants are dune plants; a riverbed or a quarry gets none."""
+    path = tmp_path / "landcover_map.tif"
+    write_map(path, [["bare"] * 200], cell=10.0)  # a strip 2 km long, 10 m wide
+    aoi = shapely.box(0, 0, 2000, 10)
+    none = shapely.Polygon()
+    assert "bare" not in land.zones(path, {"bare"}, aoi, none, none, 3.0)
+    assert "bare" not in land.zones(path, {"bare"}, aoi, none, none, 3.0, sea=none)
+    sea = shapely.box(-100, -50, 0, 50)  # west of the strip
+    got = land.zones(path, {"bare"}, aoi, none, none, 3.0, sea=sea)["bare"]
+    assert got.bounds[2] == pytest.approx(land.SEA_REACH_M, abs=1.0)
+    assert got.area == pytest.approx(land.SEA_REACH_M * 10, rel=0.01)
+
+
+def test_the_sea_is_salt_water_or_classed_as_sea() -> None:
+    assert land.is_sea({"class": "ocean", "subtype": "ocean", "is_salt": None})
+    assert land.is_sea({"class": "water", "subtype": "sea"})
+    assert land.is_sea({"class": "lagoon", "subtype": "lake", "is_salt": True})
+    assert not land.is_sea({"class": "river", "subtype": "river", "is_salt": False})
+    assert not land.is_sea({"class": "basin", "subtype": "reservoir"})
+
+
+def test_the_generator_digest_is_the_grass_files_own_without_other_tuft_modules() -> None:
+    """So a build of a library with grasses only keeps its ground cover fingerprint."""
+    import hashlib
+
+    from three_dgeo_tiles.groundcover import models
+    from three_dgeo_tiles.vegetation import grass_models
+    from three_dgeo_tiles.vegetation import instancing as inst
+
+    own = hashlib.sha256(Path(grass_models.__file__).read_bytes()).hexdigest()
+    if "wetland_models" in inst.FORM_MODULES:
+        assert models.generator_digest() != own
+    else:
+        assert models.generator_digest() == own
+    forms = models.tuft_forms()
+    assert set(forms) == set(models.tuft_entries())
+    assert all(f.height_m > 0 for f in forms.values())

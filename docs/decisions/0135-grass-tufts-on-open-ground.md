@@ -166,6 +166,9 @@ A mix's `low` list gives only the plants and their shares. Two things are set in
 | bare (dunes, sand) | 0.15 |
 
 - **Arrangement by the model's size:** a tall model stands in loose groups 2.5 m apart; any other in drifts 0.8 m apart. These are the values of the Kaiapoi evidence style.
+- **Bare land only near the sea:** the mixes' bare plants are dune plants (marram, pīngao, spinifex), and the map's bare class is also riverbed, quarry and rock. Bare cells are planted only within 500 m of mapped sea (salt water, or water classed as ocean, sea, bay or strait). A site with no mapped sea plants no bare land.
+- **Flowering forms:** the lists name base models. Where the style sets no `flowering_share`, raupō flowers at 0.4 (the flora agent's estimate); other models do not flower by this route.
+- **Wetland plants are tufts too:** the stage takes the library's grass and wetland modules as its models, where the library has them.
 - **A plant the stage has no model for** is left out and named in QA (`from_land.unknown_models`). Its share is not planted, but the others are scaled to the class's cover.
 
 ### Fingerprint and records

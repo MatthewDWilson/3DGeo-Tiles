@@ -39,7 +39,13 @@ from three_dgeo_tiles.crs import enu_to_gltf, nztm_to_enu, vertical_transformer
 from three_dgeo_tiles.features.stage import geo_metadata
 from three_dgeo_tiles.groundcover import land as land_mod
 from three_dgeo_tiles.groundcover import place
-from three_dgeo_tiles.groundcover.models import check_models, tuft_entries, variants_of
+from three_dgeo_tiles.groundcover.models import (
+    check_models,
+    generator_digest,
+    tuft_entries,
+    tuft_forms,
+    variants_of,
+)
 from three_dgeo_tiles.layout import apply_street_widths, street_surfaces, street_widths
 from three_dgeo_tiles.logging import get_logger
 from three_dgeo_tiles.pipeline.runner import BuildContext, StageResult, Workspace, style_of
@@ -56,8 +62,8 @@ from three_dgeo_tiles.tiles.tileset import (
     write_json,
 )
 from three_dgeo_tiles.transport.stage import terrain_meshes
-from three_dgeo_tiles.vegetation import grass_models, phenology
 from three_dgeo_tiles.vegetation import instancing as inst
+from three_dgeo_tiles.vegetation import phenology
 from three_dgeo_tiles.vegetation import season as season_mod
 
 log = get_logger(__name__)
@@ -143,7 +149,7 @@ class GroundcoverStage:
             "library": inst.LIBRARY_ID,
             "library_version": inst.LIBRARY_VERSION,
             # the generated tufts and their cards: a change to their code rebuilds
-            "generator": hashlib.sha256(Path(grass_models.__file__).read_bytes()).hexdigest(),
+            "generator": generator_digest(),
             "textures": (
                 hashlib.sha256((tdir / "textures.json").read_bytes()).hexdigest()
                 if tdir is not None
@@ -200,6 +206,13 @@ class GroundcoverStage:
                 n: str(m.get("size") or "") for n, m in entries.items() if "variant_of" not in m
             }
             cfg["by_land"], unknown = land_mod.by_land(lows, sizes_of)
+            # a model with a flowering form flowers by the default share, unless the
+            # style sets one
+            base = {e["model"] for es in cfg["by_land"].values() for e in es}
+            cfg["flowering_share"] = {
+                **{n: s for n, s in land_mod.FLOWERING.items() if n in base},
+                **cfg["flowering_share"],
+            }
             if not cfg["by_land"]:
                 log.warning("groundcover: no plant mix with low plants for this site")
                 return {"groundcover": 0}
@@ -220,8 +233,9 @@ class GroundcoverStage:
         blocked = self._blocked(feats, transport, streets, water, aoi, cfg["clear_m"])
         if site is not None:
             zones = land_mod.zones(
-                site.map_path, set(cfg["by_land"]), aoi, water, blocked, cfg["water_edge_m"]
-            )
+                site.map_path, set(cfg["by_land"]), aoi, water, blocked, cfg["water_edge_m"],
+                sea=self._sea(feats, aoi),
+            )  # fmt: skip
         else:
             zones = self._zones(feats, aoi, cfg, water, blocked)
         tall = {n for n, m in entries.items() if m.get("size") == "tall"}
@@ -279,7 +293,8 @@ class GroundcoverStage:
         tri_of = {n: m.triangles for n, m in made.items()}
         # The library holds each tuft with its leaf clump REF_HEIGHT_M tall: this brings
         # it back to its own size.
-        unit = {n: grass_models.FORMS[n].height_m / inst.REF_HEIGHT_M for n in used}
+        forms = tuft_forms()
+        unit = {n: forms[n].height_m / inst.REF_HEIGHT_M for n in used}
         heights = {n: round(float(m.bounds[1][1]) * unit[n], 2) for n, m in made.items()}
         tris = np.array([tri_of[n] for n in model.tolist()], dtype=np.int64)
 
@@ -517,6 +532,22 @@ class GroundcoverStage:
                 continue
             g = shapely.clip_by_rect(g, *halo.bounds)
             parts.append(g if g.geom_type.endswith("Polygon") else g.buffer(STREAM_HALF_M))
+        return shapely.union_all(parts) if parts else shapely.Polygon()
+
+    @staticmethod
+    def _sea(feats: StageResult, aoi: BaseGeometry) -> BaseGeometry:
+        """The mapped sea near the site: salt water areas, and those classed as ocean or
+        sea. Empty where none is mapped within reach."""
+        if "water" not in feats.outputs:
+            return shapely.Polygon()
+        halo = aoi.buffer(land_mod.SEA_REACH_M)
+        parts = [
+            w["geometry"]
+            for w in _rows(feats.dir / feats.outputs["water"]["file"])
+            if w["geometry"].geom_type.endswith("Polygon")
+            and land_mod.is_sea(w)
+            and w["geometry"].intersects(halo)
+        ]
         return shapely.union_all(parts) if parts else shapely.Polygon()
 
     @staticmethod
