@@ -31,7 +31,8 @@ only reviewed files are used unless drafts are allowed.
   empty ``low``, but for the open savanna and spinifex woodlands: neither fern is typical
   of a tropical or boreal forest floor, and a wrong plant is worse than none.
 - ``bare`` rows hold dune plants and no trees. They suit sand by the sea only, not
-  riverbeds or rock, which the map does not tell apart.
+  riverbeds or rock, which the map does not tell apart. Biome 13 is the exception: its
+  ``bare`` rows hold sparse desert plants, for the ground cover stage's desert rule.
 - Australasian rows of biomes 4 and 8 are written for New Zealand.
 
 **The lookup** (:meth:`MixTable.pick`): the ecoregion's file, then the country's, then
