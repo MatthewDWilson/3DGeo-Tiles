@@ -2,6 +2,10 @@
 
 All notable changes to 3DGeo-Tiles are recorded here. The format loosely follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions follow [Semantic Versioning](https://semver.org); see `VERSIONING.md` for the project's policy and why it starts at 0.1.0.
 
+## [0.276.0] — 2026-12-30
+- **GEDTM30 v1.2, the global ground model, as an optional source** (ADR 0153 §1, V3b). `opengeohub.gedtm30_v1_2` (role `dem`, `url_cog`, CC BY 4.0): a window of OpenGeoHub's 30 m global COG, heights EGM2008. It is in no profile yet; the default for sites without LiDAR follows in the next PR, with the terrain QA check. The file is tagged with a scale of 0.1 although its values are metres. So `url_cog` gains `params.expect`: before a download, acquire reads the remote file's data type, nodata and scale tag and stops if any differs from the recorded value. The extract keeps the raw values (tested).
+- **The NAD83 step for global-geoid heights** (ADR 0153 §4). PROJ treats NAD83 and WGS 84 as one ellipsoid, so an EGM2008 (or EGM96) height converted into a NAD83 region comes out too low by the NAD83 step. Prepare adds the step at the AOI's centre to such a source's valid cells, and records it as `ellipsoid_step_m` under the source's `converted` entry. Other sources and regions are unchanged.
+
 ## [0.274.2] — 2026-12-30
 - **CI: the viewer job may take 45 minutes, not 30** (ADR 0056). In ten recent runs its test step took 11 to 22 minutes. On #372 a slow runner spent 16 minutes downloading system packages, and the job was cancelled at 30 minutes with 7 of 25 tests done, all passed. The tests themselves are unchanged.
 
