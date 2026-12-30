@@ -13158,7 +13158,9 @@
    ],
    "references": [
     "docs/decisions/0151-plants-from-land-cover.md",
-    "https://www.nzpcn.org.nz/flora/species/pteridium-esculentum/"
+    "https://www.gbif.org/species/224053887",
+    "https://archive.org/details/illustratedflora01britrich",
+    "https://www.nzflora.info/factsheet/taxon/Pteridium-esculentum.html"
    ],
    "added_in": "1.46.0",
    "status": "own",

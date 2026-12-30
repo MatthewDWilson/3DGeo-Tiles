@@ -10,9 +10,131 @@
    "licence": "CC-BY-SA-4.0",
    "evidence": "https://en.wikipedia.org/wiki/Wikipedia:Copyrights",
    "alongside_only": true
+  },
+  "www.nzflora.info": {
+   "licence": "CC-BY-3.0-NZ",
+   "evidence": "https://www.nzflora.info/about.html",
+   "alongside_only": true
   }
  },
- "urls": {},
+ "urls": {
+  "https://archive.org/details/cactaceaedescri03brit": {
+   "licence": "public-domain",
+   "evidence": "published 1922 in the United States: out of copyright by age"
+  },
+  "https://archive.org/details/cactaceaedescrip02brit": {
+   "licence": "public-domain",
+   "evidence": "item record: \"NOT_IN_COPYRIGHT\""
+  },
+  "https://archive.org/details/floracapensisbe00hillgoog": {
+   "licence": "public-domain",
+   "evidence": "item record: \"NOT_IN_COPYRIGHT\""
+  },
+  "https://archive.org/details/floraofnewmexico00woot": {
+   "licence": "public-domain",
+   "evidence": "item record: \"NOT_IN_COPYRIGHT\""
+  },
+  "https://archive.org/details/floraofsoutheast00smal": {
+   "licence": "public-domain",
+   "evidence": "item record: \"NOT_IN_COPYRIGHT\""
+  },
+  "https://archive.org/details/floraoftropicala06oliv": {
+   "licence": "public-domain",
+   "evidence": "item record: \"NOT_IN_COPYRIGHT\""
+  },
+  "https://archive.org/details/floweringplantsf423kear": {
+   "licence": "public-domain",
+   "evidence": "item record: \"The contributing institution believes that this item is not in copyright.\""
+  },
+  "https://archive.org/details/illustratedflora01britrich": {
+   "licence": "public-domain",
+   "evidence": "item record: \"NOT_IN_COPYRIGHT\""
+  },
+  "https://archive.org/details/manualoffloweri00jeps": {
+   "licence": "public-domain",
+   "evidence": "published 1925 in the United States: out of copyright by age"
+  },
+  "https://archive.org/details/manualofgrasseso00hitcrich": {
+   "licence": "public-domain",
+   "evidence": "item record: \"NOT_IN_COPYRIGHT\""
+  },
+  "https://archive.org/details/mobot31753003354039": {
+   "licence": "public-domain",
+   "evidence": "volume 2, published 1861-62: out of copyright by age"
+  },
+  "https://archive.org/details/mobot39088011696853": {
+   "licence": "public-domain",
+   "evidence": "item record: \"Not in copyright. The BHL knows of no copyright restrictions on this item.\""
+  },
+  "https://archive.org/details/rangeplanthandbo00unitrich": {
+   "licence": "public-domain",
+   "evidence": "item record: \"NOT_IN_COPYRIGHT\""
+  },
+  "https://archive.org/details/sukkulenteeupho00berggoog": {
+   "licence": "public-domain",
+   "evidence": "item record: \"NOT_IN_COPYRIGHT\""
+  },
+  "https://doi.org/10.1371/journal.pone.0341425": {
+   "licence": "CC-BY-4.0",
+   "evidence": "licence field of https://api.crossref.org/works/10.1371/journal.pone.0341425"
+  },
+  "https://doi.org/10.3389/fphar.2022.909914": {
+   "licence": "CC-BY-4.0",
+   "evidence": "licence field of https://api.crossref.org/works/10.3389/fphar.2022.909914"
+  },
+  "https://doi.org/10.3390/plants14030318": {
+   "licence": "CC-BY-4.0",
+   "evidence": "licence field of https://api.crossref.org/works/10.3390/plants14030318"
+  },
+  "https://doi.org/10.3897/phytokeys.281.206956": {
+   "licence": "CC-BY-4.0",
+   "evidence": "licence field of https://api.crossref.org/works/10.3897/phytokeys.281.206956"
+  },
+  "https://doi.org/10.7717/peerj.20059": {
+   "licence": "CC-BY-4.0",
+   "evidence": "licence field of https://api.crossref.org/works/10.7717/peerj.20059"
+  },
+  "https://www.gbif.org/species/160342509": {
+   "licence": "CC0-1.0",
+   "evidence": "dataset licence: https://www.gbif.org/dataset/65962ba7-eec1-40e7-aed6-cef94e99ca39"
+  },
+  "https://www.gbif.org/species/220351404": {
+   "licence": "CC0-1.0",
+   "evidence": "dataset licence: https://www.gbif.org/dataset/4aedceb1-f224-4ad0-a840-4e167b57ae2d"
+  },
+  "https://www.gbif.org/species/224053792": {
+   "licence": "CC0-1.0",
+   "evidence": "dataset licence: https://www.gbif.org/dataset/e1713d00-13e5-4108-9b41-3cc2ca6bc898"
+  },
+  "https://www.gbif.org/species/224053887": {
+   "licence": "CC0-1.0",
+   "evidence": "dataset licence: https://www.gbif.org/dataset/10d69485-4d03-4315-a915-4f3a53473f67"
+  },
+  "https://www.gbif.org/species/224053937": {
+   "licence": "CC0-1.0",
+   "evidence": "dataset licence: https://www.gbif.org/dataset/e1713d00-13e5-4108-9b41-3cc2ca6bc898"
+  },
+  "https://www.gbif.org/species/224054058": {
+   "licence": "CC0-1.0",
+   "evidence": "dataset licence: https://www.gbif.org/dataset/beb012b6-5f01-4316-8619-a54bb58d92d6"
+  },
+  "https://www.gbif.org/species/224056392": {
+   "licence": "CC0-1.0",
+   "evidence": "dataset licence: https://www.gbif.org/dataset/2d138102-d4b6-4487-87d2-035d117ece8f"
+  },
+  "https://www.gbif.org/species/224056400": {
+   "licence": "CC0-1.0",
+   "evidence": "dataset licence: https://www.gbif.org/dataset/2d138102-d4b6-4487-87d2-035d117ece8f"
+  },
+  "https://www.gbif.org/species/316581163": {
+   "licence": "CC0-1.0",
+   "evidence": "dataset licence: https://www.gbif.org/dataset/3b8119dd-ee71-4bc8-a0eb-ac6975dd646c"
+  },
+  "https://www.gbif.org/species/316581164": {
+   "licence": "CC0-1.0",
+   "evidence": "dataset licence: https://www.gbif.org/dataset/3b8119dd-ee71-4bc8-a0eb-ac6975dd646c"
+  }
+ },
  "judgements": {},
  "unchecked": {
   "abies_medium": [
@@ -255,9 +377,6 @@
   "baobab_gregorii": [
    "https://florabase.dpaw.wa.gov.au/browse/profile/4867"
   ],
-  "barrel_cactus": [
-   "https://en.wikipedia.org/wiki/Ferocactus_wislizeni"
-  ],
   "bauhinia_medium": [
    "https://commons.wikimedia.org/wiki/Category:Bauhinia_forficata",
    "https://commons.wikimedia.org/wiki/Category:Bauhinia_variegata",
@@ -304,9 +423,6 @@
    "https://en.wikipedia.org/wiki/Brachychiton_acerifolius",
    "https://en.wikipedia.org/wiki/Brachychiton_populneus"
   ],
-  "bracken": [
-   "https://www.nzpcn.org.nz/flora/species/pteridium-esculentum/"
-  ],
   "brazil_nut_alive": [],
   "brazil_nut_dead": [],
   "brazil_nut_dying": [],
@@ -321,14 +437,6 @@
    "https://www.conifers.org/pi/Pinus_aristata.php",
    "https://www.conifers.org/pi/Pinus_longaeva.php",
    "https://www.nps.gov/grba/planyourvisit/identifying-bristlecone-pines.htm"
-  ],
-  "brittlebush": [
-   "https://en.wikipedia.org/wiki/Encelia_farinosa",
-   "https://nrcs.usda.gov/plantmaterials/azpmcpg14222.pdf"
-  ],
-  "brittlebush_low": [
-   "https://en.wikipedia.org/wiki/Encelia_farinosa",
-   "https://nrcs.usda.gov/plantmaterials/azpmcpg14222.pdf"
   ],
   "broussonetia_medium": [
    "https://data.rbge.org.uk/herb/E00849023",
@@ -358,17 +466,6 @@
    "https://data.rbge.org.uk/herb/E01021587",
    "https://plants.ces.ncsu.edu/plants/calocedrus-decurrens/",
    "https://www.conifers.org/cu/Calocedrus_decurrens.php"
-  ],
-  "calotropis": [
-   "https://doi.org/10.1371/journal.pone.0341425",
-   "https://en.wikipedia.org/wiki/Calotropis_procera"
-  ],
-  "calotropis_low": [
-   "https://doi.org/10.1371/journal.pone.0341425",
-   "https://en.wikipedia.org/wiki/Calotropis_procera"
-  ],
-  "candelabra_euphorbia": [
-   "https://en.wikipedia.org/wiki/Euphorbia_ingens"
   ],
   "canopy_filler_0": [],
   "canopy_filler_1": [],
@@ -680,9 +777,6 @@
    "https://en.wikipedia.org/wiki/Cupressus_macrocarpa",
    "https://en.wikipedia.org/wiki/Cupressus_torulosa"
   ],
-  "cushion_euphorbia": [
-   "https://en.wikipedia.org/wiki/Euphorbia_resinifera"
-  ],
   "cyrtophyllum_fragrans": [
    "https://commons.wikimedia.org/wiki/File:Fagraea_fragrans_A.jpg",
    "https://commons.wikimedia.org/wiki/File:Fagraea_fragrans_at_Kepong_Botanical_Garden_20230625_111744.jpg",
@@ -733,10 +827,6 @@
    "https://commons.wikimedia.org/wiki/File:Flamboyant_BW_1.jpg",
    "https://en.wikipedia.org/wiki/Delonix_regia",
    "https://selectree.calpoly.edu/tree-detail/delonix-regia"
-  ],
-  "desert_bunchgrass": [
-   "https://en.wikipedia.org/wiki/Aristida_purpurea",
-   "https://www.kew.org/data/grasses-db/www/gen00612.htm"
   ],
   "dinizia_emergent": [
    "https://doi.org/10.1002/fee.2085",
@@ -1056,10 +1146,6 @@
   "hebe_box": [],
   "hebe_box_low": [],
   "hebe_low": [],
-  "hedgehog_cactus": [
-   "https://en.wikipedia.org/wiki/Copiapoa_cinerea",
-   "https://en.wikipedia.org/wiki/Echinocereus_engelmannii"
-  ],
   "hevea_brasiliensis": [
    "https://apps.worldagroforestry.org/treedb/AFTPDFS/Hevea_brasiliensis.PDF",
    "https://commons.wikimedia.org/wiki/Category:Hevea_brasiliensis",
@@ -1494,10 +1580,6 @@
    "https://www.treeregister.nz/tree/view/1448",
    "https://www.treeregister.nz/tree/view/1449"
   ],
-  "organ_pipe_cactus": [
-   "https://en.wikipedia.org/wiki/Eulychnia",
-   "https://en.wikipedia.org/wiki/Stenocereus_thurberi"
-  ],
   "ostrya_medium": [
    "https://commons.wikimedia.org/wiki/Category:Ostrya_carpinifolia",
    "https://commons.wikimedia.org/wiki/Category:Ostrya_carpinifolia_(cultivated)",
@@ -1921,24 +2003,6 @@
   "rose_bush_low": [],
   "rose_rugosa": [],
   "rose_rugosa_low": [],
-  "ruschia": [
-   "https://en.wikipedia.org/wiki/Ruschia",
-   "https://pza.sanbi.org/ruschia"
-  ],
-  "ruschia_low": [
-   "https://en.wikipedia.org/wiki/Ruschia",
-   "https://pza.sanbi.org/ruschia"
-  ],
-  "sagebrush": [
-   "https://en.wikipedia.org/wiki/Ambrosia_dumosa",
-   "https://en.wikipedia.org/wiki/Artemisia_tridentata",
-   "https://en.wikipedia.org/wiki/Atriplex_canescens"
-  ],
-  "sagebrush_low": [
-   "https://en.wikipedia.org/wiki/Ambrosia_dumosa",
-   "https://en.wikipedia.org/wiki/Artemisia_tridentata",
-   "https://en.wikipedia.org/wiki/Atriplex_canescens"
-  ],
   "saguaro": [],
   "salix_babylonica": [
    "https://commons.wikimedia.org/wiki/Category:Salix_%C3%97_sepulcralis",
@@ -2075,9 +2139,6 @@
    "https://commons.wikimedia.org/wiki/File:Sorbus_aucuparia_leaf_fall_colour.jpg",
    "https://en.wikipedia.org/wiki/Sorbus_aucuparia"
   ],
-  "sotol": [
-   "https://en.wikipedia.org/wiki/Dasylirion_wheeleri"
-  ],
   "spinifex": [
    "https://floraseries.landcareresearch.co.nz/taxa/451885ae-17fe-4daa-8fc3-5c6fe9045abf",
    "https://www.coastalrestorationtrust.org.nz/site/assets/files/1064/7.1_spinifex_ecology_2011.pdf"
@@ -2133,9 +2194,6 @@
    "https://commons.wikimedia.org/wiki/Category:Syzygium_paniculatum",
    "https://en.wikipedia.org/wiki/Syzygium_australe",
    "https://en.wikipedia.org/wiki/Syzygium_paniculatum"
-  ],
-  "tamarisk": [
-   "https://en.wikipedia.org/wiki/Tamarix_ramosissima"
   ],
   "taxus_medium": [
    "https://commons.wikimedia.org/wiki/Category:Taxus_baccata_(trees)",
@@ -2325,9 +2383,6 @@
   "weeping": [],
   "wiwi": [
    "https://www.nzpcn.org.nz/flora/species/juncus-edgariae/"
-  ],
-  "yucca_soaptree": [
-   "https://en.wikipedia.org/wiki/Yucca_elata"
   ],
   "zelkova_medium": [
    "https://commons.wikimedia.org/wiki/File:Japanese_Zelkova_(38509824416).jpg",
