@@ -2,6 +2,17 @@
 
 All notable changes to 3DGeo-Tiles are recorded here. The format loosely follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions follow [Semantic Versioning](https://semver.org); see `VERSIONING.md` for the project's policy and why it starts at 0.1.0.
 
+## [0.282.0] — 2026-12-31
+
+### Fixed
+- **Trees credit the sources that decided their species or leaf habit** (ADR 0151 §9, ADR 0104; found by docs while testing #393). A tree's `licence_refs` named only the LiDAR and the DEM, even when another source chose its species. Those sources were credited only for the product as a whole. Now a tree also lists:
+  - a tree list (`tree_points`: `osm.trees`, which is ODbL, or a user's file), when it took its species from a matched point;
+  - the land cover sources that gave its cell's land, its origin where known, and its leaf type where the mix row asks for one, and the ecoregions where they picked the mix, when a land-cover mix chose its species;
+  - the Copernicus forest type, in a seasonal build, where it gave the tree's deciduous share;
+  - a user's species areas, **now only on the trees whose species or leaf habit the area decided**. Before, every tree inside an area listed it.
+
+  A tree that kept today's choice lists none of these. The land map records which source gave each cell's values (bands 5 to 8 of `landcover_map.tif`; the landcover stage's algorithm version goes from 3 to 4). There is one fixture test per source.
+- **Default products don't change:** the Kaiapoi small fixture gives the same vegetation fingerprint, the same companion (`licence_refs` and `style_choices`) and the same GLB bytes as 0.281.1. Products change only with `species_from_land` on, with a season and a forest type, or with species areas.
 ## [0.281.2] — 2026-12-31
 
 ### Changed
