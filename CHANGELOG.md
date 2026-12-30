@@ -2,6 +2,15 @@
 
 All notable changes to 3DGeo-Tiles are recorded here. The format loosely follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions follow [Semantic Versioning](https://semver.org); see `VERSIONING.md` for the project's policy and why it starts at 0.1.0.
 
+## [0.272.0] — 2026-12-30
+
+### Added
+- **`pixi run fetch-library`** (ADR 0149, V3f b; PR #373): one command downloads the plant library that builds with detailed trees or the season slider need, from the 3DGeo-Flora release pinned in `flora.lock.json` (1.45.0), and checks every file. No zip to unpack and no config to edit. `models_dir` and `textures_dir` still work for your own folders.
+
+### Changed
+- **Builds with detailed trees** and no `models_dir` in the config use the fetched library, and stop with the command to run if it is missing or damaged. They draw the library's photo textures for grass tufts too. Default products don't change.
+- **Photo credits** in those products use each source's own full wording.
+
 ## [0.271.0] — 2026-12-30
 
 ### Added
