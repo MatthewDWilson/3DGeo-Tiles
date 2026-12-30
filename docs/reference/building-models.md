@@ -11,6 +11,7 @@ Models of well-known buildings that the project has made itself. [ADR 0156](../d
 | St Matthew-in-the-City | Auckland | 0.14 m | 0.66 m | 8,916 | Out of copyright |
 | Dunedin Railway Station | Dunedin | 0.15 m | 0.70 m | 13,796 | Out of copyright |
 | The Beehive (Executive Wing) | Wellington | 0.28 m; 0.11 m without railings | 0.44 m | 14,884 | In copyright, perhaps the Crown's; its rights are still being checked: opt-in, removed on request |
+| Larnach Castle | Otago Peninsula, Dunedin | 0.22 m | 0.41 m | 4,216 | Out of copyright; the name is a registered trade mark |
 
 "What we draw today" is the shape the current code makes from the same LiDAR. Every model has a record beside its code, in `packages/core/src/three_dgeo_tiles/buildings/models/`, with its position, sources, credits, accuracy and rights.
 
@@ -102,3 +103,27 @@ Wellington isn't one of our sites. For the comparison, we ran the project's roof
 - **Counted:** 30 columns and six groups of 11 fins on the crown, from LiDAR. The 140 to 180 fins on each storey come from few points and could be a few out.
 - **Read from photographs:** the depth of the bands and beams, the rear block's windows and all colours, from six open photographs, each listed in the record.
 - **Left out:** railings, entrances, vents, stairs, retaining walls and the flag. It is a government building in use, so the model shows only what open LiDAR and public photographs show of its outside.
+
+## Larnach Castle, Dunedin
+
+![Left, a plain grey block with a jagged roof. Right, the model with its battlements, tower and turret, front stairs and two-storey verandah](../evidence/building-models/larnach-castle-current-code.jpg)
+
+*From the south-west. Left: the shape that today's code makes, without colours. Right: the model. Drawn with a simple script, not in the viewer. Contains data sourced from Otago Regional Council and Toitū Te Whenua Land Information New Zealand, CC BY 4.0.*
+
+The castle isn't in one of our sites. For the comparison, we ran the project's roof reconstruction on its OpenStreetMap outline. Distance from the points of the 2021 Otago LiDAR (CC BY 4.0) inside that outline, in metres, by height above the ground in front:
+
+| Part | Points | Model: median | 90% within | RMSE | Today: median | 90% within | RMSE |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Whole building | 13,385 | 0.07 | 0.26 | **0.22** | 0.06 | 0.57 | **0.41** |
+| Low wings, below 4 m | 4,518 | 0.09 | 0.19 | 0.17 | 0.03 | 0.21 | 0.21 |
+| Verandah roofs and ballroom, 4 to 9 m | 5,546 | 0.05 | 0.18 | 0.18 | 0.08 | 0.43 | 0.32 |
+| Upper storey, 9 to 13 m | 1,378 | 0.09 | 0.56 | 0.35 | 0.16 | 0.81 | 0.52 |
+| Middle roof and chimneys, 13 to 17 m | 1,627 | 0.10 | 0.49 | 0.27 | 0.05 | 1.01 | 0.64 |
+| Tower top, above 17 m | 316 | 0.18 | 0.65 | 0.38 | 0.84 | 1.35 | 1.20 |
+
+- **The gain is in the front:** the battlements, turret, chimneys, verandah and stairs. Large plain roofs are already drawn well today.
+- **Trees:** 406 points on trees that lean over the castle were left out for both shapes.
+- **This isn't an independent test:** the model was shaped from the same points, and no older open survey was found.
+- **Read from photographs:** the front's windows, door, verandah and colours, from three open photographs, each listed in the record.
+- **Plain:** the sides, the back and the low wings, which no open photograph we found shows.
+- **Left out:** the stone lions and eagles, lace ironwork, lamps, the garden and the flag.

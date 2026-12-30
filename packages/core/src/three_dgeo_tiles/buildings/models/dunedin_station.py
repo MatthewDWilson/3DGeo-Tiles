@@ -29,6 +29,7 @@ import itertools
 import math
 
 from three_dgeo_tiles.buildings.models.mesh import Model
+from three_dgeo_tiles.buildings.models.walls import Section, Walls, arched, rect, span
 
 #: The clock tower's axis, which is the anchor, in the station's own axes.
 TOWER = (-43.35, 1.95)
@@ -57,54 +58,13 @@ MATERIALS: dict[str, tuple[str, float]] = {
     "clock": ("#dfe3e4", 0.5),
 }
 
-Section = list[tuple[float, float]]
-
-
-def _span(a: float, b: float) -> tuple[float, float]:
-    return min(a, b), max(a, b)
-
-
-def _rect(half: float, z0: float, z1: float, at: float = 0.0) -> Section:
-    return [(at - half, z0), (at + half, z0), (at + half, z1), (at - half, z1)]
-
-
-def _arched(half: float, sill: float, spring: float, steps: int = 8) -> Section:
-    """An opening with a round top."""
-    ring = [math.pi * k / steps for k in range(steps + 1)]
-    return [(-half, sill), (half, sill),
-            *((half * math.cos(a), spring + half * math.sin(a)) for a in ring)]  # fmt: skip
-
 
 def _disc(radius: float, height: float, sides: int = 16) -> Section:
     ring = [2 * math.pi * (k + 0.5) / sides for k in range(sides)]
     return [(radius * math.cos(a), height + radius * math.sin(a)) for a in ring]
 
 
-class _Station:
-    def __init__(self, model: Model) -> None:
-        self.m = model
-
-    def box(self, material: str, x0: float, x1: float, y0: float, y1: float, z0: float, z1: float) -> None:  # noqa: E501  # fmt: skip
-        self.m.prism(material, [(y0, z0), (y1, z0), (y1, z1), (y0, z1)], "x", x0, x1)
-
-    def plate(self, material: str, section: Section, axis: str, at: float, face: float, out: int, depth: float) -> None:  # noqa: E501  # fmt: skip
-        """A flat shape on a wall, standing ``depth`` in front of it."""
-        self.m.prism(material, [(at + u, z) for u, z in section], axis, face - 0.1 * out,
-                     face + depth * out)  # fmt: skip
-
-    def window(self, axis: str, at: float, face: float, out: int, half: float, sill: float, top: float, hood: bool = True) -> None:  # noqa: E501  # fmt: skip
-        """A straight window in a white frame, with a small pediment."""
-        self.plate("stone", _rect(half + 0.25, sill - 0.2, top + 0.25), axis, at, face, out, 0.09)
-        self.plate("glass", _rect(half, sill, top), axis, at, face, out, 0.13)
-        if hood:
-            w = half + 0.4
-            self.plate("stone", [(-w, top + 0.2), (w, top + 0.2), (0.0, top + 0.85)], axis, at,
-                       face, out, 0.25)  # fmt: skip
-
-    def arched_window(self, axis: str, at: float, face: float, out: int, half: float, sill: float, spring: float, frame: float = 0.35) -> None:  # noqa: E501  # fmt: skip
-        self.plate("stone", _arched(half + frame, sill - 0.2, spring), axis, at, face, out, 0.09)
-        self.plate("glass", _arched(half, sill, spring), axis, at, face, out, 0.13)
-
+class _Station(Walls):
     def arch(self, axis: str, at: float, half: float, bay0: float, bay1: float, spring: float, top: float, lo: float, hi: float) -> None:  # noqa: E501  # fmt: skip
         """The wall over one open arch, between ``bay0`` and ``bay1``, up to ``top``."""
         ring = [math.pi * k / 8 for k in range(9)]
@@ -115,16 +75,11 @@ class _Station:
             if b - a > 0.02:
                 self.m.prism("stone", [(a, spring), (b, spring), (b, top), (a, top)], axis, lo, hi)
 
-    def pyramid(self, material: str, base: list[tuple[float, float]], z: float, apex: tuple[float, float, float]) -> None:  # noqa: E501  # fmt: skip
-        """Four corners, anticlockwise from above, and the point over them."""
-        v = [(x, y, z) for x, y in base] + [apex]
-        self.m.add(material, v, [(0, 2, 1), (0, 3, 2), *((k, (k + 1) % 4, 4) for k in range(4))])
-
     def dormer(self, axis: str, at: float, face: float, out: int, base: float = 13.6) -> None:
         """A gabled front with an oval window, standing on the parapet."""
-        self.plate("stone", _rect(1.65, base, base + 1.3), axis, at, face, out, 0.3)
-        self.plate("stone", _rect(1.05, base, 16.95), axis, at, face, out, 0.3)
-        self.plate("basalt", _rect(0.75, base + 0.3, 16.6), axis, at, face, out, 0.34)
+        self.plate("stone", rect(1.65, base, base + 1.3), axis, at, face, out, 0.3)
+        self.plate("stone", rect(1.05, base, 16.95), axis, at, face, out, 0.3)
+        self.plate("basalt", rect(0.75, base + 0.3, 16.6), axis, at, face, out, 0.34)
         oval = [(0.62 * u, 15.3 + 1.35 * (z - 15.3)) for u, z in _disc(0.75, 15.3, 12)]
         self.plate("stone", oval, axis, at, face, out, 0.4)
         self.plate("glass", [(0.55 * u, 15.3 + 0.6 * (z - 15.3)) for u, z in oval], axis, at, face,
@@ -159,9 +114,9 @@ def _main(s: _Station) -> None:
         s.dormer("y", x, FRONT + 0.15, 1)
         m.prism("tile", [(x - 1.95, 13.25), (x + 1.95, 13.25), (x, 16.5)], "y", -4.1, 0.8)
         s.arched_window("y", x, FRONT, 1, 1.0, 9.9, 11.2)
-        s.plate("stone_shade", _rect(3.3, 13.8, 14.5), "y", x, FRONT + 0.35, 1, 0.03)
+        s.plate("stone_shade", rect(3.3, 13.8, 14.5), "y", x, FRONT + 0.35, 1, 0.03)
         for side in (-1.55, 1.55):
-            s.plate("stone", _rect(0.18, 8.9, 13.0), "y", x + side, FRONT, 1, 0.3)
+            s.plate("stone", rect(0.18, 8.9, 13.0), "y", x + side, FRONT, 1, 0.3)
             s.urn(x + 1.3 * side, FRONT + 0.15, 14.7)
     for x in (-38.7, -31.43, -24.18, -16.9, -2.1, 5.2, 12.5, 19.8):
         s.window("y", x, FRONT, 1, 0.5, 10.0, 11.7)
@@ -194,7 +149,7 @@ def _round_bay(s: _Station) -> None:
     for deg in (105.0, 120.0, 135.0, 150.0, 165.0):
         part, a = Model("bay"), math.radians(deg)
         side = _Station(part)
-        side.plate("basalt", _arched(0.5, 10.0, 11.5), "x", 0.0, 5.4, 1, 0.06)
+        side.plate("basalt", arched(0.5, 10.0, 11.5), "x", 0.0, 5.4, 1, 0.06)
         if deg in (120.0, 150.0):
             side.window("x", 0.0, 5.45, 1, 0.5, 4.0, 6.8, hood=False)
         back = (-c[0] * math.cos(a) - c[1] * math.sin(a), c[0] * math.sin(a) - c[1] * math.cos(a))
@@ -213,7 +168,7 @@ def _arcade(s: _Station) -> None:
             lo, hi = max(x - BAY / 2, x0), min(x + BAY / 2, x1)
             s.arch("y", x, 1.42, lo, hi, 5.3, 8.35, 3.75, 4.35)
             half = (hi - lo) / 2 - 0.35
-            s.plate("stone_shade", _rect(half, 9.15, 9.7), "y", (lo + hi) / 2, 4.5, 1, 0.03)
+            s.plate("stone_shade", rect(half, 9.15, 9.7), "y", (lo + hi) / 2, 4.5, 1, 0.03)
             if i:
                 edge = x - step / 2
                 m.tapered("granite", (edge, 4.05), [(0.4, FOOT), (0.4, 5.0)], 8)
@@ -223,7 +178,7 @@ def _arcade(s: _Station) -> None:
             if i % 2:
                 s.window("y", x, FRONT, 1, 0.55, 3.6, 6.4, hood=False)
             else:
-                s.plate("paint", _arched(0.75, 2.4, 5.4), "y", x, FRONT, 1, 0.1)
+                s.plate("paint", arched(0.75, 2.4, 5.4), "y", x, FRONT, 1, 0.1)
 
 
 def _centre(s: _Station) -> None:
@@ -238,12 +193,12 @@ def _centre(s: _Station) -> None:
     s.box("stone", x - 5.55, x + 5.55, 4.2, 4.85, 13.6, 15.3)
     s.plate("stone", [(-4.7, 15.2), (4.7, 15.2), (2.75, 18.9), (-2.75, 18.9)], "y", x, 4.3, 1, 0.5)
     s.plate("basalt", [(-3.7, 15.5), (3.7, 15.5), (2.2, 17.4), (-2.2, 17.4)], "y", x, 4.3, 1, 0.56)
-    s.plate("stone", _rect(2.85, 18.8, 19.9), "y", x, 4.3, 1, 0.55)
+    s.plate("stone", rect(2.85, 18.8, 19.9), "y", x, 4.3, 1, 0.55)
     s.plate("stone", [(-2.3, 19.8), (2.3, 19.8), (0.6, 22.8), (-0.6, 22.8)], "y", x, 4.3, 1, 0.45)
     s.plate("basalt", [(-1.7, 20.1), (1.7, 20.1), (0.45, 22.3), (-0.45, 22.3)], "y", x, 4.3, 1,
             0.5)  # fmt: skip
-    s.plate("stone", _rect(0.2, 19.9, 22.7), "y", x, 4.3, 1, 0.58)
-    s.plate("stone", _rect(0.8, 22.4, 23.5), "y", x, 4.2, 1, 0.75)
+    s.plate("stone", rect(0.2, 19.9, 22.7), "y", x, 4.3, 1, 0.58)
+    s.plate("stone", rect(0.8, 22.4, 23.5), "y", x, 4.2, 1, 0.75)
     s.plate("stone", [(-1.1, 23.4), (1.1, 23.4), (0.0, 24.2)], "y", x, 4.1, 1, 0.95)
     s.arched_window("y", x, 4.6, 1, 1.75, 9.9, 10.9, 0.5)
     for side in (-1, 1):
@@ -257,24 +212,24 @@ def _centre(s: _Station) -> None:
     x0, x1, y1 = x - 6.05, x + 6.05, 10.75
     s.box("stone", x0, x1, 4.6, y1, 8.2, 8.9)
     s.box("stone", x0, x1, y1 - 0.4, y1, 8.9, 9.85)
-    s.plate("stone_shade", _rect(5.6, 9.1, 9.65), "y", x, y1, 1, 0.03)
+    s.plate("stone_shade", rect(5.6, 9.1, 9.65), "y", x, y1, 1, 0.03)
     for side, edge in ((-1, x0), (1, x1)):
-        thin, thick = _span(edge, edge - 0.6 * side), _span(edge, edge - 1.0 * side)
-        s.box("stone", *_span(edge, edge - 0.4 * side), 4.6, y1, 8.9, 9.85)
-        s.plate("stone_shade", _rect(2.6, 9.1, 9.65), "x", 7.8, edge, side, 0.03)
+        thin, thick = span(edge, edge - 0.6 * side), span(edge, edge - 1.0 * side)
+        s.box("stone", *span(edge, edge - 0.4 * side), 4.6, y1, 8.9, 9.85)
+        s.plate("stone_shade", rect(2.6, 9.1, 9.65), "x", 7.8, edge, side, 0.03)
         s.arch("x", 7.7, 1.7, 4.6, y1, 5.4, 8.25, thin[0], thin[1])
         s.box("stone", thin[0], thin[1], 4.6, 5.9, FOOT, 5.4)
         s.box("stone", thick[0], thick[1], y1 - 1.3, y1, FOOT, 5.45)
-        s.arch("y", x + side * 4.05, 0.7, *_span(x + side * 2.6, x + side * 6.05), 5.4, 8.25,
+        s.arch("y", x + side * 4.05, 0.7, *span(x + side * 2.6, x + side * 6.05), 5.4, 8.25,
                y1 - 0.6, y1)  # fmt: skip
-        s.box("stone", *_span(x + side * 1.9, x + side * 3.35), y1 - 0.9, y1, FOOT, 5.45)
+        s.box("stone", *span(x + side * 1.9, x + side * 3.35), y1 - 0.9, y1, FOOT, 5.45)
         for z in (2.6, 3.7, 4.8):
-            s.box("basalt", *_span(x + side * 1.88, x + side * 3.37), y1 - 0.5, y1 + 0.03, z,
+            s.box("basalt", *span(x + side * 1.88, x + side * 3.37), y1 - 0.5, y1 + 0.03, z,
                   z + 0.45)  # fmt: skip
-            s.box("basalt", *_span(x + side * 5.05, x + side * 6.08), y1 - 0.9, y1 + 0.03, z,
+            s.box("basalt", *span(x + side * 5.05, x + side * 6.08), y1 - 0.9, y1 + 0.03, z,
                   z + 0.45)  # fmt: skip
     s.arch("y", x, 1.9, x - 2.6, x + 2.6, 5.4, 8.25, y1 - 0.6, y1)
-    s.plate("paint", _arched(1.6, 2.4, 5.4), "y", x, 4.6, 1, 0.1)
+    s.plate("paint", arched(1.6, 2.4, 5.4), "y", x, 4.6, 1, 0.1)
 
 
 def _north_end(s: _Station) -> None:
@@ -302,12 +257,12 @@ def _north_end(s: _Station) -> None:
     for deg in (45.0, 90.0, 135.0):
         part, a = Model("side"), math.radians(deg)
         face = _Station(part)
-        face.plate("glass", _arched(0.4, 14.2, 15.0), "x", 0.0, 2.65, 1, 0.06)
+        face.plate("glass", arched(0.4, 14.2, 15.0), "x", 0.0, 2.65, 1, 0.06)
         face.arched_window("x", 0.0, 2.65, 1, 0.45, 3.8, 5.6, 0.2)
         if deg == 90.0:
             face.window("x", 0.0, 2.65, 1, 0.45, 9.8, 11.6)
         else:
-            face.plate("basalt", _rect(0.8, 9.0, 12.7), "x", 0.0, 2.65, 1, 0.05)
+            face.plate("basalt", rect(0.8, 9.0, 12.7), "x", 0.0, 2.65, 1, 0.05)
         back = (-c[0] * math.cos(a) - c[1] * math.sin(a), c[0] * math.sin(a) - c[1] * math.cos(a))
         m.solids.extend(part.placed(deg, back).solids)
     s.box("stone", 32.0, 34.0, -2.6, 1.6, FOOT, 14.9)  # between the turret and the wing
@@ -335,7 +290,7 @@ def _cupolas(s: _Station) -> None:
     m.tapered("copper", c, [(0.05, 28.1), (0.05, 29.9)])
     for axis, along, across in (("x", c[1], c[0]), ("y", c[0], c[1])):
         for out in (1, -1):
-            s.plate("glass", _arched(0.75, 23.0, 24.7), axis, along, across + out * 1.45, out, 0.06)
+            s.plate("glass", arched(0.75, 23.0, 24.7), axis, along, across + out * 1.45, out, 0.06)
     for at in ((-24.1, RIDGE_Y), (5.35, RIDGE_Y)):
         m.tapered("copper", at, [(1.15, 16.9), (0.75, 18.5)])
         m.tapered("paint", at, [(0.7, 18.4), (0.7, 20.2), (0.92, 20.35), (0.92, 20.55)])
@@ -370,14 +325,14 @@ def _tower(s: _Station) -> None:
     for axis, along, across in (("x", y0, x0), ("y", x0, y0)):
         for out in (1, -1):
             face = across + out * 2.95
-            s.plate("stone", _rect(1.15, 17.4, 20.9), axis, along, face, out, 0.3)
+            s.plate("stone", rect(1.15, 17.4, 20.9), axis, along, face, out, 0.3)
             s.plate("stone", [(-1.4, 20.8), (1.4, 20.8), (0.0, 21.9)], axis, along, face, out, 0.4)
             s.plate("stone", [(-0.5, 16.3), (0.5, 16.3), (1.0, 17.5), (-1.0, 17.5)], axis, along,
                     face, out, 0.3)  # fmt: skip
             s.plate("glass", _disc(0.98, 19.3), axis, along, face, out, 0.34)
             s.plate("clock", _disc(0.84, 19.3), axis, along, face, out, 0.37)
             for u in (-1.4, 0.0, 1.4):
-                s.plate("glass", _arched(0.42, 26.6, 28.1), axis, along + u, across + out * 2.9,
+                s.plate("glass", arched(0.42, 26.6, 28.1), axis, along + u, across + out * 2.9,
                         out, 0.06)  # fmt: skip
             s.plate("stone", [(-1.5, 30.1), (1.5, 30.1), (1.1, 31.7), (0.0, 32.5), (-1.1, 31.7)],
                     axis, along, across + out * 2.85, out, 0.25)  # fmt: skip

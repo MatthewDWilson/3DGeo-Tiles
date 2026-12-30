@@ -14,6 +14,7 @@ OPEN = ("CC0-1.0", "CC-BY-4.0", "CC-BY-3.0", "CC-BY-2.0", "public domain")
 DIGESTS = {
     "beehive": "d1600c600a60801e",
     "dunedin_station": "807a1ef02f83cd0c",
+    "larnach_castle": "68e3e99d33470830",
     "sky_tower": "dd53224ae8aba9a2",
     "st_matthews_auckland": "2d104bf534ae923e",
     "st_patricks_auckland": "29d05a2c73f5728b",
@@ -130,6 +131,20 @@ def test_the_beehive_matches_its_measurements() -> None:
     assert r[np.isclose(v[:, 2], 45.56 - 10.6)].max() == pytest.approx(18.5, abs=0.001)
     assert r[np.isclose(v[:, 2], 16.54 - 10.6)].max() == pytest.approx(27.6, abs=0.001)
     assert v[(r > 8.5) & (r < 9.5), 2].max() == pytest.approx(59.86 - 10.6, abs=0.001)
+
+
+def test_larnach_castle_matches_its_measurements() -> None:
+    """The flagpole stands on the anchor, the turret ends 20.25 m up, and the front of the
+    verandah is 26.25 m long."""
+    m = models.build("larnach_castle")
+    v = np.concatenate([s.vertices for s in m.solids])
+    top = v[v[:, 2] > 24.1]
+    assert np.hypot(*top[:, :2].mean(axis=0)) == pytest.approx(0, abs=0.01)
+    basalt = np.concatenate([s.vertices for s in m.solids if s.material == "basalt"])
+    assert basalt[:, 2].max() == pytest.approx(319.75 - 299.5, abs=0.001)
+    a = np.radians(17.2)
+    roof = next(s for s in m.solids if np.isclose(s.vertices[:, 2].min(), 306.7 - 299.5))
+    assert np.ptp(roof.vertices @ [-np.sin(a), np.cos(a), 0]) == pytest.approx(26.25, abs=0.01)
 
 
 def test_a_prism_faces_outwards_either_way_round() -> None:
