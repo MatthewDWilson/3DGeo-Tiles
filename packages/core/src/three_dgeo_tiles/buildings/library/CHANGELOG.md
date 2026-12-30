@@ -1,5 +1,17 @@
 # Building style library: changelog
 
+## 0.46.4 — 2026-12-31
+
+- **Eastern and central US regional packs checked against photographs** (batch A: 240 Wikimedia Commons photos, 40 a region; notes `docs/reference/building-styles/photos/USA-<REGION>.md` and `USA-NATIONAL.md`). Palettes only; no look added or removed, no weight changed.
+  - `national/usa.json`: 10 national looks. The five sided house looks are whiter (of 87 sided fronts outside New England, 41% white) and add a light grey and a barn red, with less beige and mid grey; their roof and the brick-front townhouse's are lighter, with a metal grey and less brown (of about 140 roofs, brown 14%, metal 8%). The old brick row leads with the lighter red and adds a painted red and a buff; the mobile home adds a barn red at half share (one home). The brick ranch and two-storey brick house roofs lead with grey instead of brown (South Central: brown on 5 of 32 roofs).
+  - `usa-new-england` 0.1.2: the Colonial, Cape Cod, two-family and gambrel houses and the sided overrides are whiter, with a light grey and more barn red, under lighter roofs with a weathered-cedar grey-beige; the triple-decker adds a brown shingle and, at half share, the Worcester mint.
+  - `usa-mid-atlantic` 0.1.2: the porch row house adds formstone grey and painted cream and sage.
+  - `usa-southeast` 0.1.2: sided houses whiter, bluer and greener; house roofs add galvanised metal (6 of 28 roofs) and lose brown.
+  - `usa-florida` 0.1.2: the stucco houses, townhouses and villa duplexes add a coral render and more red tile and light roofs; the Mediterranean house adds a lighter sunlit tile.
+  - `usa-midwest` 0.1.2: the brick bungalow adds an orange-brown variegated brick; the split-level follows the national sided looks.
+  - `usa-south-central` 0.1.2: sided houses bluer; house roofs lead with grey instead of brown.
+  - Not changed: brick houses' walls (they fit), apartments, shops, offices, farm buildings and dark modern houses (few or no photos), the rock-faced stone of historic Oklahoma City and Little Rock (no look to carry it). The western packs (batch B) use the changed national looks and have not been checked yet.
+
 ## 0.46.3 — 2026-12-30
 
 - **Luxembourg regional packs checked against photographs** (120 Wikimedia Commons photos, 40 a region; notes `docs/reference/building-styles/photos/LUX-<REGION>.md` and `LUX-NATIONAL.md`). Palettes only; no look added or removed, no weight changed.
