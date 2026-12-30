@@ -871,7 +871,7 @@ def with_mid_texture(textures: TextureSet) -> TextureSet:
 MID_SUFFIX = "_mid"
 #: Bump whenever ``mid_model`` changes: a library with the twins is version
 #: ``<LIBRARY_VERSION>-mid<MID_VERSION>``, so a stored library never mismatches.
-MID_VERSION = "6"
+MID_VERSION = "7"
 
 
 def mid_model(m: Model) -> Model:
@@ -881,10 +881,17 @@ def mid_model(m: Model) -> Model:
     - needle leaves (conifers): an opaque cone fitted to the leaves (16 triangles);
     - succulent (columnar cacti): an opaque column (16 triangles), no trunk;
     - no leaves (snags, stumps, dead trees): the model itself, already low-poly;
-    - otherwise: an opaque crown ellipsoid fitted to the leaves (48 triangles)."""
+    - otherwise: an opaque crown ellipsoid fitted to the leaves (48 triangles).
+
+    A model whose crown none of these fits (many columns, several heads) has its own twin in
+    its module's ``MID_TWINS``, in metres; it is scaled here to the model's full height, so
+    nothing jumps at the switch."""
     from three_dgeo_tiles.vegetation.amazon_models import lobe
     from three_dgeo_tiles.vegetation.desert_models import Builder
 
+    own = _own_twins().get(m.name)
+    if own is not None:
+        return _mid(m, _to_height_of(m, own()))
     leaves = [q for q in m.parts if q.name.startswith("leaves")]
     if not leaves:  # a twin never carries fruit or flowers (near tiles only)
         kept = tuple(q for q in m.parts if not q.name.startswith(SEASONAL_PREFIXES))
@@ -915,6 +922,27 @@ def mid_model(m: Model) -> Model:
     r0 = max(0.02 * REF_HEIGHT_M, 0.08)
     b.tube(bark, np.array([[0.0, 0.0, 0.0], [0.0, top, 0.0]]), np.array([r0, r0 * 0.7]), 5)
     return _mid(m, b)
+
+
+def _own_twins() -> dict[str, Any]:
+    """The twins that the generated models' modules draw themselves, by model name."""
+    out: dict[str, Any] = {}
+    for mod in _form_modules():
+        out |= getattr(mod, "MID_TWINS", {})
+    return out
+
+
+def _to_height_of(m: Model, b: Any) -> Any:
+    """``b`` moved and scaled to stand from the model's lowest point to its highest, flowers
+    and fruit apart (:func:`_normalised`)."""
+    p = np.concatenate([q.positions for q in m.parts if not q.name.startswith(SEASONAL_PREFIXES)])
+    lo, hi = float(p[:, 1].min()), float(p[:, 1].max())
+    ys = np.concatenate([a[:, 1] for q in b.parts.values() for a in q[0]])
+    k = (hi - lo) / (float(ys.max()) - float(ys.min()))
+    shift = np.array([0.0, lo - k * float(ys.min()), 0.0])
+    for q in b.parts.values():
+        q[0][:] = [a * k + shift for a in q[0]]
+    return b
 
 
 #: The twins' crown normals are bent towards up by this much (ADR 0101): an opaque
