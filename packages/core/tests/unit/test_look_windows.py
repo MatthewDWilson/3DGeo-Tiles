@@ -1,0 +1,84 @@
+"""A landmark look's own windows as a facade texture (ADR 0156)."""
+
+from __future__ import annotations
+
+import io
+from typing import Any
+
+import numpy as np
+from PIL import Image
+
+from three_dgeo_tiles import textures
+from three_dgeo_tiles.buildings import lookwin
+
+CHURCH: dict[str, Any] = {
+    "shape": "lancet", "bay_m": 4.5, "storey_m": 8.0, "width": 0.25, "height": 0.6,
+    "sill_m": 2.0, "panes": [2, 4],
+}  # fmt: skip
+
+
+def _grey(jpeg: bytes) -> np.ndarray:
+    """Brightness, rows from the storey's floor up."""
+    return np.asarray(Image.open(io.BytesIO(jpeg)).convert("L"), dtype=float)[::-1] / 255
+
+
+def test_which_windows_are_drawn() -> None:
+    assert lookwin.drawn(CHURCH)
+    assert lookwin.drawn({"shape": "none", "bay_m": 10, "storey_m": 10})
+    assert not lookwin.drawn({**CHURCH, "shape": "curtain"})  # keeps the glazed group texture
+    assert not lookwin.drawn(None)
+
+
+def test_a_lancet_is_tall_narrow_and_pointed() -> None:
+    lw = lookwin.wall(CHURCH, 7, 0.5)
+    assert (lw.bay_m, lw.storey_m) == (4.5, 8.0)
+    g = _grey(lw.jpeg)
+    dark = g < 0.75
+    rows = np.flatnonzero(dark.any(axis=1)) / len(g)
+    cols = np.flatnonzero(dark.any(axis=0)) / len(g)
+    # from the sill (2.0 m of 8 m) up by 0.6 of the storey, a quarter of the bay wide
+    assert abs(rows.min() - 0.25) < 0.02 and abs(rows.max() - 0.85) < 0.02
+    assert abs(cols.min() - 0.375) < 0.02 and abs(cols.max() - 0.625) < 0.02
+    # the head narrows to a point; a flat head with the same numbers does not
+    wide = dark.sum(axis=1)
+    assert wide[int(0.84 * len(g))] < 0.5 * wide[int(0.5 * len(g))]
+    flat = _grey(lookwin.wall({**CHURCH, "shape": "portrait"}, 7, 0.5).jpeg) < 0.75
+    assert flat.sum(axis=1)[int(0.84 * len(g))] > 0.8 * flat.sum(axis=1)[int(0.5 * len(g))]
+
+
+def test_the_plain_spot_and_the_window_box_match_the_drawing() -> None:
+    for w in (
+        CHURCH,
+        {"shape": "portrait", "bay_m": 3, "storey_m": 4, "width": 0.35, "height": 0.55,
+         "sill_m": 0.8, "panes": [2, 3], "shutters": 0.6},
+        {"shape": "ribbon", "bay_m": 8, "storey_m": 10, "width": 0.6, "height": 0.08,
+         "sill_m": 8.0, "panes": [4, 1]},
+        {"shape": "portrait", "bay_m": 3, "storey_m": 3, "width": 0.5, "height": 0.9,
+         "sill_m": 0.0},
+    ):  # fmt: skip
+        lw = lookwin.wall(w, 3, 0.5)
+        g = _grey(lw.jpeg)
+        n = len(g)
+        u, v = lw.blank[0], -lw.blank[1]
+        assert g[int(v * n), int(u * n)] > 0.9, w  # plain wall there
+        marked = g < 0.93  # glass, the sill ledge, shutters
+        rows = np.flatnonzero(marked.any(axis=1)) / n
+        cols = np.flatnonzero(marked.any(axis=0)) / n
+        assert rows.max() <= lw.window_head + 0.01 and rows.min() >= lw.window_sill - 0.01, w
+        assert cols.min() >= lw.window_span[0] - 0.01 and cols.max() <= lw.window_span[1] + 0.01, w
+        assert lw.window_head <= 1.0
+
+
+def test_no_windows_is_plain_wall() -> None:
+    lw = lookwin.wall({"shape": "none", "bay_m": 10, "storey_m": 10}, 3, 0.5)
+    assert _grey(lw.jpeg).min() > 0.9
+    assert lw.window_head == 0.0
+
+
+def test_same_windows_share_a_texture_and_the_drawing_is_repeatable() -> None:
+    assert lookwin.key_of(CHURCH) == lookwin.key_of({**CHURCH, "eaves_m": 0.3, "base": {}})
+    assert lookwin.key_of(CHURCH) != lookwin.key_of({**CHURCH, "sill_m": 1.0})
+    assert lookwin.key_of({**CHURCH, "shutters": 0.2}) == lookwin.key_of(CHURCH)
+    a = textures.opening(5, width=0.3, height=0.5, sill=0.2, arch=0.1, panes=(2, 3))
+    textures.opening.cache_clear()
+    assert a == textures.opening(5, width=0.3, height=0.5, sill=0.2, arch=0.1, panes=(2, 3))
