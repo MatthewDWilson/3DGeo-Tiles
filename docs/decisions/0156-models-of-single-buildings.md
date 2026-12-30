@@ -12,7 +12,7 @@ The buildings stage extrudes or reconstructs a shape straight up from a footprin
 - **In our last Auckland build** (15 December 2026, version 0.1.6) it was a plain block 196 m high.
 - **With the current code** (0.281.2, roofer 1.1.0-beta.2; this batch run by itself on 31 December 2026) it is a stepped tower. Its top is 288 m above the anchor, and it keeps the pod's full width of 40 m down to the ground, where the real shaft is 12 m wide.
 
-The survey of existing models (`docs/reference/3d-buildings-landmarks.md`) found two models of it, both under proprietary terms.
+Our survey of existing models (`docs/reference/3d-buildings-landmarks.md`) listed two of it, both under proprietary terms. It missed two openly labelled ones, which the owner found on 30 December 2026, after our model was made. They are compared below.
 
 ## Decision
 - **Where:** `three_dgeo_tiles/buildings/models/`. Each building is one Python module, `<name>.py`, that builds its shape in code, with a record beside it, `<name>.json`.
@@ -38,6 +38,7 @@ The survey of existing models (`docs/reference/3d-buildings-landmarks.md`) found
 - **Buildings still in copyright:** a model may be made where the Wikimedia Commons freedom-of-panorama table allows commercial use for buildings. This is the owner's rule: "We should be guided by this for Freedon of Panorama rules" (hub #24, 02:03 UTC 27 December 2026), confirmed for these models "with the panorama license issue noted" (hub #65, 16:00 UTC 30 December 2026). Such a model is opt-in and removed on request. It is not released on its own, for example on Zenodo, before we have written to the architects and the owner of the building.
 
 - **Trade marks:** the national register is searched before a model is made, by name, and by the owner's picture and shape marks. A live mark that shows the building goes to the project's owner to decide, and the record lists it under `open_points`.
+- **Search first:** before a model is made, look for an open one on Sketchfab, ImmersiveMap, the OpenStreetMap 3D Model Repository and Wikimedia Commons, by name, by other spellings and by place. The record says what was found and why it was or wasn't used.
 - **Open points:** no build may use a model whose record has any, or that has no second check.
 
 ## The pilot: the Sky Tower
@@ -68,7 +69,10 @@ The 2024 Auckland LiDAR (CC BY 4.0) covers the whole tower, up to its top at 355
 *Drawn with a simple script, not in the viewer: a new Auckland build has not been made.*
 
 ## Alternatives considered
-- **A third-party model:** the two that we found are under proprietary terms.
+- **A third-party model.** Neither of the two that the owner found was used for ours. Both were read on 31 December 2026:
+  - **ImmersiveMap, "Sky Tower"** (CC0, 7,544 triangles). An AI agent makes these models from OpenStreetMap outlines and photographs. The only photographs listed for this one are on the websites of Beca and SkyCity, with no licence given, so it fails our rule on photographs. Placed as well as we could on 2,500 of the LiDAR points, it has an RMSE of 1.07 m. Ours has 0.29 m on the same points.
+  - **Sketchfab, "City campus with Skytower"** by nick.young (CC BY 4.0). A 2018 scene of central Auckland. Its description names LINZ aerial photographs, but not where the tower's shape came from. The file needs an account to download, so it was not measured.
+  - Others publishing a model is evidence of what is usual. It is not permission, and it settles neither the design's copyright nor the trade mark.
 - **Building parts from OpenStreetMap** (ADR 0154): these suit stacked blocks and simple roofs, and they are the first choice where they are good enough. They can't give raking legs, a ring on spokes or a cone that widens upwards.
 - **A mesh from photographs** (photogrammetry): it needs many photographs, brings their textures and licences with it, and gives a heavier and less regular shape than the measured one.
 
