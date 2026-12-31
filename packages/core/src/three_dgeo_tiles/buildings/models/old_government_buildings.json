@@ -1,0 +1,147 @@
+{
+ "name": "old_government_buildings",
+ "title": "Old Government Buildings",
+ "city": "Wellington",
+ "country": "NZL",
+ "completed": 1876,
+ "ids": {
+  "osm": [
+   "w25636378"
+  ],
+  "wikidata": "Q7084116",
+  "overture": []
+ },
+ "anchor": {
+  "lon": 174.7780553,
+  "lat": -41.2795618,
+  "region": "nz",
+  "horizontal_crs": "EPSG:2193",
+  "easting": 1748906.699,
+  "northing": 5428683.595,
+  "vertical_crs": "EPSG:7839",
+  "height_m": 1.9,
+  "height_reference": "NZVD2016; the ground beside the walls, rounded. The ground round the building is 1.8 to 2.1 m",
+  "method": "The point on the main ridge above the middle of the front, from the roof in the LiDAR points"
+ },
+ "height_m": 26.6,
+ "model_licence": "CC-BY-4.0",
+ "model_credit": "3DGeo-Tiles building models",
+ "capture_method": "Measured from LiDAR and modelled in code.",
+ "made_by": "Written as code by the project's docs agent (Claude Opus 5.6) from the inputs listed here, 31 December 2026. No other 3D model was used or opened.",
+ "inputs": [
+  {
+   "kind": "lidar",
+   "title": "Wellington City, New Zealand 2019-2020 LiDAR (NZ19_Wellington), tile CL2_BQ31_2019_1000_1936",
+   "author": "Wellington City Council, Toitū Te Whenua Land Information New Zealand (2020); collected by Aerial Surveys, distributed by OpenTopography and LINZ",
+   "licence": "CC-BY-4.0",
+   "url": "https://doi.org/10.5069/G9K935QX",
+   "date": "2019-03-20 to 2020-03-14",
+   "used_for": "position, direction, every roof, eaves, chimneys, porch roofs, mast"
+  },
+  {
+   "kind": "photograph",
+   "title": "Government building, Wellington New Zealand(GN01766).jpg",
+   "author": "State Government Photographer",
+   "licence": "CC0-1.0",
+   "url": "https://commons.wikimedia.org/wiki/File:Government_building,_Wellington_New_Zealand(GN01766).jpg",
+   "date": "1916-07-17",
+   "used_for": "measured: walls, window bays, mouldings and front porches",
+   "sha1": "a22ef6a08f013767bd11f8cac12be0c39726419f"
+  },
+  {
+   "kind": "photograph",
+   "title": "Lambton Quay, Wellington, New Zealand, 28 July 2011 - Flickr - PhillipC.jpg",
+   "author": "Phillip Capper from Wellington, New Zealand",
+   "licence": "CC-BY-2.0",
+   "url": "https://commons.wikimedia.org/wiki/File:Lambton_Quay,_Wellington,_New_Zealand,_28_July_2011_-_Flickr_-_PhillipC.jpg",
+   "date": "2011-07-28",
+   "used_for": "measured: the window bays of the long south-west side; chimneys; colours",
+   "sha1": "f1dade3a55f7257da2d3617d71d27062e53e79d9"
+  },
+  {
+   "kind": "photograph",
+   "title": "6 4惠灵顿旧政府大楼.jpg",
+   "author": "Socrates64",
+   "licence": "public domain",
+   "url": "https://commons.wikimedia.org/wiki/File:6_4%E6%83%A0%E7%81%B5%E9%A1%BF%E6%97%A7%E6%94%BF%E5%BA%9C%E5%A4%A7%E6%A5%BC.jpg",
+   "date": "2000-06-25",
+   "used_for": "the number of bays on the whole front, as they are now; colours",
+   "sha1": "f1437a1e308544638a9fbf02e7babb90e0f685b4"
+  },
+  {
+   "kind": "photograph",
+   "title": "Stara zgrada skupštine Novog Zelanda.jpg",
+   "author": "August Dominus",
+   "licence": "CC0-1.0",
+   "url": "https://commons.wikimedia.org/wiki/File:Stara_zgrada_skup%C5%A1tine_Novog_Zelanda.jpg",
+   "date": "2023-11-18",
+   "used_for": "the middle of the front: windows, pediment and clock",
+   "sha1": "a6587b5e1bb8ed1d059a19faa7d12bb1ebadaa1e"
+  },
+  {
+   "kind": "photograph",
+   "title": "Roadworks outside old government buildings Wellington.jpg",
+   "author": "L Maule",
+   "licence": "CC-BY-4.0",
+   "url": "https://commons.wikimedia.org/wiki/File:Roadworks_outside_old_government_buildings_Wellington.jpg",
+   "date": "2020-09-29",
+   "used_for": "the south-west side: gable, windows",
+   "sha1": "7925892e587c6cc1e70a324f557c558c72fb5944"
+  },
+  {
+   "kind": "photograph",
+   "title": "VUW Law School.jpg",
+   "author": "User Bdsuler on de.wikipedia",
+   "licence": "public domain",
+   "url": "https://commons.wikimedia.org/wiki/File:VUW_Law_School.jpg",
+   "date": "2002-11",
+   "used_for": "the front from the south-west; colours",
+   "sha1": "0d068f3ba4d0d43754d8521fa86f0a1a7a3a8dce"
+  }
+ ],
+ "accuracy": [
+  "Measured parts: a median of 0.08 m from the 51,413 LiDAR points inside the building's outline, 90% within 0.20 m, and an RMSE of 0.23 m. 3,350 points that the survey marks as plants were left out. The model was shaped from the same points, so this isn't an independent test. Against the 1 m surface grid of the 2025 Wellington survey, away from edges, the median difference is 0.20 m.",
+  "Walls, windows and mouldings: measured in a photograph of 1916, whose camera position was worked out from ten points. Seven of them fit within about 0.3 m, the other three within about 0.6 m. The windows of the long side agree within about 0.1 m with those measured in a photograph of 2011.",
+  "The north-east half of the front and the north-east side are the mirror image of the other half. The photographs show the same number of bays on both halves of the front; none shows the north-east side.",
+  "The walls to the rear court and the two rear ends are not in any open photograph we found. Their windows are plain and spaced evenly. The two small rear porches are drawn from their roofs in the LiDAR points.",
+  "The top 6.2 m are the mast.",
+  "Colours: judged from photographs."
+ ],
+ "rights": {
+  "architects": [
+   {
+    "name": "William Henry Clayton",
+    "died": 1877,
+    "note": "Colonial Architect; design of 1876 (Heritage New Zealand, List No. 37)."
+   }
+  ],
+  "design_copyright": "Expired for the building of 1876, by New Zealand's term (life plus 50 years) and by the policy's test, life plus 70. The wings were lengthened in 1897 and 1907 in the same design. Heritage New Zealand and Wikipedia name no designer for that. Two architects then in government service died in 1920 (Pierre Burrows) and 1942 (John Campbell), but no page read links them to this work. The restoration of 1994 to 1996 went back to the appearance of 1907 (Heritage New Zealand).",
+  "panorama_table": "Wikimedia Commons, Freedom of panorama table, New Zealand, Buildings: yes (read 31 December 2026). By the owner's rule this table decides (hub #24, 02:03 UTC 27 December 2026; confirmed for our own models on hub #65, 16:00 UTC 30 December 2026).",
+  "heritage_law": "Historic Place Category 1, List No. 37 (Heritage New Zealand). The listing states no limit on images of the building.",
+  "trademarks": "New Zealand register searched on 31 December 2026 (IPONZ) by owner ('heritage new zealand*' and 'historic places trust*'): 11 marks, for the owner's own names and for Old St Paul's, two of them expired marks without words (315015 and 315016), whose pictures were not opened. A search by title was not possible: the register asked for a captcha, and we don't get round those. Other countries' registers were not searched.",
+  "other": "The coat of arms, urns, lettering and railings are not modelled.",
+  "owner_terms": "The owner, Heritage New Zealand Pouhere Taonga, says on its website (read 31 December 2026) that visitors may take pictures 'within and around' its properties for private purposes, and that such images 'may not be sold commercially or displayed publicly' without its permission. We took no photographs there. We used other people's open photographs, taken from the street or from other buildings except for the one of 2023, which was taken from the forecourt. Its logo and name are protected and are not used.",
+  "archived": "Copies of the photographs' licence details and the trade mark searches, read on 31 December 2026, are kept by the docs agent outside the repository."
+ },
+ "decision": {
+  "outcome": "use with conditions",
+  "design": "expired",
+  "opt_in": true,
+  "remove_on_request": true,
+  "release_alone": "after letters",
+  "conditions": [
+   "A letter goes to Heritage New Zealand Pouhere Taonga before the model is released on its own, for example on Zenodo.",
+   "The building's name and shape are not used in the project's branding, product names, logos or thumbnails."
+  ],
+  "filled_by": "docs agent, 31 December 2026",
+  "approved_by": "The project's owner, in general: 'I would like us to do a range of models for key buildings' (hub #65, 22:16 UTC 30 December 2026). The finished model has not been shown yet.",
+  "second_check": null,
+  "open_points": [
+   "Second check: pending (styles agent).",
+   "The owner has not seen the pictures yet.",
+   "Whether the building's owner's terms on images taken 'within and around' its properties matter for a model: for the project's owner to decide.",
+   "The trade mark register still has to be searched by title, by a person, and marks 315015 and 315016 opened."
+  ]
+ },
+ "checked": "2026-12-31"
+}

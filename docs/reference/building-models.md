@@ -15,6 +15,7 @@ Models of well-known buildings that the project has made itself. [ADR 0156](../d
 | Church of the Good Shepherd | Lake Tekapo | 0.07 m; 0.10 m on a survey not used for the shape | 0.25 m on both | 1,744 | In copyright by our test: opt-in, removed on request |
 | First Church of Otago | Dunedin | 0.14 m | at least 2.50 m; the spire is missing | 14,182 | Out of copyright |
 | Ferry Building | Auckland | 0.16 m | 0.30 m | 14,976 | Mostly out of copyright; the fifth storey of 1988 may not be: opt-in, removed on request |
+| Old Government Buildings | Wellington | 0.23 m | 0.44 m | 14,908 | Out of copyright; the building's owner has terms on images, so opt-in and removed on request |
 
 "What we draw today" is the shape the current code makes from the same LiDAR. Every model has a record beside its code, in `packages/core/src/three_dgeo_tiles/buildings/models/`, with its position, sources, credits, accuracy and rights.
 
@@ -201,3 +202,27 @@ Distance from the points of the 2024 Auckland LiDAR (CC BY 4.0) inside the build
 - **Measured from photographs:** windows, columns, arches and clock faces, in three photographs of 2007 whose camera positions we worked out from LiDAR points. The bays are drawn evenly about the middle.
 - **Copied:** the east end, from the west end. No open photograph we found shows it.
 - **Left out:** statues, lettering, ornament, signs, and the furniture on the terrace. A flag on the mast in the LiDAR isn't modelled, which is the largest difference in the tower row.
+
+## Old Government Buildings, Wellington
+
+![Left, grey blocks with a good roof and plain walls. Right, the model with its rows of windows, porches, pediment and chimneys](../evidence/building-models/old-government-buildings-current-code.jpg)
+
+*From the north. Left: the shape that today's code makes, without colours. Right: the model. Drawn with a simple script, not in the viewer. Contains data sourced from Toitū Te Whenua Land Information New Zealand and partners, CC BY 4.0.*
+
+We have no Wellington site yet. For the comparison, we ran the project's roof reconstruction on the building's OpenStreetMap outline with the 2019 to 2020 Wellington LiDAR (CC BY 4.0). Distance from the survey's points on the building, in metres, by height above the ground:
+
+| Part | Points | Model: median | 90% within | RMSE | Today: median | 90% within | RMSE |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Whole building | 51,413 | 0.08 | 0.20 | **0.23** | 0.04 | 0.36 | **0.44** |
+| Below 5 m | 1,899 | 0.16 | 1.49 | 0.70 | 0.77 | 2.07 | 1.19 |
+| Walls, 5 to 15 m | 3,085 | 0.08 | 0.28 | 0.18 | 0.55 | 1.90 | 1.08 |
+| Eaves and lower roof, 15 to 17 m | 19,295 | 0.09 | 0.19 | 0.15 | 0.04 | 0.19 | 0.19 |
+| Upper roof, 17 to 19 m | 23,497 | 0.06 | 0.13 | 0.14 | 0.03 | 0.09 | 0.09 |
+| Chimneys and mast, above 19 m | 3,294 | 0.08 | 0.21 | 0.19 | 0.09 | 0.36 | 0.42 |
+
+- **The gain is in the walls, porches and chimneys.** On the main roof, today's code is a little closer than the model.
+- **Left out of the comparison:** 3,350 points that the survey marks as plants.
+- **An independent test:** the 2025 survey, a 1 m grid, wasn't used for the shape. Away from edges, the median difference is 0.20 m for the model and 0.18 m for today's shape. A survey of 2013 to 2014 differs by 0.44 and 0.36 m. Both shapes lie to the same side of it, so most of that is an offset between the surveys.
+- **Measured from photographs:** walls, windows and porches, in a view of 1916, and the long side's windows also in one of 2011. The restoration of 1994 to 1996 went back to the appearance of 1907, so the old view still fits. The north-east half is the mirror image of the other.
+- **Not seen:** the walls to the rear court and the rear ends, which have plain, evenly spaced windows in the model.
+- **Left out:** weatherboards, corner blocks, brackets, the coat of arms, urns and railings.

@@ -18,6 +18,7 @@ DIGESTS = {
     "first_church_otago": "3eab375a58bb2599",
     "good_shepherd_tekapo": "91c5eef6d5968ac2",
     "larnach_castle": "68e3e99d33470830",
+    "old_government_buildings": "2c7f3bf70f81729b",
     "sky_tower": "dd53224ae8aba9a2",
     "st_matthews_auckland": "2d104bf534ae923e",
     "st_patricks_auckland": "29d05a2c73f5728b",
@@ -186,6 +187,21 @@ def test_the_ferry_building_matches_its_measurements() -> None:
     assert tile[:, 2].max() == pytest.approx(24.48, abs=0.001)
     a = np.radians(-19.3)
     assert np.ptp(tile @ [np.cos(a), np.sin(a), 0]) == pytest.approx(63.3, abs=0.01)
+
+
+def test_the_old_government_buildings_match_their_measurements() -> None:
+    """The mast's foot is over the front, all 22 chimneys are 20.3 m high, and the eaves of
+    the two long sides are 80.3 m apart."""
+    m = models.build("old_government_buildings")
+    a = np.radians(34.23)
+    x = [np.cos(a), np.sin(a), 0.0]
+    stacks = [s for s in m.solids if s.material == "chimney" and s.vertices[:, 2].max() > 20]
+    assert len(stacks) == 22
+    assert {round(float(s.vertices[:, 2].max()), 2) for s in stacks} == {20.3}
+    roof = np.concatenate([s.vertices for s in m.solids if s.material == "roof"])
+    assert np.ptp(roof @ x) == pytest.approx(80.34, abs=0.01)
+    top = np.concatenate([s.vertices for s in m.solids if s.material == "trim"])
+    assert np.abs(top[top[:, 2] > 26.5] @ x).max() < 0.06
 
 
 def test_a_prism_faces_outwards_either_way_round() -> None:
