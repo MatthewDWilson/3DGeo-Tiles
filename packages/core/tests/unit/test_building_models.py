@@ -24,7 +24,7 @@ DIGESTS = {
     "larnach_castle": "68e3e99d33470830",
     "old_government_buildings": "2c7f3bf70f81729b",
     "old_st_pauls_wellington": "c8a09c53da9d2d02",
-    "parliamentary_library_wellington": "bf5e65a8e50b72f7",
+    "parliamentary_library_wellington": "3a4619e52b00797f",
     "st_mary_of_the_angels_wellington": "289ef8ab9fada779",
     "sky_tower": "dd53224ae8aba9a2",
     "st_matthews_auckland": "2d104bf534ae923e",
@@ -43,6 +43,9 @@ def test_model_is_watertight_and_within_budget(name: str) -> None:
     for i, s in enumerate(m.solids):
         assert mesh.open_edges(s) == 0, (i, s.material)
         assert mesh.volume(s) > 0, (i, s.material)
+        p = s.vertices[s.triangles]
+        area = np.linalg.norm(np.cross(p[:, 1] - p[:, 0], p[:, 2] - p[:, 0]), axis=1) / 2
+        assert area.min() > 1e-6, (i, s.material, "a triangle without a surface has no normal")
 
 
 @pytest.mark.parametrize("name", models.names())

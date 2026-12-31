@@ -18,7 +18,7 @@ Models of well-known buildings that the project has made itself. [ADR 0156](../d
 | Old Government Buildings | Wellington | 0.23 m | 0.44 m | 14,908 | Out of copyright; opt-in and removed on request |
 | Old St Paul's | Wellington | 0.24 m | 0.85 m | 7,974 | Out of copyright, without the vestry of 1944; opt-in and removed on request |
 | St Mary of the Angels | Wellington | 0.20 m; 0.11 m (median) on a survey not used for the shape | 0.46 m | 14,596 | Perhaps in copyright, through one of its two architects: opt-in, removed on request |
-| Parliamentary Library | Wellington | 0.31 m; 0.18 m without the rooflights, which are left out | 2.11 m | 14,908 | Out of copyright; a government building in use: opt-in, removed on request |
+| Parliamentary Library | Wellington | 0.31 m; 0.18 m without the rooflights, which are left out | 2.11 m | 14,936 | Mostly out of copyright; the rear, rebuilt in the 1990s, may not be. A government building in use: opt-in, removed on request |
 | ChristChurch Cathedral, before the 2011 earthquakes (the default) | Christchurch | 0.18 m on the roofs that still stand | 0.21 m on the same roofs; no tower or west front, which are gone | 14,698 | Out of copyright; opt-in and removed on request |
 | ChristChurch Cathedral, as surveyed in December 2024 | Christchurch | 0.15 m (median, not RMSE) from a 1 m grid | 0.31 m (median) | 7,954 | As above |
 
@@ -327,7 +327,8 @@ Distance from the LiDAR points of 2019 to 2020, in metres:
 - **Why today's shape is a plain block:** the reconstruction gives this roof false spikes, about 75 m above the ground. The build's own check rejects a shape like that and uses a flat-topped block.
 - **Another survey agrees:** the median difference from the 1 m grid of 2025, which we didn't use for the shape, is 0.01 m, and the median size of the difference is 0.24 m.
 - **The entrance front, the porch and the south walls** are measured from three photographs whose cameras were worked out together.
-- **Guesses:** all windows of the north side and of the rear part. No open photograph shows them. The walls, roofs, gables and chimneys there are measured.
+- **The west wall's windows** come from an aerial view of August 1992. In June 1993 that wall stood alone, held up by steel frames, while the part behind it was rebuilt. We assume that its windows haven't changed.
+- **Guesses:** the windows of the north side and of the low south wing at the back. No open photograph shows them as they are now. The walls, roofs, gables and chimneys there are measured.
 - **Left out:** the bridge to Parliament House of the 1990s, four rooflights in the light well, and a low flat-roofed part at the back. We don't know who designed them.
 - **Simplified:** the patterns of the gold bands and of the iron railings on the roofs. The lion over the porch is a plain shape.
-- **Rights:** Thomas Turnbull died in 1907 and John Campbell in 1942, so the design is out of copyright.
+- **Rights:** Thomas Turnbull died in 1907 and John Campbell in 1942, so their design is out of copyright. The rear was rebuilt from 1992 to 1995 by designers we haven't found named, so that part may still be in copyright.

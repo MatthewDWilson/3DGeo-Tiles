@@ -13,13 +13,16 @@ chimneys, the porch and its steps.
 
 **Measured from photographs:** the entrance front, the porch and the south walls of the two front
 blocks. The cameras of three photographs were worked out together, from points that LiDAR also
-measured.
+measured. The windows of the west wall come from an aerial view of 1992.
+
+**Rebuilt from 1992 to 1995:** everything behind that west wall, which was kept. The roofs, the
+north gables and the low south wing at the back are of that time.
 
 **Drawn plainly:** the lion over the porch is a plain shape, not a copy of the sculpture. The
 leaf and tile patterns of the gilt bands are flat colour.
 
-**Guesses:** the windows of the north side and of the whole rear part, which no open photograph
-shows.
+**Guesses:** the windows of the north side and of the low south wing at the back, which no open
+photograph shows as they are now.
 
 **Left out:** the bridge to Parliament House of the 1990s, four rooflights in the light well, and a
 low flat-roofed part at the back. Who designed them, and when, isn't known to us.
@@ -330,7 +333,10 @@ def _arcade(s: _Library, axis: str, face: float, out: int, lo: float, hi: float,
         for y0, y1 in itertools.pairwise(ys):
             z0, z1 = arch(half, rise, spring, y0), arch(half, rise, spring, y1)
             for d in (1, -1):
-                s.m.prism("wall", [(c + d * y0, z0), (c + d * y1, z1), (c + d * y1, max(top, z0)), (c + d * y0, max(top, z0))], axis, back, face)  # noqa: E501  # fmt: skip
+                part = [(c + d * y0, z0), (c + d * y1, z1), (c + d * y1, max(top, z0))]
+                if top > z0:  # at the crown of the great arch the two meet
+                    part.append((c + d * y0, top))
+                s.m.prism("wall", part, axis, back, face)
         ring = [math.pi / 2 * k / 4 for k in range(5)]
         for q0, q1 in itertools.pairwise(ring):
             a0, a1, b0, b1 = half * math.sin(q0), half * math.sin(q1), wide * math.sin(q0), wide * math.sin(q1)  # noqa: E501  # fmt: skip
@@ -441,10 +447,14 @@ def _rear(s: _Library) -> None:
     s.box("trim", -29.0, -14.2, 12.6, 14.75, 28.2, 30.5)
     s.box("roof", -19.5, -5.0, 4.4, 5.25, 28.2, 32.87)
     s.box("roof", -19.5, -5.0, -3.75, -3.0, 28.2, 32.87)
+    # Windows of the old west wall, as they were in 1992
+    for y in (11.34, 9.83, 6.17, 4.64, 0.94, -0.55, -3.25, -7.0):
+        s.k.plate("glass", pointed(0.4, 0.5, 26.85, 25.05, 2), "x", y, -29.65, -1, 0.05)
+        if y > -7:
+            s.k.plate("glass", pointed(0.4, 0.5, 21.95, 19.6, 2), "x", y, -29.65, -1, 0.05)
+    s.k.plate("glass", pointed(0.4, 0.45, 21.2, 20.3, 2), "x", -6.3, -29.65, -1, 0.05)
+    s.k.plate("dark", rect(0.7, 17.3, 20.1), "x", -6.3, -29.65, -1, 0.05)
     # Windows: guesses
-    for y in (-6.0, -1.5, 3.0, 7.6, 12.0):
-        s.lancet("x", y, -29.65, -1, plain=True)
-        s.square("x", y, -29.65, -1, plain=True)
     for x, face in ((-27.4, 14.3), (-23.6, 14.3), (-19.3, 15.35), (-16.7, 15.35)):
         s.lancet("y", x, face, 1, plain=True)
         s.square("y", x, face, 1, plain=True)

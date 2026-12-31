@@ -69,13 +69,24 @@
    "date": "2006-12-28",
    "used_for": "measured: the entrance front and the porch, a second time",
    "sha1": "9d4172034cb3fb99db954533016a384eed733cec"
+  },
+  {
+   "kind": "photograph",
+   "title": "Parliament House, Wellington, August 1992.jpg",
+   "author": "New Zealand Parliament",
+   "licence": "CC-BY-4.0",
+   "url": "https://commons.wikimedia.org/wiki/File:Parliament_House,_Wellington,_August_1992.jpg",
+   "date": "1992-08-31",
+   "used_for": "measured: the windows of the old west wall",
+   "sha1": "f03bf8bd3eb7881b5c81e4cfae8b9cf7cf8cac8c"
   }
  ],
  "accuracy": [
   "Measured parts: a median of 0.05 m from the 43,206 LiDAR points that the survey marks as building or leaves unmarked, inside the building's outline, 90% within 0.29 m, and an RMSE of 0.31 m. Without the 1,485 points on the four rooflights, which are left out, the RMSE is 0.18 m. For the entrance front and the porch it is 0.12 m. The points on the bridge and on the low flat-roofed part at the back, also left out, are not counted. The model was shaped from the same points, so this isn't an independent test.",
   "Another survey, as a 1 m surface grid that was not used for the shape: the median difference from the survey of 2025 is 0.01 m, and the median size of the difference is 0.24 m, over 1,742 cells. For the survey of 2013 to 2014 they are 0.34 m and 0.42 m.",
   "The entrance front, the porch and the south walls of the two front blocks: the cameras of three photographs were worked out together, from points that LiDAR also measured, with misfits mostly of 1 to 5 pixels in pictures scaled to 3,840 pixels. The tops of the two front gables came out at 36.83 m; the highest LiDAR points on them lie between 36.5 and 36.8 m.",
-  "Not in any open photograph we found, so guessed: all windows of the north side and of the rear part, and the round windows in the gables there. Their walls, roofs, gables and chimneys are measured.",
+  "The west wall's windows: from an aerial view of 1992, whose camera was worked out from LiDAR points on this building and on Parliament House. The wall's parapet came out at 29.4 m (LiDAR: 29.5 m) and its north corner within 0.6 m. A photograph of June 1993 shows this wall kept, held up by steel frames, while everything behind it was gone. We assume that its windows are still the same.",
+  "Guessed, because no open photograph we found shows them as they are now: the windows of the north side, of the low south wing at the back, and the round windows in the rear gables. The walls, roofs, gables and chimneys there are measured.",
   "Colours: judged from photographs."
  ],
  "rights": {
@@ -89,11 +100,16 @@
     "name": "John Campbell",
     "died": 1942,
     "note": "Government architect; finished it with two storeys, and redrew the parapets, gables and roof (the same pages, and 'John Campbell (architect)')."
+   },
+   {
+    "name": "Designers of the rebuilding of 1992 to 1995",
+    "died": null,
+    "note": "Not named on the pages we read. Heritage New Zealand's page for Parliament House lists Warren and Mahoney among its construction professionals, without a role or a date; Wikipedia's page on the firm lists 'Parliament buildings and library'."
    }
   ],
-  "design_copyright": "Expired, by New Zealand's term (life plus 50 years) and by the policy's test, life plus 70 (Campbell: the end of 2012). The refurbishment of the 1990s put back parts of the roof that had been taken off, to the original design (Wikipedia), so it adds no new design that we know of. Its bridge to Parliament House is left out. So are four rooflights and a low flat-roofed part at the back, whose designers and dates we don't know.",
-  "panorama_table": "Not needed, because the design is out of copyright. Wikimedia Commons, Freedom of panorama table, New Zealand, Buildings: yes (read 31 December 2026).",
-  "heritage_law": "On the New Zealand Heritage List as No. 217 (Wikipedia). Heritage New Zealand's own page for it couldn't be read by our tools.",
+  "design_copyright": "The original design: expired, by New Zealand's term (life plus 50 years) and by the policy's test, life plus 70 (Campbell: the end of 2012). The rear part was taken down behind its west wall by June 1993 and rebuilt (photographs of August 1992 and June 1993 on Wikimedia Commons). Heritage New Zealand says that four gables removed in the 1950s were rebuilt and the original rose windows replicated. The rear roofs, the north side behind the front block and the low south wing are therefore of the 1990s, by designers we could not name, and may be in copyright. Left out: the bridge to Parliament House, four rooflights and a low flat-roofed part at the back.",
+  "panorama_table": "Needed for the parts of the 1990s. Wikimedia Commons, Freedom of panorama table, New Zealand, Buildings: yes (read 31 December 2026).",
+  "heritage_law": "On the New Zealand Heritage List as No. 217 (Heritage New Zealand's page, read 31 December 2026: designed by Thomas Turnbull, begun in 1897, completed in 1899 with two of three storeys; Campbell redesigned the parapet, gables and roof). A listing covers work on the building, not models of it.",
   "trademarks": "Not searched yet. The New Zealand register asks for a captcha, and we don't get round those. The project's owner makes the search by hand (row T5 of issue #361).",
   "other": "A government building in use, inside Parliament's grounds (policy section 5.5). No New Zealand law that limits models or images of its outside was found when the Beehive's record was made, but that search wasn't exhaustive. The model shows only the outside, as open government LiDAR and public photographs show it: no rooms, cameras, vents or guard posts. The lion over the porch is a plain shape. No flag, coat of arms or sign is modelled.",
   "owner_terms": "Parliament's 'Protocol for interviewing, filming, and photography in Parliament Buildings' (June 2023) covers the inside of the buildings and says nothing on the outside, on models or on commercial use. Parliament's website licenses its own content under CC BY, except flags, emblems and names. The government's own site (beehive.govt.nz) gave an empty page, so its terms are unread. All read on 31 December 2026. Nothing from these websites was used.",
@@ -101,7 +117,7 @@
  },
  "decision": {
   "outcome": "use with conditions",
-  "design": "expired",
+  "design": "freedom of panorama",
   "opt_in": true,
   "remove_on_request": true,
   "release_alone": "after letters",
@@ -115,7 +131,7 @@
   "second_check": null,
   "open_points": [
    "Second check: pending (styles agent).",
-   "The project's owner has not seen this model yet. They are checking precedence for models of the Beehive, which stands in the same grounds, and the answer may matter for this building too.",
+   "The project's owner has not seen this model yet. Its rear part was rebuilt in the 1990s and may be in copyright, so the general yes for buildings out of copyright does not cover it. They are also checking precedence for models of the Beehive, in the same grounds, and the answer may matter here too.",
    "The search of New Zealand's trade mark register, which the project's owner makes (row T5 of issue #361)."
   ]
  },
