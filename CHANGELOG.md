@@ -2,6 +2,11 @@
 
 All notable changes to 3DGeo-Tiles are recorded here. The format loosely follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions follow [Semantic Versioning](https://semver.org); see `VERSIONING.md` for the project's policy and why it starts at 0.1.0.
 
+## [0.297.4] — 2026-12-31
+
+### Added
+- **A script for the validation results table** (v1.0 plan, V5f). `scripts/evaluate/results_table.py` collects each site's QA figures and each accuracy check from finished products, and writes `docs/reference/validation.{json,md}`. It refuses a product that failed QA, and a terrain score for a site that was not built from that terrain. The page itself is filled once, from the rebuild for v1.0.
+
 ## [0.297.3] — 2026-12-31
 - **`fetch-library` gets tree library 1.49.0** ([3DGeo-Flora v1.49.0](https://github.com/MatthewDWilson/3DGeo-Flora/releases/tag/v1.49.0), lock sha256 `3943f8ac…6038a`: 469 models, 517 textures, 3 catalogue files). The checked-in `flora.lock.json` was still the 1.45.0 lock (#373), so a fetched library now matches main, with every plant's scientific, English and te reo Māori names and the town plants. No build output changes: a build uses the library version its code names.
 
