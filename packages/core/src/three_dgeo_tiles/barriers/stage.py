@@ -65,7 +65,7 @@ from three_dgeo_tiles.transport.stage import (
     terrain_meshes,
     width_for,
 )
-from three_dgeo_tiles.water.stage import channels
+from three_dgeo_tiles.water.stage import CHANNELS_VERSION, channels
 
 log = get_logger(__name__)
 
@@ -224,7 +224,7 @@ class BarriersStage:
 
     def extra_fingerprint(self, ctx: BuildContext) -> dict[str, Any] | None:
         """The gate-gap version, only where the style sets ``barrier.gate_gap_m``, the
-        settings of the bridge decks that barriers stand on, and the channel widths."""
+        settings of the bridge decks that barriers stand on, and the channels of water lines."""
         style = style_of(ctx)
         if "barrier" not in style.doc:
             return None
@@ -234,7 +234,10 @@ class BarriersStage:
                 "skip_subtypes": list(ctx.config["transport"]["skip_subtypes"]),
                 "roofs": dict(ctx.config["buildings"].get("bridge_roof") or {}),
             },
-            "channel_width_m": dict(ctx.config["water"]["channel_width_m"]),
+            "channels": {
+                "version": CHANNELS_VERSION,
+                "width_m": dict(ctx.config["water"]["channel_width_m"]),
+            },
         }
         if style.section("barrier").get("gate_gap_m") is not None:
             extra["gate_gap"] = rules.GATE_GAP_VERSION

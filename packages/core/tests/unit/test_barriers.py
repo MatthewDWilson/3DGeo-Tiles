@@ -491,6 +491,7 @@ def test_gate_gap_enters_the_fingerprint_only_with_the_key(
 
     from three_dgeo_tiles.barriers import stage as bs
     from three_dgeo_tiles.style import default_style_path
+    from three_dgeo_tiles.water import stage as ws
 
     doc = json.loads(default_style_path().read_text())
 
@@ -512,9 +513,16 @@ def test_gate_gap_enters_the_fingerprint_only_with_the_key(
     # always: the decks that mapped barriers may stand on, and the widths of the channels
     assert plain == {
         "bridges": {"profile": {"station_m": 2.0}, "skip_subtypes": ["water"], "roofs": {}},
-        "channel_width_m": {"stream": 3.0},
+        "channels": {"version": 1, "width_m": {"stream": 3.0}},
     }
     assert st.extra_fingerprint(_Style({})) is None  # type: ignore[arg-type]
+    # a change of the channels' shape rebuilds the water and the barriers
+    monkeypatch.setattr(bs, "CHANNELS_VERSION", 2)
+    monkeypatch.setattr(ws, "CHANNELS_VERSION", 2)
+    monkeypatch.setattr(ws, "style_of", lambda ctx: ctx)
+    assert st.extra_fingerprint(_Style(doc))["channels"]["version"] == 2  # type: ignore
+    assert ws.WaterStage().extra_fingerprint(_Style(doc))["channels"] == 2  # type: ignore
+    monkeypatch.setattr(bs, "CHANNELS_VERSION", 1)
     on = {**doc, "barrier": {**doc["barrier"], "gate_gap_m": 3.8}}
     fp = st.extra_fingerprint(_Style(on))  # type: ignore[arg-type]
     assert fp == {**plain, "gate_gap": rules.GATE_GAP_VERSION}
