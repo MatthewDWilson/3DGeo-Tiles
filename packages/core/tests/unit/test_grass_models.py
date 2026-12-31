@@ -83,7 +83,7 @@ def test_fallback_textures_are_cut_out_pngs() -> None:
         img = Image.open(BytesIO(make()))
         assert img.mode == "RGBA", fname
         alpha = np.asarray(img)[..., 3]
-        assert 0.02 < (alpha > 0).mean() < 0.9, fname
+        assert 0.02 < (alpha > 127).mean() < 0.9, fname
 
 
 @pytest.mark.parametrize("name", NAMES)
@@ -104,15 +104,13 @@ def test_cards_stand_upright_in_gltf(name: str) -> None:
         assert vs.max() == pytest.approx(1.0) and vs.min() == pytest.approx(gm.TIP_INSET)
 
 
-def test_fallback_blades_rise_from_the_bottom_of_the_image() -> None:
-    """The generated fallback card has the same up as the photo cards: base at the bottom."""
-    import io
-
-    from PIL import Image
-
-    png = gm._blades((120, 110, 70), 3)
+@pytest.mark.parametrize("sp", sorted(set(gm.SPECIES.values())))
+def test_blades_rise_from_the_bottom_of_the_image(sp: str) -> None:
+    """The drawn card has the same up as a photo card: base at the bottom."""
+    png = gm.TEXTURES[f"leaf_grass_{sp}.png"]()
     alpha = np.asarray(Image.open(io.BytesIO(png)).convert("RGBA"))[:, :, 3] > 127
-    top, *_, bottom = np.array_split(alpha, 4, axis=0)
+    middle = alpha[:, alpha.shape[1] // 4 : alpha.shape[1] * 3 // 4]
+    top, *_, bottom = np.array_split(middle, 4, axis=0)
     assert bottom.mean() > top.mean()
 
 
@@ -247,28 +245,36 @@ def test_every_tuft_stops_short_of_the_card_tip() -> None:
             assert float(p.uvs[:, 1].min()) == pytest.approx(gm.TIP_INSET), (name, p.name)
 
 
-def _tip_cover(png: bytes, cutoff: float, levels: int) -> list[float]:
-    """The share of the card's upper half that is drawn, near and at each mip level."""
-    a = np.asarray(Image.open(io.BytesIO(png)).convert("RGBA"))[..., 3] / 255.0
-    out = []
-    for _ in range(levels + 1):
-        out.append(float((a[: a.shape[0] // 2] > cutoff).mean()))
-        a = a.reshape(a.shape[0] // 2, 2, a.shape[1] // 2, 2).mean(axis=(1, 3))
+def _from_afar(png: bytes, levels: int) -> list[np.ndarray]:
+    """The card as drawn (0 to 1), and at each of the graphics card's smaller copies."""
+    a = np.asarray(Image.open(io.BytesIO(png)).convert("RGBA")) / 255.0
+    out = [a]
+    for _ in range(levels):
+        h, w = a.shape[:2]
+        a = a.reshape(h // 2, 2, w // 2, 2, 4).mean(axis=(1, 3))
+        out.append(a)
     return out
 
 
 @pytest.mark.parametrize("sp", sorted(set(gm.SPECIES.values())))
-def test_blade_tips_keep_their_cover_at_a_distance(sp: str) -> None:
-    """With thin tips and a cut-off of 0.5, a tuft lost half its tips one mip level down
-    and stood as a stump."""
-    spec = gm.MATERIALS[f"leaves_grass_{sp}"]
-    near, *far = _tip_cover(gm.TEXTURES[spec["texture"]](), spec.get("cutoff", 0.5), 3)
-    assert min(far) > 0.75 * near, sp
+def test_a_tuft_keeps_its_shape_and_colour_at_a_distance(sp: str) -> None:
+    """The first ten species had a card whose tips vanished a few metres away, on a black
+    ground: a tussock stood as a dark stump (Kaiapoi, 1 January 2027)."""
+    near, *far = _from_afar(gm.TEXTURES[f"leaf_grass_{sp}.png"](), 4)
 
+    def shape(a: np.ndarray) -> tuple[float, float, float]:
+        on = a[..., 3] > 0.5
+        rows = np.flatnonzero(on.any(axis=1))
+        columns = np.flatnonzero(on[: on.shape[0] * 3 // 4].any(axis=0))
+        return (
+            1.0 - rows[0] / on.shape[0],
+            (columns[-1] - columns[0] + 1) / on.shape[1],
+            float(a[on][:, :3].mean()),
+        )
 
-def test_only_thin_grasses_have_a_cut_off_of_their_own() -> None:
-    from three_dgeo_tiles.vegetation import instancing as inst
-
-    own = {part for part, spec in inst.MATERIALS.items() if "cutoff" in spec}
-    assert own <= {f"{k}_grass_{sp}" for k in ("leaves", "heads") for sp in gm.THIN_TIPS}
-    assert "leaves_grass_tussock_silver" in {p for p, s in gm.MATERIALS.items() if "cutoff" in s}
+    height, width, bright = shape(near)
+    assert height > 0.8 and width > 0.5
+    for a in far:
+        h, w, b = shape(a)
+        assert h > 0.85 * height and w > 0.75 * width, sp
+        assert b == pytest.approx(bright, rel=0.15), sp

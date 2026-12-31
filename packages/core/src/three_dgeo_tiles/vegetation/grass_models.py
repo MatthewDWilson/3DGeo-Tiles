@@ -230,22 +230,6 @@ SEEDS: dict[str, int] = {
     name: 900 + i for i, name in enumerate(sorted(set(FORMS) - set(_LATER_SEEDS)))
 } | _LATER_SEEDS
 
-#: Rough colours for the generated fallback cards (before the M12 agent's photo cards):
-#: the leaf colour per species from the table (ESTIMATE from photos).
-LEAF_RGB: dict[str, tuple[int, int, int]] = {
-    "tussock_red": (139, 113, 87),
-    "tussock_silver": (138, 130, 86),
-    "toetoe": (62, 88, 52),
-    "harakeke": (52, 78, 46),
-    "grass_rough": (96, 122, 64),
-    "marram": (128, 140, 112),
-    "triodia_hummock": (140, 146, 104),
-    "pampas": (98, 124, 112),
-    "bluestem_little": (127, 163, 137),
-    "alang_alang": (150, 170, 70),
-}
-
-
 #: All-year heads' colours (fallback cards): the kōrari stalk after flowering,
 #: Triodia's straw seed stems, alang-alang's white silky heads (``target_forms.md``).
 HEAD_RGB: dict[str, tuple[int, int, int]] = {
@@ -276,7 +260,7 @@ def _cross(a: F, b: F) -> F:
 
 
 #: A card's texture coordinates, base then tip: glTF puts v = 0 at the image's top row,
-#: and the grass cards (the photo cards and :func:`_blades`) have their base at the
+#: and the grass cards (the photo cards and :func:`_blade_card`) have their base at the
 #: bottom of the image and the tips at the top, so the base is v = 1 and the tip v = 0.
 _CARD_UV_UP = np.array([[0.0, 1.0], [1.0, 1.0], [1.0, 0.0], [0.0, 0.0]])
 
@@ -447,29 +431,6 @@ def tuft(name: str, seed: int | None = None) -> Model:
     return b.model(name, "generated (grass_models)")
 
 
-def _blades(rgb: tuple[int, int, int], seed: int, w: int = 256, h: int = 512) -> bytes:
-    """A fallback leaf card: arching blades from the bottom centre, alpha-cut, until the
-    M12 agent's photo card replaces it."""
-    from three_dgeo_tiles.vegetation.instancing import _png
-
-    rng = np.random.default_rng([seed, 5])
-    img = np.zeros((h, w, 4), dtype=np.uint8)
-    for _ in range(70):
-        x0 = w / 2 + rng.normal(0.0, w * 0.06)
-        lean = rng.uniform(-0.45, 0.45)
-        length = h * rng.uniform(0.55, 1.0)
-        shade = rng.uniform(0.75, 1.15)
-        col = np.clip(np.asarray(rgb) * shade, 0, 255).astype(np.uint8)
-        for t in np.linspace(0.0, 1.0, int(length)):
-            y = int(h - 1 - t * length)
-            x = int(x0 + lean * w * 0.6 * t**1.6)
-            half = max(0, int(2.5 * (1 - t)))
-            if 0 <= y < h:
-                img[y, max(0, x - half) : min(w, x + half + 1), :3] = col
-                img[y, max(0, x - half) : min(w, x + half + 1), 3] = 255
-    return _png(img)
-
-
 def _plume(rgb: tuple[int, int, int], seed: int, w: int = 128, h: int = 256) -> bytes:
     """A fallback all-year head card: a thin stem up the middle with a soft plume in its
     upper third, alpha-cut."""
@@ -514,6 +475,9 @@ class Blades:
     dead: str = "#8a8070"
     dead_share: float = 0.0
     dead_rise: float = 0.5
+    #: Width (texels) of a faint border round every blade (:func:`_halo`), so that thin tips
+    #: are still drawn from a distance.
+    halo: int = 4
 
 
 #: Blade shapes, widths and colours from the small-plants agent's report (29 Dec 2026;
@@ -527,7 +491,7 @@ BLADES: dict[str, Blades] = {
     "spinifex": Blades(
         46, 0.20, 0.47, (0.5, 1.0), 0.18, (5.0, 8.0),
         (("#8d9266", 4), ("#a5aa80", 2.5), ("#bdc198", 1), ("#747150", 1.5)),
-        dead="#b5a27c", dead_share=0.12, dead_rise=0.45,
+        dead="#b5a27c", dead_share=0.12, dead_rise=0.45, halo=7,
     ),
     "deergrass": Blades(
         230, 0.34, 0.49, (0.62, 1.0), 0.9, (3.0, 4.5),
@@ -548,6 +512,59 @@ BLADES: dict[str, Blades] = {
         90, 0.26, 0.46, (0.6, 1.0), 0.25, (6.0, 9.0),
         (("#b0a874", 4), ("#9aa06c", 2.5), ("#c6b98a", 2)),
         dead="#c9b991", dead_share=0.35, dead_rise=0.7,
+    ),
+    # -- the first ten, drawn blade by blade from 1 January 2027: until then they had a
+    # placeholder, a thin bundle that shrank to a stump a few metres away. Their main
+    # colours are those of the table (ESTIMATE from photos), with darker and paler ones. --
+    "tussock_red": Blades(
+        190, 0.20, 0.47, (0.6, 1.0), 0.55, (4.0, 6.0),
+        (("#8b7157", 4), ("#a3825a", 2.2), ("#6f5a44", 1.6), ("#7d7a4c", 1.4)),
+        dead="#8f8068", dead_share=0.12, dead_rise=0.6, halo=5,
+    ),
+    "tussock_silver": Blades(
+        190, 0.22, 0.47, (0.6, 1.0), 0.45, (4.0, 6.0),
+        (("#8a8256", 4), ("#a39a6c", 2.4), ("#73704a", 1.6), ("#b5ad84", 1)),
+        dead="#958b6c", dead_share=0.14, dead_rise=0.6, halo=5,
+    ),
+    "toetoe": Blades(
+        170, 0.20, 0.48, (0.6, 1.0), 0.8, (4.5, 7.0),
+        (("#4f6e40", 4), ("#61804c", 2.4), ("#3e5834", 1.8), ("#7f9360", 0.8)),
+        dead="#857a58", dead_share=0.1, dead_rise=0.5, halo=5,
+    ),
+    "harakeke": Blades(
+        10, 0.42, 0.34, (0.84, 1.16), 0.10, (46.0, 66.0),
+        (("#4a6b40", 4), ("#5b7c4a", 2), ("#3d5836", 2), ("#7b8a55", 0.5)),
+        dead="#8a7a58", dead_share=0.12, dead_rise=0.6, halo=3,
+    ),
+    "grass_rough": Blades(
+        130, 0.40, 0.44, (0.5, 1.0), 0.45, (5.0, 8.0),
+        (("#607a40", 4), ("#75904e", 2.4), ("#4f6636", 1.6), ("#9aa468", 1)),
+        dead="#968c64", dead_share=0.12, dead_rise=0.6, halo=5,
+    ),
+    "marram": Blades(
+        170, 0.24, 0.46, (0.6, 1.0), 0.35, (4.0, 6.0),
+        (("#808c70", 4), ("#96a184", 2.4), ("#69755a", 1.6), ("#b0b08a", 0.8)),
+        dead="#9c9070", dead_share=0.12, dead_rise=0.6, halo=5,
+    ),
+    "triodia_hummock": Blades(
+        200, 0.60, 0.40, (0.55, 1.0), 0.05, (4.0, 5.5),
+        (("#8c9268", 4), ("#a3a57a", 2.4), ("#747b54", 1.6), ("#c0b684", 1)),
+        dead="#b3a67e", dead_share=0.2, dead_rise=0.6, halo=5,
+    ),
+    "pampas": Blades(
+        190, 0.20, 0.48, (0.6, 1.0), 0.85, (4.0, 6.0),
+        (("#627c70", 4), ("#789182", 2.4), ("#4f675c", 1.6), ("#93a17e", 0.8)),
+        dead="#948864", dead_share=0.12, dead_rise=0.5, halo=5,
+    ),
+    "bluestem_little": Blades(
+        120, 0.26, 0.34, (0.6, 1.0), 0.15, (5.0, 7.5),
+        (("#7fa389", 4), ("#94b096", 2), ("#698a72", 1.8), ("#a08a68", 1)),
+        dead="#a98a62", dead_share=0.12, dead_rise=0.5, halo=5,
+    ),
+    "alang_alang": Blades(
+        64, 0.34, 0.42, (0.55, 1.0), 0.18, (9.0, 14.0),
+        (("#96aa46", 4), ("#a9bb5e", 2.2), ("#7d9038", 1.8), ("#b7a468", 0.8)),
+        dead="#b89a68", dead_share=0.14, dead_rise=0.5,
     ),
 }  # fmt: skip
 
@@ -637,7 +654,35 @@ def _blade_card(sp: str, size: int = 512) -> bytes:
                     break
         g = rng.uniform(0.82, 1.12)
         _stroke(img, pts, rng.uniform(*f.width), 1.2, rgb, 0.55 * g, 1.05 * g)
-    return _png(_at_colour(img, f))
+    img = _at_colour(img, f)
+    return _png(_halo(img, f.halo))
+
+
+#: Alpha of a border texel: just under the cut-off (0.5), so it is never seen up close.
+HALO_ALPHA = 108
+
+
+def _halo(img: npt.NDArray[np.uint8], width: int) -> npt.NDArray[np.uint8]:
+    """The card with its colours carried out into the clear texels, the nearest ``width``
+    of them half clear. The graphics card's smaller copies average a tip with what is
+    round it: with nothing there, tips fall under the cut-off and their edges go black."""
+    out = img.copy()
+    have = img[..., 3] > 0
+    for step in range(max(width, 24)):
+        colour = out[..., :3].astype(np.int64) * have[..., None]
+        total, count = np.zeros_like(colour), np.zeros(have.shape, dtype=np.int64)
+        for axis, by in ((0, 1), (0, -1), (1, 1), (1, -1)):
+            edge = [slice(None), slice(None)]
+            edge[axis] = slice(0, 1) if by > 0 else slice(-1, None)
+            c, n = np.roll(colour, by, axis), np.roll(have, by, axis).astype(np.int64)
+            c[tuple(edge)], n[tuple(edge)] = 0, 0  # nothing comes round from the other side
+            total, count = total + c, count + n
+        new = (count > 0) & ~have
+        out[new, :3] = (total[new] // count[new][:, None]).astype(np.uint8)
+        if step < width:
+            out[new, 3] = HALO_ALPHA
+        have |= new
+    return out
 
 
 def _at_colour(img: npt.NDArray[np.uint8], f: Blades) -> npt.NDArray[np.uint8]:
@@ -791,28 +836,11 @@ _HEAD_CARDS: dict[str, Callable[[], bytes]] = {
 
 
 def _fallback(sp: str) -> Callable[[], bytes]:
-    if sp in BLADES:
-        return lambda: _blade_card(sp)
-    return lambda: _blades(LEAF_RGB[sp], SEEDS[sp])
+    return lambda: _blade_card(sp)
 
 
 def _head_fallback(sp: str) -> Callable[[], bytes]:
     return lambda: _plume(HEAD_RGB[sp], SEEDS[sp])
-
-
-#: Grasses whose blade tips are one or two texels wide. The smaller mip levels average such
-#: a tip below the usual cut-off of 0.5, so from a few metres away the tips vanished and a
-#: tussock stood as a square stump (Kaiapoi, 1 January 2027). At :data:`THIN_CUTOFF` they
-#: keep their cover at every level. The other cards have wider blades and don't need it.
-THIN_TIPS = frozenset(
-    {"alang_alang", "bluestem_little", "grass_rough", "harakeke", "marram", "pampas", "toetoe",
-     "triodia_hummock", "tussock_red", "tussock_silver"}
-)  # fmt: skip
-THIN_CUTOFF = 0.35
-
-
-def _cutoff(sp: str) -> dict[str, float]:
-    return {"cutoff": THIN_CUTOFF} if sp in THIN_TIPS else {}
 
 
 MATERIALS: dict[str, dict[str, Any]] = {
@@ -822,17 +850,11 @@ MATERIALS: dict[str, dict[str, Any]] = {
         "alpha": True,
         "color": [1, 1, 1, 1],
         "double_sided": False,
-        **_cutoff(sp),
     }
     for sp in sorted(set(SPECIES.values()))
 }
 MATERIALS |= {
-    f"heads_grass_{sp}": {
-        "texture": f"heads_grass_{sp}.png",
-        "alpha": True,
-        "color": [1, 1, 1, 1],
-        **_cutoff(sp),
-    }
+    f"heads_grass_{sp}": {"texture": f"heads_grass_{sp}.png", "alpha": True, "color": [1, 1, 1, 1]}
     for sp in sorted(HEAD_RGB)
 }
 TEXTURES: dict[str, Callable[[], bytes]] = {

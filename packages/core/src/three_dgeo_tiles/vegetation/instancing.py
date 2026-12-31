@@ -2090,7 +2090,7 @@ def instanced_glb(
             mat["emissiveTexture"] = {"index": tex_index[spec["texture"]]}
         if spec["alpha"]:
             mat["alphaMode"] = "MASK"
-            mat["alphaCutoff"] = spec.get("cutoff", 0.5)
+            mat["alphaCutoff"] = 0.5
         mats.append(mat)
         mat_index[key] = len(mats) - 1
         return mat_index[key]
