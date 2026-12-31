@@ -4,6 +4,7 @@ All notable changes to 3DGeo-Tiles are recorded here. The format loosely follows
 
 ## [0.297.3] — 2026-12-31
 - **`fetch-library` gets tree library 1.49.0** ([3DGeo-Flora v1.49.0](https://github.com/MatthewDWilson/3DGeo-Flora/releases/tag/v1.49.0), lock sha256 `3943f8ac…6038a`: 469 models, 517 textures, 3 catalogue files). The checked-in `flora.lock.json` was still the 1.45.0 lock (#373), so a fetched library now matches main, with every plant's scientific, English and te reo Māori names and the town plants. No build output changes: a build uses the library version its code names.
+
 ## [0.297.2] — 2026-12-31
 
 ### Added
