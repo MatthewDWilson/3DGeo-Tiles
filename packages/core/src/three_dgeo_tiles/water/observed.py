@@ -16,6 +16,8 @@ nothing stands over the water:
    tenth, then the whole outline. A few hundred pixels at one wide spot don't speak for a
    river 2 km long.
 4. With too little even then, the body keeps the style's colours, and QA lists it.
+
+``banks`` gives the lines that the shore colour follows.
 """
 
 from __future__ import annotations
@@ -127,12 +129,40 @@ def observed_colour(
     return Observed(None, n, inset, share)
 
 
+def _touching(geoms: Sequence[BaseGeometry]) -> tuple[Any, Any]:
+    i, j = shapely.STRtree(geoms).query(geoms, predicate="dwithin", distance=TOUCH_M)
+    return i, j
+
+
+def banks(bodies: Sequence[tuple[str, BaseGeometry]], area: BaseGeometry) -> dict[str, Any]:
+    """The lines where each water body meets land, by id: its outline and those of all the
+    water connected to it. The lines where two bodies meet, and where the built ``area``
+    ends, are not banks: a shore colour there drew a pale line across the harbour mouth
+    at Basel."""
+    geoms = [g for _, g in bodies]
+    if not geoms:
+        return {}
+    edge = area.boundary.buffer(TOUCH_M)
+    i, j = _touching(geoms)
+    own = []
+    for k, g in enumerate(geoms):
+        others = [geoms[int(m)] for m in j[i == k] if m != k]
+        away = shapely.union_all([o.buffer(TOUCH_M) for o in others] + [edge])
+        own.append(shapely.difference(g.boundary, away))
+    n = len(geoms)
+    graph = coo_matrix((np.ones(len(i), dtype=np.int8), (i, j)), shape=(n, n))
+    count, label = connected_components(graph, directed=False)
+    whole = [
+        shapely.union_all([own[int(k)] for k in np.flatnonzero(label == c)]) for c in range(count)
+    ]
+    return {fid: whole[int(label[k])] for k, (fid, _) in enumerate(bodies)}
+
+
 def same_river(bodies: Sequence[tuple[str, BaseGeometry]], names: Mapping[str, Any]) -> list[Any]:
     """The ids of ``bodies`` in groups: parts that touch and have the same name."""
     if not bodies:
         return []
-    geoms = [g for _, g in bodies]
-    i, j = shapely.STRtree(geoms).query(geoms, predicate="dwithin", distance=TOUCH_M)
+    i, j = _touching([g for _, g in bodies])
     name = [names.get(f) for f, _ in bodies]
     same = np.array(
         [

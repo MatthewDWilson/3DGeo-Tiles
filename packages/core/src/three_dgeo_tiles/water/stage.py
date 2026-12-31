@@ -81,7 +81,7 @@ from three_dgeo_tiles.water.dryness import (
     decide,
     imagery_evidence,
 )
-from three_dgeo_tiles.water.observed import Observed, hidden_pixels, observed_colours
+from three_dgeo_tiles.water.observed import Observed, banks, hidden_pixels, observed_colours
 from three_dgeo_tiles.water.satellite import WaterFrequency, scene_jobs, scene_water
 
 log = get_logger(__name__)
@@ -280,12 +280,15 @@ def water_level(
     return float(np.percentile(vals, 5)), "dem_p5", n
 
 
-def shore_distance(geom: BaseGeometry, xy: FloatArray) -> FloatArray:
-    """Distance (m) from each point to the polygon's boundary (banks and islands)."""
+def shore_distance(shore: BaseGeometry, xy: FloatArray) -> FloatArray:
+    """Distance (m) from each point to a polygon's boundary (banks and islands), or to the
+    bank lines themselves (``observed.banks``); infinite without any."""
+    lines_of = shapely.get_parts(shapely.boundary(shore) if shore.area > 0 else shore)
     segs = []
-    for ring in shapely.get_rings(shapely.get_parts(geom)):
-        c = np.asarray(ring.coords)[:, :2]
-        segs.append(np.stack([c[:-1], c[1:]], axis=1))
+    for line in lines_of:
+        c = np.asarray(line.coords)[:, :2]
+        if len(c) > 1:
+            segs.append(np.stack([c[:-1], c[1:]], axis=1))
     if not segs:
         return np.full(len(xy), np.inf)
     lines = shapely.linestrings(np.concatenate(segs))
@@ -414,7 +417,8 @@ class WaterStage:
     # 10: Sentinel-2 water evidence (ADR 0067); 9: dry beds (ADR 0066);
     # 8: licence_refs list every source (#62); 11: the layer root always refines (hub
     # #24); 12: observed colour (hub #24 item 3); 13: not under trees, from a fair share of
-    # the body, and one for the parts of a river (register row 58)
+    # the body, and one for the parts of a river (register row 58); no shore colour where two
+    # bodies meet, nor along the edge of the area
     algorithm_version = "13"
     writes_tileset = True  # tiles.version enters the fingerprint (ADR 0087)
     upstream: tuple[str, ...] = ("prepare", "features", "terrain")
@@ -516,7 +520,7 @@ class WaterStage:
         )
 
         def shade(
-            geom: BaseGeometry,
+            shoreline: BaseGeometry,
             xyz: FloatArray,
             channel: bool,
             mouths: FloatArray,
@@ -529,7 +533,7 @@ class WaterStage:
             if shore is not None or texture is not None:
                 if shore is not None and not channel:
                     vrgba = graded_colours(
-                        shore_distance(geom, xyz), rgba, shore, gradient_m, far, far_m
+                        shore_distance(shoreline, xyz), rgba, shore, gradient_m, far, far_m
                     )
                 elif shore is not None:  # narrow channels: halfway between
                     mid = tuple(round((a + b) / 2) for a, b in zip(rgba, shore, strict=True))
@@ -570,15 +574,16 @@ class WaterStage:
             if obs_cfg and "ortho" in prep.outputs
             else (None, None)
         )
+        open_water = [
+            (fid, g)
+            for fid, g in surfaces
+            if fid not in is_channel and (states.get(fid) or {}).get("state") != DRY
+        ]
+        shorelines = banks(open_water, aoi)
         observed: dict[str, Observed] = {}
         hidden_by = "none"
         if obs_cfg and obs_img is not None:
             covered, hidden_by = self._hidden(ctx, prep, obs_img, obs_tf)
-            open_water = [
-                (fid, g)
-                for fid, g in surfaces
-                if fid not in is_channel and (states.get(fid) or {}).get("state") != DRY
-            ]
             names = {fid: recs[fid].get("name") for fid, _ in open_water}
             observed = observed_colours(open_water, names, obs_img, obs_tf, obs_cfg, covered)
 
@@ -657,7 +662,9 @@ class WaterStage:
                         continue
                     if not channel:
                         draped_v += int((xyz[:, 2] > level + off + 1e-3).sum())
-                    vrgba, uv = shade(geom, xyz, channel, mouths, f_rgba, f_shore, f_far)
+                    vrgba, uv = shade(
+                        shorelines.get(fid, geom), xyz, channel, mouths, f_rgba, f_shore, f_far
+                    )
                     by_cell.setdefault(cell, []).append(
                         FeatureMesh(row, xyz, tris, f_rgba, vertex_rgba=vrgba, uv=uv)
                     )

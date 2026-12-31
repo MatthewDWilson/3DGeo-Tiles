@@ -10,12 +10,13 @@ import shapely
 from rasterio.transform import from_origin
 
 from three_dgeo_tiles.water.observed import (
+    banks,
     hidden_pixels,
     observed_colour,
     observed_colours,
     same_river,
 )
-from three_dgeo_tiles.water.stage import shifted
+from three_dgeo_tiles.water.stage import shifted, shore_distance
 
 CFG = {"strength": 1.0, "inset_m": 30.0, "max_value": 200, "min_pixels": 100}
 TF = from_origin(0.0, 200.0, 1.0, 1.0)
@@ -104,6 +105,33 @@ def test_unnamed_parts_stay_apart() -> None:
     bodies = [("a", shapely.box(0, 0, 9, 9)), ("b", shapely.box(9, 0, 20, 9))]
     assert len(same_river(bodies, {"a": None, "b": None})) == 2
     assert len(same_river(bodies, {"a": float("nan"), "b": float("nan")})) == 2
+
+
+def test_no_bank_where_two_bodies_meet_or_the_area_ends() -> None:
+    """Basel: a pale shore line ran across the mouth of the harbour."""
+    area = shapely.box(0, 0, 200, 200)
+    bodies = [
+        ("river", shapely.box(0, 0, 100, 200)),
+        ("harbour", shapely.box(100, 80, 200, 120)),
+        ("pond", shapely.box(150, 20, 170, 40)),
+    ]
+    lines = banks(bodies, area)
+    mouth, river_edge = np.array([[100.0, 100.0]]), np.array([[50.0, 200.0]])
+    assert shore_distance(lines["river"], mouth)[0] == pytest.approx(20, abs=1)
+    # the same on both sides, so the colour runs on without a step
+    assert np.array_equal(
+        shore_distance(lines["river"], mouth), shore_distance(lines["harbour"], mouth)
+    )
+    assert shore_distance(lines["river"], river_edge)[0] == pytest.approx(50, abs=1)
+    assert shore_distance(lines["harbour"], np.array([[150.0, 80.0]]))[0] == 0
+    assert shore_distance(lines["pond"], np.array([[160.0, 30.0]]))[0] == 10
+    assert banks([], area) == {}
+
+
+def test_water_that_fills_the_area_has_no_bank() -> None:
+    area = shapely.box(0, 0, 50, 50)
+    lines = banks([("sea", area)], area)
+    assert np.isinf(shore_distance(lines["sea"], np.array([[25.0, 25.0]]))).all()
 
 
 def _raster(path: Path, values: np.ndarray, res: float) -> Path:

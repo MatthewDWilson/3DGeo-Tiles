@@ -341,7 +341,7 @@ Evidence: `docs/evidence/water/christchurch-observed-colour.jpg` and `docs/evide
 - **Limit:** the form of the rule was chosen after seeing these sites.
 - **What it means for products:** in closed forest without LiDAR, expect a ground error of 3.8 to 16.3 m RMSE, mostly too high.
 
-## Amendment: a fair sample of each water body (register row 58, 2026-12-31)
+## Amendment: a fair sample of each water body (register rows 58 and 61, 2026-12-31)
 
 **The fault.** At Kaiapoi, one part of the Kaiapoi River was olive brown between blue parts, with a sharp line where the map divides the river. The photo was read 30 m inside each outline. The river is about 50 m wide, so only 591 of that part's 58,749 m² were left, all at one wide spot, and willows stand there. The other two parts had no pixels at all and kept the style's blue.
 
@@ -349,6 +349,8 @@ Evidence: `docs/evidence/water/christchurch-observed-colour.jpg` and `docs/evide
 1. **A fair share.** The pixels 30 m inside the outline count only if they are at least `min_share` (10%) of the body. Otherwise 10 m is tried, then 3 m, then the whole outline. Below 10% even then, the body keeps the style's colours.
 2. **No trees, boats or bridges.** Pixels where the measured surface model is more than 2 m above the ground are left out. Without a measured surface model, the imagery's NDVI is used (above 0.3 is a plant), where it has a near-infrared band. A colour test was considered and rejected: water with algae is green too. A modelled surface (30 m cells) can't show which pixels, so it isn't used.
 3. **One river, one colour.** Parts that touch and have the same name are read together. Unnamed parts, and parts with different names, keep their own colours: the Rhine and the harbour basins at Basel really differ.
+
+4. **No shore colour across open water.** The shore colour followed every edge of a mapped outline, also where two water bodies meet and where the built area ends. That drew a pale line across the harbour mouth at Basel, and would where the Limmat leaves Lake Zurich. The distance is now measured to the banks of all the connected water (`banks`), so the colour also runs on without a step.
 
 QA (`observed_colour`) names how trees were found and lists the bodies that kept the style's colours.
 
