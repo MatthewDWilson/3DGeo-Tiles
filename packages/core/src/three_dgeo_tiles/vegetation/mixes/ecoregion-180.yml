@@ -1,0 +1,30 @@
+# RESOLVE ecoregion 180, Westland temperate forests (biome 4): the lowland of the middle West
+# Coast, where southern beech is naturally almost missing. Its forest is rimu, kahikatea, rata,
+# kamahi and tree ferns, so the biome's list for the rest of New Zealand (35% beech, 10% tawa)
+# doesn't suit it.
+# Which plants grow here comes from records in GBIF (CC0 and CC BY 4.0 only); the weights are
+# estimates, since collections don't measure how common a plant is. No bulrush (raupo) in the
+# wetlands: there is no record of it in this zone.
+scope: ecoregion
+id: "180"
+name: Westland temperate forests
+author: flora
+date: "2027-01-01"
+status: draft
+rows:
+  - land: forest
+    trees: {Weinmannia: 0.20, Metrosideros: 0.15, Dacrydium: 0.15, Dacrycarpus: 0.10, Cyathea: 0.08, Podocarpus: 0.07, Dicksonia: 0.07, Prumnopitys: 0.06, Pseudopanax: 0.04, Griselinia: 0.03, Nothofagus: 0.03, Carpodetus: 0.02}
+    low: {crown_fern: 0.90, bracken: 0.10}
+    evidence: &gbif "species: GBIF occurrence search, 1 January 2027 (CC0 and CC BY 4.0 records); weights: estimate"
+  - land: scrub
+    trees: {Leptospermum: 0.25, Coprosma: 0.25, Weinmannia: 0.15, Aristotelia: 0.10, Pseudopanax: 0.10, Dacrydium: 0.05, Cordyline: 0.05, Cyathea: 0.05}
+    low: {bracken: 0.30, harakeke: 0.25, toetoe: 0.25, grass_rough: 0.20}
+    evidence: *gbif
+  - land: grassland
+    trees: {Dacrycarpus: 0.35, Leptospermum: 0.20, Podocarpus: 0.15, Coprosma: 0.15, Cordyline: 0.15}
+    low: {grass_rough: 0.70, toetoe: 0.15, wiwi: 0.15}
+    evidence: *gbif
+  - land: wetland
+    trees: {Dacrycarpus: 0.40, Leptospermum: 0.30, Coprosma: 0.20, Cordyline: 0.10}
+    low: {purei: 0.30, harakeke: 0.30, wiwi: 0.25, toetoe: 0.10, oioi: 0.05}
+    evidence: *gbif

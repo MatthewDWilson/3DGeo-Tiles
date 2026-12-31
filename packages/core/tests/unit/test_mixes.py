@@ -49,7 +49,8 @@ def test_wetlands_have_wetland_plants() -> None:
     continent; bare rows have low plants and no trees. Mountain grassland (biome 10) and
     tundra (biome 11) are exempt: their wet ground is sedge, rush and cottongrass, which
     raupo doesn't stand for, and tundra's are shorter than any wetland plant we have."""
-    exempt = {"biome-14.yml", "biome-10.yml", "biome-11.yml", "ecoregion-194.yml"}
+    exempt = {"biome-14.yml", "biome-10.yml", "biome-11.yml"}
+    exempt |= {"ecoregion-180.yml", "ecoregion-194.yml"}  # no raupo recorded, or too high
     for name, rs in mixes.all_rows().items():
         for r in rs:
             if "wetland" in r.land and name not in exempt:
@@ -242,3 +243,20 @@ def test_land_qa_says_skipped_when_on_without_a_land_map(tmp_path: Path) -> None
     qa = vs.land_qa(True, with_map, {"global_land_cover": 1, "generic": 1}, {"m": 1}, {})
     assert "skipped" not in qa["species_from_land"]
     assert qa["species_from_land"]["species_source"] == {"generic": 0.5, "global_land_cover": 0.5}
+
+
+def test_new_zealands_west_has_its_own_forests() -> None:
+    """The Southern Alps (RESOLVE 194) and Westland (180) don't take the lists written for
+    other places: no eucalypts or New Guinea trees, and little beech in Westland."""
+    table = mixes.load(drafts=True)
+    for eco, biome in ((194, 10), (180, 4)):
+        for land in ("forest", "scrub", "grassland", "wetland"):
+            m = table.pick(
+                land=land, origin="unknown", leaf_type=None, eco_id=eco, biome=biome,
+                realm="Australasia", country="NZ",
+            )  # fmt: skip
+            assert m is not None and m.scope == "ecoregion", (eco, land)
+            assert not {"Eucalyptus", "Papuacedrus", "Beilschmiedia"} & set(m.trees), (eco, land)
+            assert sum(m.trees.values()) == pytest.approx(1.0), (eco, land)
+            if eco == 180:
+                assert m.trees.get("Nothofagus", 0) <= 0.05
