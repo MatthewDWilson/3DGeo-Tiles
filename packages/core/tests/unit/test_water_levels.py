@@ -23,7 +23,7 @@ def test_a_basin_with_few_points_takes_the_level_around_it() -> None:
         "harbour": (244.09, LIDAR, 9_000),
         "far": (250.0, LIDAR, 30),
     }
-    assert connected_levels([BASIN, RIVER, HARBOUR, FAR], levels, CFG) == {"basin": 244.14}
+    assert connected_levels([BASIN, RIVER, HARBOUR, FAR], levels, CFG) == ({"basin": 244.14}, {})
 
 
 @pytest.mark.parametrize(("harbour", "taken"), [(244.33, True), (244.35, False)])
@@ -36,7 +36,8 @@ def test_the_neighbours_must_agree_with_each_other(harbour: float, taken: bool) 
         "harbour": (harbour, LIDAR, 9_000),
     }
     got = connected_levels([BASIN, RIVER, HARBOUR], levels, CFG)
-    assert got == ({"basin": 244.14} if taken else {})
+    around = {"basin": [harbour, 244.14]}
+    assert got == (({"basin": 244.14}, {}) if taken else ({}, around))
 
 
 def test_a_reach_between_two_weirs_keeps_its_level() -> None:
@@ -45,23 +46,31 @@ def test_a_reach_between_two_weirs_keeps_its_level() -> None:
         "river": (404.98, LIDAR, 49_000),
         "harbour": (402.71, LIDAR, 9_000),
     }
-    assert connected_levels([BASIN, RIVER, HARBOUR], levels, CFG) == {}
+    got = connected_levels([BASIN, RIVER, HARBOUR], levels, CFG)
+    assert got == ({}, {"basin": [402.71, 404.98]})
+
+
+def test_one_body_alone_confirms_nothing() -> None:
+    """It may be above a weir or a rapid. QA lists the body."""
+    levels = {"basin": (245.04, LIDAR, 110), "river": (244.14, LIDAR, 49_000)}
+    assert connected_levels([BASIN, RIVER], levels, CFG) == ({}, {"basin": [244.14]})
 
 
 @pytest.mark.parametrize(
-    ("basin", "river"),
+    ("basin", "around"),
     [
         ((245.04, LIDAR, 500), (244.14, LIDAR, 49_000)),  # enough points of its own
-        ((248.28, "dem_p5", 0), (241.3, LIDAR, 49_000)),  # a canal above the river
-        ((245.04, LIDAR, 110), (244.14, LIDAR, 900)),  # the river has few points too
-        ((245.04, LIDAR, 110), (244.14, "dem_p5", 9)),  # its level is from the ground model
+        ((248.28, "dem_p5", 0), (241.3, LIDAR, 49_000)),  # a canal above them
+        ((245.04, LIDAR, 110), (244.14, LIDAR, 400)),  # the others have few points too
+        ((245.04, LIDAR, 110), (244.14, "dem_p5", 9)),  # their level is from the ground
     ],
 )
 def test_other_bodies_keep_their_level(
-    basin: tuple[float, str, int], river: tuple[float, str, int]
+    basin: tuple[float, str, int], around: tuple[float, str, int]
 ) -> None:
-    assert connected_levels([BASIN, RIVER], {"basin": basin, "river": river}, CFG) == {}
+    levels = {"basin": basin, "river": around, "harbour": around}
+    assert connected_levels([BASIN, RIVER, HARBOUR], levels, CFG) == ({}, {})
 
 
 def test_none() -> None:
-    assert connected_levels([], {}, CFG) == {}
+    assert connected_levels([], {}, CFG) == ({}, {})

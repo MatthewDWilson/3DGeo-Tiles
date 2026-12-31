@@ -114,7 +114,7 @@ it as `false` when it is absent. Every other switch above is in the file or the 
 | `transport.priority` | `[motorway, trunk, primary, secondary, tertiary, residential, living_street, unclassified, unknown, service, track, cycleway, pedestrian, footway, path, steps]` | — |
 | `water` | *(section)* | plan §6.7; colour, alpha and roughness come from the style profile |
 | `water.min_class9_points` | `20` | — |
-| `water.connected_level` | `{min_points_m2: 0.05, agree_m: 0.2}` | A body with fewer class-9 points per m2 than this takes the level of the denser water it touches (ADR 0017). Where the levels of the bodies it touches differ from each other by more than agree_m, it keeps its own. null: off. |
+| `water.connected_level` | `{min_points_m2: 0.05, agree_m: 0.2}` | A body with fewer class-9 points per m2 than this takes the level of the denser water it touches (ADR 0017), if that is at least two bodies whose levels agree with each other within agree_m. Otherwise it keeps its own. null: off. |
 | `water.surface_offset_m` | `0.05` | — |
 | `water.segment_m` | `2.0` | vertex spacing where the surface follows the terrain (ADR 0017) |
 | `water.steiner_m` | `3.0` | — |

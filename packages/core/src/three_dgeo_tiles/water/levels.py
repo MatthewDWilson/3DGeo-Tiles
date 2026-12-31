@@ -8,12 +8,13 @@ that is connected is level, so such a body takes the level of the water it touch
 
 - only if its own points are fewer than ``min_points_m2`` per m2, and those of the body it
   touches are not;
-- only if the levels of all such bodies agree with each other within ``agree_m``; how far
-  its own level is from theirs doesn't matter. At Zurich a river between two weirs
-  touches water 1.3 m higher and 1.0 m lower: it keeps its own level.
+- only if it touches at least two such bodies, and their levels agree with each other
+  within ``agree_m``; how far its own level is from theirs doesn't matter. At Zurich a
+  river between two weirs touches water 1.3 m higher and 1.0 m lower: it keeps its own
+  level. One body alone confirms nothing: it may be above a weir or a rapid.
 
 A body whose level comes from the ground model is left alone: it may be a pool or a canal
-above the river it touches.
+above the river it touches. So is one that touches only bodies with few points.
 """
 
 from __future__ import annotations
@@ -37,10 +38,11 @@ def connected_levels(
     bodies: Sequence[tuple[str, BaseGeometry]],
     levels: Mapping[str, Level],
     cfg: Mapping[str, Any],
-) -> dict[str, float]:
-    """The new level of each body that takes that of the water it touches, by id."""
+) -> tuple[dict[str, float], dict[str, list[float]]]:
+    """(the new level of each body that takes that of the water it touches; the levels
+    around each body with few points that keeps its own), by id."""
     if not bodies:
-        return {}
+        return {}, {}
     ids = [fid for fid, _ in bodies]
     geoms = [g for _, g in bodies]
     dense = [
@@ -49,12 +51,15 @@ def connected_levels(
     ]
     i, j = shapely.STRtree(geoms).query(geoms, predicate="dwithin", distance=TOUCH_M)
     out: dict[str, float] = {}
+    kept: dict[str, list[float]] = {}
     for k, fid in enumerate(ids):
         if dense[k] or levels[fid][1] != LIDAR:
             continue
         near = sorted((ids[int(m)], int(m)) for m in j[i == k] if dense[int(m)])
-        z = np.array([levels[f][0] for f, _ in near])
-        if len(z) and float(np.ptp(z)) <= float(cfg["agree_m"]):
+        z = [levels[f][0] for f, _ in near]
+        if len(z) >= 2 and max(z) - min(z) <= float(cfg["agree_m"]):
             # the body with the most points speaks for the water around it
-            out[fid] = float(z[int(np.argmax([levels[f][2] for f, _ in near]))])
-    return out
+            out[fid] = z[int(np.argmax([levels[f][2] for f, _ in near]))]
+        elif z:
+            kept[fid] = z
+    return out, kept

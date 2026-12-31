@@ -613,10 +613,10 @@ class WaterStage:
             own = {
                 fid: water_level(g, c9, dem, int(cfg["min_class9_points"])) for fid, g in open_water
             }
-            joined = (
+            joined, doubtful = (
                 connected_levels(open_water, own, cfg["connected_level"])
                 if cfg.get("connected_level")
-                else {}
+                else ({}, {})
             )
             for fid, geom in surfaces:
                 rec = recs[fid]
@@ -836,7 +836,12 @@ class WaterStage:
         qa["sediment"] = {"enabled": sed is not None, "bodies_with_mouths": n_mouths}
         qa["connected_level"] = {  # levels taken from the water around (ADR 0017)
             "count": len(joined),
-            "raised_m": {f: round(z - own[f][0], 3) for f, z in sorted(joined.items())},
+            "change_m": {f: round(z - own[f][0], 3) for f, z in sorted(joined.items())},
+            # few points, but the water around disagrees or is one body: its own level stays
+            "kept_own": {
+                f: {"level_m": round(own[f][0], 3), "around_m": [round(v, 3) for v in z]}
+                for f, z in sorted(doubtful.items())
+            },
         }
         tinted = [f for f, o in observed.items() if o.rgb is not None]
         qa["observed_colour"] = {
