@@ -22,7 +22,7 @@ from three_dgeo_tiles.pipeline.runner import (
     Workspace,
     atomic_output,
 )
-from three_dgeo_tiles.prepare import ground, vertical
+from three_dgeo_tiles.prepare import ground, tall, vertical
 from three_dgeo_tiles.prepare.dsm import lidar_dsm, ndvi_raster, ndwi_raster
 from three_dgeo_tiles.prepare.gdalenv import data_sources
 from three_dgeo_tiles.prepare.lidar import (
@@ -130,16 +130,53 @@ def _sum_hist(results: Sequence[Mapping[str, Any]], key: str) -> dict[str, int]:
     return dict(sorted(total.items(), key=lambda kv: int(kv[0])))
 
 
+def _moved(hist: Mapping[str, int], points: Mapping[str, int], to_class: int) -> dict[str, int]:
+    """``hist`` after ``points`` (by class) have changed to ``to_class``."""
+    total = Counter(hist)
+    total.subtract(points)
+    total[str(to_class)] += sum(points.values())
+    return dict(sorted((+total).items(), key=lambda kv: int(kv[0])))
+
+
 class PrepareStage:
     name = "prepare"
     # 2: LiDAR in PDAL streaming mode (same points, in source order; ADR 0028);
     # 3: LiDAR tiles as named zip members and windowed JPEG 2000 ortho (ADR 0042);
     # 4: a DEM or DSM from several tiles is mosaicked before the warp (0.233.0 kept only
-    #    the first tile; a prepare from that version is not reused)
+    #    the first tile; a prepare from that version is not reused);
+    # 5: tops of tall buildings are taken back from the noise classes (ADR 0065)
     algorithm_version = "5"
     upstream: tuple[str, ...] = ()
     lock_roles: tuple[str, ...] = ("dem", "dsm", "imagery", "lidar", "buildings")
     config_key = "prepare"
+
+    @staticmethod
+    def noise_tops(
+        ctx: BuildContext,
+        ws: Workspace,
+        footprints: str,
+        rc: Mapping[str, Any],
+        jobs: Mapping[str, Mapping[str, Any]],
+        results: Mapping[str, Mapping[str, Any]],
+    ) -> dict[str, Any]:
+        """Give tops of tall buildings that the survey marks as noise the building class in
+        the prepared tiles; ``{}`` where there are none (:mod:`~.tall`)."""
+        found = [r["noise_tops"] for _, r in sorted(results.items()) if r.get("noise_tops")]
+        if not found:
+            return {}
+        outlines = gpd.read_file(ws.path / footprints).sort_values("idx").geometry.to_numpy()
+        wanted = tall.candidates(found, shapely.area(outlines), rc["noise_tops"])
+        if not wanted:
+            return {}
+
+        def restore() -> dict[str, Any]:
+            tiles = [Path(jobs[s]["dest"]) for s, r in results.items() if r["points"]]
+            got = tall.restore_tops(tiles, outlines[wanted], rc, ctx.aoi.nztm)
+            got["outlines"] = [wanted[k] for k in got["outlines"]]
+            return got
+
+        got = ws.step("noise_tops", restore)
+        return got if got["outlines"] else {}
 
     @staticmethod
     def dem_modelled(ctx: BuildContext) -> bool:
@@ -283,7 +320,9 @@ class PrepareStage:
                 if parts and halo.intersects(g):
                     polys.append(shapely.MultiPolygon(parts).buffer(rc["buffer_m"]))
             gdf = gpd.GeoDataFrame(
-                {"cls": [rc["to_class"]] * len(polys)}, geometry=polys, crs=crs.horizontal_crs()
+                {"cls": [rc["to_class"]] * len(polys), "idx": range(len(polys))},
+                geometry=polys,
+                crs=crs.horizontal_crs(),
             )
             dest = ws.path / "footprints_buffered.fgb"
             with atomic_output(dest) as tmp:
@@ -365,6 +404,9 @@ class PrepareStage:
                 }
         results = ws.parallel_steps(jobs, reclassify_tile, ctx.workers)
         tiles = [results[s] for s in sorted(results)]
+        # 4b. Tops of tall buildings that the survey marks as noise (row 68), decided once
+        # per building over all its tiles.
+        tops = self.noise_tops(ctx, ws, out["footprints"]["file"], rc, jobs, results)
         hist = {
             "before_aoi": _sum_hist(tiles, "before_aoi"),
             "after_aoi": _sum_hist(tiles, "after_aoi"),
@@ -374,11 +416,6 @@ class PrepareStage:
             "points": sum(t.get("points", 0) for t in tiles),
             "points_in_aoi": sum(t.get("points_in_aoi", 0) for t in tiles),
             "tiles": len(tiles),
-            # Noise points taken back as building points: tops of tall buildings (row 68).
-            "noise_tops": {
-                k: sum(t["noise_tops"][k] for t in tiles if "noise_tops" in t)
-                for k in ("points", "outlines")
-            },
             "rule": {
                 "from_classes": rc["from_classes"],
                 "to_class": rc["to_class"],
@@ -386,6 +423,11 @@ class PrepareStage:
                 "footprint_buffer_m": rc["buffer_m"],
             },
         }
+        if tops:
+            hist["noise_tops"] = tops
+            for key, moved in (("after_aoi", "points_in_aoi"), ("after_all", "points")):
+                hist[key] = _moved(hist[key], tops[moved], rc["to_class"])
+            hist["reclassified"] += sum(tops["points"].values())
         (ws.path / "class_histogram.json").write_text(
             json.dumps(hist, indent=1, sort_keys=True) + "\n", encoding="utf-8"
         )

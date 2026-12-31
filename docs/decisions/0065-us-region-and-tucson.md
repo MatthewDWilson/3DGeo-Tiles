@@ -90,19 +90,19 @@ The human asked for it on the Tucson review (#29): "a second AOI with a golf cou
 
 **Why not simply use class 18.** Real noise is in it too: 100 points at 1,625 m over a house, and a few at 160 m over the centre.
 
-**Rule** (`prepare.reclass.noise_tops`, `three_dgeo_tiles/prepare/tall.py`). After the class-6 overlay, a point of class 7 or 18 becomes a building point when all of these hold:
-- It is inside a building's outline (with the 0.5 m buffer) and more than `hag_min_m` above the ground.
-- It is joined to the building's ordinary points. The points are put into cubes of `cell_m` = 1.5 m; cubes that touch are joined, so a gap of 3 m or more always separates them.
-- The outline gains at least `min_points` = 50 points more than `over_m` = 3 m above the 99th percentile of its ordinary points. A building measured to its top is left as it was.
+**Rule** (`prepare.reclass.noise_tops`, `three_dgeo_tiles/prepare/tall.py`). After the class-6 overlay, the class 7 and 18 points inside a building's outline (with the 0.5 m buffer), more than `hag_min_m` above the ground, become building points when they are the building's top:
+- **Joined:** they are joined to the building's ordinary points. The points are put into cubes of `cell_m` = 1.5 m; cubes that touch are joined, so a gap of 3 m or more always separates them.
+- **Enough of them:** those more than `over_m` = 3 m above the ordinary points (their 99th percentile) number at least `min_points` = 50 and `min_share` = 15% of the ordinary points.
+- **Over enough of the building:** they lie over at least `min_cover` = 10% of the outline. A wall that a low building shares with a tower does not.
 
-Where a site has its own DSM, the check that already drops building points more than 3 m above it applies to these points as well.
+The decision is made once per building over all its tiles: One South Church lies in two. Where a site has its own DSM, the check that already drops building points more than 3 m above it applies to these points as well.
 
-**Checked on the prepared tiles of the sites:**
+**Why joined is not enough.** A first version asked only for the join and 50 points. It also took crane jibs at Auckland and Luxembourg, overhead lines, and reflections from glass roofs at Christchurch and Luxembourg:
 
-| Site | Tiles | Noise points in the tiles | Outlines changed |
-|---|---|---|---|
-| Tucson | 12 | 252,825 | 10 in 2 tiles (115,432 points) |
-| Burlington, Catalina Foothills, Franz Josef, Kaiapoi, Northland rural, Ottawa | 512 | 536,219 | 0 |
-| Basel, Emmendingen | 20 | 0 | 0 |
+| Outlines | Noise points above, as a share of the ordinary points | Cover |
+|---|---|---|
+| Three towers and a roof piece, Tucson | 0.22 to 1.31 | 0.33 to 0.80 |
+| Low buildings that share a wall with a tower, Tucson | 0.03 to 0.50 | 0.01 to 0.06 |
+| Cranes, lines and reflections (8 outlines, 3 sites) | 0.001 to 0.036 | 0.02 to 0.24 |
 
-The 10 are the three towers (One South Church lies in both tiles), a 62 m building (Qwest), and five outlines that share a wall with a tower. A tile in which nothing changes is not written again. In a tile that is, only `Classification` differs.
+**Checked on the prepared tiles of the sites:** CHECKED

@@ -6,17 +6,23 @@ from __future__ import annotations
 import json
 from pathlib import Path
 
-import geopandas as gpd
 import numpy as np
 import pdal
-import pytest
 import shapely
 
-from three_dgeo_tiles.prepare.lidar import _Stats
-from three_dgeo_tiles.prepare.tall import building_tops, joined, restore_tops
+from three_dgeo_tiles.prepare.stage import _moved
+from three_dgeo_tiles.prepare.tall import (
+    TopFinder,
+    building_top,
+    candidates,
+    joined,
+    restore_tops,
+)
 
-RULE = {"from_classes": [7, 18], "cell_m": 1.5, "over_m": 3.0, "min_points": 50}
+RULE = {"from_classes": [7, 18], "cell_m": 1.5, "over_m": 3.0, "min_points": 50,
+        "min_share": 0.15, "min_cover": 0.1}  # fmt: skip
 RC = {"from_classes": [1, 6], "to_class": 6, "hag_min_m": 2.0, "noise_tops": RULE}
+AOI = shapely.box(0, 0, 110, 1000)
 
 
 def _tower(x0: float, height: float, cut: float) -> tuple[np.ndarray, np.ndarray]:
@@ -43,25 +49,42 @@ def test_nothing_to_join() -> None:
 
 def test_the_top_of_a_tower_comes_back() -> None:
     xyz, noise = _tower(0.0, 97.0, 75.0)
-    assert np.array_equal(building_tops(xyz, noise, RULE), noise)
+    assert np.array_equal(building_top(xyz, noise, 400.0, RULE), noise)
 
 
 def test_a_building_measured_to_its_top_is_left_alone() -> None:
     xyz, _ = _tower(0.0, 40.0, 40.0)
     noise = np.zeros(len(xyz), dtype=bool)
     noise[::7] = True  # noise points on the walls and the roof, not above them
-    assert not building_tops(xyz, noise, RULE).any()
+    assert not building_top(xyz, noise, 400.0, RULE).any()
 
 
-def test_a_few_points_over_a_roof_are_left_alone() -> None:
+def test_a_jib_or_a_reflection_is_no_top() -> None:
+    """Few points against the building's own, though joined and over much of it."""
     xyz, noise = _tower(0.0, 20.0, 20.0)
-    mast = np.array([(10.0, 10.0, z) for z in np.arange(21.0, 41.0)])
-    noise = np.concatenate([noise, np.ones(len(mast), dtype=bool)])
-    assert not building_tops(np.vstack([xyz, mast]), noise, RULE).any()
+    jib = np.array([(a / 2, a / 2, 21.0 + a / 4) for a in range(40)] * 2)
+    all_noise = np.concatenate([noise, np.ones(len(jib), dtype=bool)])
+    both = np.vstack([xyz, jib])
+    assert joined(both, all_noise, 1.5).sum() > 50
+    assert not building_top(both, all_noise, 400.0, RULE).any()
 
 
-@pytest.fixture
-def tile(tmp_path: Path) -> tuple[Path, str, np.ndarray]:
+def test_a_wall_shared_with_a_tower_is_no_top() -> None:
+    """Many points, but over a small part of the outline."""
+    roof = np.array([(a, b, 9.0) for a in np.arange(0.5, 40.0) for b in np.arange(0.5, 40.0)])
+    wall = np.array([(0.5, b, z) for b in np.arange(0.5, 40.0) for z in np.arange(9.0, 80.0)])
+    noise = np.concatenate([np.zeros(len(roof), dtype=bool), wall[:, 2] > 40.0])
+    xyz = np.vstack([roof, wall])
+    assert joined(xyz, noise, 1.5).sum() > RULE["min_share"] * (~noise).sum()
+    assert not building_top(xyz, noise, 1600.0, RULE).any()
+
+
+def test_candidates_add_up_over_the_tiles() -> None:
+    found = [{"0": [30, 25], "1": [30, 5], "2": [900, 3]}, {"0": [25, 20], "1": [10, 2]}]
+    assert candidates(found, np.array([400.0, 400.0, 400.0]), RULE) == [0]
+
+
+def _points() -> np.ndarray:
     """A cut-off tower, a house with noise far above it, and noise outside the outlines."""
     tower, top = _tower(100.0, 97.0, 75.0)
     house = np.array([(200 + a, b, 5.0) for a in range(10) for b in range(10)], dtype=float)
@@ -78,18 +101,18 @@ def tile(tmp_path: Path) -> tuple[Path, str, np.ndarray]:
     pts["Classification"] = np.concatenate(
         [np.where(top, 18, 6), np.full(len(house), 6), np.full(len(far) + len(outside), 18)]
     )
-    laz = tmp_path / "t.laz"
-    writer = {"type": "writers.las", "filename": str(laz), "minor_version": 4,
+    return pts
+
+
+OUTLINES = np.array([shapely.box(99.5, -0.5, 120.5, 20.5), shapely.box(199.5, -0.5, 209.5, 9.5)])
+
+
+def _laz(path: Path, pts: np.ndarray) -> Path:
+    writer = {"type": "writers.las", "filename": str(path), "minor_version": 4,
               "dataformat_id": 6, "extra_dims": "HeightAboveGround=float32",
               "scale_x": 0.01, "scale_y": 0.01, "scale_z": 0.01}  # fmt: skip
     pdal.Pipeline(json.dumps([writer]), arrays=[pts]).execute()
-    fp = tmp_path / "fp.fgb"
-    gpd.GeoDataFrame(
-        {"cls": [6, 6]},
-        geometry=[shapely.box(99.5, -0.5, 120.5, 20.5), shapely.box(199.5, -0.5, 209.5, 9.5)],
-        crs="EPSG:32612",
-    ).to_file(fp, driver="FlatGeobuf", SPATIAL_INDEX="NO")
-    return laz, str(fp), pts
+    return path
 
 
 def _read(laz: Path) -> np.ndarray:
@@ -98,38 +121,44 @@ def _read(laz: Path) -> np.ndarray:
     return p.arrays[0]
 
 
-def test_restore_tops_changes_only_the_class(tile: tuple[Path, str, np.ndarray]) -> None:
-    laz, fp, pts = tile
-    before = _read(laz)
-    was, outlines = restore_tops(laz, fp, RC)
-    after = _read(laz)
-    assert outlines == 1 and was is not None
-    changed = before["Classification"] != after["Classification"]
-    assert changed.sum() == len(was) == ((pts["Classification"] == 18) & (pts["X"] < 125)).sum()
-    assert before["X"][changed].max() < 121 and before["Z"][changed].min() > 75
-    for dim in before.dtype.names or ():
-        if dim != "Classification":
-            assert np.array_equal(before[dim], after[dim]), dim
-    assert [p.name for p in laz.parent.glob("*.laz")] == ["t.laz"]
+def test_top_finder_names_the_tower_and_the_house_below_noise() -> None:
+    f = TopFinder([4, 9], OUTLINES.tolist(), RC)
+    pts = _points()
+    for part in np.array_split(pts, 3):
+        f.add(part)
+    found = f.found()
+    assert set(found) == {"4", "9"} and found["4"][1] == 400 and found["9"] == [100, 100]
 
 
-@pytest.mark.parametrize("off", ["no rule", "no outline"])
-def test_restore_tops_leaves_the_file_alone(tile: tuple[Path, str, np.ndarray], off: str) -> None:
-    laz, fp, _ = tile
-    data = laz.read_bytes()
-    rc = {**RC, "noise_tops": {}} if off == "no rule" else RC
-    assert restore_tops(laz, "" if off == "no outline" else fp, rc) == (None, 0)
-    assert laz.read_bytes() == data
+def test_restore_tops_decides_over_all_tiles(tmp_path: Path) -> None:
+    """A tower on a tile edge: 5 m of it in the second tile, too little to count alone."""
+    pts = _points()
+    west = pts["X"] < 115.0
+    tiles = [_laz(tmp_path / "a.laz", pts[west]), _laz(tmp_path / "b.laz", pts[~west])]
+    before = [_read(t) for t in tiles]
+    got = restore_tops(tiles, OUTLINES, RC, AOI)
+    n = int(((pts["Classification"] == 18) & (pts["X"] < 125)).sum())
+    assert got["outlines"] == [0] and got["points"] == {"18": n}
+    assert got["tiles"] == ["a.laz", "b.laz"] and 0 < got["points_in_aoi"]["18"] < n
+    changed = 0
+    for old, tile in zip(before, tiles, strict=True):
+        new = _read(tile)
+        diff = old["Classification"] != new["Classification"]
+        changed += int(diff.sum())
+        assert old["X"][diff].max() < 121 and old["Z"][diff].min() > 75
+        for dim in old.dtype.names or ():
+            assert dim == "Classification" or np.array_equal(old[dim], new[dim]), dim
+    assert changed == n
+    assert sorted(p.name for p in tmp_path.iterdir()) == ["a.laz", "b.laz"]
 
 
-def test_stats_move() -> None:
-    s = _Stats("POLYGON ((0 0, 10 0, 10 10, 0 10, 0 0))")
-    s.h["after"].update([18, 18, 6])
-    s.h["after_aoi"].update([18, 6])
-    was = np.array(
-        [(5.0, 5.0, 18), (50.0, 5.0, 18)],
-        dtype=[("X", "f8"), ("Y", "f8"), ("Classification", "u1")],
-    )
-    s.move(was, 6)
-    assert s.result()["after"] == {"6": 3} and s.result()["after_aoi"] == {"6": 2}
-    assert s.changed == 2
+def test_restore_tops_leaves_other_files_alone(tmp_path: Path) -> None:
+    tile = _laz(tmp_path / "a.laz", _points())
+    data = tile.read_bytes()
+    got = restore_tops([tile], OUTLINES[1:], RC, AOI)
+    assert got == {"outlines": [], "points": {}, "points_in_aoi": {}, "tiles": []}
+    assert tile.read_bytes() == data
+
+
+def test_moved_points_in_the_histogram() -> None:
+    assert _moved({"2": 5, "6": 3, "18": 4}, {"18": 4}, 6) == {"2": 5, "6": 7}

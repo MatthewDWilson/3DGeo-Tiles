@@ -4,7 +4,7 @@
 readers.las -> filters.crop (AOI + halo) -> filters.ferry (keep the original class)
 -> filters.hag_dem (prepared DEM) -> filters.overlay (footprints + 0.5 m: class 6
 where class in {1, 6} and HAG > 2 m) -> writers.las (LAZ, HeightAboveGround kept).
-Then the tops of tall buildings that the survey marks as noise are taken back (``tall``).
+On the way, :class:`~.tall.TopFinder` looks for buildings whose top the survey marks as noise.
 
 ``filters.overlay`` tests every polygon of its datasource against the points, so each
 tile gets only the footprints whose bounding boxes meet the tile's bounds (a few
@@ -31,7 +31,7 @@ import numpy as np
 import pdal
 import shapely
 
-from three_dgeo_tiles.prepare.tall import restore_tops
+from three_dgeo_tiles.prepare.tall import TopFinder
 
 ORIG = "OrigClassification"
 CHUNK = 1_000_000
@@ -176,18 +176,6 @@ class _Stats:
         ):
             self.h[key].update(values.tolist())
 
-    def move(self, was: np.ndarray, to_class: int) -> None:
-        """Count points that got the class ``to_class`` after they were added."""
-        inside = shapely.contains_xy(self.aoi, was["X"], was["Y"])
-        for key, old in (
-            ("after", was["Classification"]),
-            ("after_aoi", was["Classification"][inside]),
-        ):
-            self.h[key].subtract(old.tolist())
-            self.h[key][to_class] += len(old)
-            self.h[key] = +self.h[key]
-        self.changed += len(was)
-
     def result(self) -> dict[str, Any]:
         return {
             "points": self.points,
@@ -223,26 +211,29 @@ def reclassify_tile(job: dict[str, Any]) -> dict[str, Any]:
     if job.get("reproject"):
         verify_pdal(job["reproject"][0], job["reproject"][1], job["probe_xy"])
     stats = _Stats(job["aoi_wkt"])
-    tops: dict[str, int] = {}
+    tops = None
     try:
         near = tile_footprints(job, sub)
+        if near and job["reclass"].get("noise_tops"):
+            fp = gpd.read_file(near)
+            tops = TopFinder(fp["idx"].tolist(), fp.geometry.tolist(), job["reclass"])
         p = pdal.Pipeline(json.dumps(pipeline_stages(job, near)))
         if p.streamable:
             for chunk in p.iterator(chunk_size=CHUNK):
                 stats.add(chunk)
+                if tops:
+                    tops.add(chunk)
         else:
             p.execute()
             for arr in p.arrays:
                 stats.add(arr)
-        if stats.points:
-            was, outlines = restore_tops(Path(job["dest"]), near, job["reclass"])
-            if was is not None:
-                stats.move(was, int(job["reclass"]["to_class"]))
-                tops = {"points": len(was), "outlines": outlines}
+                if tops:
+                    tops.add(arr)
     finally:
         sub.unlink(missing_ok=True)
         unzipped.unlink(missing_ok=True)
     if stats.points == 0:
         Path(job["dest"]).unlink(missing_ok=True)
         return {"points": 0}
-    return {**stats.result(), **({"noise_tops": tops} if tops else {})}
+    found = tops.found() if tops else {}
+    return {**stats.result(), **({"noise_tops": found} if found else {})}

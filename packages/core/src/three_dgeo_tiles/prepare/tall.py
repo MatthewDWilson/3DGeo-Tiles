@@ -3,24 +3,30 @@
 
 Some surveys put everything above a fixed height into the noise classes. In the USGS
 survey of Tucson nearly all points above about 75 m are class 18 (high noise), and the
-roofs of the three tallest towers with them. Real noise is there too: 100 points at
-1,625 m over a house, and a few at 160 m over the centre.
+roofs of the three tallest towers with them. Real noise is there too, and at other sites
+the noise classes hold crane jibs, overhead lines and reflections from glass roofs.
 
-A noise point is taken back as a building point only when it is inside a building's
-outline and joined to that building's other points: the points of the outline are put
-into cubes of ``cell_m``, and cubes that touch (also by a corner) are joined. A group
-counts when it holds an ordinary point. The outline must gain at least ``min_points``
-points more than ``over_m`` above its highest ordinary points, so a building whose top
-was measured normally is left as it was.
+A building's noise points become building points when they are its top:
+
+- they are joined to its ordinary points: the points inside the outline are put into
+  cubes of ``cell_m``, and cubes that touch (also by a corner) are joined;
+- those more than ``over_m`` above the ordinary points (their 99th percentile) number at
+  least ``min_points`` and ``min_share`` of the ordinary points;
+- and they lie over at least ``min_cover`` of the outline (1 m cells). A wall that the
+  building shares with a tower does not.
+
+The tiles are searched while they are prepared (:class:`TopFinder`), and the decision is
+made once per building over all its tiles (:func:`restore_tops`).
 """
 
 from __future__ import annotations
 
 import json
+from collections import Counter
+from collections.abc import Mapping, Sequence
 from pathlib import Path
 from typing import Any
 
-import geopandas as gpd
 import numpy as np
 import pdal
 import shapely
@@ -30,6 +36,82 @@ from scipy.sparse.csgraph import connected_components
 from scipy.spatial import cKDTree
 
 HAG = "HeightAboveGround"
+
+
+def _unique_cells(x: NDArray[Any], y: NDArray[Any]) -> int:
+    if not len(x):
+        return 0
+    return len(np.unique(np.floor(np.column_stack([x, y])).astype(np.int64), axis=0))
+
+
+class TopFinder:
+    """Outlines of a tile that may have their top in the noise classes, chunk by chunk.
+
+    Counts, per outline, the noise points more than ``over_m`` above the highest ordinary
+    point of their own 1 m cell, and the cells they are in."""
+
+    def __init__(self, ids: Sequence[int], outlines: Sequence[Any], rc: Mapping[str, Any]) -> None:
+        self.ids, self.outlines, self.rc = list(ids), list(outlines), rc
+        self.rule = rc["noise_tops"]
+        x0, y0, x1, y1 = shapely.total_bounds(self.outlines)
+        self.x0, self.y0 = float(np.floor(x0)), float(np.floor(y0))
+        shape = (int(np.ceil(y1 - self.y0)) + 1, int(np.ceil(x1 - self.x0)) + 1)
+        self.top = np.full(shape, -np.inf, dtype=np.float32)
+        self.noise: list[NDArray[np.float64]] = []
+
+    def _cells(
+        self, x: NDArray[Any], y: NDArray[Any]
+    ) -> tuple[NDArray[np.int64], NDArray[np.int64], NDArray[np.bool_]]:
+        col = np.floor(x - self.x0).astype(np.int64)
+        row = np.floor(y - self.y0).astype(np.int64)
+        ok = (row >= 0) & (row < self.top.shape[0]) & (col >= 0) & (col < self.top.shape[1])
+        return row, col, ok
+
+    def add(self, a: NDArray[Any]) -> None:
+        a = a[a[HAG] > float(self.rc["hag_min_m"])]
+        is_noise = np.isin(a["Classification"], self.rule["from_classes"])
+        n = a[is_noise]
+        self.noise.append(np.column_stack([n[c].astype(np.float64) for c in ("X", "Y", "Z")]))
+        o = a[np.isin(a["Classification"], [*self.rc["from_classes"], self.rc["to_class"]])]
+        row, col, ok = self._cells(o["X"], o["Y"])
+        np.maximum.at(self.top, (row[ok], col[ok]), o["Z"][ok].astype(np.float32))
+
+    def found(self) -> dict[str, list[int]]:
+        """``{outline id: [points, cells]}``, for outlines with ten such points or more."""
+        xyz = np.vstack(self.noise) if self.noise else np.empty((0, 3))
+        row, col, ok = self._cells(xyz[:, 0], xyz[:, 1])
+        xyz, row, col = xyz[ok], row[ok], col[ok]
+        xyz = xyz[xyz[:, 2] > self.top[row, col] + float(self.rule["over_m"])]
+        if not len(xyz):
+            return {}
+        at, which = shapely.STRtree(self.outlines).query(
+            shapely.points(xyz[:, 0], xyz[:, 1]), predicate="intersects"
+        )
+        out = {}
+        for k in np.unique(which):
+            p = xyz[at[which == k]]
+            if len(p) >= 10:
+                out[str(self.ids[int(k)])] = [len(p), _unique_cells(p[:, 0], p[:, 1])]
+        return out
+
+
+def candidates(
+    found: Sequence[Mapping[str, Sequence[int]]],
+    areas: NDArray[np.float64],
+    rule: Mapping[str, Any],
+) -> list[int]:
+    """The outlines worth a full look, from what :class:`TopFinder` found per tile."""
+    points: Counter[int] = Counter()
+    cells: Counter[int] = Counter()
+    for f in found:
+        for k, (p, c) in f.items():
+            points[int(k)] += p
+            cells[int(k)] += c
+    return sorted(
+        k
+        for k, n in points.items()
+        if n >= int(rule["min_points"]) and cells[k] >= float(rule["min_cover"]) * areas[k]
+    )
 
 
 def joined(xyz: NDArray[np.float64], noise: NDArray[np.bool_], cell_m: float) -> NDArray[np.bool_]:
@@ -51,102 +133,114 @@ def joined(xyz: NDArray[np.float64], noise: NDArray[np.bool_], cell_m: float) ->
     return out
 
 
-def building_tops(
-    xyz: NDArray[np.float64],
-    noise: NDArray[np.bool_],
-    rule: dict[str, Any],
+def building_top(
+    xyz: NDArray[np.float64], noise: NDArray[np.bool_], area: float, rule: Mapping[str, Any]
 ) -> NDArray[np.bool_]:
     """The noise points of one outline to take back as building points (all or none)."""
     got = joined(xyz, noise, float(rule["cell_m"]))
     if got.any():
         top = float(np.percentile(xyz[~noise, 2], 99.0)) + float(rule["over_m"])
-        if int((xyz[got, 2] > top).sum()) >= int(rule["min_points"]):
+        high = got & (xyz[:, 2] > top)
+        n = int(high.sum())
+        if (
+            n >= int(rule["min_points"])
+            and n >= float(rule["min_share"]) * int((~noise).sum())
+            and _unique_cells(xyz[high, 0], xyz[high, 1]) >= float(rule["min_cover"]) * area
+        ):
             return got
     return np.zeros(len(xyz), dtype=bool)
 
 
-def restore_tops(laz: Path, footprints: str, rc: dict[str, Any]) -> tuple[NDArray[Any] | None, int]:
-    """Give the tops of tall buildings in the prepared tile ``laz`` the building class.
+def _read(laz: Path) -> tuple[NDArray[Any], dict[str, Any]]:
+    p = pdal.Pipeline(json.dumps([{"type": "readers.las", "filename": str(laz)}]))
+    p.execute()
+    return p.arrays[0], p.metadata
 
-    Returns the changed points as they were (``X``, ``Y``, ``Classification``) and the
-    number of outlines they are in. The tile is written again only when a point changes,
-    so other tiles stay byte for byte the same.
+
+def restore_tops(
+    tiles: Sequence[Path], outlines: Sequence[Any], rc: Mapping[str, Any], aoi: Any
+) -> dict[str, Any]:
+    """Give the tops of ``outlines`` the building class in the prepared ``tiles``.
+
+    Returns the outlines changed (by position) and the points changed by class, all and
+    inside ``aoi``. Only a tile with a changed point is written again, and only the class
+    of those points differs in it.
     """
-    rule = rc.get("noise_tops") or {}
-    none = (None, 0)
-    if not rule or not footprints:
-        return none
-    limits = ",".join(f"Classification[{c}:{c}]" for c in rule["from_classes"])
-    high = f"{HAG}[{float(rc['hag_min_m'])}:]"
-    reader = {"type": "readers.las", "filename": str(laz)}
-    first = pdal.Pipeline(
-        json.dumps(
-            [
-                reader,
-                {"type": "filters.range", "limits": limits},
-                {"type": "filters.range", "limits": high},
-            ]
-        )
-    )
-    if not first.execute():
-        return none
-    a = first.arrays[0]
-    outlines = gpd.read_file(footprints).geometry.to_numpy()
+    rule = rc["noise_tops"]
+    parts: dict[int, list[tuple[Path, NDArray[np.int64], NDArray[np.float64], NDArray[Any]]]] = {}
     tree = shapely.STRtree(outlines)
-    hit = tree.query(shapely.points(a["X"], a["Y"]), predicate="intersects")[1]
-    count = np.bincount(hit, minlength=len(outlines))
-    wanted = np.flatnonzero(count >= int(rule["min_points"]))
-    if not len(wanted):
-        return none
+    for laz in sorted(tiles):
+        info = pdal.Pipeline(json.dumps([{"type": "readers.las", "filename": str(laz)}])).quickinfo
+        b = info["readers.las"]["bounds"]
+        near = np.sort(tree.query(shapely.box(b["minx"], b["miny"], b["maxx"], b["maxy"])))
+        if not len(near):
+            continue
+        a, _ = _read(laz)
+        use = np.isin(
+            a["Classification"], [*rule["from_classes"], *rc["from_classes"], rc["to_class"]]
+        ) & (a[HAG] > float(rc["hag_min_m"]))
+        for k in near:
+            x0, y0, x1, y1 = outlines[k].bounds
+            at = np.flatnonzero(
+                use & (a["X"] >= x0) & (a["X"] <= x1) & (a["Y"] >= y0) & (a["Y"] <= y1)
+            )
+            at = at[shapely.intersects_xy(outlines[k], a["X"][at], a["Y"][at])]
+            xyz = np.column_stack([a[c][at].astype(np.float64) for c in ("X", "Y", "Z")])
+            parts.setdefault(int(k), []).append((laz, at, xyz, a["Classification"][at].copy()))
+    take: dict[Path, list[NDArray[np.int64]]] = {}
+    changed = []
+    for k, found in sorted(parts.items()):
+        xyz = np.vstack([p[2] for p in found])
+        noise = np.isin(np.concatenate([p[3] for p in found]), rule["from_classes"])
+        got = building_top(xyz, noise, float(outlines[k].area), rule)
+        if not got.any():
+            continue
+        changed.append(k)
+        for (laz, at, _, _), part in zip(
+            found, np.split(got, np.cumsum([len(p[1]) for p in found])[:-1]), strict=True
+        ):
+            if part.any():
+                take.setdefault(laz, []).append(at[part])
+    moved: Counter[str] = Counter()
+    moved_aoi: Counter[str] = Counter()
+    written = []
+    try:
+        for laz, picks in sorted(take.items()):
+            a, meta = _read(laz)
+            at = np.unique(np.concatenate(picks))
+            was = a["Classification"][at].astype(str)
+            moved.update(was.tolist())
+            moved_aoi.update(was[shapely.contains_xy(aoi, a["X"][at], a["Y"][at])].tolist())
+            a["Classification"][at] = rc["to_class"]
+            tmp = laz.with_name(laz.name + ".tmp")
+            written.append((tmp, laz))
+            _write(tmp, a, meta)
+        for tmp, laz in written:  # together, so a killed step finds the tiles as they were
+            tmp.replace(laz)
+    finally:
+        for tmp, _ in written:
+            tmp.unlink(missing_ok=True)
+    return {
+        "outlines": changed,
+        "points": dict(sorted(moved.items())),
+        "points_in_aoi": dict(sorted(moved_aoi.items())),
+        "tiles": [laz.name for _, laz in written],
+    }
 
-    whole = pdal.Pipeline(json.dumps([reader]))
-    whole.execute()
-    pts = whole.arrays[0]
-    cls = pts["Classification"].copy()
-    is_noise = np.isin(cls, rule["from_classes"])
-    usable = (is_noise | np.isin(cls, [*rc["from_classes"], rc["to_class"]])) & (
-        pts[HAG] > float(rc["hag_min_m"])
-    )
-    take = np.zeros(len(pts), dtype=bool)
-    changed = 0
-    for k in wanted:
-        x0, y0, x1, y1 = outlines[k].bounds
-        near = np.flatnonzero(
-            usable & (pts["X"] >= x0) & (pts["X"] <= x1) & (pts["Y"] >= y0) & (pts["Y"] <= y1)
-        )
-        near = near[shapely.intersects_xy(outlines[k], pts["X"][near], pts["Y"][near])]
-        xyz = np.column_stack([pts[c][near].astype(np.float64) for c in ("X", "Y", "Z")])
-        got = building_tops(xyz, is_noise[near], rule)
-        take[near[got]] = True
-        changed += int(got.any())
-    if not take.any():
-        return none
-    was = pts[["X", "Y", "Classification"]][take].copy()
-    pts["Classification"][take] = rc["to_class"]
-    _rewrite(laz, pts, whole.metadata)
-    return was, changed
 
-
-def _rewrite(laz: Path, pts: NDArray[Any], metadata: dict[str, Any]) -> None:
-    """Write the changed points over the tile, with the header values it had."""
+def _write(dest: Path, pts: NDArray[Any], metadata: dict[str, Any]) -> None:
+    """Write the points of a prepared tile with the header values it had."""
     head = metadata["metadata"]["readers.las"]
-    tmp = laz.with_name(laz.name + ".tops.laz")
     writer: dict[str, Any] = {
         "type": "writers.las",
-        "filename": str(tmp),
+        "filename": str(dest),
         "compression": "laszip",
         "extra_dims": f"{HAG}=float32",
-        "minor_version": head["minor_version"],
-        "dataformat_id": head["dataformat_id"],
-        "global_encoding": head["global_encoding"],
-        "creation_year": head["creation_year"],
-        "creation_doy": head["creation_doy"],
-        **{f"{k}_{d}": head[f"{k}_{d}"] for k in ("scale", "offset") for d in "xyz"},
-    }
+        **{k: head[k] for k in (
+            "minor_version", "dataformat_id", "global_encoding", "creation_year", "creation_doy",
+            "scale_x", "scale_y", "scale_z", "offset_x", "offset_y", "offset_z",
+        )},
+    }  # fmt: skip
     if head.get("comp_spatialreference"):
         writer["a_srs"] = head["comp_spatialreference"]
-    try:
-        pdal.Pipeline(json.dumps([writer]), arrays=[pts]).execute()
-        tmp.replace(laz)
-    finally:
-        tmp.unlink(missing_ok=True)
+    pdal.Pipeline(json.dumps([writer]), arrays=[pts]).execute()
