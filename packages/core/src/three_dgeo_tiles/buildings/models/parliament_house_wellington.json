@@ -92,7 +92,7 @@
   }
  ],
  "accuracy": [
-  "Measured parts: a median of 0.05 m from 95,269 LiDAR points that the survey marks as building or leaves unmarked, inside the building's outline and at least 8 m above the anchor; 90% within 0.34 m, and an RMSE of 0.25 m. On the entrance side (6,547 points) the RMSE is 0.16 m. Not counted: 322 points on flagpoles, on the bridges and beside the south wall. The model was shaped from the same points, so this isn't an independent test.",
+  "Measured parts: a median of 0.05 m from 94,566 LiDAR points that the survey marks as building or leaves unmarked, within 0.6 m of the building's outline and at least 8 m above the anchor; 90% within 0.35 m, and an RMSE of 0.25 m. On the entrance side (9,150 points) the RMSE is 0.16 m. Not counted: points on flagpoles. The model was shaped from the same points, so this isn't an independent test.",
   "Another survey, as a 1 m surface grid that was not used for the shape: the median difference from the survey of 2025 is 0.08 m, and the median size of the difference is 0.22 m, over 4,969 cells. For the survey of 2013 to 2014 they are 0.31 m and 0.37 m.",
   "The entrance porch and the columns: the cameras of three photographs were worked out together, from points that LiDAR also measured. The columns fit within 6 pixels in pictures 3,840 pixels wide, but a few corners of the parapets are up to 60 pixels out sideways, so depths there may be 0.5 m out. The wall behind the columns came out between 33.82 and 33.91 m from five windows.",
   "The west front: from one aerial view of August 1992, before the refurbishment. Points on the cornice fit within about 1 m along the wall (27 pixels at worst) and 0.1 m in height. We assume that its windows are still the same.",
