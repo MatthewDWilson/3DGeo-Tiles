@@ -23,6 +23,7 @@ Models of well-known buildings that the project has made itself. [ADR 0156](../d
 | Public Trust Building | Wellington | 0.30 m; 0.15 m on the fronts and the tower | 0.43 m | 14,896 | Out of copyright; opt-in and removed on request |
 | Old Bank Arcade | Wellington | 0.24 m; 0.13 m on the fronts of No. 1 | 0.53 m | 14,884 | Out of copyright, with one open question; opt-in and removed on request |
 | Auckland Town Hall | Auckland | 0.26 m; 0.17 m on the tower | 0.61 m | 14,908 | Out of copyright; opt-in and removed on request |
+| Clock tower building, University of Otago | Dunedin | 0.14 m; 0.10 m on the tower | 0.28 m; 2.58 m on the tower, which it loses | 14,976 | Out of copyright; opt-in and removed on request |
 | ChristChurch Cathedral, before the 2011 earthquakes (the default) | Christchurch | 0.18 m on the roofs that still stand | 0.21 m on the same roofs; no tower or west front, which are gone | 14,698 | Out of copyright; opt-in and removed on request |
 | ChristChurch Cathedral, as surveyed in December 2024 | Christchurch | 0.15 m (median, not RMSE) from a 1 m grid | 0.31 m (median) | 7,954 | As above |
 
@@ -434,3 +435,27 @@ Distance from the LiDAR points of 2024, in metres:
 - **Not seen:** the ground floor behind the verandah on Queen Street, and the back, against the next building. They are plain walls.
 - **Left out:** the carving, the signs and flags, the modern canopies over the doors to the square, and the fence and steps at the round end.
 - **Rights:** the designers died in 1915 and 1950, so the design is out of copyright.
+
+## Clock tower building, University of Otago, Dunedin
+
+![Left, a grey building with a jagged roof and no tower. Right, a long building of dark stone with pale edges, pointed windows, slate roofs with paler bands, and a clock tower with four pinnacles and a green roof](../evidence/building-models/otago-clocktower-current-code.jpg)
+
+*From the south-west. Left: what today's code makes from the map outline and LiDAR. Right: the model. Drawn with a simple script, not in the viewer. Contains data sourced from Toitū Te Whenua Land Information New Zealand and partners, CC BY 4.0.*
+
+A Gothic building of dark basalt with pale Oamaru stone, 95 m long. Maxwell Bury designed the north block, the tower and the porch, which stood by 1879. Edmund Anscombe carried the front on to the south, in 1914 and 1922.
+
+Distance from the LiDAR points of 2021, in metres:
+
+| Part | Points | Model: median | 90% within | RMSE | Today: median | 90% within | RMSE |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Whole building | 12,017 | 0.05 | 0.20 | **0.14** | 0.04 | 0.17 | **0.28** |
+| Tower | 74 | 0.03 | 0.18 | **0.10** | 2.60 | 3.75 | **2.58** |
+| North block | 1,386 | 0.06 | 0.14 | **0.10** | 0.03 | 0.11 | **0.14** |
+| Ranges and porch | 7,981 | 0.05 | 0.20 | **0.14** | 0.04 | 0.19 | **0.20** |
+| South block | 2,576 | 0.05 | 0.21 | **0.17** | 0.03 | 0.12 | **0.20** |
+
+- **What it adds:** the tower. Today's code finds the roofs well, but it makes no tower from the few points on it.
+- **Measured in two photographs:** the place of every window comes from a flattened photograph of the whole front. The heights and the tower's detail come from a photograph of 2015. We worked out where its camera stood from points that LiDAR shows.
+- **Not seen:** the back and the two ends, which no open photograph that we found shows. They are plain walls. A photograph under CC BY or CC0 would let us finish them.
+- **Left out:** the carving, the drain pipes and most of the ironwork on the tower's roof.
+- **Rights:** the designers died in 1912 and 1948, so the design is out of copyright. We didn't find who designed the strengthening work of the 1960s.

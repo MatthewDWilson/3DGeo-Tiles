@@ -1,0 +1,134 @@
+{
+ "name": "otago_clocktower",
+ "title": "Clock tower building, University of Otago",
+ "city": "Dunedin",
+ "country": "NZL",
+ "completed": 1922,
+ "ids": {
+  "osm": [
+   "w125694343",
+   "w752934529"
+  ],
+  "wikidata": "Q7896039",
+  "overture": [
+   "043a634f-fb11-4b32-9be0-098f2d34bba9",
+   "69dbf72e-3636-4495-9379-1ebd46baa59e"
+  ]
+ },
+ "anchor": {
+  "lon": 170.5148055,
+  "lat": -45.8647328,
+  "region": "nz",
+  "horizontal_crs": "EPSG:2193",
+  "easting": 1407099.0,
+  "northing": 4917978.0,
+  "vertical_crs": "EPSG:7839",
+  "height_m": 12.1,
+  "height_reference": "NZVD2016; the ground at the entrance. Along the front it falls from about 12.2 m at the north end to 11.5 m at the south end",
+  "method": "A point inside the building; the lines of the walls, the roofs and the tower from the LiDAR points"
+ },
+ "height_m": 32.1,
+ "model_licence": "CC-BY-4.0",
+ "model_credit": "3DGeo-Tiles building models",
+ "capture_method": "Measured from LiDAR and modelled in code.",
+ "made_by": "Written as code by the project's docs agent (Claude Opus 5.6) from the inputs listed here, 31 December 2026. No other 3D model was used or opened.",
+ "inputs": [
+  {
+   "kind": "lidar",
+   "title": "Dunedin and Mosgiel, Otago, New Zealand 2021 LiDAR (NZ21_Dunedin), tiles CL2_CE17_2021_1000_2823 and CL2_CE17_2021_1000_2824",
+   "author": "Otago Regional Council, Toitū Te Whenua Land Information New Zealand (2022); collected by AAM, distributed by OpenTopography and LINZ",
+   "licence": "CC-BY-4.0",
+   "url": "https://doi.org/10.5069/G91J97ZM",
+   "date": "2021-06-24",
+   "used_for": "position; the lines of the walls; every roof; the tower's plan, ledges, parapet, pinnacles and roof; the camera of the photograph of 2015"
+  },
+  {
+   "kind": "photograph",
+   "title": "AsbuiltRE2009.jpg",
+   "author": "Ro Entwisle",
+   "licence": "public domain",
+   "url": "https://commons.wikimedia.org/wiki/File:AsbuiltRE2009.jpg",
+   "date": "1999",
+   "used_for": "measured: the places and the number of lights of every window of the main front, from a flattened photograph of the whole front",
+   "sha1": "d68a237f11fc67ee46fb1546d7c1a18c345dfcaa"
+  },
+  {
+   "kind": "photograph",
+   "title": "University of Otago Clocktower. NZ (22954035383).jpg",
+   "author": "Bernard Spragg",
+   "licence": "CC0-1.0",
+   "url": "https://commons.wikimedia.org/wiki/File:University_of_Otago_Clocktower._NZ_(22954035383).jpg",
+   "date": "2015-12-06",
+   "used_for": "measured, with its camera worked out from LiDAR: heights of windows and ledges, the porch, the oriel, the clock stage and the top of the tower; colours",
+   "sha1": "d5bdcfc25f04310d8460a3bd6f10c7c0a873970f"
+  },
+  {
+   "kind": "photograph",
+   "title": "Otago University Clocktower New Zealand.jpg",
+   "author": "Mr Bungle",
+   "licence": "CC-BY-2.5",
+   "url": "https://commons.wikimedia.org/wiki/File:Otago_University_Clocktower_New_Zealand.jpg",
+   "date": "2008-12-02",
+   "used_for": "a second look at the north block, the slate bands and the front of the tower",
+   "sha1": "704b0c32f99749544545ec599f83d1335dd19a51"
+  },
+  {
+   "kind": "photograph",
+   "title": "Otago University - panoramio.jpg",
+   "author": "jokertrekker",
+   "licence": "CC-BY-3.0",
+   "url": "https://commons.wikimedia.org/wiki/File:Otago_University_-_panoramio.jpg",
+   "date": "2009-01-25",
+   "used_for": "a second look at the porch, the low bay beside it and the tower's south side; colours",
+   "sha1": "02b332f091361a2e42c3776aecfcfd4fd8f47388"
+  }
+ ],
+ "accuracy": [
+  "Measured parts: a median of 0.05 m from 12,017 LiDAR points of 2021 that the survey marks as building or leaves unmarked, within 0.6 m of the building's outline; 90% within 0.20 m, and an RMSE of 0.14 m. On the tower (74 points) the RMSE is 0.10 m. The model was shaped from the same points, so this isn't an independent test.",
+  "The photograph of 2015: its camera was worked out from points known in LiDAR. On the tips of three pinnacles they agree within 14 pixels, about 0.3 m. Heights read from it agree with LiDAR within about 0.3 m on the tower.",
+  "The flattened photograph gives the place of each window along the front. Against the photograph of 2015 the windows south of the entrance agree within 0.4 m.",
+  "The back and the two ends aren't in any open photograph that we found. They are plain walls at the measured places.",
+  "The clocks show an arbitrary time. Colours: judged from photographs."
+ ],
+ "rights": {
+  "architects": [
+   {
+    "name": "Maxwell Bury",
+    "died": 1912,
+    "note": "The north block, the first range, the tower and the porch, built by 1879. Died on 9 September 1912 (Wikipedia)."
+   },
+   {
+    "name": "Edmund Anscombe",
+    "died": 1948,
+    "note": "The range to the south (1914) and the south block (1922). Died on 9 October 1948 (Wikipedia)."
+   }
+  ],
+  "design_copyright": "Expired by New Zealand's term (life plus 50 years) and by the policy's test, life plus 70: Anscombe's ended with 2018. In the 1960s the building was strengthened, its chimneys and stone pinnacles were replaced or removed, and a wall at the back was rebuilt a little further east. We found no named designer of that work. The pinnacles follow the old ones, and the back is plain walls here.",
+  "panorama_table": "Wikimedia Commons, Freedom of panorama table, New Zealand, Buildings: yes (read 31 December 2026). Not needed, because the design is out of copyright.",
+  "heritage_law": "On the New Zealand Heritage List as No. 62, Category 1. A listing covers work on the building, not models of it.",
+  "trademarks": "Not searched yet. The New Zealand register asks for a captcha, and we don't get round those. The project's owner makes the search by hand (row T18 of issue #361).",
+  "other": "Offices of a university. Signs are left out.",
+  "owner_terms": "Owned by the University of Otago, says Wikipedia. We found no terms about pictures or models of the outside.",
+  "archived": "Copies of the photographs' licence details, read on 31 December 2026, are kept by the docs agent outside the repository."
+ },
+ "decision": {
+  "outcome": "use with conditions",
+  "design": "expired",
+  "opt_in": true,
+  "remove_on_request": true,
+  "release_alone": "after letters",
+  "conditions": [
+   "A letter goes to the building's owner before the model is released on its own, for example on Zenodo.",
+   "The building's name and shape are not used in the project's branding, product names, logos or thumbnails, and nothing suggests that its owner endorses the project."
+  ],
+  "filled_by": "docs agent, 31 December 2026",
+  "approved_by": null,
+  "second_check": null,
+  "open_points": [
+   "Second check: pending (styles agent).",
+   "The project's owner has not seen this model yet.",
+   "The search of New Zealand's trade mark register, which the project's owner makes (row T18 of issue #361)."
+  ]
+ },
+ "checked": "2026-12-31"
+}

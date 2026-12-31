@@ -26,6 +26,7 @@ DIGESTS = {
     "old_bank_arcade_wellington": "3cbc65825f48a391",
     "old_government_buildings": "2c7f3bf70f81729b",
     "old_st_pauls_wellington": "c8a09c53da9d2d02",
+    "otago_clocktower": "e28429a273804df6",
     "parliament_house_wellington": "81b5c41da69fb8f8",
     "parliamentary_library_wellington": "3a4619e52b00797f",
     "public_trust_wellington": "ad73b769456e8c85",
@@ -341,6 +342,22 @@ def test_auckland_town_hall_matches_its_measurements() -> None:
     assert len(dials) == 4
     assert np.ptp(dials[:, 2]) < 1e-6
     assert dials[:, :2].mean(axis=0) == pytest.approx([30.32, 44.07], abs=0.02)
+
+
+def test_otago_clocktower_matches_its_measurements() -> None:
+    """Four pinnacles and four clock faces round the tower, and the green roof's ridge at the
+    height that LiDAR gives."""
+    m = models.build("otago_clocktower")
+    copper = np.concatenate([s.vertices for s in m.solids if s.material == "copper"])
+    assert copper[:, 2].max() == pytest.approx(42.5 - 12.1, abs=0.001)
+    dials = np.array([s.vertices.mean(axis=0) for s in m.solids if s.material == "dial"])
+    assert len(dials) == 4
+    assert np.ptp(dials[:, 2]) < 1e-6
+    tips = [s.vertices for s in m.solids if s.material == "trim"]
+    tips = [v for v in tips if v[:, 2].max() == pytest.approx(40.65 - 12.1, abs=0.001)]
+    assert len(tips) == 4
+    middle = np.mean([v.mean(axis=0)[:2] for v in tips], axis=0)
+    assert middle == pytest.approx(dials[:, :2].mean(axis=0), abs=0.02)
 
 
 def _groups() -> dict[str, list[models.Record]]:
