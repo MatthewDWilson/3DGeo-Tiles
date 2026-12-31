@@ -256,3 +256,15 @@ def test_vehicles_keep_a_styles_own_cars_and_do_not_share_the_block() -> None:
     assert out["id"] == "y-vehicles"
     out["furniture"]["parked_cars"]["occupancy"] = 0.0
     assert VEHICLES["occupancy"] != 0.0
+
+
+def test_acquire_with_detail_fetches_the_packs_sources() -> None:
+    """``acquire --style styles/sonoran.json --detail`` fetches what ``--detail``'s
+    building packs need (docs on #477), as ``--style detailed`` does."""
+    from three_dgeo_tiles.sources.config import style_sources
+    from three_dgeo_tiles.style import default_style_path
+
+    sonoran = str(default_style_path().with_name("sonoran.json"))
+    assert style_sources(sonoran, detail=True) == ["osm.boundaries", "osm.way_tags"]
+    assert style_sources(None, detail=True) == ["osm.boundaries", "osm.way_tags"]
+    assert style_sources(sonoran) == style_sources(sonoran, detail=False)
