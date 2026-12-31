@@ -153,7 +153,7 @@ The owner agreed to it on hub #65 (14:01Z, 31 December 2026): "This is foundatio
 **What.** A model over 2,500 triangles gets a middle version, `<name>_middle`, drawn from about 40 to 150 m (`mid_range.close_distance_m`), unless it would save less than a quarter of the triangles. It is worked out from the full model by one rule for every model (`vegetation/middle.py`), and uses the same materials and textures:
 
 - **Leaves, flowers and fruit:** 1,000 triangles of leaf cards are kept, spread evenly through the crown, and the flowers and fruit by the same share. Each card is enlarged about its centre until the tree covers as much of the view as the full one.
-- **Branches built from rings:** three sides each, widened to look as thick, with the fewest segments that follow the line. They start at 1,000 triangles and grow to at most 2,600, until at most half of the bare tree's cover has moved. A leafless elm needs that.
+- **Branches built from rings:** three sides each, widened to look as thick, with the fewest segments that follow the line. They start at 1,000 triangles and grow to at most 2,600, until at most half of the bare tree's cover has moved and at least 93% of it is there. A leafless elm needs that.
 - **Other branches, and the solid stems of cacti:** simplified with `fast_simplification` (MIT).
 
 **The check** is the share of each pixel covered, from three sides at 90 m, leaf cut-outs included. The enlargement is found with it.

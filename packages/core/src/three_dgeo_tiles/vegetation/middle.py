@@ -39,9 +39,10 @@ MOST_KEPT = 0.75
 CARD_TRIANGLES = 1000
 BRANCH_TRIANGLES = 1000
 #: Branches made of rings get more, step by step up to a most, until the bare tree stands
-#: where it did: :func:`moved` at most this. A leafless elm is a common sight in winter.
+#: where it did (:func:`moved` at most this) and covers at least this share of what it did.
+#: A leafless elm is a common sight in winter.
 BRANCH_STEP, MOST_BRANCH_TRIANGLES = 400, 2600
-MOVED = 0.5
+MOVED, BARE_COVER = 0.5, 0.93
 #: Branches that aren't rings lose too much of a bare tree below this.
 LOOSE_BRANCH_TRIANGLES = 2800
 MAX_ENLARGEMENT = 3.5
@@ -245,11 +246,12 @@ def moved(full: F, light: F) -> float:
 
 def slim_until_still(q: Part, tubes: Sequence[tuple[F, F, F]], share: float) -> Part:
     """:func:`slim_tubes` with ``share`` of the branches' triangles, and more when the
-    branches would stand elsewhere without."""
+    branches would stand elsewhere, or be too few, without."""
     full = cover([slim_tubes(q, tubes, len(q.indices), sides=8)], lambda _: None)
     for total in range(BRANCH_TRIANGLES, MOST_BRANCH_TRIANGLES + 1, BRANCH_STEP):
         out = slim_tubes(q, tubes, max(12, round(total * share)))
-        if moved(full, cover([out], lambda _: None)) <= MOVED:
+        light = cover([out], lambda _: None)
+        if moved(full, light) <= MOVED and light.sum() >= BARE_COVER * full.sum():
             break
     return out
 
