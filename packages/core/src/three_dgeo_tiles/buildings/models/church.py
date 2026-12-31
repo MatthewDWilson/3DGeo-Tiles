@@ -21,6 +21,23 @@ def lancet(half: float, sill: float, spring: float) -> Section:
     return [*right, top, *((-x, z) for x, z in reversed(right))]
 
 
+def pointed(half: float, rise: float, spring: float, sill: float, steps: int = 4) -> Section:
+    """An opening with a pointed top of any ``rise``, from two equal arcs."""
+    off = (rise * rise - half * half) / (2 * half)
+    r = half + off
+    right = [(half, sill)]
+    for k in range(steps):
+        a = math.asin(rise / r) * k / steps
+        right.append((r * math.cos(a) - off, spring + r * math.sin(a)))
+    return [*right, (0.0, spring + rise), *((-y, z) for y, z in reversed(right))]
+
+
+def arch(half: float, rise: float, spring: float, y: float) -> float:
+    """The height of the same arch at ``y``."""
+    off = (rise * rise - half * half) / (2 * half)
+    return spring + math.sqrt(max(0.0, (half + off) ** 2 - (abs(y) + off) ** 2))
+
+
 def disc(radius: float, height: float) -> Section:
     ring = [2 * math.pi * (k + 0.5) / 12 for k in range(12)]
     return [(radius * math.cos(a), height + radius * math.sin(a)) for a in ring]

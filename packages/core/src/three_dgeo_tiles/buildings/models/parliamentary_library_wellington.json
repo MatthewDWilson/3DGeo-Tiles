@@ -1,0 +1,123 @@
+{
+ "name": "parliamentary_library_wellington",
+ "title": "Parliamentary Library",
+ "city": "Wellington",
+ "country": "NZL",
+ "completed": 1899,
+ "ids": {
+  "osm": [
+   "w47113291"
+  ],
+  "wikidata": "Q17055418",
+  "overture": [
+   "debf3cae-ae2a-4cc1-abb1-5ffbfeb7d918"
+  ]
+ },
+ "anchor": {
+  "lon": 174.7765107,
+  "lat": -41.2772014,
+  "region": "nz",
+  "horizontal_crs": "EPSG:2193",
+  "easting": 1748782.7,
+  "northing": 5428948.3,
+  "vertical_crs": "EPSG:7839",
+  "height_m": 16.6,
+  "height_reference": "NZVD2016; the ground at the north end of the entrance front. The ground lies between 16.3 and 17.7 m round the building",
+  "method": "A point inside the building; walls, roofs and direction from the LiDAR points"
+ },
+ "height_m": 22.6,
+ "model_licence": "CC-BY-4.0",
+ "model_credit": "3DGeo-Tiles building models",
+ "capture_method": "Measured from LiDAR and modelled in code.",
+ "made_by": "Written as code by the project's docs agent (Claude Opus 5.6) from the inputs listed here, 31 December 2026. No other 3D model was used or opened.",
+ "inputs": [
+  {
+   "kind": "lidar",
+   "title": "Wellington City, New Zealand 2019-2020 LiDAR (NZ19_Wellington), tiles CL2_BQ31_2019_1000_1935 and 1936",
+   "author": "Wellington City Council, Toitū Te Whenua Land Information New Zealand (2020); collected by Aerial Surveys, distributed by OpenTopography and LINZ",
+   "licence": "CC-BY-4.0",
+   "url": "https://doi.org/10.5069/G9K935QX",
+   "date": "2019-03-20 to 2020-03-14",
+   "used_for": "position, direction, walls, all roofs, parapets, gables, chimneys, the porch and its steps"
+  },
+  {
+   "kind": "photograph",
+   "title": "Architecture of Wellington - Te Whanganui-a-Tara - WellingtonArchitecture9202.jpg",
+   "author": "lumoplank",
+   "licence": "CC0-1.0",
+   "url": "https://commons.wikimedia.org/wiki/File:Architecture_of_Wellington_-_Te_Whanganui-a-Tara_-_WellingtonArchitecture9202.jpg",
+   "date": "before 4 August 2026",
+   "used_for": "measured: the entrance front, the porch, the south wall of the northern block; colours",
+   "sha1": "c16d5c691d1a9a52906009304b7054704e145c58"
+  },
+  {
+   "kind": "photograph",
+   "title": "Parliamentary Library - Wellington - New Zealand - DSC00163.jpg",
+   "author": "Daderot",
+   "licence": "CC0-1.0",
+   "url": "https://commons.wikimedia.org/wiki/File:Parliamentary_Library_-_Wellington_-_New_Zealand_-_DSC00163.jpg",
+   "date": "2024-10-14",
+   "used_for": "measured: the south sides and the porch; colours",
+   "sha1": "b62d890901f7c2ac4fd0c4867442060b863727a4"
+  },
+  {
+   "kind": "photograph",
+   "title": "WellingtonParliamentaryLibrary gobeirne.jpg",
+   "author": "Greg O'Beirne",
+   "licence": "CC-BY-2.5",
+   "url": "https://commons.wikimedia.org/wiki/File:WellingtonParliamentaryLibrary_gobeirne.jpg",
+   "date": "2006-12-28",
+   "used_for": "measured: the entrance front and the porch, a second time",
+   "sha1": "9d4172034cb3fb99db954533016a384eed733cec"
+  }
+ ],
+ "accuracy": [
+  "Measured parts: a median of 0.05 m from the 43,206 LiDAR points that the survey marks as building or leaves unmarked, inside the building's outline, 90% within 0.29 m, and an RMSE of 0.31 m. Without the 1,485 points on the four rooflights, which are left out, the RMSE is 0.18 m. For the entrance front and the porch it is 0.12 m. The points on the bridge and on the low flat-roofed part at the back, also left out, are not counted. The model was shaped from the same points, so this isn't an independent test.",
+  "Another survey, as a 1 m surface grid that was not used for the shape: the median difference from the survey of 2025 is 0.01 m, and the median size of the difference is 0.24 m, over 1,742 cells. For the survey of 2013 to 2014 they are 0.34 m and 0.42 m.",
+  "The entrance front, the porch and the south walls of the two front blocks: the cameras of three photographs were worked out together, from points that LiDAR also measured, with misfits mostly of 1 to 5 pixels in pictures scaled to 3,840 pixels. The tops of the two front gables came out at 36.83 m; the highest LiDAR points on them lie between 36.5 and 36.8 m.",
+  "Not in any open photograph we found, so guessed: all windows of the north side and of the rear part, and the round windows in the gables there. Their walls, roofs, gables and chimneys are measured.",
+  "Colours: judged from photographs."
+ ],
+ "rights": {
+  "architects": [
+   {
+    "name": "Thomas Turnbull",
+    "died": 1907,
+    "note": "Designed the building with three storeys, and took his name off it when it was cut to two (Wikipedia, 'New Zealand Parliamentary Library' and 'Thomas Turnbull (architect)')."
+   },
+   {
+    "name": "John Campbell",
+    "died": 1942,
+    "note": "Government architect; finished it with two storeys, and redrew the parapets, gables and roof (the same pages, and 'John Campbell (architect)')."
+   }
+  ],
+  "design_copyright": "Expired, by New Zealand's term (life plus 50 years) and by the policy's test, life plus 70 (Campbell: the end of 2012). The refurbishment of the 1990s put back parts of the roof that had been taken off, to the original design (Wikipedia), so it adds no new design that we know of. Its bridge to Parliament House is left out. So are four rooflights and a low flat-roofed part at the back, whose designers and dates we don't know.",
+  "panorama_table": "Not needed, because the design is out of copyright. Wikimedia Commons, Freedom of panorama table, New Zealand, Buildings: yes (read 31 December 2026).",
+  "heritage_law": "On the New Zealand Heritage List as No. 217 (Wikipedia). Heritage New Zealand's own page for it couldn't be read by our tools.",
+  "trademarks": "Not searched yet. The New Zealand register asks for a captcha, and we don't get round those. The project's owner makes the search by hand (row T5 of issue #361).",
+  "other": "A government building in use, inside Parliament's grounds (policy section 5.5). No New Zealand law that limits models or images of its outside was found when the Beehive's record was made, but that search wasn't exhaustive. The model shows only the outside, as open government LiDAR and public photographs show it: no rooms, cameras, vents or guard posts. The lion over the porch is a plain shape. No flag, coat of arms or sign is modelled.",
+  "owner_terms": "Parliament's 'Protocol for interviewing, filming, and photography in Parliament Buildings' (June 2023) covers the inside of the buildings and says nothing on the outside, on models or on commercial use. Parliament's website licenses its own content under CC BY, except flags, emblems and names. The government's own site (beehive.govt.nz) gave an empty page, so its terms are unread. All read on 31 December 2026. Nothing from these websites was used.",
+  "archived": "Copies of the photographs' licence details, read on 31 December 2026, are kept by the docs agent outside the repository."
+ },
+ "decision": {
+  "outcome": "use with conditions",
+  "design": "expired",
+  "opt_in": true,
+  "remove_on_request": true,
+  "release_alone": "after letters",
+  "conditions": [
+   "A letter goes to the Parliamentary Service before the model is released on its own, for example on Zenodo.",
+   "The building's name and shape are not used in the project's branding, product names, logos or thumbnails, and nothing suggests that Parliament endorses the project.",
+   "Only the outside is modelled. No detail of entrances, security or services is added later."
+  ],
+  "filled_by": "docs agent, 31 December 2026",
+  "approved_by": "The project's owner, in general: 'I would like us to do a range of models for key buildings' (hub #65, 22:16 UTC 30 December 2026). Not yet for this model.",
+  "second_check": null,
+  "open_points": [
+   "Second check: pending (styles agent).",
+   "The project's owner has not seen this model yet. They are checking precedence for models of the Beehive, which stands in the same grounds, and the answer may matter for this building too.",
+   "The search of New Zealand's trade mark register, which the project's owner makes (row T5 of issue #361)."
+  ]
+ },
+ "checked": "2026-12-31"
+}

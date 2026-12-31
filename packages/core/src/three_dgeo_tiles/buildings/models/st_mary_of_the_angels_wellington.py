@@ -27,7 +27,7 @@ from __future__ import annotations
 import itertools
 import math
 
-from three_dgeo_tiles.buildings.models.church import Church, Section, disc
+from three_dgeo_tiles.buildings.models.church import Church, Section, arch, disc, pointed
 from three_dgeo_tiles.buildings.models.mesh import Model, Point
 from three_dgeo_tiles.buildings.models.walls import Walls, rect, span
 
@@ -51,23 +51,6 @@ MATERIALS: dict[str, tuple[str, float]] = {
     "statue": ("#efeeea", 0.6),
     "gilt": ("#a9763f", 0.5),
 }
-
-
-def pointed(half: float, rise: float, spring: float, sill: float, steps: int = 4) -> Section:
-    """An opening with a pointed top of any ``rise``, from two equal arcs."""
-    off = (rise * rise - half * half) / (2 * half)
-    r = half + off
-    right = [(half, sill)]
-    for k in range(steps):
-        a = math.asin(rise / r) * k / steps
-        right.append((r * math.cos(a) - off, spring + r * math.sin(a)))
-    return [*right, (0.0, spring + rise), *((-y, z) for y, z in reversed(right))]
-
-
-def arch(half: float, rise: float, spring: float, y: float) -> float:
-    """The height of the same arch at ``y``."""
-    off = (rise * rise - half * half) / (2 * half)
-    return spring + math.sqrt(max(0.0, (half + off) ** 2 - (abs(y) + off) ** 2))
 
 
 class _Clere:

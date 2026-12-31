@@ -18,6 +18,7 @@ Models of well-known buildings that the project has made itself. [ADR 0156](../d
 | Old Government Buildings | Wellington | 0.23 m | 0.44 m | 14,908 | Out of copyright; opt-in and removed on request |
 | Old St Paul's | Wellington | 0.24 m | 0.85 m | 7,974 | Out of copyright, without the vestry of 1944; opt-in and removed on request |
 | St Mary of the Angels | Wellington | 0.20 m; 0.11 m (median) on a survey not used for the shape | 0.46 m | 14,596 | Perhaps in copyright, through one of its two architects: opt-in, removed on request |
+| Parliamentary Library | Wellington | 0.31 m; 0.18 m without the rooflights, which are left out | 2.11 m | 14,908 | Out of copyright; a government building in use: opt-in, removed on request |
 | ChristChurch Cathedral, before the 2011 earthquakes (the default) | Christchurch | 0.18 m on the roofs that still stand | 0.21 m on the same roofs; no tower or west front, which are gone | 14,698 | Out of copyright; opt-in and removed on request |
 | ChristChurch Cathedral, as surveyed in December 2024 | Christchurch | 0.15 m (median, not RMSE) from a 1 m grid | 0.31 m (median) | 7,954 | As above |
 
@@ -308,3 +309,25 @@ Distance from the LiDAR points of 2019 to 2020, in metres:
 - **Guesses:** the lower windows of the nave, the side windows of the chapels, the back, and the north side below the roofs, which is drawn like the south side. No open photograph shows them.
 - **Simplified:** the tracery of the windows. The statue over the front is a plain shape, because we don't know who made it or when.
 - **Rights:** the designer named by Heritage New Zealand, Frederick de Jersey Clere, died in 1952. But the parish's history says that the commission went to his firm, Clere & Williams. His partner Llewellyn Williams may have shared the design and probably died in 1967, so we treat it as in copyright by our test, until the end of 2037.
+
+## Parliamentary Library, Wellington
+
+![Left, a plain grey block with a flat top. Right, a cream stone building with red roofs: two gables with round windows, gold bands, pinnacles, a porch with pointed arches, and tall chimneys](../evidence/building-models/parliamentary-library-current-code.jpg)
+
+*From the south-east. Left: what today's code makes from the map outline and LiDAR. Right: the model. Drawn with a simple script, not in the viewer. Contains data sourced from Toitū Te Whenua Land Information New Zealand and partners, CC BY 4.0.*
+
+Distance from the LiDAR points of 2019 to 2020, in metres:
+
+| Part | Points | Model: median | 90% within | RMSE | Today: median | 90% within | RMSE |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Whole building | 43,206 | 0.05 | 0.29 | **0.31** | 1.28 | 3.63 | **2.11** |
+| Without the rooflights | 41,721 | 0.05 | 0.24 | **0.18** | 1.24 | 3.53 | **2.09** |
+| Entrance front and porch | 8,156 | 0.06 | 0.19 | **0.12** | 1.38 | 3.69 | **2.23** |
+
+- **Why today's shape is a plain block:** the reconstruction gives this roof false spikes, about 75 m above the ground. The build's own check rejects a shape like that and uses a flat-topped block.
+- **Another survey agrees:** the median difference from the 1 m grid of 2025, which we didn't use for the shape, is 0.01 m, and the median size of the difference is 0.24 m.
+- **The entrance front, the porch and the south walls** are measured from three photographs whose cameras were worked out together.
+- **Guesses:** all windows of the north side and of the rear part. No open photograph shows them. The walls, roofs, gables and chimneys there are measured.
+- **Left out:** the bridge to Parliament House of the 1990s, four rooflights in the light well, and a low flat-roofed part at the back. We don't know who designed them.
+- **Simplified:** the patterns of the gold bands and of the iron railings on the roofs. The lion over the porch is a plain shape.
+- **Rights:** Thomas Turnbull died in 1907 and John Campbell in 1942, so the design is out of copyright.

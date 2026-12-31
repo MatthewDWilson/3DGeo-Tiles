@@ -24,6 +24,7 @@ DIGESTS = {
     "larnach_castle": "68e3e99d33470830",
     "old_government_buildings": "2c7f3bf70f81729b",
     "old_st_pauls_wellington": "c8a09c53da9d2d02",
+    "parliamentary_library_wellington": "bf5e65a8e50b72f7",
     "st_mary_of_the_angels_wellington": "289ef8ab9fada779",
     "sky_tower": "dd53224ae8aba9a2",
     "st_matthews_auckland": "2d104bf534ae923e",
@@ -247,6 +248,23 @@ def test_st_mary_of_the_angels_matches_its_measurements() -> None:
     places = sorted({round(float(v) / 0.1) for v in spikes})
     middles = [v for i, v in enumerate(places) if i == 0 or v - places[i - 1] > 5]
     assert np.diff(middles) * 0.1 == pytest.approx([4.07] * 6, abs=0.15)
+
+
+def test_parliamentary_library_matches_its_measurements() -> None:
+    """The tops of the two entrance gables, their distance, the porch's front, and the
+    tallest chimney, as LiDAR and photographs give them."""
+    m = models.build("parliamentary_library_wellington")
+    a = np.radians(-4.527)
+    x, y = [np.cos(a), np.sin(a), 0.0], [-np.sin(a), np.cos(a), 0.0]
+    points = np.concatenate([s.vertices for s in m.solids])
+    assert m.bounds[1][2] == pytest.approx(39.2 - 16.6)
+    tips = points[np.isclose(points[:, 2], 36.85 - 16.6, atol=0.001) & (points @ x > 20)]
+    south, north = tips[tips @ y < 0], tips[tips @ x > 30]
+    assert (south @ y).mean() == pytest.approx(-8.15, abs=0.01)
+    assert (north @ y).mean() == pytest.approx(8.65, abs=0.01)
+    assert (north @ x).mean() - (south @ x).mean() == pytest.approx(11.4, abs=0.01)
+    dark = np.concatenate([s.vertices for s in m.solids if s.material == "dark"])
+    assert (dark @ x).max() == pytest.approx(26.8, abs=0.01)
 
 
 def _groups() -> dict[str, list[models.Record]]:
