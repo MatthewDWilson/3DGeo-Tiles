@@ -1611,6 +1611,7 @@ Surfaces never go under the rendered terrain. Colour follows a shore-to-deep gra
 
 - **Class-9 points:** class-9 (water) points are read from every prepared LAZ tile, one resumable PDAL step per tile (`filters.range` on Classification 9, `filters.crop` to the AOI bounds), and kept if they lie inside the AOI.
 - **Median:** with at least `min_class9_points` (20) points inside the polygon, the level is their median Z. Source `lidar_class9_median`, confidence 0.8.
+- **Few points:** a body with fewer than `connected_level.min_points_m2` (0.05) points per m² takes the level of the water it touches, if that has enough points and all such bodies agree within `agree_m` (0.2 m). `fallback_reason` gives its own level, and QA counts these bodies ([ADR 0017](decisions/0017-m7-transport-water.md), amended).
 - **Fallback:** otherwise the level is the 5th percentile of the DEM cells inside the polygon. Source `dem_p5`, confidence 0.4, and `fallback_reason` records the point count.
 - **Channels** have no single level. Source `dem_drape`, confidence 0.3. Their recorded `water_level_m` is the median of the draped surface minus the offset.
 

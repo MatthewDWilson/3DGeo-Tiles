@@ -49,3 +49,21 @@
 - **Determinism:** two clean fixture builds produce byte-identical transport and water GLBs and tilesets (tested). A full-AOI rebuild reproduced the same stage fingerprints.
 - **Ordering:** the road non-overlap order is (class priority, feature_id), so adding or reclassifying one road can change its neighbours' shapes at junctions.
 - **Overlap:** the non-overlap invariant holds exactly on the AOI (`overlap_rel` 0.0) and is tested on a synthetic street grid.
+
+## Amendment: the level of a body with few water points (register row 63, 31 December 2026)
+
+**The fault.** A water body's level is the median of the LiDAR water points in it, from 20 points on. The basin at the mouth of Basel's harbour has 208 points on 18,891 m². They gave 245.04 m, while the Rhine and the two harbour basins it touches lie at 244.09 to 244.14 m. The basin stood 0.9 m above the water around it, with a dark line along the edge.
+
+**The decision** (`water/levels.py`, `water.connected_level`): a body with fewer than 0.05 points per m² takes the level of the water it touches, if that water has at least 0.05 and all such bodies agree within 0.2 m. Otherwise it keeps its own.
+
+**The evidence**, points per m² of the bodies with a LiDAR level that touch other water:
+
+| | Points per m² |
+|---|---|
+| Basel, the faulty basin | 0.011 |
+| Zurich, a river between two weirs | 0.011 |
+| All others (Basel, Christchurch, Kaiapoi, Luxembourg, Northland rural, Zurich; Auckland's Lighter Basin) | 0.137 to 12.2 |
+
+- **Why the bodies must agree:** at Zurich the water on one side is 1.3 m higher and on the other 1.0 m lower. Its own 144 points put it between them, which is right.
+- **Why not where the ground model gives the level:** at Basel a canal lies 7 m above the river that it touches. It has no water points, and taking the river's level would be wrong.
+- **The limit:** each body still has one level. Where a long river is mapped in parts, they can meet with a step: 2.95 m between two parts of the Avon at Christchurch.

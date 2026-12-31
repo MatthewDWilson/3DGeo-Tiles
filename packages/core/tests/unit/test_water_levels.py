@@ -1,0 +1,54 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+"""A water body with hardly any water points takes the connected water's level (row 63)."""
+
+from __future__ import annotations
+
+import pytest
+import shapely
+
+from three_dgeo_tiles.water.levels import LIDAR, connected_levels
+
+CFG = {"min_points_m2": 0.05, "agree_m": 0.2}
+#: A basin of 10,000 m2 between a river and a harbour, as at Basel.
+BASIN = ("basin", shapely.box(100, 0, 200, 100))
+RIVER = ("river", shapely.box(0, 0, 100, 500))
+HARBOUR = ("harbour", shapely.box(200, 0, 300, 100))
+FAR = ("far", shapely.box(900, 0, 1000, 100))
+
+
+def test_a_basin_with_few_points_takes_the_level_around_it() -> None:
+    levels = {
+        "basin": (245.04, LIDAR, 110),
+        "river": (244.14, LIDAR, 49_000),
+        "harbour": (244.09, LIDAR, 9_000),
+        "far": (250.0, LIDAR, 30),
+    }
+    assert connected_levels([BASIN, RIVER, HARBOUR, FAR], levels, CFG) == {"basin": 244.14}
+
+
+def test_a_reach_between_two_weirs_keeps_its_level() -> None:
+    levels = {
+        "basin": (403.68, LIDAR, 110),
+        "river": (404.98, LIDAR, 49_000),
+        "harbour": (402.71, LIDAR, 9_000),
+    }
+    assert connected_levels([BASIN, RIVER, HARBOUR], levels, CFG) == {}
+
+
+@pytest.mark.parametrize(
+    ("basin", "river"),
+    [
+        ((245.04, LIDAR, 500), (244.14, LIDAR, 49_000)),  # enough points of its own
+        ((248.28, "dem_p5", 0), (241.3, LIDAR, 49_000)),  # a canal above the river
+        ((245.04, LIDAR, 110), (244.14, LIDAR, 900)),  # the river has few points too
+        ((245.04, LIDAR, 110), (244.14, "dem_p5", 9)),  # its level is from the ground model
+    ],
+)
+def test_other_bodies_keep_their_level(
+    basin: tuple[float, str, int], river: tuple[float, str, int]
+) -> None:
+    assert connected_levels([BASIN, RIVER], {"basin": basin, "river": river}, CFG) == {}
+
+
+def test_none() -> None:
+    assert connected_levels([], {}, CFG) == {}

@@ -81,6 +81,7 @@ from three_dgeo_tiles.water.dryness import (
     decide,
     imagery_evidence,
 )
+from three_dgeo_tiles.water.levels import connected_levels
 from three_dgeo_tiles.water.observed import Observed, banks, hidden_pixels, observed_colours
 from three_dgeo_tiles.water.satellite import WaterFrequency, scene_jobs, scene_water
 
@@ -419,7 +420,8 @@ class WaterStage:
     # #24); 12: observed colour (hub #24 item 3); 13: not under trees, from a fair share of
     # the body, and one for the parts of a river (register row 58); no shore colour where two
     # bodies meet, nor along the edge of the area
-    algorithm_version = "13"
+    # 14: a body with hardly any water points takes the connected water's level (row 63)
+    algorithm_version = "14"
     writes_tileset = True  # tiles.version enters the fingerprint (ADR 0087)
     upstream: tuple[str, ...] = ("prepare", "features", "terrain")
     lock_roles: tuple[str, ...] = ("satellite_series",)
@@ -601,6 +603,14 @@ class WaterStage:
         any_dry = any(st["state"] == DRY for st in states.values())
         dem_bilinear = DemSampler(dem_path, tuple(aoi.bounds)) if lines or any_dry else None
         with rasterio.open(dem_path) as dem:
+            own = {
+                fid: water_level(g, c9, dem, int(cfg["min_class9_points"])) for fid, g in open_water
+            }
+            joined = (
+                connected_levels(open_water, own, cfg["connected_level"])
+                if cfg.get("connected_level")
+                else {}
+            )
             for fid, geom in surfaces:
                 rec = recs[fid]
                 channel = fid in is_channel
@@ -616,7 +626,8 @@ class WaterStage:
                     level, source, n9 = float("nan"), "dem_drape", 0
                     flat = dem_bilinear
                 else:
-                    level, source, n9 = water_level(geom, c9, dem, int(cfg["min_class9_points"]))
+                    level, source, n9 = own[fid]
+                    level = joined.get(fid, level)
                     flat = _constant(level)
                 width = channel_width(rec.get("class"), widths) if channel else None
                 row = self._row(
@@ -773,7 +784,10 @@ class WaterStage:
                             },
                             sort_keys=True,
                         ),
-                        "fallback_reason": ""
+                        "fallback_reason": f"{n9} class-9 points on {geom.area:.0f} m2: "
+                        f"the level of the connected water, not {own[fid][0]:.2f} m"
+                        if fid in joined
+                        else ""
                         if source in ("lidar_class9_median", "dem_drape", "dry_bed")
                         else f"{n9} class-9 points (< {cfg['min_class9_points']})",
                         "subtype": rec.get("subtype"),
@@ -811,6 +825,10 @@ class WaterStage:
 
         qa = self._qa(recs, surfaces, companion, coverage, c9, aoi, cfg, sizes)
         qa["sediment"] = {"enabled": sed is not None, "bodies_with_mouths": n_mouths}
+        qa["connected_level"] = {  # levels taken from the water around (ADR 0017)
+            "count": len(joined),
+            "raised_m": {f: round(z - own[f][0], 3) for f, z in sorted(joined.items())},
+        }
         tinted = [f for f, o in observed.items() if o.rgb is not None]
         qa["observed_colour"] = {
             "enabled": bool(obs_cfg),
