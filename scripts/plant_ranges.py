@@ -30,14 +30,13 @@ from collections.abc import Iterator
 from pathlib import Path
 
 LIBRARY = (
-    Path(__file__).resolve().parents[1]
-    / "packages/core/src/three_dgeo_tiles/vegetation/library"
+    Path(__file__).resolve().parents[1] / "packages/core/src/three_dgeo_tiles/vegetation/library"
 )
 #: Natural Earth's countries whose name isn't the checklist's, or that share an area.
 COUNTRIES = """
 AIA LEE|ALD FIN|AND SPA|ARE GST|ARM TCS|ASM SAM|ATC WAU|ATG LEE|AZE TCS|BFA BKN|BHR GST
 BHS BAH|BIH YUG|BLM LEE|BRB WIN|BRN BOR|BTN EHM|CLP CPI|COD ZAI|COG CON|COK COO|CSI QLD
-CUW NLA|CYM CAY|CYN CYP|CZE CZE|DMA WIN|ESB CYP|EST BLT|FLK FAL|FRO FOR|FSM CRL|GGY FRA
+CUW NLA|CYM CAY|CYN CYP|CZE CZE|DMA WIN|ESB CYP|EST BLT|FLK FAL|FRO FOR|FSM CRL|GEO TCS|GGY FRA
 GIB SPA|GNB GNB|GRD WIN|GUM MRN|HKG CHS|HMD HMD|HRV YUG|IMN GRB|IOA XMS CKI|IOT CGS
 ISR PAL|JEY FRA|JOR PAL|KAB KAZ|KAS WHM|KGZ KGZ|KIR GIL PHX LIN|KNA LEE|KOR KOR|KOS YUG
 LBN LBS|LCA WIN|LIE AUT|LTU BLT|LUX BGM|LVA BLT|MAC CHS|MAF LEE|MCO FRA|MDA UKR|MHL MRS
@@ -48,6 +47,9 @@ TZA TAN|USG CUB|VAT ITA|VCT WIN|VGB LEE|VIR LEE|WLF WAL|WSB CYP|SHN STH
 """
 #: States and provinces, by ISO 3166-2 code, of the countries the scheme splits. A state
 #: that two areas share, or that the table's author could not place for sure, names both.
+#: Checked against Wikidata's codes (property P11897; CC0), which cover 196 of the states:
+#: 193 agree, and the other three are islands. The rest, mostly Russia's, are the author's
+#: own. TDWG's own list states no licence, so it was not used.
 #: ``*`` is the rest of the country.
 STATES = {
     "CHN": "CHC: SC YN GZ HB CQ|CHN: BJ GS HE SD SX SN TJ|CHI: NM NX|CHM: HL JL LN|CHH: HI"
@@ -59,7 +61,7 @@ STATES = {
     "|WSB: CHE KGN KHM KEM NVS OMS SVE TOM TYU YAN"
     "|RUC: BEL BRY CU IVA KLU KOS KRS LIP ME MO MOW MOS NIZ ORL PNZ RYA SMO TAM TA TUL TVE"
     " ULY VLA VOR YAR KIR",
-    "IND": "ASS: AS MN ML MZ NL TR|EHM: AR SK WB|WHM: HP JK LA UT|LDV: LD|AND: AN"
+    "IND": "ASS: AS MN ML MZ NL TR|EHM: AR SK WB|IND: WB|WHM: HP JK LA UT|LDV: LD|AND: AN"
     "|IND: *",
     "BRA": "BZC: DF GO MT MS|BZE: AL BA CE MA PB PE PI RN SE|BZL: ES MG RJ SP|BZS: PR RS SC"
     "|BZN: *",
@@ -94,6 +96,9 @@ STATES = {
     "PNG": "BIS: WBK EBR NIK MRL|SOL: NSB|NWG: *",
     "PYF": "TUA: X03~|SCI: X01~ X02~|TUB: X04~|MRQ: X05~",
     "AUS": "WAU: WA|NTA: NT|SOA: SA|QLD: QLD|VIC: VIC|TAS: TAS|MAQ: X03~|NSW: *",
+    "HND": "SWC: IB|HON: *",
+    "GNQ": "GGI: AN|EQG: *",
+    "TWN": "CHS: KIN|TAI: *",
     "SLB": "SCZ: TE|SOL: *",
     "KAZ": "KAZ: *",
 }  # fmt: skip
@@ -102,7 +107,8 @@ STATES = {
 ISLANDS: dict[str, dict[str, tuple[float, float, float, float]]] = {
     "JPN": {"NNS": (122, 23, 131.5, 30.5), "OGA": (139, 26, 144, 30), "KZN": (139, 23, 144, 26),
             "MCS": (150, 20, 156, 28)},
-    "CHL": {"EAS": (-112, -30, -104, -24), "JNF": (-82, -35, -78, -32), "DSV": (-81, -28, -79, -25)},
+    "CHL": {"EAS": (-112, -30, -104, -24), "JNF": (-82, -35, -78, -32),
+            "DSV": (-81, -28, -79, -25)},
     "RUS": {"KUR": (145.3, 43.3, 157, 51)},
     "IND": {"AND": (91, 10.3, 95, 15), "NCB": (91, 6, 95, 10.3)},
     "YEM": {"SOC": (51.5, 11, 55, 13.5)},
@@ -226,7 +232,9 @@ def areas(admin1: Path, wcvp: Path, simplify_deg: float) -> dict[str, object]:
             elif state == "US-DC":
                 codes = ["WDC"]
             elif not codes[0]:
-                codes = [{"US-RI": "RHO", "CA-PE": "PEI", "CA-QC": "QUE", "CA-YT": "YUK"}.get(state, "")]
+                codes = [
+                    {"US-RI": "RHO", "CA-PE": "PEI", "CA-QC": "QUE", "CA-YT": "YUK"}.get(state, "")
+                ]
         else:
             codes = area_codes(r.adm0_a3, state, str(r.admin), by_name)
         codes = [c for c in codes if c]
@@ -235,9 +243,7 @@ def areas(admin1: Path, wcvp: Path, simplify_deg: float) -> dict[str, object]:
         boxes = ISLANDS.get(r.adm0_a3, {})
         for piece in getattr(r.geometry, "geoms", [r.geometry]):
             at = piece.representative_point()
-            inside = [
-                c for c, (w, s, e, n) in boxes.items() if w <= at.x <= e and s <= at.y <= n
-            ]
+            inside = [c for c, (w, s, e, n) in boxes.items() if w <= at.x <= e and s <= at.y <= n]
             for c in inside or [c for c in codes if c not in boxes] or codes:
                 parts[c].append(piece)
     features = []
@@ -251,9 +257,9 @@ def areas(admin1: Path, wcvp: Path, simplify_deg: float) -> dict[str, object]:
                 "geometry": mapping(set_precision(shape, 0.01)),
             }
         )
-    print("no area:", sorted(lost), file=sys.stderr)
-    print("areas without an outline:", {c: n for c, n in names.items() if c not in parts}, file=sys.stderr)
-    print("codes not in the checklist:", sorted(set(parts) - set(names)), file=sys.stderr)
+    left = {c: n for c, n in names.items() if c not in parts}
+    for what, found in (("no area", sorted(lost)), ("no outline", left)):
+        sys.stderr.write(f"{what}: {found}\n")
     return {"type": "FeatureCollection", "features": features}
 
 
@@ -265,19 +271,23 @@ def main() -> None:
     ap.add_argument("--simplify-deg", type=float, default=0.1)
     a = ap.parse_args()
     a.out.mkdir(parents=True, exist_ok=True)
+    released = max(i.date_time[:3] for i in zipfile.ZipFile(a.wcvp).infolist())
     note = {
         "note": "Made by scripts/plant_ranges.py; not edited by hand.",
         "source": "World Checklist of Vascular Plants, Royal Botanic Gardens, Kew",
         "citation": "Govaerts R (2026). The World Checklist of Vascular Plants (WCVP). "
         "Royal Botanic Gardens, Kew. https://doi.org/10.48580/d4nz",
         "licence": "CC-BY-4.0",
-        "version": max(i.date_time[:3] for i in zipfile.ZipFile(a.wcvp).infolist()),
+        "version": "-".join(f"{n:02d}" for n in released),
     }
-    note["version"] = "-".join(f"{n:02d}" for n in note["version"])  # type: ignore[union-attr]
     table = note | ranges(a.wcvp, LIBRARY)
-    (a.out / "ranges.json").write_text(json.dumps(table, indent=0, ensure_ascii=False) + "\n", encoding="utf-8")
+    (a.out / "ranges.json").write_text(
+        json.dumps(table, indent=0, ensure_ascii=False) + "\n", encoding="utf-8"
+    )
     shapes = areas(a.admin1, a.wcvp, a.simplify_deg)
-    (a.out / "areas.geojson").write_text(json.dumps(shapes, separators=(",", ":"), ensure_ascii=False) + "\n", encoding="utf-8")
+    (a.out / "areas.geojson").write_text(
+        json.dumps(shapes, separators=(",", ":"), ensure_ascii=False) + "\n", encoding="utf-8"
+    )
 
 
 if __name__ == "__main__":

@@ -263,8 +263,8 @@ The brief's checklist (hub inbox `05-vegetation-from-land-cover.md`):
 
 ### The data
 
-- **Ranges:** the World Checklist of Vascular Plants (WCVP; Royal Botanic Gardens, Kew; CC BY 4.0). For each species it gives the botanical countries where it is native and where it is introduced, and often its climate. A botanical country is a country, or a state or group of states in the large ones. Of the 1,253 species the catalogue names, 1,140 are found; most of the others are garden hybrids.
-- **Outlines of the areas:** dissolved from Natural Earth's states and provinces (public domain) with a table of our own. The official outlines state no licence, so they aren't used.
+- **Ranges:** the World Checklist of Vascular Plants (WCVP; Royal Botanic Gardens, Kew; CC BY 4.0). For each species it gives the botanical countries where it is native and where it is introduced, and often its climate. A botanical country is a country, or a state or group of states in the large ones. The release is of 4 June 2026, downloaded on 1 January 2027; the licence is the one in its GBIF dataset record (`f382f0ce-323a-4091-bb9f-add557f3a9a2`). Of the 1,252 species the catalogue names, 1,140 are found; most of the others are garden hybrids.
+- **Outlines of the areas:** dissolved from Natural Earth's states and provinces (public domain) with a table of our own. The scheme's own outlines and its list of states come with no stated licence, and the owner's rule allows only CC BY, CC0 and public-domain sources, so neither is used. The table was checked against Wikidata's codes (CC0), which cover 196 states: 193 agree, and three islands differ. Most of Russia's regions, and countries whose split is by island, have no such check; a state we weren't sure of has two areas, which only widens the test.
 - **Both are files of the library,** `ranges.json` and `areas.geojson` (0.8 MB together), made by `scripts/plant_ranges.py`. A build downloads nothing more.
 - **Habitats:** each catalogue entry gains `habitats`, the land values of section 1 where the plant grows in nature. They are our own judgement and marked so.
 
@@ -272,7 +272,7 @@ The brief's checklist (hub inbox `05-vegetation-from-land-cover.md`):
 
 It is a filter inside sections 3 and 5, not a second system. Trees and low plants follow the same rule, through one function in `vegetation/`.
 
-1. **The site's areas** are the botanical countries within 50 km of its centre. Ranges are coarse, and plants don't stop at a border.
+1. **The site's areas** are the botanical countries within 50 km of its edge, measured from the AOI's centre plus the AOI's own radius. Ranges are coarse, and plants don't stop at a border.
 2. **The mix's row** is picked as before. Each entry is kept if the plant is native in one of the areas. An introduced plant is kept too, unless the map says the cell's `origin` is native.
 3. **Models are added from the catalogue** where all four fit:
    - **range:** native in one of the areas; on grassland and cropland, introduced plants count too;
@@ -286,13 +286,15 @@ It is a filter inside sections 3 and 5, not a second system. Trees and low plant
 
 | WCVP climate | RESOLVE biomes (an estimate) |
 |---|---|
-| wet tropical | 1, 3, 14 |
+| wet tropical | 1, 3, 7, 9, 14 |
 | seasonally dry tropical | 2, 3, 7, 9 |
 | montane tropical | 1, 3, 10 |
-| subtropical | 1, 2, 3, 4, 7, 8, 9, 12 |
-| temperate | 4, 5, 8, 10, 12 |
+| subtropical | 1, 2, 3, 4, 7, 8, 9, 12, 14 |
+| temperate | 4, 5, 6, 8, 10, 12 |
 | subalpine or subarctic | 5, 6, 10, 11 |
-| desert or dry shrubland | 13 |
+| desert or dry shrubland | 7, 8, 12, 13 |
+
+The table is generous on purpose: range and habitat do most of the work.
 
 ### Where it doesn't apply
 
@@ -303,7 +305,7 @@ It is a filter inside sections 3 and 5, not a second system. Trees and low plant
 ### Records
 
 - **No new product field.** `species_source` keeps its values.
-- **QA** counts plants by route: in range, introduced, added from the catalogue, stand-in, and unfiltered. It lists the entries dropped, and names the site's areas.
+- **QA** counts plants by route: in range, introduced, added from the catalogue, stand-in, and unfiltered. It gives the share on natural land kept as introduced, so a mostly exotic row shows up. It lists the entries dropped and the species left out for want of a climate, and names the site's areas.
 - **The method string** of a stand-in says so.
 - **Fingerprint:** the digests of the two files and the version of the rule join it, only with the switch on.
 - **Credit:** WCVP and Natural Earth are listed in the library's sources. A product whose plants were chosen this way credits WCVP.
