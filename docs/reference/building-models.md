@@ -46,6 +46,7 @@ Models of well-known buildings that the project has made itself. [ADR 0156](../d
 | St Joseph's Cathedral | Dunedin | 0.11 m in any direction; 0.08 m on the towers | 0.23 m; 0.32 m on the towers | 14,962 | Out of copyright; opt-in and removed on request |
 | Mona Vale homestead | Christchurch | 0.11 m in any direction; 0.12 m on the chimneys | 1.15 m; 1.45 m on the chimneys, most of which it loses | 7,850 | Out of copyright; opt-in and removed on request |
 | Lyttelton Timeball Station, the tower | Lyttelton | 0.13 m in any direction, from the top of the tower | 0.87 m: a plain block without the ball and the mast | 5,066 | The design is out of copyright, but the plain concrete side of 2018 may not be: opt-in, removed on request |
+| Wharf Office Building (Shed 7) | Wellington | 0.34 m in any direction; 0.41 m on the walls | 0.49 m; 0.96 m on the walls | 14,936 | The design is out of copyright, but plain later parts on the roof may not be: opt-in, removed on request |
 | ChristChurch Cathedral, before the 2011 earthquakes (the default) | Christchurch | 0.18 m on the roofs that still stand | 0.21 m on the same roofs; no tower or west front, which are gone | 14,698 | Out of copyright; opt-in and removed on request |
 | ChristChurch Cathedral, as surveyed in December 2024 | Christchurch | 0.15 m (median, not RMSE) from a 1 m grid | 0.31 m (median) | 7,954 | As above |
 
@@ -1032,3 +1033,26 @@ Distance from the 150 LiDAR points of 2021 on the top of the tower, in any direc
 - **Sizes:** the heights from LiDAR, and the widths from two photographs, because the LiDAR points spread about 0.2 m past the edges. A newspaper of 1876 gives the height as 42 feet (12.8 m). The model has 12.8 m to the outer edge of the coping and 13.1 m to its top.
 - **Not as it is today:** the sides that face west come from a photograph of 2009, before the tower fell. No open photograph shows them after the rebuilding.
 - **Left out:** the ruins, the pattern of the stones, the letters on the arms, and the artwork in the grounds.
+
+## Wharf Office Building (Shed 7), Wellington
+
+![Left: a plain grey wedge-shaped block with small boxes on its roof. Right: the model, a long red and cream building with three storeys of windows, a green base, pilasters, and a brown dome at each end](../evidence/building-models/wharf-office-current-code.jpg)
+
+*Left: what the code makes today from the same LiDAR. Right: the model, from the south-west. Drawn with a simple script, not in the viewer. LiDAR: Wellington City Council and Toitū Te Whenua Land Information New Zealand, CC BY 4.0.*
+
+The Wellington Harbour Board's offices at the entrance to Queens Wharf, designed by Frederick de Jersey Clere in the 1890s. The New Zealand Academy of Fine Arts is on the ground floor today. The building is a bent wedge about 80 m long, with a round north end and an eight-sided turret at the south-east corner.
+
+Distance from the 27,678 LiDAR points of 2019 on the building, in any direction, in metres:
+
+| Part | Points | The model, RMSE | Today's code, RMSE |
+|---|---|---|---|
+| All | 27,678 | 0.34 | 0.49 |
+| Roof and parapet, above 18.3 m | 22,458 | 0.32 | 0.31 |
+| Walls below them | 4,987 | 0.41 | 0.96 |
+| The two domes | 233 | 0.10 | 0.24 |
+
+- **What it adds:** the three bands round the building, 23 pilasters, the windows of three storeys, the gables over the long windows, the turret on its carved foot, both domes and the round awning. On the roof it is no closer to the LiDAR than today's shape. There, most of the difference is the railings and furniture of the terraces, which are left out.
+- **Sizes:** the plan and the roof from LiDAR. The heights and places of the bands and windows come from six photographs, from 2012 to 2024, whose cameras were worked out from LiDAR.
+- **Not seen in a photograph:** the northern half of the east side and most of its ground floor. They repeat the bays that are seen.
+- **Left out:** the lettering, the carving, and the joints between the blocks of the ground floor.
+- **Rights:** Clere died in 1952. We don't know who designed the parapet of 1936, the awning, or the terraces and boxes on the roof.

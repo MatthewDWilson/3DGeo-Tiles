@@ -56,6 +56,7 @@ DIGESTS = {
     "st_patricks_oamaru": "e3da2bc73fc614e7",
     "stone_store_kerikeri": "3d98693b0496cafc",
     "victoria_clock_tower": "dfac15a2c7e4c39c",
+    "wharf_office_wellington": "327fcd6017b3aa8b",
 }
 
 
@@ -994,3 +995,22 @@ def test_lyttelton_timeball_matches_its_measurements() -> None:
     shaft = r[(z > 89) & (z < 95)]  # with the concrete, which stands proud of the stone
     assert 1.65 < shaft.max() < 2.1
     assert m.bounds[1][2] + 86.2 == pytest.approx(105.88, abs=0.02)
+
+
+def test_wharf_office_matches_its_measurements() -> None:
+    """The corners of the cornice from LiDAR, and the heights of the bands and the domes."""
+    m = models.build("wharf_office_wellington")
+    v = {k: np.concatenate([q.vertices for q in m.solids if q.material == k]) for k in ("stucco", "copper", "plinth")}  # noqa: E501  # fmt: skip
+    lip = v["stucco"][np.isclose(v["stucco"][:, 2] + 2.0, 18.1, atol=1e-3)][:, :2]
+    corners = [(-9.67, -22.42), (-10.36, -4.82), (-10.25, -8.1), (-9.92, -2.51), (-9.33, 14.71), (-6.77, 34.53)]  # noqa: E501  # fmt: skip
+    for x, y in corners:
+        assert np.hypot(lip[:, 0] - x, lip[:, 1] - y).min() < 0.03
+    parapet = v["stucco"][v["stucco"][:, 0] < 10, 2].max() + 2.0
+    assert parapet == pytest.approx(19.45, abs=0.01)
+    assert v["plinth"][:, 2].max() + 2.0 == pytest.approx(2.82, abs=0.01)
+    south, north = (v["copper"][s * v["copper"][:, 1] > 0] for s in (-1, 1))
+    for dome, x, y, top in ((south, 13.555, -30.634, 21.55), (north, -1.65, 43.6, 22.2)):
+        assert (dome[:, :2].max(0) + dome[:, :2].min(0)) / 2 == pytest.approx([x, y], abs=0.03)
+        wide = dome[np.hypot(dome[:, 0] - x, dome[:, 1] - y) > 0.025]  # without the rod on top
+        assert wide[:, 2].max() + 2.0 == pytest.approx(top, abs=0.01)
+    assert m.bounds[1][2] + 2.0 == pytest.approx(23.6, abs=0.01)

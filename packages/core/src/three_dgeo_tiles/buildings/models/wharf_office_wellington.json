@@ -1,0 +1,170 @@
+{
+ "name": "wharf_office_wellington",
+ "title": "Wellington Harbour Board Wharf Office Building (Shed 7)",
+ "city": "Wellington",
+ "country": "NZL",
+ "completed": 1896,
+ "ids": {
+  "osm": [
+   "w250855232"
+  ],
+  "wikidata": "Q7981408",
+  "overture": [
+   "4305dd15-ad19-4f06-9a4f-c13ff1953b8a"
+  ]
+ },
+ "anchor": {
+  "lon": 174.7779429,
+  "lat": -41.2845228,
+  "region": "nz",
+  "horizontal_crs": "EPSG:2193",
+  "easting": 1748886.0,
+  "northing": 5428133.0,
+  "vertical_crs": "EPSG:7839",
+  "height_m": 2.0,
+  "height_reference": "NZVD2016; the pavement on the west side. The ground at the south-east corner is about 1 m higher",
+  "method": "A round number of metres near the middle of the building. The model is drawn in the survey's own axes, so it needs no turn. The line of its walls comes from LiDAR points on the cornice and from six photographs whose cameras were worked out from the same points"
+ },
+ "height_m": 21.6,
+ "model_licence": "CC-BY-4.0",
+ "model_credit": "3DGeo-Tiles building models",
+ "capture_method": "Measured from LiDAR and modelled in code.",
+ "made_by": "Written as code by the project's docs agent (Claude Opus 5.6) from the inputs listed here, 1 January 2027. No other 3D model was used or opened.",
+ "inputs": [
+  {
+   "kind": "lidar",
+   "title": "Wellington City, New Zealand 2019-2020 LiDAR (NZ19_Wellington), tile CL2_BQ31_2019_1000_2036",
+   "author": "Wellington City Council, Toitū Te Whenua Land Information New Zealand (2020); collected by Aerial Surveys, distributed by OpenTopography and LINZ",
+   "licence": "CC-BY-4.0",
+   "url": "https://doi.org/10.5069/G9K935QX",
+   "date": "2019-03-19 UTC (from the time stamps of the points)",
+   "used_for": "position and direction; the line of the cornice and its steps; the parapet, the roof, its terraces and boxes, and the two domes; the scale of the photographs"
+  },
+  {
+   "kind": "photograph",
+   "title": "Architecture of Wellington - Te Whanganui-a-Tara - WellingtonArchitecture9212.jpg",
+   "author": "lumoplank",
+   "licence": "CC0-1.0",
+   "url": "https://commons.wikimedia.org/wiki/File:Architecture_of_Wellington_-_Te_Whanganui-a-Tara_-_WellingtonArchitecture9212.jpg",
+   "date": "before 2026-08-04",
+   "used_for": "measured, with its camera worked out: the south front, its ground floor and the corner turret; colours",
+   "sha1": "7e4eff49a7bd2230bfba62026ea2d820bc7a5dd7"
+  },
+  {
+   "kind": "photograph",
+   "title": "Lučka zgrada u Wellingtonu.jpg",
+   "author": "August Dominus",
+   "licence": "CC0-1.0",
+   "url": "https://commons.wikimedia.org/wiki/File:Lu%C4%8Dka_zgrada_u_Wellingtonu.jpg",
+   "date": "2023-11-20",
+   "used_for": "measured, with its camera worked out: the middle and the north of the west side",
+   "sha1": "7df86433ba49cbe4f255773fc159e4af2ae675b5"
+  },
+  {
+   "kind": "photograph",
+   "title": "Wellington Buildings 2 2016 (30931079044).jpg",
+   "author": "Tony Hisgett",
+   "licence": "CC-BY-2.0",
+   "url": "https://commons.wikimedia.org/wiki/File:Wellington_Buildings_2_2016_(30931079044).jpg",
+   "date": "2016-11-29",
+   "used_for": "measured, with its camera worked out: the south front, the turret and the southern half of the east side",
+   "sha1": "42610a2a5eaf5a0c2bc8b0c6888a0450e190de4d"
+  },
+  {
+   "kind": "photograph",
+   "title": "Wellington Harbour Board Wharf Office Building - Wellington, NZ - DSC09517.jpg",
+   "author": "Daderot",
+   "licence": "CC0-1.0",
+   "url": "https://commons.wikimedia.org/wiki/File:Wellington_Harbour_Board_Wharf_Office_Building_-_Wellington,_NZ_-_DSC09517.jpg",
+   "date": "2024-10-11",
+   "used_for": "measured, with its camera worked out: the west side from the south; colours",
+   "sha1": "116e13f7bdd90693d8c8468bb19901cb7c6862fa"
+  },
+  {
+   "kind": "photograph",
+   "title": "Wellington Harbour Board Wharf Office Building.jpg",
+   "author": "Jamie McCaffrey",
+   "licence": "CC-BY-2.0",
+   "url": "https://commons.wikimedia.org/wiki/File:Wellington_Harbour_Board_Wharf_Office_Building.jpg",
+   "date": "2012-04-14",
+   "used_for": "measured, with its camera worked out: the round north end and its dome",
+   "sha1": "8ad6fafa2f003eac691c30498a5f203ee752b470"
+  },
+  {
+   "kind": "photograph",
+   "title": "Wellington, detail, 2016-01-25-3.jpg",
+   "author": "Szilas",
+   "licence": "public domain",
+   "url": "https://commons.wikimedia.org/wiki/File:Wellington,_detail,_2016-01-25-3.jpg",
+   "date": "2016-01-25",
+   "used_for": "measured, with its camera worked out: the west side from the middle to the north",
+   "sha1": "47544ea3651155ccce88f37e4b5e7696fa8f1598"
+  },
+  {
+   "kind": "photograph",
+   "title": "Harbour Board 2008 (2483769171).jpg",
+   "author": "Alison Pope",
+   "licence": "CC-BY-2.0",
+   "url": "https://commons.wikimedia.org/wiki/File:Harbour_Board_2008_(2483769171).jpg",
+   "date": "2008-04-27",
+   "used_for": "looked at, not measured",
+   "sha1": "abf7fce297bc42abe27158780dc4e21f7d251ff8"
+  },
+  {
+   "kind": "photograph",
+   "title": "Wellington waterfront-part 2 - Picturesque New Zealand, 1913.jpg",
+   "author": "Muir & Moodie (the photograph was published in 1913, more than 100 years ago)",
+   "licence": "public domain",
+   "url": "https://commons.wikimedia.org/wiki/File:Wellington_waterfront-part_2_-_Picturesque_New_Zealand,_1913.jpg",
+   "date": "1913",
+   "used_for": "looked at, not measured: the building before the ornaments were taken off its roof",
+   "sha1": "07960a974be9817f4a3b2a0e41e9ec41c7ec4627"
+  }
+ ],
+ "accuracy": [
+  "A median of 0.10 m and an RMSE of 0.34 m from the 27,678 LiDAR points of 2019 on the building, measured in any direction. 90% are within 0.48 m and 99% within 1.43 m. The model was shaped from the same points, so this isn't an independent test.",
+  "By part, as RMSE: 0.10 m on the two domes, 0.32 m on the roof and the parapet, 0.41 m on the walls below them.",
+  "The largest differences on the roof are railings, plants and furniture on the roof terraces, which are left out.",
+  "The heights of the bands, windows and pilasters come from six photographs. In five of them the known points fall within about 2 to 7 pixels (RMS) at a width of 3,840 pixels. In the photograph of the north end, 1,920 pixels wide, most fall within 10 pixels and one is 21 pixels off.",
+  "Judged by eye: how deep the pilasters, the frames and the hoods over the windows are.",
+  "Not seen in any open photograph: the northern half of the east side, whose bays repeat the ones that are seen; the ground floor of the east side north of the turret's four windows, which repeats the arches of the west side; and the short wall between the last pier and the round end, which is plain.",
+  "Left out or simplified: the lettering, the joints between the blocks of the ground floor, the flutes of the pilasters, the carving on capitals and panels, the panels in the parapet, and the railing, plants and furniture on the roof.",
+  "Colours: judged from the photographs of 2016 to 2024."
+ ],
+ "rights": {
+  "architects": [
+   {
+    "name": "Frederick de Jersey Clere",
+    "died": 1952,
+    "note": "Named as the architect by Heritage New Zealand (List No. 1446), which gives 1856 to 1952."
+   }
+  ],
+  "design_copyright": "Expired for the design of the 1890s. Heritage New Zealand gives 1896 as the start of building. Wikipedia's list of Clere's works has 1884, with a third floor added in 1895; we couldn't settle this, and it makes no difference here. Clere died in 1952, which is past New Zealand's term (life plus 50 years) and the policy's test, life plus 70. In the 1890s he worked for a time as Clere, Fitzgerald & Richmond (Wikipedia). No page that we read links the partners to this building, and we don't know when they died. After an earthquake in 1936 the ornaments were taken off the roof and the whole parapet was renewed, and the stucco was renewed in 1939 (Heritage New Zealand). The offices became apartments after the Harbour Board ended in 1989 (Te Ara, read only as a search result), and the roof terraces and the boxes on the roof are probably from then. No page that we read names a designer for any of these changes, or for the round awning over the door. If the designer of any of them died after 1956, that part may still be in copyright. These parts are plain shapes. They rest on New Zealand's freedom of panorama, under the project owner's general rule, and can be left out if someone objects.",
+  "panorama_table": "Wikimedia Commons, Freedom of panorama table, New Zealand, Buildings: yes (read 31 December 2026). Needed only if a partner of Clere's or an unnamed designer of the later parts has rights in them.",
+  "heritage_law": "On the New Zealand Heritage List as No. 1446, Historic Place Category 1, since 27 July 1988. A listing covers work on the building, not models of it.",
+  "trademarks": "Not searched yet. The New Zealand register asks for a captcha, and we don't get round those. The project's owner makes the search by hand (row T41 of issue #361).",
+  "other": "The words on the building, the signs of the New Zealand Academy of Fine Arts and the patterned pictures in the ground-floor windows, which are artworks, are not in the model. The gates beside the building and the sculpture on the wharf aren't either. Heritage New Zealand's page for the building has a heading for iwi and hapū with nothing under it, and names no pā, burial ground or wāhi tapu. The nearest listing that we found, the wāhi tūpuna Kumutoto (List No. 9078), covers land in Kelburn, not the waterfront. It places Kumutoto Pā at the mouth of the Kumutoto Stream.",
+  "owner_terms": "Apartments, with the New Zealand Academy of Fine Arts on the ground floor. None of the pages that we read says who owns the building. We found no terms about pictures of its outside.",
+  "archived": "Copies of the photographs' licence details, read on 1 January 2027, are kept by the docs agent outside the repository."
+ },
+ "decision": {
+  "outcome": "use with conditions",
+  "design": "expired",
+  "opt_in": true,
+  "remove_on_request": true,
+  "release_alone": "after letters",
+  "conditions": [
+   "A letter goes to the building's owner before the model is released on its own, for example on Zenodo.",
+   "The building's name and shape are not used in the project's branding, product names, logos or thumbnails, and nothing suggests that its owner endorses the project."
+  ],
+  "filled_by": "docs agent, 1 January 2027",
+  "approved_by": null,
+  "second_check": null,
+  "open_points": [
+   "The project's owner has not seen this model yet.",
+   "Whether Clere's partners of the 1890s had a part in the design, and who designed the parapet of 1936, the awning, and the terraces and boxes on the roof, isn't known. The letter asks.",
+   "The search of New Zealand's trade mark register, which the project's owner makes (row T41 of issue #361)."
+  ]
+ },
+ "checked": "2027-01-01"
+}
