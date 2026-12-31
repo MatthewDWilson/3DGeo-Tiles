@@ -963,6 +963,53 @@ def middle_model(m: Model, textures: TextureSet | None = None) -> Model | None:
     return None
 
 
+def _model_digest(m: Model, textures: TextureSet | None) -> str:
+    """What a middle version depends on: the model's geometry, the textures (the leaf
+    cut-out) and ``MIDDLE_VERSION``."""
+    h = hashlib.sha256(f"middle:{MIDDLE_VERSION}:{m.name}".encode())
+    for q in m.parts:
+        h.update(q.name.encode())
+        for a in (q.positions, q.normals, q.uvs, q.indices):
+            h.update(np.ascontiguousarray(a).tobytes())
+    for name, data in sorted((textures.files if textures else {}).items()):
+        h.update(name.encode())
+        h.update(hashlib.sha256(data).digest())
+    return h.hexdigest()[:24]
+
+
+def cached_middle_model(
+    m: Model, textures: TextureSet | None, cache_dir: Path | None
+) -> Model | None:
+    """:func:`middle_model`, kept in ``cache_dir`` (the data folder's cache, outside the
+    product) by a digest of everything it depends on, since the reduction takes seconds
+    to minutes per model. None is kept too. Without ``cache_dir``: no cache."""
+    if cache_dir is None:
+        return middle_model(m, textures)
+    path = cache_dir / f"{m.name}-{_model_digest(m, textures)}.npz"
+    if path.is_file():
+        with np.load(path, allow_pickle=False) as z:
+            if bool(z["none"]):
+                return None
+            parts = tuple(
+                Part(str(z[f"name{i}"]), z[f"pos{i}"], z[f"nrm{i}"], z[f"uv{i}"], z[f"idx{i}"])
+                for i in range(int(z["parts"]))
+            )
+            return Model(str(z["model"]), parts, str(z["licence"]), str(z["source"]))
+    mm = middle_model(m, textures)
+    arrays: dict[str, Any] = {"none": np.array(mm is None)}
+    if mm is not None:
+        arrays |= {"parts": np.array(len(mm.parts)), "model": np.array(mm.name),
+                   "licence": np.array(mm.licence), "source": np.array(mm.source)}  # fmt: skip
+        for i, q in enumerate(mm.parts):
+            arrays |= {f"name{i}": np.array(q.name), f"pos{i}": q.positions,
+                       f"nrm{i}": q.normals, f"uv{i}": q.uvs, f"idx{i}": q.indices}  # fmt: skip
+    cache_dir.mkdir(parents=True, exist_ok=True)
+    tmp = path.with_suffix(f".{os.getpid()}.tmp.npz")
+    np.savez(tmp, **arrays)
+    tmp.replace(path)  # whole or absent, with builds in parallel
+    return mm
+
+
 def mid_model(m: Model) -> Model:
     """A model's low-poly mid-range twin (ADR 0101), at the model's own scale, so it stands
     in the same place at the same size, on a five-sided trunk (10 triangles):

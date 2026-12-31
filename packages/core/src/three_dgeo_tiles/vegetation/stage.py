@@ -2250,9 +2250,11 @@ class VegetationStage:
             version += f"-middle{inst.MIDDLE_VERSION}"
         shared = lib_cfg.get("mode", "bundle") == "shared"
         middle_of: dict[str, str] = {}  # full model name: the name drawn at the middle level
+        # middle versions kept between builds (seconds to minutes per model)
+        middle_cache = ctx.cache_root.parent / "cache" / "middle" if close_m else None
         if close_m and shared:  # a stored library is whole: every middle version up front
             for m in [m for m in models if not m.name.endswith(inst.MID_SUFFIX)]:
-                mm = inst.middle_model(m, textures)
+                mm = inst.cached_middle_model(m, textures, middle_cache)
                 middle_of[m.name] = m.name
                 if mm is not None:
                     models.append(dataclasses.replace(mm, name=m.name + inst.MIDDLE_SUFFIX))
@@ -2271,7 +2273,7 @@ class VegetationStage:
             """The model drawn for ``name`` at the middle level, made on first use (the
             reduction takes seconds per model): its middle version, or itself."""
             if name not in middle_of:
-                mm = inst.middle_model(lib[name].model, textures)
+                mm = inst.cached_middle_model(lib[name].model, textures, middle_cache)
                 if mm is None:
                     middle_of[name] = name
                 else:

@@ -1,6 +1,7 @@
 """The vegetation detail distance (ADR 0101)."""
 
 import math
+from pathlib import Path
 
 import pytest
 
@@ -139,3 +140,33 @@ def test_middle_model_is_a_placeholder_until_flora_lands_it() -> None:
     from three_dgeo_tiles.vegetation import instancing as inst
 
     assert inst.middle_model(inst.GENERATED_MODELS["canopy_filler_0"]()) is None
+
+
+def test_middle_versions_are_cached_by_what_they_depend_on(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    from three_dgeo_tiles.vegetation import instancing as inst
+
+    calls: list[str] = []
+
+    def reduce(m: inst.Model, textures: object = None) -> inst.Model | None:
+        calls.append(m.name)
+        return None if m.name == "snag" else inst.mid_model(m)
+
+    monkeypatch.setattr(inst, "middle_model", reduce)
+    tree = inst.GENERATED_MODELS["canopy_filler_0"]()
+    snag = inst.GENERATED_MODELS["snag"]()
+    first = inst.cached_middle_model(tree, None, tmp_path)
+    again = inst.cached_middle_model(tree, None, tmp_path)
+    assert first is not None and again is not None and calls == ["canopy_filler_0"]
+    assert again.name == first.name and again.triangles == first.triangles
+    for a, b in zip(first.parts, again.parts, strict=True):
+        assert a.name == b.name and (a.positions == b.positions).all()
+        assert (a.indices == b.indices).all() and (a.uvs == b.uvs).all()
+    assert inst.cached_middle_model(snag, None, tmp_path) is None
+    assert inst.cached_middle_model(snag, None, tmp_path) is None
+    assert calls == ["canopy_filler_0", "snag"]  # None is kept too
+    monkeypatch.setattr(inst, "MIDDLE_VERSION", "test")  # a new version: made again
+    inst.cached_middle_model(tree, None, tmp_path)
+    assert calls[-1] == "canopy_filler_0" and len(calls) == 3
+    assert not list(tmp_path.glob("*.tmp*"))
