@@ -2,6 +2,11 @@
 
 All notable changes to 3DGeo-Tiles are recorded here. The format loosely follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions follow [Semantic Versioning](https://semver.org); see `VERSIONING.md` for the project's policy and why it starts at 0.1.0.
 
+## [0.289.2] — 2026-12-31
+
+### Fixed
+- **A site without aerial imagery can be built when it has fences or hedges to place.** The barriers stage stopped with `KeyError: 'ortho'`. Without a photo it now finds no evidence of hedges, and the lines keep the type the rules give them. Found by the input-removal experiment at Zurich, whose build without imagery now finishes and passes QA. Products with imagery don't change.
+
 ## [0.289.1] — 2026-12-31
 
 ### Changed
