@@ -2,6 +2,11 @@
 
 All notable changes to 3DGeo-Tiles are recorded here. The format loosely follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions follow [Semantic Versioning](https://semver.org); see `VERSIONING.md` for the project's policy and why it starts at 0.1.0.
 
+## [0.300.0] — 2026-12-31
+
+### Changed
+- **Landmark buildings draw their look's own windows (ADR 0157).** With a building style pack, a church, castle, mosque, temple or other landmark look now gets a facade texture made from its own `windows` block (bay, storey, width, height, sill, panes, shutters), so a church has tall, narrow windows on 8 m storeys and not the office windows of its facade group. Class looks keep their group's texture, and default products do not change. Building style library 0.48.0 adds two window shapes, `lancet` (pointed head) and `arched` (round head); no look uses them yet. Zurich (the styles agent's build): the Grossmünster's office grid is replaced by tall round-headed windows; ordinary buildings are unchanged.
+
 ## [0.299.0] — 2026-12-31
 
 ### Added
