@@ -36,6 +36,8 @@ from scipy.sparse.csgraph import connected_components
 from scipy.spatial import cKDTree
 
 HAG = "HeightAboveGround"
+#: What :func:`restore_tops` found and which tiles it is replacing, beside the tiles.
+SWAP = "noise_tops_swap.json"
 
 
 def _unique_cells(x: NDArray[Any], y: NDArray[Any]) -> int:
@@ -71,6 +73,7 @@ class TopFinder:
         a = a[a[HAG] > float(self.rc["hag_min_m"])]
         is_noise = np.isin(a["Classification"], self.rule["from_classes"])
         n = a[is_noise]
+        n = n[self._cells(n["X"], n["Y"])[2]]  # low noise can be most of a survey's noise
         self.noise.append(np.column_stack([n[c].astype(np.float64) for c in ("X", "Y", "Z")]))
         o = a[np.isin(a["Classification"], [*self.rc["from_classes"], self.rc["to_class"]])]
         row, col, ok = self._cells(o["X"], o["Y"])
@@ -79,8 +82,7 @@ class TopFinder:
     def found(self) -> dict[str, list[int]]:
         """``{outline id: [points, cells]}``, for outlines with ten such points or more."""
         xyz = np.vstack(self.noise) if self.noise else np.empty((0, 3))
-        row, col, ok = self._cells(xyz[:, 0], xyz[:, 1])
-        xyz, row, col = xyz[ok], row[ok], col[ok]
+        row, col, _ = self._cells(xyz[:, 0], xyz[:, 1])
         xyz = xyz[xyz[:, 2] > self.top[row, col] + float(self.rule["over_m"])]
         if not len(xyz):
             return {}
@@ -165,7 +167,17 @@ def restore_tops(
     Returns the outlines changed (by position) and the points changed by class, all and
     inside ``aoi``. Only a tile with a changed point is written again, and only the class
     of those points differs in it.
+
+    The new tiles are all written before the first one replaces an old one, and ``SWAP``
+    then names them with the result. A run that is killed in between is finished from that
+    file, as a tile with its new class no longer shows what the decision was made on. The
+    caller removes it (:func:`forget_swap`) once the result is recorded.
     """
+    if not tiles:
+        return _result([], {}, {}, [])
+    swap = tiles[0].parent / SWAP
+    if swap.exists():
+        return _finish(swap)
     rule = rc["noise_tops"]
     parts: dict[int, list[tuple[Path, NDArray[np.int64], NDArray[np.float64], NDArray[Any]]]] = {}
     tree = shapely.STRtree(outlines)
@@ -215,17 +227,43 @@ def restore_tops(
             tmp = laz.with_name(laz.name + ".tmp")
             written.append((tmp, laz))
             _write(tmp, a, meta)
-        for tmp, laz in written:  # together, so a killed step finds the tiles as they were
-            tmp.replace(laz)
-    finally:
+    except BaseException:
         for tmp, _ in written:
             tmp.unlink(missing_ok=True)
+        raise
+    result = _result(changed, moved, moved_aoi, [laz.name for _, laz in written])
+    if not written:
+        return result
+    draft = swap.with_name(SWAP + ".tmp")
+    draft.write_text(json.dumps(result, sort_keys=True), encoding="utf-8")
+    draft.replace(swap)
+    return _finish(swap)
+
+
+def _result(
+    outlines: list[int], points: Mapping[str, int], in_aoi: Mapping[str, int], tiles: list[str]
+) -> dict[str, Any]:
     return {
-        "outlines": changed,
-        "points": dict(sorted(moved.items())),
-        "points_in_aoi": dict(sorted(moved_aoi.items())),
-        "tiles": [laz.name for _, laz in written],
+        "outlines": outlines,
+        "points": dict(sorted(points.items())),
+        "points_in_aoi": dict(sorted(in_aoi.items())),
+        "tiles": tiles,
     }
+
+
+def _finish(swap: Path) -> dict[str, Any]:
+    """Put the new tiles that ``swap`` names in place, those that are not there yet."""
+    got: dict[str, Any] = json.loads(swap.read_text(encoding="utf-8"))
+    for name in got["tiles"]:
+        tmp = swap.with_name(name + ".tmp")
+        if tmp.exists():
+            tmp.replace(swap.with_name(name))
+    return got
+
+
+def forget_swap(folder: Path) -> None:
+    """Remove the file that :func:`restore_tops` leaves in the tiles' ``folder``."""
+    (folder / SWAP).unlink(missing_ok=True)
 
 
 def _write(dest: Path, pts: NDArray[Any], metadata: dict[str, Any]) -> None:
