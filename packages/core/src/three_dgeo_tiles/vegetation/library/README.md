@@ -6,6 +6,8 @@ The instanced tree, palm, shrub and plant models that the vegetation stage place
 |---|---|
 | `VERSION` | The library version. Bump it whenever any model, texture or the layout changes. The history is in `CHANGELOG.md`. |
 | `models.json` | Which models exist and how the stage picks them: crown shapes, species, height, evergreen, stretch, and the optional crown colour fields `crown_gain` (a brightness factor, under 1 darker) and `crown_palette` (`[{colour, weight}]`, used instead of the style's palette for a hue the style can't give, such as blue spruce); and `base` (`"lowest"`, the default, puts the lowest vertex on the ground; `"trunk"` keeps the trunk base as the origin and lays anything lower on the ground, for weeping curtains). |
+| `ranges.json` | Where each species and genus of the catalogue is native and introduced, and its climate (ADR 0151, amendment of January 2027). From the World Checklist of Vascular Plants, Kew (CC BY 4.0). Made by `scripts/plant_ranges.py`: run it again after adding a species. |
+| `areas.geojson` | Coarse outlines of the areas `ranges.json` names, from Natural Earth (public domain). Made by the same script. |
 | `taxa.json` | Taxon to crown form to archetype (ADR 0091): cultivar rules, species and genus forms, spelling fixes. |
 | `catalogue.json` | The description of each model for people, the coverage table and the gallery: the plant's names, genus, family, regions, size, source and recipe, licence, texture credits, references. Measured values are not kept here. |
 | `reference_licences.json` | The licence of each source in `catalogue.json`'s `references`, by host or by item, the judgement calls for models with no open source, and the references not yet checked (ADR 0158). Schema: `reference_licences.schema.json`. |
