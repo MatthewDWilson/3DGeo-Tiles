@@ -51,7 +51,10 @@ MIN_COMBINED_M = 2.0
 FLOOR_HEIGHT_M = 3.0
 DEFAULT_HEIGHT_M = 6.0
 #: height_source -> confidence (plan §6.5 fixes only "default": 0.2).
-CONFIDENCE = {"lidar_percentile": 0.8, "dsm": 0.6, "overture": 0.4, "default": 0.2}
+CONFIDENCE = {"lidar_percentile": 0.8, "dsm": 0.6, "overture": 0.4, "model": 0.4, "default": 0.2}
+#: Datasets whose building heights are estimated by a model from imagery, not mapped or
+#: measured: such a record height says ``model`` (ADR 0108), so its evidence is modelled.
+MODELLED_HEIGHT_DATASETS = frozenset({"Microsoft ML Buildings", "Google Open Buildings"})
 
 
 @dataclass(frozen=True)
@@ -163,9 +166,12 @@ def lod1_heights(
     overture_height: float | None,
     num_floors: int | None,
     lidar_xy: FloatArray | None = None,
+    record_height_modelled: bool = False,
 ) -> Heights:
     """The block's heights (module docstring). ``lidar_xy`` places the class-6 points
-    ``lidar_z``; without it their P70 is not checked against the footprint."""
+    ``lidar_z``; without it their P70 is not checked against the footprint.
+    ``record_height_modelled``: the record's height is a model's estimate
+    (:data:`MODELLED_HEIGHT_DATASETS`), so it says ``model``, not ``overture``."""
     g = raster_values(dem, footprint.buffer(1.0))
     if not len(g):
         raise ValueError("no DEM cells around the footprint")
@@ -196,9 +202,8 @@ def lod1_heights(
         if len(d):
             return Heights(ground, float(np.percentile(d, 70)), "dsm", CONFIDENCE["dsm"], n)
     if overture_height is not None and np.isfinite(overture_height) and overture_height > 0:
-        return Heights(
-            ground, ground + float(overture_height), "overture", CONFIDENCE["overture"], n
-        )
+        src = "model" if record_height_modelled else "overture"
+        return Heights(ground, ground + float(overture_height), src, CONFIDENCE[src], n)
     if num_floors:
         return Heights(
             ground, ground + FLOOR_HEIGHT_M * num_floors, "overture", CONFIDENCE["overture"], n
@@ -254,3 +259,23 @@ def extrude(footprint: BaseGeometry, ground: float, roof: float) -> TriMesh:
             kinds += [WALL] * len(walls)
             base += len(quad)
     return TriMesh(np.concatenate(xyz), np.concatenate(tris), np.asarray(kinds))
+
+
+def record_height_modelled(source_properties: str | None) -> bool:
+    """Whether an Overture record's ``height`` comes from a dataset that estimates it
+    (:data:`MODELLED_HEIGHT_DATASETS`), by the record's ``sources`` entry for
+    ``/properties/height``."""
+    import json
+
+    if not source_properties:
+        return False
+    try:
+        sources = json.loads(source_properties).get("sources") or []
+    except (ValueError, AttributeError):
+        return False
+    return any(
+        isinstance(x, dict)
+        and x.get("property") == "/properties/height"
+        and x.get("dataset") in MODELLED_HEIGHT_DATASETS
+        for x in sources
+    )
