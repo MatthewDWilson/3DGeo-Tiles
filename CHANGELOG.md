@@ -2,6 +2,83 @@
 
 All notable changes to 3DGeo-Tiles are recorded here. The format loosely follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions follow [Semantic Versioning](https://semver.org); see `VERSIONING.md` for the project's policy and why it starts at 0.1.0.
 
+## [0.308.3] — 2027-01-01
+- **`vegetation.instancing.mid_range.close_split`** (default 1, as before): 0 puts the close level's full models in the middle quarter's own 128 m tile, split only over budget, so there are a quarter as many close tiles. At Kaiapoi the 1,132 close tiles of 64 m held 36.6 MB, 30.6 MB of it their JSON (flora). Without `close_distance_m`, nothing changes.
+
+## [0.308.2] — 2027-01-01
+
+### Added
+- **Models of ten more landmark buildings** in New Zealand, each with its record of sources and rights: Olveston (Dunedin), the Water Tower (Invercargill), the Stone Store (Kerikeri), the National Tobacco Company Building (Napier), the Hokitika Clock Tower, the Basilica of the Sacred Heart (Timaru), the Bath House, now Rotorua Museum (Rotorua), Riccarton House (Christchurch), Old Government House and Pah Homestead (Auckland). They are opt-in, and no build places them yet. The page about building models compares each one with LiDAR and lists what is simplified (#498).
+
+## [0.308.1] — 2027-01-01
+
+### Added
+- **Plant lists for two New Zealand zones** (ADR 0151): the Southern Alps (RESOLVE ecoregion 194) and Westland's lowland (180). They replace general Australasian lists that named *Eucalyptus*, tawa and a New Guinea tree there. The plants come from open GBIF records; the weights are estimates. m12 reviewed them.
+- **The first natural gap** (`library/gaps.geojson`): southern beech is naturally missing from the West Coast between the Taramakau and the Paringa, so it isn't planted there on natural land.
+- ***Dracophyllum*** in `taxa.json` and the natural ranges.
+
+Nothing changes in a product unless `vegetation.species_from_land` is on (off by default).
+
+## [0.308.0] — 2027-01-01
+
+### Changed
+- **A tree with no species takes a model that grows in its region** (ADR 0151 natural range, rule 2). This applies only with `vegetation.species_from_land` on, which is off by default, so default products don't change. Among its shape's models, such a tree now keeps those whose species or genus grows within 50 km (native or introduced). Failing that, it keeps those whose climate suits the biome. Failing that, it takes any. Kaiapoi's round broadleaf street trees are then oak, ash and tī kōuka, no longer jacaranda.
+
+### Added
+- **Genus gaps:** an optional `library/gaps.geojson` lists areas where a genus is naturally missing, such as the beech gap of central Westland. A natural-land tree inside one loses that genus from its species mix. The file is in the fingerprint. None ships yet: flora adds the first with the New Zealand ecoregion lists (#494).
+
+## [0.307.0] — 2027-01-01
+- **A building height that Microsoft or Google estimated says `model`, so its evidence is modelled** (found by review on row 65). Overture's building `height` often comes from Microsoft ML Buildings: all 1,682 given heights at Ottawa do, none from OpenStreetMap. Where such a height is used (no LiDAR or surface model), `height_source` now says `model` and `evidence_height` says `modelled`, not `overture` and `observed`, by the record's `sources` entry for `/properties/height`. A mapped height (OpenStreetMap, Esri Community Maps) keeps `overture`. Under `unobserved: {mode: procedural}` such a height gives way to the pack's storeys or neighbours, as heights measured on a modelled surface already do (ADR 0108, update); no cached site build uses one today (buildings algorithm 35).
+
+## [0.306.1] — 2027-01-01
+
+### Changed
+- **Natural ranges cover every plant the mixes and `taxa.json` name** (ADR 0151 amendment): 1,173 species and 470 genera, from 1,140 and 274. Each genus also has `climates`, the climates that at least a fifth of its species grow in, for adding whole-genus models from the catalogue. Nothing changes in a product unless `vegetation.species_from_land` is on (off by default).
+- **American mesquite is *Neltuma*** in the catalogue and in three American mix rows, as in the World Checklist of Vascular Plants. The model still answers to *Prosopis*, which tree inventories use.
+
+### Fixed
+- **Genera that the checklist has split or sunk keep their old places.** New Zealand's *Cyathea* tree ferns, for example, are now *Alsophila* and *Sphaeropteris*, so the range filter would have dropped them there. 37 old names take the ranges of the species that once had them, never of the whole new genus.
+
+### Documentation
+- **ADR 0151:** why the USGS World Ecological Land Units 2015 aren't used for height belts (compared on seven mountains), and the forest limit from WorldCover and ground heights as the method to test instead.
+
+## [0.306.0] — 2027-01-01
+
+### Added
+- **Each plant's natural range chooses the species on natural land** (ADR 0151 amendment, step 2; the owner asked for it on hub #65 on 31 December 2026). This only applies with `vegetation.species_from_land` on, which is off by default, so default products don't change. A tree's mix row is filtered by the World Checklist of Vascular Plants (Kew, CC BY 4.0) before the draw:
+  - **Kept:** entries native within 50 km of the AOI; introduced ones, unless the land map says the cell is native; and species whose genus is native here, as stand-ins.
+  - **Added:** library models native where the AOI is, whose climate suits the biome and whose habitats include the land. On grassland and cropland, introduced grasses are added too. Together they take a quarter of the row's weight.
+  - **Fallback:** if nothing fits, the row is used as it was.
+- **New shared module:** `vegetation/ranges.py`, which the ground cover stage will also use.
+- **Records:** `vegetation_qa.json` gains `species_from_land.natural_range`. A stand-in's `reconstruction_method` says so. The product credits WCVP.
+- **Trial:**
+  - **Kaiapoi:** keeps its 8 forest genera and adds 11 natives (kānuka, mānuka, kōwhai, nīkau and others).
+  - **Wellington:** adds kauri and pōhutukawa.
+- **Limits:**
+  - **Basel:** because Kew counts France as one area, Basel also gets Mediterranean shrubs.
+  - **Tucson:** drops `Prosopis` until the American mesquites become *Neltuma* in the mixes (#487).
+
+## [0.305.5] — 2027-01-01
+- **A close level for the instanced trees** (owner, hub #65, 31 December 2026: display speed). With `vegetation.instancing.mid_range.close_distance_m` set (for example 40), each 128 m quarter draws the trees' middle versions, and its own 64 m quarters (split to 32 m over budget) draw the full models from that distance. The library version gains `-middle<MIDDLE_VERSION>`, and a middle version is made only for the models a site uses. `middle_model` is a placeholder until flora's reduction lands (about 2,000 triangles a tree, against 6,300 to 26,500), so for now every model is drawn whole at both levels. Middle versions are kept between builds in `$THREEDGEO_DATA_DIR/cache/middle`, by a digest of the model, the textures and `MIDDLE_VERSION`. Without the setting, nothing changes.
+
+## [0.305.4] — 2027-01-01
+
+### Added
+- **Each plant's natural range, as data** (ADR 0151, amendment; accepted by the owner). `library/ranges.json` holds the botanical areas where each of the library's species is native or introduced, from Kew's World Checklist of Vascular Plants (CC BY 4.0): 1,140 species and 274 genera. `library/areas.geojson` holds the outlines used to find a site's area, made from Natural Earth (public domain). `scripts/plant_ranges.py` rebuilds both.
+- **Habitats on every library model** (`habitats` in `catalogue.json`), such as forest, scrub, grassland, wetland and desert. Garden forms have none.
+- **The rules for using them** are in the amendment: how plants on natural land are chosen by range, zone and habitat, how one site can hold several ecological zones, and what grows on grassland of unknown origin in the grassland biomes. **No build uses them yet**, so no product changes.
+
+### Fixed
+- **Two misspelt names left the catalogue** ("Ginko", "Liriodendron tulipiferia"). Inventories that spell them that way still match.
+
+## [0.305.3] — 2027-01-01
+
+### Added
+- **[docs/detail.md](docs/detail.md):** how to turn on street detail, the seasons and vehicles, what each costs, and how to add street detail to a regional style. The settings table says which options the `detailed` preset leaves out.
+
+## [0.305.2] — 2027-01-01
+- **A build whose style places building packs by OpenStreetMap boundaries stops at once without that source** (`--style auto`, `detailed`, `--detail`). Before, the build ran every stage up to the buildings and stopped there: at Christchurch on 1 January 2027 that lost 8,220 s, after a busy Overpass server had left the optional `osm.boundaries` out of the lock. The error now comes when the build starts and says how to acquire the source. **`acquire --detail`** fetches the sources that `--detail`'s building packs need, so `acquire --style styles/sonoran.json --detail` matches `build --style styles/sonoran.json --detail` (docs, #477). Natural Earth boundaries (`auto-naturalearth`) and plain styles are unaffected.
+
 ## [0.305.1] — 2027-01-01
 
 ### Added
