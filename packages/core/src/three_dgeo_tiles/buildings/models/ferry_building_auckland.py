@@ -114,9 +114,9 @@ def _shell(w: _Ferry) -> None:
     w.slab("stone", 0.4, 18.4, LEDGE)
     w.slab("stone", -0.05, 19.85, PARAPET)
     w.box("granite", MID - HALF - 0.35, MID + HALF + 0.35, SOUTH - 0.35, SOUTH + 1.0, FOOT, 1.55)
-    for x in (-1, 1):
-        end = MID + x * (HALF - 0.6)
-        w.box("granite", end, end + 0.95 * x, SOUTH, NORTH, FOOT, 1.55)
+    for side in (-1, 1):
+        end = MID + side * (HALF - 0.6)
+        w.box("granite", end, end + 0.95 * side, SOUTH, NORTH, FOOT, 1.55)
     # the glazed fifth storey, set back, and the roof over it
     w.slab("glass", -0.75, PARAPET - 0.1, 21.6)
     for i in range(17):
