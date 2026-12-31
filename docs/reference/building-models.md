@@ -25,6 +25,7 @@ Models of well-known buildings that the project has made itself. [ADR 0156](../d
 | Auckland Town Hall | Auckland | 0.26 m; 0.17 m on the tower | 0.61 m | 14,908 | Out of copyright; opt-in and removed on request |
 | Clock tower building, University of Otago | Dunedin | 0.14 m; 0.10 m on the tower | 0.28 m; 2.58 m on the tower, which it loses | 14,976 | Out of copyright; opt-in and removed on request |
 | Knox Church | Dunedin | 0.14 m; 0.07 m on the spire | 0.92 m; the tower is missing | 14,020 | Out of copyright; opt-in and removed on request |
+| Victoria Clock Tower | Christchurch | 0.05 m; 0.15 m on a survey not used for the shape | 1.59 m; 1.36 m on the same second survey | 14,904 | Out of copyright; opt-in and removed on request |
 | ChristChurch Cathedral, before the 2011 earthquakes (the default) | Christchurch | 0.18 m on the roofs that still stand | 0.21 m on the same roofs; no tower or west front, which are gone | 14,698 | Out of copyright; opt-in and removed on request |
 | ChristChurch Cathedral, as surveyed in December 2024 | Christchurch | 0.15 m (median, not RMSE) from a 1 m grid | 0.31 m (median) | 7,954 | As above |
 
@@ -483,3 +484,27 @@ Distance from the LiDAR points of 2021, in metres:
 - **Partly unseen:** no open photograph that we found shows the back, and only one, of about 1925, shows the uphill side. The back has plain walls. Most of the uphill side is a copy of the street side.
 - **Left out:** the window tracery, the carvings, the ridge ornaments and a low flat block at the back, which is probably an extension of 2001.
 - **Rights:** Lawson died in 1902, so the design is out of copyright. We found no designer named for the later work.
+
+## Victoria Clock Tower, Christchurch
+
+![Left, a plain grey block with a slanting top. Right, the model: a base of dark stone with pale edges and open arches, and above it an iron tower with coloured windows, clocks, louvres, a railing with gilt flowers and a small spire](../evidence/building-models/victoria-clock-tower-current-code.jpg)
+
+*From the south-west. Left: what today's code makes from the map outline and LiDAR. Right: the model. Drawn with a simple script, not in the viewer. Contains data sourced from Toitū Te Whenua Land Information New Zealand and partners, CC BY 4.0.*
+
+Benjamin Mountfort designed the iron tower for the provincial government's buildings in 1859, but it was too heavy for them. In 1897 it was put on a stone base for Queen Victoria's Diamond Jubilee. The tower moved to Victoria Street in 1930, and was restored after the earthquakes of 2010 and 2011. It is 22.5 m high.
+
+Distance from the LiDAR points, in metres:
+
+| Survey and part | Points | Model: median | 90% within | RMSE | Today: median | 90% within | RMSE |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| 2020–2021, whole tower | 1,912 | 0.03 | 0.08 | **0.05** | 0.35 | 2.76 | **1.59** |
+| Stone base | 1,163 | 0.03 | 0.08 | **0.05** | 0.21 | 0.72 | **0.40** |
+| Windows and clocks | 514 | 0.03 | 0.07 | **0.04** | 1.01 | 2.25 | **1.36** |
+| Louvres to spire | 224 | 0.05 | 0.11 | **0.07** | 3.23 | 5.35 | **3.62** |
+| 2018–2019, whole tower (not used for the shape) | 205 | 0.06 | 0.26 | **0.15** | 0.56 | 2.15 | **1.36** |
+
+- **What it adds:** nearly everything. Today's code makes a block with one slanting top, because it has a small outline and few points to work with.
+- **Measured in photographs:** the windows, clocks, louvres and arches, mostly in one photograph of 2012. We worked out where its camera stood from points that LiDAR shows.
+- **Not seen:** no open photograph that we found shows the south side. It is a copy of the north side.
+- **Left out:** the words on the plaques, the carving, and most of the iron leaves. The clocks show an arbitrary time.
+- **Rights:** the designers of the tower and the base died in 1898, 1919 and 1936, so the design is out of copyright. The base was built again in 1930 to a very similar design, and we found no other designer named for it.

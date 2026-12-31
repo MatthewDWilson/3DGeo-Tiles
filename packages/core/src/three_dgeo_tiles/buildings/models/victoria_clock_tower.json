@@ -1,0 +1,158 @@
+{
+ "name": "victoria_clock_tower",
+ "title": "Victoria Clock Tower",
+ "city": "Christchurch",
+ "country": "NZL",
+ "completed": 1897,
+ "ids": {
+  "osm": [
+   "w1450790858"
+  ],
+  "wikidata": "Q7926643",
+  "overture": [
+   "1e89e1e7-ac19-406e-8af4-2844616f0108"
+  ]
+ },
+ "anchor": {
+  "lon": 172.6307686,
+  "lat": -43.5247436,
+  "region": "nz",
+  "horizontal_crs": "EPSG:2193",
+  "easting": 1570161.92,
+  "northing": 5180844.43,
+  "vertical_crs": "EPSG:7839",
+  "height_m": 7.1,
+  "height_reference": "NZVD2016; the paving under the tower. The street around it is about 0.5 m lower",
+  "method": "The tower's axis, from the LiDAR points on the ledges, the gallery and the spire"
+ },
+ "height_m": 22.49,
+ "model_licence": "CC-BY-4.0",
+ "model_credit": "3DGeo-Tiles building models",
+ "capture_method": "Measured from LiDAR and modelled in code.",
+ "made_by": "Written as code by the project's docs agent (Claude Opus 5.6) from the inputs listed here, 31 December 2026. No other 3D model was used or opened.",
+ "inputs": [
+  {
+   "kind": "lidar",
+   "title": "Christchurch, Canterbury, New Zealand 2020-2021 LiDAR (NZ20_Canterbury), tile CL2_BX24_2020_1000_1313",
+   "author": "Toitū Te Whenua Land Information New Zealand and partners; distributed by OpenTopography and LINZ",
+   "licence": "CC-BY-4.0",
+   "url": "https://doi.org/10.5069/G9KD1W3T",
+   "date": "2020-12-18 to 2021-02-17",
+   "used_for": "position, direction, every ledge and roof, the buttresses, the spire and the height; the cameras of two photographs"
+  },
+  {
+   "kind": "lidar",
+   "title": "Christchurch and Ashley River, Canterbury, New Zealand 2018-2019 LiDAR (NZ18_Canterbury), tile CL2_BX24_2018_1000_1313",
+   "author": "Environment Canterbury Regional Council, Toitū Te Whenua Land Information New Zealand (2020); collected by Aerial Surveys, distributed by OpenTopography and LINZ",
+   "licence": "CC-BY-4.0",
+   "url": "https://doi.org/10.5069/G91J97WQ",
+   "date": "2018-07-20 to 2019-03-01",
+   "used_for": "a check: not used for the shape"
+  },
+  {
+   "kind": "photograph",
+   "title": "Rally for Christchurch - panoramio.jpg",
+   "author": "Annette Teng",
+   "licence": "CC-BY-3.0",
+   "url": "https://commons.wikimedia.org/wiki/File:Rally_for_Christchurch_-_panoramio.jpg",
+   "date": "2012-05-27",
+   "used_for": "measured, with its camera worked out from LiDAR: the west side's windows, clock, louvres, lantern, string course, plaque and arch; colours",
+   "sha1": "c4543f397f8e1af9cca97ec2c851259af5be46ea"
+  },
+  {
+   "kind": "photograph",
+   "title": "Victoria Clock Tower, 2008.jpg",
+   "author": "Eric Bréchemier",
+   "licence": "CC-BY-2.0",
+   "url": "https://commons.wikimedia.org/wiki/File:Victoria_Clock_Tower,_2008.jpg",
+   "date": "2008-11-18",
+   "used_for": "measured roughly, with its camera worked out from LiDAR: the foot of the north side, which fences hide in the later photographs",
+   "sha1": "63576ce8447c5048e855cb8dfbdec5b2ff03ac5f"
+  },
+  {
+   "kind": "photograph",
+   "title": "Victoria Clock Tower.Christchurch. (9419373381).jpg",
+   "author": "Bernard Spragg",
+   "licence": "CC0-1.0",
+   "url": "https://commons.wikimedia.org/wiki/File:Victoria_Clock_Tower.Christchurch._(9419373381).jpg",
+   "date": "2010-08-10",
+   "used_for": "the mouldings of the north arch, the shields and the corner columns",
+   "sha1": "73be49a37b8c022775bd3c6f4bfe0799e7db2c41"
+  },
+  {
+   "kind": "photograph",
+   "title": "Queen Victoria Clock Tower repair. (12826166663).jpg",
+   "author": "Bernard Spragg",
+   "licence": "CC0-1.0",
+   "url": "https://commons.wikimedia.org/wiki/File:Queen_Victoria_Clock_Tower_repair._(12826166663).jpg",
+   "date": "2014-02-27",
+   "used_for": "the east side's plaque, the ironwork and its colours",
+   "sha1": "fb5f81c2df5730353f1c9bf0f6fe6ae6bde604ef"
+  },
+  {
+   "kind": "photograph",
+   "title": "Christchurch (5890643924).jpg",
+   "author": "Steve Collis",
+   "licence": "CC-BY-2.0",
+   "url": "https://commons.wikimedia.org/wiki/File:Christchurch_(5890643924).jpg",
+   "date": "2011-06-08",
+   "used_for": "which sides have plaques and which have shields",
+   "sha1": "d15bf0b0149bd82a0bcd0d6c72592abc9cb3ee2c"
+  }
+ ],
+ "accuracy": [
+  "The shape was measured from the survey of 2020-2021: on its 1,912 points the median distance is 0.03 m, 90% are within 0.08 m, and the RMSE is 0.05 m. The points are all those within 2.5 m of the axis on both of the tower's own axes, and more than 0.4 m above the paving, except points marked as ground or noise.",
+  "A check with a survey that wasn't used for the shape: on the 205 points of 2018-2019 the median is 0.06 m, 90% are within 0.26 m, and the RMSE is 0.15 m.",
+  "Neither survey marks these points as building. The survey of 2020-2021 leaves 1,105 of them unmarked and calls 807 vegetation.",
+  "Windows, clocks, louvres, string course and arches: read from one photograph of 2012, whose camera was worked out from points that LiDAR also measured. Those points agree within 7 pixels, about 0.04 m.",
+  "The photographs are from before the tower was rebuilt in 2013 and 2014, when the outside was put back as it was. The survey is from after it.",
+  "The south side isn't in any open photograph that we found. It is a copy of the north side.",
+  "Colours: judged from photographs. The clocks show an arbitrary time."
+ ],
+ "rights": {
+  "architects": [
+   {
+    "name": "Benjamin Woolfield Mountfort",
+    "died": 1898,
+    "note": "The iron tower, designed for the Canterbury Provincial Government Buildings and made in Coventry by Skidmore and Sons (Christchurch City Council's heritage assessment (item 530, 2015))."
+   },
+   {
+    "name": "Frederick Strouts",
+    "died": 1919,
+    "note": "The stone base of 1897, with his partner (Christchurch City Council's heritage assessment (item 530, 2015))."
+   },
+   {
+    "name": "Robert Ballantyne",
+    "died": 1936,
+    "note": "Strouts' partner in 1897. His years, 1866 to 1936, come from one source, the Wikipedia article on Cecil Wood."
+   }
+  ],
+  "design_copyright": "Expired by New Zealand's term (life plus 50 years) and by the policy's test, life plus 70: Ballantyne's ended with 2006. The base was taken down when the tower moved in 1930. The council says that the one which replaced it was very similar, and we found no other designer named for it. It was rebuilt in 2013 and 2014 in concrete behind the old stone.",
+  "panorama_table": "Wikimedia Commons, Freedom of panorama table, New Zealand, Buildings: yes (read 31 December 2026). Not needed, because the design is out of copyright.",
+  "heritage_law": "On the New Zealand Heritage List as No. 3670, Category 1, and in the Christchurch District Plan as item 530. A listing covers work on the building, not models of it.",
+  "trademarks": "Not searched yet. The New Zealand register asks for a captcha, and we don't get round those. The project's owner makes the search by hand (row T20 of issue #361).",
+  "other": "A public monument on a traffic island. The words on the plaques and the letters on the shields are left out.",
+  "owner_terms": "Looked after by Christchurch City Council, says Wikipedia. We found no terms about pictures or models of it.",
+  "archived": "Copies of the photographs' licence details, read on 31 December 2026, are kept by the docs agent outside the repository."
+ },
+ "decision": {
+  "outcome": "use with conditions",
+  "design": "expired",
+  "opt_in": true,
+  "remove_on_request": true,
+  "release_alone": "after letters",
+  "conditions": [
+   "A letter goes to the building's owner before the model is released on its own, for example on Zenodo.",
+   "The building's name and shape are not used in the project's branding, product names, logos or thumbnails, and nothing suggests that its owner endorses the project."
+  ],
+  "filled_by": "docs agent, 31 December 2026",
+  "approved_by": null,
+  "second_check": null,
+  "open_points": [
+   "Second check: pending (styles agent).",
+   "The project's owner has not seen this model yet.",
+   "The search of New Zealand's trade mark register, which the project's owner makes (row T20 of issue #361)."
+  ]
+ },
+ "checked": "2026-12-31"
+}

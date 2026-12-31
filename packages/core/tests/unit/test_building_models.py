@@ -35,6 +35,7 @@ DIGESTS = {
     "sky_tower": "dd53224ae8aba9a2",
     "st_matthews_auckland": "2d104bf534ae923e",
     "st_patricks_auckland": "29d05a2c73f5728b",
+    "victoria_clock_tower": "dfac15a2c7e4c39c",
 }
 
 
@@ -373,6 +374,24 @@ def test_knox_church_dunedin_matches_its_measurements() -> None:
     assert np.mean([v.mean(axis=0)[:2] for v in tips], axis=0) == pytest.approx([0, 0], abs=0.01)
     slate = np.concatenate([s.vertices for s in m.solids if s.material == "slate"])
     assert slate[:, 2].max() == pytest.approx(32.84 - 13.0, abs=0.001)
+
+
+def test_victoria_clock_tower_matches_its_measurements() -> None:
+    """Four clocks at one height round the axis, the gallery and the spire's top at the heights
+    that LiDAR gives, and the way through the arches open on both axes."""
+    m = models.build("victoria_clock_tower")
+    ink = [s.vertices for s in m.solids if s.material == "ink"]
+    clocks = np.concatenate([v for v in ink if v[:, 2].min() > 9.0])
+    assert clocks[:, 2].mean() == pytest.approx(11.53 - 0.4, abs=0.1)
+    assert clocks[:, :2].mean(axis=0) == pytest.approx([0.0, 0.0], abs=0.01)
+    iron = [s.vertices for s in m.solids if s.material == "iron"]
+    assert any(v[:, 2].max() == pytest.approx(12.93 - 0.4, abs=0.001) for v in iron)
+    roof = np.concatenate([s.vertices for s in m.solids if s.material == "roof"])
+    assert roof[:, 2].max() == pytest.approx(19.68 - 0.4, abs=0.001)
+    turn = np.radians(2.5)
+    low = np.concatenate([s.vertices for s in m.solids if s.vertices[:, 2].max() < 2.0])
+    across = np.abs(low[:, 0] * np.cos(turn) + low[:, 1] * np.sin(turn))
+    assert across.min() > 0.9
 
 
 def _groups() -> dict[str, list[models.Record]]:
