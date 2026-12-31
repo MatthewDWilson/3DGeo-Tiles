@@ -14,6 +14,7 @@ from three_dgeo_tiles.buildings.models import mesh
 OPEN = ("CC0-1.0", "CC-BY-4.0", "CC-BY-3.0", "CC-BY-2.5", "CC-BY-2.0", "public domain")
 #: A changed shape must be a decision: update this with the model.
 DIGESTS = {
+    "auckland_chief_post_office": "0f5cc14648999441",
     "auckland_customhouse": "5868be3ad004a411",
     "auckland_town_hall": "0f95c8337c8dff10",
     "beehive": "d1600c600a60801e",
@@ -455,6 +456,28 @@ def test_auckland_customhouse_matches_its_measurements() -> None:
     along = v[:, 0] * np.cos(turn) + v[:, 1] * np.sin(turn)
     assert along.max() == pytest.approx(23.3, abs=0.05)
     assert along.min() == pytest.approx(-23.3, abs=0.05)
+
+
+def test_auckland_chief_post_office_matches_its_measurements() -> None:
+    """The domes and the flagpole at the heights that LiDAR gives, the distance between the
+    towers, and the width and depth between the edges of the main cornice."""
+    m = models.build("auckland_chief_post_office")
+    assert m.bounds[1][2] == pytest.approx(34.1 - 3.2, abs=0.001)
+    turn = np.radians(250.6)
+    domes = [s.vertices for s in m.solids
+             if s.vertices[:, 2].max() == pytest.approx(33.72 - 3.2, abs=0.001)]  # fmt: skip
+    assert len(domes) == 2
+    a, b = (v[v[:, 2].argmax(), :2] for v in domes)
+    assert np.hypot(*(a - b)) == pytest.approx(2 * 22.25, abs=0.01)
+    along = [float(p[0] * np.cos(turn) + p[1] * np.sin(turn)) for p in (a, b)]
+    assert sorted(along) == pytest.approx([-22.25, 22.25], abs=0.01)
+    edge = 20.1 - 3.2
+    v = np.concatenate([s.vertices for s in m.solids
+                        if np.isclose(s.vertices[:, 2], edge, atol=1e-3).any()])  # fmt: skip
+    x = v[:, 0] * np.cos(turn) + v[:, 1] * np.sin(turn)
+    y = -v[:, 0] * np.sin(turn) + v[:, 1] * np.cos(turn) + 21.0
+    assert (x.min(), x.max()) == pytest.approx((-28.0, 28.0), abs=0.05)
+    assert (y.min(), y.max()) == pytest.approx((-0.8, 43.2), abs=0.05)
 
 
 def _groups() -> dict[str, list[models.Record]]:

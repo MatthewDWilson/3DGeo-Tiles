@@ -29,6 +29,7 @@ Models of well-known buildings that the project has made itself. [ADR 0156](../d
 | Dunedin Law Courts | Dunedin | 0.21 m; 0.06 m on the tower | 0.22 m; 1.47 m on the tower, which becomes a wedge | 14,996 | Out of copyright; opt-in and removed on request |
 | Otago Boys' High School, main building | Dunedin | 0.13 m; 0.12 m on the front tower, 0.19 m on the back tower | 0.51 m; 2.40 m and 1.82 m on the towers, which lose their turrets | 14,988 | The design is out of copyright, but one later roof may not be: waits for the owner's yes; opt-in and removed on request |
 | Customhouse | Auckland | 0.18 m; 0.14 m on the tower, 0.34 m on the steep roofs | 0.35 m; 0.82 m on the tower and 2.40 m on the steep roofs, most of which it loses | 14,996 | Out of copyright; opt-in and removed on request |
+| Chief Post Office | Auckland | 0.21 m; 0.11 m on the front, 0.12 m on the towers | 0.51 m; 1.07 m on the front and 0.46 m on the towers | 14,992 | Out of copyright; opt-in and removed on request |
 | ChristChurch Cathedral, before the 2011 earthquakes (the default) | Christchurch | 0.18 m on the roofs that still stand | 0.21 m on the same roofs; no tower or west front, which are gone | 14,698 | Out of copyright; opt-in and removed on request |
 | ChristChurch Cathedral, as surveyed in December 2024 | Christchurch | 0.15 m (median, not RMSE) from a 1 m grid | 0.31 m (median) | 7,954 | As above |
 
@@ -580,3 +581,25 @@ Distance from the LiDAR points of 2024, in metres:
 - **Not seen:** no open photograph that we found shows the back, which stands against a hotel, or the side on the lane. They are plain walls.
 - **Left out:** the leaves on the columns, the shells over the windows, the pattern of the railings, the lamps and the words on the plaques.
 - **Rights:** Edward Mahoney died in 1895 and Thomas Mahoney in 1923, so the design is out of copyright.
+
+## Chief Post Office, Auckland
+
+![Left, plain grey blocks with rough lumps for the two towers. Right, the model: a long stone front on a grey granite ground floor, with arches, columns in pairs, two floors of windows, a tower with a dome at each end, painted sides, and a glass roof in the middle](../evidence/building-models/auckland-chief-post-office-current-code.jpg)
+
+*From the west, over Te Komititanga (the square at the foot of Queen Street). Left: what today's code makes from the map outline and LiDAR. Right: the model. Drawn with a simple script, not in the viewer. Contains data sourced from the Ministry for the Environment, Regional Software Holdings Limited and Toitū Te Whenua Land Information New Zealand, CC BY 4.0.*
+
+John Campbell, the Government Architect, and Claude Paton designed this post office, which was finished in 1912. It is now the entrance of Waitematā station. The domes end about 30.5 m above the pavement.
+
+Distance from the LiDAR points of 2024, in metres:
+
+| Part | Points | Model: median | 90% within | RMSE | Today: median | 90% within | RMSE |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Everything but the towers, the front and the glass roof (a random sample) | 5,000 | 0.04 | 0.16 | **0.21** | 0.04 | 0.76 | **0.51** |
+| The two towers | 1,623 | 0.06 | 0.20 | **0.12** | 0.17 | 0.72 | **0.46** |
+| The front | 2,147 | 0.06 | 0.18 | **0.11** | 0.26 | 1.37 | **1.07** |
+
+- **What it adds:** the domes, the gables, the columns, the arches, the windows, the canopies and the steps.
+- **Measured in photographs:** the front and the side on Tyler Street, in one photograph of 2025 and one of 2026 or a little before. We worked out where their cameras stood from points that LiDAR shows.
+- **Not seen:** no open photograph that we found shows the back. LiDAR shows window ledges there, and the model gives it the same windows as the sides.
+- **Left out:** the carving, the bars of the windows, half of the joints in the granite, signs, shop names and flags. The glass hall behind is another building.
+- **Rights:** John Campbell died in 1942 and Claude Paton in 1953, so the design is out of copyright. Later parts, such as the glass roof and the canopies, are plain shapes.

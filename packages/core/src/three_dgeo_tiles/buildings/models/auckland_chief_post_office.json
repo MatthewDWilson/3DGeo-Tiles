@@ -1,0 +1,125 @@
+{
+ "name": "auckland_chief_post_office",
+ "title": "Chief Post Office, Auckland",
+ "city": "Auckland",
+ "country": "NZL",
+ "completed": 1912,
+ "ids": {
+  "osm": [
+   "w23904390"
+  ],
+  "wikidata": "Q140847716",
+  "overture": [
+   "2a315158-b0d0-4e7d-b6c0-cab5122216ad"
+  ]
+ },
+ "anchor": {
+  "lon": 174.7674003,
+  "lat": -36.8440892,
+  "region": "nz",
+  "horizontal_crs": "EPSG:2193",
+  "easting": 1757583.908,
+  "northing": 5920965.405,
+  "vertical_crs": "EPSG:7839",
+  "height_m": 3.2,
+  "height_reference": "NZVD2016; the pavement of Te Komititanga before the front. It rises to about 3.6 m behind the building",
+  "method": "A point behind the middle door, 21 m back from the wall of the end pavilions. The direction is that of the front's and back's cornices and of both sides in LiDAR, which agree within 0.2 degrees"
+ },
+ "height_m": 30.9,
+ "model_licence": "CC-BY-4.0",
+ "model_credit": "3DGeo-Tiles building models",
+ "capture_method": "Measured from LiDAR and modelled in code.",
+ "made_by": "Written as code by the project's docs agent (Claude Opus 5.6) from the inputs listed here, 1 January 2027. No other 3D model was used or opened.",
+ "inputs": [
+  {
+   "kind": "lidar",
+   "title": "Auckland Part 1, New Zealand 2024 LiDAR (NZ24_Auckland), tile CL2_BA32_2024_1000_3504",
+   "author": "Ministry for the Environment, Regional Software Holdings Limited, Toitū Te Whenua Land Information New Zealand (2025); collected by Woolpert, distributed by OpenTopography and LINZ",
+   "licence": "CC-BY-4.0",
+   "url": "https://doi.org/10.5069/G9HH6H8T",
+   "date": "2024",
+   "used_for": "position and outline; walls, cornices, window ledges and parapets on all four sides; the towers and domes; the canopies; every roof; the cameras of two photographs"
+  },
+  {
+   "kind": "photograph",
+   "title": "Waitemata Station 25 Oct 2025.jpg",
+   "author": "Paora",
+   "licence": "CC0-1.0",
+   "url": "https://commons.wikimedia.org/wiki/File:Waitemata_Station_25_Oct_2025.jpg",
+   "date": "2025-10-25",
+   "used_for": "measured, with its camera worked out from LiDAR: the whole front; colours",
+   "sha1": "100d7c5cbfba2a98290d9f793809208c89211033"
+  },
+  {
+   "kind": "photograph",
+   "title": "Tāmaki Makaurau Auckland, Part V - Auckland9579.jpg",
+   "author": "lumoplank",
+   "licence": "CC0-1.0",
+   "url": "https://commons.wikimedia.org/wiki/File:T%C4%81maki_Makaurau_Auckland,_Part_V_-_Auckland9579.jpg",
+   "date": "before 2026-09-12",
+   "used_for": "measured, with its camera worked out from LiDAR: the side on Tyler Street and the towers; colours",
+   "sha1": "0363b5d74125a1d2e51a03f7ef1e24d56d6899a3"
+  },
+  {
+   "kind": "photograph",
+   "title": "Britomart Outside Facade.jpg",
+   "author": "Ingolfson",
+   "licence": "public domain",
+   "url": "https://commons.wikimedia.org/wiki/File:Britomart_Outside_Facade.jpg",
+   "date": "2007-02-04",
+   "used_for": "the side on Galway Street has the same order as the one on Tyler Street (read by eye)",
+   "sha1": "35286a55b0ecc2103ed06cdc5e783deb871389d3"
+  }
+ ],
+ "accuracy": [
+  "Measured parts: a median of 0.04 m from 5,000 LiDAR points of 2024, picked at random from the points that the survey marks as building or leaves unmarked, above 7 m and within 0.3 m of the building's outline, away from the towers, the front and the glass roof; 90% within 0.16 m, and an RMSE of 0.21 m. The model was shaped from the same points, so this isn't an independent test.",
+  "On all 1,623 points of the two towers the RMSE is 0.12 m, and on all 2,147 points of the front it is 0.11 m.",
+  "Left out of these numbers: 3,470 points under the glass roof in the middle, where the laser passed through to the floors below.",
+  "Windows, columns, arches and mouldings of the front: measured in a photograph of 2025, whose camera was worked out from points that LiDAR also measured, to about 2 pixels or 0.06 m. Near the pavement the photograph is up to 0.3 m too wide at both ends, and there LiDAR sets the walls.",
+  "Windows of the sides: their middles come from the ledges in LiDAR. Their sizes were read from a photograph taken at a sharp angle, whose camera fits less well: to about 0.15 m near the camera, and only to about 0.9 m at the far end of that side.",
+  "The back isn't in any open photograph that we found. LiDAR shows window ledges there at the same heights as on the sides, and the model follows them with the sides' windows. The middle of its ground floor, behind the glass hall, is plain.",
+  "The height counts the flagpole. The domes end about 30.5 m above the pavement.",
+  "Colours: judged from the photographs of 2025 and 2026."
+ ],
+ "rights": {
+  "architects": [
+   {
+    "name": "John Campbell",
+    "died": 1942,
+    "note": "Government Architect (Heritage New Zealand, List No. 101, which gives 1857 to 1942)."
+   },
+   {
+    "name": "Claude Paton",
+    "died": 1953,
+    "note": "Draughtsman in the same department, named as architect on the same page, which gives 1881 to 1953."
+   }
+  ],
+  "design_copyright": "Expired by New Zealand's term (life plus 50 years) and by the policy's test, life plus 70, which ended with 2023. Later work is shown only as plain shapes measured with LiDAR: the glass roof and the raised roofs, the canopies over the doors, and equipment on the roof. We didn't find who designed each of these. The glass hall behind, part of the station that opened in 2003, is a separate building on the map and isn't in the model.",
+  "panorama_table": "Wikimedia Commons, Freedom of panorama table, New Zealand, Buildings: yes (read 31 December 2026). Not needed, because the design is out of copyright.",
+  "heritage_law": "On the New Zealand Heritage List as No. 101, Category 1. A listing covers work on the building, not models of it.",
+  "trademarks": "Not searched yet. The New Zealand register asks for a captcha, and we don't get round those. The project's owner makes the search by hand (row T24 of issue #361).",
+  "other": "The entrance of a railway station. The model shows only what can be seen from the street, and the shapes of the roofs. It has no station names, shop names, logos or flags.",
+  "owner_terms": "Auckland City Council bought the building in 1995 (Wikipedia, read for facts only). The station is run by Auckland Transport. We found no terms about pictures or models of the outside.",
+  "archived": "Copies of the photographs' licence details, read on 31 December 2026, are kept by the docs agent outside the repository."
+ },
+ "decision": {
+  "outcome": "use with conditions",
+  "design": "expired",
+  "opt_in": true,
+  "remove_on_request": true,
+  "release_alone": "after letters",
+  "conditions": [
+   "A letter goes to the building's owner before the model is released on its own, for example on Zenodo.",
+   "The building's name and shape are not used in the project's branding, product names, logos or thumbnails, and nothing suggests that its owner endorses the project."
+  ],
+  "filled_by": "docs agent, 1 January 2027",
+  "approved_by": null,
+  "second_check": null,
+  "open_points": [
+   "Second check: pending (styles agent).",
+   "The project's owner has not seen this model yet.",
+   "The search of New Zealand's trade mark register, which the project's owner makes (row T24 of issue #361)."
+  ]
+ },
+ "checked": "2026-12-31"
+}
