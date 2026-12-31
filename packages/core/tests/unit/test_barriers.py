@@ -240,6 +240,19 @@ needs_node = pytest.mark.skipif(validator_main() is None, reason="run `pixi run 
 
 
 @needs_node
+def test_no_photo_gives_no_evidence() -> None:
+    """A site without imagery: the job carries no photo, and no file is opened."""
+    line = shapely.LineString([(0, 0), (40, 0)])
+    job = {
+        "lines": [("a", shapely.to_wkb(line, hex=True))],
+        "dem": "no-such-dem.tif",
+        "dsm": "no-such-dsm.tif",
+        "ortho": None,
+        "evidence": {},
+    }
+    assert barrier_evidence(job) == {"lines": {}}
+
+
 def test_barriers_tile_validates(tmp_path: Path) -> None:
     """One GLB with a primitive per material kind (fence, wall, hedge, rail), textured
     where the style has a texture, the hedge's leaf cards cut out (ADR 0102), and one
@@ -452,14 +465,22 @@ def test_gate_gap_enters_the_fingerprint_only_with_the_key(
     class _Style:
         def __init__(self, doc: dict) -> None:
             self.doc = doc
+            self.config = {
+                "transport": {"bridges": {"station_m": 2.0}, "skip_subtypes": ["water"]},
+                "buildings": {},
+            }
 
         def section(self, name: str) -> dict:
             return self.doc[name]
 
     monkeypatch.setattr(bs, "style_of", lambda ctx: ctx)
     st = bs.BarriersStage()
-    assert st.extra_fingerprint(_Style(doc)) is None  # type: ignore[arg-type]
+    plain = st.extra_fingerprint(_Style(doc))  # type: ignore[arg-type]
+    # always: the settings of the decks that mapped barriers may stand on
+    assert plain == {
+        "bridges": {"profile": {"station_m": 2.0}, "skip_subtypes": ["water"], "roofs": {}}
+    }
     assert st.extra_fingerprint(_Style({})) is None  # type: ignore[arg-type]
     on = {**doc, "barrier": {**doc["barrier"], "gate_gap_m": 3.8}}
     fp = st.extra_fingerprint(_Style(on))  # type: ignore[arg-type]
-    assert fp == {"gate_gap": rules.GATE_GAP_VERSION}
+    assert fp == {**plain, "gate_gap": rules.GATE_GAP_VERSION}

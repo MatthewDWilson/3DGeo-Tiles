@@ -2,6 +2,55 @@
 
 The `trees` library's own versions (see `README.md`). Package versions are in the repository's `CHANGELOG.md`.
 
+## [1.49.0]
+### Added
+- **Ten plants of gardens and streets, generated models** (`shrub_models.py`, `town_models.py`; asked for by the owner on hub #65, 30 December 2026):
+
+| Model | Plant | Height | Triangles | Low version |
+|---|---|---:|---:|---:|
+| croton | *Codiaeum variegatum* | 1.4 m | 482 | 188 |
+| ixora | *Ixora coccinea* | 1.2 m | 772 | 284 |
+| rosemary | *Salvia rosmarinus* | 1.0 m | 882 | 288 |
+| lantana | *Lantana camara* | 1.0 m | 842 | 272 |
+| azalea | *Rhododendron indicum* | 1.0 m | 978 | 298 |
+| camellia | *Camellia japonica* | 2.4 m | 1066 | 298 |
+| bird_of_paradise | *Strelitzia reginae* | 1.11 m | 210 | - |
+| sago_cycad | *Cycas revoluta* | 1.19 m | 456 | - |
+| snake_plant | *Dracaena trifasciata* | 0.8 m | 220 | - |
+| agapanthus | *Agapanthus praecox* | 0.38 m (flowers to 0.9 m) | 240 | - |
+
+- Drawn in code, within the sizes given by the sources each catalogue entry names, all CC BY 4.0, CC0 or in the public domain. Where none gave a figure (the number of leaves, some leaf widths, a garden camellia's height, all colours) it is a judgement.
+- Seven of them flower, as a seasonal part. The small or rare flowers of the croton, the sago cycad and the snake plant are not drawn.
+- A record of one of these plants in an inventory is drawn as its model, except camellias and azaleas, which keep the tree model of their genus, and *Strelitzia nicolai*, which is a tree.
+
+## [1.48.0]
+### Added
+- **Nine plants of the forest floor, generated models of kind `grass`** (`floor_models.py`; ADR 0151 section 5; asked for by the owner on hub #65, 30 December 2026):
+
+| Model | Plant | Height | Triangles |
+|---|---|---:|---:|
+| woodland_sedge | *Carex* | 0.3 m | 108 |
+| bilberry | *Vaccinium myrtillus* | 0.36 m | 96 |
+| cottongrass | *Eriophorum* | 0.42 m | 116 |
+| sword_fern | *Polystichum* | 0.65 m | 120 |
+| bramble | *Rubus* | 0.8 m | 120 |
+| prayer_plant | *Goeppertia*, *Calathea* | 0.85 m | 112 |
+| vegetable_fern | *Diplazium* | 0.92 m | 98 |
+| understorey_palm | *Geonoma*, *Chamaedorea* | 1.0 m | 112 |
+| wild_coffee | *Psychotria*, *Palicourea* | 1.2 m | 88 |
+
+- Drawn in code, within the sizes given by the sources each catalogue entry names, all CC BY 4.0, CC0 or in the public domain. Where none gave a figure it is a judgement, listed in `floor_models.py`.
+- Left out: flowers, fruit, autumn colour, and the bare winter stems of bilberry and bramble.
+- Forest rows of the biome mixes 1, 2, 4, 5, 6 and 12, and the tundra (11) and boreal wetland (6) rows, name them. In Africa and Asia the prayer plant stands in for the other big-leaved herbs of its family (Marantaceae). New Zealand's rows are unchanged. The shares are estimates.
+- **The names of every plant** in `catalogue.json` (asked for by the owner on hub #65, 30 December 2026): the scientific name, common names by language with their sources, and links to Wikipedia and Wikidata. All 453 models have a scientific name, except seven that say why not: the snag, the stump, the four canopy fillers and the generic many-stemmed tree. 48 models of New Zealand plants have te reo Māori names. Tree names: m12.
+- A released model's `LICENCE.txt` and its record in `library-lock.json` carry the names.
+- `check_names` stops a plant from being added without them.
+### Changed
+- **crown_fern**: fronds 17 cm wide instead of 19, as Flora of New Zealand gives at most 17.5 cm.
+- **Four desert plants, after a check against open sources:** hedgehog_cactus 0.3 m tall (was 0.39), candelabra_euphorbia's crown 15% wider, ruschia 0.6 m (was 0.5), desert_bunchgrass 0.3 m with heads to 0.55 m (was 0.35 and 0.65).
+- **yucca_soaptree, sotol**: more and narrower leaves on each card (about 9 mm and 17 mm wide). The yucca's heads disappeared at about 150 m, because so little of each card was leaf.
+- **References** of the 13 desert plants and bracken: open sources instead of Wikipedia and pages without an open licence, each with its licence in `reference_licences.json` (ADR 0158).
+
 ## [1.47.1]
 ### Fixed
 - **Bracken's fronds floated.** The bare stalk was a line about 7 texels wide in the frond's texture, and it fell below the alpha cut-off a few metres away (seen at Kaiapoi, #401). Each stalk is now a thin solid tube. The bare part is about 0.4 m on the longest frond (it was 0.54 m), and fronds vary more in length, so some are low. 98 triangles (it was 72); height and radius are unchanged.

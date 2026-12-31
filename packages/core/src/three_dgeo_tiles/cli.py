@@ -298,6 +298,16 @@ def build(
             ),
         ),
     ] = None,
+    vehicles: Annotated[
+        bool,
+        typer.Option(
+            "--vehicles",
+            help=(
+                "Add parked cars to a style with street furniture (for example "
+                "--style detailed, which leaves vehicles out as transitory; ADR 0155)."
+            ),
+        ),
+    ] = False,
     output: Annotated[
         Path, typer.Option("--output", help="Publish root: <output>/<aoi_id>/<fp16>/.")
     ] = Path("build"),
@@ -404,6 +414,7 @@ def build(
         style_path=style,
         aoi_id=_slug(aoi_id) if aoi_id else (prof.aoi_id if prof is not None else None),
         overrides=prof.pipeline if prof is not None else None,
+        vehicles=vehicles,
     )
     if aoi_id and ctx.lock.aoi_id != aoi_id:
         raise typer.BadParameter(

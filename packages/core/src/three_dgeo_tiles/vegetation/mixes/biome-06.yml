@@ -8,6 +8,7 @@ status: reviewed
 rows:
   - land: forest
     trees: &r1 {Picea: 0.45, Pinus: 0.20, Larix: 0.10, Abies: 0.05, Betula: 0.15, Populus: 0.05}
+    low: {bilberry: 0.60, woodland_sedge: 0.30, crown_fern: 0.10}
     evidence: estimate
   - land: [scrub, grassland]
     trees: *r1
@@ -15,5 +16,5 @@ rows:
     evidence: estimate
   - land: wetland
     trees: *r1
-    low: {wiwi: 0.50, raupo: 0.25, kuawa: 0.25}
+    low: {cottongrass: 0.40, woodland_sedge: 0.25, wiwi: 0.25, raupo: 0.10}
     evidence: estimate

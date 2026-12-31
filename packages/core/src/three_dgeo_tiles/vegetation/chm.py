@@ -114,6 +114,8 @@ class Tree:
     height: float  # raw CHM maximum inside the crown (m above ground)
     crown_area: float  # m²
     crown_radius: float  # m, of the circle with the crown's area
+    #: placed on the crown-fill lattice (ADR 0100), not at a CHM peak
+    filled: bool = False
 
 
 @dataclass(frozen=True)
@@ -284,6 +286,8 @@ def fill_crowns(
     radius_per_m: float,
     spacing_m: float = 8.0,
     min_height_m: float = MIN_TREE_HEIGHT_M,
+    radius_spread: float = 0.0,
+    observed: BaseGeometry | None = None,
 ) -> list[Tree]:
     """Individual crowns for closed forest from a smooth canopy raster (ADR 0100).
 
@@ -293,11 +297,17 @@ def fill_crowns(
     in world coordinates, so neighbouring cells place the same trees along their seam.
     A point becomes a tree where it falls in such a crown with the smoothed CHM at least
     ``min_height_m`` and no kept tree within 1.5 m. The tree's height is the raw CHM
-    maximum within its allometric radius, and its crown is that radius."""
+    maximum within its allometric radius, and its crown is that radius, times a factor in
+    ``[1 - radius_spread, 1 + radius_spread]`` drawn by a hash of the lattice point (ADR
+    0100 amendment, 1 January 2027), so filled crowns are not all of one shape. A crown
+    whose top lies in ``observed`` (where survey LiDAR resolves single crowns, ADR 0145)
+    is never refilled."""
     big = {
         int(labels[t.row, t.col])
         for t in trees
-        if labels[t.row, t.col] and t.crown_area > 1.5 * np.pi * (radius_per_m * t.height) ** 2
+        if labels[t.row, t.col]
+        and t.crown_area > 1.5 * np.pi * (radius_per_m * t.height) ** 2
+        and (observed is None or not shapely.contains_xy(observed, t.x, t.y))
     }
     if not big:
         return trees
@@ -306,13 +316,14 @@ def fill_crowns(
     x0, y1 = raw.x0, raw.y1
     i0, i1 = int(np.floor(x0 / spacing_m)) - 1, int(np.ceil((x0 + cols * res) / spacing_m)) + 1
     j0, j1 = int(np.floor((y1 - rows * res) / spacing_m)) - 1, int(np.ceil(y1 / spacing_m)) + 1
-    x, y, _ = lattice(i0, i1, j0, j1, spacing_m)
+    x, y, key = lattice(i0, i1, j0, j1, spacing_m)
+    factor = 1.0 + radius_spread * (2.0 * _unit(key, np.zeros_like(key), 3) - 1.0)
     c = np.floor((x - x0) / res).astype(np.int64)
     r = np.floor((y1 - y) / res).astype(np.int64)
     ok = (r >= 0) & (r < rows) & (c >= 0) & (c < cols)
-    r, c = r[ok], c[ok]
+    r, c, factor = r[ok], c[ok], factor[ok]
     sel = np.isin(labels[r, c], list(big)) & (smoothed.z[r, c] >= min_height_m)
-    r, c = r[sel], c[sel]
+    r, c, factor = r[sel], c[sel], factor[sel]
     order = np.lexsort((c, r))
     out = list(keep)
     taken = np.array([[t.x, t.y] for t in keep]) if keep else np.zeros((0, 2))
@@ -324,6 +335,6 @@ def fill_crowns(
         h0 = float(smoothed.z[rk, ck])
         n = int(np.ceil(radius_per_m * h0 / res))
         h = float(raw.z[max(0, rk - n) : rk + n + 1, max(0, ck - n) : ck + n + 1].max())
-        rad = radius_per_m * h
-        out.append(Tree(rk, ck, float(xk), float(yk), h, float(np.pi * rad**2), rad))
+        rad = radius_per_m * h * float(factor[k])
+        out.append(Tree(rk, ck, float(xk), float(yk), h, float(np.pi * rad**2), rad, True))
     return out

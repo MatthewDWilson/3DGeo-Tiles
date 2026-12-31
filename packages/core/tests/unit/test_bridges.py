@@ -12,12 +12,19 @@ import shapely
 from three_dgeo_tiles.features.overture import linear_ranges
 from three_dgeo_tiles.surfaces import triangulate
 from three_dgeo_tiles.transport.bridges import (
+    BESIDE,
     DECK,
+    FILLED,
     GROUND,
+    MEASURED,
+    ROOFED,
     TUNNEL,
+    DeckHeights,
+    DeckLine,
     deck_profile,
     extend_decks,
     low_zone,
+    open_roofs_on_decks,
     profile_sampler,
     range_kind,
     skirt,
@@ -266,3 +273,96 @@ def test_rail_tunnel_flags_come_from_rail_flags() -> None:
     assert all("is_tunnel" in r["flags"] for r in ranges)
     parts = split_parts({**row, "geometry": rec["geometry"]})
     assert {p.kind for p in parts} == {TUNNEL}
+
+
+ROAD = DeckLine(shapely.LineString([(0, 0), (100, 0)]), 8.0, 1)
+PATH = DeckLine(shapely.LineString([(0, 5), (100, 5)]), 2.0, 1)
+
+
+def _heights(decks: list[DeckLine], roofs: list[shapely.Geometry]) -> DeckHeights:
+    """A deck rising from 30 m to 34 m over ground at 0 m, with roofs 3 m above it."""
+
+    def deck(x: np.ndarray) -> np.ndarray:
+        return 30.0 + 0.04 * np.asarray(x)
+
+    def dsm(x: np.ndarray, y: np.ndarray) -> np.ndarray:
+        z = deck(x)
+        for r in roofs:
+            z = np.where(shapely.contains_xy(r, x, y), deck(x) + 3.0, z)
+        return z
+
+    def dem(x: np.ndarray, y: np.ndarray) -> np.ndarray:
+        return np.zeros(len(np.asarray(x)))
+
+    return DeckHeights(decks, roofs, dsm, dem, BCFG, 2.0)
+
+
+def test_a_roofed_footpath_takes_the_height_of_the_road_beside_it() -> None:
+    """Grafton Bridge: the whole footpath is under a shelter, so the DSM is its roof."""
+    h = _heights([ROAD, PATH], [shapely.box(-1, 4, 101, 6)])
+    plain = deck_profile(PATH.line, PATH.width_m, h.dsm, h.dem, BCFG)
+    assert np.allclose(plain.z, 33.0 + 0.04 * plain.stations, atol=0.1)  # the fault
+    prof, how = h.profile(PATH)
+    assert how == BESIDE
+    # the smoothing moves the ends of a sloping deck by up to 0.12 m
+    assert np.allclose(prof.z, 30.0 + 0.04 * prof.stations, atol=0.15)
+    assert np.allclose(prof.z[4:-4], 30.0 + 0.04 * prof.stations[4:-4], atol=1e-6)
+
+
+def test_a_roof_over_part_of_a_lone_deck_is_filled_in() -> None:
+    h = _heights([PATH], [shapely.box(30, 4, 60, 6)])
+    prof, how = h.profile(PATH)
+    assert how == FILLED
+    assert np.allclose(prof.z, 30.0 + 0.04 * prof.stations, atol=0.1)
+
+
+def test_a_roof_without_surface_values_and_no_deck_beside_it_is_bridged() -> None:
+    """The DSM itself has no value under the roof: the gap is interpolated."""
+    roof = shapely.box(30, 4, 60, 6)
+    h = _heights([PATH], [roof])
+    with_roof = h.dsm
+    h.dsm = lambda x, y: np.where(shapely.contains_xy(roof, x, y), np.nan, with_roof(x, y))
+    prof, how = h.profile(PATH)
+    assert how == FILLED
+    assert np.isfinite(prof.z).all()
+    under = (prof.stations > 30) & (prof.stations < 60)
+    assert under.sum() > 10
+    assert np.allclose(prof.z[under], 30.0 + 0.04 * prof.stations[under], atol=0.1)
+
+
+def test_a_roofed_deck_with_nothing_to_go_by_stays_as_measured() -> None:
+    roof = shapely.box(-1, 4, 101, 6)
+    level_2 = DeckLine(ROAD.line, ROAD.width_m, 2)  # another bridge, not this one
+    far = DeckLine(shapely.LineString([(0, 30), (100, 30)]), 8.0, 1)
+    short = DeckLine(shapely.LineString([(0, 0), (20, 0)]), 8.0, 1)  # not along it
+    crossing = DeckLine(shapely.LineString([(50, -50), (50, 50)]), 8.0, 1)
+    for others in ([], [level_2], [far], [short], [crossing]):
+        h = _heights([*others, PATH], [roof])
+        prof, how = h.profile(PATH)
+        assert how == ROOFED
+        assert np.array_equal(prof.z, deck_profile(PATH.line, 2.0, h.dsm, h.dem, BCFG).z)
+
+
+def test_a_deck_without_a_roof_is_exactly_the_plain_profile() -> None:
+    roof = shapely.box(-1, 4, 101, 6)
+    for h in (_heights([ROAD, PATH], [roof]), _heights([ROAD, PATH], [])):
+        prof, how = h.profile(ROAD)  # the shelter beside the road does not touch it
+        assert how == MEASURED
+        assert np.array_equal(prof.z, deck_profile(ROAD.line, 8.0, h.dsm, h.dem, BCFG).z)
+
+
+def test_open_roofs_on_decks_goes_by_class_level_and_share() -> None:
+    on, half = shapely.box(20, 4, 60, 6), shapely.box(20, 4, 60, 14)
+    found = open_roofs_on_decks(
+        [
+            ("a", "roof", 1, on),
+            ("b", None, 1, on),  # a building may have walls
+            ("c", "shelter", 0, on),  # on the ground, under the bridge
+            ("d", "carport", 2, half),
+        ],
+        [ROAD, PATH],
+        0.8,
+        2.0,
+    )
+    assert found == {"a": [0, 1]}
+    assert open_roofs_on_decks([("a", "roof", 1, on)], [], 0.8, 2.0) == {}
