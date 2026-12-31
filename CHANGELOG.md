@@ -2,6 +2,12 @@
 
 All notable changes to 3DGeo-Tiles are recorded here. The format loosely follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions follow [Semantic Versioning](https://semver.org); see `VERSIONING.md` for the project's policy and why it starts at 0.1.0.
 
+## [0.297.2] — 2026-12-31
+
+### Added
+- OpenStreetMap tags by worldwide use: sports pitches, building parts, and golf courses, marinas and bus stations join the list of what to add. Pitches, golf courses and marinas now count as partly drawn, because they are only a ground colour.
+- The coverage table says that `start_date` is used and that `man_made` is fetched for new locks (0.290.3).
+
 ## [0.297.1] — 2026-12-31
 
 ### Added
