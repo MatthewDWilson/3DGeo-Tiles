@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
-"""Trees scored against a city's register (v1.0 plan, V5d), on made-up trees."""
+"""Trees scored against a city's register (v1.0 plan, V5(d)), on made-up trees."""
 
 from __future__ import annotations
 

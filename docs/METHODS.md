@@ -2999,7 +2999,7 @@ Results from version 0.260.2, both sites built without their official buildings 
   - Blocks more than 3 m too low stay at 6 and 2.
 - **Code:** `scripts/evaluate/score_buildings.py`; tests in `packages/core/tests/unit/test_score_buildings.py`.
 
-#### Trees against a city's tree register (V5d of the v1.0 plan)
+#### Trees against a city's tree register (V5(d) of the v1.0 plan)
 
 `scripts/evaluate/score_trees.py <product> --register <points> --aoi <outline> [--height COL] [--crown COL] [--reach 3]` compares the drawn trees with a tree register that the build did not use.
 

@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
-"""Score a product's trees against a city's tree register that the build did not use (V5d).
+"""Score a product's trees against a city's tree register, which the build did not use (V5(d)).
 
     score_trees.py <product> --register trees.gpkg [--height COL] [--crown COL]
         [--only COL=VALUE,VALUE ...] [--json OUT] [--per-tree CSV]
