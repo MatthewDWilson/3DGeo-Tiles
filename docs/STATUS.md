@@ -19,7 +19,7 @@ The [v1.0 plan](V1-PLAN.md) describes each item. This table only says how far it
 | V3s Species from land cover | `m12` | ADR 0151 is approved (#331). Its first part, the land cover stage, is in review (#334) |
 | V3f Tree models fetched from 3DGeo-Flora | `3dgeo-tiles` | Designed (ADR 0149). The version of each building's style pack is recorded since 0.259.0 |
 | V4 New sites | `3dgeo-tiles` | Waits for V3, V3s, V5a and the bug fixes |
-| V5 Validation | `review` | Google Open Buildings heights are done. Zurich and Luxembourg buildings are scored (#332; table in [METHODS.md](METHODS.md), section 12). The terrain scoring script reproduces ADR 0097, corrects its Mamirauá figures, and scores GEDTM30 at both Amazon sites (#346). Seven more LiDAR sites and the forest sites are scored; the owner decided against a rule that mixes two models under trees ([ADR 0097](decisions/0097-br-region-and-no-lidar-sites.md), last section). Next: building the forest sites, and the input-removal experiment at Zurich, after V3 |
+| V5 Validation | `review` | Google Open Buildings heights are done. Zurich and Luxembourg buildings are scored (#332; table in [METHODS.md](METHODS.md), section 12). The terrain scoring script reproduces ADR 0097, corrects its Mamirauá figures, and scores GEDTM30 at both Amazon sites (#346). Seven more LiDAR sites and the forest sites are scored; the owner decided against a rule that mixes two models under trees ([ADR 0097](decisions/0097-br-region-and-no-lidar-sites.md), last section). The input-removal experiment at Zurich is done (#435). Trees are scored against Christchurch's tree register (#442). Next: building the forest sites, after V3, and one results table for all sites |
 | V5a Output fields | `3dgeo-tiles` | ADR 0150 is approved. Each part comes as its own small PR |
 | V5b Provenance graph and its viewer | `3dgeo-tiles` | Waits for V5a. Its ADR comes first |
 | V6 Contract freeze | `3dgeo-tiles` | Waits for V1 to V5b |
@@ -86,6 +86,8 @@ Each agent keeps its own section: what it is doing, what is parked, and what com
 - **Library fetch (V3f b, PR #373):** `pixi run fetch-library` downloads and checks the library release pinned in `flora.lock.json` (3DGeo-Flora v1.45.0; 624 files, 46 s here). A Kaiapoi sample with the season slider, built from it and from named folders, has identical tiles, models and textures.
 - **Done:** two forest-floor ferns and the forest plant lists (#382, 0.278.0, tree library 1.46.0), approved by the owner on hub #65, 30 December.
 - **Done:** products hold only the plant models they use (V3f d, #389, 0.281.0). The Kaiapoi seasons sample went from 409.1 MB to 12.5 MB, with byte-identical tiles.
+- **Done:** desert plants (#396, 0.288.0), their distant shapes (#408, 0.289.0) and nine more plants of the forest floor (#413, 0.290.0, tree library 1.48.0), approved by the owner on hub #65, 30 December.
+- **Done:** the scientific, English and te reo Māori names of every plant in the library's catalogue (0.290.1; asked for by the owner on hub #65, 30 December). Names in other local languages follow.
 - **Next:** checking the low plants in the pictures of each full-detail site. Shrubs join the scrub lists after #310.
 
 ### Documentation (`docs`)

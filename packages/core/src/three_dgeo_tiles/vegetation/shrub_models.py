@@ -275,7 +275,7 @@ SHRUBS: dict[str, ShrubForm] = {
     ),
     # spiny Karoo shrublets (Ruschia spinosa): a stiff grey-green cushion, purple flowers
     "ruschia": ShrubForm(
-        0.5, 0.7, (0.84, 1.0, 1.0, 0.92, 0.74, 0.40), 0.02, 6, 0.007,
+        0.6, 0.8, (0.84, 1.0, 1.0, 0.92, 0.74, 0.40), 0.02, 6, 0.007,
         cards=170, card_m=(0.15, 0.15), card_el=(6.0, 66.0), rough=0.10,
         flowers=44, flower_m=(0.055, 0.055), flower_from=0.25, head="cap",
         back_from=0.2, core_rough=0.18, core=0.64, flower_in=0.04,

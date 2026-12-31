@@ -74,10 +74,12 @@ class FernForm:
     stalk: float = 0.0
     #: The shortest frond's length as a share of ``frond_m``.
     smallest: float = 0.78
+    #: The stalk's radius at its foot (m), when it is a tube.
+    stalk_r: float = 0.006
 
 
 FORMS: dict[str, FernForm] = {
-    "crown_fern": FernForm(0.6, 9, (0.19, 0.95), 0.03, (8, 26), (66, 110), 3, (8, 20), 940),
+    "crown_fern": FernForm(0.6, 9, (0.17, 0.95), 0.03, (8, 26), (66, 110), 3, (8, 20), 940),
     "bracken": FernForm(
         1.1, 7, (0.8, 1.42), 0.42, (0, 7), (58, 92), 3, (18, 32), 941, stalk=0.29, smallest=0.55
     ),
@@ -91,9 +93,7 @@ HALO = 2
 #: How far a frond's normals lean towards up.
 UP_LEAN = 0.75
 
-#: Bracken's stalk: its radius (m), and the share of the card, at its foot, that is plain
-#: stalk colour for the tube.
-STALK_R = 0.006
+#: The share of a card, at its foot, that is plain stalk colour for a stalk drawn as a tube.
 STALK_PATCH = 0.0625
 
 
@@ -121,12 +121,12 @@ def _frond(b: Builder, mat: str, path: F, width: float, level: F, roll: float,
         b.add(mat, p - f * (0.0 if way > 0 else BACK_OFFSET), lit, np.array(uv), order)
 
 
-def _stalk(b: Builder, mat: str, foot: F, top: F) -> None:
+def _stalk(b: Builder, mat: str, foot: F, top: F, radius: float) -> None:
     """A three-sided tube, lit like the fronds, in the card's plain stalk colour."""
     pos, nrm = [], []
     for k in range(3):
         d = _horizontal(math.tau * k / 3)
-        for end, r in ((foot, STALK_R), (top, STALK_R * 0.7)):
+        for end, r in ((foot, radius), (top, radius * 0.7)):
             pos.append(end + d * r)
             nrm.append(_unit(d * (1.0 - UP_LEAN) + UP * UP_LEAN))
     tris = []
@@ -142,9 +142,15 @@ def _stalk(b: Builder, mat: str, foot: F, top: F) -> None:
 
 def fern(name: str) -> Model:
     """The model ``name`` of :data:`FORMS`."""
-    f = FORMS[name]
-    rng = np.random.default_rng([f.seed, 31])
     b = Builder()
+    add_fronds(b, f"leaves_{name}", FORMS[name])
+    return b.model(name, "generated (fern_models)")
+
+
+def add_fronds(b: Builder, mat: str, f: FernForm) -> None:
+    """The fronds of one form in the material ``mat``: also used for the other
+    plants of the forest floor (``floor_models``)."""
+    rng = np.random.default_rng([f.seed, 31])
     width, length = f.frond_m
     az0 = rng.uniform(0.0, math.tau)
     if f.stalk:
@@ -166,11 +172,10 @@ def fern(name: str) -> Model:
         roll = math.radians(rng.uniform(*f.roll_deg)) * (1 if k % 2 else -1)
         if f.stalk:
             stalks.append((path[0], path[1]))
-        _frond(b, f"leaves_{name}", np.array(path[1:] if f.stalk else path), width * size,
+        _frond(b, mat, np.array(path[1:] if f.stalk else path), width * size,
                _horizontal(az + math.pi / 2), roll, on_stalk=f.stalk > 0)  # fmt: skip
     for foot, top in stalks:
-        _stalk(b, f"leaves_{name}", foot, top)
-    return b.model(name, "generated (fern_models)")
+        _stalk(b, mat, foot, top, f.stalk_r)
 
 
 # -- the fronds ----------------------------------------------------------------------------
