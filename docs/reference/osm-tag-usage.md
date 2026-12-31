@@ -9,47 +9,49 @@ This page is generated from [`osm-coverage.json`](osm-coverage.json) and [`osm-u
 
 ## What to add next
 
-In the order we suggest. It is a judgement: how often the tag is used, how much it changes the picture, and how much work it needs. A common tag can matter little: a manhole is hard to see, and a pylon is not.
+In the order we suggest. It is a judgement: how often the tag is used, how much it changes the picture, and how much work it needs. A common tag can matter little: a manhole is hard to see, and a pylon is not. Most of it is planned for version 1.0.
 
 |  | What | Tags and their use | What we have | What it needs |
 | --- | --- | --- | --- | --- |
 | 1 | Objects that have a model but that the coming `detailed` preset (ADR 0155) leaves out | `barrier=gate` 6,928,792, `emergency=fire_hydrant` 2,598,635, `highway=traffic_signals` 2,047,130, `power=minor_line` 1,719,174 | Received, and the models exist. | A size and speed test, then settings in the preset. |
-| 2 | Power pylons, with their wires | `power=tower` 18,780,839, `power=portal` 332,732, `power=line` 1,207,534 | Received. We already hang wires between poles, at one height. | A few pylon models, a second height for the wires and a longer sag. They show for kilometres in open country. |
-| 3 | Airfields: runways, taxiways and aprons | `aeroway=runway` 67,020, `aeroway=taxiway` 296,882, `aeroway=apron` 49,174 | Received. Today they look like the ground around them. | Paving, from the mapped areas and from lines with a width. |
-| 4 | Tanks, silos, water towers, masts and towers | `man_made=storage_tank` 908,963, `man_made=silo` 378,873, `man_made=water_tower` 171,115, `man_made=mast` 541,397, `man_made=tower` 467,181 | Received. | Simple round or lattice shapes, sized from the outline and the height. Those also mapped as buildings must not be drawn twice. |
-| 5 | Piers, breakwaters and quays | `man_made=pier` 763,597, `man_made=breakwater` 66,674, `man_made=quay` 8,944 | Received. | A deck over the water, like our bridge decks. Coasts, lakes and rivers gain most. |
-| 6 | Station platforms | `railway=platform` 197,821, `highway=platform` 192,508 | Received. | A raised slab from the mapped area or line. Zurich has over 100. |
-| 7 | Wind turbines | `generator:method=wind_turbine` 468,441 | Received, as power generators. | One model, sized from the mapped height. Few sites have any, but they stand out there. |
-| 8 | Mapped trees, where there is no LiDAR | `natural=tree` 35,590,765, `natural=tree_row` 2,180,863 | Received. With LiDAR, we already use a named tree's species. | A rule for adding a mapped tree where the canopy height model shows none. The largest gain is in cities that map every street tree, such as Paris. |
-| 9 | Statues, sculptures and fountains | `tourism=artwork` 379,263, `amenity=fountain` 205,507 | Received. | A few plain models: a figure on a plinth, and a basin. Not the real artwork's shape, which may be in copyright. |
-| 10 | Road markings from tags: cycle lanes and turn arrows | `turn:lanes` 1,226,240, `cycleway:both` 2,707,173, `cycleway` 1,334,853 | Not received. Our own OpenStreetMap request can fetch them. | More tags in that request, then new markings. |
-| 11 | Roof shape and colour, where there is no LiDAR | `roof:shape` 10,020,356, `roof:colour` 2,819,162, `building:colour` 1,540,935 | Received. The roof shape is stored but not used. | Simple roof forms. The gain depends on the city: 22% of buildings in a Berlin sample have a roof shape, but 1.5% around Emmendingen. |
-| 12 | Doors where entrances are mapped | `entrance=yes` 3,098,127, `entrance=main` 1,048,170 | Not received. Doors are placed by rule. | Our own OpenStreetMap request, then a rule that puts the door at the mapped point. |
-| 13 | Speed humps, traffic islands and picnic tables | `traffic_calming=bump` 495,585, `traffic_calming=hump` 434,865, `traffic_calming=island` 114,918, `leisure=picnic_table` 516,402 | Not received. | Our own OpenStreetMap request, then small models. Humps can reuse our raised crossing table. |
+| 2 | Sports pitches with their real surface, and court lines | `leisure=pitch` 2,919,308 | Received, with the sport and often the surface. Every pitch is drawn as grass, even a paved tennis court. | Ground colours by surface first, then lines for the common sports. |
+| 3 | Power pylons, with their wires | `power=tower` 18,780,839, `power=portal` 332,732, `power=line` 1,207,534 | Received. We already hang wires between poles, at one height. | A few pylon models, a second height for the wires and a longer sag. They show for kilometres in open country. |
+| 4 | Airfields: runways, taxiways and aprons | `aeroway=runway` 67,020, `aeroway=taxiway` 296,882, `aeroway=apron` 49,174 | Received. Today they look like the ground around them. | Paving, from the mapped areas and from lines with a width. |
+| 5 | Tanks, silos, water towers, masts and towers | `man_made=storage_tank` 908,963, `man_made=silo` 378,873, `man_made=water_tower` 171,115, `man_made=mast` 541,397, `man_made=tower` 467,181 | Received. | Simple round or lattice shapes, sized from the outline and the height. Those also mapped as buildings must not be drawn twice. Many are mapped as buildings too, and so already drawn: 55 of the 59 tanks in Wellington. |
+| 6 | Piers, breakwaters and quays | `man_made=pier` 763,597, `man_made=breakwater` 66,674, `man_made=quay` 8,944 | Received. | A deck over the water, like our bridge decks. Coasts, lakes and rivers gain most. |
+| 7 | Station platforms | `railway=platform` 197,821, `highway=platform` 192,508 | Received. | A raised slab from the mapped area or line. Zurich has over 100. |
+| 8 | Wind turbines | `generator:method=wind_turbine` 468,441 | Received, as power generators. | One model, sized from the mapped height. Few sites have any, but they stand out there. |
+| 9 | Mapped trees, where there is no LiDAR | `natural=tree` 35,590,765, `natural=tree_row` 2,180,863 | Received. With LiDAR, we already use a named tree's species. | A rule for adding a mapped tree where the canopy height model shows none. The largest gain is in cities that map every street tree, such as Paris. |
+| 10 | Statues, sculptures and fountains | `tourism=artwork` 379,263, `amenity=fountain` 205,507 | Received. | A few plain models: a figure on a plinth, and a basin. Not the real artwork's shape, which may be in copyright. |
+| 11 | Road markings from tags: cycle lanes and turn arrows | `turn:lanes` 1,226,240, `cycleway:both` 2,707,173, `cycleway` 1,334,853 | Not received. Our own OpenStreetMap request can fetch them. | More tags in that request, then new markings. |
+| 12 | Roof shape and colour, where there is no LiDAR | `roof:shape` 10,020,356, `roof:colour` 2,819,162, `building:colour` 1,540,935 | Received. The roof shape is stored but not used. | Simple roof forms. The gain depends on the city: 22% of buildings in a Berlin sample have a roof shape, but 1.5% around Emmendingen. |
+| 13 | Doors where entrances are mapped | `entrance=yes` 3,098,127, `entrance=main` 1,048,170 | Not received. Doors are placed by rule. | Our own OpenStreetMap request, then a rule that puts the door at the mapped point. |
+| 14 | Speed humps, traffic islands and picnic tables | `traffic_calming=bump` 495,585, `traffic_calming=hump` 434,865, `traffic_calming=island` 114,918, `leisure=picnic_table` 516,402 | Not received. | Our own OpenStreetMap request, then small models. Humps can reuse our raised crossing table. |
+| 15 | Building parts, where there is no LiDAR | `building:part=*` 5,052,847 | Received, but not read. The whole footprint becomes one shape. | Parts drawn as the geometry of their building, which keeps its ID (ADR 0154). The gain depends on the city: 98% of the parts in a Manhattan sample have a height, but few in Wellington do. |
+| 16 | Golf courses, marinas and bus stations in more detail | `golf=pin` 183,549, `leisure=marina` 32,114, `amenity=bus_station` 68,093 | A golf course and a marina are only a ground colour. Bus stations are received, but not drawn. | Raised greens, sunken bunkers and flags; pontoons in marinas; paving for bus stations. |
 
 Common, but not suggested:
 
-- **Building parts** (`building:part`): parked for a later decision (ADR 0154).
 - **Solar panels**, most of `power=generator`: small and flat.
 - **Kerbs** (`barrier=kerb`): the style can already put kerbs along every street.
 - **Manholes, railway switches, survey and pipeline markers:** too small to see.
 
 ## Tags with a physical form
 
-The 474 tags with at least 10,000 uses: 137 drawn, 16 shown from other data, 27 partly drawn, 35 optional, off by default, 104 received, not drawn, 155 not received. The last column gives the row of the table above. “Not received” means that Overture, our source, leaves the tag out, or brings it only on an object that has another main tag too.
+The 474 tags with at least 10,000 uses: 134 drawn, 16 shown from other data, 30 partly drawn, 35 optional, off by default, 104 received, not drawn, 155 not received. The last column gives the row of the table above. “Not received” means that Overture, our source, leaves the tag out, or brings it only on an object that has another main tag too.
 
 | Tag | Uses | What we do | Layer | Next |
 | --- | --- | --- | --- | --- |
 | `building=*` | 718,611,702 | Drawn | Buildings |  |
 | `highway=residential` | 70,321,849 | Drawn | Transport |  |
 | `highway=service` | 67,079,318 | Drawn | Transport |  |
-| `natural=tree` | 35,590,765 | Shown from other data | Vegetation | 8 |
+| `natural=tree` | 35,590,765 | Shown from other data | Vegetation | 9 |
 | `highway=footway` | 33,967,900 | Drawn | Transport |  |
 | `highway=track` | 30,408,394 | Drawn | Transport |  |
 | `waterway=stream` | 29,980,004 | Drawn | Water |  |
 | `natural=water` | 24,009,454 | Drawn | Water |  |
 | `power=pole` | 21,608,351 | Optional, off by default | Furniture |  |
-| `power=tower` | 18,780,839 | Received, not drawn |  | 2 |
+| `power=tower` | 18,780,839 | Received, not drawn |  | 3 |
 | `highway=unclassified` | 18,647,607 | Drawn | Transport |  |
 | `highway=path` | 16,791,764 | Drawn | Transport |  |
 | `highway=crossing` | 13,971,861 | Optional, off by default | Transport |  |
@@ -73,7 +75,7 @@ The 474 tags with at least 10,000 uses: 137 drawn, 16 shown from other data, 27 
 | `natural=wetland` | 5,413,179 | Drawn | Terrain |  |
 | `amenity=parking_space` | 5,261,126 | Drawn | Terrain |  |
 | `waterway=ditch` | 5,085,420 | Drawn | Water |  |
-| `building:part=*` | 5,052,847 | Received, not drawn |  |  |
+| `building:part=*` | 5,052,847 | Received, not drawn |  | 15 |
 | `barrier=hedge` | 4,473,442 | Drawn | Barriers |  |
 | `public_transport=platform` | 4,268,781 | Optional, off by default | Furniture |  |
 | `highway=bus_stop` | 4,260,260 | Optional, off by default | Furniture |  |
@@ -81,8 +83,8 @@ The 474 tags with at least 10,000 uses: 137 drawn, 16 shown from other data, 27 
 | `amenity=bench` | 3,509,364 | Optional, off by default | Furniture |  |
 | `barrier=kerb` | 3,310,089 | Received, not drawn |  |  |
 | `leisure=swimming_pool` | 3,136,796 | Drawn | Water |  |
-| `entrance=yes` | 3,098,127 | Not received |  | 12 |
-| `leisure=pitch` | 2,919,308 | Drawn | Terrain |  |
+| `entrance=yes` | 3,098,127 | Not received |  | 13 |
+| `leisure=pitch` | 2,919,308 | Partly drawn | Terrain | 2 |
 | `railway=rail` | 2,860,764 | Drawn | Transport |  |
 | `emergency=fire_hydrant` | 2,598,635 | Optional, off by default | Furniture | 1 |
 | `highway=stop` | 2,591,329 | Optional, off by default | Furniture |  |
@@ -90,7 +92,7 @@ The 474 tags with at least 10,000 uses: 137 drawn, 16 shown from other data, 27 
 | `highway=living_street` | 2,371,630 | Drawn | Transport |  |
 | `highway=cycleway` | 2,296,354 | Drawn | Transport |  |
 | `highway=steps` | 2,182,293 | Partly drawn | Transport |  |
-| `natural=tree_row` | 2,180,863 | Shown from other data | Vegetation | 8 |
+| `natural=tree_row` | 2,180,863 | Shown from other data | Vegetation | 9 |
 | `waterway=river` | 2,088,676 | Drawn | Water |  |
 | `highway=traffic_signals` | 2,047,130 | Optional, off by default | Furniture | 1 |
 | `highway=trunk` | 2,033,367 | Drawn | Transport |  |
@@ -111,7 +113,7 @@ The 474 tags with at least 10,000 uses: 137 drawn, 16 shown from other data, 27 
 | `natural=coastline` | 1,300,780 | Shown from other data | Terrain |  |
 | `amenity=waste_basket` | 1,295,378 | Optional, off by default | Furniture |  |
 | `railway=switch` | 1,274,350 | Not received |  |  |
-| `power=line` | 1,207,534 | Optional, off by default | Furniture | 2 |
+| `power=line` | 1,207,534 | Optional, off by default | Furniture | 3 |
 | `indoor=*` | 1,137,658 | Not received |  |  |
 | `natural=peak` | 1,123,756 | Shown from other data | Terrain |  |
 | `natural=cliff` | 1,067,398 | Shown from other data | Terrain |  |
@@ -121,12 +123,12 @@ The 474 tags with at least 10,000 uses: 137 drawn, 16 shown from other data, 27 
 | `railway=level_crossing` | 1,008,209 | Not received |  |  |
 | `amenity=bicycle_parking` | 973,330 | Optional, off by default | Furniture |  |
 | `highway=motorway_link` | 929,929 | Drawn | Transport |  |
-| `man_made=storage_tank` | 908,963 | Received, not drawn |  | 4 |
+| `man_made=storage_tank` | 908,963 | Received, not drawn |  | 5 |
 | `power=substation` | 903,700 | Received, not drawn |  |  |
 | `highway=pedestrian` | 897,560 | Drawn | Transport |  |
 | `landuse=vineyard` | 891,581 | Drawn | Terrain |  |
 | `waterway=canal` | 822,943 | Drawn | Water |  |
-| `man_made=pier` | 763,597 | Received, not drawn |  | 5 |
+| `man_made=pier` | 763,597 | Received, not drawn |  | 6 |
 | `golf=bunker` | 761,309 | Drawn | Terrain |  |
 | `barrier=retaining_wall` | 751,509 | Drawn | Barriers |  |
 | `golf=tee` | 741,730 | Drawn | Terrain |  |
@@ -142,23 +144,23 @@ The 474 tags with at least 10,000 uses: 137 drawn, 16 shown from other data, 27 
 | `barrier=lift_gate` | 598,713 | Optional, off by default | Furniture |  |
 | `highway=trunk_link` | 597,633 | Drawn | Transport |  |
 | `man_made=manhole` | 543,802 | Received, not drawn |  |  |
-| `man_made=mast` | 541,397 | Received, not drawn |  | 4 |
+| `man_made=mast` | 541,397 | Received, not drawn |  | 5 |
 | `railway=signal` | 533,779 | Not received |  |  |
 | `amenity=toilets` | 532,855 | Received, not drawn |  |  |
 | `historic=memorial` | 529,702 | Not received |  |  |
-| `leisure=picnic_table` | 516,402 | Not received |  | 13 |
+| `leisure=picnic_table` | 516,402 | Not received |  | 14 |
 | `area:highway=*` | 504,529 | Not received |  |  |
 | `landuse=allotments` | 503,722 | Drawn | Terrain |  |
 | `highway=primary_link` | 502,738 | Drawn | Transport |  |
-| `traffic_calming=bump` | 495,585 | Not received |  | 13 |
+| `traffic_calming=bump` | 495,585 | Not received |  | 14 |
 | `landcover=*` | 488,040 | Not received |  |  |
 | `power=catenary_mast` | 476,586 | Received, not drawn |  |  |
 | `man_made=utility_pole` | 467,616 | Received, not drawn |  |  |
-| `man_made=tower` | 467,181 | Received, not drawn |  | 4 |
+| `man_made=tower` | 467,181 | Received, not drawn |  | 5 |
 | `railway=abandoned` | 445,912 | Received, not drawn | Transport |  |
 | `highway=construction` | 441,209 | Received, not drawn | Transport |  |
 | `man_made=water_well` | 440,294 | Optional, off by default | Furniture |  |
-| `traffic_calming=hump` | 434,865 | Not received |  | 13 |
+| `traffic_calming=hump` | 434,865 | Not received |  | 14 |
 | `landuse=retail` | 430,825 | Drawn | Terrain |  |
 | `amenity=post_box` | 418,126 | Optional, off by default | Furniture |  |
 | `natural=scree` | 409,986 | Drawn | Terrain |  |
@@ -166,8 +168,8 @@ The 474 tags with at least 10,000 uses: 137 drawn, 16 shown from other data, 27 
 | `man_made=pipeline` | 390,583 | Received, not drawn |  |  |
 | `highway=secondary_link` | 389,423 | Drawn | Transport |  |
 | `amenity=vending_machine` | 379,714 | Optional, off by default | Furniture |  |
-| `tourism=artwork` | 379,263 | Received, not drawn |  | 9 |
-| `man_made=silo` | 378,873 | Received, not drawn |  | 4 |
+| `tourism=artwork` | 379,263 | Received, not drawn |  | 10 |
+| `man_made=silo` | 378,873 | Received, not drawn |  | 5 |
 | `amenity=drinking_water` | 373,986 | Optional, off by default | Furniture |  |
 | `playground=*` | 373,026 | Not received |  |  |
 | `man_made=embankment` | 371,624 | Not received |  |  |
@@ -178,13 +180,13 @@ The 474 tags with at least 10,000 uses: 137 drawn, 16 shown from other data, 27 
 | `man_made=street_cabinet` | 341,023 | Optional, off by default | Furniture |  |
 | `traffic_calming=table` | 338,964 | Optional, off by default | Transport |  |
 | `golf=fairway` | 334,167 | Drawn | Terrain |  |
-| `power=portal` | 332,732 | Received, not drawn |  | 2 |
+| `power=portal` | 332,732 | Received, not drawn |  | 3 |
 | `amenity=waste_disposal` | 328,823 | Optional, off by default | Furniture |  |
 | `natural=shrub` | 322,350 | Received, not drawn |  |  |
 | `amenity=hunting_stand` | 315,141 | Not received |  |  |
 | `embankment=yes` | 303,889 | Not received |  |  |
 | `entrance=home` | 299,499 | Not received |  |  |
-| `aeroway=taxiway` | 296,882 | Received, not drawn |  | 3 |
+| `aeroway=taxiway` | 296,882 | Received, not drawn |  | 4 |
 | `amenity=parking_entrance` | 291,541 | Received, not drawn |  |  |
 | `natural=spring` | 288,423 | Partly drawn | Water |  |
 | `railway=buffer_stop` | 284,376 | Not received |  |  |
@@ -220,21 +222,21 @@ The 474 tags with at least 10,000 uses: 137 drawn, 16 shown from other data, 27 
 | `man_made=flagpole` | 216,374 | Not received |  |  |
 | `amenity=doctors` | 213,064 | Drawn | Terrain |  |
 | `public_transport=station` | 205,622 | Received, not drawn |  |  |
-| `amenity=fountain` | 205,507 | Received, not drawn |  | 9 |
+| `amenity=fountain` | 205,507 | Received, not drawn |  | 10 |
 | `traffic_sign=maxspeed` | 200,871 | Not received |  |  |
-| `railway=platform` | 197,821 | Received, not drawn |  | 6 |
+| `railway=platform` | 197,821 | Received, not drawn |  | 7 |
 | `railway=disused` | 197,351 | Drawn | Transport |  |
 | `landuse=recreation_ground` | 195,809 | Drawn | Terrain |  |
 | `power=cable` | 193,736 | Received, not drawn |  |  |
-| `highway=platform` | 192,508 | Received, not drawn |  | 6 |
+| `highway=platform` | 192,508 | Received, not drawn |  | 7 |
 | `historic=ruins` | 192,265 | Not received |  |  |
 | `footway=traffic_island` | 185,175 | Drawn | Transport |  |
 | `landuse=reservoir` | 183,726 | Drawn | Water |  |
 | `emergency=defibrillator` | 183,581 | Not received |  |  |
-| `golf=pin` | 183,549 | Not received |  |  |
+| `golf=pin` | 183,549 | Not received |  | 16 |
 | `historic=wayside_shrine` | 177,197 | Not received |  |  |
 | `power=switch` | 176,597 | Received, not drawn |  |  |
-| `man_made=water_tower` | 171,115 | Received, not drawn |  | 4 |
+| `man_made=water_tower` | 171,115 | Received, not drawn |  | 5 |
 | `power=plant` | 171,072 | Received, not drawn |  |  |
 | `tourism=picnic_site` | 169,898 | Not received |  |  |
 | `entrance=garage` | 169,584 | Not received |  |  |
@@ -263,7 +265,7 @@ The 474 tags with at least 10,000 uses: 137 drawn, 16 shown from other data, 27 
 | `man_made=chimney` | 119,949 | Partly drawn | Buildings |  |
 | `railway=tram` | 119,481 | Partly drawn | Transport |  |
 | `natural=glacier` | 118,523 | Received, not drawn |  |  |
-| `traffic_calming=island` | 114,918 | Not received |  | 13 |
+| `traffic_calming=island` | 114,918 | Not received |  | 14 |
 | `military=bunker` | 110,621 | Received, not drawn |  |  |
 | `natural=shrubbery` | 108,352 | Drawn | Terrain |  |
 | `amenity=parcel_locker` | 108,135 | Not received |  |  |
@@ -317,10 +319,10 @@ The 474 tags with at least 10,000 uses: 137 drawn, 16 shown from other data, 27 
 | `aeroway=helipad` | 71,935 | Received, not drawn |  |  |
 | `traffic_calming=cushion` | 69,811 | Not received |  |  |
 | `leisure=slipway` | 69,172 | Not received |  |  |
-| `amenity=bus_station` | 68,093 | Received, not drawn |  |  |
+| `amenity=bus_station` | 68,093 | Received, not drawn |  | 16 |
 | `man_made=cairn` | 67,269 | Optional, off by default | Furniture |  |
-| `aeroway=runway` | 67,020 | Received, not drawn |  | 3 |
-| `man_made=breakwater` | 66,674 | Received, not drawn |  | 5 |
+| `aeroway=runway` | 67,020 | Received, not drawn |  | 4 |
+| `man_made=breakwater` | 66,674 | Received, not drawn |  | 6 |
 | `man_made=monitoring_station` | 65,620 | Not received |  |  |
 | `man_made=reservoir_covered` | 65,375 | Received, not drawn |  |  |
 | `power=heliostat` | 65,107 | Not received |  |  |
@@ -355,7 +357,7 @@ The 474 tags with at least 10,000 uses: 137 drawn, 16 shown from other data, 27 
 | `amenity=letter_box` | 50,020 | Not received |  |  |
 | `amenity=public_bookcase` | 49,753 | Not received |  |  |
 | `barrier=kissing_gate` | 49,318 | Received, not drawn |  |  |
-| `aeroway=apron` | 49,174 | Received, not drawn |  | 3 |
+| `aeroway=apron` | 49,174 | Received, not drawn |  | 4 |
 | `barrier=chain` | 48,908 | Received, not drawn |  |  |
 | `amenity=motorcycle_parking` | 48,590 | Received, not drawn |  |  |
 | `traffic_calming=choker` | 48,551 | Not received |  |  |
@@ -381,7 +383,7 @@ The 474 tags with at least 10,000 uses: 137 drawn, 16 shown from other data, 27 
 | `natural=fell` | 40,695 | Drawn | Terrain |  |
 | `highway=traffic_mirror` | 40,050 | Not received |  |  |
 | `man_made=cross` | 40,016 | Not received |  |  |
-| `leisure=golf_course` | 39,787 | Drawn | Terrain |  |
+| `leisure=golf_course` | 39,787 | Partly drawn | Terrain |  |
 | `man_made=pumping_station` | 39,689 | Partly drawn | Buildings |  |
 | `man_made=dyke` | 39,236 | Not received |  |  |
 | `memorial=statue` | 39,062 | Not received |  |  |
@@ -400,7 +402,7 @@ The 474 tags with at least 10,000 uses: 137 drawn, 16 shown from other data, 27 
 | `landuse=static_caravan` | 33,468 | Drawn | Terrain |  |
 | `pipeline=valve` | 32,391 | Not received |  |  |
 | `man_made=kiln` | 32,190 | Not received |  |  |
-| `leisure=marina` | 32,114 | Drawn | Terrain |  |
+| `leisure=marina` | 32,114 | Partly drawn | Terrain | 16 |
 | `memorial=stele` | 31,945 | Not received |  |  |
 | `advertising=poster_box` | 31,938 | Not received |  |  |
 | `leisure=dog_park` | 31,688 | Drawn | Terrain |  |

@@ -8,9 +8,9 @@ Checked on 2026-12-31 with version 0.276.0 (commit `6b45eac`), the default style
 
 | Status | Meaning | Tags |
 | --- | --- | --- |
-| Drawn | Drawn by the default style. | 145 |
+| Drawn | Drawn by the default style. | 142 |
 | Shown from other data | Present in the model, but built from other data such as LiDAR or the terrain model, not from the mapped feature. | 17 |
-| Partly drawn | Drawn in part or in simplified form. | 38 |
+| Partly drawn | Drawn in part or in simplified form. | 41 |
 | Optional, off by default | Supported, but off in the default style. | 35 |
 | Received, not drawn | Received from Overture, but not drawn. | 140 |
 | Not received | Not found in the Overture data that the project reads. | 216 |
@@ -81,7 +81,7 @@ Drawn by the default style.
 | `leisure` | swimming_pool | Areas and lines are drawn as water surfaces. Points are skipped. |
 | `leisure` | track | Areas are drawn as bare ground. Points and lines are skipped. |
 | `leisure` | garden, schoolyard | Areas are drawn as garden ground. Points and lines are skipped. |
-| `leisure` | beach_resort, dog_park, golf_course, marina, park, pitch, playground, resort, stadium | Areas are drawn as grass ground. Points and lines are skipped. |
+| `leisure` | beach_resort, dog_park, park, playground, resort, stadium | Areas are drawn as grass ground. Points and lines are skipped. |
 | `man_made` | clarifier, tailings_pond | Areas and lines are drawn as water surfaces. Points are skipped. |
 | `man_made` | works | Areas are drawn as paved ground. Points and lines are skipped. |
 | `natural` | bay, strait, water | Areas and lines are drawn as water surfaces. Points are skipped. |
@@ -124,6 +124,9 @@ Drawn in part or in simplified form.
 | `historic` | castle, city_gate, fort, manor, monument | Drawn as an ordinary building if it is also mapped as one. This tag is not received, so nothing marks it out. |
 | `historic` | citywalls | Drawn where it is also mapped as a barrier. |
 | `leisure` | bandstand, sports_centre | Drawn as an ordinary building if it is also mapped as one. This tag is not received, so nothing marks it out. |
+| `leisure` | pitch | Only a ground colour: grass, whatever the real surface. No lines. Points and lines are skipped. |
+| `leisure` | marina | Only a ground colour: grass. No pontoons. Points and lines are skipped. |
+| `leisure` | golf_course | Only a ground colour: grass. Points and lines are skipped. |
 | `man_made` | chimney, dovecote, lighthouse, observatory, pumping_station, wastewater_plant, water_works, watermill, windmill | Drawn as an ordinary building if it is also mapped as one. This tag is not received, so nothing marks it out. |
 | `man_made` | bridge | The mapped outline is not used. The deck is built from the road or railway that crosses it, without piers. |
 | `natural` | geyser\*, hot_spring, spring | Drawn only where it is mapped as a line or an area. Most are points, which are skipped. |
