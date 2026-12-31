@@ -623,8 +623,10 @@ cleared when all of these hold, and the record shows it:
 **Who owns such a model** is not settled everywhere: some countries give no copyright to work without a
 human author. Offering it under CC BY 4.0 does no harm where there is nothing to license.
 
-**Red flag 7, other people's photographs.** Only photographs under CC BY, CC0 or in the public domain
-are used, and only to look at: for shapes that LiDAR can't see, and for colours. None is copied into the
+**Red flag 7, other people's photographs.** Only photographs under CC BY of any version (2.0 to 4.0,
+including national ones such as 3.0 PL), CC0 or in the public domain are used, never share-alike ones
+(owner, hub #65, 00:00 UTC 31 December 2026). They are only to look at: for shapes that LiDAR can't
+see, and for colours. None is copied into the
 model as a texture. We credit every photograph in the record, including those whose licence doesn't ask
 for it. The licence on Wikimedia Commons is the uploader's statement, so the record also keeps the
 file's checksum and the day we read it.
