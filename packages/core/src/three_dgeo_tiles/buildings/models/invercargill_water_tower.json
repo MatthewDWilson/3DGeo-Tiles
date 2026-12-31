@@ -1,0 +1,159 @@
+{
+ "name": "invercargill_water_tower",
+ "title": "Invercargill Water Tower",
+ "city": "Invercargill",
+ "country": "NZL",
+ "completed": 1889,
+ "ids": {
+  "osm": [
+   "w753361319"
+  ],
+  "wikidata": "Q79311810",
+  "overture": [
+   "979c195d-7c50-4835-98d2-1ee799abe7e4"
+  ]
+ },
+ "anchor": {
+  "lon": 168.3607264,
+  "lat": -46.4074997,
+  "region": "nz",
+  "horizontal_crs": "EPSG:2193",
+  "easting": 1243435.5,
+  "northing": 4850208.49,
+  "vertical_crs": "EPSG:7839",
+  "height_m": 12.85,
+  "height_reference": "NZVD2016; the ground beside the tower",
+  "method": "The middle of the dome, the balcony and the square ledges in LiDAR, which agree within 0.1 m. The direction is that of the ledges' sides. The map outline is an octagon whose middle is 1.6 m further north, although the foot of the tower is a square"
+ },
+ "height_m": 39.45,
+ "model_licence": "CC-BY-4.0",
+ "model_credit": "3DGeo-Tiles building models",
+ "capture_method": "Measured from LiDAR and modelled in code.",
+ "made_by": "Written as code by the project's docs agent (Claude Opus 5.6) from the inputs listed here, 1 January 2027. No other 3D model was used or opened.",
+ "inputs": [
+  {
+   "kind": "lidar",
+   "title": "Southland, New Zealand 2020-2024 LiDAR (NZ21_South), tile CL2_CG10_2020_1000_2233",
+   "author": "Environment Southland, Toitū Te Whenua Land Information New Zealand; distributed by OpenTopography and LINZ",
+   "licence": "CC-BY-4.0",
+   "url": "https://doi.org/10.5069/G9TM78B1",
+   "date": "2021-11-04 (from the time stamps of the points; the tile name says 2020)",
+   "used_for": "position; the height of every ledge; the sides of the ledges, the balcony, the tank's eaves, the dome and the lantern; the steps, which show which side has the door"
+  },
+  {
+   "kind": "photograph",
+   "title": "Invercargill water tower.JPG",
+   "author": "Mr Bungle",
+   "licence": "CC-BY-2.5",
+   "url": "https://commons.wikimedia.org/wiki/File:Invercargill_water_tower.JPG",
+   "date": "2008-12-02",
+   "used_for": "measured, with its camera worked out from LiDAR: the arches, windows, pilasters, bands, brackets, scrolls, railing and ladder of the east and north sides; the widths of the walls; colours",
+   "sha1": "cfef43f8eae239a9b38db0148ee9a20c0f0f2540"
+  },
+  {
+   "kind": "photograph",
+   "title": "Invercargill Water Tower 2.jpg",
+   "author": "itravelNZ - New Zealand in your pocket",
+   "licence": "CC-BY-2.0",
+   "url": "https://commons.wikimedia.org/wiki/File:Invercargill_Water_Tower_2.jpg",
+   "date": "2015-08-24",
+   "used_for": "the shape of the scrolls, the balcony's brackets and the windows of the shaft",
+   "sha1": "c04a1a360c3f68910203c4ef7f41010e5b51a5a8"
+  },
+  {
+   "kind": "photograph",
+   "title": "Invercargill Water Tower 8.jpg",
+   "author": "itravelNZ - New Zealand in your pocket",
+   "licence": "CC-BY-2.0",
+   "url": "https://commons.wikimedia.org/wiki/File:Invercargill_Water_Tower_8.jpg",
+   "date": "2015-08-24",
+   "used_for": "the door, its steps and handrail; colours",
+   "sha1": "2263edba9aca651abe42cb467d3be9894e34e821"
+  },
+  {
+   "kind": "photograph",
+   "title": "Invercargill Water Tower 9.jpg",
+   "author": "itravelNZ - New Zealand in your pocket",
+   "licence": "CC-BY-2.0",
+   "url": "https://commons.wikimedia.org/wiki/File:Invercargill_Water_Tower_9.jpg",
+   "date": "2015-08-24",
+   "used_for": "a check that the side with the door has the same storeys as the others",
+   "sha1": "12300854f49edfaf32f7e4b4ecfb6d7de7fa55d9"
+  },
+  {
+   "kind": "photograph",
+   "title": "Invercargill, NZ - 32959832364.jpg",
+   "author": "Stephen Colebourne",
+   "licence": "CC-BY-2.0",
+   "url": "https://commons.wikimedia.org/wiki/File:Invercargill,_NZ_-_32959832364.jpg",
+   "date": "2013-12-21",
+   "used_for": "the door's side: pilasters, windows and steps",
+   "sha1": "4a559488e066940fb98868f7286d83f2fdd6e994"
+  },
+  {
+   "kind": "photograph",
+   "title": "Invercargill Water Tower. (52083405924).jpg",
+   "author": "Bernard Spragg",
+   "licence": "public domain",
+   "url": "https://commons.wikimedia.org/wiki/File:Invercargill_Water_Tower._(52083405924).jpg",
+   "date": "2022-05-08",
+   "used_for": "a check that the tower still looked the same in 2022; not measured, because the picture is stretched",
+   "sha1": "1b48518df0269b2d5172ce3e38dffd63183842c7"
+  },
+  {
+   "kind": "photograph",
+   "title": "Water tower at Invercargill, circa 1925. ATLIB 292315.png",
+   "author": "Albert Percy Godber, Alexander Turnbull Library",
+   "licence": "public domain",
+   "url": "https://commons.wikimedia.org/wiki/File:Water_tower_at_Invercargill,_circa_1925._ATLIB_292315.png",
+   "date": "about 1925",
+   "used_for": "a check that the present cupola has the shape of the first one",
+   "sha1": "d0e8e743f45cb146869f09fdca03af12ad529261"
+  }
+ ],
+ "accuracy": [
+  "Measured parts: a median of 0.06 m from all 1,308 LiDAR points of 2021 that the survey marks as building, above 14 m (1.15 m over the ground); 90% within 0.20 m, and an RMSE of 0.12 m. The model was shaped from the same points, so this isn't an independent test.",
+  "By part, the RMSE is 0.16 m on the lower cornice, 0.15 m on the upper one, 0.07 m on the balcony, 0.09 m on the dome and 0.20 m on the lantern, which has only 17 points.",
+  "The LiDAR's points spread 0.2 to 0.3 m past the edges on the north and south sides. The widths of the walls come from the sharper east and west edges and from the photograph, and are good to about 0.1 to 0.15 m.",
+  "The arches, windows and bands: roughly 0.05 to 0.1 m on the east and north sides. The south and west sides copy them, apart from the door.",
+  "The height counts the spike. The small dome under it ends 38.9 m above the ground in LiDAR, and the tank's eaves are 32 m above it. Published heights are 31.5 m (Heritage New Zealand) and almost 43 m (travel guides).",
+  "Colours: judged from the photographs of 2008 and 2015. The door was brown in 2013 and pale blue in 2015. The recesses are drawn a little darker than the brick round them, so that they can be told apart."
+ ],
+ "rights": {
+  "architects": [
+   {
+    "name": "William Sharp",
+    "died": null,
+    "note": "Consulting engineer in Invercargill, who designed the tower (Heritage New Zealand, List No. 394; the plaque on the tower). We didn't find when he was born or died."
+   }
+  ],
+  "design_copyright": "Taken as expired. The tower carries the date 1888 and opened in 1889. By the policy's test, life plus 70, the design would still be protected only if Sharp had died after 1956, 67 years after it opened. By then he had already worked as an engineer for the Public Works Department and lost that post (Heritage New Zealand). The cupola was taken down in 1934 (Engineering New Zealand). A new one stands there in every open photograph since 2005; it has the shape of the first one, as a photograph of about 1925 shows, so we treat it as a copy and not as a new design.",
+  "panorama_table": "Wikimedia Commons, Freedom of panorama table, New Zealand, Buildings: yes (read 31 December 2026). Not needed, because the design is out of copyright.",
+  "heritage_law": "On the New Zealand Heritage List as No. 394, Category 1. A listing covers work on the building, not models of it.",
+  "trademarks": "Not searched yet. The New Zealand register asks for a captcha, and we don't get round those. The project's owner makes the search by hand (row T26 of issue #361).",
+  "other": "Part of the city's water supply. The model shows only what can be seen from the street and the lawn. It has no door details, equipment, signs, lettering or logos. The tower has been closed to visitors since 2012 because of the risk in earthquakes, and strengthening is planned, so its outside may change.",
+  "owner_terms": "We didn't find a page that names the owner. The plaque of 1990 names the Invercargill City Council's forerunner, the district council, so the letter goes to the city council and asks.",
+  "archived": "Copies of the photographs' licence details, read on 1 January 2027, are kept by the docs agent outside the repository."
+ },
+ "decision": {
+  "outcome": "use with conditions",
+  "design": "expired",
+  "opt_in": true,
+  "remove_on_request": true,
+  "release_alone": "after letters",
+  "conditions": [
+   "A letter goes to the building's owner before the model is released on its own, for example on Zenodo.",
+   "The building's name and shape are not used in the project's branding, product names, logos or thumbnails, and nothing suggests that its owner endorses the project."
+  ],
+  "filled_by": "docs agent, 1 January 2027",
+  "approved_by": null,
+  "second_check": null,
+  "open_points": [
+   "Second check: pending (styles agent).",
+   "The project's owner has not seen this model yet.",
+   "When William Sharp died: not found.",
+   "The search of New Zealand's trade mark register, which the project's owner makes (row T26 of issue #361)."
+  ]
+ },
+ "checked": "2027-01-01"
+}

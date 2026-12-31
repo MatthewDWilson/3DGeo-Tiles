@@ -25,6 +25,7 @@ DIGESTS = {
     "ferry_building_auckland": "4c0eee1c9b58366c",
     "first_church_otago": "3eab375a58bb2599",
     "good_shepherd_tekapo": "91c5eef6d5968ac2",
+    "invercargill_water_tower": "d2cf5c06a84797d1",
     "knox_church_dunedin": "4fb06b225aa50125",
     "larnach_castle": "68e3e99d33470830",
     "old_bank_arcade_wellington": "3cbc65825f48a391",
@@ -499,6 +500,29 @@ def test_olveston_matches_its_measurements() -> None:
     along = -walls[:, 0] * s + walls[:, 1] * c
     # the front of the bays, and the west wall of the wing with its thin gable wall
     assert (along.min(), along.max()) == pytest.approx((-8.9 - 1.95, 23.35 + 0.04), abs=0.05)
+
+
+def test_invercargill_water_tower_matches_its_measurements() -> None:
+    """The heights of the ledges that LiDAR gives, the square foot and the round tank, and
+    the door, which is on one side only."""
+    m = models.build("invercargill_water_tower")
+    turn = np.radians(-87.3)
+    c, s = np.cos(turn), np.sin(turn)
+
+    def points(material: str) -> np.ndarray:
+        v = np.concatenate([q.vertices for q in m.solids if q.material == material])
+        return np.stack([v[:, 0] * c + v[:, 1] * s, v[:, 1] * c - v[:, 0] * s, v[:, 2] + 12.85], 1)
+
+    stone, eaves, iron = points("stone"), points("eaves"), points("iron")
+    for z in (17.7, 28.96, 30.72):  # both cornices and the ledge under the shaft
+        assert np.isclose(stone[:, 2], z, atol=2e-3).any()
+    lower = stone[np.isclose(stone[:, 2], 17.7, atol=2e-3)]
+    assert np.abs(lower[:, :2]).max() == pytest.approx(6.22, abs=0.01)
+    rim = eaves[np.isclose(eaves[:, 2], 44.84, atol=2e-3)]
+    assert np.hypot(rim[:, 0], rim[:, 1]) == pytest.approx(5.0 / np.cos(np.pi / 16), abs=0.01)
+    assert iron[:, 2].max() == pytest.approx(40.36, abs=0.01)
+    door = points("door")
+    assert door[:, 1].max() < -5.4 and np.abs(door[:, 0]).max() == pytest.approx(0.5, abs=0.01)
 
 
 def _groups() -> dict[str, list[models.Record]]:

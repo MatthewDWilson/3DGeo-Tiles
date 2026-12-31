@@ -31,6 +31,7 @@ Models of well-known buildings that the project has made itself. [ADR 0156](../d
 | Customhouse | Auckland | 0.18 m; 0.14 m on the tower, 0.34 m on the steep roofs | 0.35 m; 0.82 m on the tower and 2.40 m on the steep roofs, most of which it loses | 14,996 | Out of copyright; opt-in and removed on request |
 | Chief Post Office | Auckland | 0.21 m; 0.11 m on the front, 0.12 m on the towers | 0.51 m; 1.07 m on the front and 0.46 m on the towers | 14,992 | The design is out of copyright, but the later roofs and canopies may not be: waits for the owner's yes; opt-in, removed on request |
 | Olveston | Dunedin | 0.10 m; 0.12 m on the tower | 0.41 m; 0.82 m on the tower, and 1.42 m on the chimneys | 13,608 | Out of copyright; opt-in and removed on request |
+| Water Tower | Invercargill | 0.12 m; 0.16 m on the lower cornice | 1.06 m; 1.73 m on the lower cornice, where the square foot is missing | 14,888 | Taken as out of copyright (1889), but we didn't find when the engineer died; opt-in and removed on request |
 | ChristChurch Cathedral, before the 2011 earthquakes (the default) | Christchurch | 0.18 m on the roofs that still stand | 0.21 m on the same roofs; no tower or west front, which are gone | 14,698 | Out of copyright; opt-in and removed on request |
 | ChristChurch Cathedral, as surveyed in December 2024 | Christchurch | 0.15 m (median, not RMSE) from a 1 m grid | 0.31 m (median) | 7,954 | As above |
 
@@ -627,3 +628,29 @@ Distance from the LiDAR points of 2021, in metres:
 - **Not seen:** trees hide the lower windows of the north side. The model gives them the shape of the others.
 - **Left out:** the lead bars of the windows, the drain pipes, carving and the flag. The glasshouse and the garage are other buildings.
 - **Rights:** Ernest George died in 1922 and Alfred Yeates in 1944, so the design is out of copyright.
+
+## Water Tower, Invercargill
+
+![Left, a rough grey pillar with stepped, uneven sides. Right, the model: a tower of red and dark brick on a square stone foot, with rows of round-headed windows, an eight-sided upper part, a green iron balcony and a grey water tank under a dome](../evidence/building-models/invercargill-water-tower-current-code.jpg)
+
+*From the north-east. Left: what today's code makes from the map outline and LiDAR. Right: the model. Drawn with a simple script, not in the viewer. Contains data sourced from Environment Southland and Toitū Te Whenua Land Information New Zealand, CC BY 4.0.*
+
+William Sharp, a consulting engineer, designed this tower to give Invercargill its first water under pressure. It opened in 1889. The small dome at the top ends 38.9 m above the ground, and the edge of the tank's roof is at 32 m.
+
+Distance from the LiDAR points of 2021, in metres:
+
+| Part | Points | Model: median | 90% within | RMSE | Today: median | 90% within | RMSE |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| The whole tower | 1,308 | 0.06 | 0.20 | **0.12** | 0.38 | 1.92 | **1.06** |
+| The lower cornice | 199 | 0.08 | 0.29 | **0.16** | 1.28 | 2.89 | **1.73** |
+| The upper cornice | 224 | 0.07 | 0.22 | **0.15** | 0.52 | 2.09 | **1.19** |
+| The balcony | 236 | 0.03 | 0.10 | **0.07** | 0.32 | 1.39 | **0.77** |
+| The dome | 255 | 0.04 | 0.13 | **0.09** | 0.10 | 0.24 | **0.17** |
+
+- **What it adds:** the square foot, every ledge, the balcony, the lantern, the arches and the windows. The map outline is an octagon, so today's shape has no square foot.
+- **Measured in a photograph** of 2008, whose camera was worked out from LiDAR: the arches, windows, bands and brackets of the east and north sides. The other two sides copy them, apart from the door.
+- **Widths:** the LiDAR points spread 0.2 to 0.3 m past the edges on two sides. The widths come from the two sharper sides and the photograph.
+- **Published heights differ:** Heritage New Zealand gives 31.5 m, which fits the top of the tank, and travel guides give almost 43 m.
+- **Left out:** the lettering and the date over the door, the joints of the tank's plates, the wire of the railing and most of the curls in the brackets.
+- **May change:** the tower has been closed since 2012 because of the risk in earthquakes, and strengthening is planned.
+- **Rights:** we didn't find when William Sharp died. The design would still be protected by our test only if he had lived until 1957. The dome was taken down in 1934, and today's has the shape of the first one, as a photograph of about 1925 shows.
