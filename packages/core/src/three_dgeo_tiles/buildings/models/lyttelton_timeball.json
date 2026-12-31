@@ -1,0 +1,130 @@
+{
+ "name": "lyttelton_timeball",
+ "title": "Lyttelton Timeball Station, the tower",
+ "city": "Lyttelton",
+ "country": "NZL",
+ "completed": 1876,
+ "ids": {
+  "osm": [
+   "w680461701"
+  ],
+  "wikidata": "Q12061420",
+  "overture": [
+   "4a54c46e-a0c6-4b0d-8948-713235bc0d48"
+  ]
+ },
+ "anchor": {
+  "lon": 172.7267858,
+  "lat": -43.6064863,
+  "region": "nz",
+  "horizontal_crs": "EPSG:2193",
+  "easting": 1577951.035,
+  "northing": 5171796.09,
+  "vertical_crs": "EPSG:7839",
+  "height_m": 86.2,
+  "height_reference": "NZVD2016; the ground beside the tower, which slopes from 85.8 to 86.5 m",
+  "method": "The axis of the eight-sided tower. The position comes from LiDAR points on the coping, and the direction from two photographs whose cameras were worked out from the same points"
+ },
+ "height_m": 19.68,
+ "model_licence": "CC-BY-4.0",
+ "model_credit": "3DGeo-Tiles building models",
+ "capture_method": "Measured from LiDAR and modelled in code.",
+ "made_by": "Written as code by the project's docs agent (Claude Opus 5.6) from the inputs listed here, 1 January 2027. No other 3D model was used or opened.",
+ "inputs": [
+  {
+   "kind": "lidar",
+   "title": "Christchurch, Canterbury, New Zealand 2020-2021 LiDAR (NZ20_Canterbury), tile CL2_BX24_2020_1000_2630",
+   "author": "Christchurch City Council and Environment Canterbury Regional Council (copyright), Toitū Te Whenua Land Information New Zealand; collected by Landpro; distributed by OpenTopography and LINZ",
+   "licence": "CC-BY-4.0",
+   "url": "https://doi.org/10.5069/G9KD1W3T",
+   "date": "2021-02-17 (from the time stamps of the points)",
+   "used_for": "position and direction; the heights of the coping, the roof, the ball and the arms, which set the scale of the photographs; the ground"
+  },
+  {
+   "kind": "photograph",
+   "title": "Lyttelton Timeball MRD.jpg",
+   "author": "Mike Dickison",
+   "licence": "CC-BY-4.0",
+   "url": "https://commons.wikimedia.org/wiki/File:Lyttelton_Timeball_MRD.jpg",
+   "date": "2020-12-26",
+   "used_for": "measured, with its camera worked out: the sides that face north and east, after the rebuilding of 2018; the doors, the concrete, the blind windows, the ball, the mast and its arms; colours",
+   "sha1": "3f184390d0eefc3a40ae53dd3c63c945be5b5e35"
+  },
+  {
+   "kind": "photograph",
+   "title": "Lyttelton Timeball Station, 2009.jpg",
+   "author": "Mark Lincoln",
+   "licence": "CC-BY-2.0",
+   "url": "https://commons.wikimedia.org/wiki/File:Lyttelton_Timeball_Station,_2009.jpg",
+   "date": "2009-11-24",
+   "used_for": "measured, with its camera worked out: the sides that face west, before the collapse of 2011; the corner stones, the brackets, the arms and the stays",
+   "sha1": "429febb97c58aff3e32c1a657635ca3cd3493c7a"
+  },
+  {
+   "kind": "photograph",
+   "title": "Lyttelton Timeball Station 2, 2009.jpg",
+   "author": "Mark Lincoln",
+   "licence": "CC-BY-2.0",
+   "url": "https://commons.wikimedia.org/wiki/File:Lyttelton_Timeball_Station_2,_2009.jpg",
+   "date": "2009-11-24",
+   "used_for": "looked at, not measured: the corner stones and the brackets",
+   "sha1": "5555c8d32e1fc8f1d7371d69af5d7a17dce6aa4f"
+  },
+  {
+   "kind": "dimension",
+   "title": "Lyttelton Time Ball Tower, a newspaper report of 1876 printed again by Early Canterbury Photography",
+   "author": "The Star, Christchurch, 1876",
+   "licence": "public domain (a single fact; no text was copied)",
+   "url": "https://earlycanterbury.blogspot.com/2011/04/lyttelton-time-ball-tower.html",
+   "date": "2027-01-01",
+   "used_for": "a check of the tower's height, 42 feet (12.8 m): the model has 12.8 m from the ground to the coping's outer edge, and 13.1 m to its top"
+  }
+ ],
+ "accuracy": [
+  "A median of 0.07 m and an RMSE of 0.13 m from the 150 LiDAR points of 2021 on the top of the tower (above 98 m), measured in any direction. 95% are within 0.28 m. The model was shaped from the same points, so this isn't an independent test. The survey marks these points as vegetation, not as building.",
+  "By part, as RMSE: 0.07 m on the roof, 0.15 m on the coping, 0.12 m on the ball, the mast and the arms.",
+  "The LiDAR points spread about 0.2 m past the edges of the tower, so its widths come from the two photographs. The known points fall within about 2 to 4 pixels in them, and a few within 8; the photographs were measured at a width of 1,920 pixels.",
+  "Two published sizes weren't used for the shape. The tower's height of 42 feet (12.8 m) in a newspaper of 1876 agrees with the model's 12.8 m to the coping's outer edge and 13.1 m to its top. The contractor of 2018 calls the ball 1 metre high; the model's is 1.51 m, the size that fits both photographs and the LiDAR.",
+  "The sides that face west are as in 2009, before the tower fell. No open photograph shows them after the rebuilding.",
+  "Left out: a small hood low on the west side, half hidden by trees in 2009. Simplified: the walling is plain and has no pattern of stones, broken stones are whole, and the letters at the ends of the arms are plates.",
+  "The ball stands at the foot of the mast, where it was when the LiDAR was flown.",
+  "Colours: judged from the photograph of December 2020."
+ ],
+ "rights": {
+  "architects": [
+   {
+    "name": "Thomas Cane",
+    "died": 1905,
+    "note": "Architect of the station of 1876 (Wikipedia; Wikidata gives his death)."
+   }
+  ],
+  "design_copyright": "Expired. The station was completed in 1876. Cane died in 1905, which is past New Zealand's term (life plus 50 years) and the policy's test, life plus 70. The tower fell in the earthquake of 13 June 2011. It was built again from July 2017 to October 2018, in the first design, with a new structure clad mostly in stone from the old one (Hawkins, the contractor). None of the pages that we read names an architect or engineer for this. New in it is the plain concrete with grey doors on the side where the station stood. If its designer is alive or died after 1956, that part may be in copyright. It is a plain shape. It rests on New Zealand's freedom of panorama, under the project owner's general rule, and can be left out if someone objects.",
+  "panorama_table": "Wikimedia Commons, Freedom of panorama table, New Zealand, Buildings: yes (read 31 December 2026). Needed only if an unnamed designer of the concrete side of 2018 has rights in it.",
+  "heritage_law": "The station was on the New Zealand Heritage List as No. 43, Category 1, from 7 April 1983 until its listing was withdrawn after it was destroyed (Wikipedia). A listing covers work on the building, not models of it.",
+  "trademarks": "Not searched yet. The New Zealand register asks for a captcha, and we don't get round those. The project's owner makes the search by hand (row T40 of issue #361).",
+  "other": "Only the tower is in the model. The station beside it wasn't rebuilt, and its ruins are left out. A marker by the Ngāti Wheke carver Caine Tauwhare stands in the grounds (New Zealand Institute of Landscape Architects); it is an artwork in copyright, and it is not in the model or in any photograph that we measured. The pages that we read name no pā, burial ground or wāhi tapu here, but Heritage New Zealand's own pages about the place couldn't be read. The letter asks (see the open points).",
+  "owner_terms": "Heritage New Zealand Pouhere Taonga had the tower rebuilt and shows it to visitors. None of the pages that we read says who owns the land. We found no terms about pictures of its outside.",
+  "archived": "Copies of the photographs' licence details, read on 1 January 2027, are kept by the docs agent outside the repository."
+ },
+ "decision": {
+  "outcome": "use with conditions",
+  "design": "expired",
+  "opt_in": true,
+  "remove_on_request": true,
+  "release_alone": "after letters",
+  "conditions": [
+   "A letter goes to the building's owner before the model is released on its own, for example on Zenodo.",
+   "The building's name and shape are not used in the project's branding, product names, logos or thumbnails, and nothing suggests that its owner endorses the project."
+  ],
+  "filled_by": "docs agent, 1 January 2027",
+  "approved_by": null,
+  "second_check": null,
+  "open_points": [
+   "The project's owner has not seen this model yet.",
+   "Who designed the concrete side of 2018 isn't known. The letter asks.",
+   "We found no record of a wāhi tapu here, but we couldn't read Heritage New Zealand's own pages. Before the model is released on its own, the letter asks which iwi or hapū hold mana whenua here, and asks them whether they object; the project's owner decides with their answer.",
+   "The search of New Zealand's trade mark register, which the project's owner makes (row T40 of issue #361)."
+  ]
+ },
+ "checked": "2027-01-01"
+}

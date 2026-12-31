@@ -29,6 +29,7 @@ DIGESTS = {
     "hokitika_clock_tower": "9124decc38808683",
     "knox_church_dunedin": "4fb06b225aa50125",
     "larnach_castle": "68e3e99d33470830",
+    "lyttelton_timeball": "bebabc19fb8fd924",
     "mona_vale": "c32cdde530ffba97",
     "national_tobacco_napier": "fb2d23fbcd5cbf1a",
     "old_bank_arcade_wellington": "3cbc65825f48a391",
@@ -974,3 +975,22 @@ def test_mona_vale_matches_its_measurements() -> None:
     porch = roofing[roofing[:, 0] > 9]
     assert porch[:, 2].max() == pytest.approx(13.92, abs=1e-3)
     assert m.bounds[1][2] + 9.8 == pytest.approx(23.15, abs=0.02)
+
+
+def test_lyttelton_timeball_matches_its_measurements() -> None:
+    """The heights that LiDAR gives, and the widths from the photographs."""
+    m = models.build("lyttelton_timeball")
+    v = np.concatenate([q.vertices for q in m.solids])
+    z, r = v[:, 2] + 86.2, np.hypot(v[:, 0], v[:, 1])
+    ball = np.concatenate([q.vertices for q in m.solids if q.material in ("ball", "yellow")])
+    assert (ball[:, 2].max() + ball[:, 2].min()) / 2 + 86.2 == pytest.approx(100.37, abs=0.01)
+    middle = (ball[:, :2].max(0) + ball[:, :2].min(0)) / 2
+    wide = np.hypot(*(ball[:, :2] - middle).T).max()
+    assert wide == pytest.approx(0.756 * np.cos(np.radians(9)), abs=0.01)  # its widest ring
+    coping = np.concatenate([q.vertices for q in m.solids if q.material == "stone"])
+    assert coping[:, 2].max() + 86.2 == pytest.approx(99.3, abs=0.01)
+    corner = 1 / np.cos(np.pi / 8)
+    assert np.hypot(coping[:, 0], coping[:, 1]).max() == pytest.approx(1.943 * corner, abs=0.01)
+    shaft = r[(z > 89) & (z < 95)]  # with the concrete, which stands proud of the stone
+    assert 1.65 < shaft.max() < 2.1
+    assert m.bounds[1][2] + 86.2 == pytest.approx(105.88, abs=0.02)
