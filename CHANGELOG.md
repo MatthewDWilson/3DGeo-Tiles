@@ -2,6 +2,9 @@
 
 All notable changes to 3DGeo-Tiles are recorded here. The format loosely follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions follow [Semantic Versioning](https://semver.org); see `VERSIONING.md` for the project's policy and why it starts at 0.1.0.
 
+## [Unreleased]
+- **V1-PLAN: V2b, the missing OpenStreetMap items** (owner, hub #65, 02:07Z and 02:24Z 31 December), with who does each, and three test areas (Wellington, a small Manhattan area, the Tararua wind farm). The single rebuild now waits for V2b.
+
 ## [0.290.0] — 2026-12-31
 
 ### Added
