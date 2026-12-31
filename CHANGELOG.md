@@ -2,6 +2,12 @@
 
 All notable changes to 3DGeo-Tiles are recorded here. The format loosely follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions follow [Semantic Versioning](https://semver.org); see `VERSIONING.md` for the project's policy and why it starts at 0.1.0.
 
+## [0.301.0] — 2026-12-31
+
+### Changed
+- **Trees from the canopy raster no longer merge into one wide crown** (register row 60; ADR 0100 amendment). At sites without LiDAR the smooth Meta/WRI canopy raster made one watershed crown of a row of street trees: at Emmendingen the median crown was 1.49 × as wide as tall, and the widest 39.7 m. Every shipped profile whose trees may come from a modelled point cloud (Emmendingen, Basel tripoint, the global-sources Zurich, with Tapajós and Mamirauá as before) now refills crowns wider than allometric from a jittered lattice: radius 0.3 × height, 5 m lattice, ±30% per tree (new `crown_fill.radius_spread`), calibrated against swissSURFACE3D trees at Basel (59 trees/ha against 55, median radius 2.8 m against 2.8 m). No crown is refilled inside the observed footprint (ADR 0145), where survey LiDAR resolves single crowns.
+- **About 5× as many trees at Emmendingen** (8 to 45 per ha on its canopy raster; median width 0.60 × height, none over twice as wide as tall). **Their positions are invented, not observed:** a filled tree's `reconstruction_method` starts `rule: crown-fill lattice`, so its evidence is an invented position and shape and a modelled height. Tapajós and Mamirauá change in these two fields only (`CROWN_FILL_ALGORITHM` 5).
+
 ## [0.300.0] — 2026-12-31
 
 ### Changed
