@@ -1,0 +1,143 @@
+{
+ "name": "ferry_building_auckland",
+ "title": "Ferry Building",
+ "city": "Auckland",
+ "country": "NZL",
+ "completed": 1912,
+ "ids": {
+  "osm": [
+   "w23904427"
+  ],
+  "wikidata": "Q4819518",
+  "overture": []
+ },
+ "anchor": {
+  "lon": 174.7668723,
+  "lat": -36.8430343,
+  "region": "nz",
+  "horizontal_crs": "EPSG:2193",
+  "easting": 1757538.99,
+  "northing": 5921083.316,
+  "vertical_crs": "EPSG:7839",
+  "height_m": 3.0,
+  "height_reference": "NZVD2016; the lowest ground beside the walls, rounded. The ground round the building is 2.9 to 3.3 m",
+  "method": "The tower's axis, from its walls and mast in the LiDAR points"
+ },
+ "height_m": 51.25,
+ "model_licence": "CC-BY-4.0",
+ "model_credit": "3DGeo-Tiles building models",
+ "capture_method": "Measured from LiDAR and modelled in code.",
+ "made_by": "Written as code by the project's docs agent (Claude Opus 5.6) from the inputs listed here, 31 December 2026. No other 3D model was used or opened.",
+ "inputs": [
+  {
+   "kind": "lidar",
+   "title": "Auckland Part 1, New Zealand 2024 LiDAR (NZ24_Auckland), tile CL2_BA32_2024_1000_3504",
+   "author": "Ministry for the Environment, Regional Software Holdings Limited, Toitū Te Whenua Land Information New Zealand (2025); collected by Woolpert, distributed by OpenTopography and LINZ",
+   "licence": "CC-BY-4.0",
+   "url": "https://doi.org/10.5069/G9HH6H8T",
+   "date": "2024",
+   "used_for": "position, direction, outline, roof, cornices, tower, mast, terrace and canopy"
+  },
+  {
+   "kind": "photograph",
+   "title": "Auckland Ferry Building.JPG",
+   "author": "Follash",
+   "licence": "public domain",
+   "url": "https://commons.wikimedia.org/wiki/File:Auckland_Ferry_Building.JPG",
+   "date": "2007-12-02",
+   "used_for": "measured: the harbour front",
+   "sha1": "49ae77cd75b8ac6e0f88775f1bdba882fe6e3306"
+  },
+  {
+   "kind": "photograph",
+   "title": "AucklandFerrybuilding.jpg",
+   "author": "Arjan Hoogendoorn",
+   "licence": "public domain",
+   "url": "https://commons.wikimedia.org/wiki/File:AucklandFerrybuilding.jpg",
+   "date": "2007-03-23",
+   "used_for": "measured: the street front, the west end and the tower",
+   "sha1": "e712cf656e794c78e4a5315142392003c7fa8050"
+  },
+  {
+   "kind": "photograph",
+   "title": "Auckland Ferry Terminal wts.jpg",
+   "author": "ED01 (Wikivoyage, \"WT-shared\" account)",
+   "licence": "public domain",
+   "url": "https://commons.wikimedia.org/wiki/File:Auckland_Ferry_Terminal_wts.jpg",
+   "date": "2007-02-05",
+   "used_for": "the west part of the harbour front; the terrace",
+   "sha1": "c6267b9068ebbb69a3ac9cc2037bad4d3f9745b3"
+  },
+  {
+   "kind": "photograph",
+   "title": "Auckland Ferry Building PA03.jpg",
+   "author": "Paora",
+   "licence": "CC0-1.0",
+   "url": "https://commons.wikimedia.org/wiki/File:Auckland_Ferry_Building_PA03.jpg",
+   "date": "2025-12-12",
+   "used_for": "the terrace and canopy as they are now",
+   "sha1": "4718b8bb4ca5c04d548cbd74352868a53e964955"
+  },
+  {
+   "kind": "photograph",
+   "title": "Auckland Ferry Terminal - 03.jpg",
+   "author": "Daderot",
+   "licence": "CC0-1.0",
+   "url": "https://commons.wikimedia.org/wiki/File:Auckland_Ferry_Terminal_-_03.jpg",
+   "date": "2024-10-08",
+   "used_for": "the tower's upper stages",
+   "sha1": "67ea66ee506b8a5b240e2c0ef213e9f841a0ef24"
+  },
+  {
+   "kind": "photograph",
+   "title": "Auckland Waterfront Ferries 1912.jpg",
+   "author": "James McAllister",
+   "licence": "public domain",
+   "url": "https://commons.wikimedia.org/wiki/File:Auckland_Waterfront_Ferries_1912.jpg",
+   "date": "1912",
+   "used_for": "that the tower is the original one",
+   "sha1": "6bcf5c3604e04bbe365c10fdfaa9bc0448951c47"
+  }
+ ],
+ "accuracy": [
+  "Measured parts: a median of 0.06 m from the 12,440 LiDAR points inside the building's OpenStreetMap outline, 90% within 0.22 m, and an RMSE of 0.16 m. 4 stray points below the ground were left out. The model was shaped from the same points, so this isn't an independent test. Against the 1 m surface grid of an older survey (Auckland North, 2016 to 2018), away from edges, the median difference is 0.08 m.",
+  "Windows, columns, arches and clock faces: measured in photographs of 2007. The camera's place was worked out for each from points that LiDAR also measured; for the harbour front these fit within about 0.2 m, and for the street front within about 0.7 m. Bays are drawn evenly about the middle. The ground storey of the street front is the least certain, because a tree and vehicles hide parts of it.",
+  "The east end is a copy of the west end, because no open photograph shows it.",
+  "The top 7 m are the mast. The masonry of the tower ends 43.9 m above the anchor.",
+  "Colours: judged from photographs."
+ ],
+ "rights": {
+  "architects": [
+   {
+    "name": "Alexander Wiseman",
+    "died": 1915,
+    "note": "Architect (Heritage New Zealand, List No. 102, which gives his years as 1865 to 1915)."
+   }
+  ],
+  "design_copyright": "Expired for the building of 1912, by New Zealand's term (life plus 50 years) and by the policy's test, life plus 70. The fifth storey was added in 1986 to 1988 (Heritage New Zealand). Its designer isn't named there or on Wikipedia, so its design may still be in copyright. The model shows it as a plain band of glass under the measured roof. The designer and date of the terrace on the harbour side were not found either.",
+  "panorama_table": "Wikimedia Commons, Freedom of panorama table, New Zealand, Buildings: yes (read 31 December 2026). By the owner's rule this table decides (hub #24, 02:03 UTC 27 December 2026; confirmed for our own models on hub #65, 16:00 UTC 30 December 2026). It is needed only for the fifth storey and the terrace.",
+  "heritage_law": "Historic Place Category 1, List No. 102 (Heritage New Zealand). The listing states no limit on images of the building.",
+  "trademarks": "New Zealand register searched on 31 December 2026 (IPONZ), by title (the phrase 'ferry building*', and 'ferry' with 'auckland') and by owner (the phrases 'ferry building*' and 'auckland harbour board*'). None gave a result. The present owner's name was not found, so it was not searched. A picture mark of another owner can't be found by its look. Other countries' registers were not searched.",
+  "other": "The statues, lettering, signs, ornament and furniture are not modelled.",
+  "owner_terms": "The owner was not found: the Heritage New Zealand listing doesn't name one, and ferrybuilding.co.nz is an empty parked page (read 31 December 2026). The project took no photographs there.",
+  "archived": "Copies of the photographs' licence details and the trade mark searches, read on 31 December 2026, are kept by the docs agent outside the repository."
+ },
+ "decision": {
+  "outcome": "use with conditions",
+  "design": "freedom of panorama",
+  "opt_in": true,
+  "remove_on_request": true,
+  "release_alone": "after letters",
+  "conditions": [
+   "A letter goes to the building's owner before the model is released on its own, for example on Zenodo. It asks who designed the fifth storey and the terrace.",
+   "The building's name and shape are not used in the project's branding, product names, logos or thumbnails."
+  ],
+  "filled_by": "docs agent, 31 December 2026",
+  "approved_by": "The project's owner, in general: 'I would like us to do a range of models for key buildings' (hub #65, 22:16 UTC 30 December 2026). After seeing it: 'Excellent, please merge.' (hub #65, 00:24 UTC 31 December 2026).",
+  "second_check": "Passed. styles agent, 31 December 2026 (12:20 UTC). Rights and sources checked against the landmark policy (section 6.3) at #472 head 52d22c19; the licence, author and sha1 of its 6 Wikimedia Commons inputs confirmed on Commons the same day (all CC BY 2.0 to 4.0, CC0 or public domain; none share-alike).",
+  "open_points": [
+   "The building's present owner was not found. So the owner's terms are unread, the trade mark register was not searched under the owner's name, and the letter in the first condition has no address yet."
+  ]
+ },
+ "checked": "2026-12-31"
+}

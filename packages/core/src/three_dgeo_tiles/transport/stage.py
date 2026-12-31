@@ -100,16 +100,19 @@ from three_dgeo_tiles.transport.bridges import (
     TUNNEL,
     DeckHeights,
     DeckLine,
+    DeckProbe,
     DeckProfile,
     Part,
-    RasterProbe,
     deck_lines,
+    is_stairs,
     low_zone,
     mapped_level,
+    mark_crossings,
     open_roofs_on_decks,
     profile_sampler,
     skirt,
     split_parts,
+    surface_files,
 )
 from three_dgeo_tiles.transport.kerbs import (
     FOOTPATH_VERSION,
@@ -525,6 +528,25 @@ def transport_cell(job: dict[str, Any]) -> dict[str, Any]:
     return {"pieces": stats, "rail_lift_max_m": round(lift_max, 3)}
 
 
+#: How far past the ends of the bridges the rasters are read (m).
+PAST_END_M = 12.0
+#: A deck lowered by less than this is not listed in QA.
+LOWERED_M = 0.05
+
+
+def crossing_qa(lowered: Mapping[str, float]) -> dict[str, Any]:
+    """QA of ``bridges.crossing``: the short bridges from ground to ground that are built,
+    and those the rule lowered, by deck, with the most it took off each (m)."""
+    down = {k: round(v, 2) for k, v in sorted(lowered.items()) if v >= LOWERED_M}
+    return {
+        "decks": len(lowered),
+        "lowered": len(down),
+        "lowered_max_m": max(down.values(), default=0.0),
+        "lowered_median_m": round(float(np.median(list(down.values()))), 2) if down else 0.0,
+        "lowered_m": down,
+    }
+
+
 class TransportStage:
     name = "transport"
     writes_glb = True  # ADR 0026: the gltf encoding is part of the fingerprint
@@ -537,7 +559,8 @@ class TransportStage:
     # 10: licence_refs as source IDs (#62); give-way side per region
     # 11: every style roughness used, one primitive each (issue 5)
     # 12: a deck under an open roof takes the height of the deck beside it (ADR 0020)
-    algorithm_version = "12"
+    # 15: a short bridge from ground to ground stays out of the trees (ADR 0020)
+    algorithm_version = "15"
     writes_tileset = True  # tiles.version enters the fingerprint (ADR 0087)
     upstream: tuple[str, ...] = ("prepare", "features", "terrain")
     lock_roles: tuple[str, ...] = ()
@@ -586,7 +609,9 @@ class TransportStage:
         tunnel_m: dict[str, float] = {}
         ground_rows: list[dict[str, Any]] = []
         deck_rows: list[dict[str, Any]] = []
-        recs = gdf.sort_values("feature_id").to_dict("records")
+        recs = mark_crossings(
+            gdf.sort_values("feature_id").to_dict("records"), cfg, self.footprints(feats)
+        )
         split = {r["feature_id"]: split_parts(r) for r in recs if skip_reason(r, cfg) is None}
         halo = ctx.aoi.halo(ctx.halo_m)
         top = grid.max_level
@@ -632,6 +657,7 @@ class TransportStage:
                         "_range": (p.start, p.end),
                         "_extended": p.extended_m,
                         "_level": max(p.level, 1),
+                        "_crossing": p.crossing,
                     }
                 )
 
@@ -932,6 +958,10 @@ class TransportStage:
                 )
                 for how in (BESIDE, FILLED, ROOFED)
             },
+            "crossings": crossing_qa(
+                {k: profiles[k].lowered_m for b in bridges.values() for k in b["decks"]
+                 if deck_info[k]["_crossing"]}
+            ),
             "max_height_m": round(max((b["deck_height_max_m"] for b in bridges.values()),
                                       default=0.0), 2),
             "tunnel_parts_skipped_m": round(sum(tunnel_m.values()), 1),
@@ -1266,17 +1296,27 @@ class TransportStage:
     def samplers(
         lines: list[BaseGeometry], prep: StageResult
     ) -> tuple[Callable[[Any, Any], Any], Callable[[Any, Any], Any]]:
-        """(DSM probe, DEM sampler) over the bounds of ``lines``."""
-        bounds = tuple(shapely.total_bounds(lines))
+        """(deck surface probe, DEM sampler) over the bounds of ``lines``, and as far past
+        them as the ends of a bridge are looked at (``bridges.crossing.end_reach_m``)."""
+        x0, y0, x1, y1 = (float(v) for v in shapely.total_bounds(lines))
+        bounds = (x0 - PAST_END_M, y0 - PAST_END_M, x1 + PAST_END_M, y1 + PAST_END_M)
         dem = DemSampler(prep.dir / prep.outputs["dem"]["file"], bounds)
-        dsm_out = prep.outputs.get("dsm")
-        if dsm_out:
-            return RasterProbe(prep.dir / dsm_out["file"], bounds), dem
+        files = surface_files(prep)
+        if files:
+            return DeckProbe(files, bounds), dem
 
         def nodsm(x: Any, y: Any) -> Any:
             return np.full(len(x), np.nan)
 
         return nodsm, dem
+
+    @staticmethod
+    def footprints(feats: StageResult) -> list[BaseGeometry]:
+        """The mapped building outlines, for :func:`~.bridges.mark_crossings`."""
+        if "buildings" not in feats.outputs:
+            return []
+        path = feats.dir / feats.outputs["buildings"]["file"]
+        return list(gpd.read_parquet(path, columns=["geometry"]).geometry.values)
 
     @staticmethod
     def open_roofs(
@@ -1325,7 +1365,7 @@ class TransportStage:
         bcfg = cfg["bridges"]
         heights = DeckHeights(
             [
-                DeckLine(p.line, width_for(r, cfg), max(p.level, 1))
+                DeckLine(p.line, width_for(r, cfg), max(p.level, 1), is_stairs(r), p.crossing)
                 for r in (recs if roofs else [])
                 if r.get("subtype") != "rail"
                 for p in split_parts(r)
@@ -1335,7 +1375,7 @@ class TransportStage:
         )  # fmt: skip
 
         def run(rec: Mapping[str, Any], parts: list[Part]) -> list[Part]:
-            return heights.extended(rec["geometry"], parts, width_for(rec, cfg))
+            return heights.extended(rec["geometry"], parts, width_for(rec, cfg), is_stairs(rec))
 
         return run
 
@@ -1356,7 +1396,9 @@ class TransportStage:
         dsm, dem = TransportStage.samplers([r["geometry"] for r in deck_rows], prep)
         bcfg = cfg["bridges"]
         lines = {
-            r["_deck"]: DeckLine(r["geometry"], width_for(r, cfg), r["_level"])
+            r["_deck"]: DeckLine(
+                r["geometry"], width_for(r, cfg), r["_level"], is_stairs(r), r["_crossing"]
+            )
             for r in deck_rows
             if r["feature_id"] not in rail_profiles
         }

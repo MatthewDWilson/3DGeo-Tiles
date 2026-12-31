@@ -85,6 +85,18 @@ def test_clip_area_and_one_feature_per_tile(built: dict[str, Any]) -> None:
         assert prim.texcoords is not None and prim.image is not None
 
 
+def test_procedural_ground_is_a_synthetic_appearance(built: dict[str, Any]) -> None:
+    """The fixture's ground is drawn from the land map, not the ortho: each terrain
+    tile's feature says its appearance is synthetic (docs, #460)."""
+    from three_dgeo_tiles.gltf.reader import read_property_table
+
+    tiles = built["res"]["tiles"].dir / "layers" / "terrain" / "tiles"
+    glbs = sorted(tiles.rglob("*.glb"))
+    assert glbs
+    for glb in glbs:
+        assert read_property_table(glb)["synthetic_appearance"] == [1], glb.name
+
+
 def test_geometric_errors(built: dict[str, Any]) -> None:
     doc = json.loads((built["res"]["terrain"].dir / "tileset.json").read_text())
 

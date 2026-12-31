@@ -316,14 +316,15 @@ The table describes the first eight profiles. For the others, see the comments i
 
 ### Method
 
-`prepare` turns the locked raw sources into four products on the processing grid:
+`prepare` turns the locked raw sources into five products on the processing grid:
 
 - a DEM and a DSM. Without a DSM source, the DSM is made from the LiDAR (ADR 0065);
 - an RGB ortho mosaic, if an imagery source is locked;
 - a buffered building-footprint layer;
-- a cropped and reclassified LiDAR point cloud with height above ground.
+- a cropped and reclassified LiDAR point cloud with height above ground;
+- a deck surface: the heights of the bridge decks that the LiDAR survey marks (section 6).
 
-It has no upstream stage. Its fingerprint covers the lock entries of roles `dem`, `dsm`, `imagery`, `lidar` and `buildings`, the `prepare` section of `config/pipeline.yml`, the AOI and halo, the tile grid and the algorithm version, currently `"4"` ([ADR 0014](decisions/0014-m4-stage-runner-prepare-features.md)).
+It has no upstream stage. Its fingerprint covers the lock entries of roles `dem`, `dsm`, `imagery`, `lidar` and `buildings`, the `prepare` section of `config/pipeline.yml`, the AOI and halo, the tile grid and the algorithm version, currently `"6"` ([ADR 0014](decisions/0014-m4-stage-runner-prepare-features.md)).
 
 Each product is a named, resumable step of the stage workspace: `dem`, `dsm`, `ortho`, `footprints`, and one `lidar/<tile>` step per tile. If a build is killed, the rerun repeats only the unfinished steps.
 
@@ -342,6 +343,7 @@ Each product is a named, resumable step of the stage workspace: `dem`, `dsm`, `o
 | `reclass.hag_min_m` | 2.0 | minimum height above ground for reclassification |
 | `reclass.from_classes` | [1, 6] | ASPRS classes eligible for reclassification (unclassified, building) |
 | `reclass.to_class` | 6 | target class (building) |
+| `reclass.noise_tops` | classes 7 and 18, `cell_m` 1.5, `over_m` 3.0, `min_points` 50, `min_share` 0.15, `min_cover` 0.1 | takes back the tops of tall buildings that a survey marks as noise; `{}` turns it off ([ADR 0065](decisions/0065-us-region-and-tucson.md), amendment) |
 | `runtime.workers` | 8 | LiDAR tiles processed in parallel, capped at the CPU count. Not fingerprinted |
 
 #### Source paths
@@ -455,6 +457,8 @@ The reclassification rule comes from the M3 evidence report. In the Kaiapoi surv
 - `three_dgeo_tiles/prepare/lidar.py:laz_name`: names the output tile.
 - `three_dgeo_tiles/prepare/lidar.py:pipeline_stages`, `where_clause`: build the PDAL stage list and the overlay condition.
 - `three_dgeo_tiles/prepare/lidar.py:tile_footprints`: writes the footprint subset for a tile's bounds.
+- `three_dgeo_tiles/prepare/deck_surface.py:tile_surface`, `merge`, `write_surface`: the surface bridge decks are measured on.
+- `three_dgeo_tiles/prepare/tall.py:TopFinder`, `restore_tops`: look for buildings whose top is in the noise classes while the tiles are prepared, then take those tops back, once per building over all its tiles (`building_top` decides).
 - `three_dgeo_tiles/prepare/lidar.py:reclassify_tile`: the worker. Unzips if needed, runs the pipeline (streaming in 1 M-point chunks where possible) and returns counts and histograms.
 - `three_dgeo_tiles/pipeline/runner.py:Workspace.step`, `Workspace.parallel_steps`, `atomic_output`: resumable steps, the spawned worker pool, and atomic file output.
 
@@ -1400,14 +1404,22 @@ The same `drape` function is used for deck tops, rail beds and water surfaces. E
 
 #### Bridge decks (ADR 0020)
 
-The prepared point cloud has no bridge-deck class, so deck height comes from the 1 m LiDAR DSM. `deck_profile` measures one profile per deck part:
+Deck height comes from the 1 m LiDAR DSM, or from the prepared **deck surface** (`prepare/deck_surface.py`, [ADR 0020](decisions/0020-m10-delivery-and-bridges.md), amendment of 1 January 2027) where the survey marks at least half of the deck's stations as a bridge (`prepare.deck_classes`: 17 in the ASPRS list, 13 in Luxembourg's survey). That surface is the median of the bridge points; nothing in the cells beside them; elsewhere the highest point that is no vegetation, wire, pylon or noise, and never more than the DSM. "DSM" in the steps below means the one that the deck uses. `deck_profile` measures one profile per deck part:
 
 1. **Stations** every `station_m` (2.0 m) along the centreline.
 2. **Samples:** at each station, 5 DSM samples across the deck, evenly spaced over ± min(width/4, `sample_half_width_m` = 1.5 m). The DSM is read by nearest pixel, with no gap filling. The station value is their median.
 3. **Gaps:** stations without DSM values are interpolated. A rolling centred median over `median_window` (5) stations removes lamp posts and vehicles. The profile is held at or above the DEM.
 4. **End pinning:** an end within `end_pin_m` (1.0 m) of the DEM is set to the DEM, so the deck meets the draped road. A higher end keeps its measured height, and the step is recorded as `end_step_m`. Pinning every end would flatten decks whose Overture range starts or stops mid-span.
-5. **Grade limit:** the profile is replaced by its lower envelope with slope `max_grade` (0.08), min_j(z_j + grade·|s − s_j|). This removes what the DSM sees above the deck, such as an overpass or trees, and keeps real ramps. Stations more than 0.5 m above the envelope (`OCCLUDED_M`), except pinned ends, are treated as occluded. They are re-interpolated from the other stations, and the envelope is taken again. The share of clipped stations is recorded as `grade_clipped_share`.
+5. **Grade limit:** the profile is replaced by its lower envelope with slope `max_grade` (0.08), min_j(z_j + grade·|s − s_j|). This removes what the DSM sees above the deck, such as an overpass or trees, and keeps real ramps. Decks measured on the deck surface may be as steep as `max_grade_marked` (0.12), and stairs mapped as a bridge (class `steps` with the bridge flag) as steep as `max_grade_stairs` (0.8). Stations more than 0.5 m above the envelope (`OCCLUDED_M`), except pinned ends, are treated as occluded. They are re-interpolated from the other stations, and the envelope is taken again. The share of clipped stations is recorded as `grade_clipped_share`.
 6. **No DSM:** a deck with no DSM sample at all is flat between its ground heights at the two ends, and recorded as `fallback`.
+
+**Short bridges from ground to ground** (`mark_crossings`, `crossing_limit`; [ADR 0020](decisions/0020-m10-delivery-and-bridges.md), amendment of 1 January 2027; settings `transport.bridges.crossing`): under trees the DSM is the treetops over the whole deck. A bridge part of at most `max_length_m` (20 m), no stairway and no railway, whose two ends each lie within 0.5 m of a ground road and at least 1 m from any other bridge part, must start and end on the ground. One that ends within `building_clear_m` (2 m) of a building is left out, unless at least half of it lies inside a building. After step 6, unless the survey marks the deck:
+
+1. **Ground at an end:** g = the highest DEM value from 0 to `end_reach_m` (8 m) past the end, every 2 m along the direction of the deck.
+2. **Limit:** z(s) ≤ min over both ends of g + `end_clearance_m` (0.5 m) + `max_grade` · distance to that end, and never below the DEM.
+3. **Ends** within `end_pin_m` of the DEM are set to it.
+
+The limit only lowers. QA lists the decks and how much each came down (`bridges.crossings`). At 13 sites, 171 unmarked decks meet the conditions and 84 come down by more than 0.3 m (median 5.0 m). On 99 marked decks with their marks hidden, the mean error falls from 0.81 to 0.40 m.
 
 **Decks under an open roof** (`DeckHeights`): where a shelter covers a footpath on a bridge, the DSM shows the roof, not the deck. The roofs are the open roofs on mapped bridges of section 5.7 (`open_roofs_on_decks`: class, mapped level and share over the deck; the settings are `buildings.bridge_roof`), widened by 0.5 m. A DSM sample under one is replaced:
 
@@ -1570,6 +1582,7 @@ Dash patterns are centred on each segment, so both ends look alike. A line short
 - `three_dgeo_tiles/transport/bridges.py:deck_profile`, `grade_envelope`: measure a deck profile from the DSM; lower grade envelope.
 - `three_dgeo_tiles/transport/bridges.py:extend_decks`: moves high deck ends to the abutment (DEM test, then DSM test).
 - `three_dgeo_tiles/transport/bridges.py:low_zone`: deck footprint where the deck is less than `ground_cut_below_m` above the DEM.
+- `three_dgeo_tiles/transport/bridges.py:surface_files`, `deck_source`: the rasters that deck heights are read from, and the one a deck uses, in the transport, buildings, barriers and furniture stages.
 - `three_dgeo_tiles/transport/bridges.py:profile_sampler`, `skirt`, `RasterProbe`: deck-top height function, walls and underside, nearest-pixel DSM reader.
 - `three_dgeo_tiles/transport/rail.py:rail_profile`, `span_dips`, `running_median`, `upper_envelope`: the grade-limited rail profile.
 - `three_dgeo_tiles/transport/rail.py:profile_sampler`, `deck_profile_from_rail`, `profile_stats`: bed height function, rail deck profiles, QA statistics.
@@ -2005,7 +2018,7 @@ Outputs, in `work/vegetation/<fp16>/`:
 - `_steps/*.json`: resumable step results per LAZ tile and per L2 cell. They hold the trees and patches (WKB hex, relief grids base64), so a killed run resumes.
 - `tiles/<level>/<ix>_<iy>.glb`: one GLB per L3 cell, plus one per L1 and L2 cell with a canopy surface.
 - `tileset.json`: the layer tileset (explicit quadtree; REPLACE with the mid-level surfaces, ADD without).
-- `_companion.parquet`: GeoParquet (zstd) with one row per feature. Trees are trunk points and patches polygons, with `ground_elev_m`, `base_elev_m`, `top_elev_m`, `area_m2` and `tile_ids`. Trees also have `crown_radius_m`, `crown_area_m2`, `surface_elev_at_point_m` (the tree top), `style_seed` and `style_choices` (archetype, detail, crown colour). `reconstruction_params` records `chm_res_m` and `classes`. `licence_refs` lists the LiDAR and DEM sources, and for a tree the sources that decided its species or leaf habit (§11, *Licence provenance*).
+- `_companion.parquet`: GeoParquet (zstd) with one row per feature. Trees are trunk points and patches polygons, with `ground_elev_m`, `base_elev_m`, `top_elev_m`, `area_m2` and `tile_ids`. Trees also have `crown_radius_m`, `crown_area_m2`, `surface_elev_at_point_m` (the tree top), `style_seed` and `style_choices` (archetype, detail, crown colour), and `species_source` (where the species came from: `user`, `recorded`, `city`, `local_land_cover`, `global_land_cover` or `generic`). A tree drawn with a library model in the detail tiles also has `model_name`, `model_version` and `model_sha256` (the pinned 3DGeo-Flora release's version and digest, ADR 0150 part 2); without one they are null. The tiles' property tables carry `species_source`, `model_name` and `model_version` but not the digest; the manifest's `models` lists each model used once, with its scientific name (from `catalogue.json`), digest, licence and credit. `reconstruction_params` records `chm_res_m` and `classes`. `licence_refs` lists the LiDAR and DEM sources, and for a tree the sources that decided its species or leaf habit (§11, *Licence provenance*).
 - `vegetation_qa.json` records:
   - counts of points, detected tops, crowns under 4 m², trees by archetype and by height band (3–6, 6–15, ≥ 15 m);
   - trees dropped in buildings, and trees moved or dropped by the street rule;
@@ -2093,6 +2106,8 @@ From the style profile → `barrier.rules` (default style; `switzerland` and `lu
 | `driveway_gap_m` | 3.0 | Gap left in a front line. |
 | `front_weights` | none 0.3, low_wall 0.25, hedge 0.2, picket_fence 0.25 | Front type per plot. |
 | `side_weights` | paling_fence 0.85, hedge 0.15 | Type of side and edge lines. |
+
+Rule lines also stop at water: at the mapped polygons, and at the channel that the `water` stage draws for each water line (`water.channel_width_m`, through the same function, `water.stage.channels`). A bare line has no width, so it would cut nothing out of a fence.
 
 Code constants in `three_dgeo_tiles/barriers/rules.py`, `mesh.py` and `stage.py`:
 
@@ -3355,7 +3370,7 @@ The `furniture` stage runs only when the style has a `furniture` section ([ADR 0
 | `parked_cars` | **By rule**, in a share of the car-park bays and, as an option, in kerbside strips | 0116, 0134 |
 | `wires` | Between mapped poles that are joined by a mapped line | 0123 |
 
-- **Position.** An object mapped on the carriageway is moved to its edge. If that is further than `max_move_m`, it is dropped. Objects stand on the drawn terrain.
+- **Position.** An object mapped on the carriageway is moved to its edge. If that is further than `max_move_m`, it is dropped. Objects stand on the drawn terrain. On a bridge they stand on its deck ([ADR 0112](decisions/0112-street-furniture-and-kerbs.md), amendment of 31 December 2026): an object that belongs to a street (a lamp placed by rule, a sign, a signal, a gate, a car in a kerbside bay) follows that street's own deck, and a mapped object takes the deck's height when the source gives it a level of 1 or more, or a bridge tag, and its point lies over a mapped deck. The deck heights are the transport stage's, and the margin and the blend back to the terrain past the deck's end are those of the barriers (`barriers.bridges`). A mapped object without a level over a high deck stays on the terrain and is listed in `furniture_qa.json` under `on_bridges.left_on_the_ground`.
 - **Direction.** The mapped direction, if there is one. Otherwise an object faces the nearest street.
 - **Side of the road** comes from the region's `traffic_side`.
 - **Out of the way (ADR 0112, amendment of 29 December 2026).** A sign or signal never stands in a carriageway: it moves back along its own road, else outwards, and is left out when no place is clear. A lamp placed by rule keeps to the road side of a footpath. A bus shelter across the edge of a raised footpath moves off it when a clear place is within 3 m. Kerbside cars and parking strips keep `corner_clear_m` (6 m) clear of joining streets and `stop_clear_m` (6 m) of bus stops.
@@ -3403,13 +3418,13 @@ With `vegetation.species_from_land` on, and a style that names no plants of its 
 
 1. **Which plants.** The plant mix for the site is picked once, at the AOI's centre: by ecoregion, then country, then biome. Each land class takes the mix's `low` list, a list of model names with weights. The water edge takes the wetland list.
 2. **Where.** The cells of the land map are joined into zones by land class. These rules then apply:
-   - Scrub and wetland are planted. Forest is a planted class, but gets no plants yet: the mixes name two ferns for temperate forest, and the stage has no models for them, so QA lists them under `unknown_models`.
+   - Scrub and wetland are planted. Forest is planted as an understorey (two ferns in the temperate mixes), and only under or beside trees: where the surface model is at least 3 m above the ground, or within 2 m of such a place. The land map's forest cells are coarse and take in clearings and paddock edges. Where there is no surface model, or it has a hole, the forest plants stay.
    - Grassland is planted only where the map says its origin is native. Global land cover gives no origin, so with global data alone no grassland is planted.
    - Bare land is planted only within 500 m of mapped sea, because the mixes' bare plants are dune plants.
    - Mapped lawns and fields (park, grass, garden, pitch, golf course, residential, farmland and similar) are not planted.
    - Built land, cropland, orchard, mangrove, water and unknown cells are not planted.
 3. **Water.** The water edge is a 3 m strip beside water and comes before the land classes. Raupō and kuawa grow in shallow water, so they stand only in a 2 m margin of water at least 5 m wide. Nothing is planted beside drains, ditches, swimming pools, reflecting pools, fountains and wastewater ponds, nor along the sea.
-4. **How densely.** Each land class has a share of lattice cells that are planted: grassland 0.7, wetland 0.7, scrub 0.6, forest 0.2, bare 0.15. A tall model stands in loose groups 2.5 m apart, any other in drifts 0.8 m apart. These values are estimates.
+4. **How densely.** Each land class has a share of lattice cells that are planted: grassland 0.7, wetland 0.7, scrub 0.6, forest 0.2, bare 0.15. A tall model stands in loose groups 2.5 m apart, any other in drifts 0.8 m apart. Three plants have their own spacing: pūrei in drifts 1.5 m apart, bracken in drifts 2.0 m apart and crown fern in loose groups 1.0 m apart. These values are estimates.
 5. **Everything else is as for a style:** the clearances, the placing by lattice and hash, the two tile levels and the limits.
 
 The landcover stage's site record, the version of these rules and a digest of the mixes join the stage's fingerprint only when plants are chosen this way. QA gains `from_land`: the mix of each class, models the library does not have, and the area of each zone.
@@ -3431,6 +3446,14 @@ With `vegetation.species_from_land: true`, tree species follow the land they sta
 4. **Species.** For a tree without species from a user's file, a named point comes next: a tree matched to a point with a species or genus (OpenStreetMap's `natural=tree` through `osm.trees`, or an inventory file), within max(crown radius, 1.5 m), one to one and nearest first, takes that species, and the record sets the tree's shape. Otherwise the `vegetation` stage takes a species mix for its land: the ecoregion's, then the country's, then the biome's. The draw is seeded and limited to species whose form matches the tree's shape.
 5. **Trees that keep today's choice:** street, garden and park trees, and trees on built, bare, orchard or unknown land. So do trees for which no mix has a matching shape.
 6. **Adjustments:** a tree in a water cell takes the wetland mix, and one in cropland the grassland mix.
+7. **Natural range** ([ADR 0151](decisions/0151-plants-from-land-cover.md), amendment of 1 January 2027). The mix's row is filtered by where each plant grows, from the World Checklist of Vascular Plants (Kew; CC BY 4.0), before the draw:
+   - **Kept:** an entry native in a botanical country within 50 km of the AOI; one introduced there, unless the land map says the cell is native; and a species whose genus is native there, standing in for its relative.
+   - **Dropped:** every other entry.
+   - **Added:** library models native in a botanical country the AOI itself meets, whose climate suits the cell's biome and whose habitats include the cell's land. On grassland and cropland an introduced grass counts too. They share a quarter of the row's weight, or all of it when nothing was kept.
+   - **Nothing left:** the row is used as it was.
+   A stand-in's `reconstruction_method` says so. Products whose trees were chosen this way credit WCVP.
+8. **The generic choice** (a tree with no species) keeps the archetype's models that grow in the region (the species or its genus, native or introduced within 50 km). If there are none, it keeps those whose climate suits the biome. So a Kaiapoi street tree is no longer drawn as a jacaranda.
+9. **Gaps:** inside an area of `library/gaps.geojson` where a genus is naturally missing, such as the beech gap of central Westland, a natural-land tree's row loses that genus.
 
 ### Parameters
 
@@ -3442,10 +3465,10 @@ With `vegetation.species_from_land: true`, tree species follow the land they sta
 
 ### Outputs
 - **In the work folder:** `landcover_map.tif` (the four properties, and in bands 5 to 8 which source gave each), `landcover_preview.png`, `landcover_ecoregions.geojson` and `landcover_qa.json`, which lists the sources used, the share of each value and any class codes without a mapping.
-- **In `vegetation_qa.json`:** `species_from_land`, with the number of trees from each kind of source (`recorded` among them), the named points read, matched and not resolved to a taxon, the mixes used, and the trees for which a mix had no matching shape.
+- **In `vegetation_qa.json`:** `species_from_land`, with the number of trees from each kind of source (`recorded` among them), the named points read, matched and not resolved to a taxon, the mixes used, and the trees for which a mix had no matching shape. Its `natural_range` part gives the site's botanical countries (`near`, `home`), the trees by route (`in_range`, `introduced`, `stand_in`, `no_range`, `added`, `unfiltered`), the share kept as introduced, the entries dropped and the library species left out for want of a climate.
 
 ### Code
-`three_dgeo_tiles/landcover/`: `stage.py`, `mapping.py` (mapping files), `landmap.py` (merging sources), `ecoregion.py` and `reader.py`. The mixes are in `three_dgeo_tiles/vegetation/mixes/`. [EXTENDING.md](EXTENDING.md#plants-from-land-cover) explains how to add to them.
+`three_dgeo_tiles/landcover/`: `stage.py`, `mapping.py` (mapping files), `landmap.py` (merging sources), `ecoregion.py` and `reader.py`. The mixes are in `three_dgeo_tiles/vegetation/mixes/`, and the natural-range filter, shared with the ground cover stage, in `three_dgeo_tiles/vegetation/ranges.py`. [EXTENDING.md](EXTENDING.md#plants-from-land-cover) explains how to add to them.
 
 ### Limitations
 - **Origin is unknown** with global sources, which can't tell native forest from plantations. Such land takes the mix for native vegetation.
