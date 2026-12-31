@@ -42,6 +42,7 @@ Models of well-known buildings that the project has made itself. [ADR 0156](../d
 | Pah Homestead | Auckland | 0.19 m in any direction; 0.07 m on the slate roofs | 0.72 m, without the verandah and the porch; 0.61 m on the roofs of the main house | 14,958 | Taken as out of copyright, except a store of 2010; opt-in and removed on request |
 | Highwic | Auckland | 0.09 m in any direction; 0.07 m on the slate roofs | 0.36 m; 0.16 m on the slate roofs, and 1.78 m on the chimneys, which it loses | 11,612 | Taken as out of copyright; opt-in and removed on request |
 | St Mary's Church, Parnell | Auckland | 0.09 m in any direction | 0.18 m | 14,694 | Out of copyright; opt-in and removed on request |
+| St Patrick's Basilica | Oamaru | 0.08 m in any direction | 1.29 m | 14,938 | Out of copyright; opt-in and removed on request |
 | ChristChurch Cathedral, before the 2011 earthquakes (the default) | Christchurch | 0.18 m on the roofs that still stand | 0.21 m on the same roofs; no tower or west front, which are gone | 14,698 | Out of copyright; opt-in and removed on request |
 | ChristChurch Cathedral, as surveyed in December 2024 | Christchurch | 0.15 m (median, not RMSE) from a 1 m grid | 0.31 m (median) | 7,954 | As above |
 
@@ -927,3 +928,30 @@ Distance from the LiDAR points of 2024, in any direction, in metres:
 - **Partly hidden:** trees cover the lower half of both long sides, so some windows there follow the ones that can be seen.
 - **The windows' pictures aren't shown.** The glass over the entrance is a modern artist's work, so the model has plain dark glass.
 - **Rights:** Mountfort died in 1898. We don't know who designed the move of 1982.
+
+## St Patrick's Basilica, Oamaru
+
+![Left: plain grey blocks without columns or domes. Right: the model, a cream stone church with a broad flight of steps, a columned porch, two open towers with small domes, and a large dome with a green copper cross at the back](../evidence/building-models/st-patricks-oamaru-current-code.jpg)
+
+*Left: what the code makes today from the same LiDAR. Right: the model, from the north-east. Drawn with a simple script, not in the viewer. LiDAR: Otago Regional Council and Toitū Te Whenua Land Information New Zealand, CC BY 4.0.*
+
+Francis Petre designed this church of Oamaru stone. It was built in three stages from 1893 to 1918, and the large dome came last.
+
+Distance from the LiDAR points of 2021, in any direction, in metres:
+
+| Part | Points | The model, RMSE | Today's code, RMSE |
+|---|---|---|---|
+| All, above 18.2 m | 4,843 | 0.08 | 1.29 |
+| Nave | 1,498 | 0.06 | 0.14 |
+| Aisles | 700 | 0.06 | 2.28 |
+| Transept and back | 1,085 | 0.09 | 0.73 |
+| Block over the entrance | 387 | 0.08 | 0.28 |
+| Portico | 307 | 0.11 | 0.88 |
+| Main dome | 417 | 0.11 | 0.39 |
+| Towers | 449 | 0.12 | 2.78 |
+
+- **What it adds:** the three domes, the columns, the steps, the doors and windows, the stone courses of the towers, and both aisles, which the map's outline leaves out.
+- **Sizes:** the roofs and domes from LiDAR, and the rest from three photographs, whose cameras were worked out from LiDAR. One was taken soon after 1918, and the others in 2011 and 2012.
+- **Not seen in a photograph:** the south side, which mirrors the north side, and the walls at the back, which are plain.
+- **The two statues are plain shapes,** not copies of the sculptures.
+- **Rights:** Petre died in 1918. We don't know who designed the later small changes.

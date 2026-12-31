@@ -50,6 +50,7 @@ DIGESTS = {
     "sky_tower": "dd53224ae8aba9a2",
     "st_matthews_auckland": "2d104bf534ae923e",
     "st_patricks_auckland": "29d05a2c73f5728b",
+    "st_patricks_oamaru": "e3da2bc73fc614e7",
     "stone_store_kerikeri": "3d98693b0496cafc",
     "victoria_clock_tower": "dfac15a2c7e4c39c",
 }
@@ -896,3 +897,26 @@ def test_st_marys_parnell_matches_its_measurements() -> None:
     assert wall[:, 1].min() == pytest.approx(-4.75, abs=1e-3)  # the porch
     assert wall[:, 0].min() == pytest.approx(-8.42, abs=1e-3)  # the east aisle
     assert wall[:, 0].max() == pytest.approx(12.95, abs=1e-3)  # the north-west wing
+
+
+def test_st_patricks_oamaru_matches_its_measurements() -> None:
+    """The heights and distances that LiDAR gives for the roofs and the domes."""
+    m = models.build("st_patricks_oamaru")
+    turn = np.radians(71.71)
+    c, s = np.cos(turn), np.sin(turn)
+
+    def points(material: str) -> np.ndarray:
+        v = np.concatenate([q.vertices for q in m.solids if q.material == material])
+        return np.stack([v[:, 0] * c + v[:, 1] * s, v[:, 1] * c - v[:, 0] * s, v[:, 2] + 16.1], 1)
+
+    roof, dome = points("iron"), points("dome")
+    ridge = roof[roof[:, 2] > 30.98]
+    assert ridge[:, 2].max() == pytest.approx(30.985, abs=1e-3)  # the ridge of the nave
+    assert abs(ridge[:, 0]).max() < 1e-3
+    assert abs(roof[:, 0]).max() == pytest.approx(8.73, abs=1e-3)  # the eaves of the aisles
+    large = dome[dome[:, 2] > 38.5]
+    assert large[:, 2].max() == pytest.approx(43.05, abs=1e-3)
+    assert large[:, 1].mean() == pytest.approx(32.03, abs=1e-2)  # the middle of the main dome
+    small = dome[(dome[:, 2] < 36) & (dome[:, 0] > 0)]
+    assert (small[:, 0].min() + small[:, 0].max()) / 2 == pytest.approx(9.30, abs=1e-3)
+    assert m.bounds[1][2] + 16.1 == pytest.approx(47.53, abs=0.02)  # the copper cross
