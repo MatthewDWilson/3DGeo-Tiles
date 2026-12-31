@@ -3028,7 +3028,7 @@ What became of all 17,750 registered trees, by their registered height:
 | Over 20 m | 47% | 41% | 6% | 5% | 1% |
 
 - **Trees over 5 m are nearly all there.** Of the trees that are not drawn, 81% are up to 5 m tall: we draw no tree under 3 m, and a young street tree gives few LiDAR points.
-- **Tall trees stand in the wrong place by a few metres.** A tree is put under the highest point of its crown, which is often not above the trunk.
+- **Tall trees are often a few metres from the registered position.** A tree is put under the highest point of its crown. We tested five other points, such as the crown's middle with and without weighting by height, on 8,902 crowns that hold exactly one registered tree. The best was about 0.3 m nearer at the median. The same test with the register moved gives about the same gain, so it says nothing about the trunk. The highest point stays.
 - **Neighbours merge.** Where crowns touch, two trees are often drawn as one, which also makes the drawn crowns wider.
 - **Limits of the register:** 97% of its positions are marked approximate, so part of every distance is its own. 16% of the trees were last inspected before 2010, and heights agree better for the recently inspected ones.
 - **Code:** `scripts/evaluate/score_trees.py`; tests in `packages/core/tests/unit/test_score_trees.py`.
