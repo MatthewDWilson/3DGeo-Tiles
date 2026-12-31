@@ -14,6 +14,7 @@ Models of well-known buildings that the project has made itself. [ADR 0156](../d
 | Larnach Castle | Otago Peninsula, Dunedin | 0.22 m | 0.41 m | 4,216 | Out of copyright; the name is a registered trade mark |
 | Church of the Good Shepherd | Lake Tekapo | 0.07 m; 0.10 m on a survey not used for the shape | 0.25 m on both | 1,744 | In copyright by our test: opt-in, removed on request |
 | First Church of Otago | Dunedin | 0.14 m | at least 2.50 m; the spire is missing | 14,182 | Out of copyright |
+| Ferry Building | Auckland | 0.16 m | 0.30 m | 14,976 | Mostly out of copyright; the fifth storey of 1988 may not be: opt-in, removed on request |
 
 "What we draw today" is the shape the current code makes from the same LiDAR. Every model has a record beside its code, in `packages/core/src/three_dgeo_tiles/buildings/models/`, with its position, sources, credits, accuracy and rights.
 
@@ -169,3 +170,26 @@ Dunedin isn't one of our sites. For the comparison, we ran the project's roof re
 - **Measured from photographs:** the windows, doors, buttresses and thin tips. We worked out where the camera stood for one photograph of 1906 and one of 2023, from points that LiDAR also measured. Most sizes read from both agree within about 0.4 m, and the tower's highest windows within 0.7 m.
 - **Copied:** the east side below the roofs, from the west side. No open photograph we found shows it.
 - **Left out:** window tracery, carvings, the smallest spirelets, the ridge ornaments, the bell, fences and lamps.
+
+## Ferry Building, Auckland
+
+![Left, a plain grey block with a pointed tower. Right, the model with its brick and stone fronts, columns, arches, clock tower and terrace](../evidence/building-models/ferry-building-current-code.jpg)
+
+*From the harbour, north-north-west. Left: the shape that today's code makes, without colours. Right: the model. Drawn with a simple script, not in the viewer. Contains data sourced from Toitū Te Whenua Land Information New Zealand and partners, CC BY 4.0.*
+
+Distance from the points of the 2024 Auckland LiDAR (CC BY 4.0) inside the building's OpenStreetMap outline, in metres, by height above the ground:
+
+| Part | Points | Model: median | 90% within | RMSE | Today: median | 90% within | RMSE |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Whole building | 12,440 | 0.06 | 0.22 | **0.16** | 0.07 | 0.44 | **0.30** |
+| Ground storey, below 6.5 m | 1,052 | 0.08 | 0.25 | 0.15 | 0.25 | 0.56 | 0.35 |
+| Second and third storeys, 6.5 to 16 m | 1,684 | 0.10 | 0.31 | 0.18 | 0.26 | 0.56 | 0.35 |
+| Fourth storey, 16 to 21 m | 1,129 | 0.13 | 0.34 | 0.20 | 0.28 | 0.59 | 0.37 |
+| Roof, 21 to 25 m | 7,406 | 0.04 | 0.13 | 0.08 | 0.04 | 0.12 | 0.10 |
+| Tower, above 25 m | 1,169 | 0.14 | 0.57 | 0.36 | 0.19 | 0.74 | 0.67 |
+
+- **The gain is in the fronts and the tower.** Today's code already draws the roof well.
+- **An independent test:** the older 2016 to 2018 survey, a 1 m grid, wasn't used for the shape. Away from edges, the median difference is 0.08 m for the model and 0.09 m for today's shape. The grid shows mainly the roof, where the two are alike.
+- **Measured from photographs:** windows, columns, arches and clock faces, in three photographs of 2007 whose camera positions we worked out from LiDAR points. The bays are drawn evenly about the middle.
+- **Copied:** the east end, from the west end. No open photograph we found shows it.
+- **Left out:** statues, lettering, ornament, signs, and the furniture on the terrace. A flag on the mast in the LiDAR isn't modelled, which is the largest difference in the tower row.
