@@ -2,13 +2,31 @@
 
 All notable changes to 3DGeo-Tiles are recorded here. The format loosely follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions follow [Semantic Versioning](https://semver.org); see `VERSIONING.md` for the project's policy and why it starts at 0.1.0.
 
-## [0.309.0] — 2027-01-01
+## [0.310.0] — 2027-01-01
 
 ### Fixed
 - **Towers that a survey cut off get their tops back** (register row 68, #361). Some LiDAR surveys put every point above a set height in the noise class, so a tower ended at 40 or 74 m. The prepare stage now finds building outlines whose noise points carry on from the building's own points, and gives those points the building class. The decision is made once for each building, over all its tiles. Points over another building's own footprint stay noise.
   - **Tucson:** Bank of America Plaza goes from 19.9 to 83.5 m, One South Church from 73.4 to 98.9 m, and the Pima County Legal Services Building from 74.4 to 79.0 m.
   - **Other sites:** none of the other 12 changes.
 - **Setting:** `prepare.reclass.noise_tops` (ADR 0065 amendment).
+
+## [0.309.0] — 2027-01-01
+
+### Changed
+- **The `detailed` preset draws the plant library's trees** (owner, hub #65, 31 December 2026). Until now only `--season` turned them on, so `detailed` drew the plain tree forms. The style key `tree.library_models: true` turns instancing on, and `--detail` carries it to a regional style. A build with it needs `3dgeo-tiles fetch-library` once. At Kaiapoi it adds 29% to the detailed product (155.6 → 200.3 MB) and 73 s. The opt-in target is now 40% (ADR 0120, update). Ground cover follows after a test (ADR 0155, update). Against the plain build (144.1 MB) the preset with library trees is +39%, and a season build +50%: inside the targets of 40% and 55% (ADR 0120, update).
+
+## [0.308.4] — 2027-01-01
+
+### Fixed
+- **A product with the season slider and street furniture drew nothing in the viewer.** The viewer's season shader reads each instanced tile's phenology set, and the furniture tiles had none, so the shader failed to compile and Cesium stopped drawing. In a season product, street furniture now carries the set, with code 0 (no seasons), as tree bark does. Products without the slider are unchanged. Season products with furniture built earlier must be rebuilt (ADR 0092, update). The viewer tests also stop waiting as soon as Cesium reports an error (#501).
+
+## [0.308.3] — 2027-01-01
+- **`vegetation.instancing.mid_range.close_split`** (default 1, as before): 0 puts the close level's full models in the middle quarter's own 128 m tile, split only over budget, so there are a quarter as many close tiles. At Kaiapoi the 1,132 close tiles of 64 m held 36.6 MB, 30.6 MB of it their JSON (flora). Without `close_distance_m`, nothing changes.
+
+## [0.308.2] — 2027-01-01
+
+### Added
+- **Models of ten more landmark buildings** in New Zealand, each with its record of sources and rights: Olveston (Dunedin), the Water Tower (Invercargill), the Stone Store (Kerikeri), the National Tobacco Company Building (Napier), the Hokitika Clock Tower, the Basilica of the Sacred Heart (Timaru), the Bath House, now Rotorua Museum (Rotorua), Riccarton House (Christchurch), Old Government House and Pah Homestead (Auckland). They are opt-in, and no build places them yet. The page about building models compares each one with LiDAR and lists what is simplified (#498).
 
 ## [0.308.1] — 2027-01-01
 

@@ -118,6 +118,12 @@ def build_context(
             "--style and --detail as the build (for example acquire --style detailed, or "
             "acquire --style styles/sonoran.json --detail), or acquire --only osm.boundaries"
         )
+    # The detailed preset's library trees (owner, hub #65, 31 December 2026): instancing
+    # on, as --season does, so close views draw the plant library's models
+    if (style.doc.get("tree") or {}).get("library_models"):
+        veg = dict(config["vegetation"])
+        veg["instancing"] = {**dict(veg.get("instancing") or {}), "enabled": True}
+        config = {**config, "vegetation": veg}
     return BuildContext(
         aoi=aoi,
         halo_m=lock.halo_m,
