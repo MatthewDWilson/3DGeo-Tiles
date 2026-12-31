@@ -185,7 +185,11 @@ def common_climates(species: Counter[str]) -> list[str]:
 
 
 def ranges(wcvp: Path, library: Path) -> dict[str, object]:
-    """``ranges.json``: a doubtful record or an extinct one is left out."""
+    """``ranges.json``: a doubtful record or an extinct one is left out.
+
+    A genus in :data:`MOVED` takes, besides its own range, only the ranges of the species
+    that once carried its name (their synonyms in the checklist), never the whole new
+    genus: ``Ammophila`` is marram's coasts, not everywhere ``Calamagrostis`` grows."""
     species, genera = named_taxa(library)
     spelt = {re.sub(r" [x×] ", " × ", s): s for s in species}
     of: dict[str, set[tuple[str, str]]] = defaultdict(set)

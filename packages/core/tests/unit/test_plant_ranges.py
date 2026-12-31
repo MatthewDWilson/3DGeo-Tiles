@@ -169,6 +169,9 @@ def test_a_split_genus_keeps_the_places_of_its_old_species() -> None:
     for name in ("Cyathea", "Fuscospora", "Weinmannia", "Prumnopitys", "Dysoxylum", "Nestegis"):
         assert "NZN" in genera[name]["native"].split(), name
     assert genera["Waterhousea"]["native"] == "NSW QLD"  # not all of Syzygium
+    # the species that had the old name, not all of Calamagrostis or Nothofagus
+    assert "MON" not in genera["Ammophila"]["native"].split()
+    assert set(genera["Fuscospora"]["native"].split()) == {"CLC", "NZN", "NZS", "TAS"}
 
 
 def test_american_mesquite_is_neltuma() -> None:
