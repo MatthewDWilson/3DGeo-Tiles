@@ -124,11 +124,17 @@ def split_parts(rec: Mapping[str, Any], min_length_m: float = 0.5) -> list[Part]
 
 @dataclass(frozen=True)
 class DeckLine:
-    """The centreline of one mapped bridge part, its mapped width and level."""
+    """The centreline of one mapped bridge part, its mapped width and level, and whether it
+    is a stairway."""
 
     line: BaseGeometry
     width_m: float
     level: int = 1
+    stairs: bool = False
+
+
+def is_stairs(rec: Mapping[str, Any]) -> bool:
+    return bool(rec.get("class") == "steps")
 
 
 def mapped_level(source_properties: str | None) -> int:
@@ -151,7 +157,11 @@ def deck_lines(
             else float(width_by_class.get(str(r.get("class")), default_m))
         )
         # a part mapped as a bridge without a level is above the ground all the same
-        out += [DeckLine(p.line, width, max(p.level, 1)) for p in split_parts(r) if p.kind == DECK]
+        out += [
+            DeckLine(p.line, width, max(p.level, 1), is_stairs(r))
+            for p in split_parts(r)
+            if p.kind == DECK
+        ]
     return out
 
 
@@ -245,8 +255,10 @@ def deck_profile(
     dsm: Callable[[FloatArray, FloatArray], FloatArray],
     dem: Callable[[Any, Any], FloatArray],
     cfg: Mapping[str, Any],
+    stairs: bool = False,
 ) -> DeckProfile:
-    """Measure the deck profile of one bridge part (module docstring)."""
+    """Measure the deck profile of one bridge part (module docstring). ``stairs`` may be as
+    steep as ``max_grade_stairs``."""
     step = float(cfg["station_m"])
     length = float(line.length)
     n = max(int(np.ceil(length / step)), 1)
@@ -285,7 +297,7 @@ def deck_profile(
         if z[k] - ground[k] <= pin:
             z[k] = ground[k]
             pinned[k] = True
-    grade = float(cfg["max_grade"])
+    grade = float(cfg["max_grade_stairs"] if stairs else cfg["max_grade"])
     limited = grade_envelope(st, z, grade)
     occluded = (z - limited > OCCLUDED_M) & ~pinned
     if occluded.any():
@@ -338,7 +350,7 @@ class DeckHeights:
 
     def profile(self, deck: DeckLine) -> tuple[DeckProfile, str]:
         """The deck's profile, and how it was found."""
-        plain = deck_profile(deck.line, deck.width_m, self.dsm, self.dem, self.cfg)
+        plain = deck_profile(deck.line, deck.width_m, self.dsm, self.dem, self.cfg, deck.stairs)
         if self.roofs is None or not self.roofs.intersects(
             deck.line.buffer(max(deck.width_m / 4, 0.1))
         ):
@@ -364,22 +376,25 @@ class DeckHeights:
             v[under] = z
             return v
 
-        prof = deck_profile(deck.line, deck.width_m, dsm, self.dem, self.cfg)
+        prof = deck_profile(deck.line, deck.width_m, dsm, self.dem, self.cfg, deck.stairs)
         if not used["roof"]:
             return plain, MEASURED
         if prof.source == "fallback":
             return plain, ROOFED
         return prof, BESIDE if used["beside"] else FILLED
 
-    def extended(self, line: BaseGeometry, parts: list[Part], width_m: float) -> list[Part]:
+    def extended(
+        self, line: BaseGeometry, parts: list[Part], width_m: float, stairs: bool = False
+    ) -> list[Part]:
         """The parts of a segment with its deck ends moved to the abutments
         (:func:`extend_decks`)."""
 
         def ends(p: Part) -> tuple[float, float, float, float]:
-            pr, _ = self.profile(DeckLine(p.line, width_m, max(p.level, 1)))
+            pr, _ = self.profile(DeckLine(p.line, width_m, max(p.level, 1), stairs))
             return float(pr.z[0]), float(pr.z[-1]), *pr.end_step_m
 
-        return extend_decks(line, parts, ends, self.dem, self.cfg, dsm=self.dsm)
+        cfg = {**self.cfg, "max_grade": self.cfg["max_grade_stairs"]} if stairs else self.cfg
+        return extend_decks(line, parts, ends, self.dem, cfg, dsm=self.dsm)
 
     def _neighbours(self, deck: DeckLine) -> list[tuple[DeckLine, DeckProfile]]:
         """Decks at the same level that touch ``deck`` along at least half its length and
@@ -398,7 +413,7 @@ class DeckHeights:
                 continue
             if int(i) not in self._beside:
                 self._beside[int(i)] = deck_profile(
-                    other.line, other.width_m, self.dsm, self.dem, self.cfg
+                    other.line, other.width_m, self.dsm, self.dem, self.cfg, other.stairs
                 )
             out.append((other, self._beside[int(i)]))
         return out
@@ -609,7 +624,7 @@ def measured_decks(
 
     def lines(split: Iterable[tuple[Mapping[str, Any], list[Part]]]) -> list[DeckLine]:
         return [
-            DeckLine(p.line, width_of(r), max(p.level, 1))
+            DeckLine(p.line, width_of(r), max(p.level, 1), is_stairs(r))
             for r, parts in split
             for p in parts
             if p.kind == DECK
@@ -618,7 +633,12 @@ def measured_decks(
     split = [(r, split_parts(r)) for r in recs]
     first = DeckHeights(lines(split) if roofs else [], roofs, dsm, dem, cfg, TOUCH_M)
     moved = [
-        (r, p if r.get("subtype") == "rail" else first.extended(r["geometry"], p, width_of(r)))
+        (
+            r,
+            p
+            if r.get("subtype") == "rail"
+            else first.extended(r["geometry"], p, width_of(r), is_stairs(r)),
+        )
         for r, p in split
     ]
     decks = lines(moved)

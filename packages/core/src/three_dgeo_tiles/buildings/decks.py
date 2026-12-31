@@ -160,7 +160,7 @@ def roofs_on_bridges(
                 continue
             box = shapely.union_all([d.line, geom]).buffer(5.0).bounds
             dsm, dem = probes(box)
-            prof = deck_profile(d.line, d.width_m, dsm, dem, profile_cfg)
+            prof = deck_profile(d.line, d.width_m, dsm, dem, profile_cfg, d.stairs)
             deck = float(np.interp(d.line.project(at), prof.stations, prof.z))
             above = max(above, deck - float(dem(np.array([at.x]), np.array([at.y]))[0]))
         if above >= float(cfg["min_height_m"]):
