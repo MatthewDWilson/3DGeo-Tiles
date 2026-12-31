@@ -316,14 +316,15 @@ The table describes the first eight profiles. For the others, see the comments i
 
 ### Method
 
-`prepare` turns the locked raw sources into four products on the processing grid:
+`prepare` turns the locked raw sources into five products on the processing grid:
 
 - a DEM and a DSM. Without a DSM source, the DSM is made from the LiDAR (ADR 0065);
 - an RGB ortho mosaic, if an imagery source is locked;
 - a buffered building-footprint layer;
-- a cropped and reclassified LiDAR point cloud with height above ground.
+- a cropped and reclassified LiDAR point cloud with height above ground;
+- a deck surface: the DSM without what stands over bridge decks (section 6).
 
-It has no upstream stage. Its fingerprint covers the lock entries of roles `dem`, `dsm`, `imagery`, `lidar` and `buildings`, the `prepare` section of `config/pipeline.yml`, the AOI and halo, the tile grid and the algorithm version, currently `"5"` ([ADR 0014](decisions/0014-m4-stage-runner-prepare-features.md)).
+It has no upstream stage. Its fingerprint covers the lock entries of roles `dem`, `dsm`, `imagery`, `lidar` and `buildings`, the `prepare` section of `config/pipeline.yml`, the AOI and halo, the tile grid and the algorithm version, currently `"6"` ([ADR 0014](decisions/0014-m4-stage-runner-prepare-features.md)).
 
 Each product is a named, resumable step of the stage workspace: `dem`, `dsm`, `ortho`, `footprints`, and one `lidar/<tile>` step per tile. If a build is killed, the rerun repeats only the unfinished steps.
 
@@ -456,6 +457,7 @@ The reclassification rule comes from the M3 evidence report. In the Kaiapoi surv
 - `three_dgeo_tiles/prepare/lidar.py:laz_name`: names the output tile.
 - `three_dgeo_tiles/prepare/lidar.py:pipeline_stages`, `where_clause`: build the PDAL stage list and the overlay condition.
 - `three_dgeo_tiles/prepare/lidar.py:tile_footprints`: writes the footprint subset for a tile's bounds.
+- `three_dgeo_tiles/prepare/deck_surface.py:tile_surface`, `merge`, `write_surface`: the surface bridge decks are measured on.
 - `three_dgeo_tiles/prepare/tall.py:TopFinder`, `restore_tops`: look for buildings whose top is in the noise classes while the tiles are prepared, then take those tops back, once per building over all its tiles (`building_top` decides).
 - `three_dgeo_tiles/prepare/lidar.py:reclassify_tile`: the worker. Unzips if needed, runs the pipeline (streaming in 1 M-point chunks where possible) and returns counts and histograms.
 - `three_dgeo_tiles/pipeline/runner.py:Workspace.step`, `Workspace.parallel_steps`, `atomic_output`: resumable steps, the spawned worker pool, and atomic file output.
@@ -1402,7 +1404,7 @@ The same `drape` function is used for deck tops, rail beds and water surfaces. E
 
 #### Bridge decks (ADR 0020)
 
-The prepared point cloud has no bridge-deck class, so deck height comes from the 1 m LiDAR DSM. `deck_profile` measures one profile per deck part:
+Deck height comes from the prepared **deck surface** (`prepare/deck_surface.py`, [ADR 0020](decisions/0020-m10-delivery-and-bridges.md), amendment of 1 January 2027), a 1 m raster: the median of the bridge points where the survey has a class for them (`prepare.deck_classes`: 17 in the ASPRS list, 13 in Luxembourg's survey), and nothing in the cells beside them; elsewhere the DSM, or the highest point that is no vegetation, wire, pylon or noise if that is lower; outside the prepared points, the site's own DSM. "DSM" in the steps below means this surface. `deck_profile` measures one profile per deck part:
 
 1. **Stations** every `station_m` (2.0 m) along the centreline.
 2. **Samples:** at each station, 5 DSM samples across the deck, evenly spaced over ± min(width/4, `sample_half_width_m` = 1.5 m). The DSM is read by nearest pixel, with no gap filling. The station value is their median.
@@ -1572,6 +1574,7 @@ Dash patterns are centred on each segment, so both ends look alike. A line short
 - `three_dgeo_tiles/transport/bridges.py:deck_profile`, `grade_envelope`: measure a deck profile from the DSM; lower grade envelope.
 - `three_dgeo_tiles/transport/bridges.py:extend_decks`: moves high deck ends to the abutment (DEM test, then DSM test).
 - `three_dgeo_tiles/transport/bridges.py:low_zone`: deck footprint where the deck is less than `ground_cut_below_m` above the DEM.
+- `three_dgeo_tiles/transport/bridges.py:surface_file`: the raster deck heights are read from, in the transport, buildings, barriers and furniture stages.
 - `three_dgeo_tiles/transport/bridges.py:profile_sampler`, `skirt`, `RasterProbe`: deck-top height function, walls and underside, nearest-pixel DSM reader.
 - `three_dgeo_tiles/transport/rail.py:rail_profile`, `span_dips`, `running_median`, `upper_envelope`: the grade-limited rail profile.
 - `three_dgeo_tiles/transport/rail.py:profile_sampler`, `deck_profile_from_rail`, `profile_stats`: bed height function, rail deck profiles, QA statistics.

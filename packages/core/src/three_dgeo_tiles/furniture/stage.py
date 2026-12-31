@@ -135,7 +135,7 @@ def _span_row(span: wires.Span, style_ref: str) -> dict[str, Any]:
 class FurnitureStage:
     name = "furniture"
     writes_glb = True
-    algorithm_version = "2"
+    algorithm_version = "3"
     writes_tileset = True
     upstream: tuple[str, ...] = ("prepare", "features", "terrain")
     #: ADR 0134: the bays of the kerbside parking strips, where the transport stage

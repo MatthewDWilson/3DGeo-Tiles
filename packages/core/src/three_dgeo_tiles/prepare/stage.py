@@ -4,6 +4,7 @@
 from __future__ import annotations
 
 import json
+import shutil
 from collections import Counter
 from collections.abc import Mapping, Sequence
 from pathlib import Path
@@ -22,7 +23,7 @@ from three_dgeo_tiles.pipeline.runner import (
     Workspace,
     atomic_output,
 )
-from three_dgeo_tiles.prepare import ground, tall, vertical
+from three_dgeo_tiles.prepare import deck_surface, ground, tall, vertical
 from three_dgeo_tiles.prepare.dsm import lidar_dsm, ndvi_raster, ndwi_raster
 from three_dgeo_tiles.prepare.gdalenv import data_sources
 from three_dgeo_tiles.prepare.lidar import (
@@ -144,8 +145,9 @@ class PrepareStage:
     # 3: LiDAR tiles as named zip members and windowed JPEG 2000 ortho (ADR 0042);
     # 4: a DEM or DSM from several tiles is mosaicked before the warp (0.233.0 kept only
     #    the first tile; a prepare from that version is not reused);
-    # 5: tops of tall buildings are taken back from the noise classes (ADR 0065)
-    algorithm_version = "5"
+    # 5: tops of tall buildings are taken back from the noise classes (ADR 0065);
+    # 6: a surface for bridge decks (ADR 0020, amendment)
+    algorithm_version = "6"
     upstream: tuple[str, ...] = ()
     lock_roles: tuple[str, ...] = ("dem", "dsm", "imagery", "lidar", "buildings")
     config_key = "prepare"
@@ -372,6 +374,7 @@ class PrepareStage:
             observed_fp = observed_footprint(ws.path / mask)
             out["observed_footprint"] = write_footprint(observed_fp, ws.path)
         jobs: dict[str, dict[str, Any]] = {}
+        bridge_classes: dict[str, list[int]] = {}
         for lidar in lidars:
             crop = halo
             if observed_fp is not None and (lidar.version or {}).get("modelled") is True:
@@ -388,6 +391,9 @@ class PrepareStage:
                 tile = laz_name(Path(member or src).name)
                 if f"lidar/{tile}" in jobs:
                     raise StageError(f"two LiDAR sources have a tile named {tile}")
+                bridge_classes[f"lidar/{tile}"] = deck_surface.deck_classes(
+                    cfg["deck_classes"], lidar.source_id
+                )
                 jobs[f"lidar/{tile}"] = {
                     "src": src,
                     "member": member,
@@ -447,6 +453,34 @@ class PrepareStage:
                 }
 
             out["dsm"] = ws.step("dsm_from_lidar", make_lidar_dsm)
+        # 6. The surface that decks with marked bridge points are measured on.
+        parts_dir = ws.path / "deck_parts"
+        parts_dir.mkdir(exist_ok=True)
+        deck_jobs = {
+            f"deck_parts/{Path(j['dest']).stem}": {
+                "laz": j["dest"],
+                "dem": str(ws.path / out["dem"]["file"]),
+                "dest": str(parts_dir / f"{Path(j['dest']).stem}.npz"),
+                "deck_classes": bridge_classes[s],
+            }
+            for s, j in jobs.items()
+            if results[s]["points"]
+        }
+        ws.parallel_steps(deck_jobs, deck_surface.tile_surface, ctx.workers)
+
+        def make_deck_surface() -> dict[str, Any]:
+            dest = ws.path / "deck_surface_1m.tif"
+            with atomic_output(dest) as tmp:
+                stats = deck_surface.write_surface(
+                    sorted(parts_dir.glob("*.npz")),
+                    ws.path / out["dem"]["file"],
+                    ws.path / out["dsm"]["file"],
+                    tmp,
+                )
+            return {"file": dest.name, **stats}
+
+        out["deck_surface"] = ws.step("deck_surface", make_deck_surface)
+        shutil.rmtree(parts_dir)
         out["lidar"] = {
             "dir": "lidar",
             "tiles": sorted(Path(j["dest"]).name for s, j in jobs.items() if results[s]["points"]),

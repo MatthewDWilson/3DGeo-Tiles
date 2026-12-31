@@ -116,6 +116,7 @@ def test_check_decks_makes_the_roof_again(
     surface[30:40, :] = 40.0  # the deck, y from 0 to 10
     job = {
         "dsm": _raster(tmp_path / "dsm.tif", surface),
+        "deck_surfaces": [str(tmp_path / "dsm.tif"), ""],
         "dem": _raster(tmp_path / "dem.tif", np.zeros((60, 200))),
         "deck_check": CFG, "deck_profile": CONFIG["transport"]["bridges"],
         "laz": [], "roofer": "roofer",

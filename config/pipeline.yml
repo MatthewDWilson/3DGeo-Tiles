@@ -305,6 +305,9 @@ prepare:            # plan §6.2
     # over at least min_cover of its outline. {} turns it off.
     noise_tops: {from_classes: [7, 18], cell_m: 1.5, over_m: 3.0, min_points: 50,
                  min_share: 0.15, min_cover: 0.1}
+  # LiDAR classes that hold bridge decks (ADR 0020): 17 in the ASPRS list. A survey that
+  # numbers them otherwise is listed by its source id.
+  deck_classes: {default: [17], act.lidar2024: [13]}
 
 features:           # plan §6.3
   min_building_area_m2: 4.0
