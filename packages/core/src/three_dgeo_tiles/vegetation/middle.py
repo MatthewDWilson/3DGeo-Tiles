@@ -9,7 +9,7 @@ the full model, by one rule for every model:
   the crown then covers as much of the view as the full one, cut-out included.
 - **Branches made of rings** (every EZ-Tree model): each is rebuilt with three sides and
   the fewest segments that follow its line, as wide on average as the round one.
-- **Other branches:** simplified (quadric), as far as they go.
+- **Other branches, and the solid stems of cacti:** simplified (quadric), as far as they go.
 
 It depends on nothing but the model and its leaf textures, so it is the same every time."""
 
@@ -132,9 +132,9 @@ def _ring_size(p: F) -> int | None:
     return r if np.allclose(q[:, 0], q[:, -1], atol=1e-4) else None
 
 
-def _tubes(q: Part) -> list[tuple[F, F, F]] | None:
-    """Each branch as (ring centres, ring radii, ring texture coordinates), or None when
-    the part isn't made of rings only."""
+def _tubes(q: Part) -> tuple[list[tuple[F, F, F]], Part | None]:
+    """Each branch made of rings as (ring centres, ring radii, ring texture coordinates),
+    and what is left of the part: pieces of any other form, or None."""
     from scipy.sparse import coo_matrix
     from scipy.sparse.csgraph import connected_components
 
@@ -144,16 +144,34 @@ def _tubes(q: Part) -> list[tuple[F, F, F]] | None:
     lab = connected_components(coo_matrix((np.ones(len(a)), (a, b)), (n, n)), directed=False)[1]
     order = np.argsort(lab, kind="stable")
     out = []
+    other = np.zeros(n, dtype=bool)
     for v in np.split(order, np.flatnonzero(np.diff(lab[order])) + 1):
         p = q.positions[v].astype(np.float64)
         r = _ring_size(p)
         if r is None:
-            return None
+            other[v] = True
+            continue
         ring = p.reshape(-1, r, 3)
         centre = ring[:, :-1].mean(axis=1)
         radius = vm.norm(ring[:, :-1] - centre[:, None], axis=2).mean(axis=1)
         out.append((centre, radius, q.uvs[v].astype(np.float64).reshape(-1, r, 2)))
-    return out
+    left = tri[other[tri[:, 0]]]
+    if not len(left):
+        return out, None
+    verts, inv = np.unique(left, return_inverse=True)
+    p = q.positions[verts].astype(np.float64)
+    return out, _part(q, p, q.normals[verts], q.uvs[verts], inv)
+
+
+def _joined(q: Part, parts: Sequence[Part]) -> Part:
+    starts = np.cumsum([0, *(len(a.positions) for a in parts[:-1])])
+    return _part(
+        q,
+        np.concatenate([a.positions for a in parts]).astype(np.float64),
+        np.concatenate([a.normals for a in parts]),
+        np.concatenate([a.uvs for a in parts]),
+        np.concatenate([a.indices + o for a, o in zip(parts, starts, strict=True)]),
+    )
 
 
 def _strays(c: F, w: F, rings: Sequence[int]) -> tuple[float, int]:
@@ -225,6 +243,8 @@ def simplified(q: Part, target: int) -> Part:
     from scipy.spatial import cKDTree
 
     tri = q.indices.reshape(-1, 3).astype(np.int64)
+    if target >= len(tri):
+        return q
     pos, weld = np.unique(np.round(q.positions, 4), axis=0, return_inverse=True)
     p, f = fast_simplification.simplify(
         pos.astype(np.float32), weld.ravel()[tri].astype(np.int32), target_count=target, agg=3
@@ -293,23 +313,31 @@ def middle_parts(
     wood = sum(len(q.indices) // 3 for q, b in zip(parts, is_bark, strict=True) if b)
     for i, q in enumerate(parts):
         if not is_bark[i]:
-            thin[i] = thin_cards(q, share)
+            if cutout(q.name) is None:  # a cactus's stems and pads are solid, not cards
+                fixed[i] = simplified(q, max(12, round(len(q.indices) // 3 * share)))
+            else:
+                thin[i] = thin_cards(q, share)
             continue
-        own = len(q.indices) // 3 / wood
-        target = max(12, round(BRANCH_TRIANGLES * own))
         if wood <= BRANCH_TRIANGLES:
             fixed[i] = q
-        elif (tubes := _tubes(q)) is not None:
+            continue
+        tubes, left = _tubes(q)
+        own = len(q.indices) // 3 / wood
+        loose = len(left.indices) / len(q.indices) if left is not None else 0.0
+        made = []
+        if tubes:
+            target = round(BRANCH_TRIANGLES * own * (1 - loose))
             many = min(MANY_BRANCH_TRIANGLES, 9 * len(tubes))
-            fixed[i] = slim_tubes(q, tubes, max(target, many))
-        else:
-            fixed[i] = simplified(q, max(12, round(LOOSE_BRANCH_TRIANGLES * own)))
+            made.append(slim_tubes(q, tubes, max(12, target, many)))
+        if left is not None:
+            made.append(simplified(left, max(12, round(LOOSE_BRANCH_TRIANGLES * own * loose))))
+        fixed[i] = made[0] if len(made) == 1 else _joined(q, made)
 
     def at(scale: float) -> list[Part]:
         return [fixed[i] if i in fixed else thin[i](scale) for i in range(len(parts))]
 
     scale = 1.0
-    if share < 1.0:
+    if share < 1.0 and thin:
 
         def tree(ps: Sequence[Part]) -> float:
             return float(cover([q for q in ps if not q.name.startswith(seasonal)], cutout).sum())

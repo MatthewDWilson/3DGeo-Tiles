@@ -149,9 +149,28 @@ def test_branches_that_are_not_rings_are_simplified(textures: inst.TextureSet) -
     loose = _part(
         "bark", bark.positions[order], bark.normals[order], bark.uvs[order], where[bark.indices]
     )
-    assert middle._tubes(bark) is not None
-    assert middle._tubes(loose) is None
+    assert len(middle._tubes(bark)[0]) == 24 and middle._tubes(bark)[1] is None
+    assert middle._tubes(loose)[0] == []
     m = inst.Model("loose", (loose, _cards(3000, "leaves_oak")), licence="CC0", source="test")
     out = inst.middle_model(m, textures)
     assert out is not None
     assert 0 < len(out.parts[0].indices) < len(loose.indices)
+
+
+def test_one_odd_piece_leaves_the_other_branches_to_the_ring_rule() -> None:
+    bark = _bark(6)
+    odd = _cards(2, "bark")
+    both = middle._joined(bark, [bark, odd])
+    tubes, left = middle._tubes(both)
+    assert len(tubes) == 6
+    assert left is not None and len(left.indices) == len(odd.indices)
+
+
+def test_solid_stems_are_not_thinned_as_cards(textures: inst.TextureSet) -> None:
+    stems = _bark(30, name="leaves_succulent")
+    m = inst.Model("cactus", (stems,), licence="CC0", source="test")
+    out = inst.middle_model(m, textures)
+    assert out is not None and out.triangles < m.triangles
+    none = middle.cutouts(textures.files, inst.MATERIALS)
+    a, b = (middle.cover(x.parts, none) for x in (m, out))
+    assert abs(a - b).sum() / a.sum() < 0.35  # the stems are still where they were
