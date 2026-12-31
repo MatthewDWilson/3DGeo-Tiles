@@ -174,3 +174,10 @@ def test_solid_stems_are_not_thinned_as_cards(textures: inst.TextureSet) -> None
     none = middle.cutouts(textures.files, inst.MATERIALS)
     a, b = (middle.cover(x.parts, none) for x in (m, out))
     assert abs(a - b).sum() / a.sum() < 0.35  # the stems are still where they were
+
+
+def test_a_version_that_saves_little_is_not_made(
+    textures: inst.TextureSet, monkeypatch: pytest.MonkeyPatch, tree: inst.Model
+) -> None:
+    monkeypatch.setattr(middle, "MOST_KEPT", 0.01)
+    assert inst.middle_model(tree, textures) is None

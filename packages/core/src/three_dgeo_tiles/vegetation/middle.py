@@ -36,6 +36,8 @@ Cutout = Callable[[str], "npt.NDArray[np.uint8] | None"]
 
 #: A model at or under this many triangles is its own middle version.
 KEEP_UNDER = 2500
+#: A middle version with more of the full model's triangles than this isn't worth a file.
+MOST_KEPT = 0.75
 CARD_TRIANGLES = 1000
 BRANCH_TRIANGLES = 1000
 #: Branches made of rings get more, step by step up to a most, until the bare tree stands
@@ -327,7 +329,7 @@ def middle_parts(
     parts: Sequence[Part], cutout: Cutout, seasonal: tuple[str, ...]
 ) -> tuple[Part, ...] | None:
     """The parts of the middle version, in the model's order, or None when the model is
-    small enough to be its own. Parts whose names start with ``seasonal`` (flowers, fruit)
+    small enough to be its own, or hardly gets lighter. Parts whose names start with ``seasonal`` (flowers, fruit)
     are thinned and enlarged as the leaves are, but don't count towards the crown."""
     if sum(len(q.indices) // 3 for q in parts) <= KEEP_UNDER:
         return None
@@ -374,7 +376,9 @@ def middle_parts(
             scale = (lo + hi) / 2
             lo, hi = (scale, hi) if tree(at(scale)) < full else (lo, scale)
         scale = round((lo + hi) / 2, 3)
-    return tuple(at(scale))
+    out = tuple(at(scale))
+    kept = sum(len(q.indices) for q in out) / sum(len(q.indices) for q in parts)
+    return out if kept <= MOST_KEPT else None
 
 
 def cutouts(files: Mapping[str, bytes], materials: Mapping[str, Mapping[str, Any]]) -> Cutout:

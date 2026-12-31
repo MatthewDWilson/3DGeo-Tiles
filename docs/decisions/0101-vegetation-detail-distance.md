@@ -143,3 +143,24 @@ another. The cholla was one cylinder about 5 m wide.
   the same (`test_mid_twins.py`).
 - **`MID_VERSION` is 7**, so every site with twins builds its vegetation layer once more. No
   key or layout in a product changes.
+
+## Amendment, 1 January 2027: a middle version of each tree
+
+The owner agreed to it on hub #65 (14:01Z, 31 December 2026): "This is foundational work so should be done now rather than later."
+
+**Why.** Within 150 m every tree was drawn in full, with up to 26,000 triangles, and the next step down has about 60. At Kaiapoi a tile near the camera held a median of 656,000 triangles and up to 2 million.
+
+**What.** A model over 2,500 triangles gets a middle version, `<name>_middle`, drawn from about 40 to 150 m (`mid_range.close_distance_m`), unless it would save less than a quarter of the triangles. It is worked out from the full model by one rule for every model (`vegetation/middle.py`), and uses the same materials and textures:
+
+- **Leaves, flowers and fruit:** 1,000 triangles of leaf cards are kept, spread evenly through the crown, and the flowers and fruit by the same share. Each card is enlarged about its centre until the tree covers as much of the view as the full one.
+- **Branches built from rings:** three sides each, widened to look as thick, with the fewest segments that follow the line. They start at 1,000 triangles and grow to at most 2,600, until at most half of the bare tree's cover has moved. A leafless elm needs that.
+- **Other branches, and the solid stems of cacti:** simplified with `fast_simplification` (MIT).
+
+**The check** is the share of each pixel covered, from three sides at 90 m, leaf cut-outs included. The enlargement is found with it.
+
+**Known limits**
+
+- **Jacaranda** keeps only 62% of its branch cover without leaves, at 4,940 triangles: its converted branches aren't rings. The M12 agent will export it again.
+- **Trees with hundreds of branches** (`combretum_imberbe`, `cassia_fistula`) reach the 2,600 limit before their bare outline settles.
+
+`MIDDLE_VERSION` joins the library version of sites that use the level. Sites without it don't change.
