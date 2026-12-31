@@ -7,6 +7,7 @@ All notable changes to 3DGeo-Tiles are recorded here. The format loosely follows
 - **The `detailed` preset** (ADR 0155, V1 of the v1.0 plan). `build --style detailed` (or `acquire`) takes `styles/detailed.json`: the default style plus the street detail of workstream H, and building styles by region with boundaries from OpenStreetMap. That covers pavements, kerbs, crossings, street furniture, facade detail and the water surface. It changes no default product. Not in it: rule-placed street lamps, the land route for plants, seasons (a switch of their own; they alone make products about 50% larger) and **vehicles**, which are transitory (owner): **`build --vehicles`** adds parked cars to any style with street furniture, and the style's id then ends in `-vehicles`. At Kaiapoi, measured with parked cars before they were left out, it is 11% larger (157.0 against 141.5 MB) and its stages take 16% longer (482 against 416 s), with the same 3.3 GB peak memory. QA passes and the validator reports 0 errors for both.
 - **Styles with building packs fetch the OpenStreetMap tags their landmark looks match.** `osm.way_tags` was in no shipped profile, so every styled build gave churches, castles and mosques ordinary looks (the owner saw the Grossmünster on hub #65, 30 December). `acquire --style` now adds it for `--style auto`, the preset, and any style file naming a pack. Under a pack by region it also adds the boundary source.
 - A bare preset name works wherever a style path does (`style.PRESETS`).
+
 ## [0.290.4] — 2026-12-31
 
 ### Added
