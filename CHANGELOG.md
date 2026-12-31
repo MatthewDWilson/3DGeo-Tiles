@@ -4,6 +4,15 @@ All notable changes to 3DGeo-Tiles are recorded here. The format loosely follows
 
 ## [Unreleased]
 - **Terrain says when its look is invented** (found by docs on #460). Each terrain tile now records `synthetic_appearance` 1, so `evidence_appearance` is `invented`, unless it is draped with the ortho. Before, every tile said 0 (`observed`), even where the ground is drawn from the land map (the default) or has no texture. Terrain tiles are rebuilt (terrain algorithm 11).
+## [0.299.0] — 2026-12-31
+
+### Added
+- **Forest-floor ferns placed by the land map (ADR 0135 amendment; follows #368 and #382).** With `vegetation.species_from_land` on, the ground cover stage now places the two ferns that the plant mixes name for temperate forest: bracken in drifts and crown fern in loose groups, on a fifth of the lattice. A forest plant stands only under or beside trees, where the surface model is at least 3 m above the ground or within 2 m of such a place, because the land map's forest cells also take in clearings and paddock edges; a site without a surface model keeps them all. QA counts the plants left out (`from_land.forest_off_canopy`). With the switch off nothing changes. Living streets and service roads are kept clear at their drawn width, for plants named by a style too. Kaiapoi with the switch on: 4,094 ferns, 2,392 left out as off the canopy, validator 0 errors and 0 warnings.
+
+## [0.298.0] — 2026-12-31
+
+### Added
+- **Churches by the year they were built** (issues register row 47; building-styles library 0.47.0). The generic `church` look now covers churches built up to 1945, and a new `church-modern` look ("Post-war church or parish hall": smooth light render, standing-seam or concrete-tile roofs, plain portrait windows) covers those built from 1946, using the landmark `built_years` match (#417). A church with no known year keeps the `church` look. In Zurich central, 4 of 24 churches and chapels take the new look. Opt-in, as all styles (`--style`).
 
 ## [0.297.4] — 2026-12-31
 
