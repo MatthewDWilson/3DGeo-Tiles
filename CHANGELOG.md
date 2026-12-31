@@ -2,6 +2,11 @@
 
 All notable changes to 3DGeo-Tiles are recorded here. The format loosely follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions follow [Semantic Versioning](https://semver.org); see `VERSIONING.md` for the project's policy and why it starts at 0.1.0.
 
+## [0.302.1] — 2026-12-31
+
+### Changed
+- **PRODUCTS.md:** describes the evidence columns, the species sources, the tree model fields and the state of schema 1.6.0 as the code writes them now. It says that the ground's look counts as invented unless the aerial photograph is laid on it, and that #461 brings the products into line.
+
 ## [0.302.0] — 2026-12-31
 - **Modelled ground no longer rises through large buildings** (#321, register row 59, found again in the full-detail Emmendingen build). Where the ground is modelled (no LiDAR: GEDTM30 or the corrected Copernicus model), the prepare stage replaces it inside each mapped outline of at least 2,000 m², widened by 30 m (one GEDTM30 cell), with a plane fitted to the ground in a 20 m ring around it, lowering only (`prepare/ground.py`). At Emmendingen 5 outlines change, by up to 11.0 m; under the 19,014 m² hall the median ground falls from 210.9 m to 204.8 m, against 205.3 m around it. Sites on observed ground keep their prepare fingerprints and their products; at sites that mix the two, outlines on mostly observed ground are left alone. Counts are in the prepare output (`dem.ground_under_buildings`).
 
