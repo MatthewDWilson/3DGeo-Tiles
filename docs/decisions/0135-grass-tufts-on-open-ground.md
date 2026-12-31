@@ -162,7 +162,7 @@ A mix's `low` list gives only the plants and their shares. Two things are set in
 | grassland | 0.7 |
 | wetland | 0.7 |
 | scrub | 0.6 |
-| forest (understorey) | 0.2 |
+| forest (understorey) | 0.45 (0.2 until 0.304.0) |
 | bare (dunes, sand) | 0.15 |
 
 - **Arrangement by the model's size:** a tall model stands in loose groups 2.5 m apart; any other in drifts 0.8 m apart. These are the values of the Kaiapoi evidence style.
@@ -216,6 +216,16 @@ The owner welcomed a few understorey plants (hub #65, 30 December 2026: "Just a 
 - **Kaiapoi with the switch on (main 0.284.0 with this change and the bracken of #402, which is on main since 0.288.8):** 4,094 ferns (bracken 1,600, crown fern 2,494) on 17 ha of mapped forest; 2,392 left out as off the canopy. Of the ferns, 86% stand under a tree crown or a mapped canopy area (56% before the rule), and 0.6% are more than 12 m from any tree (16% before). 23,306 low plants in all; 268 dropped by the tile budget of 12,000 triangles (111 before the ferns), which thins every plant of a tile alike, so a few dozen fewer water-edge plants stand where forest meets water. Validator 0 errors and 0 warnings. The ground cover stage took 16 s.
 - The review agent measured 97.8% of the ferns under or within 2 m of a drawn tree or mapped canopy in the build before the road fix, and found the 36 plants on minor roads that the fix removes.
 - Picture: `docs/evidence/street-realism/groundcover/forest-ferns.jpg`.
+
+### A denser understorey, and the other forest-floor plants (1 January 2027)
+
+The owner looked at the ferns (hub #65, 31 December 2026): "these look good but I would generally expect there to be more in the understory."
+
+- **Forest's share goes from 0.2 to 0.45.** A drift stands on about half of its lattice and a group fills a part of its cell, so the plants still cover well under half of the floor.
+- **The flora agent's nine forest-floor plants join the tuft models** (`floor_models`, library 1.48.0): bilberry, bramble, cottongrass, prayer plant, sword fern, understorey palm, vegetable fern, wild coffee and woodland sedge. The mixes name them for forest in other regions; cottongrass and the sedge also stand in tundra wetland.
+- **Their spacing is about one plant's width** (twice the radius the flora agent gives): from 0.6 m for bilberry and cottongrass to 2.4 m for bramble. Carpets and thickets are drifts; sword fern, understorey palm and wild coffee stand in groups.
+- **Kaiapoi with the switch on:** 7,939 ferns (bracken 3,037, crown fern 4,902) against 4,094 before, on the same 17 ha. None of the nine new plants appears, as none is in a New Zealand mix. The tile budget (12,000 triangles a tile) now drops 2,148 of the site's 29,020 low plants, against 268 of 23,574.
+- **Limit:** the canopy rule needs the site's surface grid. A site without one plants the whole of each forest cell.
 
 ### Not done yet
 
