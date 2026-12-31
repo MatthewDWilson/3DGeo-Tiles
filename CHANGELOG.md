@@ -2,6 +2,11 @@
 
 All notable changes to 3DGeo-Tiles are recorded here. The format loosely follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions follow [Semantic Versioning](https://semver.org); see `VERSIONING.md` for the project's policy and why it starts at 0.1.0.
 
+## [0.295.0] — 2026-12-31
+
+### Fixed
+- **Walls and fences on a bridge stand on its deck** (register row 49; approved by the owner on hub #65, 31 December 2026). We draped every mapped wall on the terrain, so the side walls of Grafton Bridge ran along the gully floor. A wall now stands on the deck where its source puts it at bridge level and at least half its length lies over a mapped deck: 76 at Auckland, 5 at Luxembourg, 3 at Zurich. QA lists them, and the ones left on the ground (`on_bridges`). Settings: `barriers.bridges`.
+
 ## [0.294.0] — 2026-12-31
 
 ### Fixed
