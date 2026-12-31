@@ -2,6 +2,11 @@
 
 All notable changes to 3DGeo-Tiles are recorded here. The format loosely follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions follow [Semantic Versioning](https://semver.org); see `VERSIONING.md` for the project's policy and why it starts at 0.1.0.
 
+## [0.305.3] — 2027-01-01
+
+### Added
+- **[docs/detail.md](docs/detail.md):** how to turn on street detail, the seasons and vehicles, what each costs, and how to add street detail to a regional style. The settings table says which options the `detailed` preset leaves out.
+
 ## [0.305.2] — 2027-01-01
 - **A build whose style places building packs by OpenStreetMap boundaries stops at once without that source** (`--style auto`, `detailed`, `--detail`). Before, the build ran every stage up to the buildings and stopped there: at Christchurch on 1 January 2027 that lost 8,220 s, after a busy Overpass server had left the optional `osm.boundaries` out of the lock. The error now comes when the build starts and says how to acquire the source. **`acquire --detail`** fetches the sources that `--detail`'s building packs need, so `acquire --style styles/sonoran.json --detail` matches `build --style styles/sonoran.json --detail` (docs, #477). Natural Earth boundaries (`auto-naturalearth`) and plain styles are unaffected.
 
