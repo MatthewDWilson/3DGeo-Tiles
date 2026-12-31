@@ -105,4 +105,12 @@ The decision is made once per building over all its tiles: One South Church lies
 | Low buildings that share a wall with a tower, Tucson | 0.03 to 0.50 | 0.01 to 0.06 |
 | Cranes, lines and reflections (8 outlines, 3 sites) | 0.001 to 0.036 | 0.02 to 0.24 |
 
-**Checked on the prepared tiles of the sites:** CHECKED
+**Checked on the prepared tiles of 13 sites:**
+
+| Site | Outlines with at least 50 noise points above the building, over at least 10% of it | Outlines changed |
+|---|---|---|
+| Tucson | 4 | 4: the three towers and a roof piece (117,797 points) |
+| Auckland | 23 | 0 |
+| Christchurch, Luxembourg | 4 each | 0 |
+| Burlington, Catalina, Franz Josef, Kaiapoi, Northland, Ottawa | 0 | 0 |
+| Basel, Emmendingen, Zurich | no point in class 7 or 18 | 0 |
