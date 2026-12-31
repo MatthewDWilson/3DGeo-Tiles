@@ -304,8 +304,8 @@ def _front(s: _Lawson, face: float) -> None:
         m.prism("trim", [(c + side * 1.3, 11.2), (c + side * 1.05, 11.2), (c, 15.5), (c, 16.1)],
                 "y", face - 0.1, face + 0.3)  # fmt: skip
         m.tapered("trim", (c + side * 1.45, face + 0.2), [(0.2, 8.2), (0.2, 11.8), (0.05, 13.8)])
-        m.tapered("trim", (c + side * 1.95, face + 1.3), [(0.3, 0.8), (0.18, 1.4), (0.18, 3.8),
-                                                         (0.42, 4.6), (0.42, 5.0), (0.06, 7.2)])  # fmt: skip
+        post = [(0.3, 0.8), (0.18, 1.4), (0.18, 3.8), (0.42, 4.6), (0.42, 5.0), (0.06, 7.2)]
+        m.tapered("trim", (c + side * 1.95, face + 1.3), post)
     s.finial(c, face + 0.15, 16.9)
 
 
