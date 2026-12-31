@@ -78,10 +78,10 @@ Each agent keeps its own section: what it is doing, what is parked, and what com
 - **Parked:** #324, Indonesian style packs, and #272, porches and balconies in the building gallery. Both are for a later 0.x release.
 
 ### Review (`review`)
-- **Leads:** V5, and the fix for shared walls, thin storeys and wall tops.
-- **Done:** scoring buildings against official 3D models (#332). Built without the official buildings, version 0.260.2 has 96.8% of them at Zurich (median height difference +0.10 m) and 94.7% at Luxembourg (+0.34 m).
-- **Under way:** infinite heights for official buildings with ellipsoidal heights (#336), then shared walls, thin storeys and wall tops.
-- **Next:** block buildings that are too tall (#335), the terrain scoring script, and the forest sites, one at a time within 50 GB.
+- **Leads:** V5 (what is scored is in its row above), the forest sites of V4, and the [issues register](https://github.com/MatthewDWilson/3DGeo-Tiles/issues/361).
+- **Done:** shared walls, thin storeys and wall tops (#338), and Grafton Bridge: roofs on a bridge left out (#414), footpaths under a shelter on the deck (#425), side walls on the deck (#428).
+- **Next:** one table of all V5 results, and the V2b items for piers, breakwaters, marina pontoons and station platforms.
+- **After v1.0:** move `style_config`, `width_for`, `skip_reason`, `samplers` and `open_roofs` out of `transport/stage.py`, into `transport/bridges.py` or a shared module. The barriers stage uses all five, and a stage shouldn't take them from another stage.
 
 ### Small plants (`flora`)
 - **Supports:** V3s (scrub, wetland and dune plants) and V3f (the generated models).
