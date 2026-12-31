@@ -3,7 +3,7 @@
 All notable changes to 3DGeo-Tiles are recorded here. The format loosely follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions follow [Semantic Versioning](https://semver.org); see `VERSIONING.md` for the project's policy and why it starts at 0.1.0.
 
 ## [Unreleased]
-- **Plan:** V1-PLAN gains V5c, building models in the tiles: our own models placed opt-in, and users' own models with a licence and credit record (owner, hub #65, 23:47Z 30 December).
+- **Plan:** V1-PLAN gains V5c, building models in the tiles: our own models placed opt-in, and users' own models with a licence and credit record (owner, hub #65, 23:47Z 30 December), and V5d, `--osm-match`: a switch that leaves out features placed by rule with no mapped object, with an inverse OpenStreetMap tag check first (owner, 00:42Z 31 December).
 
 ## [0.288.7] — 2026-12-31
 
