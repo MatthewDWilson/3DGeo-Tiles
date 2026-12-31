@@ -13,8 +13,8 @@ In the order we suggest. It is a judgement: how often the tag is used, how much 
 
 |  | What | Tags and their use | What we have | What it needs |
 | --- | --- | --- | --- | --- |
-| 1 | Objects that have a model but that the coming `detailed` preset (ADR 0155) leaves out | `barrier=gate` 6,928,792, `emergency=fire_hydrant` 2,598,635, `highway=traffic_signals` 2,047,130, `power=minor_line` 1,719,174, `power=line` 1,207,534 | Received, and the models exist. | A size and speed test, then settings in the preset. |
-| 2 | Power pylons, with their wires | `power=tower` 18,780,839, `power=portal` 332,732 | Received. We already hang wires between poles. | A few pylon models, and wires at the right height. They show for kilometres in open country. |
+| 1 | Objects that have a model but that the coming `detailed` preset (ADR 0155) leaves out | `barrier=gate` 6,928,792, `emergency=fire_hydrant` 2,598,635, `highway=traffic_signals` 2,047,130, `power=minor_line` 1,719,174 | Received, and the models exist. | A size and speed test, then settings in the preset. |
+| 2 | Power pylons, with their wires | `power=tower` 18,780,839, `power=portal` 332,732, `power=line` 1,207,534 | Received. We already hang wires between poles, at one height. | A few pylon models, a second height for the wires and a longer sag. They show for kilometres in open country. |
 | 3 | Airfields: runways, taxiways and aprons | `aeroway=runway` 67,020, `aeroway=taxiway` 296,882, `aeroway=apron` 49,174 | Received. Today they look like the ground around them. | Paving, from the mapped areas and from lines with a width. |
 | 4 | Tanks, silos, water towers, masts and towers | `man_made=storage_tank` 908,963, `man_made=silo` 378,873, `man_made=water_tower` 171,115, `man_made=mast` 541,397, `man_made=tower` 467,181 | Received. | Simple round or lattice shapes, sized from the outline and the height. Those also mapped as buildings must not be drawn twice. |
 | 5 | Piers, breakwaters and quays | `man_made=pier` 763,597, `man_made=breakwater` 66,674, `man_made=quay` 8,944 | Received. | A deck over the water, like our bridge decks. Coasts, lakes and rivers gain most. |
@@ -25,7 +25,7 @@ In the order we suggest. It is a judgement: how often the tag is used, how much 
 | 10 | Road markings from tags: cycle lanes and turn arrows | `turn:lanes` 1,226,240, `cycleway:both` 2,707,173, `cycleway` 1,334,853 | Not received. Our own OpenStreetMap request can fetch them. | More tags in that request, then new markings. |
 | 11 | Roof shape and colour, where there is no LiDAR | `roof:shape` 10,020,356, `roof:colour` 2,819,162, `building:colour` 1,540,935 | Received. The roof shape is stored but not used. | Simple roof forms. The gain depends on the city: 22% of buildings in a Berlin sample have a roof shape, but 1.5% around Emmendingen. |
 | 12 | Doors where entrances are mapped | `entrance=yes` 3,098,127, `entrance=main` 1,048,170 | Not received. Doors are placed by rule. | Our own OpenStreetMap request, then a rule that puts the door at the mapped point. |
-| 13 | Speed humps, traffic islands and picnic tables | `traffic_calming=bump` 495,585, `traffic_calming=hump` 434,865, `traffic_calming=island` 114,918, `leisure=picnic_table` 516,402 | Not received. | Our own OpenStreetMap request, then small models. |
+| 13 | Speed humps, traffic islands and picnic tables | `traffic_calming=bump` 495,585, `traffic_calming=hump` 434,865, `traffic_calming=island` 114,918, `leisure=picnic_table` 516,402 | Not received. | Our own OpenStreetMap request, then small models. Humps can reuse our raised crossing table. |
 
 Common, but not suggested:
 
@@ -111,7 +111,7 @@ The 474 tags with at least 10,000 uses: 137 drawn, 16 shown from other data, 27 
 | `natural=coastline` | 1,300,780 | Shown from other data | Terrain |  |
 | `amenity=waste_basket` | 1,295,378 | Optional, off by default | Furniture |  |
 | `railway=switch` | 1,274,350 | Not received |  |  |
-| `power=line` | 1,207,534 | Optional, off by default | Furniture | 1 |
+| `power=line` | 1,207,534 | Optional, off by default | Furniture | 2 |
 | `indoor=*` | 1,137,658 | Not received |  |  |
 | `natural=peak` | 1,123,756 | Shown from other data | Terrain |  |
 | `natural=cliff` | 1,067,398 | Shown from other data | Terrain |  |
@@ -537,10 +537,10 @@ The 474 tags with at least 10,000 uses: 137 drawn, 16 shown from other data, 27 
 | `disused` | 117,519 | Used | Indoor, unbuilt and abandoned stretches are left out. A disused railway is drawn. A segment flagged only in its middle is kept whole (ADR 0152). |
 | `width` | 3,981,422 | Used | Overrides the default width of the road type. |
 | `surface` | 83,673,756 | Used | Unpaved surfaces get their own colour. |
-| `lanes` | 20,420,246 | Used | Used for kerbside parking bays, when the style has them on and the lock has the optional osm.tags source (ADR 0131). Lane markings follow the road width. |
-| `parking:left` | 228,052 | Used | Used for kerbside parking bays, when the style has them on and the lock has the optional osm.tags source (ADR 0131). Lane markings follow the road width. |
-| `parking:right` | 226,436 | Used | Used for kerbside parking bays, when the style has them on and the lock has the optional osm.tags source (ADR 0131). Lane markings follow the road width. |
-| `parking:both` | 616,519 | Used | Used for kerbside parking bays, when the style has them on and the lock has the optional osm.tags source (ADR 0131). Lane markings follow the road width. |
+| `lanes` | 20,420,246 | Used | Used for kerbside parking bays, when the style has them on and the lock has the optional osm.way_tags source (ADR 0131). Lane markings follow the road width. |
+| `parking:left` | 228,052 | Used | Used for kerbside parking bays, when the style has them on and the lock has the optional osm.way_tags source (ADR 0131). Lane markings follow the road width. |
+| `parking:right` | 226,436 | Used | Used for kerbside parking bays, when the style has them on and the lock has the optional osm.way_tags source (ADR 0131). Lane markings follow the road width. |
+| `parking:both` | 616,519 | Used | Used for kerbside parking bays, when the style has them on and the lock has the optional osm.way_tags source (ADR 0131). Lane markings follow the road width. |
 | `turn:lanes` | 1,226,240 | Not read | Lane markings follow the road width. Cycle lanes, turn arrows and footpaths beside the road are not drawn from these tags. |
 | `lane_markings` | 2,823,823 | Not read | Lane markings follow the road width. Cycle lanes, turn arrows and footpaths beside the road are not drawn from these tags. |
 | `cycleway` | 1,334,853 | Not read | Lane markings follow the road width. Cycle lanes, turn arrows and footpaths beside the road are not drawn from these tags. |
@@ -560,9 +560,9 @@ The 474 tags with at least 10,000 uses: 137 drawn, 16 shown from other data, 27 
 | `leaf_cycle` | 6,687,319 | Not read | A tree's size and form come from LiDAR or the canopy height model. |
 | `height` | 28,694,471 | Not read | A tree's size and form come from LiDAR or the canopy height model. |
 | `diameter_crown` | 749,943 | Not read | A tree's size and form come from LiDAR or the canopy height model. |
-| `historic` | 2,377,261 | Used | Pick a landmark's look, when the style has style packs and the lock has the optional osm.tags source (ADR 0133). |
-| `castle_type` | 29,505 | Used | Pick a landmark's look, when the style has style packs and the lock has the optional osm.tags source (ADR 0133). |
-| `start_date` | 19,780,397 | Used | Pick a landmark's look, when the style has style packs and the lock has the optional osm.tags source (ADR 0133). |
+| `historic` | 2,377,261 | Used | Pick a landmark's look, when the style has style packs and the lock has the optional osm.way_tags source (ADR 0133). |
+| `castle_type` | 29,505 | Used | Pick a landmark's look, when the style has style packs and the lock has the optional osm.way_tags source (ADR 0133). |
+| `start_date` | 19,780,397 | Not read | The landmark looks can use a building's year, but the optional osm.way_tags source does not fetch this tag. |
 | `tower:type` | 913,306 | Not read | Towers are not drawn, and every bridge is a plain deck. |
 | `bridge:structure` | 177,912 | Not read | Towers are not drawn, and every bridge is a plain deck. |
 | `generator:method` | 6,785,604 | Not read | Generators, such as wind turbines and solar panels, are not drawn. |

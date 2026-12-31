@@ -11,7 +11,7 @@ Checked on 2026-12-31 with version 0.276.0 (commit `6b45eac`), the default style
 | Drawn | Drawn by the default style. | 145 |
 | Shown from other data | Present in the model, but built from other data such as LiDAR or the terrain model, not from the mapped feature. | 17 |
 | Partly drawn | Drawn in part or in simplified form. | 38 |
-| Optional, off by default | Supported, but off in every supplied style. | 35 |
+| Optional, off by default | Supported, but off in the default style. | 35 |
 | Received, not drawn | Received from Overture, but not drawn. | 140 |
 | Not received | Not found in the Overture data that the project reads. | 216 |
 | No physical form | No physical form of its own, such as a business, a label or a boundary. The building is drawn if one is mapped. | 168 |
@@ -136,27 +136,27 @@ Drawn in part or in simplified form.
 
 ### Optional, off by default
 
-Supported, but off in every supplied style.
+Supported, but off in the default style.
 
 | Key | Values | Notes |
 | --- | --- | --- |
-| `amenity` | bench, bicycle_parking, charging_station, drinking_water, post_box, recycling, vending_machine, waste_basket, waste_disposal | A model exists. It is placed only when the style has a furniture section, and no supplied style has one. |
-| `barrier` | block, cycle_barrier, gate, lift_gate | A model exists. It is placed across the way only when the style has a furniture.gates section, and no supplied style has one. |
-| `barrier` | bollard | A model exists. It is placed only when the style has a furniture section, and no supplied style has one. |
-| `emergency` | fire_hydrant | A model exists. It is placed only when the style has a furniture section, and no supplied style has one. |
-| `highway` | bus_stop | A model exists. It is placed only when the style has a furniture section, and no supplied style has one. |
-| `highway` | street_lamp | A model exists. It is placed only when the style has a furniture section, and no supplied style has one. The same section can also place lamps by rule along streets with no mapped lamp nearby. |
-| `highway` | give_way, stop | A model exists. The sign is placed only when the style has a furniture.signs section, and no supplied style has one. |
-| `highway` | traffic_signals | A model exists. The signal is placed only when the style has a furniture.signals section, and no supplied style has one. |
+| `amenity` | bench, bicycle_parking, charging_station, drinking_water, post_box, recycling, vending_machine, waste_basket, waste_disposal | A model exists. It is placed only when the style has a furniture section. |
+| `barrier` | block, cycle_barrier, gate, lift_gate | A model exists. It is placed across the way only when the style has a furniture.gates section. |
+| `barrier` | bollard | A model exists. It is placed only when the style has a furniture section. |
+| `emergency` | fire_hydrant | A model exists. It is placed only when the style has a furniture section. |
+| `highway` | bus_stop | A model exists. It is placed only when the style has a furniture section. |
+| `highway` | street_lamp | A model exists. It is placed only when the style has a furniture section. The same section can also place lamps by rule along streets with no mapped lamp nearby. |
+| `highway` | give_way, stop | A model exists. The sign is placed only when the style has a furniture.signs section. |
+| `highway` | traffic_signals | A model exists. The signal is placed only when the style has a furniture.signals section. |
 | `highway` | crossing | Painted only when the style switches crossings on, and only where the marking type is mapped. |
-| `man_made` | charge_point, street_cabinet, water_tap | A model exists. It is placed only when the style has a furniture section, and no supplied style has one. |
+| `man_made` | charge_point, street_cabinet, water_tap | A model exists. It is placed only when the style has a furniture section. |
 | `man_made` | cairn | Overture gives a cairn the class information, so a style with a furniture section that names that class places its information board here. |
 | `man_made` | water_well | Overture gives a well the class drinking_water, so a style with a furniture section that names that class places its drinking fountain here. |
-| `power` | pole | A model exists. It is placed only when the style has a furniture section, and no supplied style has one. |
-| `power` | line, minor_line | Wires are drawn between mapped poles that the furniture layer has placed, only when the style has a furniture.wires section, and no supplied style has one. Pylons are not drawn. |
-| `public_transport` | platform | A model exists. It is placed only when the style has a furniture section, and no supplied style has one. |
+| `power` | pole | A model exists. It is placed only when the style has a furniture section. |
+| `power` | line, minor_line | Wires are drawn between mapped poles that the furniture layer has placed, only when the style has a furniture.wires section. Pylons are not drawn. |
+| `public_transport` | platform | A model exists. It is placed only when the style has a furniture section. |
 | `railway` | crossing, tram_crossing, tram_level_crossing | Painted only when the style switches crossings on, and only where the marking type is mapped. |
-| `tourism` | information | A model exists. It is placed only when the style has a furniture section, and no supplied style has one. |
+| `tourism` | information | A model exists. It is placed only when the style has a furniture section. |
 | `traffic_calming` | table | Painted only when the style switches crossings on, and only where the marking type is mapped. |
 
 ### Received, not drawn
@@ -168,7 +168,8 @@ Received from Overture, but not drawn.
 | `aerialway` | cable_car, chair_lift, drag_lift, gondola, goods, j-bar\*, magic_carpet, mixed_lift, platter, pylon, rope_tow, station, t-bar, zip_line |  |
 | `aeroway` | aerodrome, apron, gate, helipad, runway, taxilane, taxiway, terminal\* |  |
 | `amenity` | atm, bicycle_rental, bus_station, ferry_terminal, fountain, motorcycle_parking, parking_entrance, toilets |  |
-| `barrier` | border_control, bump_gate, bus_trap, cable_barrier, cattle_grid, chain, ditch, entrance, full-height_turnstile, hampshire_gate, handrail, height_restrictor, jersey_barrier, kerb, kissing_gate, log, motorcycle_barrier, planter, rope, sally_port, sliding_gate, spikes, stile, swing_gate, toll_booth, turnstile, wicket_gate, yes |  |
+| `barrier` | border_control, bump_gate, bus_trap, cable_barrier, cattle_grid, chain, ditch, entrance, full-height_turnstile, hampshire_gate, handrail, height_restrictor, jersey_barrier, kerb, kissing_gate, log, motorcycle_barrier, planter, rope, sally_port, sliding_gate, spikes, stile, toll_booth, turnstile, wicket_gate, yes |  |
+| `barrier` | swing_gate | Not drawn, but it opens a gap in a mapped fence, wall or hedge when the style sets barrier.gate_gap_m. |
 | `building:part` | any | Overture supplies building parts, but the project does not read them. The whole footprint is still drawn. |
 | `emergency` | siren, water_tank |  |
 | `highway` | milestone, motorway_junction, platform |  |
@@ -300,7 +301,7 @@ Tags that describe a feature rather than create one.
 | indoor, construction, abandoned, disused (roads and railways) | Used | Indoor, unbuilt and abandoned stretches are left out. A disused railway is drawn. A segment flagged only in its middle is kept whole (ADR 0152). |
 | width | Used | Overrides the default width of the road type. |
 | surface (roads, car parks) | Used | Unpaved surfaces get their own colour. |
-| lanes, parking:left, parking:right, parking:both | Used | Used for kerbside parking bays, when the style has them on and the lock has the optional osm.tags source (ADR 0131). Lane markings follow the road width. |
+| lanes, parking:left, parking:right, parking:both | Used | Used for kerbside parking bays, when the style has them on and the lock has the optional osm.way_tags source (ADR 0131). Lane markings follow the road width. |
 | turn:lanes, lane_markings, cycleway, cycleway:both, cycleway:left, cycleway:right, sidewalk | Not read | Lane markings follow the road width. Cycle lanes, turn arrows and footpaths beside the road are not drawn from these tags. |
 | crossing:markings | Used | Picks the marking when the crossings option is on. |
 | height (barriers) | Used | Sets the height of a fence, wall or hedge. |
@@ -308,7 +309,8 @@ Tags that describe a feature rather than create one.
 | direction (street furniture) | Used | Turns an object when the furniture option is on. |
 | species, genus, taxon (trees) | Used | Give a tree its recorded species, with the optional osm.trees source (ADR 0151). |
 | leaf_type, leaf_cycle, height, diameter_crown (trees) | Not read | A tree's size and form come from LiDAR or the canopy height model. |
-| historic, castle_type, start_date (buildings) | Used | Pick a landmark's look, when the style has style packs and the lock has the optional osm.tags source (ADR 0133). |
+| historic, castle_type (buildings) | Used | Pick a landmark's look, when the style has style packs and the lock has the optional osm.way_tags source (ADR 0133). |
+| start_date (buildings) | Not read | The landmark looks can use a building's year, but the optional osm.way_tags source does not fetch this tag. |
 | tower:type, bridge:structure | Not read | Towers are not drawn, and every bridge is a plain deck. |
 | generator:method, generator:source | Not read | Generators, such as wind turbines and solar panels, are not drawn. |
 | wetland=mangrove | Used | Gives mangrove trees their own form. |
