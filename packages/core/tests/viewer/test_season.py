@@ -277,3 +277,15 @@ def test_season_flower_node_long_window(season_flower_long_page: ViewerPage) -> 
     days after it) still stand in January in the north. The slider used to end them in
     late October."""
     _flower_check(season_flower_long_page, 14, (171 + 30) % ph.YEAR, 90)  # 15 Jan, 20 Jul, 1 Apr
+
+
+def test_season_beside_street_furniture(season_furniture_page: ViewerPage) -> None:
+    """Street furniture is instanced too, but has no phenology code: the season shader must
+    leave it alone. Where the shader does not compile, Cesium stops drawing for good and the
+    tiles never report as loaded."""
+    vp = season_furniture_page
+    assert vp.page.evaluate("window.__test.season")["profiles"] > 0
+    vp.page.evaluate("window.__test.setSeasonDay(200)")
+    assert vp.wait_tiles(60_000), "tiles never loaded"
+    assert not vp.stopped()
+    assert not vp.console_errors

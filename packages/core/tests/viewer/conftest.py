@@ -126,6 +126,11 @@ class ViewerPage:
         if msg.type == "error":
             self.console_errors.append(msg.text)
 
+    def stopped(self) -> str:
+        """What Cesium says when an error has stopped it drawing; empty otherwise."""
+        panel = self.page.locator(".cesium-widget-errorPanel")
+        return panel.first.inner_text()[:800] if panel.count() else ""
+
     def wait_tiles(self, timeout_ms: int = LOAD_TIMEOUT_MS) -> bool:
         return bool(self.page.evaluate(f"window.__test.waitForTiles({timeout_ms})"))
 
@@ -492,7 +497,7 @@ def _season_viewer(product: Path) -> Iterator[ViewerPage]:
                 f"http://127.0.0.1:{srv.server_address[1]}/?test=1", wait_until="domcontentloaded"
             )
             page.wait_for_function("window.__test && window.__test.ready")
-            assert vp.wait_tiles(), "tiles did not load"
+            assert vp.wait_tiles(), f"tiles did not load: {vp.stopped() or 'no error shown'}"
             page.evaluate("""() => {
                 const t = window.__test, v = t.viewer, c = t.tileset.boundingSphere.center;
                 const carto = Cesium.Cartographic.fromCartesian(c);
@@ -511,6 +516,43 @@ def _season_viewer(product: Path) -> Iterator[ViewerPage]:
 @pytest.fixture  # one test each; a second sync Playwright cannot nest
 def season_page(tmp_path: Path) -> Iterator[ViewerPage]:
     yield from _season_viewer(season_product(tmp_path))
+
+
+def season_furniture_product(out: Path) -> Path:
+    """As :func:`season_product`, with a street furniture layer: instanced benches, which
+    have no phenology feature-ID set."""
+    from three_dgeo_tiles.furniture import models as fm
+
+    season_product(out)
+    grid = Grid.load()
+    anchor = anchor_from_aoi(REPO / "aoi.geojson", vertical_transformer())
+    layer = out / "layers" / "furniture"
+    lib = inst.write_library([fm.bench()], out / "furniture-lib", library_id=fm.LIBRARY_ID)
+    pl = [
+        inst.Placement("bench", (x, 0.0, 6.0), 0.0, (1.0, 1.0, 1.0), k)
+        for k, x in enumerate((-5.0, 5.0))
+    ]
+    rows = [{"feature_id": f"bench:{k}", "feature_type": "street_furniture"} for k in range(2)]
+    cell = grid.cell_at(grid.max_level, anchor.x, anchor.y)
+    uri = content_uri(cell)
+    box, _ = inst.instanced_glb(
+        layer / uri, pl, rows, lib, library_uri="", embed=True, materials=fm.MATERIALS
+    )
+    spec = LAYERS["furniture"]
+    write_json(
+        layer / "tileset.json", layer_tileset(spec, {cell: TileContent(uri, box)}, grid, anchor)
+    )
+    veg = LayerRef(
+        "vegetation", "layers/vegetation/tileset.json", box, LAYERS["vegetation"].root_error
+    )
+    ref = LayerRef("furniture", "layers/furniture/tileset.json", box, spec.root_error)
+    write_json(out / "tileset.json", root_tileset([veg, ref], anchor))
+    return out
+
+
+@pytest.fixture  # one test each; a second sync Playwright cannot nest
+def season_furniture_page(tmp_path: Path) -> Iterator[ViewerPage]:
+    yield from _season_viewer(season_furniture_product(tmp_path))
 
 
 @pytest.fixture  # one test each; a second sync Playwright cannot nest
