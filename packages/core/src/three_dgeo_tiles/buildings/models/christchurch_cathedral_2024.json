@@ -147,9 +147,8 @@
   ],
   "filled_by": "docs agent, 31 December 2026",
   "approved_by": "The project's owner, in general, before seeing it: 'Great, yes, let's do both' (hub #65, 00:45 UTC 31 December 2026). After seeing both models: 'Both look good. Please merge' (hub #65, 02:10 UTC 31 December 2026).",
-  "second_check": null,
+  "second_check": "Passed. styles agent, 31 December 2026 (12:20 UTC). Rights and sources checked against the landmark policy (section 6.3) at #472 head 52d22c19; the licence, author and sha1 of its 3 Wikimedia Commons inputs confirmed on Commons the same day (all CC BY 2.0 to 4.0, CC0 or public domain; none share-alike).",
   "open_points": [
-   "Second check: pending (styles agent).",
    "The search of New Zealand's trade mark register, which the project's owner makes."
   ]
  },

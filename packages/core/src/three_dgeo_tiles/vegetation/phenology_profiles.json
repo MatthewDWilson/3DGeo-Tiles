@@ -2608,6 +2608,196 @@
     "notes": "counted from the summer solstice; late summer to early autumn in the source; exact days and the colour are ESTIMATES"
    },
    "notes": "flowers of a desert plant: the flower_<id> part is drawn only in this window"
+  },
+  "shrub-ixora": {
+   "genus": "",
+   "group": "Ixora coccinea flowers",
+   "habit": "evergreen",
+   "colours": [],
+   "leafout": null,
+   "colour_start": null,
+   "peak": null,
+   "fall_end": null,
+   "colour_words": "",
+   "colour_source": "",
+   "sources": [
+    "https://archive.org/details/floraofmanila1912merr",
+    "https://archive.org/details/newyorkacademyof0000unse"
+   ],
+   "blossom": {
+    "colour": "#D8321F",
+    "start": -149,
+    "end": 150,
+    "strength": 1.0,
+    "tint": "none",
+    "anchor": "solstice",
+    "words": "balls of scarlet flowers",
+    "notes": "counted from the summer solstice; all the year in Manila (Merrill 1912); a window is under 300 days; exact days and the colour are ESTIMATES"
+   },
+   "notes": "flowers of a garden plant: the flower_<id> part is drawn only in this window"
+  },
+  "shrub-rosemary": {
+   "genus": "",
+   "group": "Salvia rosmarinus flowers",
+   "habit": "evergreen",
+   "colours": [],
+   "leafout": null,
+   "colour_start": null,
+   "peak": null,
+   "fall_end": null,
+   "colour_words": "",
+   "colour_source": "",
+   "sources": [
+    "https://www.gbif.org/species/224054653",
+    "https://archive.org/details/manualofcultiva00bail"
+   ],
+   "blossom": {
+    "colour": "#9FB0E0",
+    "start": -112,
+    "end": 116,
+    "strength": 1.0,
+    "tint": "none",
+    "anchor": "solstice",
+    "words": "small pale blue flowers",
+    "notes": "counted from the summer solstice; March to October (Flora Helvetica 2018); exact days and the colour are ESTIMATES"
+   },
+   "notes": "flowers of a garden plant: the flower_<id> part is drawn only in this window"
+  },
+  "shrub-lantana": {
+   "genus": "",
+   "group": "Lantana camara flowers",
+   "habit": "evergreen",
+   "colours": [],
+   "leafout": null,
+   "colour_start": null,
+   "peak": null,
+   "fall_end": null,
+   "colour_words": "",
+   "colour_source": "",
+   "sources": [
+    "https://archive.org/details/floraofmanila1912merr",
+    "https://archive.org/details/manualofcultiva00bail"
+   ],
+   "blossom": {
+    "colour": "#EE9A34",
+    "start": -110,
+    "end": 150,
+    "strength": 1.0,
+    "tint": "none",
+    "anchor": "solstice",
+    "words": "flat heads, yellow turning orange-red",
+    "notes": "counted from the summer solstice; nearly all the year (Standley 1920); shorter where winters are cold; exact days and the colour are ESTIMATES"
+   },
+   "notes": "flowers of a garden plant: the flower_<id> part is drawn only in this window"
+  },
+  "shrub-azalea": {
+   "genus": "",
+   "group": "Rhododendron indicum flowers",
+   "habit": "evergreen",
+   "colours": [],
+   "leafout": null,
+   "colour_start": null,
+   "peak": null,
+   "fall_end": null,
+   "colour_words": "",
+   "colour_source": "",
+   "sources": [
+    "https://archive.org/details/standardcycloped05bailrich",
+    "https://archive.org/details/monographofazale00wilsrich"
+   ],
+   "blossom": {
+    "colour": "#D9558F",
+    "start": -75,
+    "end": 5,
+    "strength": 1.0,
+    "tint": "none",
+    "anchor": "solstice",
+    "words": "pink flowers over the whole bush",
+    "notes": "counted from the summer solstice; April to June (Bailey 1914, Manual 1924); exact days and the colour are ESTIMATES"
+   },
+   "notes": "flowers of a garden plant: the flower_<id> part is drawn only in this window"
+  },
+  "shrub-camellia": {
+   "genus": "",
+   "group": "Camellia japonica flowers",
+   "habit": "evergreen",
+   "colours": [],
+   "leafout": null,
+   "colour_start": null,
+   "peak": null,
+   "fall_end": null,
+   "colour_words": "",
+   "colour_source": "",
+   "sources": [
+    "https://archive.org/details/standardcycloped02bailrich",
+    "https://archive.org/details/growingcamellias00unit"
+   ],
+   "blossom": {
+    "colour": "#C22F3E",
+    "start": -140,
+    "end": -50,
+    "strength": 1.0,
+    "tint": "none",
+    "anchor": "solstice",
+    "words": "single red flowers with yellow stamens",
+    "notes": "counted from the summer solstice; late winter through spring (USDA 1966); exact days and the colour are ESTIMATES"
+   },
+   "notes": "flowers of a garden plant: the flower_<id> part is drawn only in this window"
+  },
+  "shrub-bird-of-paradise": {
+   "genus": "",
+   "group": "Strelitzia reginae flowers",
+   "habit": "evergreen",
+   "colours": [],
+   "leafout": null,
+   "colour_start": null,
+   "peak": null,
+   "fall_end": null,
+   "colour_words": "",
+   "colour_source": "",
+   "sources": [
+    "https://archive.org/details/manualofcultiva00bail",
+    "https://archive.org/details/standardcycloped06bailrich",
+    "https://doi.org/10.1080/19420889.2024.2406754"
+   ],
+   "blossom": {
+    "colour": "#EF8A1D",
+    "start": -180,
+    "end": -50,
+    "strength": 1.0,
+    "tint": "none",
+    "anchor": "solstice",
+    "words": "orange and blue flowers like a crane",
+    "notes": "counted from the summer solstice; winter to April (Bailey 1914, Nicholson 1884); exact days and the colour are ESTIMATES"
+   },
+   "notes": "flowers of a garden plant: the flower_<id> part is drawn only in this window"
+  },
+  "shrub-agapanthus": {
+   "genus": "",
+   "group": "Agapanthus praecox flowers",
+   "habit": "evergreen",
+   "colours": [],
+   "leafout": null,
+   "colour_start": null,
+   "peak": null,
+   "fall_end": null,
+   "colour_words": "",
+   "colour_source": "",
+   "sources": [
+    "https://archive.org/details/standardcycloped01bailrich",
+    "https://archive.org/details/inhonolulugarden0000unse"
+   ],
+   "blossom": {
+    "colour": "#6F83D6",
+    "start": -20,
+    "end": 80,
+    "strength": 1.0,
+    "tint": "none",
+    "anchor": "solstice",
+    "words": "blue balls of flowers on bare stems",
+    "notes": "counted from the summer solstice; late spring to autumn, mostly summer (Bailey 1914); exact days and the colour are ESTIMATES"
+   },
+   "notes": "flowers of a garden plant: the flower_<id> part is drawn only in this window"
   }
  },
  "genera": {

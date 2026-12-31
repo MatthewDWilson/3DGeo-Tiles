@@ -49,10 +49,11 @@ New companion columns, also in the tree instance metadata (the `EXT_instance_fea
 |---|---|---|
 | `model_name` | the library model, for example `oak_medium`. This is today's `style_choices.detail_model`, which stays as well | vegetation stage |
 | `model_version` | for example `1.2.0` (ADR 0149) | vegetation stage |
-| `model_sha256` | the model's digest (ADR 0149) | vegetation stage |
+| `model_sha256` | the model's digest (ADR 0149). Companion only, not in the tile tables: see the note below | vegetation stage |
 | `species_source` | `user`, `recorded`, `city`, `local_land_cover`, `global_land_cover` or `generic` | vegetation stage (vegetation from land cover) |
 
 - **Manifest:** the `models` list of ADR 0149 (`name`, `version`, `sha256`, `licence`, `credit`), sorted by name.
+- **The digest stays out of the tiles (note, 31 December 2026, PR #404).** In the tiles each tree carries `model_name` and `model_version`; the manifest's `models` list maps that pair to the digest (with the model's scientific name, licence and credit), and every pair in the tiles appears exactly once there (a test checks it). Measured on the Kaiapoi fixture with instancing on, the four fields in every table made the detail tiles 15.8% larger (417,576 to 483,368 bytes), and the digest was most of it: 111,744 bytes raw (64 bytes in each of 1,746 instance rows), against 27,600 for name and version. Without the digest in the tables the detail tiles are 5.9% larger than before (442,372 bytes). Re-measured on top of the evidence columns (0.296.0): 451,440 to 476,236 bytes, 5.5% larger (the same 24,796 bytes). The companion keeps all three, at about 1 kB.
 - **QA:** the share of trees for each `species_source` value, and the number of trees that found no species matching their shape.
 - **Before species from land cover is built,** `species_source` is `city` where a city mix was used, `recorded` for inventory or OSM taxa, `user` for user areas, and otherwise `generic`.
 
@@ -99,7 +100,7 @@ New companion columns on buildings, trees and canopy, beside the existing height
 
 ### Versions and compatibility
 
-- **Feature metadata schema:** 1.4.0 becomes 1.5.0. Every change is an addition. A reader of 1.4.0 still works, and readers treat a missing column as unknown.
+- **Feature metadata schema:** 1.4.0 becomes **1.6.0** (first written as 1.5.0, a number the seasonal schema already used for 1.4.0 plus phenology; the seasonal schema becomes 1.7.0; renumbered 31 December 2026, no field changed). Every change is an addition. A reader of 1.4.0 still works, and readers treat a missing column as unknown.
 - **Companion schema:** gains these columns, all nullable.
 - **Old products** stay valid and are not rewritten. They are rebuilt once, after the v1.0 work items that fill these fields have merged ("rebuild once, then validate").
 - **Size:** one extra string per feature for `recipe_id` and four short strings for evidence. The overhead is measured on Christchurch before merge and reported, against the plan's 25% budget for optional detail.

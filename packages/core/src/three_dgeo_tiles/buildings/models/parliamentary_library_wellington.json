@@ -129,9 +129,8 @@
   ],
   "filled_by": "docs agent, 31 December 2026",
   "approved_by": "The project's owner, in general: 'I would like us to do a range of models for key buildings' (hub #65, 22:16 UTC 30 December 2026). For this model and its neighbour: 'I would assume out of copyright, even with the more recent changes. As with the others, I will release a public 3d tile with these in, and can remove them on request. Keep the opt-in for now.' (hub #65, 04:02 UTC 31 December 2026).",
-  "second_check": null,
+  "second_check": "Passed. styles agent, 31 December 2026 (12:20 UTC). Rights and sources checked against the landmark policy (section 6.3) at #472 head 52d22c19; the licence, author and sha1 of its 4 Wikimedia Commons inputs confirmed on Commons the same day (all CC BY 2.0 to 4.0, CC0 or public domain; none share-alike). The 1990s rebuilding is covered by the owner's ruling of 31 Dec 04:02 UTC.",
   "open_points": [
-   "Second check: pending (styles agent).",
    "The search of New Zealand's trade mark register, which the project's owner makes (row T5 of issue #361)."
   ]
  },
