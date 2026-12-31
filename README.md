@@ -53,6 +53,7 @@ pixi run 3dgeo-tiles serve build/kaiapoi-poc     # follows latest.json; open htt
 - To repeat a build exactly, pass `--lock <source_lock.json>` to both `acquire` and `build`. `3dgeo-tiles qa <product>` re-creates the QA report.
 
 ## Other sites and options
+- **More detail:** `build --style detailed` adds street detail, `--season time-slider` adds seasons, and `--vehicles` adds parked cars. All three are off by default. See [`docs/detail.md`](docs/detail.md).
 - **Sites:** each AOI in `aois/` has a source profile in `config/sources/profiles/` (Christchurch, Auckland, Northland rural, Franz Josef, Porirua, Zurich, Basel, Luxembourg, Tucson, Catalina Foothills, Ottawa, Burlington, and Tapajós and Mamirauá in Brazil). The profile names a region (`config/regions/<id>.yml`: CRS, height system, geoid grid, tile grid), so the same commands work in every region:
   ```bash
   pixi run fetch-geoid --region lu
@@ -76,6 +77,7 @@ See `docs/IMPLEMENTATION-PLAN.md` §9.
 | [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) | How the pipeline works: stages, caching, seeds, and where the code is |
 | `docs/METHODS.md` | Methods, parameters and the code that implements them |
 | `docs/ADD-A-LOCATION.md` | How to build for your own area |
+| [`docs/detail.md`](docs/detail.md) | How to turn on street detail, seasons and vehicles |
 | [`CONTRIBUTING.md`](CONTRIBUTING.md) | How to report a problem or send in a change |
 | [`docs/EXTENDING.md`](docs/EXTENDING.md) | How to add a data source, tree, small plant or street furniture |
 | [`docs/ADD-A-STYLE-PACK.md`](docs/ADD-A-STYLE-PACK.md) | How to add a building style pack |
