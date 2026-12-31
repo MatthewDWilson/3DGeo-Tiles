@@ -37,6 +37,7 @@ Models of well-known buildings that the project has made itself. [ADR 0156](../d
 | Hokitika Clock Tower | Hokitika | 0.15 m in any direction | Nothing: the map has it as a point, so no build draws it | 14,548 | Taken as out of copyright; opt-in and removed on request |
 | Basilica of the Sacred Heart | Timaru | 0.23 m in any direction; 0.19 m on the tops of the towers | 0.42 m; 0.52 m on the tops of the towers, which it breaks up | 14,996 | Out of copyright; opt-in and removed on request |
 | Bath House (Rotorua Museum) | Rotorua | 0.22 m in any direction; 0.34 m on the turrets | 0.57 m; 2.21 m on the turrets, most of which it loses | 14,990 | The parts added from 1982 to 2011 may be in copyright: opt-in, removed on request |
+| Riccarton House | Christchurch | 0.08 m in any direction; 0.11 m on the chimneys | 0.63 m; 1.74 m on the chimneys, which it loses | 9,336 | Taken as out of copyright; opt-in and removed on request |
 | ChristChurch Cathedral, before the 2011 earthquakes (the default) | Christchurch | 0.18 m on the roofs that still stand | 0.21 m on the same roofs; no tower or west front, which are gone | 14,698 | Out of copyright; opt-in and removed on request |
 | ChristChurch Cathedral, as surveyed in December 2024 | Christchurch | 0.15 m (median, not RMSE) from a 1 m grid | 0.31 m (median) | 7,954 | As above |
 
@@ -774,3 +775,31 @@ Distance from the LiDAR points of 2022, in any direction, in metres:
 - **Simplified:** the carved gable boards and small curved timbers are left out, and the round lattice at the front is drawn as crosses.
 - **The map's outline is too large:** it takes in about 360 m² of open ground at the back.
 - **Rights:** the design of 1908 is taken as out of copyright, though we didn't find when two people who helped with the plans died. The wings were extended between 1982 and 2011, and we didn't find who designed those parts.
+
+## Riccarton House, Christchurch
+
+![Left: plain grey blocks with some of the gables broken up. Right: the model, a large cream and red timber house with steep gables over a two-storey verandah, bay windows and seven brick chimneys](../evidence/building-models/riccarton-house-current-code.jpg)
+
+*Left: what the code makes today from the same LiDAR. Right: the model. Drawn with a simple script, not in the viewer. Copyright in the underlying dataset from which this work has been derived is owned by Christchurch City Council and Environment Canterbury Regional Council, CC BY 4.0.*
+
+The Deans family built this house in three stages, in 1856, 1874 and 1900. The verandah and most of the front date from 1900 and are by the England brothers.
+
+Distance from the LiDAR points of January 2021, in any direction, in metres:
+
+| Part | Points | The model, RMSE | Today's code, RMSE |
+|---|---|---|---|
+| All, above 13 m | 9,578 | 0.08 | 0.63 |
+| Roof of the main block | 1,649 | 0.08 | 0.31 |
+| Front gables and balcony | 474 | 0.08 | 0.60 |
+| Old range | 503 | 0.06 | 0.43 |
+| East wing | 991 | 0.08 | 0.73 |
+| Two back ranges | 3,430 | 0.08 | 0.19 |
+| South-west wing | 1,402 | 0.08 | 0.95 |
+| Chimneys | 95 | 0.11 | 1.74 |
+
+- **What it adds:** the verandah and balcony, the gables with their boards, the bays, the chimneys, the low wings, and the windows of the front and the west side.
+- **Sizes:** the roofs from LiDAR, and the walls from four photographs whose cameras were worked out from LiDAR.
+- **Not seen:** the south and east backs. Their roofs are measured, but their walls are plain.
+- **Placed roughly:** the openings in the front of the south-west wing, which the garden hides.
+- **The map's outline is simpler than the house:** 170 m² of the model lie outside it, mostly the front gables, the bays and parts of the wings.
+- **Rights:** the England brothers died in 1908 and about 1953, so their design is out of copyright. We didn't find when the designers of the older parts died, and take those parts as out of copyright too.

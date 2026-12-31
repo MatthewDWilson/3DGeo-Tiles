@@ -40,6 +40,7 @@ DIGESTS = {
     "parliamentary_library_wellington": "7eb16c1086c74ec5",
     "public_trust_wellington": "37b85b5ec9cc8811",
     "st_mary_of_the_angels_wellington": "4ed7b313a0a87d93",
+    "riccarton_house": "0f28b7d325e43448",
     "rotorua_bath_house": "bd26e648f1781016",
     "sacred_heart_timaru": "13b4e4e599e1af83",
     "sky_tower": "dd53224ae8aba9a2",
@@ -783,3 +784,25 @@ def test_a_design_in_copyright_keeps_the_owners_conditions(change: dict[str, obj
     models.Decision.model_validate(doc)
     with pytest.raises(ValueError, match="owner's conditions"):
         models.Decision.model_validate({**doc, **change})
+
+
+def test_riccarton_house_matches_its_measurements() -> None:
+    """The heights that LiDAR gives for the ridges and the chimneys."""
+    m = models.build("riccarton_house")
+    turn = np.radians(179.54)
+    c, s = np.cos(turn), np.sin(turn)
+
+    def points(material: str) -> np.ndarray:
+        v = np.concatenate([q.vertices for q in m.solids if q.material == material])
+        return np.stack([v[:, 0] * c + v[:, 1] * s, v[:, 1] * c - v[:, 0] * s, v[:, 2] + 11.35], 1)
+
+    roof, brick, pot = points("shingle"), points("brick"), points("pot")
+    assert roof[:, 2].max() == pytest.approx(22.62, abs=1e-3)
+    for x in (-4.6, 4.6):  # the two front gables
+        ridge = roof[(np.abs(roof[:, 0] - x) < 0.01) & (roof[:, 1] < -6)]
+        assert ridge[:, 2].max() == pytest.approx(21.63, abs=1e-3)
+    for x, y, top in ((-9.78, -1.02, 22.35), (-13.85, 9.2, 22.4), (2.76, 12.26, 23.95)):
+        near = pot[np.hypot(pot[:, 0] - x, pot[:, 1] - y) < 0.7]
+        assert near[:, 2].max() == pytest.approx(top, abs=1e-3)
+    low = brick[np.hypot(brick[:, 0] - 17.3, brick[:, 1] - 18.95) < 0.8]
+    assert low[:, 2].max() == pytest.approx(17.7, abs=1e-3)
