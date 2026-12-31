@@ -343,3 +343,15 @@ This changes section 8. In the grassland biomes (7, 8 and 10), grassland whose o
 2. The shared function and the tree stage (m12).
 3. The ground cover stage, with the zone taken at each cell (procgen).
 4. Pictures and counts for Kaiapoi, Zurich, Tucson and Tapajós, for the owner, before the switch goes on.
+
+### Settled in the code (step 2, m12, 1 January 2027)
+
+- **The function** is `vegetation/ranges.py` (`filter_entries`, `site_areas`). Trees call it with taxon names, and the ground cover stage with model names.
+- **Stand-ins are per entry, not only for an empty row.** A species dropped for range, whose genus is native here, is kept as a stand-in at its own weight. This is how raupō stands in for Europe's bulrush when the row has other plants too, which the rule as first written did not allow. The row is used unfiltered only when nothing is left.
+- **Two sets of areas.** Entries are judged by the botanical countries within 50 km (`near`). Added models must be native in one the AOI itself meets (`home`). At Wellington `near` is the North and South Islands and `home` is the North Island, so South Island plants are not added in the city.
+- **Introduced plants added on open land are grasses only** (family Poaceae), the pasture the owner's answer meant. Without this, agapanthus and aloe were added to grassland at Kaiapoi, because they are introduced in New Zealand.
+- **Names the checklist lacks** (garden hybrids, genera not yet in `ranges.json`) are kept unjudged (`no_range`).
+- **What a trial at five places showed:**
+  - **Large botanical countries let southern plants into their north.** Basel takes France, so lavender, rosemary, oleander, strawberry tree and Judas tree are added there. They share the quarter of the row's weight with up to 17 others, and WCVP calls most of them temperate, so the climate table cannot remove them. A finer source is needed to do better.
+  - **The American mesquites are now *Neltuma*** in WCVP (Hughes et al. 2022), so the Nearctic rows' `Prosopis` is dropped at Tucson. flora is renaming them in the catalogue and the mixes.
+- **Not yet:** the generic town pick's preference for models whose climate fits. It comes in a follow-up PR.

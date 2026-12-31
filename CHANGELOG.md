@@ -2,6 +2,25 @@
 
 All notable changes to 3DGeo-Tiles are recorded here. The format loosely follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions follow [Semantic Versioning](https://semver.org); see `VERSIONING.md` for the project's policy and why it starts at 0.1.0.
 
+## [0.306.0] — 2027-01-01
+
+### Added
+- **Each plant's natural range chooses the species on natural land** (ADR 0151 amendment, step 2; the owner asked for it on hub #65 on 31 December 2026). This only applies with `vegetation.species_from_land` on, which is off by default, so default products don't change. A tree's mix row is filtered by the World Checklist of Vascular Plants (Kew, CC BY 4.0) before the draw:
+  - **Kept:** entries native within 50 km of the AOI; introduced ones, unless the land map says the cell is native; and species whose genus is native here, as stand-ins.
+  - **Added:** library models native where the AOI is, whose climate suits the biome and whose habitats include the land. On grassland and cropland, introduced grasses are added too. Together they take a quarter of the row's weight.
+  - **Fallback:** if nothing fits, the row is used as it was.
+- **New shared module:** `vegetation/ranges.py`, which the ground cover stage will also use.
+- **Records:** `vegetation_qa.json` gains `species_from_land.natural_range`. A stand-in's `reconstruction_method` says so. The product credits WCVP.
+- **Trial:**
+  - **Kaiapoi:** keeps its 8 forest genera and adds 11 natives (kānuka, mānuka, kōwhai, nīkau and others).
+  - **Wellington:** adds kauri and pōhutukawa.
+- **Limits:**
+  - **Basel:** because Kew counts France as one area, Basel also gets Mediterranean shrubs.
+  - **Tucson:** drops `Prosopis` until the American mesquites become *Neltuma* in the mixes (#487).
+
+## [0.305.5] — 2027-01-01
+- **A close level for the instanced trees** (owner, hub #65, 31 December 2026: display speed). With `vegetation.instancing.mid_range.close_distance_m` set (for example 40), each 128 m quarter draws the trees' middle versions, and its own 64 m quarters (split to 32 m over budget) draw the full models from that distance. The library version gains `-middle<MIDDLE_VERSION>`, and a middle version is made only for the models a site uses. `middle_model` is a placeholder until flora's reduction lands (about 2,000 triangles a tree, against 6,300 to 26,500), so for now every model is drawn whole at both levels. Middle versions are kept between builds in `$THREEDGEO_DATA_DIR/cache/middle`, by a digest of the model, the textures and `MIDDLE_VERSION`. Without the setting, nothing changes.
+
 ## [0.305.4] — 2027-01-01
 
 ### Added
