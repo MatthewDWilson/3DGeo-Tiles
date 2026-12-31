@@ -142,11 +142,9 @@
    "The building's name and shape are not used in the project's branding, product names, logos or thumbnails, and nothing suggests that its owner endorses the project."
   ],
   "filled_by": "docs agent, 1 January 2027",
-  "approved_by": null,
-  "second_check": null,
+  "approved_by": "The project's owner, in general: 'I would like us to do a range of models for key buildings' (hub #65, 22:16 UTC 30 December 2026). After seeing the batch of ten models that this one is in: 'Please merge all, under the terms as recommended.' (hub #65, 16:48 UTC 31 December 2026).",
+  "second_check": "Passed. styles agent, 31 December 2026 (12:55 UTC). Rights and sources checked against the landmark policy (section 6.3); the licence, author and sha1 of its 6 Wikimedia Commons inputs confirmed on Commons the same day (CC BY 2.0 and 4.0, public domain; none share-alike). The design has expired (Hobbs d. 1883, Kemp d. 1872). Treating the dormers, shingles and chimney of 1978–1998 as reconstructions of the old parts is right, since no designer is named and they restore the parts removed in 1865 and 1888–1890. Heritage New Zealand's visitor terms on pictures bind people at the site, not this project (the owner's Carlisle ruling, policy section 5.7; applied to Heritage New Zealand at Old Government Buildings), and no photograph was taken there for the model. The invented pattern of dark stones is declared in the record, the module and the page.",
   "open_points": [
-   "Second check: pending (styles agent).",
-   "The project's owner has not seen this model yet.",
    "The search of New Zealand's trade mark register, which the project's owner makes (row T27 of issue #361)."
   ]
  },

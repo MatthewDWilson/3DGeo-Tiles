@@ -138,11 +138,9 @@
    "The building's name and shape are not used in the project's branding, product names, logos or thumbnails, and nothing suggests that its owner endorses the project."
   ],
   "filled_by": "docs agent, 1 January 2027",
-  "approved_by": null,
-  "second_check": null,
+  "approved_by": "The project's owner, in general: 'I would like us to do a range of models for key buildings' (hub #65, 22:16 UTC 30 December 2026). After seeing the batch of ten models that this one is in: 'Please merge all, under the terms as recommended.' (hub #65, 16:48 UTC 31 December 2026).",
+  "second_check": "Passed. styles agent, 31 December 2026 (13:55 UTC). Rights and sources checked against the landmark policy (section 6.3); the licence, author and sha1 of its 6 Wikimedia Commons inputs confirmed on Commons the same day (CC BY 2.0, 3.0 and 4.0; none share-alike). The share-alike aerial photograph was rightly not opened, and the back from LiDAR only is declared. The design has expired (Petre d. 1918). The 1985 tiles and the strengthening to 2020 add no outside design that the sources or photographs show.",
   "open_points": [
-   "Second check: pending (styles agent).",
-   "The project's owner has not seen this model yet.",
    "The search of New Zealand's trade mark register, which the project's owner makes (row T30 of issue #361)."
   ]
  },

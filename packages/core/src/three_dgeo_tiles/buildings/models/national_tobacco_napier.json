@@ -142,11 +142,9 @@
    "The building's name and shape are not used in the project's branding, product names, logos or thumbnails, and nothing suggests that its owner endorses the project."
   ],
   "filled_by": "docs agent, 1 January 2027",
-  "approved_by": null,
-  "second_check": null,
+  "approved_by": "The project's owner, in general: 'I would like us to do a range of models for key buildings' (hub #65, 22:16 UTC 30 December 2026). After seeing the batch of ten models that this one is in: 'Please merge all, under the terms as recommended.' (hub #65, 16:48 UTC 31 December 2026).",
+  "second_check": "Passed. styles agent, 31 December 2026 (13:05 UTC). Rights and sources checked against the landmark policy (section 6.3); the licence, author and sha1 of its 6 Wikimedia Commons inputs confirmed on Commons the same day (CC BY 2.0, CC0, public domain; none share-alike). The design has expired (Louis Hay d. 1948; the policy's test ended with 2018). Walter Marquand's death year is unknown, but his carving isn't copied: the doors are plain panels, so his rights aren't engaged. The concrete flowers and vines, with no maker named, are shown only as simple five-cornered shapes and copy none of their modelling. Thelma Williamson's foyer is inside and not modelled.",
   "open_points": [
-   "Second check: pending (styles agent).",
-   "The project's owner has not seen this model yet.",
    "The search of New Zealand's trade mark register, which the project's owner makes (row T28 of issue #361)."
   ]
  },

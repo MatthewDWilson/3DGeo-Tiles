@@ -146,11 +146,9 @@
    "The building's name and shape are not used in the project's branding, product names, logos or thumbnails, and nothing suggests that its owner endorses the project."
   ],
   "filled_by": "docs agent, 1 January 2027",
-  "approved_by": null,
-  "second_check": null,
+  "approved_by": "The project's owner, in general: 'I would like us to do a range of models for key buildings' (hub #65, 22:16 UTC 30 December 2026). After seeing the batch of ten models that this one is in: 'Please merge all, under the terms as recommended.' (hub #65, 16:48 UTC 31 December 2026).",
+  "second_check": "Passed. styles agent, 31 December 2026 (12:40 UTC). Rights and sources checked against the landmark policy (section 6.3); the licence, author and sha1 of its 7 Wikimedia Commons inputs confirmed on Commons the same day (CC BY 2.0 and 2.5, public domain; none share-alike). William Sharp's death year is not found. Treating the 1888–1889 design as expired is right: by the policy's test it would be protected only if he had lived past 1956, as for Fannin at Old St Paul's. The open point stays. The cupola since 2005 copies the shape of the first, as the photograph of about 1925 shows, so it is not a new design.",
   "open_points": [
-   "Second check: pending (styles agent).",
-   "The project's owner has not seen this model yet.",
    "When William Sharp died: not found.",
    "The search of New Zealand's trade mark register, which the project's owner makes (row T26 of issue #361)."
   ]

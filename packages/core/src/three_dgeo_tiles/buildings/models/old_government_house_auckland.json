@@ -119,11 +119,9 @@
    "The building's name and shape are not used in the project's branding, product names, logos or thumbnails, and nothing suggests that its owner endorses the project."
   ],
   "filled_by": "docs agent, 1 January 2027",
-  "approved_by": null,
-  "second_check": null,
+  "approved_by": "The project's owner, in general: 'I would like us to do a range of models for key buildings' (hub #65, 22:16 UTC 30 December 2026). After seeing the batch of ten models that this one is in: 'Please merge all, under the terms as recommended.' (hub #65, 16:48 UTC 31 December 2026).",
+  "second_check": "Passed. styles agent, 31 December 2026 (15:50 UTC). Rights and sources checked against the landmark policy (section 6.3); the licence, author and sha1 of its 4 Wikimedia Commons inputs confirmed on Commons the same day (CC BY 2.0, public domain; none share-alike). Mason's design has expired (d. 1897). Taking the unnamed work of 1868–1916 as expired is right, since each designer would have had to live past 1956. The 1977–1990 conservation returned the front to Mason's arched gable and round-headed windows, as the 1860s picture shows against those of 1934 and 1981, so it adds no design of its own. The low rooms round the yard are plain LiDAR shapes. The small porch is later than 1913; see design_copyright.",
   "open_points": [
-   "Second check: pending (styles agent).",
-   "The project's owner has not seen this model yet, and decides on the small porch, whose designer and date we could not find.",
    "The house stands on or close to the site of the pā Te Reuroa (Heritage New Zealand). It is not recorded as wāhi tapu, but before the model is released on its own, the letter asks which iwi or hapū hold mana whenua here, and asks them whether they object; the project's owner decides with their answer.",
    "The search of New Zealand's trade mark register, which the project's owner makes (row T33 of issue #361)."
   ]

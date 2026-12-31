@@ -134,11 +134,9 @@
    "The building's name and shape are not used in the project's branding, product names, logos or thumbnails, and nothing suggests that its owner endorses the project."
   ],
   "filled_by": "docs agent, 1 January 2027",
-  "approved_by": null,
-  "second_check": null,
+  "approved_by": "The project's owner, in general: 'I would like us to do a range of models for key buildings' (hub #65, 22:16 UTC 30 December 2026). After seeing the batch of ten models that this one is in: 'Please merge all, under the terms as recommended.' (hub #65, 16:48 UTC 31 December 2026).",
+  "second_check": "Passed. styles agent, 31 December 2026 (15:30 UTC). Rights and sources checked against the landmark policy (section 6.3); the licence, author and sha1 of its 4 Wikimedia Commons inputs confirmed on Commons the same day (CC0, public domain, CC BY 4.0, CC BY 2.0; none share-alike). The England brothers' extension has expired (d. 1908 and about 1953). Taking Johnson's 1856 part, Marley's 1874 addition and the post-1911 raised roof as expired is right: each would still be protected only if its designer had lived past 1956, 82 or more years after the work. The 2013–2014 repair shows no new outside design. Leaving out Pūtaringamotu (Riccarton Bush) and modelling only the house is right under section 5.4.",
   "open_points": [
-   "Second check: pending (styles agent).",
-   "The project's owner has not seen this model yet.",
    "The search of New Zealand's trade mark register, which the project's owner makes (row T32 of issue #361)."
   ]
  },

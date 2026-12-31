@@ -199,11 +199,9 @@
    "The building's name and shape are not used in the project's branding, product names, logos or thumbnails, and nothing suggests that its owner endorses the project."
   ],
   "filled_by": "docs agent, 1 January 2027",
-  "approved_by": null,
-  "second_check": null,
+  "approved_by": "The project's owner, in general: 'I would like us to do a range of models for key buildings' (hub #65, 22:16 UTC 30 December 2026). After seeing the batch of ten models that this one is in: 'Please merge all, under the terms as recommended.' (hub #65, 16:48 UTC 31 December 2026).",
+  "second_check": "Passed. styles agent, 31 December 2026 (14:20 UTC). Rights and sources checked against the landmark policy (section 6.3); the licence, author and sha1 of its 9 Wikimedia Commons inputs confirmed on Commons the same day (CC BY 2.0, public domain; none share-alike). The 1908 design has expired for Wohlmann (d. 1944), Campbell (d. 1942) and, on any likely dates, Corlett (b. 1841). The parts of 1982–2011 and any share by Wrigley and Trigg rest on freedom of panorama under the owner's rule, as for the Ferry Building and the Parliamentary Library, with the owner's decision as an open point. The model shows the building before the strengthening that ended in 2026 (LiDAR of 2018–2022; photographs of 2011–2016).",
   "open_points": [
-   "Second check: pending (styles agent).",
-   "The project's owner has not seen this model yet, and decides on the parts added from 1982 to 2011, whose designers we could not find, and on Wrigley and Trigg, whose years we could not find.",
    "Ngāti Whakaue gave the land and the museum holds taonga of Te Arawa. The place is not recorded as wāhi tapu, but before the model is released on its own, the letter asks Ngāti Whakaue (through the museum) whether they object; the project's owner decides with their answer.",
    "The search of New Zealand's trade mark register, which the project's owner makes (row T31 of issue #361)."
   ]

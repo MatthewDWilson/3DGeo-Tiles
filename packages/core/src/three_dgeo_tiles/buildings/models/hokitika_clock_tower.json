@@ -133,13 +133,11 @@
    "The building's name and shape are not used in the project's branding, product names, logos or thumbnails, and nothing suggests that its owner endorses the project."
   ],
   "filled_by": "docs agent, 1 January 2027",
-  "approved_by": null,
-  "second_check": null,
+  "approved_by": "The project's owner, in general: 'I would like us to do a range of models for key buildings' (hub #65, 22:16 UTC 30 December 2026). After seeing the batch of ten models that this one is in: 'Please merge all, under the terms as recommended.' (hub #65, 16:48 UTC 31 December 2026).",
+  "second_check": "Passed. styles agent, 31 December 2026 (13:30 UTC). Rights and sources checked against the landmark policy (section 6.3); the licence, author and sha1 of its 5 Wikimedia Commons inputs confirmed on Commons the same day (CC BY 2.0, 3.0 and 4.0, public domain; none share-alike). The 1902 newspaper drawing and the 1906 book photograph are public domain by age. William Parkinson's death year is unknown; treating the 1903 design as expired is right, since he would have had to live past 1956, 70 years after founding his firm. The 1957 belfry follows the first, as the 1902 drawing and the 1906 photograph show, so it adds no design of its own. For a war memorial, leaving the plaques blank is the right choice; the town's name on the arches is part of the 1903 design.",
   "open_points": [
-   "Second check: pending (styles agent).",
-   "The project's owner has not seen this model yet.",
    "When William Parkinson died: not found.",
-   "No map we use has an outline of the tower, so a build must add the model at its anchor instead of replacing a building. The placement step needs a rule for that.",
+   "No map we use has an outline of the tower, so a build must add the model at its anchor instead of replacing a building. The rule for that is agreed (pull request #478), but the placement step isn't built yet.",
    "The search of New Zealand's trade mark register, which the project's owner makes (row T29 of issue #361)."
   ]
  },
