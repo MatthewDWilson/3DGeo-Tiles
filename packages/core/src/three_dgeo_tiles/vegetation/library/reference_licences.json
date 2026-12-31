@@ -33,6 +33,10 @@
    "licence": "public-domain",
    "evidence": "item record: \"NOT_IN_COPYRIGHT\""
   },
+  "https://archive.org/details/floraofmanila1912merr": {
+   "licence": "public-domain",
+   "evidence": "item record: \"NOT_IN_COPYRIGHT\""
+  },
   "https://archive.org/details/floraofnewmexico00woot": {
    "licence": "public-domain",
    "evidence": "item record: \"NOT_IN_COPYRIGHT\""
@@ -49,9 +53,21 @@
    "licence": "public-domain",
    "evidence": "item record: \"The contributing institution believes that this item is not in copyright.\""
   },
+  "https://archive.org/details/growingcamellias00unit": {
+   "licence": "public-domain",
+   "evidence": "work of the United States Department of Agriculture, 1966: public domain (17 USC 105)"
+  },
   "https://archive.org/details/illustratedflora01britrich": {
    "licence": "public-domain",
    "evidence": "item record: \"NOT_IN_COPYRIGHT\""
+  },
+  "https://archive.org/details/inhonolulugarden0000unse": {
+   "licence": "public-domain",
+   "evidence": "published 1929 in the United States: out of copyright by age"
+  },
+  "https://archive.org/details/manualofcultiva00bail": {
+   "licence": "public-domain",
+   "evidence": "item record: \"Copyright status reviewed by UF staff - out of copyright\""
   },
   "https://archive.org/details/manualoffloweri00jeps": {
    "licence": "public-domain",
@@ -69,13 +85,45 @@
    "licence": "public-domain",
    "evidence": "item record: \"Not in copyright. The BHL knows of no copyright restrictions on this item.\""
   },
+  "https://archive.org/details/monographofazale00wilsrich": {
+   "licence": "public-domain",
+   "evidence": "item record: \"NOT_IN_COPYRIGHT\""
+  },
+  "https://archive.org/details/newyorkacademyof0000unse": {
+   "licence": "public-domain",
+   "evidence": "published 1925-30 in the United States: out of copyright by age"
+  },
   "https://archive.org/details/rangeplanthandbo00unitrich": {
+   "licence": "public-domain",
+   "evidence": "item record: \"NOT_IN_COPYRIGHT\""
+  },
+  "https://archive.org/details/standardcycloped01bailrich": {
+   "licence": "public-domain",
+   "evidence": "item record: \"NOT_IN_COPYRIGHT\""
+  },
+  "https://archive.org/details/standardcycloped02bailrich": {
+   "licence": "public-domain",
+   "evidence": "item record: \"NOT_IN_COPYRIGHT\""
+  },
+  "https://archive.org/details/standardcycloped05bailrich": {
+   "licence": "public-domain",
+   "evidence": "item record: \"NOT_IN_COPYRIGHT\""
+  },
+  "https://archive.org/details/standardcycloped06bailrich": {
    "licence": "public-domain",
    "evidence": "item record: \"NOT_IN_COPYRIGHT\""
   },
   "https://archive.org/details/sukkulenteeupho00berggoog": {
    "licence": "public-domain",
    "evidence": "item record: \"NOT_IN_COPYRIGHT\""
+  },
+  "https://doi.org/10.1007/s11356-024-35366-4": {
+   "licence": "CC-BY-4.0",
+   "evidence": "licence field of https://api.crossref.org/works/10.1007/s11356-024-35366-4"
+  },
+  "https://doi.org/10.1080/19420889.2024.2406754": {
+   "licence": "CC-BY-4.0",
+   "evidence": "licence field of https://api.crossref.org/works/10.1080/19420889.2024.2406754"
   },
   "https://doi.org/10.1371/journal.pone.0341425": {
    "licence": "CC-BY-4.0",
@@ -84,6 +132,10 @@
   "https://doi.org/10.3389/fphar.2022.909914": {
    "licence": "CC-BY-4.0",
    "evidence": "licence field of https://api.crossref.org/works/10.3389/fphar.2022.909914"
+  },
+  "https://doi.org/10.3389/fpls.2022.824158": {
+   "licence": "CC-BY-4.0",
+   "evidence": "licence field of https://api.crossref.org/works/10.3389/fpls.2022.824158"
   },
   "https://doi.org/10.3390/plants14030318": {
    "licence": "CC-BY-4.0",
@@ -120,6 +172,10 @@
   "https://www.gbif.org/species/224054058": {
    "licence": "CC0-1.0",
    "evidence": "dataset licence: https://www.gbif.org/dataset/beb012b6-5f01-4316-8619-a54bb58d92d6"
+  },
+  "https://www.gbif.org/species/224054653": {
+   "licence": "CC0-1.0",
+   "evidence": "dataset licence: https://www.gbif.org/dataset/9972c1a8-94d2-4800-bd5b-2e485f3409a8"
   },
   "https://www.gbif.org/species/224056392": {
    "licence": "CC0-1.0",

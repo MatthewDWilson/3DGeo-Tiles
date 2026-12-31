@@ -194,5 +194,65 @@ def test_an_auto_style_adds_its_boundary_source_to_the_profile(tmp_path: Path) -
     base, _ = resolve_profile(path)
     assert style_sources("default") == [] and style_sources(None) == []
     for name, sid in (("auto", "osm.boundaries"), ("auto-naturalearth", "naturalearth.admin1_10m")):
-        p, d = resolve_profile(path, extra=style_sources(name))
-        assert p.sources == [*base.sources, sid] and d[-1].id == sid
+        extra = style_sources(name)
+        assert extra == [sid, "osm.way_tags"]  # the landmark looks' tags too
+        p, d = resolve_profile(path, extra=extra)
+        added = [s for s in extra if s not in base.sources]
+        assert p.sources == [*base.sources, *added] and d[-1].id == added[-1]
+
+
+def test_the_detailed_preset_is_default_plus_street_detail_and_a_pack_by_region() -> None:
+    """ADR 0155: every default value is kept; the preset only adds keys."""
+    import json
+
+    from three_dgeo_tiles.sources.config import repo_root, style_sources
+    from three_dgeo_tiles.style import load_style
+
+    styles = repo_root() / "styles"
+    base = json.loads((styles / "default.json").read_text(encoding="utf-8"))
+    pre = json.loads((styles / "detailed.json").read_text(encoding="utf-8"))
+
+    def kept(a: object, b: object, path: str) -> None:
+        if isinstance(a, dict):
+            assert isinstance(b, dict), path
+            for k, v in a.items():
+                kept(v, b[k], f"{path}.{k}")
+        else:
+            assert a == b, path
+
+    kept({k: v for k, v in base.items() if k not in ("id", "description")}, pre, "")
+    assert pre["building"]["pack"] == {"id": "auto", "boundaries": "osm"}
+    assert "furniture" in pre and "rule_lamps" not in pre["furniture"]
+    # vehicles are transitory: left out, added with --vehicles (owner, 31 December 2026)
+    assert "parked_cars" not in pre["furniture"]
+    assert "groundcover" not in pre and "season" not in pre["tree"]
+    s = load_style(Path("detailed"))
+    assert s.id == "detailed" and s.pack_auto
+    assert style_sources("detailed") == ["osm.boundaries", "osm.way_tags"]
+    assert style_sources(str(styles / "detailed.json")) == ["osm.boundaries", "osm.way_tags"]
+
+
+def test_vehicles_are_a_separate_switch() -> None:
+    """ADR 0155: --vehicles adds parked cars to a style with street furniture, says so in
+    the style's id, and is an error on a style without furniture."""
+    import pytest
+
+    from three_dgeo_tiles.style import VEHICLES, StyleError, load_style
+
+    s = load_style(Path("detailed"), vehicles=True)
+    assert s.id == "detailed-vehicles"
+    assert s.doc["furniture"]["parked_cars"] == VEHICLES
+    assert "parked_cars" not in load_style(Path("detailed")).doc["furniture"]
+    with pytest.raises(StyleError, match="street furniture"):
+        load_style(vehicles=True)  # the default style has no furniture
+
+
+def test_vehicles_keep_a_styles_own_cars_and_do_not_share_the_block() -> None:
+    from three_dgeo_tiles.style import VEHICLES, with_vehicles
+
+    own = {"id": "x", "furniture": {"parked_cars": {"occupancy": 0.1}}}
+    assert with_vehicles(own) is own
+    out = with_vehicles({"id": "y", "furniture": {}})
+    assert out["id"] == "y-vehicles"
+    out["furniture"]["parked_cars"]["occupancy"] = 0.0
+    assert VEHICLES["occupancy"] != 0.0

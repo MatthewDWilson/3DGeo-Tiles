@@ -908,7 +908,8 @@ Footprints come from the `features` stage (`buildings` GeoParquet; Overture `bui
 1. Overture marks it `is_underground`;
 2. its `representative_point()` is outside the AOI (ownership rule of plan §5.2; the building belongs to the L3 cell that contains this point);
 3. at least `buildings.official.replace_min_share` of its area lies under official 3D buildings (section 5.6);
-4. at least `buildings.street_conflict.min_share` of its area lies on public street carriageways and `street_conflict.mode` is `drop` (section 5.7).
+4. at least `buildings.street_conflict.min_share` of its area lies on public street carriageways and `street_conflict.mode` is `drop` (section 5.7);
+5. it is an open roof that stands on a bridge (`buildings.bridge_roof`, section 5.7).
 
 The remaining footprints are grouped into batches, one per L2 cell (the L2 ancestor of the owning L3 cell). A batch is a resumable step run in a worker process (`ws.parallel_steps`, `ctx.workers` processes). Each footprint is assigned a facade group from Overture `subtype`, then `class`:
 
@@ -1064,6 +1065,8 @@ Every affected `feature_id` is listed in `buildings_qa.json` → `unobserved`, w
 
 **Newer footprint record** (`buildings.newer_footprint`; [ADR 0045](decisions/0045-review-fixes-from-50.md), dev PR 39 "the latest source wins"). `capture_end` is the latest `capture_end` date published in the lock for the LiDAR, DEM and DSM sources (the LINZ STAC collections publish one); without it the rule is off. A footprint record wins when its latest `sources[].update_time` is after `capture_end` and its `height` is at least `min_ratio` times the measured `height_m` (measured floored at 0.1 m). The building becomes an LoD1 extrusion from its base to the record's height, with `height_source` `overture` and both dates in `reconstruction_method`. A lower record height never wins: tags that miss upper floors are common.
 
+**Roofs on a bridge** (`buildings.bridge_roof`; [ADR 0016](decisions/0016-m6-buildings-roofer.md), amendment of 31 December 2026). Every footprint is drawn as walls down to the ground, so a shelter on a bridge became a wall as high as the bridge. A footprint is left out when its Overture class is `roof`, `shelter` or `carport`, at least `min_share` of it lies on bridges mapped at its own `level` or lower, and the deck there is at least `min_height_m` above the ground (heights from the transport stage's `deck_profile`). `buildings_qa.json` lists them under `bridge_roof`. Without a surface model the rule is off. **Known gap:** shelters and canopies on bridges are therefore missing from the model until a raised roof can be drawn ([issues register](https://github.com/MatthewDWilson/3DGeo-Tiles/issues/361), row 42). Code: `three_dgeo_tiles/buildings/decks.py:roofs_on_bridges`.
+
 **Street conflicts** (`buildings.street_conflict`; [ADR 0035](decisions/0035-m10-streets-guide-layout.md)). Street pieces are the at-grade parts of road segments (level 0, outside `is_bridge`, `is_tunnel` and `is_covered` ranges) excluding the minor classes service, unknown, footway, path, cycleway, steps, pedestrian, track, bridleway, living_street, sidewalk and crosswalk. Each piece is buffered with flat caps to half its width (the segment's `width_m`, else the measured width where there is one (ADR 0128), else the style's `road.width_by_class`, else `road.default_width_m`), within the AOI buffered by 100 m. A footprint with at least `min_share` of its area on their union is dropped before roofer runs (`mode: drop`) or kept and listed (`mode: keep`).
 
 | Parameter (`config/pipeline.yml`) | Value | Meaning / reason |
@@ -1077,6 +1080,10 @@ Every affected `feature_id` is listed in `buildings_qa.json` → `unobserved`, w
 | `newer_footprint.min_ratio` | 2.0 | Record height / measured height needed to win |
 | `street_conflict.mode` | `drop` | `keep` lists without dropping |
 | `street_conflict.min_share` | 0.25 | Smaller overlaps are usually loose road widths, not conflicts |
+| `bridge_roof.mode` | `drop` | `keep` draws such a roof as any other footprint, with walls down to the ground |
+| `bridge_roof.min_share` | 0.8 | Share of the roof that lies on the bridge |
+| `bridge_roof.min_height_m` | 3.0 m | Deck height above the ground; a lower "bridge" is a platform or a quay at ground level |
+| `bridge_roof.margin_m` | 2.0 m | Mapped widths are often narrower than the deck |
 | `official.replace_min_share` | 0.5 | Overture footprint share under official buildings that drops it |
 
 Profiles override these through their `pipeline:` block, which is deep-merged onto `config/pipeline.yml`.
@@ -1401,6 +1408,14 @@ The prepared point cloud has no bridge-deck class, so deck height comes from the
 4. **End pinning:** an end within `end_pin_m` (1.0 m) of the DEM is set to the DEM, so the deck meets the draped road. A higher end keeps its measured height, and the step is recorded as `end_step_m`. Pinning every end would flatten decks whose Overture range starts or stops mid-span.
 5. **Grade limit:** the profile is replaced by its lower envelope with slope `max_grade` (0.08), min_j(z_j + grade·|s − s_j|). This removes what the DSM sees above the deck, such as an overpass or trees, and keeps real ramps. Stations more than 0.5 m above the envelope (`OCCLUDED_M`), except pinned ends, are treated as occluded. They are re-interpolated from the other stations, and the envelope is taken again. The share of clipped stations is recorded as `grade_clipped_share`.
 6. **No DSM:** a deck with no DSM sample at all is flat between its ground heights at the two ends, and recorded as `fallback`.
+
+**Decks under an open roof** (`DeckHeights`): where a shelter covers a footpath on a bridge, the DSM shows the roof, not the deck. The roofs are the open roofs on mapped bridges of section 5.7 (`open_roofs_on_decks`: class, mapped level and share over the deck; the settings are `buildings.bridge_roof`), widened by 0.5 m. A DSM sample under one is replaced:
+
+1. **A deck beside it:** by the height of the nearest deck at the same level that touches this one along at least half its length (within the two half widths plus 2 m) and has no roof over its centreline.
+2. **No such deck:** by nothing, so the stations are filled in from the others, as in step 3 above.
+3. **Nothing left to measure:** the profile stays as the DSM gives it.
+
+A deck that no roof reaches is measured as before. QA lists the decks by case (`bridges.under_roof`: `beside`, `filled`, `roofed`). Of 1,788 decks at 18 sites, 24 lie under such a roof and four move by more than 0.3 m, all at Auckland: the two footpaths of Grafton Bridge, by up to 3.1 m, and two pavements under bus shelters, by up to 4.4 m.
 
 **Moving ends to the abutment** (`extend_decks`): Overture's bridge range often stops a few metres before the bank.
 
@@ -1990,7 +2005,7 @@ Outputs, in `work/vegetation/<fp16>/`:
 - `_steps/*.json`: resumable step results per LAZ tile and per L2 cell. They hold the trees and patches (WKB hex, relief grids base64), so a killed run resumes.
 - `tiles/<level>/<ix>_<iy>.glb`: one GLB per L3 cell, plus one per L1 and L2 cell with a canopy surface.
 - `tileset.json`: the layer tileset (explicit quadtree; REPLACE with the mid-level surfaces, ADD without).
-- `_companion.parquet`: GeoParquet (zstd) with one row per feature. Trees are trunk points and patches polygons, with `ground_elev_m`, `base_elev_m`, `top_elev_m`, `area_m2` and `tile_ids`. Trees also have `crown_radius_m`, `crown_area_m2`, `surface_elev_at_point_m` (the tree top), `style_seed` and `style_choices` (archetype, detail, crown colour). `reconstruction_params` records `chm_res_m` and `classes`. `licence_refs` lists the LiDAR and DEM sources, and for a tree the sources that decided its species or leaf habit (§11, *Licence provenance*).
+- `_companion.parquet`: GeoParquet (zstd) with one row per feature. Trees are trunk points and patches polygons, with `ground_elev_m`, `base_elev_m`, `top_elev_m`, `area_m2` and `tile_ids`. Trees also have `crown_radius_m`, `crown_area_m2`, `surface_elev_at_point_m` (the tree top), `style_seed` and `style_choices` (archetype, detail, crown colour), and `species_source` (where the species came from: `user`, `recorded`, `city`, `local_land_cover`, `global_land_cover` or `generic`). A tree drawn with a library model in the detail tiles also has `model_name`, `model_version` and `model_sha256` (the pinned 3DGeo-Flora release's version and digest, ADR 0150 part 2); without one they are null. The tiles' property tables carry `species_source`, `model_name` and `model_version` but not the digest; the manifest's `models` lists each model used once, with its scientific name (from `catalogue.json`), digest, licence and credit. `reconstruction_params` records `chm_res_m` and `classes`. `licence_refs` lists the LiDAR and DEM sources, and for a tree the sources that decided its species or leaf habit (§11, *Licence provenance*).
 - `vegetation_qa.json` records:
   - counts of points, detected tops, crowns under 4 m², trees by archetype and by height band (3–6, 6–15, ≥ 15 m);
   - trees dropped in buildings, and trees moved or dropped by the street rule;
@@ -2107,6 +2122,18 @@ Records of the `infrastructure` source with subtype `barrier` and a class listed
 - Points (gates, bollards) and other classes (kerbs, cycle barriers) are skipped. Polygons (hedge areas) give their outer ring.
 - An OSM `height` of 0.2–6 m is used. Otherwise the type's default height applies.
 - ID: `barrier:overture:<GERS id>`.
+
+**On a bridge** (`barriers/on_decks.py`; [ADR 0038](decisions/0038-m10-fences-hedges-walls.md), amendment of 31 December 2026). A mapped barrier stands on the deck, not on the terrain, when all three hold:
+
+1. **The source puts it there:** Overture's `level`, or the OpenStreetMap `layer` or `level` tag, is 1 or more, or it has a `bridge` tag.
+2. **It is not a retaining wall.**
+3. **It lies on a deck:** at least `min_share` (0.5) of its length is over mapped decks, within `margin_m` (2 m) of their edges.
+
+Its base follows the deck as the transport stage draws it: the same parts, moved ends and heights, also under an open roof (`measured_decks`, section 6). Over several decks it takes the highest one that is not above its own level, else the lowest. Past a deck's edge or end it returns to the terrain over `blend_m` (6 m), and it is never below the terrain.
+
+A mapped barrier over a deck without such a level, or a retaining wall, stays on the terrain. Where the DSM there is more than 2 m above the DEM, QA lists it (`on_bridges.left_on_the_ground`), because it may stand on the bridge.
+
+Measured on cached data: 76 barriers at Auckland (6.4 km), 5 at Luxembourg (0.6 km) and 3 at Zurich (73 m) stand on a bridge. The base of 79 of the 84 is within 1.5 m of the DSM (median per barrier), which also shows the barrier itself. QA lists 28, 6 and 6 more that stay on the terrain.
 
 #### 9.2 Houses, blocks and plots
 
@@ -2251,6 +2278,7 @@ Outputs, in `work/barriers/<fp16>/`:
   - counts and lengths by role and type;
   - numbers of houses, blocks and plots;
   - the parcels source and the plots taken from it;
+  - the mapped barriers on bridges, and those over a high deck that stay on the terrain;
   - tile count and GLB sizes.
 
 For scale (`docs/history/status-log.md`, M10): Kaiapoi has 9,407 lines over 156 km (313 mapped; 1,885 front, 6,603 side, 606 edge), of which 1,268 are hedges from evidence. Auckland has 102,513 lines over 1,702 km, and its barriers stage takes 430 s.
@@ -2262,6 +2290,7 @@ For scale (`docs/history/status-log.md`, M10): Kaiapoi has 9,407 lines over 156 
 - **Fences may be drawn where there are none.** Evidence can only turn a line into a hedge, never remove one. Fence and wall types are random draws by weight, not detections.
 - **Evidence is approximate.** A tree crown over the line, or green vegetation of hedge height beside it, can make a false hedge. A trimmed or brown hedge, or one under a tree, can be missed. The photo and the LiDAR (DSM) may differ in date.
 - **Mapped barriers are drawn as OSM maps them,** including approximate lines and lines through buildings (obstacles are applied to rule lines only).
+- **On bridges, the source decides.** A wall on a bridge that has no level in OpenStreetMap is drawn on the terrain below it. A wall on a rail bridge gets the height the DSM gives, which can differ from the drawn track bed.
 - **Simple geometry.** A barrier is a thin flat-shaded box with a constant height above the ground. There are no posts, rails or coping. Gaps for gates are an option (`barrier.gate_gap_m`, ADR 0126). Guard rails are untextured boxes.
 - **Geometry robustness.** Real data sometimes trips GEOS (self-intersecting Voronoi cells, overlay dimension errors, duplicate sites). Invalid cells are repaired and overlays retried on a 1 cm grid. This can shift coordinates slightly.
 
@@ -2272,6 +2301,7 @@ For scale (`docs/history/status-log.md`, M10): Kaiapoi has 9,407 lines over 156 
 - `three_dgeo_tiles/barriers/stage.py:barrier_evidence`: worker; samples the photo and the nDSM along rule lines and returns the share and the median height.
 - `three_dgeo_tiles/barriers/stage.py:_write_tile`: one GLB per L3 cell, with a primitive per material kind and a property table.
 - `three_dgeo_tiles/barriers/rules.py:mapped_barriers`: OSM barriers to typed lines.
+- `three_dgeo_tiles/barriers/on_decks.py:source_level`, `DeckIndex`, `DeckGround`: which mapped barriers stand on a bridge, and the heights below them.
 - `three_dgeo_tiles/barriers/rules.py:residential_zone`: the union of residential land use.
 - `three_dgeo_tiles/barriers/rules.py:houses`: house footprints by area and zone.
 - `three_dgeo_tiles/barriers/rules.py:blocks`: residential blocks between streets.
@@ -3039,6 +3069,40 @@ Two changes these results point to, neither made yet:
 - **Ground from the LiDAR when there is no national terrain.** The LiDAR has ground points, but such a build takes its ground from the global model.
 
 **Code:** `scripts/evaluate/input_removal.py` (`build`, `score`, `table`, `figure`); tests in `packages/core/tests/unit/test_input_removal.py`.
+
+#### Trees against a city's tree register (V5(d) of the v1.0 plan)
+
+`scripts/evaluate/score_trees.py <product> --register <points> --aoi <outline> [--height COL] [--crown COL] [--reach 3]` compares the drawn trees with a tree register that the build did not use.
+
+- **Found:** the registered tree has a drawn tree of its own within 3 m. One drawn tree answers for one registered tree at most.
+- **By chance:** the same share after moving the register 15 to 40 m in eight directions. Dense trees match anything, so read each share against this.
+- **No false trees counted:** a register lists a city's own trees, not private ones, so a drawn tree missing from it is not an error.
+
+Christchurch central, against the City Council's Tree (OpenData) layer (CC BY 4.0, downloaded 31 December 2026). The trees are from the vegetation stage of version 0.289.4, run on the site's cached inputs (LiDAR of 2020–2021). Counted: standing trees with no planting date from June 2020 on.
+
+| | All standing trees | Last inspected 2018 to 2023 |
+|---|---|---|
+| Registered trees | 17,750 | 4,666 |
+| Under a drawn crown or canopy patch (by chance) | 85.8% (45%) | 79.7% (32%) |
+| Found within 3 m (by chance) | 50.7% (12%) | 56.7% (11%) |
+| Height, drawn minus registered: median / RMSE | +0.65 / 3.86 m | +0.58 / 2.49 m |
+| Crown diameter, drawn minus registered: median / RMSE | +1.5 / 4.3 m | +1.5 / 3.5 m |
+
+What became of all 17,750 registered trees, by their registered height:
+
+| Height | Found | Drawn, but its middle is over 3 m away | In the crown of another registered tree | In a canopy patch only | Not drawn |
+|---|---|---|---|---|---|
+| All | 51% | 15% | 11% | 10% | 13% |
+| Up to 5 m | 36% | 7% | 11% | 13% | 32% |
+| 5 to 10 m | 58% | 10% | 14% | 12% | 6% |
+| 10 to 20 m | 61% | 21% | 9% | 7% | 2% |
+| Over 20 m | 47% | 41% | 6% | 5% | 1% |
+
+- **Trees over 5 m are nearly all there.** Of the trees that are not drawn, 81% are up to 5 m tall: we draw no tree under 3 m, and a young street tree gives few LiDAR points.
+- **Tall trees are often a few metres from the registered position.** A tree is put under the highest point of its crown. We tested five other points, such as the crown's middle with and without weighting by height, on 8,902 crowns that hold exactly one registered tree. The best was about 0.3 m nearer at the median. The same test with the register moved gives about the same gain, so it says nothing about the trunk. The highest point stays.
+- **Neighbours merge.** Where crowns touch, two trees are often drawn as one, which also makes the drawn crowns wider.
+- **Limits of the register:** 97% of its positions are marked approximate, so part of every distance is its own. 16% of the trees were last inspected before 2010, and heights agree better for the recently inspected ones.
+- **Code:** `scripts/evaluate/score_trees.py`; tests in `packages/core/tests/unit/test_score_trees.py`.
 
 #### Terrain scored against LiDAR ground
 
