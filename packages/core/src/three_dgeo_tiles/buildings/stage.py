@@ -3461,7 +3461,10 @@ class BuildingsStage:
                 "points": sum(c["points"] for c in cleaned),
                 "points_left_out": sum(c["points_left_out"] for c in cleaned),
                 "buildings": sum(c["buildings"] for c in cleaned),
-                **{k: sorted(f for c in cleaned for f in c[k]) for k in ("no_roof", "only_trees")},
+                **{
+                    k: sorted(f for c in cleaned for f in c[k])
+                    for k in ("no_roof", "only_trees", "structure")
+                },
             }
         if bridge_lines and results:
             qa["under_deck"] = sorted(fid for r in results.values() for fid in r["under_deck"])

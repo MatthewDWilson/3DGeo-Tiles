@@ -172,6 +172,37 @@ def test_summary(cleaned: tuple[solid.Cleaned, Any]) -> None:
     assert s["buildings"] == len(out.left_out)
 
 
+def test_a_spire_stays_and_a_tree_goes(tmp_path: Path) -> None:
+    """Both stand over a roof and neither has a solid surface. The spire's points are
+    mostly single echoes, the tree's are not."""
+    polys = {"church": _outline(0, 0, 10), "house": _outline(30, 0, 10)}
+    spire, tree = _tree(4, 4, 2, 6, 20, n=150), _tree(34, 4, 2, 6, 20, n=150)
+    parts: list[tuple[Any, int, Any]] = [
+        (_roof(0, 0, 10, 0.5), 6, True), (spire, 6, np.arange(150) % 10 != 0),
+        (_roof(30, 0, 10, 0.5), 6, True), (tree, 6, _tree_echoes(150)),
+    ]  # fmt: skip
+    out = solid.clean([_write(tmp_path / "in.laz", parts)], polys, CFG, tmp_path / "out.laz")
+    assert out.structure == ["church"]
+    assert "church" not in out.left_out and out.left_out["house"] > 120
+    pipe = pdal.Pipeline(json.dumps([{"type": "readers.las", "filename": str(out.path)}]))
+    pipe.execute()
+    a = pipe.arrays[0]
+    west = a["X"] < X + 20
+    assert a["Z"][west].max() > 18 and a["Z"][~west].max() < 9
+
+
+def test_a_rough_roof_is_no_tree() -> None:
+    """Most of it isn't smooth, and its points are single echoes: it keeps them, even
+    with a few leaves above it."""
+    n = 200
+    z = np.concatenate([np.full(20, 5.0), np.linspace(5, 7, n - 20), np.full(12, 9.0)])
+    solid_mask = np.arange(len(z)) < 20
+    one = np.arange(len(z)) < n
+    assert not solid.leaves(z, one, solid_mask, CFG)
+    assert solid.leaves(z, np.zeros(len(z), dtype=bool), solid_mask, CFG)
+    assert solid.leaves(z, one, np.ones(len(z), dtype=bool), CFG)
+
+
 def test_no_points(tmp_path: Path) -> None:
     """A batch whose tiles hold no building points."""
     laz = _write(tmp_path / "in.laz", [(_tree(0, 0, 10, 0, 0.05, n=50), 2, True)])

@@ -18,6 +18,10 @@ kept only if it lies on, or just beside, a **solid surface**:
 4. An outline left with fewer than ``MIN_ROOF_POINTS`` has no roof that can be seen, if at
    least ``min_multi_share`` of its points come from pulses with several echoes, as leaves
    give. With fewer, it is a small or rough roof, and keeps all its points.
+5. What would be left out must look like leaves (:func:`leaves`): at least
+   ``min_leaf_share`` of the points that stand over the solid roof come from pulses with
+   several echoes. A spire, a tower or a plant room on the roof has few, and then the
+   building keeps all its points.
 
 The plane is fitted as z = ax + by + c, in closed form: no linear-algebra library is
 involved, so the result doesn't depend on the processor.
@@ -56,6 +60,10 @@ MIN_ROOF_POINTS = MIN_LIDAR_POINTS
 #: Side of the cells that a surface's area is counted in, and the ground's.
 AREA_CELL_M = 0.5
 GROUND_CELL_M = 1.0
+#: Points this far above the solid roof stand over it (m).
+OVER_ROOF_M = 1.0
+#: With a smaller share of its points on a solid surface, a roof may just be rough.
+MIN_SOLID_SHARE = 0.5
 
 
 def plane_fit(q: FloatArray) -> tuple[FloatArray, FloatArray]:
@@ -112,6 +120,23 @@ def solid_points(xyz: FloatArray, one_echo: BoolArray, cfg: Mapping[str, Any]) -
     return out
 
 
+def leaves(z: FloatArray, one_echo: BoolArray, solid: BoolArray, cfg: Mapping[str, Any]) -> bool:
+    """Whether the points of one building that are not ``solid`` are leaves (step 5 of the
+    module docstring). With fewer than ``MIN_ROOF_POINTS`` over the roof, all of the points
+    that are not solid are asked."""
+    rest = ~solid
+    if not rest.any():
+        return True
+    least = float(cfg["min_leaf_share"])
+    several = float(np.mean(~one_echo[rest]))
+    if several < least and np.mean(solid) < MIN_SOLID_SHARE:
+        return False
+    over = z > np.percentile(z[solid], 99.5) + OVER_ROOF_M
+    if over.sum() >= MIN_ROOF_POINTS:
+        several = float(np.mean(~one_echo[over]))
+    return several >= least
+
+
 @dataclass
 class Cleaned:
     """What :func:`clean` did to one batch."""
@@ -124,6 +149,8 @@ class Cleaned:
     #: Buildings with no roof that can be seen, and whether the LiDAR saw the ground
     #: there (then nothing stands there but trees).
     no_roof: dict[str, bool] = field(default_factory=dict)
+    #: Buildings that keep all their points, because the rest is no leaves.
+    structure: list[str] = field(default_factory=list)
 
     def summary(self) -> dict[str, Any]:
         """For the QA report."""
@@ -132,6 +159,7 @@ class Cleaned:
             "points_left_out": sum(self.left_out.values()),
             "buildings": len(self.left_out),
             "no_roof": sorted(self.no_roof),
+            "structure": sorted(self.structure),
             "only_trees": sorted(f for f, ground in self.no_roof.items() if ground),
         }
 
@@ -190,6 +218,14 @@ def clean(
             continue
         seen = ground_share(polys[ids[k]], xyz[mine[~roof[mine]], :2])
         out.no_roof[ids[k]] = seen >= float(cfg["min_ground_share"])
+    order = np.argsort(fi, kind="stable")
+    starts = np.searchsorted(fi[order], np.arange(m + 1))
+    for k in np.flatnonzero((kept >= MIN_ROOF_POINTS) & (kept < total)):
+        mine = pi[order[starts[k] : starts[k + 1]]]
+        mine = mine[roof[mine]]
+        if not leaves(xyz[mine, 2], one[mine], solid[mine], cfg):
+            solid[mine] = True
+            out.structure.append(ids[k])
     dropped = np.bincount(fi[(roof & ~solid)[pi]], minlength=m)
     out.points = int(total.sum())
     out.left_out = {ids[k]: int(dropped[k]) for k in np.flatnonzero(dropped)}
