@@ -153,3 +153,10 @@ def test_qa_reports_routes_areas_and_the_introduced_share() -> None:
     assert qa["introduced_share"] == 0.25
     assert qa["dropped"] == {"Exoticus farus": 2} and qa["no_climate"] == ["Addus"]
     assert vs.ranges_qa(None, {}, {}, set()) is None
+
+
+def test_a_genus_model_is_added_by_any_of_its_climates() -> None:
+    """``<Genus> spp.`` models: a genus has a list of climates (ADR 0151 amendment)."""
+    g = rg_mod.Range(frozenset({"AAA"}), frozenset(), None, ("wet tropical", "temperate"))
+    assert g.suits(4) is True and g.suits(13) is False
+    assert rg_mod.Range(frozenset(), frozenset(), None).suits(4) is None

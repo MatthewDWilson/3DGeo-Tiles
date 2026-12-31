@@ -74,6 +74,16 @@ class Range:
     native: frozenset[str]
     introduced: frozenset[str]
     climate: str | None
+    #: a genus's climates (every one at least a fifth of its species grow in); a
+    #: species has its one ``climate``
+    climates: tuple[str, ...] = ()
+
+    def suits(self, biome: int) -> bool | None:
+        """Whether a climate of this plant suits ``biome``; None when it has none."""
+        cs = (self.climate,) if self.climate else self.climates
+        if not cs:
+            return None
+        return any(biome in CLIMATE_BIOMES.get(c, frozenset()) for c in cs)
 
 
 @dataclass(frozen=True)
@@ -104,6 +114,7 @@ def _range(d: Mapping[str, object]) -> Range:
         native=frozenset(str(d.get("native") or "").split()),
         introduced=frozenset(str(d.get("introduced") or "").split()),
         climate=str(d["climate"]) if d.get("climate") else None,
+        climates=tuple(str(c) for c in (d.get("climates") or ())),
     )
 
 
@@ -334,10 +345,11 @@ def _filter(
         pasture = c.grass and land in OPEN_LAND and not strict and bool(rg.introduced & home)
         if not native and not pasture:
             continue
-        if rg.climate is None:
+        fits = rg.suits(biome) if biome else True
+        if fits is None:
             no_climate.append(c.name)
             continue
-        if biome and biome not in CLIMATE_BIOMES.get(rg.climate, frozenset()):
+        if not fits:
             continue
         added.append(c.name)
     total = sum(w for _, w in entries) or 1.0
