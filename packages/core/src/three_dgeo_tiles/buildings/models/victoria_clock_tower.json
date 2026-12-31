@@ -34,7 +34,7 @@
   {
    "kind": "lidar",
    "title": "Christchurch, Canterbury, New Zealand 2020-2021 LiDAR (NZ20_Canterbury), tile CL2_BX24_2020_1000_1313",
-   "author": "Toitū Te Whenua Land Information New Zealand and partners; distributed by OpenTopography and LINZ",
+   "author": "Christchurch City Council and Environment Canterbury Regional Council (copyright), Toitū Te Whenua Land Information New Zealand; collected by Landpro; distributed by OpenTopography and LINZ",
    "licence": "CC-BY-4.0",
    "url": "https://doi.org/10.5069/G9KD1W3T",
    "date": "2020-12-18 to 2021-02-17",
@@ -43,7 +43,7 @@
   {
    "kind": "lidar",
    "title": "Christchurch and Ashley River, Canterbury, New Zealand 2018-2019 LiDAR (NZ18_Canterbury), tile CL2_BX24_2018_1000_1313",
-   "author": "Environment Canterbury Regional Council, Toitū Te Whenua Land Information New Zealand (2020); collected by Aerial Surveys, distributed by OpenTopography and LINZ",
+   "author": "Environment Canterbury Regional Council (copyright), Toitū Te Whenua Land Information New Zealand; collected by Aerial Surveys; distributed by OpenTopography and LINZ",
    "licence": "CC-BY-4.0",
    "url": "https://doi.org/10.5069/G91J97WQ",
    "date": "2018-07-20 to 2019-03-01",
