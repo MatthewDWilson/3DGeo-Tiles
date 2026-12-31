@@ -14,6 +14,8 @@ OPEN = ("CC0-1.0", "CC-BY-4.0", "CC-BY-3.0", "CC-BY-2.5", "CC-BY-2.0", "public d
 DIGESTS = {
     "beehive": "d1600c600a60801e",
     "dunedin_station": "807a1ef02f83cd0c",
+    "ferry_building_auckland": "4c0eee1c9b58366c",
+    "first_church_otago": "3eab375a58bb2599",
     "good_shepherd_tekapo": "91c5eef6d5968ac2",
     "larnach_castle": "68e3e99d33470830",
     "sky_tower": "dd53224ae8aba9a2",
@@ -159,6 +161,31 @@ def test_the_good_shepherd_matches_its_measurements() -> None:
     assert across.max() == pytest.approx(3.32, abs=0.001)
     low = slate[np.isclose(across, 3.32, atol=0.001), 2].max()
     assert (6.03 - low) / 3.32 == pytest.approx(1.042, abs=0.001)
+
+
+def test_first_church_matches_its_measurements() -> None:
+    """The spire stands on the anchor, and the ridge is 17.4 m up and ends 28.7 m from it,
+    where the nave's rear gable stands."""
+    m = models.build("first_church_otago")
+    v = np.concatenate([s.vertices for s in m.solids])
+    assert np.hypot(*v[v[:, 2] > 54.1][:, :2].mean(axis=0)) == pytest.approx(0, abs=0.01)
+    slate = np.concatenate([s.vertices for s in m.solids if s.material == "slate"])
+    assert slate[:, 2].max() == pytest.approx(32.2 - 14.8, abs=0.001)
+    a = np.radians(24.6)
+    along = slate[slate[:, 2] > 17.39] @ [-np.sin(a), np.cos(a), 0]
+    assert along.min() == pytest.approx(-8.5 - 20.25, abs=0.01)
+
+
+def test_the_ferry_building_matches_its_measurements() -> None:
+    """The mast stands on the anchor, the roof's edge is 63.3 m long, and its flat middle is
+    24.5 m up."""
+    m = models.build("ferry_building_auckland")
+    v = np.concatenate([s.vertices for s in m.solids])
+    assert np.hypot(*v[v[:, 2] > 51.2][:, :2].mean(axis=0)) == pytest.approx(0, abs=0.01)
+    tile = np.concatenate([s.vertices for s in m.solids if s.material == "tile"])
+    assert tile[:, 2].max() == pytest.approx(24.48, abs=0.001)
+    a = np.radians(-19.3)
+    assert np.ptp(tile @ [np.cos(a), np.sin(a), 0]) == pytest.approx(63.3, abs=0.01)
 
 
 def test_a_prism_faces_outwards_either_way_round() -> None:

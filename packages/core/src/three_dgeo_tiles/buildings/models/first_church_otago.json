@@ -1,0 +1,148 @@
+{
+ "name": "first_church_otago",
+ "title": "First Church of Otago",
+ "city": "Dunedin",
+ "country": "NZL",
+ "completed": 1873,
+ "ids": {
+  "osm": [
+   "w116893816"
+  ],
+  "wikidata": "Q1419311",
+  "overture": []
+ },
+ "anchor": {
+  "lon": 170.5046553,
+  "lat": -45.8758567,
+  "region": "nz",
+  "horizontal_crs": "EPSG:2193",
+  "easting": 1406349.816,
+  "northing": 4916717.533,
+  "vertical_crs": "EPSG:7839",
+  "height_m": 14.8,
+  "height_reference": "NZVD2016; the ground round the church, which is nearly level (14.7 m in front, 14.9 m behind)",
+  "method": "The axis of the spire, from the LiDAR points on it"
+ },
+ "height_m": 54.2,
+ "model_licence": "CC-BY-4.0",
+ "model_credit": "3DGeo-Tiles building models",
+ "capture_method": "Measured from LiDAR and modelled in code.",
+ "made_by": "Written as code by the project's docs agent (Claude Opus 5.6) from the inputs listed here, 31 December 2026. No other 3D model was used or opened.",
+ "inputs": [
+  {
+   "kind": "lidar",
+   "title": "Dunedin and Mosgiel, Otago, New Zealand 2021 LiDAR (NZ21_Dunedin), tile CL2_CE17_2021_1000_3022",
+   "author": "Otago Regional Council, Toitū Te Whenua Land Information New Zealand (2022); collected by AAM, distributed by OpenTopography and LINZ",
+   "licence": "CC-BY-4.0",
+   "url": "https://doi.org/10.5069/G91J97ZM",
+   "date": "2021-06-24",
+   "used_for": "position, direction, outline, all roofs, the tower's stages, the spire and the places and heights of the pinnacles"
+  },
+  {
+   "kind": "photograph",
+   "title": "First Church of Otago in afternoon light.jpg",
+   "author": "Pseudopanax at English Wikipedia",
+   "licence": "public domain",
+   "url": "https://commons.wikimedia.org/wiki/File:First_Church_of_Otago_in_afternoon_light.jpg",
+   "date": "2023-02-08",
+   "used_for": "measured: windows, doors, buttresses and pinnacles of the front and west side; colours",
+   "sha1": "0129eaf3a917c16778ccc3f287882721bbb7930b"
+  },
+  {
+   "kind": "photograph",
+   "title": "Emerald Hours in New Zealand (1906) · Lowth · 182.jpg",
+   "author": "Unknown photographer; from Alys Lowth, Emerald Hours in New Zealand (1906), page 182",
+   "licence": "public domain",
+   "url": "https://commons.wikimedia.org/wiki/File:Emerald_Hours_in_New_Zealand_(1906)_%C2%B7_Lowth_%C2%B7_182.jpg",
+   "date": "1906",
+   "used_for": "measured: windows, tips and turrets of the west side; that the outside has not changed since",
+   "sha1": "ac1c4c1f6b75e70000988f9e4e61e6c80a4c5ec9"
+  },
+  {
+   "kind": "photograph",
+   "title": "Prva crkva Otaga, Dunedin.jpg",
+   "author": "August Dominus",
+   "licence": "CC0-1.0",
+   "url": "https://commons.wikimedia.org/wiki/File:Prva_crkva_Otaga,_Dunedin.jpg",
+   "date": "2023-12-01",
+   "used_for": "the tower and the crossing spire from the north-east",
+   "sha1": "9c9918f12eddf7195802c66a7fdc0cf417cf9b94"
+  },
+  {
+   "kind": "photograph",
+   "title": "Prva crkva Otaga.jpg",
+   "author": "August Dominus",
+   "licence": "CC0-1.0",
+   "url": "https://commons.wikimedia.org/wiki/File:Prva_crkva_Otaga.jpg",
+   "date": "2023-12-01",
+   "used_for": "the apse and the two rear turrets",
+   "sha1": "18fc56a1e7f6e00ae68309ae3324e6440c1c662f"
+  },
+  {
+   "kind": "photograph",
+   "title": "View of First Church, Dunedin, ca 1925 ATLIB 273971.png",
+   "author": "Albert Percy Godber (1875-1949), Godber Collection, Alexander Turnbull Library",
+   "licence": "public domain",
+   "url": "https://commons.wikimedia.org/wiki/File:View_of_First_Church,_Dunedin,_ca_1925_ATLIB_273971.png",
+   "date": "about 1925",
+   "used_for": "that the outside has not changed since",
+   "sha1": "39aef3a94b0bab45729fb077e9906aa843ed25a9"
+  },
+  {
+   "kind": "photograph",
+   "title": "Picturesque Dunedin p146.jpg",
+   "author": "Unknown photographer; from Alexander Bathgate (editor), Picturesque Dunedin (1890), page 146",
+   "licence": "public domain",
+   "url": "https://commons.wikimedia.org/wiki/File:Picturesque_Dunedin_p146.jpg",
+   "date": "1890",
+   "used_for": "that the outside has not changed since",
+   "sha1": "0e6bc8a47ca7bfd7f245d88ed9a5ef2eb44ec643"
+  }
+ ],
+ "accuracy": [
+  "Measured parts: a median of 0.07 m from all 8,456 LiDAR points inside the church's OpenStreetMap outline, 90% within 0.19 m, and an RMSE of 0.14 m. The model was shaped from the same points, so this isn't an independent test. No older open survey was looked for.",
+  "Windows, doors, buttress steps and thin tips of the west side and the front: measured in the photographs of 1906 and 2023. The camera's place was worked out for each from 11 points that LiDAR also measured. The points fit within about 0.3 m, and most sizes read from both pictures agree within about 0.4 m; the tower's highest windows differ by up to 0.7 m.",
+  "The east side below the roofs is a copy of the west side, because no open photograph shows it. The apse is drawn with one window, but a photograph shows one in each of its sides.",
+  "Colours: judged from photographs."
+ ],
+ "rights": {
+  "architects": [
+   {
+    "name": "Robert Arthur Lawson",
+    "died": 1902,
+    "note": "Architect; won the competition of 1862 (Heritage New Zealand, List No. 60, which gives his years as 1833 to 1902)."
+   },
+   {
+    "name": "Louis John Godfrey",
+    "died": 1919,
+    "note": "Carver (the same listing, 1834 to 1919). His carvings are not modelled."
+   }
+  ],
+  "design_copyright": "Expired, by New Zealand's term (life plus 50 years) and by the policy's test, life plus 70. The church was repaired in the 1950s and 1991 to 1992, and the spire strengthened in 2020 (the church's website). No designer is named for these works. They left the outside as Lawson designed it: photographs of 1890, 1906 and about 1925 show the same shape as the 2021 LiDAR.",
+  "panorama_table": "Not needed, because the design's copyright has expired. New Zealand, Buildings: yes (Wikimedia Commons, Freedom of panorama table, read 31 December 2026).",
+  "heritage_law": "Historic Place Category 1, List No. 60 (Heritage New Zealand). The listing states no limit on images of the building.",
+  "trademarks": "New Zealand register searched on 31 December 2026 (IPONZ), by title (the phrase 'first church', and 'church' with 'otago' and with 'dunedin') and by owner (the phrases 'first church*' and 'presbyterian*'). No mark for this church was found. The only 'first church' case, 1272103, is another church's and is abandoned. The 64 cases of Presbyterian owners were read as titles only, and none names this church; some may have a picture, which wasn't looked at. A picture mark of another owner can't be found by its look. Other countries' registers were not searched.",
+  "other": "The carvings, bell, fence, street lamps and signs are not modelled.",
+  "owner_terms": "The church's website (firstchurchotago.org, home, visiting and heritage pages read 31 December 2026) has no rule about photographs, filming or commercial images. It bans drones on the grounds and claims copyright in the website. Nothing from the website was used, and the project took no photographs there.",
+  "archived": "Copies of the photographs' licence details and the trade mark searches, read on 31 December 2026, are kept by the docs agent outside the repository."
+ },
+ "decision": {
+  "outcome": "use",
+  "design": "expired",
+  "opt_in": true,
+  "remove_on_request": true,
+  "release_alone": "after letters",
+  "conditions": [
+   "A letter goes to the church before the model is released on its own, for example on Zenodo, as a courtesy.",
+   "The church's name and shape are not used in the project's branding, product names, logos or thumbnails."
+  ],
+  "filled_by": "docs agent, 31 December 2026",
+  "approved_by": "The project's owner, in general: 'I would like us to do a range of models for key buildings' (hub #65, 22:16 UTC 30 December 2026). The finished model has not been shown yet.",
+  "second_check": null,
+  "open_points": [
+   "Second check: pending (styles agent).",
+   "The owner has not seen the pictures yet."
+  ]
+ },
+ "checked": "2026-12-31"
+}
