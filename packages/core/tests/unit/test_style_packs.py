@@ -33,6 +33,7 @@ from three_dgeo_tiles.buildings.templates import MIN_RECTANGULARITY
 from three_dgeo_tiles.buildings.walls import WALLS_VERSION
 from three_dgeo_tiles.style import (
     PACK_MIN_CONFIDENCE,
+    PRESETS,
     Style,
     StyleError,
     default_style_path,
@@ -191,12 +192,14 @@ def test_fingerprint_without_a_pack_is_unchanged() -> None:
     28 December 2026; ADR 0143 amendment). A facade texture also brings the version of its
     fit to the walls (ADR 0078 amendment: shared walls and thin storeys, V1-PLAN)."""
     stage = BuildingsStage()
-    for path in sorted(STYLES.glob("*.json")):
+    # ADR 0155: the detailed preset turns the street detail on, so it is left out
+    for path in sorted(p for p in STYLES.glob("*.json") if p.stem not in PRESETS):
         if path.name == "schema.json":
             continue
         style = load_style(path)
         assert style.pack_id is None, path.name
-        extra = stage.extra_fingerprint(SimpleNamespace(style=style)) or {}  # type: ignore[arg-type]
+        ctx = SimpleNamespace(style=style, config={"buildings": {}})
+        extra = stage.extra_fingerprint(ctx) or {}  # type: ignore[arg-type]
         building = style.section("building")
         want = set()
         if (building.get("roof_texture") or {}).get("relief"):
@@ -217,7 +220,8 @@ def test_fingerprint_without_a_pack_is_unchanged() -> None:
 
 def test_fingerprint_with_a_pack_carries_its_id_and_hash(tmp_path: Path) -> None:
     style = load_style(_write(tmp_path, _pin_doc(pack={"id": "nzl-canterbury"})))
-    extra = BuildingsStage().extra_fingerprint(SimpleNamespace(style=style))  # type: ignore[arg-type]
+    ctx = SimpleNamespace(style=style, config={"buildings": {}})
+    extra = BuildingsStage().extra_fingerprint(ctx)  # type: ignore[arg-type]
     # ADR 0137, 0139: the parapet and balcony renderers enter only where the pack (or a
     # generic landmark look) has such a look; nzl-canterbury has balconies.
     assert style.pack_has_balcony

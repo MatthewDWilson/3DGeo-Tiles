@@ -3,7 +3,9 @@
 
 The version and digest are those of the 3DGeo-Flora release that ``flora.lock.json`` pins
 (ADR 0149 section 1). A model the release doesn't hold yet takes its ``version`` from
-``catalogue.json`` and no digest: it has none until it is published.
+``catalogue.json`` and no digest: it has none until it is published. The scientific name
+always comes from ``catalogue.json`` (empty for the few models without one, such as a
+stump).
 """
 
 from __future__ import annotations
@@ -29,6 +31,7 @@ def _records() -> dict[str, dict[str, str]]:
         c = cat.get(name) or {}
         out[name] = {
             "name": name,
+            "scientific_name": str(c.get("scientific_name") or ""),
             "version": str((pinned or c).get("version") or ""),
             "sha256": str(pinned["model_sha256"]) if pinned else "",
             "licence": str((pinned or c).get("licence") or ""),
@@ -43,11 +46,11 @@ def model_record(name: str) -> dict[str, str]:
     return {"model_name": name, "model_version": r["version"], "model_sha256": r["sha256"]}
 
 
+_EMPTY = dict.fromkeys(("name", "scientific_name", "version", "sha256", "licence", "credit"), "")
+
+
 def models_manifest(names: Iterable[str]) -> list[dict[str, Any]]:
     """The manifest's ``models`` list (ADR 0150 part 2): one record per model used,
-    sorted by name."""
+    sorted by name, with its scientific name, version, digest, licence and credit."""
     recs = _records()
-    return [
-        dict(recs.get(n) or {"name": n, "version": "", "sha256": "", "licence": "", "credit": ""})
-        for n in sorted(set(names))
-    ]
+    return [dict(recs.get(n) or _EMPTY | {"name": n}) for n in sorted(set(names))]

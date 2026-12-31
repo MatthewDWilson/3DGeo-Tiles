@@ -209,3 +209,51 @@ The new model is better than the first at 27 of the 30, and better than the bloc
 - A site without a surface model has no check.
 - On an unfinished building the rule leaves what the LiDAR saw of it, which can be far below the finished building.
 - Thin parts far above the rest of a roof stay (issue #375). At Zurich 36 of them stand more than 12 m above it. Against the official buildings 3 are mostly wrong, 11 are real and 22 are the edge of a taller neighbour at its true height. A rule that left such edge points out made more roofs worse than better.
+
+## Amendment: buildings under a bridge (31 December 2026)
+**The fault** (issue #381). LiDAR points on a bridge deck fall inside the outline of a building below it. roofer takes them for the roof and makes a tower up to the deck: 72 m tall under the Grande-Duchesse Charlotte bridge at Luxembourg. The surface check does not notice, because the surface model shows the deck there too.
+
+**The rule** (`buildings/decks.py`, config `buildings.deck_check`). The bridges come from the `features` stage's transport lines, and their deck heights from the `transport` stage's own `deck_profile`. For a building within `reach_m` (6 m) of a mapped bridge's edge, the points from `below_m` (2 m) under the deck upwards are left out, and roofer runs again on that building, when all of these hold:
+1. The source maps the building at a lower `level` than the bridge.
+2. The deck is more than `min_height_m` (5 m) above the ground, and the model reaches it.
+3. The `gap_m` (6 m) below that is empty: at most `max_gap_share` (2%) as many points as on the deck.
+4. At least `min_level_share` (half) of the upper points are within `level_m` (1.5 m) of the deck's height, and at most `max_above_share` (10%) are more than `above_m` (4 m) over it, for railings and masts.
+5. At most `max_away_share` (10%) of them are out of the bridge's reach.
+6. At least `min_points` (20) are left below to make a roof from.
+
+The mapped bridge only says where to look; every height still comes from the building's own LiDAR points. The surface model is not used for the fallback height or the roof comparison of these buildings, because it shows the deck. `points_left_out` counts the points, and `buildings_qa.json` lists the buildings under `under_deck`.
+
+**The evidence.** 574 buildings at five sites stand within reach of a mapped bridge. The rule acts on three, and all three are real cases:
+
+| Site | Near a bridge | Changed |
+|---|---|---|
+| Auckland | 329 | 0 |
+| Zurich | 118 | 0 |
+| Christchurch | 111 | 0 |
+| Luxembourg | 14 | 3 |
+| Tucson | 2 | 0 |
+
+- **Why the level:** the footpaths on Grafton Bridge at Auckland have shelter roofs, 2 m wide and 283 m long, which Overture gives as buildings at level 2, above the bridge at level 1. Without this condition the rule acted on both and turned them into walls 13 and 16 m high in the gully. A roof that stands on a bridge is a separate fault: see the next amendment.
+- **Why the empty gap:** the Pfaffenthal lift tower at Luxembourg stands at a footbridge and is as tall as the deck, but it has points at every height. A rule on height alone would remove it.
+- **Why the deck's height:** a building at Zurich has its roof 2 to 4 m above a footbridge, with a gap below. Its official model confirms the height of about 20 m. In the three real cases 71 to 100% of the upper points are within 1.5 m of the deck, and at this building none is.
+- **The limits:** a bridge that is not mapped as one is not found. A roof on a bridge that is mapped without a level is taken for a building under it. Where the deck hides much of the roof from the LiDAR, roofer extends a roof plane into the gap: one of the three buildings has a corner about 6 m above its highest point.
+
+## Amendment: roofs that stand on a bridge (31 December 2026)
+**The fault.** The stage draws every footprint as walls down to the ground. The two shelter roofs on Grafton Bridge at Auckland became walls 283 m long and about 37 m high in the gully.
+
+**The decision** (owner, 30 December 2026, [hub #65](https://github.com/MatthewDWilson-agent/agent-hub/issues/65#issuecomment-8233196313): "Yes, leave out those roofs until we can fix properly"). Such roofs are left out (`buildings.bridge_roof`, `buildings/decks.py`). A footprint counts when all of these hold:
+1. Its Overture class is `roof`, `shelter` or `carport`: a roof on posts. A building with walls may well reach the ground beside a bridge, so it stays.
+2. At least `min_share` (80%) of it lies on bridges mapped at its own `level` or lower, within `margin_m` (2 m) of their edges. A roof mapped below the bridge is under it.
+3. The deck there is at least `min_height_m` (3 m) above the ground.
+
+**The evidence.** The rule was run on 120,531 footprints at the 18 sites with cached data. It leaves out 12, at two sites, and the aerial photos confirm every one:
+
+| Site | Left out | What they are |
+|---|---|---|
+| Auckland | 11 | The two shelters on Grafton Bridge, six bus shelters on road bridges, a roof over a railway footbridge, and two shade sails over a raised walkway at the zoo |
+| Zurich | 1 | A 14 m² canopy on a lakeside quay |
+
+- **Built and compared:** a 500 m square around Grafton Bridge, with the rule on and off and nothing else changed. The two shelters are gone and the other 95 buildings are the same. Five trees appear in the gully, where the walls had stood; their tops are at 47 to 63 m, below the deck at 73 to 75 m.
+- **Why the height:** a roof of 110 m² at Zurich's main station is mapped above a "bridge" that lies at ground level. A block to the ground is right there, and it stays.
+- **The limits:** the bridge then has no shelters. A building without one of the three classes stays even if it stands on a bridge. Without a surface model the rule is off, and where the surface is modelled (sites without LiDAR) the deck is not seen, so nothing is left out.
+- **Later:** drawing the roof at its real height, on posts, replaces this rule.

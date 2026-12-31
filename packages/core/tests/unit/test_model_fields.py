@@ -47,11 +47,13 @@ def test_a_model_not_yet_released_has_its_catalogue_version_and_no_digest() -> N
 
 def test_the_manifest_lists_each_model_once_sorted_with_licence_and_credit() -> None:
     lock = flora.read_lock()["models"]
+    cat = json.loads(CATALOGUE_PATH.read_text(encoding="utf-8"))["models"]
     a, b = sorted(lock)[:2]
     got = models_manifest([b, a, b])
     assert [m["name"] for m in got] == [a, b]
     assert got[0] == {
         "name": a,
+        "scientific_name": cat[a].get("scientific_name") or "",
         "version": lock[a]["version"],
         "sha256": lock[a]["model_sha256"],
         "licence": lock[a]["licence"],
