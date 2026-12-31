@@ -2,6 +2,10 @@
 
 The `trees` library's own versions (see `README.md`). Package versions are in the repository's `CHANGELOG.md`.
 
+## [1.47.1]
+### Fixed
+- **Bracken's fronds floated.** The bare stalk was a line about 7 texels wide in the frond's texture, and it fell below the alpha cut-off a few metres away (seen at Kaiapoi, #401). Each stalk is now a thin solid tube. The bare part is about 0.4 m on the longest frond (it was 0.54 m), and fronds vary more in length, so some are low. 98 triangles (it was 72); height and radius are unchanged.
+
 ## [1.47.0]
 ### Added
 - **Desert plants, 13 generated shapes and 4 low versions** (`arid_models.py`, `shrub_models.py`, `grass_models.py`; asked for by the owner on hub #65, 30 December 2026):
