@@ -2,6 +2,11 @@
 
 All notable changes to 3DGeo-Tiles are recorded here. The format loosely follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions follow [Semantic Versioning](https://semver.org); see `VERSIONING.md` for the project's policy and why it starts at 0.1.0.
 
+## [0.308.2] — 2027-01-01
+
+### Added
+- **Models of ten more landmark buildings** in New Zealand, each with its record of sources and rights: Olveston (Dunedin), the Water Tower (Invercargill), the Stone Store (Kerikeri), the National Tobacco Company Building (Napier), the Hokitika Clock Tower, the Basilica of the Sacred Heart (Timaru), the Bath House, now Rotorua Museum (Rotorua), Riccarton House (Christchurch), Old Government House and Pah Homestead (Auckland). They are opt-in, and no build places them yet. The page about building models compares each one with LiDAR and lists what is simplified (#498).
+
 ## [0.308.1] — 2027-01-01
 
 ### Added

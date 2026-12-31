@@ -1,0 +1,152 @@
+{
+ "name": "national_tobacco_napier",
+ "title": "National Tobacco Company Building, Napier",
+ "city": "Napier",
+ "country": "NZL",
+ "completed": 1933,
+ "ids": {
+  "osm": [
+   "w372675185"
+  ],
+  "wikidata": "Q79302969",
+  "overture": [
+   "5d61b4e1-f160-41cc-8b25-78853e93bc09"
+  ]
+ },
+ "anchor": {
+  "lon": 176.8960855,
+  "lat": -39.4829035,
+  "region": "nz",
+  "horizontal_crs": "EPSG:2193",
+  "easting": 1935113.535,
+  "northing": 5622381.99,
+  "vertical_crs": "EPSG:7839",
+  "height_m": 3.3,
+  "height_reference": "NZVD2016; the paving before the steps",
+  "method": "The parapets of all the outer walls in LiDAR. The map outline agrees with them within 0.2 m on the front and is up to 0.6 m off at the sides"
+ },
+ "height_m": 12.02,
+ "model_licence": "CC-BY-4.0",
+ "model_credit": "3DGeo-Tiles building models",
+ "capture_method": "Measured from LiDAR and modelled in code.",
+ "made_by": "Written as code by the project's docs agent (Claude Opus 5.6) from the inputs listed here, 1 January 2027. No other 3D model was used or opened.",
+ "inputs": [
+  {
+   "kind": "lidar",
+   "title": "Hawke's Bay, New Zealand 2023-2024 LiDAR (NZ23_Hawkes), tile CL2_BJ39_2023_1000_5024",
+   "author": "Ministry of Business, Innovation and Employment, National Institute of Water and Atmospheric Research Limited (NIWA), Toitū Te Whenua Land Information New Zealand; collected by Woolpert NZ Ltd; distributed by OpenTopography and LINZ. Copyright in the underlying dataset is owned by NIWA",
+   "licence": "CC-BY-4.0",
+   "url": "https://doi.org/10.5069/G9Q81B9R",
+   "date": "2023-09-20 to 2023-10-04 (from the time stamps of the points)",
+   "used_for": "position; the corners of the walls; the parapets; the roofs and what stands on them; the flagpoles; the slope of the steps"
+  },
+  {
+   "kind": "photograph",
+   "title": "National Tobacco Company Napier 2 (31056009444).jpg",
+   "author": "Tony Hisgett",
+   "licence": "CC-BY-2.0",
+   "url": "https://commons.wikimedia.org/wiki/File:National_Tobacco_Company_Napier_2_(31056009444).jpg",
+   "date": "2016-12-04",
+   "used_for": "measured, after straightening the entrance front from its corners: the arch, its flowers, the friezes, doors, lamps, bands and steps; colours",
+   "sha1": "df18e1ad4608ef54726448109b8ea351055161ba"
+  },
+  {
+   "kind": "photograph",
+   "title": "National Tobacco Company Napier 1 (31896220035).jpg",
+   "author": "Tony Hisgett",
+   "licence": "CC-BY-2.0",
+   "url": "https://commons.wikimedia.org/wiki/File:National_Tobacco_Company_Napier_1_(31896220035).jpg",
+   "date": "2016-12-04",
+   "used_for": "measured, with its camera worked out from LiDAR: the windows, panels, frieze and mouldings of the left wing; the flagpoles",
+   "sha1": "0d334a48d4a8df8a5561ce25b5fe8178770c22ee"
+  },
+  {
+   "kind": "photograph",
+   "title": "Napier, Part II- Art Deco - Napier9510.jpg",
+   "author": "lumoplank",
+   "licence": "CC0-1.0",
+   "url": "https://commons.wikimedia.org/wiki/File:Napier,_Part_II-_Art_Deco_-_Napier9510.jpg",
+   "date": "before 28 August 2026",
+   "used_for": "measured, with its camera worked out from LiDAR: the stepped side to the right, its windows and mouldings",
+   "sha1": "901a71676f369c2e2cfd34de42a636e0ec6303c8"
+  },
+  {
+   "kind": "photograph",
+   "title": "National Tobacco Company Ltd building in Napier, New Zealand.jpg",
+   "author": "Alan Liefting",
+   "licence": "public domain",
+   "url": "https://commons.wikimedia.org/wiki/File:National_Tobacco_Company_Ltd_building_in_Napier,_New_Zealand.jpg",
+   "date": "2007-02-02",
+   "used_for": "the width of the steps, with its camera worked out from LiDAR",
+   "sha1": "247c4df2b0894618fee65a0a51662719c91eeed4"
+  },
+  {
+   "kind": "photograph",
+   "title": "National Tobacco Company Building 04.jpg",
+   "author": "Russell James Smith",
+   "licence": "CC-BY-2.0",
+   "url": "https://commons.wikimedia.org/wiki/File:National_Tobacco_Company_Building_04.jpg",
+   "date": "2010-03-22",
+   "used_for": "the shape of the mouldings and the frieze of the left wing",
+   "sha1": "44836466b0f8febec35b520505184e875355e9ca"
+  },
+  {
+   "kind": "photograph",
+   "title": "National Tobacco Company Building 06.jpg",
+   "author": "Russell James Smith",
+   "licence": "CC-BY-2.0",
+   "url": "https://commons.wikimedia.org/wiki/File:National_Tobacco_Company_Building_06.jpg",
+   "date": "2010-03-22",
+   "used_for": "the shape of the arch, its flowers and the vines",
+   "sha1": "372d202eaf619dfbc59d3fd2da48d2eea4a689ff"
+  }
+ ],
+ "accuracy": [
+  "Measured parts: a median of 0.06 m from all 11,379 LiDAR points of 2023 that the survey marks as building, inside the walls; 90% within 0.15 m, and an RMSE of 0.10 m. The model was shaped from the same points, so this isn't an independent test. LiDAR has few points on the walls.",
+  "By part, the RMSE is 0.06 m on the parapets, 0.10 m on the roofs and 0.11 m on the flagpoles.",
+  "The entrance front and the left wing: roughly 0.05 to 0.1 m, from photographs. The windows of the stepped side to the right: roughly 0.2 m along the walls, because the photograph looks along them.",
+  "The second step of that side: a lamp post hides half of it. The model gives it one window, by symmetry.",
+  "The left side and the back weren't seen in open photographs. The model gives them plain walls with the mouldings of the front.",
+  "The height counts the flagpoles. The parapets are 6.2 m above the paving, and the highest roof is 7.1 m above it.",
+  "Colours: judged from the photographs of 2016. The roof's colour is a guess, because no open photograph shows it."
+ ],
+ "rights": {
+  "architects": [
+   {
+    "name": "J. A. Louis Hay",
+    "died": 1948,
+    "note": "Architect of the building of 1925 and of the front rebuilt after the earthquake of 1931 (Heritage New Zealand, List No. 1170)."
+   },
+   {
+    "name": "Walter Marquand",
+    "died": null,
+    "note": "Carved the doors (Heritage New Zealand). We didn't find when he died. The model doesn't copy his carving: its doors have plain panels."
+   }
+  ],
+  "design_copyright": "Expired. Louis Hay designed the building of 1925 and the front that replaced the one lost in the earthquake of 1931. He died in 1948, and his designs were protected until 1998 by New Zealand's law and until 2018 by the policy's test, life plus 70. Hay's assistant Thelma Williamson worked on the foyer, which the model doesn't show. The list names no maker of the concrete flowers and vines, which the model shows only as simple shapes. Restoration since the 1980s followed the original, as a photograph and the first paint showed it.",
+  "panorama_table": "Wikimedia Commons, Freedom of panorama table, New Zealand, Buildings: yes (read 31 December 2026). Not needed, because the design is out of copyright.",
+  "heritage_law": "On the New Zealand Heritage List as No. 1170, Category 1. A listing covers work on the building, not models of it.",
+  "trademarks": "Not searched yet. The New Zealand register asks for a captcha, and we don't get round those. The project's owner makes the search by hand (row T28 of issue #361). The model leaves out the company's name over the door.",
+  "other": "Also known as the Rothmans Building. The model has no lettering, signs, flags or logos. It is the office block only, not the factory behind it.",
+  "owner_terms": "We didn't find a page that names the present owner. The letter asks the Art Deco Trust in Napier who to write to.",
+  "archived": "Copies of the photographs' licence details, read on 1 January 2027, are kept by the docs agent outside the repository."
+ },
+ "decision": {
+  "outcome": "use with conditions",
+  "design": "expired",
+  "opt_in": true,
+  "remove_on_request": true,
+  "release_alone": "after letters",
+  "conditions": [
+   "A letter goes to the building's owner before the model is released on its own, for example on Zenodo.",
+   "The building's name and shape are not used in the project's branding, product names, logos or thumbnails, and nothing suggests that its owner endorses the project."
+  ],
+  "filled_by": "docs agent, 1 January 2027",
+  "approved_by": "The project's owner, in general: 'I would like us to do a range of models for key buildings' (hub #65, 22:16 UTC 30 December 2026). After seeing the batch of ten models that this one is in: 'Please merge all, under the terms as recommended.' (hub #65, 16:48 UTC 31 December 2026).",
+  "second_check": "Passed. styles agent, 31 December 2026 (13:05 UTC). Rights and sources checked against the landmark policy (section 6.3); the licence, author and sha1 of its 6 Wikimedia Commons inputs confirmed on Commons the same day (CC BY 2.0, CC0, public domain; none share-alike). The design has expired (Louis Hay d. 1948; the policy's test ended with 2018). Walter Marquand's death year is unknown, but his carving isn't copied: the doors are plain panels, so his rights aren't engaged. The concrete flowers and vines, with no maker named, are shown only as simple five-cornered shapes and copy none of their modelling. Thelma Williamson's foyer is inside and not modelled.",
+  "open_points": [
+   "The search of New Zealand's trade mark register, which the project's owner makes (row T28 of issue #361)."
+  ]
+ },
+ "checked": "2027-01-01"
+}
