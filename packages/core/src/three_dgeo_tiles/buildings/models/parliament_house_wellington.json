@@ -1,0 +1,153 @@
+{
+ "name": "parliament_house_wellington",
+ "title": "Parliament House",
+ "city": "Wellington",
+ "country": "NZL",
+ "completed": 1922,
+ "ids": {
+  "osm": [
+   "w47111869"
+  ],
+  "wikidata": "Q18328073",
+  "overture": [
+   "fd1206ea-fb4d-4f81-b3df-b1deee630ea8"
+  ]
+ },
+ "anchor": {
+  "lon": 174.7763506,
+  "lat": -41.2777981,
+  "region": "nz",
+  "horizontal_crs": "EPSG:2193",
+  "easting": 1748767.93,
+  "northing": 5428882.32,
+  "vertical_crs": "EPSG:7839",
+  "height_m": 12.1,
+  "height_reference": "NZVD2016; the ground in front of the entrance steps, 12 m from the wall. The ground is about 10 m on the west side and up to 17 m on the north side",
+  "method": "A point inside the building; walls, roofs and direction from the LiDAR points"
+ },
+ "height_m": 22.05,
+ "model_licence": "CC-BY-4.0",
+ "model_credit": "3DGeo-Tiles building models",
+ "capture_method": "Measured from LiDAR and modelled in code.",
+ "made_by": "Written as code by the project's docs agent (Claude Opus 5.6) from the inputs listed here, 31 December 2026. No other 3D model was used or opened.",
+ "inputs": [
+  {
+   "kind": "lidar",
+   "title": "Wellington City, New Zealand 2019-2020 LiDAR (NZ19_Wellington), tiles CL2_BQ31_2019_1000_1935 and 1936",
+   "author": "Wellington City Council, Toitū Te Whenua Land Information New Zealand (2020); collected by Aerial Surveys, distributed by OpenTopography and LINZ",
+   "licence": "CC-BY-4.0",
+   "url": "https://doi.org/10.5069/G9K935QX",
+   "date": "2019-03-20 to 2020-03-14",
+   "used_for": "position, direction, the outline of the cornice, parapets, all roofs, the courtyard, the entrance steps"
+  },
+  {
+   "kind": "photograph",
+   "title": "Parliament House - Wellington - New Zealand - DSC00153.jpg",
+   "author": "Daderot",
+   "licence": "CC0-1.0",
+   "url": "https://commons.wikimedia.org/wiki/File:Parliament_House_-_Wellington_-_New_Zealand_-_DSC00153.jpg",
+   "date": "2024-10-14",
+   "used_for": "measured: the entrance porch and its steps; colours",
+   "sha1": "eddf33dd07dc4b340411daaa47cd07da3d6d6eee"
+  },
+  {
+   "kind": "photograph",
+   "title": "Parliament House - Wellington - New Zealand - DSC00147.jpg",
+   "author": "Daderot",
+   "licence": "CC0-1.0",
+   "url": "https://commons.wikimedia.org/wiki/File:Parliament_House_-_Wellington_-_New_Zealand_-_DSC00147.jpg",
+   "date": "2024-10-14",
+   "used_for": "measured: the entrance porch, the columns, and the wall and basement behind them; colours",
+   "sha1": "27d943080f63f2d4eba91b75f547908bba64ffe9"
+  },
+  {
+   "kind": "photograph",
+   "title": "The Beehive and Parliament House, May 2026.jpg",
+   "author": "Jakob (TheLoyalOrder)",
+   "licence": "CC-BY-4.0",
+   "url": "https://commons.wikimedia.org/wiki/File:The_Beehive_and_Parliament_House,_May_2026.jpg",
+   "date": "2026-05",
+   "used_for": "measured: the columns and the north-east pavilion",
+   "sha1": "cf30f95ed6bb85cb46ae58d315230f3b22dcdcf5"
+  },
+  {
+   "kind": "photograph",
+   "title": "WellingtonParliament gobeirne.jpg",
+   "author": "Greg O'Beirne",
+   "licence": "CC-BY-2.5",
+   "url": "https://commons.wikimedia.org/wiki/File:WellingtonParliament_gobeirne.jpg",
+   "date": "2005-11-04",
+   "used_for": "the parts of the north-east pavilion; the order of columns and windows",
+   "sha1": "83610a668a3fcca85c6f9f00b89965cf5327b02e"
+  },
+  {
+   "kind": "photograph",
+   "title": "Parliament House, Wellington, August 1992.jpg",
+   "author": "New Zealand Parliament",
+   "licence": "CC-BY-4.0",
+   "url": "https://commons.wikimedia.org/wiki/File:Parliament_House,_Wellington,_August_1992.jpg",
+   "date": "1992-08-31",
+   "used_for": "measured: the whole west front",
+   "sha1": "f03bf8bd3eb7881b5c81e4cfae8b9cf7cf8cac8c"
+  }
+ ],
+ "accuracy": [
+  "Measured parts: a median of 0.05 m from 94,566 LiDAR points that the survey marks as building or leaves unmarked, within 0.6 m of the building's outline and at least 8 m above the anchor; 90% within 0.35 m, and an RMSE of 0.25 m. On the entrance side (9,150 points) the RMSE is 0.16 m. Not counted: points on flagpoles. The model was shaped from the same points, so this isn't an independent test.",
+  "Another survey, as a 1 m surface grid that was not used for the shape: the median difference from the survey of 2025 is 0.08 m, and the median size of the difference is 0.22 m, over 4,969 cells. For the survey of 2013 to 2014 they are 0.31 m and 0.37 m.",
+  "The entrance porch and the columns: the cameras of three photographs were worked out together, from points that LiDAR also measured. The columns fit within 6 pixels in pictures 3,840 pixels wide, but a few corners of the parapets are up to 60 pixels out sideways, so depths there may be 0.5 m out. The wall behind the columns came out between 33.82 and 33.91 m from five windows.",
+  "The west front: from one aerial view of August 1992, before the refurbishment. Points on the cornice fit within about 1 m along the wall (27 pixels at worst) and 0.1 m in height. We assume that its windows are still the same.",
+  "Guessed, because no open photograph we found shows them: all windows of the north and south sides. Their walls, cornices and roofs are measured.",
+  "Colours: judged from photographs.",
+  "On 31 December 2026 a fix in the shared code changed how some end faces are cut into triangles, so the model's checksum went from 81b5c41da69fb8f8 to 05ed0b9bc24c4205. The second check was made on the first of these. The points, the materials and the number of triangles are the same."
+ ],
+ "rights": {
+  "architects": [
+   {
+    "name": "John Campbell",
+    "died": 1942,
+    "note": "Government architect; won the competition of 1911 (Heritage New Zealand, List No. 223)."
+   },
+   {
+    "name": "Claude Paton",
+    "died": 1953,
+    "note": "Worked with Campbell on the winning design (the same page: 1881 to 1953)."
+   },
+   {
+    "name": "Charles Alexander Lawrence",
+    "died": 1933,
+    "note": "Worked with Campbell on the fourth-placed design, parts of which were used (the same page, which gives no dates; the year is from the Mt Victoria Historical Society's page on them)."
+   },
+   {
+    "name": "Designers of the refurbishment of 1991 to 1996",
+    "died": null,
+    "note": "Not named on the pages we read. Heritage New Zealand's page lists Warren and Mahoney among the construction professionals, without a role or a date."
+   }
+  ],
+  "design_copyright": "The original design: expired, by New Zealand's term (life plus 50 years) and by the policy's test, life plus 70 (Paton: the end of 2023). In a photograph of June 1993 the building stands without the low storey that is now behind its parapets, so that storey and its glass roofs are of the refurbishment that ended in 1995 or 1996, and may be in copyright. The model shows them as plain shapes measured by LiDAR, without windows or details.",
+  "panorama_table": "Needed for the parts of the 1990s. Wikimedia Commons, Freedom of panorama table, New Zealand, Buildings: yes (read 31 December 2026).",
+  "heritage_law": "Historic Place Category 1 on the New Zealand Heritage List, No. 223 (Heritage New Zealand's page, read 31 December 2026). A listing covers work on the building, not models of it.",
+  "trademarks": "Not searched yet. The New Zealand register asks for a captcha, and we don't get round those. The project's owner makes the search by hand (row T6 of issue #361).",
+  "other": "A government building in use: Parliament sits here (policy section 5.5). No New Zealand law that limits models or images of its outside was found when the Beehive's record was made, but that search wasn't exhaustive. The model shows only the outside, as open government LiDAR and public photographs show it: no rooms, cameras, vents or guard posts. The coat of arms over the door is a plain block and the carved urns are plain shapes. The carved posts of Te Kāhui Mōuri in front of the building, flagpoles and flags are left out.",
+  "owner_terms": "Parliament's 'Protocol for interviewing, filming, and photography in Parliament Buildings' (June 2023) covers the inside of the buildings and says nothing on the outside, on models or on commercial use. Parliament's website licenses its own content under CC BY, except flags, emblems and names. The government's own site (beehive.govt.nz) gave an empty page, so its terms are unread. All read on 31 December 2026. Nothing from these websites was used.",
+  "archived": "Copies of the photographs' licence details, read on 31 December 2026, are kept by the docs agent outside the repository."
+ },
+ "decision": {
+  "outcome": "use with conditions",
+  "design": "freedom of panorama",
+  "opt_in": true,
+  "remove_on_request": true,
+  "release_alone": "after letters",
+  "conditions": [
+   "A letter goes to the Parliamentary Service before the model is released on its own, for example on Zenodo.",
+   "The building's name and shape are not used in the project's branding, product names, logos or thumbnails, and nothing suggests that Parliament endorses the project.",
+   "Only the outside is modelled. No detail of entrances, security or services is added later."
+  ],
+  "filled_by": "docs agent, 31 December 2026",
+  "approved_by": "The project's owner, in general: 'I would like us to do a range of models for key buildings' (hub #65, 22:16 UTC 30 December 2026). For this model and its neighbour: 'I would assume out of copyright, even with the more recent changes. As with the others, I will release a public 3d tile with these in, and can remove them on request. Keep the opt-in for now.' (hub #65, 04:02 UTC 31 December 2026).",
+  "second_check": "Passed. styles agent, 31 December 2026 (12:20 UTC). Rights and sources checked against the landmark policy (section 6.3) at #472 head 52d22c19; the licence, author and sha1 of its 5 Wikimedia Commons inputs confirmed on Commons the same day (all CC BY 2.0 to 4.0, CC0 or public domain; none share-alike). The 1990s storey is plain LiDAR shapes, covered by the owner's ruling of 31 Dec 04:02 UTC.",
+  "open_points": [
+   "The search of New Zealand's trade mark register, which the project's owner makes (row T6 of issue #361)."
+  ]
+ },
+ "checked": "2026-12-31"
+}

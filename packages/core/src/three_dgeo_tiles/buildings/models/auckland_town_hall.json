@@ -1,0 +1,190 @@
+{
+ "name": "auckland_town_hall",
+ "title": "Auckland Town Hall",
+ "city": "Auckland",
+ "country": "NZL",
+ "completed": 1911,
+ "ids": {
+  "osm": [
+   "w23904006"
+  ],
+  "wikidata": "Q1391825",
+  "overture": [
+   "fc23234e-00a5-412c-975d-7440f01a57b6"
+  ]
+ },
+ "anchor": {
+  "lon": 174.763209,
+  "lat": -36.8529613,
+  "region": "nz",
+  "horizontal_crs": "EPSG:2193",
+  "easting": 1757192.0,
+  "northing": 5919988.0,
+  "vertical_crs": "EPSG:7839",
+  "height_m": 21.85,
+  "height_reference": "NZVD2016; the pavement at the round end. The ground falls to about 19.4 m on the side of the square and rises to about 25.2 m at the southern end of Queen Street",
+  "method": "A point inside the building; the lines of both long fronts, the tower and the round end from the LiDAR points"
+ },
+ "height_m": 46.72,
+ "model_licence": "CC-BY-4.0",
+ "model_credit": "3DGeo-Tiles building models",
+ "capture_method": "Measured from LiDAR and modelled in code.",
+ "made_by": "Written as code by the project's docs agent (Claude Opus 5.6) from the inputs listed here, 31 December 2026. No other 3D model was used or opened.",
+ "inputs": [
+  {
+   "kind": "lidar",
+   "title": "Auckland Part 1, New Zealand 2024 LiDAR (NZ24_Auckland), tile CL2_BA32_2024_1000_3703",
+   "author": "Ministry for the Environment, Regional Software Holdings Limited, Toitū Te Whenua Land Information New Zealand (2025); collected by Woolpert, distributed by OpenTopography and LINZ",
+   "licence": "CC-BY-4.0",
+   "url": "https://doi.org/10.5069/G9HH6H8T",
+   "date": "2024",
+   "used_for": "position; the lines of the two long fronts; the tower, ledges, cornices, parapets and every roof; the cameras of the photographs"
+  },
+  {
+   "kind": "lidar",
+   "title": "Auckland North, New Zealand 2016-2018 LiDAR (NZ16_NAuckland), tile CL3_BA32_2016_1000_3703",
+   "author": "Copyright in the underlying dataset from which this work has been derived is owned by Auckland Council. Auckland Council, Toitū Te Whenua Land Information New Zealand (2020); collected by Aerial Surveys, distributed by OpenTopography",
+   "licence": "CC-BY-4.0",
+   "url": "https://doi.org/10.5069/G92R3PVR",
+   "date": "2016-08-01 to 2018-08-01",
+   "used_for": "the round end, which stood behind scaffolding in 2024; elsewhere a check only"
+  },
+  {
+   "kind": "lidar",
+   "title": "Auckland, New Zealand 2013 LiDAR (Auckland_2013), tile ot_RPC_BA32_3703_2013",
+   "author": "Copyright in the underlying dataset from which this work has been derived is owned by Auckland Council. Funded by Auckland Council, with Land Information New Zealand; collected by Aerial Surveys, distributed by OpenTopography (2016)",
+   "licence": "CC-BY-3.0-NZ",
+   "url": "https://doi.org/10.5069/G9KW5CZ5",
+   "date": "2013-07-29 to 2013-11-23",
+   "used_for": "the round end; elsewhere a check only"
+  },
+  {
+   "kind": "photograph",
+   "title": "View from the Sky Tower, Auckland - panoramio (7).jpg",
+   "author": "Bob Linsdell",
+   "licence": "CC-BY-3.0",
+   "url": "https://commons.wikimedia.org/wiki/File:View_from_the_Sky_Tower,_Auckland_-_panoramio_(7).jpg",
+   "date": "2013-08-02",
+   "used_for": "measured, with its camera worked out from LiDAR: every window and door of the front to the square; colours of the roofs",
+   "sha1": "ae5f0d975ae3077677b14603e36a21bf99885a1e"
+  },
+  {
+   "kind": "photograph",
+   "title": "Auckland Town Hall (32058078065).jpg",
+   "author": "Tony Hisgett",
+   "licence": "CC-BY-2.0",
+   "url": "https://commons.wikimedia.org/wiki/File:Auckland_Town_Hall_(32058078065).jpg",
+   "date": "2016-12-08",
+   "used_for": "measured in the same way: the northern half of the front to Queen Street, the round end, the tower",
+   "sha1": "9e3c79e11d3dbd2764d3f84c2a5d331ff3a765f1"
+  },
+  {
+   "kind": "photograph",
+   "title": "The Auckland Town Hall, Queen Street, 1924, PH-RES-628 001.jpg",
+   "author": "Henry Winkelmann (Auckland War Memorial Museum Tāmaki Paenga Hira, PH-RES-628, https://www.aucklandmuseum.com/discover/collections/record/1086314)",
+   "licence": "public domain",
+   "url": "https://commons.wikimedia.org/wiki/File:The_Auckland_Town_Hall,_Queen_Street,_1924,_PH-RES-628_001.jpg",
+   "date": "1924",
+   "used_for": "measured in the same way: the southern half of the front to Queen Street, the round end",
+   "sha1": "353f60993079f93e3eebe4780d2a646c0ebc9d61"
+  },
+  {
+   "kind": "photograph",
+   "title": "Auckland Town Hall from Sky Tower.jpg",
+   "author": "Bob Linsdell",
+   "licence": "CC-BY-3.0",
+   "url": "https://commons.wikimedia.org/wiki/File:Auckland_Town_Hall_from_Sky_Tower.jpg",
+   "date": "2013-08-02",
+   "used_for": "a second look at the roofs",
+   "sha1": "d5adbfcc41b90a92556347077af9592eb6e6cdd1"
+  },
+  {
+   "kind": "photograph",
+   "title": "Auckland Town Hall PA01.jpg",
+   "author": "Paora",
+   "licence": "CC0-1.0",
+   "url": "https://commons.wikimedia.org/wiki/File:Auckland_Town_Hall_PA01.jpg",
+   "date": "2025-12-18",
+   "used_for": "a second look at the front to the square; colours",
+   "sha1": "f4ecc859dd51f65fb5537fa55dd12393cb51a900"
+  },
+  {
+   "kind": "photograph",
+   "title": "Auckland Town Hall PA02.jpg",
+   "author": "Paora",
+   "licence": "CC0-1.0",
+   "url": "https://commons.wikimedia.org/wiki/File:Auckland_Town_Hall_PA02.jpg",
+   "date": "2025-12-18",
+   "used_for": "a second look at the great hall's front and the dark stone",
+   "sha1": "1679409285b6cffd899a58c48226418761b60414"
+  },
+  {
+   "kind": "photograph",
+   "title": "Auckland Town Hall PA03.jpg",
+   "author": "Paora",
+   "licence": "CC0-1.0",
+   "url": "https://commons.wikimedia.org/wiki/File:Auckland_Town_Hall_PA03.jpg",
+   "date": "2025-12-18",
+   "used_for": "a second look at the bays and hoods of the front to the square; colours",
+   "sha1": "0c79354adf25133f739ed266b7c26b3e9ad3435d"
+  },
+  {
+   "kind": "photograph",
+   "title": "Walking Tour Edit-a-thon May 2024 13.jpg",
+   "author": "Kaea Kerkin",
+   "licence": "CC-BY-4.0",
+   "url": "https://commons.wikimedia.org/wiki/File:Walking_Tour_Edit-a-thon_May_2024_13.jpg",
+   "date": "2024-05-18",
+   "used_for": "the clock stage and the top of the tower",
+   "sha1": "251b0ba033ababcf1a0ef732e9c210081e161026"
+  }
+ ],
+ "accuracy": [
+  "Measured parts: a median of 0.08 m from 52,261 LiDAR points of 2024 that the survey marks as building or leaves unmarked, within 0.6 m of the building's outline; 90% within 0.31 m, and an RMSE of 0.26 m. On the tower (1,823 points) the RMSE is 0.17 m. Not counted: 3,312 points on the scaffolding round the round end and 1,292 on the buildings next door. The model was shaped from the same points, so this isn't an independent test.",
+  "Two older surveys, which were used only for the round end: on the rest of the building the RMSE is 0.24 m over 22,884 points of 2013 and 0.30 m over 34,032 points of 2016. On the great hall's roof the median heights of all three surveys agree within a centimetre.",
+  "The round end: an RMSE of 0.20 m from 1,411 points of 2013 and 0.21 m from 4,408 points of 2016, which it was shaped from.",
+  "The photographs: each camera was worked out from points known in LiDAR. From the Sky Tower the points agree within 7 pixels, about 0.35 m. In the photograph of 1924 they agree within 7 pixels, about 0.15 m. In the one from the corner of Queen Street the heights agree within 0.04 m, but widths at the round end are out by up to about 0.5 m.",
+  "Queen Street, southern half: known only from the photograph of 1924 and the ledges in LiDAR. The bays behind today's street trees may have changed since. The ground floor behind the verandah isn't seen; it has no doors or windows.",
+  "The back, against the next building, isn't in any open photograph. It is plain walls at the measured places.",
+  "The clocks show an arbitrary time. Colours: judged from photographs."
+ ],
+ "rights": {
+  "architects": [
+   {
+    "name": "John James Clark",
+    "died": 1915,
+    "note": "With his son. Died on 25 June 1915 (Wikipedia)."
+   },
+   {
+    "name": "Edward James Clark",
+    "died": 1950,
+    "note": "Son and partner of J. J. Clark (1868-1950). John J. Matthews, 'Attribution, Pedigree and Legacy', East Melbourne Historical Society, which names the Auckland Town Hall as the work of both."
+   }
+  ],
+  "design_copyright": "Expired by New Zealand's term (life plus 50 years) and by the policy's test, life plus 70: E. J. Clark's ended with 2020. The outside was restored in 2007. We found no later designer of any part that the model shows. The modern canopies over the doors to the square are left out.",
+  "panorama_table": "Wikimedia Commons, Freedom of panorama table, New Zealand, Buildings: yes (read 31 December 2026). Not needed, because the design is out of copyright.",
+  "heritage_law": "On the New Zealand Heritage List as No. 549, Category 1. A listing covers work on the building, not models of it.",
+  "trademarks": "Not searched yet. The New Zealand register asks for a captcha, and we don't get round those. The project's owner makes the search by hand (row T17 of issue #361).",
+  "other": "The photograph of 1924 is in the public domain. Winkelmann died on 5 July 1931 (Wikipedia), so his copyright ended by 2002 even at life plus 70 years. The museum states no known copyright restrictions, as Wikimedia Commons quotes it. A concert hall and council chamber in use. Signs, banners and flags are left out.",
+  "owner_terms": "Owned by Auckland Council, says Wikipedia. We found no terms about pictures or models of the outside.",
+  "archived": "Copies of the photographs' licence details, read on 31 December 2026, are kept by the docs agent outside the repository."
+ },
+ "decision": {
+  "outcome": "use with conditions",
+  "design": "expired",
+  "opt_in": true,
+  "remove_on_request": true,
+  "release_alone": "after letters",
+  "conditions": [
+   "A letter goes to the building's owner before the model is released on its own, for example on Zenodo.",
+   "The building's name and shape are not used in the project's branding, product names, logos or thumbnails, and nothing suggests that its owner endorses the project."
+  ],
+  "filled_by": "docs agent, 31 December 2026",
+  "approved_by": "The project's owner, in general: 'I would like us to do a range of models for key buildings' (hub #65, 22:16 UTC 30 December 2026). After seeing the batch of ten models that this one is in: 'All look good.' (hub #65, 11:57 UTC 31 December 2026).",
+  "second_check": "Passed. styles agent, 31 December 2026 (12:20 UTC). Rights and sources checked against the landmark policy (section 6.3) at #472 head 52d22c19; the licence, author and sha1 of its 8 Wikimedia Commons inputs confirmed on Commons the same day (all CC BY 2.0 to 4.0, CC0 or public domain; none share-alike). The 1924 photograph (Winkelmann, d. 1931) is public domain by Commons' record of the Auckland Museum's statement.",
+  "open_points": [
+   "The search of New Zealand's trade mark register, which the project's owner makes (row T17 of issue #361)."
+  ]
+ },
+ "checked": "2026-12-31"
+}
