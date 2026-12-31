@@ -458,6 +458,7 @@ def test_library_inputs_enter_the_fingerprint_only_when_instancing_is_on(
         "grass_models.py",
         "wetland_models.py",
         "fern_models.py",
+        "floor_models.py",
         "arid_models.py",
         "shrub_models.py",
     }

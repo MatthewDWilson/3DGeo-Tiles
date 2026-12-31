@@ -5,6 +5,29 @@ All notable changes to 3DGeo-Tiles are recorded here. The format loosely follows
 ## [Unreleased]
 - **OpenStreetMap areas keep `start_date` and `man_made`** (register row 47, found by docs; and V2b's tank, silo and water-tower looks, which match a building's own `man_made`). Landmark looks with `built_years` (0.288.6) fall back to a building's OSM `start_date` when the register gives no year, but `osm.way_tags` never fetched that tag, so the fallback never applied. New locks fetch it. A lock made before keeps its own keys, and is fetched again exactly as locked, through `overpass.OLDER_AREA_KEYS`. No product changes until a style uses `built_years` (the church split, #422).
 
+## [0.290.1] — 2026-12-31
+
+### Added
+- **The names of every plant in the tree library** (asked for by the owner on hub #65, 30 December 2026): the scientific name, English names, te reo Māori names for New Zealand's plants, the source of each, and links to Wikipedia and Wikidata. They are in the library's `catalogue.json`, in the [vegetation catalogue](docs/catalogue/vegetation.md) and, from the next 3DGeo-Flora release, in each model's `LICENCE.txt`. A check stops a plant from being added without a scientific name. No product changes.
+
+## [0.290.0] — 2026-12-31
+
+### Added
+- **Nine plants of the forest floor** (tree library 1.48.0; asked for and approved by the owner on hub #65, 30 December 2026): woodland sedge, bilberry, cottongrass, sword fern, bramble, prayer plant, vegetable fern, understorey palm and wild coffee, of 88 to 120 triangles each. The low-plant lists of the forest biomes 1, 2, 4, 5, 6 and 12 and the tundra (11) name them.
+### Changed
+- **Sizes of four desert plants and the crown fern**, after a check against open sources: hedgehog cactus, tree euphorbia, ruschia, desert bunchgrass; crown fern fronds 17 cm wide.
+- **The yucca keeps its leaves at 150 m.** Yucca and sotol have more and narrower leaves.
+- **Sources of the 13 desert plants and bracken** are CC BY 4.0, CC0 or public domain works, each with its licence on record.
+### Known limits
+- The ground cover stage doesn't place the nine new plants yet; that follows in a pull request of its own.
+
+## [0.289.4] — 2026-12-31
+
+### Added
+- **OpenStreetMap tags by worldwide use** (`docs/reference/osm-tag-usage.md`): every tag with 10,000 uses or more, what a build does with it, and a ranked list of what to add next. It is generated from `osm-coverage.json` and a dated copy of taginfo's counts.
+
+## [0.289.3] — 2026-12-31
+- **Plan:** V1-PLAN gains V5c, building models in the tiles: our own models placed opt-in, and users' own models with a licence and credit record (owner, hub #65, 23:47Z 30 December), and V5d, `--osm-match`: a switch that leaves out features placed by rule with no mapped object, with an inverse OpenStreetMap tag check first (owner, 00:42Z 31 December).
 ## [0.289.2] — 2026-12-31
 
 ### Fixed
