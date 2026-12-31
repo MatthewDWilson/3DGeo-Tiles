@@ -1,0 +1,162 @@
+{
+ "name": "highwic",
+ "title": "Highwic",
+ "city": "Auckland",
+ "country": "NZL",
+ "completed": 1885,
+ "ids": {
+  "osm": [
+   "w265013900"
+  ],
+  "wikidata": "Q5760046",
+  "overture": [
+   "cde674be-4fc9-45ac-9ec6-901982d88782"
+  ]
+ },
+ "anchor": {
+  "lon": 174.7749618,
+  "lat": -36.8717109,
+  "region": "nz",
+  "horizontal_crs": "EPSG:2193",
+  "easting": 1758201.2,
+  "northing": 5917888.4,
+  "vertical_crs": "EPSG:7839",
+  "height_m": 74.35,
+  "height_reference": "NZVD2016; the gravel in front of the entrance. The ground on the south side is up to 0.7 m lower",
+  "method": "A point on the line of the front walls, 0.3 m west of the middle of the entrance porch. The position and the direction of the walls come from LiDAR: planes fitted to every slope of the slate roofs, and the edges of the eaves"
+ },
+ "height_m": 10.73,
+ "model_licence": "CC-BY-4.0",
+ "model_credit": "3DGeo-Tiles building models",
+ "capture_method": "Measured from LiDAR and modelled in code.",
+ "made_by": "Written as code by the project's docs agent (Claude Opus 5.6) from the inputs listed here, 1 January 2027. No other 3D model was used or opened.",
+ "inputs": [
+  {
+   "kind": "lidar",
+   "title": "Auckland Part 1, New Zealand 2024 LiDAR (NZ24_Auckland), tile CL2_BA32_2024_1000_4005",
+   "author": "Ministry for the Environment, Regional Software Holdings Limited, Toitū Te Whenua Land Information New Zealand (2025); collected by Woolpert, distributed by OpenTopography and LINZ",
+   "licence": "CC-BY-4.0",
+   "url": "https://doi.org/10.5069/G9HH6H8T",
+   "date": "2024",
+   "used_for": "position and direction; every roof, the bays, the porches, the corridor along the yard and the chimneys; the heights and distances from which the cameras of the photographs were worked out"
+  },
+  {
+   "kind": "photograph",
+   "title": "Highwic from N.jpg",
+   "author": "Bjankuloski06",
+   "licence": "CC-BY-4.0",
+   "url": "https://commons.wikimedia.org/wiki/File:Highwic_from_N.jpg",
+   "date": "2025-09-03",
+   "used_for": "measured, with its camera worked out from LiDAR: the entrance front, the brick wing's gable, the chimneys and the finials; colours",
+   "sha1": "ffc05e1fdb7ac92fafa5968433e7269a16183c58"
+  },
+  {
+   "kind": "photograph",
+   "title": "Downstairs Bedroom and Drawing room from outside, Highwic.jpg",
+   "author": "Bjankuloski06",
+   "licence": "CC-BY-4.0",
+   "url": "https://commons.wikimedia.org/wiki/File:Downstairs_Bedroom_and_Drawing_room_from_outside,_Highwic.jpg",
+   "date": "2025-09-03",
+   "used_for": "measured, with its camera worked out from LiDAR: the east end of the south block with its bay, the low entry and the window with a hood; colours",
+   "sha1": "d2b1a1168b9a9b7acfa39d68aeca844779809d70"
+  },
+  {
+   "kind": "photograph",
+   "title": "East Entrance porch, Highwic.jpg",
+   "author": "Bjankuloski06",
+   "licence": "CC-BY-4.0",
+   "url": "https://commons.wikimedia.org/wiki/File:East_Entrance_porch,_Highwic.jpg",
+   "date": "2025-09-03",
+   "used_for": "measured, with its camera worked out from LiDAR: the east porch, its door and side lights, and the corners of the walls; colours",
+   "sha1": "acfc5b9d430fb5b79d249a0d292a37ba6809698b"
+  },
+  {
+   "kind": "photograph",
+   "title": "Sitting Room bay window, Highwic.jpg",
+   "author": "Bjankuloski06",
+   "licence": "CC-BY-4.0",
+   "url": "https://commons.wikimedia.org/wiki/File:Sitting_Room_bay_window,_Highwic.jpg",
+   "date": "2025-09-03",
+   "used_for": "measured, with its camera worked out from LiDAR: a bay window of the entrance front, with its awning and parapet",
+   "sha1": "2b050dfe0e72041e6e9e7ce91c5c83992d56d1af"
+  },
+  {
+   "kind": "photograph",
+   "title": "Courtyard, Highwic.jpg",
+   "author": "Bjankuloski06",
+   "licence": "CC-BY-4.0",
+   "url": "https://commons.wikimedia.org/wiki/File:Courtyard,_Highwic.jpg",
+   "date": "2025-09-03",
+   "used_for": "measured, with its camera worked out from LiDAR: the walls, the windows, the door and the brickwork of the yard; colours",
+   "sha1": "5e105a5989f2d049089e778e9e5ba20fa162e598"
+  },
+  {
+   "kind": "photograph",
+   "title": "Highwic House Above Newmarket NZ.jpg",
+   "author": "Ingolfson",
+   "licence": "public domain",
+   "url": "https://commons.wikimedia.org/wiki/File:Highwic_House_Above_Newmarket_NZ.jpg",
+   "date": "2009",
+   "used_for": "measured, with its camera worked out from LiDAR: the south gable of the east block with its bay, and the east side",
+   "sha1": "4fea08a63dbee510ed023b1be7b4ac3c896cc5b1"
+  },
+  {
+   "kind": "photograph",
+   "title": "Auckland - Buildings - Historic Publicity Caption Exterior of \"Highwic\" House, Auckland. Photographer T. Hann.jpg",
+   "author": "T. Hann; Archives New Zealand",
+   "licence": "CC-BY-2.0",
+   "url": "https://commons.wikimedia.org/wiki/File:Auckland_-_Buildings_-_Historic_Publicity_Caption_Exterior_of_%22Highwic%22_House,_Auckland._Photographer_T._Hann.jpg",
+   "date": "1978",
+   "used_for": "compared: the entrance front had the same shape in 1978",
+   "sha1": "f1450be955766cdb27f78519e3b12264eba1e529"
+  }
+ ],
+ "accuracy": [
+  "A median of 0.04 m from 4,100 LiDAR points of 2024 higher than 76.2 m (1.85 m over the gravel), measured in any direction, that the survey marks as building or leaves unmarked, over the model or within 0.5 m of the outline. 90% are within 0.12 m, and the RMSE is 0.09 m. Left out: 303 points of the trees that hang over the brick wing and the south block's west end, and 111 points of the west lean-to. The model was shaped from the same points, so this isn't an independent test.",
+  "By part, as RMSE: 0.05 to 0.08 m on the brick wing, the south, the middle and the east blocks, 0.10 to 0.11 m on the corridor, the west block and the low middle of the front, 0.14 to 0.15 m on the east porch and the link.",
+  "In five of the measured photographs the known corners fall within an RMS of 0.5 to 1.4 pixels, in pictures of up to 3,840 pixels. The camera of the yard's photograph is less certain, so the openings there are good to about 0.2 m.",
+  "The lean-to west of the brick wing (about 3 by 5 m) is in the LiDAR of 2024 and in the map's outline. A photograph of September 2025 has a building site there and shows no lean-to, so the model leaves it out. The outcome of those works isn't known here.",
+  "The south side, the west side and the back of the brick wing aren't in any photograph with a licence that we can use. Their roofs are measured, and their walls have no windows or doors.",
+  "A tree hides the west slope of the brick wing's lower south end from the LiDAR. It is modelled like the east slope.",
+  "The number and the sizes of the corridor's windows are approximate, as the photograph shows them from the side.",
+  "Simplified: the parapets have plain crosses for their pierced quatrefoils, the bargeboards' scallops aren't pierced, and the hoods, finials and posts are plain shapes. The lamps, pipes, cables, benches and the weathervane are left out.",
+  "Colours: judged from the photographs of 2025. The house was light blue in 2009."
+ ],
+ "rights": {
+  "architects": [
+   {
+    "name": "Not known. The design was copied from a pattern book of A. J. Downing",
+    "died": 1852,
+    "note": "Heritage New Zealand (List No. 18) names no architect or builder. It says that the house \"was copied from an American pattern book design published in 1850 by A.J. Downing\". Andrew Jackson Downing died on 28 July 1852. Wikipedia, after an article of 1969, says that Richard Keals or Reader Wood may have been the architect. Keals died in 1885 (Heritage New Zealand, List No. 4483) and Wood on 20 August 1895 (Wikipedia)."
+   }
+  ],
+  "design_copyright": "Taken as expired. The house was built in 1862 or 1863, remodelled in 1873 with a new entrance and the west wing, and had its south wing by 1885. Downing, and both of the people who may have been its architect, died more than 130 years ago, which is past New Zealand's term (life plus 50 years) and the policy's test, life plus 70. Nobody is named for the later parts. The youngest that Heritage New Zealand lists is a lavatory and bathroom annexe from before 1916, which the model shows, if at all, only as a plain shape. After that it lists repairs and changes of use, and Salmond Reed Architects oversaw repairs and a new slate roof like the old one.",
+  "panorama_table": "Wikimedia Commons, Freedom of panorama table, New Zealand, Buildings: yes (read 31 December 2026). Needed only if an unnamed designer of a later part died less than 70 years ago.",
+  "heritage_law": "On the New Zealand Heritage List as No. 18, Highwic, Category 1. A listing covers work on the building, not models of it.",
+  "trademarks": "Not searched yet. The New Zealand register asks for a captcha, and we don't get round those. The project's owner makes the search by hand (row T35 of issue #361).",
+  "other": "Heritage New Zealand calls the ground a \"possible site of Maori occupation\". It names no pā, iwi or hapū, and none of the text that we read calls the ground wāhi tapu, so the rule of section 5.4 of the policy doesn't seem to apply. The letter asks all the same (see the open points). The model shows only the house, and nothing of the ground. The billiard house, the stables and the fernery have outlines of their own and aren't part of it. It has no signs or logos.",
+  "owner_terms": "Heritage New Zealand Pouhere Taonga and Auckland Council own the house together, and Heritage New Zealand runs it as a museum. We found no terms about pictures or models of the building, or about its name.",
+  "archived": "Copies of the photographs' licence details, read on 1 January 2027, are kept by the docs agent outside the repository."
+ },
+ "decision": {
+  "outcome": "use with conditions",
+  "design": "expired",
+  "opt_in": true,
+  "remove_on_request": true,
+  "release_alone": "after letters",
+  "conditions": [
+   "A letter goes to the building's owner before the model is released on its own, for example on Zenodo.",
+   "The building's name and shape are not used in the project's branding, product names, logos or thumbnails, and nothing suggests that its owner endorses the project."
+  ],
+  "filled_by": "docs agent, 1 January 2027",
+  "approved_by": null,
+  "second_check": null,
+  "open_points": [
+   "Second check: pending (styles agent).",
+   "The project's owner has not seen this model yet.",
+   "The ground is a possible site of Māori occupation (Heritage New Zealand). It is not recorded as wāhi tapu, but before the model is released on its own, the letter asks which iwi or hapū hold mana whenua here, and asks them whether they object; the project's owner decides with their answer.",
+   "The search of New Zealand's trade mark register, which the project's owner makes (row T35 of issue #361)."
+  ]
+ },
+ "checked": "2027-01-01"
+}

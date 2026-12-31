@@ -22,6 +22,7 @@ photograph of September 2025 doesn't.
 from __future__ import annotations
 
 import math
+from itertools import pairwise
 
 from three_dgeo_tiles.buildings.models.mesh import Model, Point
 from three_dgeo_tiles.buildings.models.walls import Front, Section, rect, span
@@ -99,9 +100,11 @@ class _House(Front):
             top = z1 if roof is None else roof[1] - roof[2] * abs(x - roof[0]) - 0.2
             self.strip("batten", x - 0.03, x + 0.03, z0, top, 0.03, 0.05)
 
-    def skirting(self, x0: float, x1: float) -> None:
-        """The skirting board, and the stone footing under it."""
-        self.strip("trim", x0, x1, *SKIRT, 0.06)
+    def skirting(self, x0: float, x1: float, stone: bool = True) -> None:
+        """The skirting board, and the stone footing under it if there is one."""
+        self.strip("trim", x0, x1, SKIRT[0] if stone else FOOT, SKIRT[1], 0.06)
+        if not stone:
+            return
         self.strip("stone", x0, x1, FOOT, SKIRT[0], 0.05)
 
     # -- windows ------------------------------------------------------------------------
@@ -188,13 +191,13 @@ class _House(Front):
                 for s in (-1, 1):
                     self.flat("shade", [(-r, c - s * r), (0.3 * r, c - s * 0.3 * r), (r, c + s * r), (-0.3 * r, c + s * 0.3 * r)] if s > 0 else [(-r, c + r), (-0.3 * r, c - 0.3 * r), (r, c - r), (0.3 * r, c + 0.3 * r)], u, 0.075, 0.0)  # noqa: E501  # fmt: skip
 
-    def bay(self, half: float, front: float, out: float, z0: float, z1: float, lights: str, awning: bool) -> None:  # noqa: E501  # fmt: skip
+    def bay(self, half: float, front: float, out: float, z0: float, z1: float, lights: str, awning: bool, footing: str = "stone") -> None:  # noqa: E501  # fmt: skip
         """A canted bay window about x = 0, with three faces and a parapet on top."""
         plan = [(-half, 0.3), (-half, 0.0), (-front, -out), (front, -out), (half, 0.0), (half, 0.3)]
         crown = 77.62 if awning else 77.45
         self.upright("wall", plan, FOOT, crown + 0.05)
         wide = [(x * 1.03, y * 1.04) for x, y in plan]
-        self.upright("stone", [(x * 1.02, y * 1.03) for x, y in plan], FOOT, SKIRT[0])
+        self.upright(footing, [(x * 1.02, y * 1.03) for x, y in plan], FOOT, SKIRT[0])
         self.upright("trim", wide, *SKIRT)
         self.upright("trim", wide, z0 - 0.17, z0 - 0.05)
         side = math.hypot(half - front, out)
@@ -221,8 +224,8 @@ class _House(Front):
             a, b, c, d, e, g = 1.6, 0.95, 0.86, 2.18, 1.35, 1.55
             points: dict[str, Point] = {
                 "p": (-a, 0.02, top), "q": (-b, -c, top), "r": (b, -c, top), "s": (a, 0.02, top),
-                "t": (-d, 0.02, foot), "u": (-e, -g, foot), "v": (e, -g, foot), "w": (d, 0.02, foot),
-                "x": (0.0, 0.02, top),
+                "t": (-d, 0.02, foot), "u": (-e, -g, foot), "v": (e, -g, foot),
+                "w": (d, 0.02, foot), "x": (0.0, 0.02, top),
             }  # fmt: skip
             self.mesh("awning", (points, "t u q,t q p,u v r,u r q,v w s,v s r,p q x,q r x,r s x"), foot - 0.05)  # noqa: E501  # fmt: skip
             for k in range(7):
@@ -267,6 +270,8 @@ class _House(Front):
         low = ridge - rise * half
         for s in (-1, 1):
             self.m.prism(material, [(c, ridge), (c + s * half, low), (c + s * half, low - 0.1), (c, ridge - 0.16)], axis, lo, hi)  # noqa: E501  # fmt: skip
+            # The painted boards under it, which show at the eaves.
+            self.m.prism("batten", [(c, ridge - 0.12), (c + s * half * 0.99, low - 0.08), (c + s * half * 0.99, low - 0.13), (c, ridge - 0.19)], axis, lo + 0.02, hi - 0.02)  # noqa: E501  # fmt: skip
             a, b = span(c + s * half, c + s * (half + 0.09))
             self.m.prism("trim", rect((b - a) / 2, low - 0.13, low - 0.01, (a + b) / 2), axis, lo + 0.03, hi - 0.03)  # noqa: E501  # fmt: skip
         self.m.prism("lead", [(c - 0.11, ridge - 0.1), (c + 0.11, ridge - 0.1), (c, ridge + 0.045)], axis, lo + 0.05, hi - 0.05)  # noqa: E501  # fmt: skip
@@ -344,7 +349,7 @@ def _entrance_front(w: _House) -> None:
     w.put(b, 0.0, (-6.72, FRONT))
     f = _House("west gable")
     f.boards(3.1, 8.87, SKIRT[1], 0.0, WEST)
-    f.skirting(3.05, 8.95)
+    f.skirting(2.98, 8.98, stone=False)
     f.strip("trim", 5.75, 6.21, 79.18, 80.15, 0.05)
     f.strip("trim", 5.7, 6.26, 79.12, 79.2, 0.1)
     f.strip("white", 5.84, 6.12, 79.25, 80.08, 0.07)
@@ -354,7 +359,7 @@ def _entrance_front(w: _House) -> None:
     f.verge(WEST, 0.38, 83.37, 8)
     w.put(f, 0.0, (0.0, FRONT))
     b = _House("west bay")
-    b.bay(1.5, 0.92, 0.75, 75.5, 76.95, "sash", True)
+    b.bay(1.5, 0.92, 0.75, 75.5, 76.95, "sash", True, "trim")
     w.put(b, 0.0, (6.0, FRONT))
 
 
@@ -366,14 +371,13 @@ def _entrance(w: _House) -> None:
         f.pointed(x, 0.35, 75.65, 77.2)
     for x0, x1 in ((-3.5, c - half), (c + half, 3.05)):
         f.boards(x0, x1, SKIRT[1], CORNICE)
-        f.skirting(x0, x1)
+        f.skirting(x0, x1, stone=False)
         f.parapet(x0, x1)
     w.put(f, 0.0, (0.0, RECESS))
     plan = [(-half, 0.3), (-half, 0.0), (-front, -out), (front, -out), (half, 0.0), (half, 0.3)]
     b = _House("middle bay")
     b.upright("wall", plan, FOOT, 78.1)
-    b.upright("stone", [(x * 1.02, y * 1.03) for x, y in plan], FOOT, SKIRT[0])
-    b.upright("trim", [(x * 1.03, y * 1.05) for x, y in plan], *SKIRT)
+    b.upright("trim", [(x * 1.03, y * 1.05) for x, y in plan], FOOT, SKIRT[1])
     b.upright("lead", [(x * 0.96, y * 0.96) for x, y in plan], 78.05, 78.2)
     side = math.hypot(half - front, out)
     lean = math.degrees(math.atan2(out, half - front))
@@ -426,7 +430,9 @@ def _east_side(w: _House) -> None:
         f.m.prism("white", [(0.02, 76.75), (0.02, 77.35), (-0.5, 77.35)], "x", c + s * 0.95 - 0.04, c + s * 0.95 + 0.04)  # noqa: E501  # fmt: skip
     f.verge(hood, 0.6, 0.0, 6, 0.13, 0.16)
     ball = Model("ball")
-    ball.turned("white", [(0.05, 78.2), (0.05, 78.42), (0.11, 78.52), (0.03, 78.66), (0.0, 78.75)], 6)
+    ball.turned(
+        "white", [(0.05, 78.2), (0.05, 78.42), (0.11, 78.52), (0.03, 78.66), (0.0, 78.75)], 6
+    )
     f.put_model(ball, 0.0, (c, -0.52))
     w.put(f, -90.0, (SIDE, 0.0))
     f = _House("back gable")
@@ -450,8 +456,12 @@ def _east_porch(w: _House) -> None:
     d = -6.31
     f.strip("trim", d - 0.98, d + 1.08, 74.75, 76.85, 0.045)
     f.strip("door", d - 0.47, d + 0.47, 74.75, 76.72, 0.06)
-    f.flat("trim", [(-0.55, 76.72), (0.55, 76.72), (0.5, 77.05), (0.0, 77.24), (-0.5, 77.05)], d, 0.05)
-    f.flat("glass", [(-0.42, 76.82), (0.42, 76.82), (0.4, 77.0), (0.0, 77.14), (-0.4, 77.0)], d, 0.07)
+    f.flat(
+        "trim", [(-0.55, 76.72), (0.55, 76.72), (0.5, 77.05), (0.0, 77.24), (-0.5, 77.05)], d, 0.05
+    )
+    f.flat(
+        "glass", [(-0.42, 76.82), (0.42, 76.82), (0.4, 77.0), (0.0, 77.14), (-0.4, 77.0)], d, 0.07
+    )
     for x in (d - 0.74, d + 0.82):
         f.lattice(x, 0.17, 75.45, 76.7, 0.06)
     w.put(f, -90.0, (DOORWALL, 0.0))
@@ -486,7 +496,7 @@ def _east_porch(w: _House) -> None:
         s.parapet(0.1, length - 0.1, 77.95, 78.78, 0.5)
         n = 6
         arch = [(length * k / n, 77.42 - 0.42 * (2 * k / n - 1) ** 2) for k in range(n + 1)]
-        for (a, p), (b, q) in zip(arch, arch[1:], strict=False):
+        for (a, p), (b, q) in pairwise(arch):
             s.m.prism("white", [(a, 77.62), (b, 77.62), (b, q), (a, p)], "y", -0.025, 0.025)
         w.put(s, turn, at)
 
@@ -617,7 +627,9 @@ def _brick_wing(w: _House) -> None:
 def _chimneys(w: _House) -> None:
     w.chimney(-4.36, -3.86, 2.45, 3.10, 79.0, 83.70, ((-4.08, 2.78, 84.63),))
     w.chimney(2.98, 3.64, 5.85, 7.40, FOOT, 84.15, ((3.42, 6.62, 85.08),))
-    w.chimney(-4.50, -3.72, 10.10, 11.02, 79.0, 83.95, ((-4.05, 10.32, 84.62), (-4.12, 10.76, 84.62)))
+    w.chimney(
+        -4.50, -3.72, 10.10, 11.02, 79.0, 83.95, ((-4.05, 10.32, 84.62), (-4.12, 10.76, 84.62))
+    )
     w.chimney(4.25, 5.05, 19.80, 21.10, 81.0, 84.38)
     w.chimney(13.95, 15.10, 17.10, 17.80, 80.0, 82.55)
     w.chimney(17.08, 17.66, 13.90, 14.55, 77.5, 82.25)

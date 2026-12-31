@@ -40,6 +40,7 @@ Models of well-known buildings that the project has made itself. [ADR 0156](../d
 | Riccarton House | Christchurch | 0.08 m in any direction; 0.11 m on the chimneys | 0.63 m; 1.74 m on the chimneys, which it loses | 9,336 | Taken as out of copyright; opt-in and removed on request |
 | Old Government House | Auckland | 0.16 m in any direction; 0.07 m on the cornice and parapets | 0.56 m; 0.49 m on the cornice and parapets, and no porch | 12,292 | Taken as out of copyright, but the small porch may not be: opt-in, removed on request |
 | Pah Homestead | Auckland | 0.19 m in any direction; 0.07 m on the slate roofs | 0.72 m, without the verandah and the porch; 0.61 m on the roofs of the main house | 14,958 | Taken as out of copyright, except a store of 2010; opt-in and removed on request |
+| Highwic | Auckland | 0.09 m in any direction; 0.07 m on the slate roofs | 0.36 m; 0.16 m on the slate roofs, and 1.78 m on the chimneys, which it loses | 11,612 | Taken as out of copyright; opt-in and removed on request |
 | ChristChurch Cathedral, before the 2011 earthquakes (the default) | Christchurch | 0.18 m on the roofs that still stand | 0.21 m on the same roofs; no tower or west front, which are gone | 14,698 | Out of copyright; opt-in and removed on request |
 | ChristChurch Cathedral, as surveyed in December 2024 | Christchurch | 0.15 m (median, not RMSE) from a 1 m grid | 0.31 m (median) | 7,954 | As above |
 
@@ -869,3 +870,32 @@ Distance from the LiDAR points of 2024, in any direction, in metres:
 - **Not seen:** the backs of the kitchen and of the stores. Their roofs are measured, but their walls are plain.
 - **Three outlines:** the map has the verandah and the porch as separate roofs. A build must leave out all three outlines for this model.
 - **Rights:** Mahoney died in 1895. A store of 2010 at the north end has no named designer, and the model has it only as a plain shape.
+
+## Highwic, Auckland
+
+![Left: plain grey blocks with a tall false block at the right. Right: the model, a cream wooden house with steep slate gables, white scalloped boards, pink awnings over its bay windows, a small porch in the middle and a brick wing at the right](../evidence/building-models/highwic-current-code.jpg)
+
+*Left: what the code makes today from the same LiDAR. The tall block at the right is a tree. Right: the model, from the entrance side. Drawn with a simple script, not in the viewer. LiDAR: Ministry for the Environment, Regional Software Holdings Limited and Toitū Te Whenua Land Information New Zealand, CC BY 4.0.*
+
+Alfred Buckland had this wooden Gothic house built in Epsom from 1862, after a design in a pattern book of A. J. Downing. It grew in 1873 and by 1885, and is a museum now.
+
+Distance from the LiDAR points of 2024, in any direction, in metres:
+
+| Part | Points | The model, RMSE | Today's code, RMSE |
+|---|---|---|---|
+| All, above 76.2 m | 4,100 | 0.09 | 0.36 |
+| East block | 959 | 0.08 | 0.43 |
+| East porch and its block | 169 | 0.14 | 0.32 |
+| West block | 427 | 0.11 | 0.31 |
+| Low middle of the front | 235 | 0.11 | 0.61 |
+| Middle block | 321 | 0.07 | 0.14 |
+| Link to the south block | 202 | 0.15 | 0.43 |
+| South block | 892 | 0.07 | 0.23 |
+| Corridor along the yard | 250 | 0.10 | 0.68 |
+| Brick wing | 459 | 0.05 | 0.26 |
+
+- **What it adds:** the overhanging gables with their boards and finials, the bays with awnings and pierced parapets, both porches, the windows, and the chimneys.
+- **Sizes:** the roofs from LiDAR, and the walls from photographs of 2009 and 2025, whose cameras were worked out from LiDAR.
+- **Left out:** a lean-to west of the brick wing. The LiDAR of 2024 and the map have it, but a photograph of September 2025 shows a building site there instead.
+- **Not seen:** the south side, the west side and the back of the brick wing. Their roofs are measured, but their walls are plain. A tree hides the west slope of the wing's lower south end, so that slope copies the east one.
+- **Rights:** Downing died in 1852. No architect or builder is named for the house or its later parts.
