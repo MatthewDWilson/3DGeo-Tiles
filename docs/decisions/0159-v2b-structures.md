@@ -1,6 +1,6 @@
 # ADR 0159: structures and the other missing OpenStreetMap items (V2b)
 
-- **Status:** proposed, 31 December 2026. It adds a value to `feature_type`, which is part of the output contract (plan §5.6), so it waits for the owner's approval.
+- **Status:** accepted, 31 December 2026: the owner approved the `structure` type and this ADR's contract change (hub #65, 11:37Z, 31 December)
 - **Date:** 31 December 2026
 - **Workstream:** Phase 2 (`3dgeo-tiles`, coordinator), with flora, procgen, review, m12 and styles for their items, and docs for the evidence
 - **Related:** `docs/V1-PLAN.md` item V2b; ADR 0150 (evidence fields); ADR 0154 (building parts); ADR 0155 (the `detailed` preset); ADR 0112 (street furniture); ADR 0120 (the 25% budget for opt-in detail); V5d (`--osm-match`); `docs/reference/osm-tag-usage.md`
