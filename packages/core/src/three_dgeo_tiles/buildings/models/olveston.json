@@ -1,0 +1,135 @@
+{
+ "name": "olveston",
+ "title": "Olveston, Dunedin",
+ "city": "Dunedin",
+ "country": "NZL",
+ "completed": 1907,
+ "ids": {
+  "osm": [
+   "w381857823"
+  ],
+  "wikidata": "Q7088887",
+  "overture": [
+   "8396c8b8-ec39-4268-bf99-5549f398723c"
+  ]
+ },
+ "anchor": {
+  "lon": 170.5025164,
+  "lat": -45.8661299,
+  "region": "nz",
+  "horizontal_crs": "EPSG:2193",
+  "easting": 1406150.0,
+  "northing": 4917793.0,
+  "vertical_crs": "EPSG:7839",
+  "height_m": 71.25,
+  "height_reference": "NZVD2016; the drive before the front door. The ground falls to about 69 m on the west side",
+  "method": "A point inside the house, 9 m back from the wall of the entrance front. The direction is that of the longest side of the house's outline, and the ridges in LiDAR agree with it within 1 degree"
+ },
+ "height_m": 16.09,
+ "model_licence": "CC-BY-4.0",
+ "model_credit": "3DGeo-Tiles building models",
+ "capture_method": "Measured from LiDAR and modelled in code.",
+ "made_by": "Written as code by the project's docs agent (Claude Opus 5.6) from the inputs listed here, 1 January 2027. No other 3D model was used or opened.",
+ "inputs": [
+  {
+   "kind": "lidar",
+   "title": "Otago Coastal Catchments, New Zealand 2021 LiDAR (NZ21_OtagoCC), tile CL2_CE17_2021_1000_2922",
+   "author": "Otago Regional Council, Toitū Te Whenua Land Information New Zealand; distributed by OpenTopography and LINZ",
+   "licence": "CC-BY-4.0",
+   "url": "https://doi.org/10.5069/G9Q52MT4",
+   "date": "2021",
+   "used_for": "position; every wall line and roof, the gables, tower, chimneys, bays, dormers and loggia; the corners from which the walls in the photographs were straightened"
+  },
+  {
+   "kind": "photograph",
+   "title": "Part of buildings plans for Olveston.jpg",
+   "author": "Dunedin City Council Archives",
+   "licence": "CC-BY-2.0",
+   "url": "https://commons.wikimedia.org/wiki/File:Part_of_buildings_plans_for_Olveston.jpg",
+   "date": "1905",
+   "used_for": "a photograph of the building plans of 1905, at 1/8 inch to the foot: the windows of the bays and the tower on the entrance front, and those of the west side",
+   "sha1": "d0d3ccfb64bc27c260d5db33fca9a54ea0cacdd8"
+  },
+  {
+   "kind": "photograph",
+   "title": "Olveston House, Dunedin.jpg",
+   "author": "Karora",
+   "licence": "public domain",
+   "url": "https://commons.wikimedia.org/wiki/File:Olveston_House,_Dunedin.jpg",
+   "date": "2008-04-23",
+   "used_for": "measured, each wall straightened from corners known in LiDAR: the windows of the south side, the front block and the tower's south side; the porch and steps; colours",
+   "sha1": "1fccca2b443c70d8372d6e12fa448ec33686a0fa"
+  },
+  {
+   "kind": "photograph",
+   "title": "Olveston Historic Home, Dunedin - Olveston8895.jpg",
+   "author": "lumoplank",
+   "licence": "CC0-1.0",
+   "url": "https://commons.wikimedia.org/wiki/File:Olveston_Historic_Home,_Dunedin_-_Olveston8895.jpg",
+   "date": "before 2026-07-08",
+   "used_for": "measured, with its camera worked out from LiDAR: the windows and gables of the wing, the west gable and the north gable; colours",
+   "sha1": "be2e583a3e4c3a9287533d8abac94defd057d701"
+  },
+  {
+   "kind": "photograph",
+   "title": "Olveston Dunedin Sept 2007.jpg",
+   "author": "Benchill",
+   "licence": "public domain",
+   "url": "https://commons.wikimedia.org/wiki/File:Olveston_Dunedin_Sept_2007.jpg",
+   "date": "2007-09-30",
+   "used_for": "measured, with its camera worked out from LiDAR: the loggia, the upper windows of the west side; a check of the south side",
+   "sha1": "4824e368589717d0909e63d820b9c0be9c62a59a"
+  }
+ ],
+ "accuracy": [
+  "Measured parts: a median of 0.04 m from all 6,382 LiDAR points of 2021 that the survey marks as building or leaves unmarked, above 74 m (2.75 m over the drive) and within 0.5 m of the house's outline; 90% within 0.12 m, and an RMSE of 0.10 m. The model was shaped from the same points, so this isn't an independent test.",
+  "On the 331 points of the tower's top the RMSE is 0.12 m, and on the 222 points of the chimneys' tops 0.10 m.",
+  "Left out of these numbers: 414 points that the survey marks as leaves.",
+  "The architects' drawing fits the house as built to 0.2 to 0.4 m, which is the accuracy of the windows read from it.",
+  "Windows measured in photographs: roughly 0.1 to 0.3 m. Two photographs from different sides agree on the south side to about 0.3 m.",
+  "The lower windows of the north side, between the two gables and below them, are hidden by trees in every open photograph that we found. The model gives them the shape of the other windows.",
+  "The height counts the flagpole. The chimneys end about 13.7 m above the drive.",
+  "Colours: judged from the photographs of 2007, 2008 and 2026."
+ ],
+ "rights": {
+  "architects": [
+   {
+    "name": "Ernest George",
+    "died": 1922,
+    "note": "Sir Ernest George (1839 to 1922) designed the house in London (Heritage New Zealand, List No. 61)."
+   },
+   {
+    "name": "Alfred Bowman Yeates",
+    "died": 1944,
+    "note": "George's partner in the firm Ernest George & Yeates, whose plans of the house are dated October 1903 (Wikipedia, read for facts only). His years, 1867 to 1944, are from the British and Irish architects dictionary at architecture.arthistoryresearch.net."
+   }
+  ],
+  "design_copyright": "Expired by New Zealand's term (life plus 50 years) and by the policy's test, life plus 70, which ended with 2014. Mason & Wales of Dunedin supervised the building work; we didn't find who in that firm did so, or that they changed the design. We found no record of later changes to the outside of the house. The garage of 1915 and the glasshouse are separate buildings and aren't in the model.",
+  "panorama_table": "Wikimedia Commons, Freedom of panorama table, New Zealand, Buildings: yes (read 31 December 2026). Not needed, because the design is out of copyright.",
+  "heritage_law": "On the New Zealand Heritage List as No. 61, Category 1. A listing covers work on the building, not models of it.",
+  "trademarks": "Not searched yet. The New Zealand register asks for a captcha, and we don't get round those. The project's owner makes the search by hand (row T25 of issue #361).",
+  "other": "A house museum in its own garden. The model shows only what can be seen from the garden and the street, and the shapes of the roofs. It has no signs, logos or flags.",
+  "owner_terms": "The house was left to the City of Dunedin (Heritage New Zealand), which owns it. The house's own website refuses automated reading, so we haven't read whether it has terms about photographs. The letter to the owner asks.",
+  "archived": "Copies of the photographs' licence details, read on 1 January 2027, are kept by the docs agent outside the repository."
+ },
+ "decision": {
+  "outcome": "use with conditions",
+  "design": "expired",
+  "opt_in": true,
+  "remove_on_request": true,
+  "release_alone": "after letters",
+  "conditions": [
+   "A letter goes to the building's owner before the model is released on its own, for example on Zenodo.",
+   "The building's name and shape are not used in the project's branding, product names, logos or thumbnails, and nothing suggests that its owner endorses the project."
+  ],
+  "filled_by": "docs agent, 1 January 2027",
+  "approved_by": null,
+  "second_check": null,
+  "open_points": [
+   "Second check: pending (styles agent).",
+   "The project's owner has not seen this model yet.",
+   "The search of New Zealand's trade mark register, which the project's owner makes (row T25 of issue #361)."
+  ]
+ },
+ "checked": "2027-01-01"
+}

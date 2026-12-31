@@ -30,6 +30,7 @@ DIGESTS = {
     "old_bank_arcade_wellington": "3cbc65825f48a391",
     "old_government_buildings": "2c7f3bf70f81729b",
     "old_st_pauls_wellington": "f9edbf99f5b2ada4",
+    "olveston": "906882966f6bc8ab",
     "otago_boys_high": "fc2833ce63a41cd6",
     "otago_clocktower": "e28429a273804df6",
     "parliament_house_wellington": "05ed0b9bc24c4205",
@@ -478,6 +479,26 @@ def test_auckland_chief_post_office_matches_its_measurements() -> None:
     y = -v[:, 0] * np.sin(turn) + v[:, 1] * np.cos(turn) + 21.0
     assert (x.min(), x.max()) == pytest.approx((-28.0, 28.0), abs=0.05)
     assert (y.min(), y.max()) == pytest.approx((-0.8, 43.2), abs=0.05)
+
+
+def test_olveston_matches_its_measurements() -> None:
+    """The heights of the chimneys and the tower, the ridge that LiDAR gives, and the
+    distance between the entrance front's wall and the back of the wing."""
+    m = models.build("olveston")
+    turn = np.radians(69.97)
+    c, s = np.cos(turn), np.sin(turn)
+    tops = {round(float(v.vertices[:, 2].max()) + 71.25, 2) for v in m.solids}
+    # the flagpole, the tower's chimney and its gables, and the west chimney
+    assert {87.34, 84.93, 84.22, 84.47} <= tops
+    tiles = np.concatenate([v.vertices for v in m.solids
+                            if v.material == "tile" and len(v.triangles) == 16])  # fmt: skip
+    ridge = tiles[np.isclose(tiles[:, 2] + 71.25, 82.43, atol=1e-3)]
+    across = ridge[:, 0] * c + ridge[:, 1] * s
+    assert (across.min(), across.max()) == pytest.approx((-4.14, 2.3), abs=0.01)
+    walls = np.concatenate([v.vertices for v in m.solids if v.material == "wall"])
+    along = -walls[:, 0] * s + walls[:, 1] * c
+    # the front of the bays, and the west wall of the wing with its thin gable wall
+    assert (along.min(), along.max()) == pytest.approx((-8.9 - 1.95, 23.35 + 0.04), abs=0.05)
 
 
 def _groups() -> dict[str, list[models.Record]]:

@@ -30,6 +30,7 @@ Models of well-known buildings that the project has made itself. [ADR 0156](../d
 | Otago Boys' High School, main building | Dunedin | 0.13 m; 0.12 m on the front tower, 0.19 m on the back tower | 0.51 m; 2.40 m and 1.82 m on the towers, which lose their turrets | 14,988 | The design is out of copyright, but one later roof may not be: waits for the owner's yes; opt-in and removed on request |
 | Customhouse | Auckland | 0.18 m; 0.14 m on the tower, 0.34 m on the steep roofs | 0.35 m; 0.82 m on the tower and 2.40 m on the steep roofs, most of which it loses | 14,996 | Out of copyright; opt-in and removed on request |
 | Chief Post Office | Auckland | 0.21 m; 0.11 m on the front, 0.12 m on the towers | 0.51 m; 1.07 m on the front and 0.46 m on the towers | 14,992 | The design is out of copyright, but the later roofs and canopies may not be: waits for the owner's yes; opt-in, removed on request |
+| Olveston | Dunedin | 0.10 m; 0.12 m on the tower | 0.41 m; 0.82 m on the tower, and 1.42 m on the chimneys | 13,608 | Out of copyright; opt-in and removed on request |
 | ChristChurch Cathedral, before the 2011 earthquakes (the default) | Christchurch | 0.18 m on the roofs that still stand | 0.21 m on the same roofs; no tower or west front, which are gone | 14,698 | Out of copyright; opt-in and removed on request |
 | ChristChurch Cathedral, as surveyed in December 2024 | Christchurch | 0.15 m (median, not RMSE) from a 1 m grid | 0.31 m (median) | 7,954 | As above |
 
@@ -603,3 +604,26 @@ Distance from the LiDAR points of 2024, in metres:
 - **Not seen:** no open photograph that we found shows the back. LiDAR shows window ledges there, and the model gives it the same windows as the sides.
 - **Left out:** the carving, the bars of the windows, half of the joints in the granite, signs, shop names and flags. The glass hall behind is another building.
 - **Rights:** John Campbell died in 1942 and Claude Paton in 1953, so the design is out of copyright. Later parts, such as the glass roof and the canopies, are plain shapes.
+
+## Olveston, Dunedin
+
+![Left, plain grey blocks with a few rough gables. Right, the model: a large brown house with white stone corners, red tiled roofs, curved gables, seven chimneys, a small tower, a round bay window and an open loggia with columns](../evidence/building-models/olveston-current-code.jpg)
+
+*From the south-west. Left: what today's code makes from the map outline and LiDAR. Right: the model. Drawn with a simple script, not in the viewer. Contains data sourced from the Otago Regional Council and Toitū Te Whenua Land Information New Zealand, CC BY 4.0.*
+
+Sir Ernest George designed this house in London, with his partner Alfred Yeates. It was built from 1904 to 1907 and is now a museum. The chimneys end about 13.7 m above the drive.
+
+Distance from the LiDAR points of 2021, in metres:
+
+| Part | Points | Model: median | 90% within | RMSE | Today: median | 90% within | RMSE |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| The whole house | 6,382 | 0.04 | 0.12 | **0.10** | 0.04 | 0.50 | **0.41** |
+| The tops of the chimneys | 222 | 0.02 | 0.12 | **0.10** | 0.10 | 2.76 | **1.42** |
+| The top of the tower | 331 | 0.05 | 0.19 | **0.12** | 0.44 | 1.44 | **0.82** |
+
+- **What it adds:** the tower, the curved gables, the bays, the loggia, the dormers, the battlements and the windows.
+- **Read from the building plans of 1905:** the windows of the entrance front's bays and tower, and those of the west side. The house was built within 0.2 to 0.4 m of these plans.
+- **Measured in photographs** of 2007, 2008 and 2026: the windows of the south side, the wing and the north gable, and the loggia.
+- **Not seen:** trees hide the lower windows of the north side. The model gives them the shape of the others.
+- **Left out:** the lead bars of the windows, the drain pipes, carving and the flag. The glasshouse and the garage are other buildings.
+- **Rights:** Ernest George died in 1922 and Alfred Yeates in 1944, so the design is out of copyright.
