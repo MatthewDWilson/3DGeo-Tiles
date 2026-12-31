@@ -1301,6 +1301,18 @@ FORM_MODULES: dict[str, tuple[str, ...]] = {
     "wetland_models": ("kuawa", "oioi", "purei", "raupo", "raupo_flowering", "wiwi"),
     # ferns for the forest floor (hub #65, 30 Dec 2026)
     "fern_models": ("bracken", "crown_fern"),
+    # more plants of the forest floor (hub #65, 30 Dec 2026, set 2)
+    "floor_models": (
+        "bilberry",
+        "bramble",
+        "cottongrass",
+        "prayer_plant",
+        "sword_fern",
+        "understorey_palm",
+        "vegetable_fern",
+        "wild_coffee",
+        "woodland_sedge",
+    ),
     # cacti, euphorbias, sotol and yucca (hub #65, 30 Dec 2026)
     "arid_models": (
         "barrel_cactus",

@@ -17,24 +17,22 @@ The shrubs and the bunchgrass of the set are in ``shrub_models`` and ``grass_mod
 **Built** as solid bodies whose ribs and spines are drawn on the skin (a modelled rib costs
 two sides), and as bent strips of drawn leaves, front and back, as the ferns' fronds.
 
-**From the sources** (read 31 December 2026, named in ``catalogue.json``; mostly English
-Wikipedia, since the floras' sites refuse automated reading):
+**From the sources**, all CC BY, CC0 or in the public domain (the owner's rule of 30 December
+2026), read 31 December 2026 and named in ``catalogue.json``:
 
-- barrel (*F. wislizeni*): 0.91-1.83 m tall, about 0.69 m across, 15-28 ribs, flowers yellow
-  to red-orange on top;
-- hedgehog (*E. engelmannii*): 20 stems or more, 3.8-8.9 cm by up to 64 cm, about 10 ribs,
-  spines that hide the stem, magenta flowers near the top;
-- organ pipe (*S. thurberi*): stems about 15 cm thick to 5 m, 12-19 ribs, up to 3.5 m wide;
-- *E. ingens*: 6-8 m, branches 3.5-7.5 cm thick with five ridges (drawn thicker, see below);
-- *E. resinifera*: to 0.61 m tall and 2 m wide;
-- sotol (*D. wheeleri*): leaves 35-100 cm in a sphere, stalk to 5 m and 3 cm thick;
-- *Y. elata*: 1.2-4.5 m, leaves 25-95 cm by 0.2-1.3 cm in dense spirals at the stem tips.
+- barrel (*F. wislizeni*): to 2 m or more, often 25 ribs;
+- hedgehog (*E. engelmannii*): large clumps, stems 10-30 cm by 5-6 cm, 11-14 ribs;
+- organ pipe (*S. thurberi*): 5-20 stems or more from the base, 3-7 m, 15-20 cm thick, 12-17
+  ribs;
+- *E. candelabrum*: 7.6 m, a short trunk, a dome of crowded branches 6.1-7.6 m across;
+  *E. cooperi*: branches 8-12 cm thick or more;
+- *E. resinifera*: 30-50 cm in cultivation, to 2 m in the wild;
+- sotol (*D. wheeleri*): leaves to 1 m, inflorescence 3-5 m;
+- *Y. elata*: 0.9-4.6 m, sometimes 7 m; leaves 51-76 cm by 3-10 mm; flowers May to July.
 
-**Judgements:** the size drawn within each range, the number of stems, branches and leaves,
-the tree euphorbia's crown width and trunk, and all colours.
-The tree euphorbia stands for five species, so its limbs are 16 cm thick and its branches
-12 cm. That is a judgement too (the M12 agent's review): a web search's summary gave 10-15 cm
-for the main branches of *E. abyssinica*, but the floras' pages could not be read to check.
+**Judgements** (no open source gave a figure): the size drawn within each range, the number of
+stems, branches and leaves, the tree euphorbia's trunk and the thickness of its limbs, the
+width of the cushion euphorbia and of the sotol's ball of leaves, and all colours.
 """
 
 from __future__ import annotations
@@ -51,6 +49,7 @@ from three_dgeo_tiles.vegetation.fern_models import _frond
 from three_dgeo_tiles.vegetation.grass_models import F, _cross, _horizontal, _rgb, _stroke, _unit
 from three_dgeo_tiles.vegetation.shrub_models import _finish, _funnel, _petal, _shade
 from three_dgeo_tiles.vegetation.wetland_models import Img
+from three_dgeo_tiles.vegetation.wetland_models import _finish as _fringed
 
 if TYPE_CHECKING:
     from three_dgeo_tiles.vegetation.instancing import Model
@@ -69,7 +68,7 @@ SEEDS: dict[str, int] = {
 #: Height as built, without the flower stalks (m).
 HEIGHT_M: dict[str, float] = {
     "barrel_cactus": 1.1,
-    "hedgehog_cactus": 0.4,
+    "hedgehog_cactus": 0.3,
     "organ_pipe_cactus": 4.2,
     "candelabra_euphorbia": 7.0,
     "cushion_euphorbia": 0.5,
@@ -78,9 +77,9 @@ HEIGHT_M: dict[str, float] = {
 }
 
 
-#: The candelabra euphorbia's crown radius (m): a judgement, from grown specimens in Arizona
-#: 11-15 ft across; no source gives it for wild trees.
-CROWN_M = 2.6
+#: The candelabra euphorbia's crown radius (m): *E. candelabrum* is given as 7.6 m tall
+#: with a crown 6.1-7.6 m across.
+CROWN_M = 3.0
 
 
 # -- solid bodies --------------------------------------------------------------------------
@@ -156,7 +155,7 @@ def hedgehog_cactus() -> Model:
     for k in range(n):
         q = math.sqrt((k + 0.3) / n)
         out = _horizontal(k * _GOLDEN)
-        length = 0.43 * (1.0 - 0.38 * q) * rng.uniform(0.88, 1.0)
+        length = 0.32 * (1.0 - 0.38 * q) * rng.uniform(0.88, 1.0)
         lean = math.radians(24.0) * q
         axis = UP * math.cos(lean) + out * math.sin(lean)
         r = rng.uniform(0.038, 0.044)
@@ -555,7 +554,11 @@ def _cushion_stems() -> bytes:
 def _blades(seed: int, size: tuple[int, int], blades: int, foot: float, width: float,
             colours: tuple[str, ...], edge: str) -> bytes:  # fmt: skip
     """Narrow stiff leaves side by side, fanning a little from the foot of the card to
-    points at uneven heights; ``edge``: the colour of the toothed or thready margin."""
+    points at uneven heights; ``edge``: the colour of the toothed or thready margin.
+
+    About half of the card is leaf, and the texels beside a leaf keep some alpha: with 37%
+    leaf and none, the whole head fell below the alpha cut-off at about 150 m, where a card
+    is a pixel or two wide, and only the yucca's stems were left."""
     w, h = size
     rng = np.random.default_rng([seed, 11])
     img = np.zeros((h, w, 4), dtype=np.uint8)
@@ -569,24 +572,24 @@ def _blades(seed: int, size: tuple[int, int], blades: int, foot: float, width: f
         line = ((x0, h - 1.0), (x1, h * 0.5), (x2, y2))
         _stroke(img, line, width * 1.35, 4.0, _rgb(edge), 0.6 * g, 1.0 * g)
         _stroke(img, line, width, 2.0, rgb, 0.62 * g, 1.08 * g)
-    return _cut(img)
+    return _fringed(img, 1.0, 1)
 
 
 @cache
 def _sotol_leaves() -> bytes:
     greens = ("#8fa085", "#9dac92", "#82957c")
-    return _blades(955, (256, 512), 9, 0.30, 17.0, greens, "#b9a878")
+    return _blades(955, (256, 512), 14, 0.34, 18.0, greens, "#b9a878")
 
 
 @cache
 def _yucca_leaves() -> bytes:
     greens = ("#8a9c70", "#99a97c", "#7b9068")
-    return neutral(_blades(956, (192, 512), 8, 0.35, 13.0, greens, "#d6d2b4"))
+    return neutral(_blades(956, (192, 512), 14, 0.45, 10.5, greens, "#d6d2b4"))
 
 
 @cache
 def _yucca_skirt() -> bytes:
-    return _blades(957, (192, 384), 8, 0.6, 14.0, ("#b09c78", "#9c8a6a", "#c2b08c"), "#8a795c")
+    return _blades(957, (192, 384), 10, 0.6, 14.0, ("#b09c78", "#9c8a6a", "#c2b08c"), "#8a795c")
 
 
 @cache

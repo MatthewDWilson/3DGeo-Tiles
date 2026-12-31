@@ -13158,13 +13158,339 @@
    ],
    "references": [
     "docs/decisions/0151-plants-from-land-cover.md",
-    "https://www.nzpcn.org.nz/flora/species/pteridium-esculentum/"
+    "https://www.gbif.org/species/224053887",
+    "https://archive.org/details/illustratedflora01britrich",
+    "https://www.nzflora.info/factsheet/taxon/Pteridium-esculentum.html"
    ],
    "added_in": "1.46.0",
    "status": "own",
    "seed": 941,
    "height_m": 1.1,
    "version": "1.0.1"
+  },
+  "bilberry": {
+   "genus": "Vaccinium",
+   "species": [
+    "Vaccinium myrtillus"
+   ],
+   "family": "Ericaceae",
+   "form": "grass_star",
+   "size": "shrub",
+   "regions": [
+    "Europe",
+    "Asia",
+    "North America"
+   ],
+   "season": [
+    "leaf_on"
+   ],
+   "source": "generator",
+   "recipe": "three_dgeo_tiles.vegetation.floor_models.floor_plant('bilberry')",
+   "licence": "CC-BY-4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+   "credit": "3DGeo-Flora contributors",
+   "textures": [
+    "leaf_bilberry.png"
+   ],
+   "references": [
+    "docs/decisions/0151-plants-from-land-cover.md",
+    "https://doi.org/10.3389/fphar.2022.909914",
+    "https://www.gbif.org/species/224054058"
+   ],
+   "added_in": "1.48.0",
+   "status": "own",
+   "seed": 950,
+   "height_m": 0.36,
+   "version": "1.0.0"
+  },
+  "bramble": {
+   "genus": "Rubus",
+   "species": [
+    "Rubus ursinus",
+    "Rubus armeniacus"
+   ],
+   "family": "Rosaceae",
+   "form": "grass_star",
+   "size": "shrub",
+   "regions": [
+    "Europe",
+    "Asia",
+    "North America"
+   ],
+   "season": [
+    "leaf_on"
+   ],
+   "source": "generator",
+   "recipe": "three_dgeo_tiles.vegetation.floor_models.floor_plant('bramble')",
+   "licence": "CC-BY-4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+   "credit": "3DGeo-Flora contributors",
+   "textures": [
+    "leaf_bramble.png"
+   ],
+   "references": [
+    "docs/decisions/0151-plants-from-land-cover.md",
+    "https://archive.org/details/manualoffloweri00jeps",
+    "https://www.gbif.org/species/224056392",
+    "https://www.gbif.org/species/224056400"
+   ],
+   "added_in": "1.48.0",
+   "status": "own",
+   "seed": 951,
+   "height_m": 0.8,
+   "version": "1.0.0"
+  },
+  "cottongrass": {
+   "genus": "Eriophorum",
+   "species": [
+    "Eriophorum vaginatum",
+    "Eriophorum angustifolium"
+   ],
+   "family": "Cyperaceae",
+   "form": "grass_star",
+   "size": "shrub",
+   "regions": [
+    "Europe",
+    "Asia",
+    "North America"
+   ],
+   "season": [
+    "leaf_on"
+   ],
+   "source": "generator",
+   "recipe": "three_dgeo_tiles.vegetation.floor_models.floor_plant('cottongrass')",
+   "licence": "CC-BY-4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+   "credit": "3DGeo-Flora contributors",
+   "textures": [
+    "heads_cottongrass.png",
+    "leaf_cottongrass.png"
+   ],
+   "references": [
+    "docs/decisions/0151-plants-from-land-cover.md",
+    "https://www.gbif.org/species/224053792",
+    "https://archive.org/details/illustratedflora01britrich"
+   ],
+   "added_in": "1.48.0",
+   "status": "own",
+   "seed": 952,
+   "height_m": 0.42,
+   "version": "1.0.0"
+  },
+  "prayer_plant": {
+   "genus": "Goeppertia",
+   "species": [
+    "Goeppertia reginae",
+    "Goeppertia albobracteata"
+   ],
+   "family": "Marantaceae",
+   "form": "grass_star",
+   "size": "shrub",
+   "regions": [
+    "South America",
+    "North America",
+    "Africa",
+    "Asia"
+   ],
+   "season": [
+    "leaf_on"
+   ],
+   "source": "generator",
+   "recipe": "three_dgeo_tiles.vegetation.floor_models.floor_plant('prayer_plant')",
+   "licence": "CC-BY-4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+   "credit": "3DGeo-Flora contributors",
+   "textures": [
+    "leaf_prayer_plant.png"
+   ],
+   "references": [
+    "docs/decisions/0151-plants-from-land-cover.md",
+    "https://www.gbif.org/species/316581163",
+    "https://www.gbif.org/species/316581164"
+   ],
+   "added_in": "1.48.0",
+   "status": "own",
+   "seed": 953,
+   "height_m": 0.85,
+   "version": "1.0.0"
+  },
+  "sword_fern": {
+   "genus": "Polystichum",
+   "species": [
+    "Polystichum munitum",
+    "Polystichum acrostichoides"
+   ],
+   "family": "Dryopteridaceae",
+   "form": "grass_star",
+   "size": "shrub",
+   "regions": [
+    "North America",
+    "Asia",
+    "Europe"
+   ],
+   "season": [
+    "leaf_on"
+   ],
+   "source": "generator",
+   "recipe": "three_dgeo_tiles.vegetation.floor_models.floor_plant('sword_fern')",
+   "licence": "CC-BY-4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+   "credit": "3DGeo-Flora contributors",
+   "textures": [
+    "leaf_sword_fern.png"
+   ],
+   "references": [
+    "docs/decisions/0151-plants-from-land-cover.md",
+    "https://archive.org/details/manualoffloweri00jeps",
+    "https://archive.org/details/floraofsoutheast00smal"
+   ],
+   "added_in": "1.48.0",
+   "status": "own",
+   "seed": 954,
+   "height_m": 0.65,
+   "version": "1.0.0"
+  },
+  "understorey_palm": {
+   "genus": "Geonoma",
+   "species": [
+    "Geonoma brongniartii"
+   ],
+   "family": "Arecaceae",
+   "form": "grass_star",
+   "size": "shrub",
+   "regions": [
+    "South America",
+    "North America",
+    "Asia"
+   ],
+   "season": [
+    "leaf_on"
+   ],
+   "source": "generator",
+   "recipe": "three_dgeo_tiles.vegetation.floor_models.floor_plant('understorey_palm')",
+   "licence": "CC-BY-4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+   "credit": "3DGeo-Flora contributors",
+   "textures": [
+    "leaf_understorey_palm.png"
+   ],
+   "references": [
+    "docs/decisions/0151-plants-from-land-cover.md",
+    "https://www.gbif.org/species/160342509"
+   ],
+   "added_in": "1.48.0",
+   "status": "own",
+   "seed": 955,
+   "height_m": 1.0,
+   "version": "1.0.0"
+  },
+  "vegetable_fern": {
+   "genus": "Diplazium",
+   "species": [
+    "Diplazium esculentum"
+   ],
+   "family": "Athyriaceae",
+   "form": "grass_star",
+   "size": "shrub",
+   "regions": [
+    "Asia",
+    "Oceania",
+    "South America"
+   ],
+   "season": [
+    "leaf_on"
+   ],
+   "source": "generator",
+   "recipe": "three_dgeo_tiles.vegetation.floor_models.floor_plant('vegetable_fern')",
+   "licence": "CC-BY-4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+   "credit": "3DGeo-Flora contributors",
+   "textures": [
+    "leaf_vegetable_fern.png"
+   ],
+   "references": [
+    "docs/decisions/0151-plants-from-land-cover.md",
+    "https://www.gbif.org/species/220351404"
+   ],
+   "added_in": "1.48.0",
+   "status": "own",
+   "seed": 956,
+   "height_m": 0.92,
+   "version": "1.0.0"
+  },
+  "wild_coffee": {
+   "genus": "Psychotria",
+   "species": [
+    "Psychotria nervosa",
+    "Palicourea llanurensis"
+   ],
+   "family": "Rubiaceae",
+   "form": "grass_star",
+   "size": "shrub",
+   "regions": [
+    "South America",
+    "North America",
+    "Africa",
+    "Asia",
+    "Oceania"
+   ],
+   "season": [
+    "leaf_on"
+   ],
+   "source": "generator",
+   "recipe": "three_dgeo_tiles.vegetation.floor_models.floor_plant('wild_coffee')",
+   "licence": "CC-BY-4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+   "credit": "3DGeo-Flora contributors",
+   "textures": [
+    "leaf_wild_coffee.png"
+   ],
+   "references": [
+    "docs/decisions/0151-plants-from-land-cover.md",
+    "https://doi.org/10.3897/phytokeys.281.206956",
+    "https://archive.org/details/floraofsoutheast00smal"
+   ],
+   "added_in": "1.48.0",
+   "status": "own",
+   "seed": 957,
+   "height_m": 1.2,
+   "version": "1.0.0"
+  },
+  "woodland_sedge": {
+   "genus": "Carex",
+   "species": [
+    "Carex sylvatica",
+    "Carex pensylvanica"
+   ],
+   "family": "Cyperaceae",
+   "form": "grass_star",
+   "size": "shrub",
+   "regions": [
+    "Europe",
+    "Asia",
+    "North America"
+   ],
+   "season": [
+    "leaf_on"
+   ],
+   "source": "generator",
+   "recipe": "three_dgeo_tiles.vegetation.floor_models.floor_plant('woodland_sedge')",
+   "licence": "CC-BY-4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+   "credit": "3DGeo-Flora contributors",
+   "textures": [
+    "leaf_woodland_sedge.png"
+   ],
+   "references": [
+    "docs/decisions/0151-plants-from-land-cover.md",
+    "https://www.gbif.org/species/224053937",
+    "https://archive.org/details/illustratedflora01britrich"
+   ],
+   "added_in": "1.48.0",
+   "status": "own",
+   "seed": 958,
+   "height_m": 0.3,
+   "version": "1.0.0"
   },
   "alang_alang": {
    "genus": "Imperata",
@@ -16310,7 +16636,8 @@
    ],
    "references": [
     "docs/decisions/0132-grass-tufts.md",
-    "https://en.wikipedia.org/wiki/Ferocactus_wislizeni"
+    "https://archive.org/details/cactaceaedescri03brit",
+    "https://archive.org/details/floweringplantsf423kear"
    ],
    "added_in": "1.47.0",
    "status": "own",
@@ -16344,13 +16671,12 @@
    ],
    "references": [
     "docs/decisions/0132-grass-tufts.md",
-    "https://en.wikipedia.org/wiki/Echinocereus_engelmannii",
-    "https://en.wikipedia.org/wiki/Copiapoa_cinerea"
+    "https://archive.org/details/cactaceaedescri03brit"
    ],
    "added_in": "1.47.0",
    "status": "own",
    "seed": 951,
-   "height_m": 0.39,
+   "height_m": 0.3,
    "version": "1.0.0"
   },
   "cushion_euphorbia": {
@@ -16378,7 +16704,7 @@
    ],
    "references": [
     "docs/decisions/0132-grass-tufts.md",
-    "https://en.wikipedia.org/wiki/Euphorbia_resinifera"
+    "https://archive.org/details/sukkulenteeupho00berggoog"
    ],
    "added_in": "1.47.0",
    "status": "own",
@@ -16411,7 +16737,7 @@
    ],
    "references": [
     "docs/decisions/0132-grass-tufts.md",
-    "https://en.wikipedia.org/wiki/Dasylirion_wheeleri"
+    "https://archive.org/details/mobot39088011696853"
    ],
    "added_in": "1.47.0",
    "status": "own",
@@ -16448,9 +16774,8 @@
    ],
    "references": [
     "docs/decisions/0132-grass-tufts.md",
-    "https://en.wikipedia.org/wiki/Artemisia_tridentata",
-    "https://en.wikipedia.org/wiki/Atriplex_canescens",
-    "https://en.wikipedia.org/wiki/Ambrosia_dumosa"
+    "https://archive.org/details/floraofnewmexico00woot",
+    "https://archive.org/details/mobot39088011696853"
    ],
    "added_in": "1.47.0",
    "status": "own",
@@ -16485,8 +16810,8 @@
    ],
    "references": [
     "docs/decisions/0132-grass-tufts.md",
-    "https://en.wikipedia.org/wiki/Encelia_farinosa",
-    "https://nrcs.usda.gov/plantmaterials/azpmcpg14222.pdf"
+    "https://archive.org/details/mobot39088011696853",
+    "https://archive.org/details/floweringplantsf423kear"
    ],
    "added_in": "1.47.0",
    "status": "own",
@@ -16521,13 +16846,12 @@
    ],
    "references": [
     "docs/decisions/0132-grass-tufts.md",
-    "https://en.wikipedia.org/wiki/Ruschia",
-    "https://pza.sanbi.org/ruschia"
+    "https://archive.org/details/mobot31753003354039"
    ],
    "added_in": "1.47.0",
    "status": "own",
    "seed": 1024,
-   "height_m": 0.5,
+   "height_m": 0.6,
    "version": "1.0.0"
   },
   "calotropis": {
@@ -16558,7 +16882,7 @@
    ],
    "references": [
     "docs/decisions/0132-grass-tufts.md",
-    "https://en.wikipedia.org/wiki/Calotropis_procera",
+    "https://doi.org/10.3390/plants14030318",
     "https://doi.org/10.1371/journal.pone.0341425"
    ],
    "added_in": "1.47.0",
@@ -16594,13 +16918,13 @@
    ],
    "references": [
     "docs/decisions/0132-grass-tufts.md",
-    "https://en.wikipedia.org/wiki/Aristida_purpurea",
-    "https://www.kew.org/data/grasses-db/www/gen00612.htm"
+    "https://archive.org/details/manualofgrasseso00hitcrich",
+    "https://archive.org/details/floracapensisbe00hillgoog"
    ],
    "added_in": "1.47.0",
    "status": "own",
    "seed": 922,
-   "height_m": 0.35,
+   "height_m": 0.3,
    "version": "1.0.0"
   },
   "organ_pipe_cactus": {
@@ -16631,8 +16955,8 @@
    ],
    "references": [
     "docs/decisions/0132-grass-tufts.md",
-    "https://en.wikipedia.org/wiki/Stenocereus_thurberi",
-    "https://en.wikipedia.org/wiki/Eulychnia"
+    "https://archive.org/details/mobot39088011696853",
+    "https://archive.org/details/cactaceaedescrip02brit"
    ],
    "added_in": "1.47.0",
    "status": "own",
@@ -16669,7 +16993,8 @@
    ],
    "references": [
     "docs/decisions/0132-grass-tufts.md",
-    "https://en.wikipedia.org/wiki/Euphorbia_ingens"
+    "https://archive.org/details/floraoftropicala06oliv",
+    "https://archive.org/details/sukkulenteeupho00berggoog"
    ],
    "added_in": "1.47.0",
    "status": "own",
@@ -16704,7 +17029,8 @@
    ],
    "references": [
     "docs/decisions/0132-grass-tufts.md",
-    "https://en.wikipedia.org/wiki/Yucca_elata"
+    "https://archive.org/details/rangeplanthandbo00unitrich",
+    "https://archive.org/details/mobot39088011696853"
    ],
    "added_in": "1.47.0",
    "status": "own",
@@ -16743,7 +17069,7 @@
    ],
    "references": [
     "docs/decisions/0132-grass-tufts.md",
-    "https://en.wikipedia.org/wiki/Tamarix_ramosissima"
+    "https://doi.org/10.7717/peerj.20059"
    ],
    "added_in": "1.47.0",
    "status": "own",
@@ -16780,9 +17106,8 @@
    ],
    "references": [
     "docs/decisions/0132-grass-tufts.md",
-    "https://en.wikipedia.org/wiki/Artemisia_tridentata",
-    "https://en.wikipedia.org/wiki/Atriplex_canescens",
-    "https://en.wikipedia.org/wiki/Ambrosia_dumosa"
+    "https://archive.org/details/floraofnewmexico00woot",
+    "https://archive.org/details/mobot39088011696853"
    ],
    "added_in": "1.47.0",
    "status": "own",
@@ -16817,8 +17142,8 @@
    ],
    "references": [
     "docs/decisions/0132-grass-tufts.md",
-    "https://en.wikipedia.org/wiki/Encelia_farinosa",
-    "https://nrcs.usda.gov/plantmaterials/azpmcpg14222.pdf"
+    "https://archive.org/details/mobot39088011696853",
+    "https://archive.org/details/floweringplantsf423kear"
    ],
    "added_in": "1.47.0",
    "status": "own",
@@ -16853,13 +17178,12 @@
    ],
    "references": [
     "docs/decisions/0132-grass-tufts.md",
-    "https://en.wikipedia.org/wiki/Ruschia",
-    "https://pza.sanbi.org/ruschia"
+    "https://archive.org/details/mobot31753003354039"
    ],
    "added_in": "1.47.0",
    "status": "own",
    "seed": 1024,
-   "height_m": 0.5,
+   "height_m": 0.6,
    "version": "1.0.0"
   },
   "calotropis_low": {
@@ -16890,7 +17214,7 @@
    ],
    "references": [
     "docs/decisions/0132-grass-tufts.md",
-    "https://en.wikipedia.org/wiki/Calotropis_procera",
+    "https://doi.org/10.3390/plants14030318",
     "https://doi.org/10.1371/journal.pone.0341425"
    ],
    "added_in": "1.47.0",
