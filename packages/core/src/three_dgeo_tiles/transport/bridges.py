@@ -141,6 +141,11 @@ def is_stairs(rec: Mapping[str, Any]) -> bool:
     return rec.get("class") == "steps" and isinstance(bridge, bool | np.bool_) and bool(bridge)
 
 
+def slope_limit(cfg: Mapping[str, Any], key: str) -> float:
+    """A slope limit of its own (``key``), or ``max_grade`` in a config from before it."""
+    return float(cfg.get(key, cfg["max_grade"]))
+
+
 def mapped_level(source_properties: str | None) -> int:
     """The ``level`` Overture gives a building; 0, the ground, when it gives none."""
     return int(json.loads(source_properties or "{}").get("level") or 0)
@@ -301,7 +306,7 @@ def deck_profile(
         if z[k] - ground[k] <= pin:
             z[k] = ground[k]
             pinned[k] = True
-    grade = float(cfg["max_grade_stairs"] if stairs else cfg["max_grade"])
+    grade = slope_limit(cfg, "max_grade_stairs" if stairs else "max_grade")
     limited = grade_envelope(st, z, grade)
     occluded = (z - limited > OCCLUDED_M) & ~pinned
     if occluded.any():
@@ -397,7 +402,8 @@ class DeckHeights:
             pr, _ = self.profile(DeckLine(p.line, width_m, max(p.level, 1), stairs))
             return float(pr.z[0]), float(pr.z[-1]), *pr.end_step_m
 
-        cfg = {**self.cfg, "max_grade": self.cfg["max_grade_stairs"]} if stairs else self.cfg
+        steep = slope_limit(self.cfg, "max_grade_stairs" if stairs else "max_grade")
+        cfg = {**self.cfg, "max_grade": steep}
         return extend_decks(line, parts, ends, self.dem, cfg, dsm=self.dsm)
 
     def _neighbours(self, deck: DeckLine) -> list[tuple[DeckLine, DeckProfile]]:
