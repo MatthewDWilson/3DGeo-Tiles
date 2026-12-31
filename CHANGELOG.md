@@ -2,6 +2,11 @@
 
 All notable changes to 3DGeo-Tiles are recorded here. The format loosely follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions follow [Semantic Versioning](https://semver.org); see `VERSIONING.md` for the project's policy and why it starts at 0.1.0.
 
+## [Unreleased]
+
+### Fixed
+- **A product with the season slider and street furniture drew nothing in the viewer.** The viewer's season shader reads each instanced tile's phenology set, and the furniture tiles had none, so the shader failed to compile and Cesium stopped drawing. In a season product, street furniture now carries the set, with code 0 (no seasons), as tree bark does. Products without the slider are unchanged. Season products with furniture built earlier must be rebuilt (ADR 0092, update). The viewer tests also stop waiting as soon as Cesium reports an error (#501).
+
 ## [0.308.2] — 2027-01-01
 
 ### Added

@@ -534,8 +534,9 @@ def season_page(tmp_path: Path) -> Iterator[ViewerPage]:
 
 
 def season_furniture_product(out: Path) -> Path:
-    """As :func:`season_product`, with a street furniture layer: instanced benches, which
-    have no phenology feature-ID set."""
+    """As :func:`season_product`, with a street furniture layer: instanced benches,
+    written as the furniture stage writes them in a season product (with the phenology
+    set, code 0; ADR 0092, update). Without the set the season shader does not compile."""
     from three_dgeo_tiles.furniture import models as fm
 
     season_product(out)
@@ -551,7 +552,14 @@ def season_furniture_product(out: Path) -> Path:
     cell = grid.cell_at(grid.max_level, anchor.x, anchor.y)
     uri = content_uri(cell)
     box, _ = inst.instanced_glb(
-        layer / uri, pl, rows, lib, library_uri="", embed=True, materials=fm.MATERIALS
+        layer / uri,
+        pl,
+        rows,
+        lib,
+        library_uri="",
+        embed=True,
+        materials=fm.MATERIALS,
+        seasonal=True,
     )
     spec = LAYERS["furniture"]
     write_json(
