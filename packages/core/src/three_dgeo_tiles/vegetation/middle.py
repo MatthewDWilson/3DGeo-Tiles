@@ -38,9 +38,10 @@ Cutout = Callable[[str], "npt.NDArray[np.uint8] | None"]
 KEEP_UNDER = 2500
 CARD_TRIANGLES = 1000
 BRANCH_TRIANGLES = 1000
-#: A tree of many branches gets more, so each keeps a segment and a half (a weeping willow's
-#: 249 branches hang bare in winter), up to this.
-MANY_BRANCH_TRIANGLES = 1600
+#: Branches made of rings get more, step by step up to a most, until the bare tree stands
+#: where it did: :func:`moved` at most this. A leafless elm is a common sight in winter.
+BRANCH_STEP, MOST_BRANCH_TRIANGLES = 400, 2600
+MOVED = 0.5
 #: Branches that aren't rings lose too much of a bare tree below this.
 LOOSE_BRANCH_TRIANGLES = 2800
 MAX_ENLARGEMENT = 3.5
@@ -237,6 +238,22 @@ def slim_tubes(q: Part, tubes: Sequence[tuple[F, F, F]], target: int, sides: int
     return _part(q, p, np.concatenate(ns), np.concatenate(uvs), np.array(tri))
 
 
+def moved(full: F, light: F) -> float:
+    """How much of the cover is elsewhere, as a share of the full model's (0: the same)."""
+    return float(np.abs(full - light).sum() / max(full.sum(), 1e-9))
+
+
+def slim_until_still(q: Part, tubes: Sequence[tuple[F, F, F]], share: float) -> Part:
+    """:func:`slim_tubes` with ``share`` of the branches' triangles, and more when the
+    branches would stand elsewhere without."""
+    full = cover([slim_tubes(q, tubes, len(q.indices), sides=8)], lambda _: None)
+    for total in range(BRANCH_TRIANGLES, MOST_BRANCH_TRIANGLES + 1, BRANCH_STEP):
+        out = slim_tubes(q, tubes, max(12, round(total * share)))
+        if moved(full, cover([out], lambda _: None)) <= MOVED:
+            break
+    return out
+
+
 def simplified(q: Part, target: int) -> Part:
     """The part welded and simplified towards ``target`` triangles, normals made anew."""
     import fast_simplification
@@ -261,6 +278,15 @@ def simplified(q: Part, target: int) -> Part:
     return _part(q, p.astype(np.float64), n, q.uvs[near], f)
 
 
+def _across(
+    a: npt.NDArray[np.float32], tri: I, k: I, u: npt.NDArray[np.float32], v: npt.NDArray[np.float32]
+) -> npt.NDArray[np.float32]:
+    """A value at the corners, at points inside the triangles ``k``."""
+    c = a[tri].astype(np.float32)
+    base = c[:, 0]
+    return np.asarray(base[k] + u * (c[:, 1] - base)[k] + v * (c[:, 2] - base)[k])
+
+
 def cover(parts: Sequence[Part], cutout: Cutout, distance_m: float = MATCH_DISTANCE_M) -> F:
     """What the parts cover of the view at a distance, from the side, one picture per yaw of
     :data:`MATCH_YAWS`: each pixel's share, by points spread over the surfaces."""
@@ -270,24 +296,26 @@ def cover(parts: Sequence[Part], cutout: Cutout, distance_m: float = MATCH_DISTA
     for q in parts:
         tri = q.indices.reshape(-1, 3).astype(np.int64)
         k = np.repeat(np.arange(len(tri)), rng.poisson(_areas(q.positions, tri) / sub**2 * 2))
-        u = rng.random((len(k), 2))
-        u = np.where(u.sum(axis=1, keepdims=True) > 1, 1 - u, u)
-        w = np.concatenate([1 - u.sum(axis=1, keepdims=True), u], axis=1)
+        u, v = rng.random((2, len(k)), dtype=np.float32)
+        over = u + v > 1
+        u[over], v[over] = 1 - u[over], 1 - v[over]
         alpha = cutout(q.name)
         if alpha is not None:
-            uv = (q.uvs[tri[k]] * w[:, :, None]).sum(axis=1) % 1.0
-            h, wd = alpha.shape
-            row = np.minimum((uv[:, 1] * h).astype(np.int64), h - 1)
-            on = alpha[row, np.minimum((uv[:, 0] * wd).astype(np.int64), wd - 1)] >= _ALPHA
-            k, w = k[on], w[on]
-        pts.append((q.positions[tri[k]] * w[:, :, None]).sum(axis=1))
-    p = np.concatenate(pts)
+            tu, tv = (_across(q.uvs[:, a], tri, k, u, v) % 1.0 for a in (0, 1))
+            h, w = alpha.shape
+            on = alpha[
+                np.minimum((tv * h).astype(np.int32), h - 1),
+                np.minimum((tu * w).astype(np.int32), w - 1),
+            ] >= _ALPHA  # fmt: skip
+            k, u, v = k[on], u[on], v[on]
+        pts.append([_across(q.positions[:, a], tri, k, u, v) for a in range(3)])
+    px, py, pz = (np.concatenate(a) for a in zip(*pts, strict=True))
     half, tall = 10.0, 12.0  # metres: a model is 10 m tall
     nx, ny = int(2 * half / sub) // _SUB * _SUB, int(tall / sub) // _SUB * _SUB
+    y = ((py + 1.0) / sub).astype(np.int32)
     out = []
     for yaw in MATCH_YAWS:
-        x = ((p[:, 0] * math.cos(yaw) + p[:, 2] * math.sin(yaw) + half) / sub).astype(np.int64)
-        y = ((p[:, 1] + 1.0) / sub).astype(np.int64)
+        x = ((px * math.cos(yaw) + pz * math.sin(yaw) + half) / sub).astype(np.int32)
         on = (x >= 0) & (x < nx) & (y >= 0) & (y < ny)
         g = np.zeros((ny, nx), dtype=bool)
         g[y[on], x[on]] = True
@@ -326,9 +354,8 @@ def middle_parts(
         loose = len(left.indices) / len(q.indices) if left is not None else 0.0
         made = []
         if tubes:
-            target = round(BRANCH_TRIANGLES * own * (1 - loose))
-            many = min(MANY_BRANCH_TRIANGLES, 9 * len(tubes))
-            made.append(slim_tubes(q, tubes, max(12, target, many)))
+            part = own * (1 - loose)
+            made.append(slim_until_still(q, tubes, part))
         if left is not None:
             made.append(simplified(left, max(12, round(LOOSE_BRANCH_TRIANGLES * own * loose))))
         fixed[i] = made[0] if len(made) == 1 else _joined(q, made)
