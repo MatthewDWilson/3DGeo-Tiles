@@ -2,6 +2,11 @@
 
 All notable changes to 3DGeo-Tiles are recorded here. The format loosely follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions follow [Semantic Versioning](https://semver.org); see `VERSIONING.md` for the project's policy and why it starts at 0.1.0.
 
+## [0.289.0] — 2026-12-31
+
+### Changed
+- **The organ pipe cactus, soaptree yucca and cholla keep their shape at a distance.** From 150 m to about 1 km they were drawn as a round crown or a plain block. Each now has a distant shape of its own (120 to 364 triangles), with its own light. A model's module can supply one in `MID_TWINS` (ADR 0101 amended). All other models and their distant shapes are unchanged. Sites with individual trees rebuild their vegetation once.
+
 ## [0.288.8] — 2026-12-31
 
 ### Fixed

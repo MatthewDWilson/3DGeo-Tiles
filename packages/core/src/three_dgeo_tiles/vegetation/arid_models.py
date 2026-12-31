@@ -170,11 +170,12 @@ def hedgehog_cactus() -> Model:
     return b.model(name, "generated (arid_models)")
 
 
-def organ_pipe_cactus() -> Model:
-    """Sixteen columns that leave a short common foot outwards and turn upright."""
+def _pipes() -> list[tuple[list[F], float, float]]:
+    """The organ pipe cactus's sixteen columns, which leave a short common foot outwards and
+    turn upright: each one's path, its radius and the turn of its skin."""
     name = "organ_pipe_cactus"
     rng = np.random.default_rng([SEEDS[name], 31])
-    b = Builder()
+    pipes = []
     n = 16
     for k in range(n):
         q = math.sqrt((k + 0.2) / n)
@@ -193,9 +194,28 @@ def organ_pipe_cactus() -> Model:
         low = path[-1]
         for t in (0.5, 1.0):
             path.append(low + (UP + lean) * (top - r - low[1]) * t)
+        pipes.append((path, r, rng.uniform(0, 1)))
+    return pipes
+
+
+def organ_pipe_cactus() -> Model:
+    """Sixteen round-tipped columns from one foot (:func:`_pipes`)."""
+    name = "organ_pipe_cactus"
+    b = Builder()
+    for path, r, turn in _pipes():
         pts, rad = _domed(path, r, 3, 1.3)
-        _body(b, f"leaves_{name}", pts, rad, 8, 16, 0.34, rng.uniform(0, 1))
+        _body(b, f"leaves_{name}", pts, rad, 8, 16, 0.34, turn)
     return b.model(name, "generated (arid_models)")
+
+
+def _organ_pipe_twin() -> Builder:
+    """Every second column, nearly twice as thick, so that they still show from a few hundred
+    metres; the default twin is one ball."""
+    b = Builder()
+    for path, r, _ in _pipes()[::2]:
+        pts = np.array([path[0], path[2], path[-1] + UP * r * 1.3])
+        b.tube("leaves_mid", pts, np.array([r * 1.6, r * 1.8, r * 1.5]), 4)
+    return b
 
 
 def candelabra_euphorbia() -> Model:
@@ -340,18 +360,22 @@ def sotol() -> Model:
     return b.model(name, "generated (arid_models)")
 
 
+#: The soaptree yucca's three stems: foot, bend and top (outwards and up, m), the radius, and
+#: whether it flowers.
+YUCCA_HEADS = (
+    ((0.0, 0.0), (0.05, 1.1), (0.02, 2.3), 0.10, True),
+    ((0.03, 0.12), (0.36, 0.5), (0.42, 1.45), 0.09, True),
+    ((0.02, 0.75), (-0.30, 1.05), (-0.36, 1.85), 0.08, False),
+)
+
+
 def yucca_soaptree() -> Model:
     """A trunk that forks once near its foot and once higher, three heads of stiff leaves,
     a skirt of dead ones under each, and a flower stalk on two of them."""
     name = "yucca_soaptree"
     rng = np.random.default_rng([SEEDS[name], 31])
     b = Builder()
-    heads = (
-        ((0.0, 0.0), (0.05, 1.1), (0.02, 2.3), 0.10, True),
-        ((0.03, 0.12), (0.36, 0.5), (0.42, 1.45), 0.09, True),
-        ((0.02, 0.75), (-0.30, 1.05), (-0.36, 1.85), 0.08, False),
-    )
-    for k, (p0, p1, p2, r, blooms) in enumerate(heads):
+    for k, (p0, p1, p2, r, blooms) in enumerate(YUCCA_HEADS):
         az = _horizontal(0.7 if k < 2 else 1.9)  # the heads are not all in one plane
         path = np.array([az * x + UP * y for x, y in (p0, p1, p2)])
         b.tube("skirt_cabbage", path, np.array([r * 1.15, r, r * 1.25]), 7, v_scale=1.5)
@@ -367,6 +391,19 @@ def yucca_soaptree() -> Model:
         if blooms:
             _plume(b, name, top, 1.35, 0.34)
     return b.model(name, "generated (arid_models)")
+
+
+def _yucca_twin() -> Builder:
+    """The three stems, each with a round head; the default twin is one ball on a trunk."""
+    from three_dgeo_tiles.vegetation.amazon_models import lobe
+
+    b = Builder()
+    for k, (p0, p1, p2, r, _) in enumerate(YUCCA_HEADS):
+        az = _horizontal(0.7 if k < 2 else 1.9)
+        path = np.array([az * x + UP * y for x, y in (p0, p1, p2)])
+        b.tube("bark", path, np.array([r * 1.15, r, r * 1.6]), 4)
+        lobe(b, path[-1] + UP * 0.06, (0.46, 0.50, 0.46), nu=6, nv=3, mat="leaves_mid")
+    return b
 
 
 # -- drawn skins ---------------------------------------------------------------------------
@@ -651,6 +688,14 @@ TEXTURES: dict[str, Callable[[], bytes]] = {
     "flower_sotol.png": _sotol_plume,
     "flower_yucca_soaptree.png": _yucca_flowers,
 }
+#: Mid-range twins drawn here instead of by ``instancing.mid_model``'s general rule.
+MID_TWINS: dict[str, Callable[[], Builder]] = {
+    "organ_pipe_cactus": _organ_pipe_twin,
+    "yucca_soaptree": _yucca_twin,
+}
+#: Half the crowns' lift: at 150 m the columns were 7% brighter than the full model with all of
+#: it, and 28% darker with none.
+MID_LIFTS: dict[str, float] = {"organ_pipe_cactus": 0.5}
 MODELS: dict[str, Callable[[], Model]] = {
     "barrel_cactus": barrel_cactus,
     "candelabra_euphorbia": candelabra_euphorbia,
