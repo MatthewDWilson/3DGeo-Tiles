@@ -22,6 +22,7 @@ DIGESTS = {
     "first_church_otago": "3eab375a58bb2599",
     "good_shepherd_tekapo": "91c5eef6d5968ac2",
     "larnach_castle": "68e3e99d33470830",
+    "old_bank_arcade_wellington": "3cbc65825f48a391",
     "old_government_buildings": "2c7f3bf70f81729b",
     "old_st_pauls_wellington": "c8a09c53da9d2d02",
     "parliament_house_wellington": "81b5c41da69fb8f8",
@@ -308,6 +309,22 @@ def test_public_trust_matches_its_measurements() -> None:
     assert len(round_windows) == 3
     street = sorted(float(c @ x) for c in round_windows)[1:]
     assert street == pytest.approx([-14.03, 9.46], abs=0.01)
+
+
+def test_old_bank_arcade_matches_its_measurements() -> None:
+    """The corner where LiDAR has it, the flagpole's top, and eleven pairs of chimney pots
+    in two straight rows."""
+    m = models.build("old_bank_arcade_wellington")
+    lo, hi = m.bounds
+    assert lo[1] == pytest.approx(-43.2, abs=0.05)
+    assert hi[2] == pytest.approx(28.35 - 2.6, abs=0.001)
+    pots = np.array([s.vertices.mean(axis=0) for s in m.solids if s.material == "pots"])
+    assert len(pots) == 22
+    for deg, start, count in ((-68.7, (-19.39, -0.58), 12), (66.0, (4.21, -35.05), 10)):
+        a = np.radians(deg)
+        behind = -(pots[:, :2] - start) @ [np.sin(a), -np.cos(a)]
+        assert np.sum(np.abs(behind - 0.8) < 0.01) == count / 2
+        assert np.sum(np.abs(behind - 1.4) < 0.01) == count / 2
 
 
 def _groups() -> dict[str, list[models.Record]]:

@@ -21,6 +21,7 @@ Models of well-known buildings that the project has made itself. [ADR 0156](../d
 | Parliamentary Library | Wellington | 0.30 m; 0.16 m without the rooflights, which are left out | 0.55 m | 14,936 | Mostly out of copyright; the rear, rebuilt in the 1990s, may not be. A government building in use: opt-in, removed on request |
 | Parliament House | Wellington | 0.25 m; 0.22 m (median) on a survey not used for the shape | 0.29 m | 13,612 | Mostly out of copyright; the low storey of the 1990s behind the parapets may not be. A government building in use: opt-in, removed on request |
 | Public Trust Building | Wellington | 0.30 m; 0.15 m on the fronts and the tower | 0.43 m | 14,896 | Out of copyright; opt-in and removed on request |
+| Old Bank Arcade | Wellington | 0.24 m; 0.13 m on the fronts of No. 1 | 0.53 m | 14,884 | Out of copyright, with one open question; opt-in and removed on request |
 | ChristChurch Cathedral, before the 2011 earthquakes (the default) | Christchurch | 0.18 m on the roofs that still stand | 0.21 m on the same roofs; no tower or west front, which are gone | 14,698 | Out of copyright; opt-in and removed on request |
 | ChristChurch Cathedral, as surveyed in December 2024 | Christchurch | 0.15 m (median, not RMSE) from a 1 m grid | 0.31 m (median) | 7,954 | As above |
 
@@ -382,3 +383,28 @@ Distance from the LiDAR points of 2019 to 2020, in metres:
 - **Not seen:** the back, which no open photograph shows. Its walls are plain, but its roofs are measured.
 - **Left out:** the carving, the words on the building, and the signs.
 - **Rights:** the designers John Campbell and Llewelyn Richards died in 1942 and 1945, so the design is out of copyright. The year for Richards has one source.
+
+## Old Bank Arcade, Wellington
+
+![Left, a grey wedge with ragged edges and a lumpy roof. Right, a cream building in the shape of a wedge, with a rounded corner, three floors of windows under small gables, chimneys along the parapet and a red roof](../evidence/building-models/old-bank-arcade-current-code.jpg)
+
+*From the south. Left: what today's code makes from the map outline and LiDAR. Right: the model. Drawn with a simple script, not in the viewer. Contains data sourced from Toitū Te Whenua Land Information New Zealand and partners, CC BY 4.0.*
+
+Four buildings that are now one. No. 1 stands on the corner (1901), No. 2 on Lambton Quay (1904), No. 3 on Customhouse Quay and Hunter Street (1884), and No. 4 on Hunter Street (1903).
+
+Distance from the LiDAR points of 2019 to 2020, in metres:
+
+| Part | Points | Model: median | 90% within | RMSE | Today: median | 90% within | RMSE |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Whole building | 46,058 | 0.04 | 0.35 | **0.24** | 0.05 | 0.77 | **0.53** |
+| Fronts and corner of No. 1 | 9,097 | 0.05 | 0.17 | **0.13** | 0.25 | 1.37 | **0.76** |
+| Front of No. 2 | 1,027 | 0.04 | 0.25 | **0.15** | 0.08 | 0.42 | **0.22** |
+| No. 3 | 9,243 | 0.05 | 0.44 | **0.24** | 0.08 | 1.01 | **0.53** |
+| No. 4 | 4,593 | 0.12 | 0.53 | **0.35** | 0.06 | 0.72 | **0.42** |
+
+- **Measured in two photographs:** we worked out where each camera stood from chimneys and gables that LiDAR shows, and read the windows from there. Both photographs put the windows of No. 1 midway between the piers of the parapet.
+- **Another survey agrees:** the median difference from the 1 m grid of 2025, which we didn't use for the shape, is 0.06 m, and the median size of the difference is 0.16 m.
+- **Assumed:** the ground and top floors of No. 2 follow the floors between them, and No. 3 has the same bays on Hunter Street as on Customhouse Quay.
+- **Not seen:** the front of No. 4, which no open photograph shows. It has its measured ledges, but no windows. A photograph under CC BY or CC0 would let us finish it.
+- **Left out:** the carving, the words on the building, the signs, and the modern canopies over the pavement. Their points aren't counted, and neither are those on the taller buildings next door.
+- **Rights:** the designers died between 1904 and 1944, so the four buildings are out of copyright. We didn't find who designed the arcade's work of the 1990s. The parts of the roof that may belong to it are plain shapes.

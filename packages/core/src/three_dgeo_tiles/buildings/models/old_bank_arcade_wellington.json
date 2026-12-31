@@ -1,0 +1,135 @@
+{
+ "name": "old_bank_arcade_wellington",
+ "title": "Old Bank Arcade",
+ "city": "Wellington",
+ "country": "NZL",
+ "completed": 1901,
+ "ids": {
+  "osm": [
+   "w1151074850"
+  ],
+  "wikidata": "Q7083422",
+  "overture": [
+   "973436cf-222d-457e-84c6-66c92d5a6e8b"
+  ]
+ },
+ "anchor": {
+  "lon": 174.7762463,
+  "lat": -41.28581,
+  "region": "nz",
+  "horizontal_crs": "EPSG:2193",
+  "easting": 1748741.0,
+  "northing": 5427993.0,
+  "vertical_crs": "EPSG:7839",
+  "height_m": 2.6,
+  "height_reference": "NZVD2016; the pavement at the corner of Lambton Quay and Customhouse Quay. The ground falls to 1.4 m on Hunter Street",
+  "method": "A point inside the building; the line of every front from the LiDAR points"
+ },
+ "height_m": 25.75,
+ "model_licence": "CC-BY-4.0",
+ "model_credit": "3DGeo-Tiles building models",
+ "capture_method": "Measured from LiDAR and modelled in code.",
+ "made_by": "Written as code by the project's docs agent (Claude Opus 5.6) from the inputs listed here, 31 December 2026. No other 3D model was used or opened.",
+ "inputs": [
+  {
+   "kind": "lidar",
+   "title": "Wellington City, New Zealand 2019-2020 LiDAR (NZ19_Wellington), tile CL2_BQ31_2019_1000_2035",
+   "author": "Wellington City Council, Toitū Te Whenua Land Information New Zealand (2020); collected by Aerial Surveys, distributed by OpenTopography and LINZ",
+   "licence": "CC-BY-4.0",
+   "url": "https://doi.org/10.5069/G9K935QX",
+   "date": "2019-03-20 to 2020-03-14",
+   "used_for": "position; the lines of the six fronts and the corner; ledges, cornices, pediments, parapets and chimneys; every roof; the cameras of both photographs"
+  },
+  {
+   "kind": "photograph",
+   "title": "Old Bank Arcade, 23 Dec 2026.jpg",
+   "author": "Andykatib",
+   "licence": "CC0-1.0",
+   "url": "https://commons.wikimedia.org/wiki/File:Old_Bank_Arcade,_23_Dec_2026.jpg",
+   "date": "2026-12-23",
+   "used_for": "measured, with its camera worked out from LiDAR: the levels and widths of the windows of No. 1 and the corner, the front of No. 3 to Customhouse Quay; colours",
+   "sha1": "b6f3b79c6d1b665c583e58fc95a7271d094a3ed2"
+  },
+  {
+   "kind": "photograph",
+   "title": "Bank of New Zealand Building (No 1).jpg",
+   "author": "Phillip Capper",
+   "licence": "CC-BY-2.0",
+   "url": "https://commons.wikimedia.org/wiki/File:Bank_of_New_Zealand_Building_(No_1).jpg",
+   "date": "2009-08-23",
+   "used_for": "measured in the same way, from above: the bays of No. 1 on Lambton Quay, the first and second floors of No. 2; the parapets, the lantern and the colour of the roofs",
+   "sha1": "f284c744ab8eec0d96f5868c8f889223d7f1ede8"
+  },
+  {
+   "kind": "photograph",
+   "title": "Lambton and Customhouse Quays, Wellington, New Zealand, 19 November 2006.jpg",
+   "author": "Phillip Capper",
+   "licence": "CC-BY-2.0",
+   "url": "https://commons.wikimedia.org/wiki/File:Lambton_and_Customhouse_Quays,_Wellington,_New_Zealand,_19_November_2006.jpg",
+   "date": "2006-11-19",
+   "used_for": "a second look at the corner",
+   "sha1": "1de1fa3b7fa65320eba49d6258d2715f1194e817"
+  }
+ ],
+ "accuracy": [
+  "Measured parts: a median of 0.04 m from 46,058 LiDAR points that the survey marks as building or leaves unmarked, within 0.6 m of the building's outline; 90% within 0.35 m, and an RMSE of 0.24 m. On the fronts and the corner of No. 1 (9,097 points) the RMSE is 0.13 m. Not counted: 4,712 points on the canopies over the pavement and 3,123 on the taller buildings next door. The model was shaped from the same points, so this isn't an independent test.",
+  "Another survey, as a 1 m surface grid that was not used for the shape: the median difference from the survey of 2025 is 0.06 m, and the median size of the difference is 0.16 m, over 1,821 cells.",
+  "The photograph of 2026: its camera was worked out from ten points known in LiDAR and from upright edges of the walls. Five chimneys that weren't used agree within 5 pixels, about 0.1 m; the two pediments nearest to the camera, which were used, are out by up to 0.4 m. The photograph of 2009 is a view from far off with a long lens, and its points agree within 0.5 m. Both put the windows of No. 1 midway between the piers of the parapet, whose places come from LiDAR alone.",
+  "No. 2: the windows of the first and second floors are measured, less exactly, and set out the same to the left and right of the middle, as Heritage New Zealand describes the front. Its ground and top floors are assumed to follow them.",
+  "No. 3: the front to Customhouse Quay is seen at a sharp angle. Its bays are set by the piers of the parapet in LiDAR. The front to Hunter Street isn't in any open photograph; it is given the same bays, because Heritage New Zealand describes both fronts together.",
+  "No. 4: no open photograph shows its front. The model has its measured ledges and no windows.",
+  "Colours: judged from photographs."
+ ],
+ "rights": {
+  "architects": [
+   {
+    "name": "Thomas Turnbull",
+    "died": 1907,
+    "note": "Nos. 1, 2 and 3. Heritage New Zealand, List No. 212 (1824-1907)."
+   },
+   {
+    "name": "William Turnbull",
+    "died": 1941,
+    "note": "Partner in Thomas Turnbull and Son from 1891, so perhaps a designer of Nos. 1 and 2. The year is from Wikipedia, which cites an obituary in the Evening Post."
+   },
+   {
+    "name": "James Hislop",
+    "died": 1904,
+    "note": "No. 4, with Walden. Heritage New Zealand, List No. 2237 (1859-1904)."
+   },
+   {
+    "name": "Edward Walter Walden",
+    "died": 1944,
+    "note": "No. 4, with Hislop. Heritage New Zealand, List Nos. 2161 and 2167 (1870-1944)."
+   }
+  ],
+  "design_copyright": "Expired for the four buildings, by New Zealand's term (life plus 50 years) and by the policy's test, life plus 70 (Walden: the end of 2014). The buildings were joined as a shopping arcade from 1997. We didn't find who designed that work. What the model shows of it, or may show of it, is plain: the slopes of a glass roof over the court at the back of No. 1, a small lantern, and the plain block behind No. 4, all shaped from LiDAR. The canopies over the pavement are modern and are left out.",
+  "panorama_table": "Wikimedia Commons, Freedom of panorama table, New Zealand, Buildings: yes (read 31 December 2026). Needed only for the modern parts.",
+  "heritage_law": "On the New Zealand Heritage List: No. 1 is No. 212 (Category 1), No. 2 is No. 1336 (Category 2), No. 3 is No. 213 (Category 1), No. 4 is No. 1337 (Category 2). Read 31 December 2026, except No. 1337, which is described in the entry of the South Lambton Quay Historic Area, No. 7041. A listing covers work on the building, not models of it.",
+  "trademarks": "Not searched yet. The New Zealand register asks for a captcha, and we don't get round those. The project's owner makes the search by hand (row T15 of issue #361).",
+  "other": "A shopping centre and offices. The words on the building, its signs and flags are left out.",
+  "owner_terms": "We didn't find who owns the building now. In 1994 it went from Wellington City Council to a company named Ipoh, says Wikipedia.",
+  "archived": "Copies of the photographs' licence details, read on 31 December 2026, are kept by the docs agent outside the repository."
+ },
+ "decision": {
+  "outcome": "use with conditions",
+  "design": "expired",
+  "opt_in": true,
+  "remove_on_request": true,
+  "release_alone": "after letters",
+  "conditions": [
+   "A letter goes to the building's owner before the model is released on its own, for example on Zenodo.",
+   "The building's name and shape are not used in the project's branding, product names, logos or thumbnails, and nothing suggests that its owner or the Bank of New Zealand endorses the project."
+  ],
+  "filled_by": "docs agent, 31 December 2026",
+  "approved_by": null,
+  "second_check": null,
+  "open_points": [
+   "Second check: pending (styles agent).",
+   "The project's owner has not seen this model yet.",
+   "Who designed the arcade's work of the 1990s: not found.",
+   "The search of New Zealand's trade mark register, which the project's owner makes (row T15 of issue #361)."
+  ]
+ },
+ "checked": "2026-12-31"
+}
