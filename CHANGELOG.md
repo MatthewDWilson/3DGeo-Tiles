@@ -2,6 +2,11 @@
 
 All notable changes to 3DGeo-Tiles are recorded here. The format loosely follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions follow [Semantic Versioning](https://semver.org); see `VERSIONING.md` for the project's policy and why it starts at 0.1.0.
 
+## [Unreleased]
+
+### Added
+- **A frame-time bench in the viewer** (`?bench=1`, `viewer/bench.js`): it times each viewpoint in the browser it runs in, with the median and 95th percentile per view and a mean, the graphics card's name, and the results as JSON to copy. This checks ADR 0120's 45 fps target outside WSL, whose graphics layer is in every figure measured so far. `viewer/README.md` gives the steps.
+
 ## [0.309.2] — 2027-01-01
 
 ### Fixed
