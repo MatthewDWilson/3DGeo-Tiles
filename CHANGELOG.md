@@ -2,6 +2,16 @@
 
 All notable changes to 3DGeo-Tiles are recorded here. The format loosely follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions follow [Semantic Versioning](https://semver.org); see `VERSIONING.md` for the project's policy and why it starts at 0.1.0.
 
+## [0.305.0] — 2027-01-01
+- **`--detail` adds the `detailed` preset's street detail to any style** (register row 64, found by flora at Catalina). `--style detailed` replaced a site's regional style, so the Sonoran desert got 29 km of hedges and picket fences. `--style styles/sonoran.json --detail` keeps the regional style's own barriers, trees and colours and adds the furniture, kerbs, footpaths, ground detail, waves and building packs; its id is `sonoran-detailed`. `--style detailed` is unchanged (ADR 0155, update; the owner approved it).
+- **ADR 0159, accepted:** the rules for V2b, the missing OpenStreetMap items. A new feature type, `structure` (piers, platforms, tanks, towers, masts, pylons, turbines), in an optional stage; statues, fountains and golf pins as furniture; airfield paving and bus stations as `road` classes; pitches by surface in the ground; and never drawing a thing twice. The owner approved the contract change; nothing is drawn yet.
+
+## [0.304.0] — 2026-12-31
+
+### Fixed
+- **Street furniture on a bridge stands on its deck** (ADR 0112, amendment; register #361 row 50). Lamps, signs, signals, gates and kerbside cars follow their street's deck; a mapped item with a bridge level over a deck takes the deck's height. Mapped items without a level over a high deck stay on the ground and are listed in `furniture_qa.json` (`on_bridges`). Only builds with a `furniture` section change, such as `--style detailed`.
+- **Kerbside cars record their street.** A parked car placed by rule now carries its street (`road_id`) in `style_choices`, at every site that draws them and also away from bridges. Their positions and heights do not change; the furniture rows of `features.parquet` do.
+
 ## [0.303.0] — 2027-01-01
 - **Terrain says when its look is invented** (found by docs on #460). Each terrain tile now records `synthetic_appearance` 1, so `evidence_appearance` is `invented`, unless it is draped with the ortho. Before, every tile said 0 (`observed`), even where the ground is drawn from the land map (the default) or has no texture. Terrain tiles are rebuilt (terrain algorithm 11).
 
