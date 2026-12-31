@@ -2167,7 +2167,7 @@ Each rule line is tested against the aerial photo and the nDSM. The lines are gr
 4. The evidence share is the fraction of stations that agree. The line is a hedge if the share is at least 0.6 (`share_min`).
 5. The hedge's height is the median height of the agreeing stations, clamped to 0.8–3.0 m.
 
-Evidence only adds hedges. Fences are too thin for the 1 m DSM, and their colours too varied in the photo, to be detected reliably ([ADR 0038](decisions/0038-m10-fences-hedges-walls.md)).
+Without imagery there is no evidence, and the rule lines keep the types the rules give them. Evidence only adds hedges. Fences are too thin for the 1 m DSM, and their colours too varied in the photo, to be detected reliably ([ADR 0038](decisions/0038-m10-fences-hedges-walls.md)).
 
 #### 9.6 Types, heights and colours
 
