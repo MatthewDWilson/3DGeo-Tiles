@@ -2315,6 +2315,9 @@ class VegetationStage:
         # The close level (owner, hub #65, 31 December 2026: display speed): middle
         # versions in the quarters, the full models in smaller tiles from close_m
         close_m = float(mr_cfg.get("close_distance_m") or 0.0) if mid_range else 0.0
+        # the full models' tiles: the middle quarter's own quarters (1, 64 m), or the same
+        # quarter (0, 128 m: a quarter of the tiles, each with more trees), split over budget
+        close_split = int(mr_cfg.get("close_split", 1))
         if close_m:
             version += f"-middle{inst.MIDDLE_VERSION}"
         shared = lib_cfg.get("mode", "bundle") == "shared"
@@ -2593,17 +2596,19 @@ class VegetationStage:
                 "tile_id": grid.tile_id(q),
                 "features": sorted(fids),
             }
-            if middle:  # the full models below, from close_m
-                kids = []
+            kids = []
+            if middle and not close_split:  # the full models in the same quarter
+                kids = detail(cell, q, bounds, depth)
+            elif middle:  # the full models in its own quarters, from close_m
                 hx, hy = (x1 - x0) / 2, (y1 - y0) / 2
                 for c in q.children():
                     cx = x0 + (c.ix - 2 * q.ix) * hx
                     cy = y0 + (c.iy - 2 * q.iy) * hy
                     kids += detail(cell, c, (cx, cy, cx + hx, cy + hy), depth + 1)
-                if kids:
-                    entry["children"] = kids
-                    entry["error"] = distance_to_error(close_m)
-                    entry["box"] = Box.union([entry["box"], *(k["box"] for k in kids)])
+            if middle and kids:
+                entry["children"] = kids
+                entry["error"] = distance_to_error(close_m)
+                entry["box"] = Box.union([entry["box"], *(k["box"] for k in kids)])
             return [entry]  # fmt: skip
 
         def mid_content(cell: Cell) -> dict[str, Any]:
