@@ -389,6 +389,7 @@ def render_usage(doc: dict[str, Any], usage: dict[str, Any]) -> str:
     c = doc["checked"]
 
     def uses(name: str) -> str:
+        name = name.removesuffix("=*")
         return f"{n[name]:,}" if name in n else "not counted"
 
     rows = []
@@ -424,7 +425,7 @@ def render_usage(doc: dict[str, Any], usage: dict[str, Any]) -> str:
             "",
             "In the order we suggest. It is a judgement: how often the tag is used, how much it "
             "changes the picture, and how much work it needs. A common tag can matter little: "
-            "a manhole is hard to see, and a pylon is not.",
+            "a manhole is hard to see, and a pylon is not. Most of it is planned for version 1.0.",
             "",
             *_table(
                 ["", "What", "Tags and their use", "What we have", "What it needs"],
@@ -441,7 +442,6 @@ def render_usage(doc: dict[str, Any], usage: dict[str, Any]) -> str:
             ),
             "Common, but not suggested:",
             "",
-            "- **Building parts** (`building:part`): parked for a later decision (ADR 0154).",
             "- **Solar panels**, most of `power=generator`: small and flat.",
             "- **Kerbs** (`barrier=kerb`): the style can already put kerbs along every street.",
             "- **Manholes, railway switches, survey and pipeline markers:** too small to see.",

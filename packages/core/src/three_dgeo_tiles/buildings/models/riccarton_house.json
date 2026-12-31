@@ -1,0 +1,144 @@
+{
+ "name": "riccarton_house",
+ "title": "Riccarton House",
+ "city": "Christchurch",
+ "country": "NZL",
+ "completed": 1900,
+ "ids": {
+  "osm": [
+   "w30831504"
+  ],
+  "wikidata": "Q79310429",
+  "overture": [
+   "fc267ff8-3acc-4495-b236-7069baefa380"
+  ]
+ },
+ "anchor": {
+  "lon": 172.5978092,
+  "lat": -43.5264959,
+  "region": "nz",
+  "horizontal_crs": "EPSG:2193",
+  "easting": 1567499.36,
+  "northing": 5180637.47,
+  "vertical_crs": "EPSG:7839",
+  "height_m": 11.35,
+  "height_reference": "NZVD2016; the drive in front of the verandah. The ground at the back is about 0.4 m lower",
+  "method": "On the ridge of the main roof, halfway between the two front gables. Its position and the direction of the front come from LiDAR: that ridge and the ridges of the two gables and the two back ranges"
+ },
+ "height_m": 12.6,
+ "model_licence": "CC-BY-4.0",
+ "model_credit": "3DGeo-Tiles building models",
+ "capture_method": "Measured from LiDAR and modelled in code.",
+ "made_by": "Written as code by the project's docs agent (Claude Opus 5.6) from the inputs listed here, 1 January 2027. No other 3D model was used or opened.",
+ "inputs": [
+  {
+   "kind": "lidar",
+   "title": "Christchurch, Canterbury, New Zealand 2020-2021 LiDAR (NZ20_Canterbury), tiles CL2_BX24_2020_1000_1308 and CL2_BX24_2020_1000_1408",
+   "author": "Christchurch City Council and Environment Canterbury Regional Council (copyright), Toitū Te Whenua Land Information New Zealand; collected by Landpro; distributed by OpenTopography and LINZ",
+   "licence": "CC-BY-4.0",
+   "url": "https://doi.org/10.5069/G9KD1W3T",
+   "date": "2021-01-22 to 2021-01-25 (from the time stamps of the points)",
+   "used_for": "position and direction; every roof, the chimneys and the balcony's floor; the heights and distances from which the cameras of the photographs were worked out"
+  },
+  {
+   "kind": "photograph",
+   "title": "Riccarton House Christchurch. (9581176642).jpg",
+   "author": "Bernard Spragg. NZ from Christchurch, New Zealand",
+   "licence": "CC0-1.0",
+   "url": "https://commons.wikimedia.org/wiki/File:Riccarton_House_Christchurch._(9581176642).jpg",
+   "date": "2010-08-11",
+   "used_for": "measured, with its camera worked out from LiDAR: the front, the old range at its east end and the front of the east wing; colours",
+   "sha1": "84b71f7138d6f123c5e51a34d8fffd2022ce9b14"
+  },
+  {
+   "kind": "photograph",
+   "title": "Riccarton House.jpg",
+   "author": "Pseudopanax at en.wikipedia",
+   "licence": "public domain",
+   "url": "https://commons.wikimedia.org/wiki/File:Riccarton_House.jpg",
+   "date": "2008-02-02",
+   "used_for": "measured, with its camera worked out from LiDAR: the front, with the verandah and the balcony, and the bay at the west end",
+   "sha1": "40c963e2c9bb2cd61c4e55372e684f5403c998f0"
+  },
+  {
+   "kind": "photograph",
+   "title": "Riccarton House Feb 2026.jpg",
+   "author": "Heidi Meudt",
+   "licence": "CC-BY-4.0",
+   "url": "https://commons.wikimedia.org/wiki/File:Riccarton_House_Feb_2026.jpg",
+   "date": "2026-02-10",
+   "used_for": "measured, with its camera worked out from LiDAR: the west end and the west side; colours after the repair",
+   "sha1": "6123332fcc4a3b973023385cb64d07f43b0dc77e"
+  },
+  {
+   "kind": "photograph",
+   "title": "Christchurch Farmers' Market - 8133157049.jpg",
+   "author": "Miles Continental from Christchurch, New Zealand",
+   "licence": "CC-BY-2.0",
+   "url": "https://commons.wikimedia.org/wiki/File:Christchurch_Farmers'_Market_-_8133157049.jpg",
+   "date": "2012-10-27",
+   "used_for": "measured, with its camera worked out from LiDAR: the west end",
+   "sha1": "f45b464f25944be5b9f0076e33bd9d39b6972d3c"
+  }
+ ],
+ "accuracy": [
+  "A median of 0.05 m from 9,578 LiDAR points of January 2021 higher than 13 m (1.65 m over the drive), measured in any direction, that the survey marks as building or leaves unmarked, over the model or within 0.5 m of the outline. 90% are within 0.13 m, and the RMSE is 0.08 m. Points of the trees that hang over the ends of the east and south-west wings were left out by hand. The model was shaped from the same points, so this isn't an independent test.",
+  "By part, as RMSE: 0.08 m on the roof of the main block, 0.08 m on the front gables and the balcony, 0.06 m on the old range, 0.08 m on the east wing, 0.08 m on the two back ranges, 0.09 m on the low rooms, 0.11 m on the chimneys.",
+  "In the four measured photographs the known corners fall within an RMS of 1.0 to 2.8 pixels, in pictures of 960 to 1,920 pixels. The photograph of 2010 had been stretched by about 8% in height, which was worked out along with its camera.",
+  "The south and east backs aren't in any photograph with a licence that we can use. Their roofs are measured, and their walls are plain, without windows.",
+  "The openings in the front of the south-west wing are behind the garden in the one photograph that shows it, so they are placed roughly. The doors behind the east half of the verandah are mostly in shadow or behind posts, and follow the west half.",
+  "The building's outline on the map is simpler than the building: it leaves out the front gables, the bays and parts of the wings (170 m² of the model lie outside it), and it takes in about 36 m² of open ground at the back.",
+  "Simplified: the weatherboards and the turned shapes of the posts and balusters are left out, and so are the gutters, vents and aerials.",
+  "The model shows the building as it has stood since the repair that ended in 2014, with its chimneys rebuilt.",
+  "Colours: judged from the photographs of 2010 and 2026."
+ ],
+ "rights": {
+  "architects": [
+   {
+    "name": "James Johnson",
+    "died": null,
+    "note": "Builder of the first part, 1855 to 1856 (Heritage New Zealand, List No. 1868; Wikipedia has \"Johnston\"). Years not found."
+   },
+   {
+    "name": "William Marley",
+    "died": null,
+    "note": "Architect of the addition of 1874 (Heritage New Zealand has \"Mr Marley\"; the first name is from Wikipedia, read for facts only). Years not found. Life plus 70 years could run past 2026 only if Marley lived more than 82 years after designing it."
+   },
+   {
+    "name": "Robert William England",
+    "died": 1908,
+    "note": "Architect of the extension of 1899 to 1900, which gave the house its verandah and most of its front. Heritage New Zealand gives it to the England Brothers, Robert William (1863 to 1908) and Edward Herbert."
+   },
+   {
+    "name": "Edward Herbert England",
+    "died": 1953,
+    "note": "The younger England brother (1875 to about 1953, Heritage New Zealand)."
+   }
+  ],
+  "design_copyright": "Expired by New Zealand's term (life plus 50 years) and by the policy's test, life plus 70, for both England brothers: 70 years after about 1953 ended with 2023. Taken as expired for Johnson and Marley. After 1911 the roof of the part of 1856 was raised and its front window became a bow window; Heritage New Zealand names no designer for that, and we take it as expired too. The repair of 2013 to 2014 (heritage architect Tony Ussher) strengthened the house and rebuilt its chimneys. Pictures from before and after it show the same outside, so we found no new design in it.",
+  "panorama_table": "Wikimedia Commons, Freedom of panorama table, New Zealand, Buildings: yes (read 31 December 2026). Not needed, because the design is taken as out of copyright.",
+  "heritage_law": "On the New Zealand Heritage List as No. 1868, Riccarton House and Bush, Category 1. A listing covers work on the building, not models of it.",
+  "trademarks": "Not searched yet. The New Zealand register asks for a captcha, and we don't get round those. The project's owner makes the search by hand (row T32 of issue #361).",
+  "other": "The house stands beside Pūtaringamotu, Riccarton Bush, a place of mahinga kai and taonga species. None of the pages that we read calls the house or its ground wāhi tapu, so section 5.4 of the policy doesn't apply. The model shows only the house and leaves out the bush. It has no signs or logos.",
+  "owner_terms": "Christchurch City Council has owned the house since 1947, and the Riccarton Bush trustees run it (Heritage New Zealand). The trust's own site has no terms about pictures or models of the house on the pages that we read.",
+  "archived": "Copies of the photographs' licence details, read on 1 January 2027, are kept by the docs agent outside the repository."
+ },
+ "decision": {
+  "outcome": "use with conditions",
+  "design": "expired",
+  "opt_in": true,
+  "remove_on_request": true,
+  "release_alone": "after letters",
+  "conditions": [
+   "A letter goes to the building's owner before the model is released on its own, for example on Zenodo.",
+   "The building's name and shape are not used in the project's branding, product names, logos or thumbnails, and nothing suggests that its owner endorses the project."
+  ],
+  "filled_by": "docs agent, 1 January 2027",
+  "approved_by": "The project's owner, in general: 'I would like us to do a range of models for key buildings' (hub #65, 22:16 UTC 30 December 2026). After seeing the batch of ten models that this one is in: 'Please merge all, under the terms as recommended.' (hub #65, 16:48 UTC 31 December 2026).",
+  "second_check": "Passed. styles agent, 31 December 2026 (15:30 UTC). Rights and sources checked against the landmark policy (section 6.3); the licence, author and sha1 of its 4 Wikimedia Commons inputs confirmed on Commons the same day (CC0, public domain, CC BY 4.0, CC BY 2.0; none share-alike). The England brothers' extension has expired (d. 1908 and about 1953). Taking Johnson's 1856 part, Marley's 1874 addition and the post-1911 raised roof as expired is right: each would still be protected only if its designer had lived past 1956, 82 or more years after the work. The 2013–2014 repair shows no new outside design. Leaving out Pūtaringamotu (Riccarton Bush) and modelling only the house is right under section 5.4.",
+  "open_points": [
+   "The search of New Zealand's trade mark register, which the project's owner makes (row T32 of issue #361)."
+  ]
+ },
+ "checked": "2027-01-01"
+}

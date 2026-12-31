@@ -1,0 +1,213 @@
+{
+ "name": "st_patricks_auckland",
+ "title": "St Patrick's Cathedral",
+ "city": "Auckland",
+ "country": "NZL",
+ "completed": 1908,
+ "ids": {
+  "osm": [
+   "w23919629"
+  ],
+  "wikidata": "Q73260",
+  "overture": [
+   "2252d856-b85d-4346-bf10-7fb708b8d99b"
+  ]
+ },
+ "anchor": {
+  "lon": 174.7631301,
+  "lat": -36.8463776,
+  "region": "nz",
+  "horizontal_crs": "EPSG:2193",
+  "easting": 1757198.456,
+  "northing": 5920718.558,
+  "vertical_crs": "EPSG:7839",
+  "height_m": 22.8,
+  "height_reference": "NZVD2016; the lowest ground beside the walls, rounded. The ground 1 to 4 m outside them is between 22.75 and 23.81 m",
+  "method": "The axis of the tower and its spire, fitted to their LiDAR points"
+ },
+ "height_m": 44.3,
+ "model_licence": "CC-BY-4.0",
+ "model_credit": "3DGeo-Tiles building models",
+ "capture_method": "Measured from LiDAR and modelled in code.",
+ "made_by": "Written as code by the project's docs agent (Claude Opus 5.6) from the inputs listed here, 31 December 2026. No other 3D model was used or opened.",
+ "inputs": [
+  {
+   "kind": "lidar",
+   "title": "Auckland Part 1, New Zealand 2024 LiDAR (NZ24_Auckland), tile CL2_BA32_2024_1000_3603",
+   "author": "Ministry for the Environment, Regional Software Holdings Limited, Toitū Te Whenua Land Information New Zealand (2025); collected by Woolpert, distributed by OpenTopography and LINZ",
+   "licence": "CC-BY-4.0",
+   "url": "https://doi.org/10.5069/G9HH6H8T",
+   "date": "2024",
+   "used_for": "position, direction, outline, roofs, tower, spire, crossing spire, porch and annex"
+  },
+  {
+   "kind": "photograph",
+   "title": "St Patrick's Cathedral, Auckland, from SW.jpg",
+   "author": "Bjankuloski06",
+   "licence": "CC-BY-4.0",
+   "url": "https://commons.wikimedia.org/wiki/File:St_Patrick%27s_Cathedral,_Auckland,_from_SW.jpg",
+   "date": "2025-07-01",
+   "used_for": "the whole from the south-west: proportions, spire, colours",
+   "sha1": "ed11680aad683540beed2ef3b91d10517977841c"
+  },
+  {
+   "kind": "photograph",
+   "title": "South side & south transept, St Patrick's Cathedral, Auckland.jpg",
+   "author": "Bjankuloski06",
+   "licence": "CC-BY-4.0",
+   "url": "https://commons.wikimedia.org/wiki/File:South_side_%26_south_transept,_St_Patrick%27s_Cathedral,_Auckland.jpg",
+   "date": "2025-07-01",
+   "used_for": "the south side of the nave and the south transept: windows, buttresses, gabled bays",
+   "sha1": "0aea1b7b77290be475658a0f96afe8f78fcfcc3b"
+  },
+  {
+   "kind": "photograph",
+   "title": "N side of St Patrick's Cathedral, Auckland.jpg",
+   "author": "Bjankuloski06",
+   "licence": "CC-BY-4.0",
+   "url": "https://commons.wikimedia.org/wiki/File:N_side_of_St_Patrick%27s_Cathedral,_Auckland.jpg",
+   "date": "2025-07-01",
+   "used_for": "the north side: annex, windows, green slate bands",
+   "sha1": "032ca91ad693248b42d39482e6552b8243f050fc"
+  },
+  {
+   "kind": "photograph",
+   "title": "W part of St Patrick's Cathedral, Auckland from N.jpg",
+   "author": "Bjankuloski06",
+   "licence": "CC-BY-4.0",
+   "url": "https://commons.wikimedia.org/wiki/File:W_part_of_St_Patrick%27s_Cathedral,_Auckland_from_N.jpg",
+   "date": "2025-07-01",
+   "used_for": "the nave's north side beside the tower",
+   "sha1": "5cd862cb13d8d659d1bd1f4631c0d25acd5dc336"
+  },
+  {
+   "kind": "photograph",
+   "title": "Crossing spire, St Patrick's Cathedral, Auckland.jpg",
+   "author": "Bjankuloski06",
+   "licence": "CC-BY-4.0",
+   "url": "https://commons.wikimedia.org/wiki/File:Crossing_spire,_St_Patrick%27s_Cathedral,_Auckland.jpg",
+   "date": "2025-07-01",
+   "used_for": "the spire over the crossing",
+   "sha1": "20f25712866a9f8cd928c293055be54851822cd7"
+  },
+  {
+   "kind": "photograph",
+   "title": "Closeup of tower, St Patrick's Cathedral, Auckland.jpg",
+   "author": "Bjankuloski06",
+   "licence": "CC-BY-4.0",
+   "url": "https://commons.wikimedia.org/wiki/File:Closeup_of_tower,_St_Patrick%27s_Cathedral,_Auckland.jpg",
+   "date": "2025-07-01",
+   "used_for": "the tower's openings and the foot of the spire",
+   "sha1": "78ce47841977868dced4282d3be100a11b1da456"
+  },
+  {
+   "kind": "photograph",
+   "title": "Main entrance, frontal, St Patrick's Cathedral, Auckland.jpg",
+   "author": "Bjankuloski06",
+   "licence": "CC-BY-4.0",
+   "url": "https://commons.wikimedia.org/wiki/File:Main_entrance,_frontal,_St_Patrick%27s_Cathedral,_Auckland.jpg",
+   "date": "2025-07-01",
+   "used_for": "the west front: porch, doors and round windows",
+   "sha1": "36cdb91390446107c43de761c3e7f06b776ce8dc"
+  },
+  {
+   "kind": "photograph",
+   "title": "North transept, St Patrick's Cathedral, Auckland.jpg",
+   "author": "Bjankuloski06",
+   "licence": "CC-BY-4.0",
+   "url": "https://commons.wikimedia.org/wiki/File:North_transept,_St_Patrick%27s_Cathedral,_Auckland.jpg",
+   "date": "2025-07-01",
+   "used_for": "the windows and door of the north transept, seen from inside",
+   "sha1": "231a1dab8e6263a373e64b238c115bf185eea13b"
+  },
+  {
+   "kind": "photograph",
+   "title": "South transept, St Patrick's Cathedral, Auckland.jpg",
+   "author": "Bjankuloski06",
+   "licence": "CC-BY-4.0",
+   "url": "https://commons.wikimedia.org/wiki/File:South_transept,_St_Patrick%27s_Cathedral,_Auckland.jpg",
+   "date": "2025-07-01",
+   "used_for": "the windows and door of the south transept, seen from inside",
+   "sha1": "209815eb8a4ac82270338bc20992559b4a28025d"
+  },
+  {
+   "kind": "photograph",
+   "title": "South transept and buttresses, St Patrick's Cathedral, Auckland.jpg",
+   "author": "Bjankuloski06",
+   "licence": "CC-BY-4.0",
+   "url": "https://commons.wikimedia.org/wiki/File:South_transept_and_buttresses,_St_Patrick%27s_Cathedral,_Auckland.jpg",
+   "date": "2025-07-01",
+   "used_for": "the west wall of the south transept, and the buttresses",
+   "sha1": "2d4a797c6bc02c01c382f1f0d9bdca07f57e62ab"
+  },
+  {
+   "kind": "photograph",
+   "title": "E part of St Patrick's Cathedral, Auckland from N.jpg",
+   "author": "Bjankuloski06",
+   "licence": "CC-BY-4.0",
+   "url": "https://commons.wikimedia.org/wiki/File:E_part_of_St_Patrick%27s_Cathedral,_Auckland_from_N.jpg",
+   "date": "2025-07-01",
+   "used_for": "the annex and the north transept",
+   "sha1": "8edb1be5566af1aa35679f2651ae97c321af3af9"
+  },
+  {
+   "kind": "photograph",
+   "title": "NW corner of St Patrick's Cathedral, Auckland.jpg",
+   "author": "Bjankuloski06",
+   "licence": "CC-BY-4.0",
+   "url": "https://commons.wikimedia.org/wiki/File:NW_corner_of_St_Patrick%27s_Cathedral,_Auckland.jpg",
+   "date": "2025-07-01",
+   "used_for": "the north wing beside the tower, and the small gabled building",
+   "sha1": "7e81a075d22117ed00a222fcb0b085d3031538dd"
+  }
+ ],
+ "accuracy": [
+  "Measured parts: a median of 0.07 m from all 5,494 LiDAR points on the building, 90% within 0.28 m, and an RMSE of 0.17 m. The model was shaped from the same points, so this isn't an independent test. Against the 1 m surface grid of an older survey (Auckland North, 2016 to 2018), away from edges, the median difference is 0.31 m.",
+  "Windows, doors, louvres, buttresses, gabled bays and green slate bands: read from photographs, about 0.5 m.",
+  "The cross on the spire is read from photographs. It reaches 0.9 m above the highest LiDAR point, which is 43.4 m above the anchor.",
+  "The parts behind the transepts are plain, because no open photograph shows them."
+ ],
+ "rights": {
+  "architects": [
+   {
+    "name": "Edward Mahoney",
+    "died": 1895,
+    "note": "Nave, tower and spire, 1884 to 1885 (Heritage New Zealand, List No. 97)."
+   },
+   {
+    "name": "Thomas Mahoney",
+    "died": 1923,
+    "note": "Transepts and sanctuary, 1906 to 1908: 'the probable design architect' (Heritage New Zealand, List No. 97)."
+   },
+   {
+    "name": "Not known: the small chapel, sacristy and ramp shelter added in 2005 to 2007",
+    "died": null,
+    "note": "Heritage New Zealand's list names no designer and doesn't say where on the building they are. Treated as in copyright."
+   }
+  ],
+  "design_copyright": "Expired for the church of 1885 to 1908, by New Zealand's term (life plus 50 years) and by the policy's test, life plus 70. A photograph marked as taken at the reopening in February 1908 (National Library of New Zealand, 'No known restrictions') shows the tower, spire, porch, wings, nave and south transept as modelled. The annex north of the nave isn't in that view, so it may be the chapel of 2005 to 2007, whose design may still be in copyright. The model shows its measured outline and one window. The glass entrance shelter on the south side is left out. The restoration of 2005 to 2007 is listed as 'Strengthening, conservation work including reinstatement of slate roof' (Heritage New Zealand). Apart from the additions, the list names no change to the outside shape. A search result names Warren and Mahoney as its architects, but their page couldn't be opened.",
+  "panorama_table": "Wikimedia Commons, Freedom of panorama table, New Zealand, Buildings: yes (read 31 December 2026). By the owner's rule this table decides (hub #24, 02:03 UTC 27 December 2026; confirmed for our own models on hub #65, 16:00 UTC 30 December 2026). It is needed only for the annex.",
+  "heritage_law": "Historic Place Category 1, List No. 97 (Heritage New Zealand). The listing states no limit on images of the building.",
+  "trademarks": "New Zealand register searched on 31 December 2026 (IPONZ), by title ('Patrick', 'Patricks', 'cathedral') and by owner ('Catholic', 'Cathedral', 'Diocese', and the phrases 'Bishop of Auckland' and 'St Patrick*'). No mark for this building was found: of the 13 cases with 'Patrick' in the title, none is for a church. A picture mark without words can't be found by its look, so none can be ruled out. Other countries' registers were not searched.",
+  "other": "No signs, statues, lamps or stained glass are modelled. It is a place of worship: the model shows the outside only.",
+  "owner_terms": "The cathedral's website terms (stpatricks.org.nz, 'Terms & Conditions', read 31 December 2026) forbid republishing the site or its content. They say nothing about images or models of the building. Nothing from the website was used.",
+  "archived": "Copies of the photographs' licence details, the trade mark searches, the website terms and the 1908 photograph, read on 31 December 2026, are kept by the docs agent outside the repository."
+ },
+ "decision": {
+  "outcome": "use with conditions",
+  "design": "freedom of panorama",
+  "opt_in": true,
+  "remove_on_request": true,
+  "release_alone": "after letters",
+  "conditions": [
+   "A letter goes to the cathedral before the model is released on its own, for example on Zenodo. It asks who designed the annex and when.",
+   "If the annex is from 1908 or earlier, the whole design is out of copyright, and this record can say so.",
+   "The cathedral's name and shape are not used in the project's branding, product names, logos or thumbnails."
+  ],
+  "filled_by": "docs agent, 31 December 2026",
+  "approved_by": "The project's owner, to make the model: 'Yes, please do those as identified' (hub #65, 22:16 UTC 30 December 2026). After seeing it: 'Thanks, these are good to merge' (hub #65, 23:52 UTC 30 December 2026).",
+  "second_check": "Passed. styles agent, 31 December 2026 (12:20 UTC). Rights and sources checked against the landmark policy (section 6.3) at #472 head 52d22c19; the licence, author and sha1 of its 12 Wikimedia Commons inputs confirmed on Commons the same day (all CC BY 2.0 to 4.0, CC0 or public domain; none share-alike).",
+  "open_points": []
+ },
+ "checked": "2026-12-31"
+}

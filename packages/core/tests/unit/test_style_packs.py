@@ -255,6 +255,7 @@ def test_fingerprint_with_a_pack_carries_its_id_and_hash(tmp_path: Path) -> None
         "parapet": {"version": PARAPET_VERSION, "max_triangles": PARAPET_MAX_TRIANGLES},
         "gable": "7",  # ADR 0146: gable ends and cut wall tops, with a pack
         "look_of": "2",  # landmark looks found again for drawing (church windows)
+        "look_windows": "1",  # ADR 0157: a landmark look's own windows as a texture
         "walls": WALLS_VERSION,  # ADR 0078: the fit and shared walls
         "door": DOOR_VERSION,  # the pinned style draws doors on a facade texture
     }
