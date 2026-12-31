@@ -54,7 +54,7 @@ def fake(monkeypatch: pytest.MonkeyPatch) -> Iterator[None]:
     monkeypatch.setattr(rg_mod, "candidates", lambda kind: cands[kind])
     monkeypatch.setattr(
         rg_mod,
-        "_low_scientific",
+        "_scientific",
         lambda: {"pasture_grass": "Grassus pasturus", "low_native": "Nativus localis"},
     )
     rg_mod._filter.cache_clear()
@@ -160,3 +160,40 @@ def test_a_genus_model_is_added_by_any_of_its_climates() -> None:
     g = rg_mod.Range(frozenset({"AAA"}), frozenset(), None, ("wet tropical", "temperate"))
     assert g.suits(4) is True and g.suits(13) is False
     assert rg_mod.Range(frozenset(), frozenset(), None).suits(4) is None
+
+
+def test_a_generic_town_tree_prefers_models_of_the_region(
+    fake: None, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """ADR 0151 amendment: a tree with no species takes the archetype's models that grow
+    in the region (or whose genus does), then those whose climate suits, then any."""
+    monkeypatch.setattr(
+        rg_mod,
+        "_scientific",
+        lambda: {
+            "local": "Nativus localis",
+            "planted": "Exoticus plantatus",
+            "tropical": "Addus tropical",
+            "far": "Exoticus farus",
+        },
+    )
+    far = rg_mod.SiteAreas(near=("QQQ",), home=("QQQ",))
+    assert rg_mod.town_rank("local", HOME, 4) == 2
+    assert rg_mod.town_rank("planted", HOME, 4) == 2  # introduced: planted trees count
+    assert rg_mod.town_rank("tropical", far, 4) == 0  # no such climate here
+    assert rg_mod.town_rank("multistem", far, 4) == 1  # nothing known
+    names = ["local", "tropical", "far", "multistem"]
+    # "far" by its genus, which is introduced here (the checklist misses many planted trees)
+    assert rg_mod.prefer_for_town(names, HOME, 4) == ["local", "tropical", "far"]
+    assert rg_mod.prefer_for_town(["tropical", "multistem"], far, 4) == ["multistem"]
+    tree = {"kind": "round", "town": (HOME, 4)}
+    assert vs.candidate_models(tree, {"round": names}, set(names)) == ["local", "tropical", "far"]
+    named = {**tree, "models": ("multistem",)}  # a drawn species is never overruled
+    assert vs.candidate_models(named, {"round": names}, set(names)) == ["multistem"]
+
+
+def test_jacaranda_is_not_a_generic_choice_at_kaiapoi() -> None:
+    kaiapoi = rg_mod.site_areas(_box(172.66, -43.38))
+    names = ["oak_medium", "ash_medium", "jacaranda", "cabbage_tree", "multistem"]
+    got = rg_mod.prefer_for_town(names, kaiapoi, 4)
+    assert "jacaranda" not in got and "cabbage_tree" in got

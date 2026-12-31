@@ -44,7 +44,7 @@ RANGES_PATH = LIBRARY_DIR / "ranges.json"
 AREAS_PATH = LIBRARY_DIR / "areas.geojson"
 CATALOGUE_PATH = LIBRARY_DIR / "catalogue.json"
 #: The rule's version, for the fingerprint (with the two files' digests).
-RULE_VERSION = "1"
+RULE_VERSION = "2"
 #: How far beyond the AOI the site's botanical countries are taken.
 MARGIN_M = 50_000.0
 #: The added models' share of the row's weight, when some entries were kept.
@@ -266,9 +266,34 @@ def candidates(kind: Kind) -> tuple[Candidate, ...]:
 
 
 @lru_cache(maxsize=1)
-def _low_scientific() -> dict[str, str]:
+def _scientific() -> dict[str, str]:
     doc = json.loads(CATALOGUE_PATH.read_text(encoding="utf-8"))
     return {k: str(e.get("scientific_name") or "") for k, e in doc["models"].items()}
+
+
+def town_rank(model: str, areas: SiteAreas, biome: int) -> int:
+    """How well a library model suits a town tree with no species here (ADR 0151
+    amendment, "Where it doesn't apply"): 2 if it or its genus grows in the region
+    (native or introduced within the margin), 1 if its climate suits the biome or nothing
+    is known of it, 0 if neither. The generic choice keeps the best-ranked of its models."""
+    sci = _scientific().get(model, "")
+    rg, genus = load().of(sci), load().genus_of(sci)
+    if rg is None and genus is None:
+        return 1
+    near = frozenset(areas.near)
+    # the genus too: the checklist misses many planted trees (radiata pine in New Zealand)
+    if any(g is not None and (g.native | g.introduced) & near for g in (rg, genus)):
+        return 2
+    return 0 if biome and rg is not None and rg.suits(biome) is False else 1
+
+
+def prefer_for_town(names: list[str], areas: SiteAreas, biome: int) -> list[str]:
+    """The best-ranked of ``names`` by :func:`town_rank` (all of them on a tie)."""
+    if not names:
+        return names
+    ranks = {n: town_rank(n, areas, biome) for n in names}
+    best = max(ranks.values())
+    return [n for n in names if ranks[n] == best]
 
 
 @dataclass(frozen=True)
@@ -310,7 +335,7 @@ def _filter(
     r = load()
     here, home = frozenset(areas.near), frozenset(areas.home)
     strict = origin == "native"
-    sci = _low_scientific() if kind == "low" else {}
+    sci = _scientific() if kind == "low" else {}
     weights: dict[str, float] = {}
     routes: dict[str, str] = {}
     dropped: list[str] = []

@@ -886,6 +886,9 @@ def candidate_models(
     names = [n for n in tree.get("models") or () if n in lib] or list(sets[tree["kind"]])
     if tree.get("deciduous"):
         names = [n for n in names if n not in EVERGREEN] or names
+    town = tree.get("town")  # ADR 0151 amendment: a generic choice prefers local models
+    if town is not None and not tree.get("models"):
+        names = ranges_mod.prefer_for_town(names, town[0], int(town[1]))
     return names
 
 
@@ -1785,7 +1788,9 @@ class VegetationStage:
                          "height": t["top"] - t["base"], "crown_radius": t["crown_radius"],
                          "crown": crown_hex, "leaf_off": leaf_off, "deciduous": deciduous,
                          "phenology": pheno_code,
-                         "models": taxon_models}
+                         "models": taxon_models,
+                         **({"town": (site_areas, int(tree_biome[ti]))}
+                            if site_areas is not None and not taxon_models else {})}
                     )  # fmt: skip
                 archetype_counts[kind] = archetype_counts.get(kind, 0) + 1
                 tree_heights.append(t["height"])

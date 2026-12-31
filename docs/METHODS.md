@@ -3437,6 +3437,7 @@ With `vegetation.species_from_land: true`, tree species follow the land they sta
    - **Added:** library models native in a botanical country the AOI itself meets, whose climate suits the cell's biome and whose habitats include the cell's land. On grassland and cropland an introduced grass counts too. They share a quarter of the row's weight, or all of it when nothing was kept.
    - **Nothing left:** the row is used as it was.
    A stand-in's `reconstruction_method` says so. Products whose trees were chosen this way credit WCVP.
+8. **The generic choice** (a tree with no species) keeps the archetype's models that grow in the region (the species or its genus, native or introduced within 50 km). If there are none, it keeps those whose climate suits the biome. So a Kaiapoi street tree is no longer drawn as a jacaranda.
 
 ### Parameters
 
