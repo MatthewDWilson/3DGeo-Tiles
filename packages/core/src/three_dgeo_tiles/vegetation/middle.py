@@ -38,6 +38,9 @@ Cutout = Callable[[str], "npt.NDArray[np.uint8] | None"]
 KEEP_UNDER = 2500
 CARD_TRIANGLES = 1000
 BRANCH_TRIANGLES = 1000
+#: A tree of many branches gets more, so each keeps a segment and a half (a weeping willow's
+#: 249 branches hang bare in winter), up to this.
+MANY_BRANCH_TRIANGLES = 1600
 #: Branches that aren't rings lose too much of a bare tree below this.
 LOOSE_BRANCH_TRIANGLES = 2800
 MAX_ENLARGEMENT = 3.5
@@ -297,7 +300,8 @@ def middle_parts(
         if wood <= BRANCH_TRIANGLES:
             fixed[i] = q
         elif (tubes := _tubes(q)) is not None:
-            fixed[i] = slim_tubes(q, tubes, target)
+            many = min(MANY_BRANCH_TRIANGLES, 9 * len(tubes))
+            fixed[i] = slim_tubes(q, tubes, max(target, many))
         else:
             fixed[i] = simplified(q, max(12, round(LOOSE_BRANCH_TRIANGLES * own)))
 
