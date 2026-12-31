@@ -2,6 +2,12 @@
 
 All notable changes to 3DGeo-Tiles are recorded here. The format loosely follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions follow [Semantic Versioning](https://semver.org); see `VERSIONING.md` for the project's policy and why it starts at 0.1.0.
 
+## [0.309.3] — 2027-01-01
+
+### Documentation
+- **The `detailed` preset with library trees:** what it costs in size and drawing time, the one-off download of 260 MB, and what the seasons add on top of it (`docs/detail.md` and the pages that mention it).
+- **Corrected in METHODS, PRODUCTS and ADD-A-LOCATION:** the metadata schema is 1.6.0 with its newer columns; modelled ground is lowered under large buildings; the choice of tree models by region also runs without the land map; the `detailed` style has street furniture (#516).
+
 ## [0.309.2] — 2027-01-01
 
 ### Fixed
