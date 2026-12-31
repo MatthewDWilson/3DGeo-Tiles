@@ -179,7 +179,8 @@ class _Front(Front):
 def _bodies(w: _Front) -> None:
     """The walls behind the fronts, up to just under the roofs."""
     q, s = QUEEN, SQUARE
-    for mat, out, z0, z1 in (("basalt", -0.35, FOOT, BASE), ("wall", -BACK, BASE - 0.1, 35.75)):  # noqa: E501  # fmt: skip
+    layers = (("basalt", -0.35, FOOT, BASE), ("wall", -BACK, BASE - 0.1, 35.75))
+    for mat, out, z0, z1 in layers:
         w.upright(mat, [_at(q, 42.2, out), _at(q, 81.9, out), _at(s, 7.65, out), _at(s, 47.3, out)], z0, z1)  # noqa: E501  # fmt: skip
         z1 = min(z1, LOW - 0.1)
         w.upright(mat, [_at(q, 81.0, out), _at(q, 88.0, out), _at(s, 1.2, out), _at(s, 8.5, out)], z0, z1)  # noqa: E501  # fmt: skip
@@ -398,8 +399,8 @@ def _vent(f: Front, x: float, y: float, z: float, size: float) -> None:
     for k in range(2):
         a = z + (0.2 + 0.5 * k) * size
         f.m.tapered("stone", (x, y), [(0.74 * size, a), (0.6 * size, a + 0.2 * size)])
-    f.m.tapered("stone", (x, y), [(0.78 * size, z + 1.2 * size), (0.62 * size, z + 1.45 * size),
-                                  (0.3 * size, z + 1.85 * size), (0.03, z + 2.2 * size)])  # noqa: E501  # fmt: skip
+    cap = [(0.78, 1.2), (0.62, 1.45), (0.3, 1.85), (0.03 / size, 2.2)]
+    f.m.tapered("stone", (x, y), [(r * size, z + h * size) for r, h in cap])
 
 
 def _roofs(w: _Front) -> None:
