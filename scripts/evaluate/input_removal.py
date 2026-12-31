@@ -11,7 +11,7 @@ global stand-ins, so the downloads are the same files and only the removed input
 (:data:`VARIANTS`). An input with a role the pipeline cannot do without is replaced by its
 global stand-in; the others are just left out.
 
-Three steps, each re-runnable::
+The steps, each re-runnable::
 
     # once: a lock with the national sources, extended with the global ones
     pixi run 3dgeo-tiles sources add model.zurich_g30_dtm model.zurich_g30_dsm \\
@@ -22,10 +22,11 @@ Three steps, each re-runnable::
     input_removal.py build --lock ALL.json --out DIR [--only VARIANT ...] [--workers N]
     input_removal.py score --out DIR --reference-lock OFFICIAL.json --reference-data DIR
     input_removal.py table --out DIR
+    input_removal.py figure --out DIR --png FIGURE.png
 
 ``build`` writes each variant's lock, pipeline config and style under ``DIR/inputs`` and
 publishes to ``DIR/products/<variant>``. ``score`` writes ``DIR/scores.json``; ``table``
-prints it as Markdown.
+prints it as Markdown and ``figure`` draws it.
 
 The official models score where a roof stands, in metres above sea level. That says
 nothing about a building's height above its own ground: ground that is too high hides a
@@ -54,7 +55,7 @@ import copy
 import json
 import subprocess
 import sys
-from collections.abc import Mapping
+from collections.abc import Callable, Mapping
 from dataclasses import dataclass
 from pathlib import Path
 from typing import TYPE_CHECKING, Any
@@ -377,6 +378,64 @@ def table(doc: Mapping[str, Any]) -> str:
     return "\n".join(out) + "\n"
 
 
+#: The figure's panels: title, how to read it, the value, and whether it is a share.
+PANELS: tuple[tuple[str, str, Callable[[Mapping[str, Any]], float], bool], ...] = (
+    ("Roof level", "RMSE in metres", lambda r: r["buildings"]["height_m"]["rmse"], False),
+    ("Height above ground", "RMSE in metres, from the full build",
+     lambda r: r["against_full"]["height_above_ground_m"]["rmse"], False),
+    ("Ground", "RMSE in metres", lambda r: r["terrain_m"]["rmse"], False),
+    ("Real canopy drawn", "% of its area",
+     lambda r: 100 * r["trees"]["canopy_drawn_share"], True),
+    ("Roof colour from imagery", "% of buildings",
+     lambda r: 100 * r["against_full"]["roof_colour_share"], True),
+    ("Same building type", "% of buildings, as in the full build",
+     lambda r: 100 * r["against_full"]["same_archetype_share"], True),
+)  # fmt: skip
+
+
+def figure(doc: Mapping[str, Any], path: Path) -> None:
+    """The scores as six small bar charts, a bar per build. A bar is blue where the build
+    differs from the full one, and grey where it doesn't."""
+    import matplotlib
+
+    matplotlib.use("Agg")
+    from matplotlib import pyplot as plt
+
+    ink, soft, grid, blue, grey = "#191919", "#666666", "#e7e7e7", "#257de0", "#b4b4b4"
+    rows = list(doc.values())
+    y = np.arange(len(rows))
+    fig, axes = plt.subplots(2, 3, figsize=(12, 7.4), sharey=True, dpi=130)
+    for ax, (title, note, value, share) in zip(axes.flat, PANELS, strict=True):
+        v = np.array([value(r) for r in rows], dtype=float)
+        top = 100.0 if share else max(float(v.max()) * 1.18, 1.0)
+        changed = np.abs(v - v[0]) > 0.01 * top
+        ax.barh(y, v, height=0.6, color=[blue if c else grey for c in changed], zorder=2)
+        for i, x in enumerate(v):
+            text = f"{x:.0f}" if share else f"{x:.1f}"
+            ax.annotate(text, (x, i), xytext=(4, 0), textcoords="offset points",
+                        va="center", fontsize=9, color=ink)  # fmt: skip
+        ax.set_xlim(0, top * (1.12 if share else 1.0))
+        ax.set_title(title, loc="left", fontsize=11.5, color=ink, pad=22, fontweight="bold")
+        ax.annotate(note, (0, 1), xytext=(0, 7), xycoords="axes fraction",
+                    textcoords="offset points", fontsize=9, color=soft)  # fmt: skip
+        ax.grid(axis="x", color=grid, linewidth=0.8, zorder=0)
+        ax.tick_params(length=0, labelsize=9, colors=soft)
+        for side in ax.spines.values():
+            side.set_visible(False)
+        if share:
+            ax.set_xticks([0, 50, 100])
+    axes[0, 0].set_yticks(y, [r["title"] for r in rows])
+    axes[0, 0].invert_yaxis()
+    for ax in axes[:, 0]:
+        ax.tick_params(axis="y", labelsize=10, labelcolor=ink)
+    fig.text(0.01, 0.012, "Top row: shorter is better. Bottom row: longer is better. "
+             "Grey: no change from the full build.", fontsize=9.5, color=soft)  # fmt: skip
+    fig.tight_layout(rect=(0, 0.035, 1, 1), h_pad=2.2, w_pad=1.6)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    fig.savefig(path, facecolor="#ffffff", metadata={"Software": None})
+    plt.close(fig)
+
+
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__.split("\n", 1)[0])
     sub = ap.add_subparsers(dest="step", required=True)
@@ -392,13 +451,17 @@ def main() -> int:
     q.add_argument("--keep-buildings", action="store_true",
                    help="don't score a build's buildings again if its report is newer")  # fmt: skip
     t = sub.add_parser("table")
-    for s in (p, q, t):
+    f = sub.add_parser("figure")
+    f.add_argument("--png", type=Path, required=True)
+    for s in (p, q, t, f):
         s.add_argument("--out", type=Path, required=True)
     args = ap.parse_args()
     if args.step == "build":
         build(args)
     elif args.step == "score":
         score(args)
+    elif args.step == "figure":
+        figure(json.loads((args.out / "scores.json").read_text()), args.png)
     else:
         sys.stdout.write(table(json.loads((args.out / "scores.json").read_text())))
     return 0
