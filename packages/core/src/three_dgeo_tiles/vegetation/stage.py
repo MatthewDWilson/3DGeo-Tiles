@@ -97,6 +97,7 @@ from three_dgeo_tiles.vegetation import archetypes as arch
 from three_dgeo_tiles.vegetation import contexts as vcx
 from three_dgeo_tiles.vegetation import leaf_habit, phenology, recorded, taxa
 from three_dgeo_tiles.vegetation import mixes as mixes_mod
+from three_dgeo_tiles.vegetation import ranges as ranges_mod
 from three_dgeo_tiles.vegetation import season as season_mod
 from three_dgeo_tiles.vegetation.chm import (
     CROWN_MASK_M,
@@ -990,6 +991,7 @@ def land_qa(
     mixes: Mapping[str, int],
     no_shape: Mapping[str, int],
     recorded_part: Mapping[str, Any] | None = None,
+    ranges_part: Mapping[str, Any] | None = None,
 ) -> dict[str, Any]:
     """QA ``species_from_land`` (ADR 0151): nothing when off; a ``skipped`` note when on
     but there is no land map, so the result is never silent. ``recorded`` (step 2) is
@@ -1013,7 +1015,31 @@ def land_qa(
             "country": site.country,
             **({"skipped": NO_LAND_MAP} if site.map_path is None else {}),
             **rec,
+            **({"natural_range": dict(ranges_part)} if ranges_part else {}),
         }
+    }
+
+
+def ranges_qa(
+    areas: ranges_mod.SiteAreas | None,
+    routes: Mapping[str, int],
+    dropped: Mapping[str, int],
+    no_climate: set[str],
+) -> dict[str, Any] | None:
+    """QA of the natural-range filter (ADR 0151 amendment): the site's botanical
+    countries, trees by route, the share of trees on natural land kept as introduced, the
+    entries dropped (with the trees whose row dropped them) and the catalogue species
+    left out for want of a climate."""
+    if areas is None:
+        return None
+    total = sum(routes.values())
+    return {
+        "areas": {"near": list(areas.near), "home": list(areas.home)},
+        "trees": {k: int(routes.get(k, 0)) for k in ranges_mod.ROUTES},
+        "introduced_share": round(routes.get("introduced", 0) / total, 4) if total else 0.0,
+        "dropped": dict(sorted(dropped.items())),
+        "no_climate": sorted(no_climate),
+        "source": ranges_mod.credit(),
     }
 
 
@@ -1105,6 +1131,23 @@ def _land_mix(
         realm=site.realm_of(e) if e else None,
         country=site.country,
     )
+
+
+def _ranged(
+    mix: mixes_mod.Mix,
+    props: Mapping[str, npt.NDArray[np.uint8]],
+    biome: npt.NDArray[np.int64],
+    areas: ranges_mod.SiteAreas,
+    i: int,
+) -> ranges_mod.Filtered:
+    """Tree ``i``'s mix row filtered by natural range (ADR 0151 amendment of 1 January
+    2027), on the land and origin the row was picked for."""
+    land = LAND_PROPERTIES["land"][int(props["land"][i])]
+    return ranges_mod.filter_entries(
+        mix.trees, kind="trees", land=LAND_FOR_TREES.get(land, land),
+        origin=LAND_PROPERTIES["origin"][int(props["origin"][i])],
+        biome=int(biome[i]) or None, areas=areas,
+    )  # fmt: skip
 
 
 def _mix_refs(
@@ -1293,6 +1336,7 @@ class VegetationStage:
                 "mixes": mixes_mod.versions(drafts=_mix_drafts(ctx)),
                 "taxa_resolve": taxa.RESOLVE_VERSION,
                 "crown_colours": _crown_colours_sha(),
+                "natural_range": {"rule": ranges_mod.RULE_VERSION, **ranges_mod.digests()},
             }
         return out
 
@@ -1514,6 +1558,11 @@ class VegetationStage:
         weights_no_match = 0
         no_shape_match: dict[str, int] = {}
         mixes_used: dict[str, int] = {}
+        range_routes: dict[str, int] = {}
+        range_dropped: dict[str, int] = {}
+        range_no_climate: set[str] = set()
+        stand_ins: set[str] = set()  # trees whose species stands in for a relative
+        site_areas = ranges_mod.site_areas(ctx.aoi.crs84) if land_site is not None else None
         if land_site is not None:
             tree_props = land_site.properties_at(txs, tys)
             tree_eco, tree_biome = land_site.ecoregion_at(txs, tys)
@@ -1573,17 +1622,25 @@ class VegetationStage:
                     mix = _land_mix(
                         land_site, land_mixes, vctx, tree_props, tree_eco, tree_biome, ti
                     )
-                    if mix is not None:
+                    if mix is not None and site_areas is not None:
+                        rf = _ranged(mix, tree_props, tree_biome, site_areas, ti)
+                        for n in rf.dropped:
+                            range_dropped[n] = range_dropped.get(n, 0) + 1
+                        range_no_climate.update(rf.no_climate)
                         pick = taxa.draw(
                             style.rng(f"{fid}/species"), kind, t["height"],
-                            _weighted(mix.trees), MODEL_HEIGHTS,
+                            _weighted(rf.weights), MODEL_HEIGHTS,
                         )  # fmt: skip
                         if pick is None:
                             no_shape_match[mix.id] = no_shape_match.get(mix.id, 0) + 1
                         else:
                             taxon, taxon_models = pick
                             taxa_drawn[taxon] = taxa_drawn.get(taxon, 0) + 1
-                            taxon_leaf = _leaf_of(mix.trees).get(taxon, "")
+                            taxon_leaf = _leaf_of(rf.weights).get(taxon, "")
+                            route = rf.routes.get(taxon, rf.row_route)
+                            range_routes[route] = range_routes.get(route, 0) + 1
+                            if route == "stand_in":
+                                stand_ins.add(fid)
                             mixes_used[mix.id] = mixes_used.get(mix.id, 0) + 1
                             source = "global_land_cover"
                             tree_refs.setdefault(fid, set()).update(
@@ -1700,6 +1757,12 @@ class VegetationStage:
                         f"archetype {kind} ({detail})"
                         if t.get("filled")
                         else f"CHM peak + watershed crown; archetype {kind} ({detail})"
+                    )
+                    + (
+                        f"; species {taxon} stands in for a relative not native here "
+                        "(ADR 0151, natural range)"
+                        if fid in stand_ins
+                        else ""
                     ),
                     "synthetic_appearance": 1,
                     "style_profile": style.ref,
@@ -1983,6 +2046,7 @@ class VegetationStage:
                 mixes_used,
                 no_shape_match,
                 recorded_qa(rec_pts, rec_match, rec_qa),
+                ranges_qa(site_areas, range_routes, range_dropped, range_no_climate),
             ),
             **({"leaf_habit": dict(sorted(leaf_counts.items()))} if leaf_counts else {}),
             **(
@@ -2034,8 +2098,13 @@ class VegetationStage:
             **summary,
             # Photo textures in the tree library, credited in ATTRIBUTION.md (ADR 0088)
             **(
-                {"asset_credits": inst_qa["texture_credits"]}
-                if inst_qa and inst_qa.get("texture_credits")
+                {
+                    "asset_credits": [
+                        *((inst_qa or {}).get("texture_credits") or ()),
+                        *([ranges_mod.asset_credit()] if sum(range_routes.values()) else []),
+                    ]
+                }
+                if (inst_qa and inst_qa.get("texture_credits")) or sum(range_routes.values())
                 else {}
             ),
             # A user species-area file is a source of the product (ADR 0104)
