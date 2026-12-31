@@ -47,6 +47,7 @@ Models of well-known buildings that the project has made itself. [ADR 0156](../d
 | Mona Vale homestead | Christchurch | 0.11 m in any direction; 0.12 m on the chimneys | 1.15 m; 1.45 m on the chimneys, most of which it loses | 7,850 | Out of copyright; opt-in and removed on request |
 | Lyttelton Timeball Station, the tower | Lyttelton | 0.13 m in any direction, from the top of the tower | 0.87 m: a plain block without the ball and the mast | 5,066 | The design is out of copyright, but the plain concrete side of 2018 may not be: opt-in, removed on request |
 | Wharf Office Building (Shed 7) | Wellington | 0.34 m in any direction; 0.41 m on the walls | 0.49 m; 0.96 m on the walls | 14,936 | The design is out of copyright, but plain later parts on the roof may not be: opt-in, removed on request |
+| Head Office and Bond Store (Wellington Museum) | Wellington | 0.16 m in any direction; 0.09 m on the roof and its dormers | 0.57 m; 0.57 m on the same roof | 14,770 | The design is out of copyright, but the plain lift tower behind it may not be: opt-in, removed on request |
 | ChristChurch Cathedral, before the 2011 earthquakes (the default) | Christchurch | 0.18 m on the roofs that still stand | 0.21 m on the same roofs; no tower or west front, which are gone | 14,698 | Out of copyright; opt-in and removed on request |
 | ChristChurch Cathedral, as surveyed in December 2024 | Christchurch | 0.15 m (median, not RMSE) from a 1 m grid | 0.31 m (median) | 7,954 | As above |
 
@@ -1056,3 +1057,27 @@ Distance from the 27,678 LiDAR points of 2019 on the building, in any direction,
 - **Not seen in a photograph:** the northern half of the east side and most of its ground floor. They repeat the bays that are seen.
 - **Left out:** the lettering, the carving, and the joints between the blocks of the ground floor.
 - **Rights:** Clere died in 1952. We don't know who designed the parapet of 1936, the awning, or the terraces and boxes on the roof.
+
+## Head Office and Bond Store (Wellington Museum), Wellington
+
+![Left: a plain grey block with a ragged sloping top. Right: the model, a long pale blue building with two storeys of large windows, a steep grey roof with a row of dormer windows, seven squares of ironwork with flagpoles, and red doors](../evidence/building-models/bond-store-current-code.jpg)
+
+*Left: what the code makes today from the same LiDAR. Right: the model, from the north-west. Drawn with a simple script, not in the viewer. LiDAR: Wellington City Council and Toitū Te Whenua Land Information New Zealand, CC BY 4.0.*
+
+The Wellington Harbour Board's head office and its warehouse for goods waiting for customs duty, designed by Frederick de Jersey Clere and finished in 1892. It stands beside the Wharf Office Building and is the Wellington Museum today.
+
+Distance from the 21,831 LiDAR points of 2019 on the building, in any direction, in metres:
+
+| Part | Points | The model, RMSE | Today's code, RMSE |
+|---|---|---|---|
+| All | 21,831 | 0.16 | 0.57 |
+| Steep roof with its dormers, and the flat roof | 12,395 | 0.09 | 0.57 |
+| Walls and cornice | 2,646 | 0.14 | 0.65 |
+| Machinery and other things on the flat roof | 5,032 | 0.26 | 0.58 |
+| Lift tower and bridge | 1,758 | 0.23 | 0.47 |
+
+- **What it adds:** 32 dormer windows, the small tower on the west side, seven squares of ironwork with their flagpoles, the cornice and the string course, the pilasters and the windows, and the north door with its fanlight and balcony.
+- **Sizes:** the plan, the roof and the flagpoles from LiDAR. The windows, pilasters and doors come from three photographs whose cameras were worked out from LiDAR.
+- **Not seen in a photograph:** the south side, which repeats the north side without its door, and most of the east side, which repeats the bays of the west side.
+- **Left out:** the lettering, the signs and flags, and the picture on the main door. The machinery on the roof is plain boxes.
+- **Rights:** Clere died in 1952. We don't know who designed the lift tower behind the building or the bridge to it.

@@ -57,6 +57,7 @@ DIGESTS = {
     "stone_store_kerikeri": "3d98693b0496cafc",
     "victoria_clock_tower": "dfac15a2c7e4c39c",
     "wharf_office_wellington": "327fcd6017b3aa8b",
+    "bond_store_wellington": "a2af573704b9a284",
 }
 
 
@@ -1014,3 +1015,22 @@ def test_wharf_office_matches_its_measurements() -> None:
         wide = dome[np.hypot(dome[:, 0] - x, dome[:, 1] - y) > 0.025]  # without the rod on top
         assert wide[:, 2].max() + 2.0 == pytest.approx(top, abs=0.01)
     assert m.bounds[1][2] + 2.0 == pytest.approx(23.6, abs=0.01)
+
+
+def test_bond_store_matches_its_measurements() -> None:
+    """The cornice, the roof's edge, the dormers and the flagpoles from LiDAR, in the building's
+    own axes: x to the south along the west front, y to the back."""
+    m = models.build("bond_store_wellington").placed(-277.33, (0, 0), -1.85)
+    v = {k: np.concatenate([q.vertices for q in m.solids if q.material == k]) for k in ("trim", "kerb", "iron_roof", "pole", "red")}  # noqa: E501  # fmt: skip
+    lip = v["trim"][np.isclose(v["trim"][:, 2], 12.72, atol=1e-3)][:, :2] + [-1.57, -0.43]
+    assert lip.min(0) == pytest.approx([-30.25, -8.24], abs=0.01)
+    assert lip.max(0) == pytest.approx([27.1, 7.38], abs=0.01)
+    length = lip[:, 0].max() - lip[:, 0].min()
+    assert length == pytest.approx(57, abs=0.5), "Heritage New Zealand gives 57 m"
+    assert v["kerb"][:, 2].max() == pytest.approx(19.05, abs=0.01)
+    peaks = {round(float(z), 2) for z in v["iron_roof"][:, 2]}
+    assert {16.25, 16.42, 16.8} <= peaks
+    tops = v["pole"][v["pole"][:, 2] > 22][:, 2]
+    assert {round(float(z), 1) for z in tops} == {22.2, 22.3, 22.4, 23.7}
+    assert v["red"][:, 0].max() - 1.57 < -29.5, "the red arch is on the north side"
+    assert m.bounds[1][2] == pytest.approx(23.7, abs=0.01)
