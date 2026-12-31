@@ -68,6 +68,7 @@ from three_dgeo_tiles.pipeline.runner import (
     Workspace,
     style_of,
 )
+from three_dgeo_tiles.prepare.lidar import survey_has_classes
 from three_dgeo_tiles.style import pick_colour
 from three_dgeo_tiles.surfaces import (
     DemSampler,
@@ -332,7 +333,7 @@ def _hollow_crowns(
 def vegetation_mode(histogram: dict[str, int], cfg: dict[str, Any]) -> str:
     """``classes`` if any of the vegetation classes is in the AOI, else ``fallback``
     (plan §6.8 step 1; 3DEP Tucson has none, ADR 0065)."""
-    present = sum(int(histogram.get(str(c), 0)) for c in cfg["classes"])
+    present = survey_has_classes(histogram, cfg["classes"])
     return "classes" if present or not cfg.get("fallback") else "fallback"
 
 

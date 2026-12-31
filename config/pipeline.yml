@@ -63,6 +63,15 @@ buildings:          # plan §6.5, §6.6; roofer pinned in ADR 0016
   # LiDAR building points are more than margin_m above that cell, roofer runs again without
   # them; with a larger share the building is newer than the DSM and is kept. null: off.
   surface_check: {over_m: 5.0, margin_m: 1.0, max_point_share: 0.5}
+  # Trees over a roof (ADR 0016): only where the survey has none of tree_classes. A building
+  # point is kept if it lies within reach_m of a smooth surface of at least min_area_m2,
+  # made of points whose `neighbours` nearest lie within flat_m (RMS) of a plane. With no
+  # such surface, an outline where at least min_multi_share of the points are from pulses
+  # with several echoes (leaves) has no visible roof; with ground seen under
+  # min_ground_share of it, only trees stand there, and `unobserved` applies. null: off.
+  solid_roofs: {tree_classes: [3, 4, 5], neighbours: 16, flat_m: 0.08, link_m: 0.8,
+                min_area_m2: 4.0, reach_m: 0.6, min_multi_share: 0.4,
+                min_ground_share: 0.5}
   # Buildings under a mapped bridge (ADR 0016, #381): the points from the deck up are left
   # out when the gap_m below it is empty, and the roof is made again. Null: no check.
   deck_check: {reach_m: 6.0, min_height_m: 5.0, below_m: 2.0, gap_m: 6.0, max_gap_share: 0.02,

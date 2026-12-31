@@ -21,7 +21,7 @@ import json
 import shutil
 import zipfile
 from collections import Counter
-from collections.abc import Sequence
+from collections.abc import Iterable, Mapping, Sequence
 from pathlib import Path
 from typing import Any
 
@@ -38,6 +38,12 @@ def laz_name(name: str) -> str:
     """Output tile name: ``x.las.zip`` and ``x.las`` become ``x.laz``; ``x.laz`` stays."""
     name = name.removesuffix(".zip")
     return name[: -len(".las")] + ".laz" if name.lower().endswith(".las") else name
+
+
+def survey_has_classes(histogram: Mapping[str, int], classes: Iterable[int]) -> bool:
+    """Whether any of ``classes`` is in a class histogram (``class_histogram.json``). Some
+    surveys have no tree classes at all (3DEP Tucson and Burlington, ADR 0065)."""
+    return any(int(histogram.get(str(c), 0)) > 0 for c in classes)
 
 
 def assigned_srs(entry: Any) -> str | None:

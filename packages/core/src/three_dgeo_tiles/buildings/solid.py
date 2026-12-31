@@ -1,0 +1,214 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+"""Trees over a roof, in a LiDAR survey without tree classes (ADR 0016, amendment).
+
+``prepare`` gives the building class to every unclassified point more than 2 m above the
+ground inside an outline. Where a survey sorts its trees into their own classes, that is
+right. Some surveys don't (USGS 3DEP in Vermont and Arizona): there a branch over a house
+got the building class too, and houses 5 m high were drawn 20 m tall.
+
+A roof is a large smooth surface; leaves are not. So at such a survey a building point is
+kept only if it lies on, or just beside, a **solid surface**:
+
+1. A point is *flat* if its pulse gave one echo and its nearest neighbours lie on one
+   plane, within ``flat_m`` (RMS). Walls and steeper planes don't count.
+2. Flat points that are neighbours, no more than ``link_m`` apart, form one surface.
+   A surface smaller than ``min_area_m2`` is dropped: small flat patches occur in trees.
+3. Every building point within ``reach_m`` of a surface is kept, so edges, ridges and
+   small parts of the roof stay.
+4. An outline left with fewer than ``MIN_ROOF_POINTS`` has no roof that can be seen, if at
+   least ``min_multi_share`` of its points come from pulses with several echoes, as leaves
+   give. With fewer, it is a small or rough roof, and keeps all its points.
+
+The plane is fitted as z = ax + by + c, in closed form: no linear-algebra library is
+involved, so the result doesn't depend on the processor.
+"""
+
+from __future__ import annotations
+
+import json
+from collections.abc import Mapping, Sequence
+from dataclasses import dataclass, field
+from pathlib import Path
+from typing import Any
+
+import numpy as np
+import numpy.typing as npt
+import pdal
+import shapely
+from scipy.sparse import coo_matrix
+from scipy.sparse.csgraph import connected_components
+from scipy.spatial import cKDTree
+from shapely.geometry.base import BaseGeometry
+
+from three_dgeo_tiles import crs
+from three_dgeo_tiles.buildings.lod1 import MIN_LIDAR_POINTS
+from three_dgeo_tiles.buildings.roofer import LAZ_MARGIN_M
+
+FloatArray = npt.NDArray[np.float64]
+BoolArray = npt.NDArray[np.bool_]
+
+#: Points handled at a time.
+CHUNK = 200_000
+#: Planes steeper than this are walls (rise over run; about 75 degrees).
+MAX_SLOPE = 3.7
+#: Fewer roof points than this don't give a height (``lod1.MIN_LIDAR_POINTS``).
+MIN_ROOF_POINTS = MIN_LIDAR_POINTS
+#: Side of the cells that a surface's area is counted in, and the ground's.
+AREA_CELL_M = 0.5
+GROUND_CELL_M = 1.0
+
+
+def plane_fit(q: FloatArray) -> tuple[FloatArray, FloatArray]:
+    """For groups of points ``q`` (groups, points, 3): the RMS distance from the group's
+    best plane z = ax + by + c, and the plane's slope. Points on one line in plan have no
+    plane: infinite."""
+    d = q - q.mean(axis=1, keepdims=True)
+    x, y, z = d[..., 0], d[..., 1], d[..., 2]
+    xx, yy, xy = (x * x).sum(1), (y * y).sum(1), (x * y).sum(1)
+    xz, yz, zz = (x * z).sum(1), (y * z).sum(1), (z * z).sum(1)
+    det = xx * yy - xy * xy
+    ok = det > 1e-4 * np.maximum(xx + yy, 1e-12) ** 2
+    safe = np.where(ok, det, 1.0)
+    a, b = (xz * yy - yz * xy) / safe, (yz * xx - xz * xy) / safe
+    left = np.maximum(zz - a * xz - b * yz, 0.0) / q.shape[1]
+    slope = np.hypot(a, b)
+    rms = np.sqrt(left / (1.0 + slope * slope))
+    return np.where(ok, rms, np.inf), np.where(ok, slope, np.inf)
+
+
+def solid_points(xyz: FloatArray, one_echo: BoolArray, cfg: Mapping[str, Any]) -> BoolArray:
+    """Which building points lie on a solid surface, or beside one (module docstring)."""
+    n, k = len(xyz), int(cfg["neighbours"])
+    keep = np.zeros(n, dtype=bool)
+    if n < k:
+        return keep
+    xyz = xyz - np.floor(xyz.min(axis=0))
+    tree = cKDTree(xyz)
+    flat = np.zeros(n, dtype=bool)
+    near = np.empty((n, k), dtype=np.int64)
+    link = np.zeros((n, k), dtype=bool)
+    for at in range(0, n, CHUNK):
+        s = slice(at, at + CHUNK)
+        dist, idx = tree.query(xyz[s], k=k)
+        rms, slope = plane_fit(xyz[idx])
+        flat[s] = one_echo[s] & (rms < float(cfg["flat_m"])) & (slope < MAX_SLOPE)
+        near[s], link[s] = idx, dist <= float(cfg["link_m"])
+    seeds = np.flatnonzero(flat)
+    if not len(seeds):
+        return keep
+    link &= flat[:, None] & flat[near]
+    i, j = np.nonzero(link)
+    graph = coo_matrix((np.ones(len(i), dtype=np.int8), (i, near[i, j])), shape=(n, n))
+    _, label = connected_components(graph, directed=False)
+    cells = np.floor(xyz[seeds, :2] / AREA_CELL_M).astype(np.int64)
+    cells = np.unique(np.column_stack([label[seeds], cells]), axis=0)
+    area = np.bincount(cells[:, 0], minlength=int(label.max()) + 1) * AREA_CELL_M**2
+    surface = seeds[area[label[seeds]] >= float(cfg["min_area_m2"])]
+    if not len(surface):
+        return keep
+    reach = float(cfg["reach_m"])
+    dist, _ = cKDTree(xyz[surface]).query(xyz, distance_upper_bound=reach)
+    out: BoolArray = np.isfinite(dist)
+    return out
+
+
+@dataclass
+class Cleaned:
+    """What :func:`clean` did to one batch."""
+
+    path: Path
+    #: Building points inside the outlines.
+    points: int = 0
+    #: Those left out as trees, per building.
+    left_out: dict[str, int] = field(default_factory=dict)
+    #: Buildings with no roof that can be seen, and whether the LiDAR saw the ground
+    #: there (then nothing stands there but trees).
+    no_roof: dict[str, bool] = field(default_factory=dict)
+
+    def summary(self) -> dict[str, Any]:
+        """For the QA report."""
+        return {
+            "points": self.points,
+            "points_left_out": sum(self.left_out.values()),
+            "buildings": len(self.left_out),
+            "no_roof": sorted(self.no_roof),
+            "only_trees": sorted(f for f, ground in self.no_roof.items() if ground),
+        }
+
+
+def ground_share(g: BaseGeometry, ground_xy: FloatArray) -> float:
+    """The share of the outline's cells (1 m) that hold a ground point."""
+    x0, y0, x1, y1 = np.floor(np.asarray(g.bounds) / GROUND_CELL_M)
+    xs, ys = np.meshgrid(np.arange(x0, x1 + 1), np.arange(y0, y1 + 1))
+    centre = (np.column_stack([xs.ravel(), ys.ravel()]) + 0.5) * GROUND_CELL_M
+    inside = centre[shapely.contains_xy(g, centre[:, 0], centre[:, 1])]
+    if not len(inside):
+        return 0.0
+    want = {(int(a), int(b)) for a, b in np.floor(inside / GROUND_CELL_M)}
+    seen = {(int(a), int(b)) for a, b in np.unique(np.floor(ground_xy / GROUND_CELL_M), axis=0)}
+    return len(want & seen) / len(want)
+
+
+def clean(
+    laz: Sequence[str], polys: Mapping[str, BaseGeometry], cfg: Mapping[str, Any], path: Path
+) -> Cleaned:
+    """Write the ground points and the solid building points around ``polys`` to ``path``."""
+    near = shapely.union_all([shapely.box(*g.buffer(LAZ_MARGIN_M).bounds) for g in polys.values()])
+    parts = []
+    for f in laz:
+        stages: list[dict[str, Any]] = [
+            {"type": "readers.las", "filename": f},
+            {
+                "type": "filters.expression",
+                "expression": "Classification == 2 || Classification == 6",
+            },
+            {"type": "filters.crop", "polygon": near.wkt},
+        ]
+        pipe = pdal.Pipeline(json.dumps(stages))
+        if pipe.execute():
+            a = pipe.arrays[0]
+            xyz = np.column_stack([a[c].astype(np.float64) for c in ("X", "Y", "Z")])
+            parts.append((xyz, a["Classification"] == 6, a["NumberOfReturns"] <= 1))
+    out = Cleaned(path)
+    xyz = np.concatenate([p[0] for p in parts]) if parts else np.zeros((0, 3))
+    roof = np.concatenate([p[1] for p in parts]) if parts else np.zeros(0, dtype=bool)
+    one = np.concatenate([p[2] for p in parts]) if parts else np.zeros(0, dtype=bool)
+    solid = np.zeros(len(xyz), dtype=bool)
+    solid[roof] = solid_points(xyz[roof], one[roof], cfg)
+
+    ids = sorted(polys)
+    tree = shapely.STRtree([polys[i] for i in ids])
+    pi, fi = tree.query(shapely.points(xyz[:, :2]), predicate="within")
+    m = len(ids)
+    total = np.bincount(fi[roof[pi]], minlength=m)
+    kept = np.bincount(fi[solid[pi]], minlength=m)
+    several = np.bincount(fi[(roof & ~one)[pi]], minlength=m)
+    for k in np.flatnonzero((total > 0) & (kept < MIN_ROOF_POINTS)):
+        mine = pi[fi == k]
+        if several[k] < float(cfg["min_multi_share"]) * total[k]:
+            solid[mine[roof[mine]]] = True
+            continue
+        seen = ground_share(polys[ids[k]], xyz[mine[~roof[mine]], :2])
+        out.no_roof[ids[k]] = seen >= float(cfg["min_ground_share"])
+    dropped = np.bincount(fi[(roof & ~solid)[pi]], minlength=m)
+    out.points = int(total.sum())
+    out.left_out = {ids[k]: int(dropped[k]) for k in np.flatnonzero(dropped)}
+
+    keep = ~roof | solid
+    merged = np.empty(
+        int(keep.sum()),
+        dtype=[("X", "<f8"), ("Y", "<f8"), ("Z", "<f8"), ("Classification", "u1")],
+    )
+    for c, axis in enumerate("XYZ"):
+        merged[axis] = xyz[keep, c]
+    merged["Classification"] = np.where(roof[keep], 6, 2)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    writer: dict[str, Any] = {
+        "type": "writers.las",
+        "filename": str(path),
+        "a_srs": crs.horizontal_crs(),
+    }
+    for axis in "xyz":
+        writer[f"scale_{axis}"], writer[f"offset_{axis}"] = 0.001, "auto"
+    pdal.Pipeline(json.dumps([writer]), arrays=[merged]).execute()
+    return out

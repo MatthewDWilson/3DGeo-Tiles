@@ -44,7 +44,7 @@ from three_dgeo_tiles import crs, detail, provenance, textures
 from three_dgeo_tiles.barriers import porches as barrier_porches
 from three_dgeo_tiles.buildings import archetypes as arch_mod
 from three_dgeo_tiles.buildings import balcony as balcony_mod
-from three_dgeo_tiles.buildings import colour, decks, landmarks, looks_colour, surface_check
+from three_dgeo_tiles.buildings import colour, decks, landmarks, looks_colour, solid, surface_check
 from three_dgeo_tiles.buildings import door as door_mod
 from three_dgeo_tiles.buildings import eaves as eaves_mod
 from three_dgeo_tiles.buildings import geography as geo_mod
@@ -109,6 +109,7 @@ from three_dgeo_tiles.pipeline.runner import (
     Workspace,
     style_of,
 )
+from three_dgeo_tiles.prepare.lidar import survey_has_classes
 from three_dgeo_tiles.style import (
     Style,
     building_pack,
@@ -1031,6 +1032,12 @@ def process_batch(job: dict[str, Any]) -> dict[str, Any]:
     base_style = Style(job["style"], "")
     by_pack = {pid: Style(doc, "") for pid, doc in (job.get("styles") or {}).items()}
     batch_dir = Path(job["dir"])
+    polys = {b["feature_id"]: shapely.from_wkb(bytes.fromhex(b["wkb"])) for b in job["buildings"]}
+    trees: solid.Cleaned | None = None
+    if job.get("solid_roofs") and job["laz"]:
+        # A survey without tree classes: everything below sees only the solid points.
+        trees = solid.clean(job["laz"], polys, job["solid_roofs"], batch_dir / "solid.laz")
+        job = {**job, "laz": [str(trees.path)]}
     roofer_out = run_batch(
         {
             "dir": str(batch_dir / "roofer"),
@@ -1045,7 +1052,6 @@ def process_batch(job: dict[str, Any]) -> dict[str, Any]:
         _, it = read_cityjsonseq(batch_dir / roofer_out["cityjsonseq"])
         features = {f.feature_id: f for f in it}
 
-    polys = {b["feature_id"]: shapely.from_wkb(bytes.fromhex(b["wkb"])) for b in job["buildings"]}
     class6 = _class6_by_building(job["laz"], polys)
     dem = rasterio.open(job["dem"])
     dsm = rasterio.open(job["dsm"]) if job["dsm"] else None
@@ -1077,6 +1083,8 @@ def process_batch(job: dict[str, Any]) -> dict[str, Any]:
         c6 = class6.get(fid, np.zeros((0, 3)))
         # Under a bridge the DSM shows the deck, not this building.
         own_dsm = None if fid in under_deck else dsm
+        if trees is not None and fid in trees.no_roof:  # the DSM shows the trees over it
+            own_dsm = None
         h: Heights = lod1_heights(
             fp, dem, own_dsm, c6[:, 2], b["height_m"], b["num_floors"], lidar_xy=c6[:, :2]
         )
@@ -1235,6 +1243,8 @@ def process_batch(job: dict[str, Any]) -> dict[str, Any]:
     for ds in (dsm, ortho):
         if ds is not None:
             ds.close()
+    if trees is not None:
+        trees.path.unlink(missing_ok=True)
     np.savez_compressed(batch_dir / "l3.npz", **_pack(l3_meshes))
     np.savez_compressed(batch_dir / "l1.npz", **_pack(l1_meshes))
     diffs = np.asarray(roof_dsm_diffs)
@@ -1250,6 +1260,7 @@ def process_batch(job: dict[str, Any]) -> dict[str, Any]:
             "rejected": sorted(checked.rejected),
         },
         "under_deck": sorted(under_deck),
+        "solid_roofs": None if trees is None else trees.summary(),
     }
 
 
@@ -2542,7 +2553,8 @@ class BuildingsStage:
     # 32: roofer 1.1.0-beta.2, and the surface check against cranes (ADR 0016)
     # 33: a bridge deck's points are left out of the buildings below it (ADR 0016, #381)
     # 34: open roofs that stand on a bridge are left out (ADR 0016)
-    algorithm_version = "34"
+    # 35: trees over a roof are left out where the survey has no tree classes (ADR 0016)
+    algorithm_version = "35"
     writes_tileset = True  # tiles.version enters the fingerprint (ADR 0087)
     # context (ADR 0072): each building's context label selects its style rule
     upstream: tuple[str, ...] = ("prepare", "features", "terrain", "context")
@@ -2909,6 +2921,12 @@ class BuildingsStage:
             )
         }
         door_terrain = TerrainAt(terrain_meshes, grid.cell_size(leaf))
+        # Trees over a roof, only at a survey that doesn't tell trees apart (ADR 0016).
+        solid_cfg = cfg.get("solid_roofs")
+        if solid_cfg:
+            hist = json.loads((prep.dir / lidar["histogram"]).read_text(encoding="utf-8"))
+            if survey_has_classes(hist["before_aoi"], solid_cfg["tree_classes"]):
+                solid_cfg = None
         jobs: dict[str, dict[str, Any]] = {}
         for l2 in sorted(owned):
             bl = owned[l2]
@@ -2919,6 +2937,7 @@ class BuildingsStage:
                 "laz": laz_for(tuple(shapely.total_bounds(geoms)), laz_tiles),
                 "roofer": str(roofer),
                 "surface_check": cfg.get("surface_check"),
+                "solid_roofs": solid_cfg,
                 "decks": [
                     (shapely.to_wkb(d.line, hex=True), d.width_m, d.level)
                     for d in decks.lines_near(
@@ -2977,9 +2996,12 @@ class BuildingsStage:
             d_all = np.frombuffer((bdir / "roof_dsm_abs.npy").read_bytes(), dtype=np.float32)
             d_idx = np.frombuffer((bdir / "roof_dsm_idx.npy").read_bytes(), dtype=np.int32)
             left_out: set[int] = set()
+            only_trees = set((res["solid_roofs"] or {}).get("only_trees", ()))
             for i, rec in enumerate(res["records"]):
                 row = {**base_rows[rec["feature_id"]], **rec}
                 reason = unobserved_reason(row, unobs)
+                if reason is None and row["feature_id"] in only_trees:
+                    reason = "only_trees"
                 if reason is None and modelled_unobserved(row, unobs):
                     reason = "modelled_surface"
                 mode = None
@@ -3398,6 +3420,7 @@ class BuildingsStage:
             },
             "action": {
                 "no_building": unobs["mode"],
+                **({"only_trees": unobs["mode"]} if solid_cfg else {}),
                 "dsm_conflict": unobs["conflict_mode"],
                 "modelled_surface": unobs["mode"],
             },
@@ -3431,6 +3454,14 @@ class BuildingsStage:
             qa["surface_check"] = {
                 k: sorted(fid for c in checks for fid in c[k])
                 for k in ("points_left_out", "newer_than_dsm", "rejected")
+            }
+        cleaned = [r["solid_roofs"] for r in results.values() if r["solid_roofs"]]
+        if cleaned:  # a survey without tree classes: what was taken for trees
+            qa["solid_roofs"] = {
+                "points": sum(c["points"] for c in cleaned),
+                "points_left_out": sum(c["points_left_out"] for c in cleaned),
+                "buildings": sum(c["buildings"] for c in cleaned),
+                **{k: sorted(f for c in cleaned for f in c[k]) for k in ("no_roof", "only_trees")},
             }
         if bridge_lines and results:
             qa["under_deck"] = sorted(fid for r in results.values() for fid in r["under_deck"])

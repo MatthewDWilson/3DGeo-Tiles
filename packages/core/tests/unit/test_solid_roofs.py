@@ -1,0 +1,186 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+"""Trees over a roof, in a survey without tree classes (ADR 0016, amendment)."""
+
+from __future__ import annotations
+
+import json
+from pathlib import Path
+from typing import Any
+
+import numpy as np
+import pdal
+import pytest
+import shapely
+import yaml
+
+from three_dgeo_tiles.buildings import solid
+from three_dgeo_tiles.prepare.lidar import survey_has_classes
+
+X, Y = 1_570_000.0, 5_180_000.0
+CFG: dict[str, Any] = yaml.safe_load(
+    (Path(__file__).parents[4] / "config" / "pipeline.yml").read_text(encoding="utf-8")
+)["buildings"]["solid_roofs"]
+
+
+def _roof(x: float, y: float, size: float, pitch: float = 0.0, density: float = 6.0) -> Any:
+    """A gable roof, eaves 5 m up, with 2 cm of noise."""
+    rng = np.random.default_rng(int(x + 10 * y + size))
+    n = int(size * size * density)
+    px, py = rng.uniform(0, size, n), rng.uniform(0, size, n)
+    z = 5.0 + pitch * (size / 2 - np.abs(px - size / 2)) + rng.normal(0, 0.02, n)
+    return np.column_stack([X + x + px, Y + y + py, z])
+
+
+def _tree(x: float, y: float, size: float, low: float, high: float, n: int = 900) -> Any:
+    rng = np.random.default_rng(int(7 * x + y + n))
+    xy = rng.uniform(0, size, (n, 2))
+    return np.column_stack([X + x + xy[:, 0], Y + y + xy[:, 1], rng.uniform(low, high, n)])
+
+
+def _tree_echoes(n: int) -> Any:
+    """Three in ten leaves are a pulse's only echo."""
+    return np.arange(n) % 10 < 3
+
+
+@pytest.mark.parametrize("pitch", [0.0, 0.5, 1.0])
+def test_a_roof_is_kept_and_the_tree_over_it_is_not(pitch: float) -> None:
+    roof, tree = _roof(0, 0, 10, pitch), _tree(2, 2, 7, 12, 22)
+    xyz = np.concatenate([roof, tree])
+    one = np.concatenate([np.ones(len(roof), dtype=bool), _tree_echoes(len(tree))])
+    keep = solid.solid_points(xyz, one, CFG)
+    # A steep roof with 6 points per m2 loses a few beside the ridge, not its height.
+    assert keep[: len(roof)].mean() > (0.97 if pitch < 1 else 0.9)
+    assert xyz[keep, 2].max() == pytest.approx(roof[:, 2].max(), abs=0.4)
+    assert keep[len(roof) :].mean() < 0.02
+
+
+def test_points_with_several_echoes_on_the_roof_are_kept() -> None:
+    """An edge or a cable splits the pulse: such points don't start a surface, but
+    belong to the one they lie on."""
+    roof = _roof(0, 0, 10)
+    one = np.arange(len(roof)) % 5 != 0
+    assert solid.solid_points(roof, one, CFG).mean() > 0.97
+
+
+def test_a_small_flat_patch_is_no_roof() -> None:
+    patch = _roof(0, 0, 1.4, density=20)
+    assert len(patch) >= CFG["neighbours"]
+    assert not solid.solid_points(patch, np.ones(len(patch), dtype=bool), CFG).any()
+
+
+def test_few_points_and_none() -> None:
+    assert solid.solid_points(np.zeros((0, 3)), np.zeros(0, dtype=bool), CFG).shape == (0,)
+    few = _roof(0, 0, 1, density=5)
+    assert not solid.solid_points(few, np.ones(len(few), dtype=bool), CFG).any()
+
+
+def test_the_result_does_not_depend_on_the_chunks(monkeypatch: pytest.MonkeyPatch) -> None:
+    roof, tree = _roof(0, 0, 10, 0.5), _tree(2, 2, 7, 12, 22)
+    xyz = np.concatenate([roof, tree])
+    one = np.concatenate([np.ones(len(roof), dtype=bool), _tree_echoes(len(tree))])
+    whole = solid.solid_points(xyz, one, CFG)
+    monkeypatch.setattr(solid, "CHUNK", 137)
+    assert np.array_equal(whole, solid.solid_points(xyz, one, CFG))
+
+
+def test_plane_fit() -> None:
+    rng = np.random.default_rng(1)
+    xy = rng.uniform(0, 3, (16, 2))
+    tilted = np.column_stack([xy, 2 + 0.3 * xy[:, 0] - 0.4 * xy[:, 1]])
+    line = np.column_stack([np.arange(16.0), 2 * np.arange(16.0), rng.uniform(0, 1, 16)])
+    rms, slope = solid.plane_fit(np.stack([tilted, line]))
+    assert rms[0] == pytest.approx(0, abs=1e-6)
+    assert slope[0] == pytest.approx(0.5)
+    assert np.isinf(rms[1])
+
+
+def _write(path: Path, parts: list[tuple[Any, int, Any]]) -> str:
+    """``parts``: points, class, and whether each is its pulse's only echo."""
+    n = sum(len(p) for p, _, _ in parts)
+    a = np.zeros(n, dtype=[("X", "<f8"), ("Y", "<f8"), ("Z", "<f8"),
+                           ("Classification", "u1"), ("ReturnNumber", "u1"),
+                           ("NumberOfReturns", "u1")])  # fmt: skip
+    xyz = np.concatenate([p for p, _, _ in parts])
+    for i, axis in enumerate("XYZ"):
+        a[axis] = xyz[:, i]
+    a["Classification"] = np.concatenate([np.full(len(p), c) for p, c, _ in parts])
+    a["ReturnNumber"] = 1
+    a["NumberOfReturns"] = np.concatenate(
+        [np.where(np.broadcast_to(one, len(p)), 1, 3) for p, _, one in parts]
+    )
+    writer: dict[str, Any] = {"type": "writers.las", "filename": str(path), "minor_version": 4}
+    for axis in "xyz":
+        writer[f"scale_{axis}"], writer[f"offset_{axis}"] = 0.001, "auto"
+    pdal.Pipeline(json.dumps([writer]), arrays=[a]).execute()
+    return str(path)
+
+
+def _outline(x: float, y: float, size: float) -> Any:
+    return shapely.box(X + x, Y + y, X + x + size, Y + y + size)
+
+
+@pytest.fixture
+def cleaned(tmp_path: Path) -> tuple[solid.Cleaned, Any]:
+    """Five outlines: a house, one under a tree, trees over bare ground, a roof wholly
+    hidden by trees, and a small shed with a rough roof."""
+    polys = {
+        "house": _outline(0, 0, 10),
+        "under_tree": _outline(30, 0, 10),
+        "only_trees": _outline(60, 0, 10),
+        "hidden": _outline(90, 0, 10),
+        "shed": _outline(120, 0, 3),
+    }
+    ground = _tree(60, 0, 10, 0.0, 0.05, n=800)
+    parts: list[tuple[Any, int, Any]] = [(_roof(0, 0, 10, 0.5), 6, True)]
+    parts.append((_roof(30, 0, 10, 0.5), 6, True))
+    for x in (32, 60, 90):
+        t = _tree(x, 1, 7, 12, 22)
+        parts.append((t, 6, _tree_echoes(len(t))))
+    shed = _tree(120, 0, 3, 2.1, 2.9, n=40)
+    parts += [(shed, 6, np.arange(40) % 4 != 0), (ground, 2, True)]
+    laz = _write(tmp_path / "in.laz", parts)
+    out = solid.clean([laz], polys, CFG, tmp_path / "b" / "solid.laz")
+    pipe = pdal.Pipeline(json.dumps([{"type": "readers.las", "filename": str(out.path)}]))
+    pipe.execute()
+    return out, pipe.arrays[0]
+
+
+def test_clean(cleaned: tuple[solid.Cleaned, Any]) -> None:
+    out, points = cleaned
+    assert out.no_roof == {"only_trees": True, "hidden": False}
+    # A rough shed without a smooth surface keeps its points: few have several echoes.
+    assert "shed" not in out.left_out
+    assert out.left_out["under_tree"] > 800
+
+    def top(x: float, size: float) -> float:
+        on = (points["Classification"] == 6) & (points["X"] > X + x) & (points["X"] < X + x + size)
+        return float(points["Z"][on].max()) if on.any() else 0.0
+
+    assert top(0, 10) == pytest.approx(7.5, abs=0.15)
+    assert top(30, 10) == pytest.approx(7.5, abs=0.15)
+    assert top(60, 10) == 0.0
+    assert top(120, 3) > 2.5
+    assert (points["Classification"] == 2).sum() == 800  # the ground is untouched
+
+
+def test_summary(cleaned: tuple[solid.Cleaned, Any]) -> None:
+    out, _ = cleaned
+    s = out.summary()
+    assert s["no_roof"] == ["hidden", "only_trees"]
+    assert s["only_trees"] == ["only_trees"]
+    assert s["points_left_out"] == sum(out.left_out.values()) < s["points"]
+    assert s["buildings"] == len(out.left_out)
+
+
+def test_no_points(tmp_path: Path) -> None:
+    """A batch whose tiles hold no building points."""
+    laz = _write(tmp_path / "in.laz", [(_tree(0, 0, 10, 0, 0.05, n=50), 2, True)])
+    out = solid.clean([laz], {"a": _outline(0, 0, 10)}, CFG, tmp_path / "out.laz")
+    assert (out.points, out.left_out, out.no_roof) == (0, {}, {})
+
+
+def test_only_where_the_survey_has_no_tree_classes() -> None:
+    trees = CFG["tree_classes"]
+    assert not survey_has_classes({"1": 900, "2": 500, "6": 80}, trees)  # Tucson
+    assert not survey_has_classes({"1": 900, "5": 0}, trees)
+    assert survey_has_classes({"1": 900, "2": 500, "5": 1}, trees)
