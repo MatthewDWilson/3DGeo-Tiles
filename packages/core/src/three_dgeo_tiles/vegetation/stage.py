@@ -877,6 +877,11 @@ def _evergreen_fruit_profile(models: Sequence[str]) -> str | None:
     return None
 
 
+#: The library trees' town preference without the land map (biome 0): enters the
+#: fingerprint of library-tree builds without ``species_from_land`` only.
+TOWN_MODELS_VERSION = "1"
+
+
 def candidate_models(
     tree: Mapping[str, Any], sets: Mapping[str, Sequence[str]], lib: Container[str]
 ) -> list[str]:
@@ -1344,6 +1349,13 @@ class VegetationStage:
                 "crown_colours": _crown_colours_sha(),
                 "natural_range": {"rule": ranges_mod.RULE_VERSION, **ranges_mod.digests()},
             }
+        elif (ctx.config["vegetation"].get("instancing") or {}).get("enabled"):
+            # the library trees' town preference without the land map (ADR 0151 amendment)
+            out["town_models"] = {
+                "version": TOWN_MODELS_VERSION,
+                "rule": ranges_mod.RULE_VERSION,
+                **ranges_mod.digests(),
+            }
         return out
 
     def run(
@@ -1568,7 +1580,11 @@ class VegetationStage:
         range_dropped: dict[str, int] = {}
         range_no_climate: set[str] = set()
         stand_ins: set[str] = set()  # trees whose species stands in for a relative
-        site_areas = ranges_mod.site_areas(ctx.aoi.crs84) if land_site is not None else None
+        # ADR 0151 amendment: a generic library tree prefers models of the region, also
+        # without the land map (no biome then); the library trees are on in `detailed`
+        site_areas = (
+            ranges_mod.site_areas(ctx.aoi.crs84) if land_site is not None or inst_on else None
+        )
         # genera naturally missing where a tree stands (ranges.GAPS_PATH)
         site_gaps = ranges_mod.gaps(ctx.aoi.halo_crs84(ctx.halo_m)) if land_site else ()
         tree_absent: list[frozenset[str]] = []
@@ -1807,7 +1823,8 @@ class VegetationStage:
                          "crown": crown_hex, "leaf_off": leaf_off, "deciduous": deciduous,
                          "phenology": pheno_code,
                          "models": taxon_models,
-                         **({"town": (site_areas, int(tree_biome[ti]))}
+                         **({"town": (site_areas,
+                                      int(tree_biome[ti]) if land_site is not None else 0)}
                             if site_areas is not None and not taxon_models else {})}
                     )  # fmt: skip
                 archetype_counts[kind] = archetype_counts.get(kind, 0) + 1
