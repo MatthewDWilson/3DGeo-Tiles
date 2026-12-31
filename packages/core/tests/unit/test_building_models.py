@@ -58,6 +58,7 @@ DIGESTS = {
     "victoria_clock_tower": "dfac15a2c7e4c39c",
     "wharf_office_wellington": "327fcd6017b3aa8b",
     "bond_store_wellington": "a2af573704b9a284",
+    "our_city_christchurch": "2e830df922b52ee8",
 }
 
 
@@ -1034,3 +1035,24 @@ def test_bond_store_matches_its_measurements() -> None:
     assert {round(float(z), 1) for z in tops} == {22.2, 22.3, 22.4, 23.7}
     assert v["red"][:, 0].max() - 1.57 < -29.5, "the red arch is on the north side"
     assert m.bounds[1][2] == pytest.approx(23.7, abs=0.01)
+
+
+def test_our_city_matches_its_measurements() -> None:
+    """The ridges and the gutter from LiDAR, and the turret and the porch from the photographs,
+    in the building's own axes: x to the east along the south front, y to the back."""
+    m = models.build("our_city_christchurch").placed(-0.5, (0, -1), -3.75)
+    v = {k: np.concatenate([q.vertices for q in m.solids if q.material == k]) for k in ("tile", "gutter", "paving", "mould", "stone")}  # noqa: E501  # fmt: skip
+    west = v["tile"][v["tile"][:, 0] < -4.9]
+    ridge = west[west[:, 2] > 18.5]
+    assert ridge[:, 0] == pytest.approx(-5.05, abs=0.02)
+    assert ridge[:, 2] == pytest.approx(18.85, abs=0.01)
+    ranges = {round(float(z), 2) for z in v["tile"][:, 2]}
+    assert {16.05, 16.08} <= ranges, "the ridges of the other three ranges"
+    east = v["gutter"][(v["gutter"][:, 0] > 10.4) & (v["gutter"][:, 1] > 0)]
+    assert east[:, 2].max() == pytest.approx(12.30, abs=0.06), "the gutter's edge in LiDAR"
+    porch = v["paving"][(abs(v["paving"][:, 0] - 4.6) < 2.4) & (v["paving"][:, 1] < -6.2)]
+    assert porch[porch[:, 2] < 7][:, 2].max() == pytest.approx(4.57, abs=0.05)
+    top = v["mould"][v["mould"][:, 2].argmax()]
+    assert top == pytest.approx([8.43, -7.11, 22.14], abs=0.03), "the tip of the spire"
+    urn = v["stone"][(v["stone"][:, 0] > 9.9) & (v["stone"][:, 2] > 17)]
+    assert urn[:, 1].mean() == pytest.approx(8.24, abs=0.05), "the east gable's middle"

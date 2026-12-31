@@ -1,0 +1,185 @@
+{
+ "name": "our_city_christchurch",
+ "title": "Our City Ōtautahi (former Municipal Chambers), Christchurch",
+ "city": "Christchurch",
+ "country": "NZL",
+ "completed": 1887,
+ "ids": {
+  "osm": [
+   "w92770417"
+  ],
+  "wikidata": "Q7110584",
+  "overture": [
+   "5a2385af-ecd9-4e6a-a5ab-f872de23e4d2"
+  ]
+ },
+ "anchor": {
+  "lon": 172.6336163,
+  "lat": -43.5307714,
+  "region": "nz",
+  "horizontal_crs": "EPSG:2193",
+  "easting": 1570394.991,
+  "northing": 5180176.0,
+  "vertical_crs": "EPSG:7839",
+  "height_m": 3.75,
+  "height_reference": "NZVD2016; the pavement of Oxford Terrace at the east door. The ground at the west end of the south front is about 0.6 m higher",
+  "method": "The middle of the building. The direction and the ridges come from LiDAR points. The walls come from six photographs whose cameras were worked out from the ridges and the ground of the same survey"
+ },
+ "height_m": 18.39,
+ "model_licence": "CC-BY-4.0",
+ "model_credit": "3DGeo-Tiles building models",
+ "capture_method": "Measured from LiDAR and modelled in code.",
+ "made_by": "Written as code by the project's docs agent (Claude Opus 5.6) from the inputs listed here, 1 January 2027. No other 3D model was used or opened.",
+ "inputs": [
+  {
+   "kind": "lidar",
+   "title": "Christchurch, Canterbury, New Zealand 2020-2021 LiDAR (NZ20_Canterbury), tile CL2_BX24_2020_1000_1414",
+   "author": "Christchurch City Council and Environment Canterbury Regional Council (copyright), Toitū Te Whenua Land Information New Zealand; collected by Landpro; distributed by OpenTopography and LINZ",
+   "licence": "CC-BY-4.0",
+   "url": "https://doi.org/10.5069/G9KD1W3T",
+   "date": "2021-01-22 to 2021-01-24 UTC (from the time stamps of the points)",
+   "used_for": "position and direction; the main roofs, their ridges, valleys and gutters; the ground; the heights and distances from which the cameras of the photographs were worked out"
+  },
+  {
+   "kind": "lidar",
+   "title": "Canterbury - Christchurch LiDAR 1m DSM (2024-2025), tile BX24_10000_0202",
+   "author": "Toitū Te Whenua Land Information New Zealand, Aerial Surveys, Environment Canterbury",
+   "licence": "CC-BY-4.0",
+   "url": "https://nz-elevation.s3-ap-southeast-2.amazonaws.com/canterbury/christchurch_2024-2025/dsm_1m/2193/collection.json",
+   "date": "2024-12-09 to 2025-01-19",
+   "used_for": "the state after the restoration: the two boxes on the roof in the middle; a check of the roofs and the walls"
+  },
+  {
+   "kind": "photograph",
+   "title": "Our City, Christchurch 2025.jpg",
+   "author": "Jakob (TheLoyalOrder)",
+   "licence": "CC-BY-4.0",
+   "url": "https://commons.wikimedia.org/wiki/File:Our_City,_Christchurch_2025.jpg",
+   "date": "2025-05-16",
+   "used_for": "measured, with its camera worked out together with the five others: the south front, the turret and its spire, the steps; colours",
+   "sha1": "aedc127f0ed322b9f9af6ebe3a67e0b2a57e0831"
+  },
+  {
+   "kind": "photograph",
+   "title": "Our City O-Tautahi in 2024.png",
+   "author": "ProtoKiwi",
+   "licence": "CC-BY-4.0",
+   "url": "https://commons.wikimedia.org/wiki/File:Our_City_O-Tautahi_in_2024.png",
+   "date": "2024-10-09",
+   "used_for": "measured, with its camera worked out together with the five others: the south front, the stair and the turret; colours",
+   "sha1": "08c0ec9f6a2d45e7b89a0966a4be209b0cc58668"
+  },
+  {
+   "kind": "photograph",
+   "title": "Christchurch 22 (31254070051).jpg",
+   "author": "Tony Hisgett",
+   "licence": "CC-BY-2.0",
+   "url": "https://commons.wikimedia.org/wiki/File:Christchurch_22_(31254070051).jpg",
+   "date": "2016-11-16",
+   "used_for": "measured, with its camera worked out together with the five others: the east front, the bay window and the east door",
+   "sha1": "6e9531a214dd9338e73178e589358a028b65a7c8"
+  },
+  {
+   "kind": "photograph",
+   "title": "Our City O-Tautahi, Christchurch, NZ.jpg",
+   "author": "Robert Cutts",
+   "licence": "CC-BY-2.0",
+   "url": "https://commons.wikimedia.org/wiki/File:Our_City_O-Tautahi,_Christchurch,_NZ.jpg",
+   "date": "2007-01-16",
+   "used_for": "measured, with its camera worked out together with the five others: the east front, its gable, the dormer and the chimneys; colours",
+   "sha1": "58d2c01516c9da2903fb112184ec1ead20c01067"
+  },
+  {
+   "kind": "photograph",
+   "title": "OxfordTerraceChristchurch13June2008.jpg",
+   "author": "Phillip Capper",
+   "licence": "CC-BY-2.0",
+   "url": "https://commons.wikimedia.org/wiki/File:OxfordTerraceChristchurch13June2008.jpg",
+   "date": "2008-06-13",
+   "used_for": "measured, with its camera worked out together with the five others: the roofs from above, the chimneys, the north side",
+   "sha1": "0db42de128769cb68d5d42488b7e3841bfb85435"
+  },
+  {
+   "kind": "photograph",
+   "title": "Our City O-Tautahi, rear view.jpg",
+   "author": "Robert Cutts",
+   "licence": "CC-BY-2.0",
+   "url": "https://commons.wikimedia.org/wiki/File:Our_City_O-Tautahi,_rear_view.jpg",
+   "date": "2007-01-16",
+   "used_for": "measured, with its camera worked out together with the five others: the north side, the tower and the low rooms at the back",
+   "sha1": "6921f853f21f21af33fd760dfa2bc5eb7912e5fc"
+  },
+  {
+   "kind": "photograph",
+   "title": "Our City, 1890.JPG",
+   "author": "Photographer unidentified; Christchurch City Libraries is the source that Wikimedia Commons gives. Public domain by age: it was taken about 1890",
+   "licence": "public domain",
+   "url": "https://commons.wikimedia.org/wiki/File:Our_City,_1890.JPG",
+   "date": "about 1890",
+   "used_for": "looked at, not measured: which parts belong to the building of 1887",
+   "sha1": "b15a8711469eaedbf37d78ada7dee6f1c01d3ea0"
+  },
+  {
+   "kind": "photograph",
+   "title": "Christchurch Municipal Chambers, Oxford Terrace entrance.png",
+   "author": "Samuel Anstey; Christchurch City Libraries is the source that Wikimedia Commons gives. Public domain by age: it was taken between about 1900 and 1907, and New Zealand's term for a photograph of that age was 50 years from when it was taken",
+   "licence": "public domain",
+   "url": "https://commons.wikimedia.org/wiki/File:Christchurch_Municipal_Chambers,_Oxford_Terrace_entrance.png",
+   "date": "about 1900 to 1907",
+   "used_for": "looked at, not measured: the first state of the east door, with its two stone beasts",
+   "sha1": "5b2ea208216c06bab6b08282bc064415bac2618c"
+  }
+ ],
+ "accuracy": [
+  "The main roofs: a median of 0.06 m and an RMSE of 0.16 m from 24,536 LiDAR points of January 2021, measured in any direction. 90% are within 0.19 m and 99% within 0.71 m. The model was shaped from the same points, so this isn't an independent test.",
+  "The building was under scaffolding in January 2021. The turret's spire, the tops of the gables and some of the chimneys were off. So those parts can't be checked against that survey. With the scaffolding, the turret's stump and the tower at the back counted, the RMSE is 0.32 m over 30,655 points.",
+  "Against the 1 m surface model of December 2024, after the restoration, the model has a median difference of 0.13 m, and 80% of the cells are within 0.5 m.",
+  "The walls, windows, doors, chimneys and the spire come from six photographs. The known points fall within 2 to 6 pixels (RMS) at widths of 1,920 to 3,840 pixels. As a check that wasn't used for the cameras, the photographs put the gutter of the east front at 12.26 m and the porch floor at 4.51 m; LiDAR has 12.30 m and 4.57 m.",
+  "Judged by eye: how deep mouldings and window frames are, and how far the low rooms at the back reach.",
+  "Not seen in any open photograph: the west side, which is a plain wall here with the courses of the south front; and the middle of the roof after the restoration. The two boxes there are known only from the 1 m surface model of 2024, so their shape is a guess. The red iron roof and the glass beside them are as they were in 2008. The north side and the tops of the chimneys are as they were in 2007 and 2008.",
+  "Left out or simplified: the two terracotta figures on the south front are plain shapes, and the patterned panels are one colour. The carving, the stone beasts at the east door, the iron gates, the tiles along the ridges and the notices are left out.",
+  "Colours: judged from the photographs of 2007 to 2025. The brick is one even colour here; the real brick is mottled."
+ ],
+ "rights": {
+  "architects": [
+   {
+    "name": "Samuel Hurst Seager",
+    "died": 1933,
+    "note": "Named as the architect by Heritage New Zealand (List No. 1844). He won the competition of 1885."
+   },
+   {
+    "name": "George Frampton",
+    "died": 1928,
+    "note": "The sculptor of the two figures on the south front, Industry and Concord. They are plain shapes in the model."
+   }
+  ],
+  "design_copyright": "Expired for the design of the 1880s. Seager died in 1933 and Frampton in 1928, which is past New Zealand's term (life plus 50 years) and the policy's test, life plus 70. The building opened in March 1887. The pages that we read say that fire escapes were added after a fire in the 1920s and that the inside was renovated in 2002; they name no designer. The building was damaged in the earthquakes of 2010 and 2011 and restored from 2021 to 2024 by Three Sixty Architecture. The page of the New Zealand Institute of Architects about the award of 2025 says that lost elements were faithfully reconstructed, which means copies of Seager's work. We don't know who designed the boxes on the middle of the roof, or whether the restoration changed anything else outside. If the designer of any of them died after 1956, that part may still be in copyright. These parts are plain shapes. They rest on New Zealand's freedom of panorama, under the project owner's general rule, and can be left out if someone objects.",
+  "panorama_table": "Wikimedia Commons, Freedom of panorama table, New Zealand, Buildings: yes (read 31 December 2026). Needed only if the designer of the boxes on the roof or of another later part has rights in it.",
+  "heritage_law": "On the New Zealand Heritage List as No. 1844, Historic Place Category 1, since 2 April 1985. A listing covers work on the building, not models of it.",
+  "trademarks": "Not searched yet. The New Zealand register asks for a captcha, and we don't get round those. The project's owner makes the search by hand (row T43 of issue #361).",
+  "other": "The notice boards, signs and posters at the building are not in the model. The city's coat of arms and the other shields on the bay window are plain panels. The Kate Sheppard National Memorial, in the garden behind the building, is a separate work and is not in the model. The building stands beside the Avon River/Ōtākaro. Puāri Pā stood on the river in what is now the central city. None of the pages that we read calls this site a wāhi tapu.",
+  "owner_terms": "Owned by Christchurch City Council, which leased it to the City of Christchurch Trust for fifty years in December 2020. We found no terms about pictures of its outside.",
+  "archived": "Copies of the photographs' licence details, read on 1 January 2027, are kept by the docs agent outside the repository."
+ },
+ "decision": {
+  "outcome": "use with conditions",
+  "design": "expired",
+  "opt_in": true,
+  "remove_on_request": true,
+  "release_alone": "after letters",
+  "conditions": [
+   "A letter goes to the building's owner before the model is released on its own, for example on Zenodo.",
+   "The building's name and shape are not used in the project's branding, product names, logos or thumbnails, and nothing suggests that its owner endorses the project."
+  ],
+  "filled_by": "docs agent, 1 January 2027",
+  "approved_by": null,
+  "second_check": null,
+  "open_points": [
+   "The project's owner has not seen this model yet.",
+   "Who designed the boxes on the middle of the roof, and whether the restoration of 2021 to 2024 changed anything else outside, isn't known. The letter asks.",
+   "Puāri pā stood on the river in the central city. We found no record of a wāhi tapu at this building. Before the model is released on its own, the letter goes to Ngāi Tahu too. It asks which hapū holds mana whenua here, and we ask them whether they object; the project's owner decides with their answer.",
+   "The search of New Zealand's trade mark register, which the project's owner makes (row T43 of issue #361)."
+  ]
+ },
+ "checked": "2027-01-01"
+}

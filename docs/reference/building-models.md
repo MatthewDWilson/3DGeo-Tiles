@@ -48,6 +48,7 @@ Models of well-known buildings that the project has made itself. [ADR 0156](../d
 | Lyttelton Timeball Station, the tower | Lyttelton | 0.13 m in any direction, from the top of the tower | 0.87 m: a plain block without the ball and the mast | 5,066 | The design is out of copyright, but the plain concrete side of 2018 may not be: opt-in, removed on request |
 | Wharf Office Building (Shed 7) | Wellington | 0.34 m in any direction; 0.41 m on the walls | 0.49 m; 0.96 m on the walls | 14,936 | The design is out of copyright, but plain later parts on the roof may not be: opt-in, removed on request |
 | Head Office and Bond Store (Wellington Museum) | Wellington | 0.16 m in any direction; 0.09 m on the roof and its dormers | 0.57 m; 0.57 m on the same roof | 14,770 | The design is out of copyright, but the plain lift tower behind it may not be: opt-in, removed on request |
+| Our City Ōtautahi (former Municipal Chambers) | Christchurch | 0.16 m in any direction, on the main roofs | 0.19 m on the same roofs; no turret, gables or chimneys of the right shape | 11,544 | The design is out of copyright, but two plain boxes on the roof may not be: opt-in, removed on request |
 | ChristChurch Cathedral, before the 2011 earthquakes (the default) | Christchurch | 0.18 m on the roofs that still stand | 0.21 m on the same roofs; no tower or west front, which are gone | 14,698 | Out of copyright; opt-in and removed on request |
 | ChristChurch Cathedral, as surveyed in December 2024 | Christchurch | 0.15 m (median, not RMSE) from a 1 m grid | 0.31 m (median) | 7,954 | As above |
 
@@ -1081,3 +1082,26 @@ Distance from the 21,831 LiDAR points of 2019 on the building, in any direction,
 - **Not seen in a photograph:** the south side, which repeats the north side without its door, and most of the east side, which repeats the bays of the west side.
 - **Left out:** the lettering, the signs and flags, and the picture on the main door. The machinery on the roof is plain boxes.
 - **Rights:** Clere died in 1952. We don't know who designed the lift tower behind the building or the bridge to it.
+
+## Our City Ōtautahi (former Municipal Chambers), Christchurch
+
+![Left: a plain grey block with sloping roofs and two ragged spikes. Right: the model, a dark red brick building with a stepped gable and a great window, a corner turret with a tall spire, an arched porch under a balcony, a white stone bay window and red tiled roofs with chimneys](../evidence/building-models/our-city-current-code.jpg)
+
+*Left: what the code makes today from the same LiDAR. Right: the model, from the south-east. Drawn with a simple script, not in the viewer. LiDAR: Christchurch City Council, Environment Canterbury and Toitū Te Whenua Land Information New Zealand, CC BY 4.0.*
+
+Christchurch's council offices of 1887, designed by Samuel Hurst Seager. The building was damaged in the earthquakes of 2010 and 2011, and its restoration was finished in 2024.
+
+Distance from the LiDAR points of January 2021, in any direction, in metres:
+
+| Part | Points | The model, RMSE | Today's code, RMSE |
+|---|---|---|---|
+| The main roofs | 24,536 | 0.16 | 0.19 |
+| All points above 5.5 m, with the scaffolding of 2021 | 30,655 | 0.32 | 0.54 |
+
+On the turret's stump, today's shape is closer to the survey of 2021 (0.24 m against 0.35 m), because the spire was off then. The model shows it as it is now.
+
+- **What it adds:** the turret with its spire, the gables, five chimneys, the porch and the balcony, both bay windows, the dormers, and the windows and doors. On the main roofs it is hardly closer to the LiDAR than today's shape.
+- **Sizes:** the main roofs and the ground from LiDAR. The rest comes from six photographs, from 2007 to 2025, whose cameras were worked out from LiDAR.
+- **Not seen in a photograph:** the west side, which is a plain wall in the model, and the middle of the roof after the restoration. The two grey boxes there come from a 1 m surface model of 2024, so their shape is a guess.
+- **Left out:** the carving, the iron gates and the notices. The two figures on the south front are plain shapes.
+- **Rights:** Seager died in 1933. We don't know who designed the boxes on the roof.
