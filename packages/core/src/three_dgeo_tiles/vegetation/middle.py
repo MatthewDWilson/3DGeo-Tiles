@@ -6,7 +6,9 @@ the full model, by one rule for every model:
 
 - **Leaves, flowers and fruit:** an even share of the cards is kept, along a space-filling
   order, and each is enlarged about its own centre. The enlargement is found by halving:
-  the crown then covers as much of the view as the full one, cut-out included.
+  the crown then covers as much of the view as the full one, cut-out included. The leaves
+  on a card stay their size: it shows its picture two or three times over, not stretched.
+  Long blades (cabbage trees, yuccas) get wider, never longer: more blades side by side.
 - **Branches made of rings** (every EZ-Tree model): each is rebuilt with three sides and
   the fewest segments that follow its line, as wide on average as the round one.
 - **Other branches, and the solid stems of cacti:** simplified (quadric), as far as they go.
@@ -37,6 +39,10 @@ Cutout = Callable[[str], "npt.NDArray[np.uint8] | None"]
 #: A middle version with more of the full model's triangles than this isn't worth a file.
 MOST_KEPT = 0.75
 CARD_TRIANGLES = 1000
+#: A crown whose cover would stand elsewhere (:func:`moved` over this) gets more cards, step
+#: by step up to a most: few large cards leave it patchy.
+CARD_STEP, MOST_CARD_TRIANGLES = 400, 1800
+CROWN_MOVED = 0.4
 BRANCH_TRIANGLES = 1000
 #: Branches made of rings get more, step by step up to a most, until the bare tree stands
 #: where it did (:func:`moved` at most this) and covers at least this share of what it did.
@@ -46,6 +52,10 @@ MOVED, BARE_COVER = 0.5, 0.93
 #: Branches that aren't rings lose too much of a bare tree below this.
 LOOSE_BRANCH_TRIANGLES = 2800
 MAX_ENLARGEMENT = 3.5
+#: A piece with more triangles than this may be a rosette of leaves that touch at the foot.
+ROSETTE_TRIANGLES = 24
+#: Leaves at least this many times longer than wide are blades.
+BLADE_ASPECT = 3.0
 #: The distance the cover is matched at, and the views it is matched from (yaw, radians): 0,
 #: 80 and 160 degrees, a third of a turn of a three-sided branch's 60-degree repeat apart.
 MATCH_DISTANCE_M = 90.0
@@ -97,10 +107,51 @@ def _part(q: Part, p: F, n: npt.NDArray[Any], uv: npt.NDArray[Any], tri: npt.NDA
     )
 
 
+def _spans(a: F, owner: I, n: int) -> tuple[F, F]:
+    """The least value and the span of each piece's, by column (0 for a piece left out)."""
+    low, high = np.full((n, a.shape[1]), np.inf), np.full((n, a.shape[1]), -np.inf)
+    np.minimum.at(low, owner, a)
+    np.maximum.at(high, owner, a)
+    there = np.isfinite(low)
+    low, high = np.where(there, low, 0.0), np.where(there, high, 0.0)
+    return low, high - low
+
+
+def _along_uv(p: F, uv: F, owner: I, n: int) -> F:
+    """How each piece's position changes with its texture coordinates, by least squares:
+    (pieces, 2, 3), metres for a whole picture along u and along v."""
+
+    def total(a: F) -> F:
+        return np.bincount(owner, a, n)
+
+    count = np.maximum(total(np.ones(len(p))), 1)
+    t = uv - np.stack([total(uv[:, k]) / count for k in range(2)], axis=1)[owner]
+    uu, vv, uw = total(t[:, 0] ** 2), total(t[:, 1] ** 2), total(t[:, 0] * t[:, 1])
+    det = np.maximum(uu * vv - uw**2, 1e-12)
+    out = np.zeros((n, 2, 3))
+    for k in range(3):
+        a, b = total(t[:, 0] * p[:, k]), total(t[:, 1] * p[:, k])
+        out[:, 0, k], out[:, 1, k] = (vv * a - uw * b) / det, (uu * b - uw * a) / det
+    return out
+
+
+def _leaves(q: Part, tri: I) -> I:
+    """The piece of each triangle, with a rosette whose leaves only touch taken apart."""
+    c = _pieces(q.positions, tri)
+    big = np.bincount(c)[c] > ROSETTE_TRIANGLES
+    if not big.any():
+        return c
+    one = _pieces(np.arange(len(q.positions), dtype=np.float64)[:, None], tri)
+    inside = np.zeros(int(c.max()) + 1, dtype=np.int64)
+    np.add.at(inside, c[np.unique(one, return_index=True)[1]], 1)
+    apart = big & (inside[c] >= 4)
+    return np.unique(np.where(apart, c.max() + 1 + one, c), return_inverse=True)[1].ravel()
+
+
 def thin_cards(q: Part, share: float) -> Callable[[float], Part]:
     """``share`` of the part's pieces, evenly spread; the result takes the enlargement."""
     tri = q.indices.reshape(-1, 3).astype(np.int64)
-    c = _pieces(q.positions, tri)
+    c = _leaves(q, tri)
     n = int(c.max()) + 1
     mid = q.positions[tri].astype(np.float64).mean(axis=1)
     count = np.bincount(c, minlength=n)
@@ -112,11 +163,36 @@ def thin_cards(q: Part, share: float) -> Callable[[float], Part]:
     owner = np.zeros(len(verts), dtype=np.int64)
     owner[inv.ravel()] = np.repeat(c[on], 3)
     base, top = q.positions[verts].astype(np.float64), float(q.positions[:, 1].max())
+    uv = q.uvs[verts].astype(np.float64)
+    low, span = _spans(uv, owner, n)
+    slope = _along_uv(base, uv, owner, n)
+    size = vm.norm(slope, axis=2) * span  # metres
+    across = np.argmin(size, axis=1)
+    pieces = np.arange(n)
+    long = size.max(axis=1) >= BLADE_ASPECT * np.maximum(size.min(axis=1), 1e-9)
+    blades = bool(np.median(long[kept]))
+
+    def repeats(scale: float) -> F:
+        """How often each piece shows its picture, per texture axis: whole pictures only,
+        or a leaf would be cut off at the card's edge. A picture that runs on already runs
+        on further; a part of one is stretched."""
+        whole = max(1.0, float(math.floor(scale + 0.5)))
+        out = np.where(span > 1.05, scale, np.where(span >= 0.9, whole, 1.0))
+        return np.asarray(out)
 
     def enlarged(scale: float) -> Part:
-        p = (base - centre[owner]) * scale + centre[owner]
+        if blades:
+            wide = scale**2  # the same surface as a card enlarged both ways
+            a = across[owner]
+            off = uv[np.arange(len(uv)), a] - (low + span / 2)[owner, a]
+            p = base + (off * (wide - 1))[:, None] * slope[owner, a]
+            times = np.ones((n, 2))
+            times[pieces, across] = repeats(wide)[pieces, across]
+        else:
+            p = (base - centre[owner]) * scale + centre[owner]
+            times = repeats(scale)
         p[:, 1] = np.clip(p[:, 1], min(0.0, float(base[:, 1].min())), top)
-        return _part(q, p, q.normals[verts], q.uvs[verts], inv)
+        return _part(q, p, q.normals[verts], uv * times[owner], inv)
 
     return enlarged
 
@@ -339,19 +415,13 @@ def middle_parts(
     crown = [q for q, b in zip(parts, is_bark, strict=True) if not b]
     crown = [q for q in crown if not q.name.startswith(seasonal)]
     cards = sum(len(q.indices) // 3 for q in crown)
-    share = min(1.0, CARD_TRIANGLES / cards) if cards else 1.0
-    fixed: dict[int, Part] = {}
-    thin: dict[int, Callable[[float], Part]] = {}
     wood = sum(len(q.indices) // 3 for q, b in zip(parts, is_bark, strict=True) if b)
+    bark: dict[int, Part] = {}
     for i, q in enumerate(parts):
         if not is_bark[i]:
-            if cutout(q.name) is None:  # a cactus's stems and pads are solid, not cards
-                fixed[i] = simplified(q, max(12, round(len(q.indices) // 3 * share)))
-            else:
-                thin[i] = thin_cards(q, share)
             continue
         if wood <= BRANCH_TRIANGLES:
-            fixed[i] = q
+            bark[i] = q
             continue
         tubes, left = _tubes(q)
         own = len(q.indices) // 3 / wood
@@ -362,25 +432,45 @@ def middle_parts(
             made.append(slim_until_still(q, tubes, part))
         if left is not None:
             made.append(simplified(left, max(12, round(LOOSE_BRANCH_TRIANGLES * own * loose))))
-        fixed[i] = made[0] if len(made) == 1 else _joined(q, made)
+        bark[i] = made[0] if len(made) == 1 else _joined(q, made)
 
-    def at(scale: float) -> list[Part]:
-        return [fixed[i] if i in fixed else thin[i](scale) for i in range(len(parts))]
+    def tree(ps: Sequence[Part]) -> F:
+        return cover([q for q in ps if not q.name.startswith(seasonal)], cutout)
 
-    scale = 1.0
-    if share < 1.0 and thin:
+    def with_crown(share: float) -> list[Part]:
+        """The tree with this share of its cards, enlarged to cover what all of them did."""
+        fixed, thin = dict(bark), {}
+        for i, q in enumerate(parts):
+            if is_bark[i]:
+                continue
+            if cutout(q.name) is None:  # a cactus's stems and pads are solid, not cards
+                fixed[i] = simplified(q, max(12, round(len(q.indices) // 3 * share)))
+            else:
+                thin[i] = thin_cards(q, share)
 
-        def tree(ps: Sequence[Part]) -> float:
-            return float(cover([q for q in ps if not q.name.startswith(seasonal)], cutout).sum())
+        def at(scale: float) -> list[Part]:
+            return [fixed[i] if i in fixed else thin[i](scale) for i in range(len(parts))]
 
-        full, lo, hi = tree(parts), 1.0, MAX_ENLARGEMENT
+        if share >= 1.0 or not thin:
+            return at(1.0)
+        want, lo, hi = float(full.sum()), 1.0, MAX_ENLARGEMENT
         for _ in range(6):
             scale = (lo + hi) / 2
-            lo, hi = (scale, hi) if tree(at(scale)) < full else (lo, scale)
-        scale = round((lo + hi) / 2, 3)
-    out = tuple(at(scale))
+            lo, hi = (scale, hi) if float(tree(at(scale)).sum()) < want else (lo, scale)
+        # the cover steps up where cards begin to show their picture once more: the search
+        # can end on such a step, and the better side of it is taken
+        off = {k: abs(float(tree(at(k)).sum()) - want) for k in (lo, hi)}
+        return at(min(off, key=lambda k: (off[k], k)))
+
+    full = tree(parts)
+    out: list[Part] = []
+    for most in range(CARD_TRIANGLES, MOST_CARD_TRIANGLES + 1, CARD_STEP):
+        share = min(1.0, most / cards) if cards else 1.0
+        out = with_crown(share)
+        if share >= 1.0 or moved(full, tree(out)) <= CROWN_MOVED:
+            break
     kept = sum(len(q.indices) for q in out) / sum(len(q.indices) for q in parts)
-    return out if kept <= MOST_KEPT else None
+    return tuple(out) if kept <= MOST_KEPT else None
 
 
 def cutouts(files: Mapping[str, bytes], materials: Mapping[str, Mapping[str, Any]]) -> Cutout:

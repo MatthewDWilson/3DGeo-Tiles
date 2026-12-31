@@ -196,3 +196,77 @@ def test_normals_stay_unit_length_where_faces_cancel_out() -> None:
     q = inst.Part("bark", pos, nrm, np.zeros((len(pos), 2), np.float32), tri.ravel())
     out = middle.simplified(q, len(tri) - 2)
     assert np.allclose(np.linalg.norm(out.normals, axis=1), 1.0, atol=1e-3)
+
+
+def _whole_cards(n: int, width: float, length: float) -> inst.Part:
+    """``n`` upright cards in a row, each showing one whole picture."""
+    corner = np.array([[-0.5, 0.0], [0.5, 0.0], [0.5, 1.0], [-0.5, 1.0]])
+    pos = np.concatenate(
+        [
+            np.c_[corner[:, 0] * width, 5 + corner[:, 1] * length, np.full(4, k * 0.5)]
+            for k in range(n)
+        ]
+    )
+    uv = np.tile([[0.0, 1.0], [1.0, 1.0], [1.0, 0.0], [0.0, 0.0]], (n, 1))
+    tri = np.concatenate([np.array([0, 1, 2, 0, 2, 3]) + 4 * k for k in range(n)])
+    return inst.Part(
+        "leaves_x",
+        pos.astype(np.float32),
+        np.tile([0.0, 1.0, 0.0], (4 * n, 1)).astype(np.float32),
+        uv.astype(np.float32),
+        tri.astype(np.uint32),
+    )
+
+
+def _leaf_m(q: inst.Part) -> tuple[float, float]:
+    """The width and length (m) of one whole picture on the part's first card."""
+    p, t = q.positions[q.indices[:3]], q.uvs[q.indices[:3]]
+    wide = float(np.linalg.norm(p[1] - p[0]) / abs(t[1, 0] - t[0, 0]))
+    return wide, float(np.linalg.norm(p[2] - p[1]) / abs(t[2, 1] - t[1, 1]))
+
+
+@pytest.mark.parametrize("scale", [1.0, 1.4, 2.0, 2.4, 3.0])
+def test_leaves_keep_their_size_on_a_larger_card(scale: float) -> None:
+    q = _whole_cards(8, 1.0, 1.0)
+    out = middle.thin_cards(q, 0.5)(scale)
+    low = q.positions[:, 1].max() - out.positions[:, 1].min()
+    assert low == pytest.approx(0.5 + scale / 2, abs=0.01)  # the card grew downwards in full
+    wide, _ = _leaf_m(out)
+    assert 0.7 < wide < 1.45  # its picture did not
+    assert np.allclose(out.uvs % 1.0, 0.0)  # whole pictures only
+
+
+def test_blades_get_wider_and_never_longer() -> None:
+    q = _whole_cards(8, 0.1, 1.0)
+    out = middle.thin_cards(q, 0.25)(2.0)
+    size = np.ptp(out.positions[:4], axis=0)
+    assert size[0] == pytest.approx(0.4, abs=0.01) and size[1] == pytest.approx(1.0, abs=0.01)
+    wide, long = _leaf_m(out)
+    assert wide == pytest.approx(0.1, abs=0.01) and long == pytest.approx(1.0, abs=0.01)
+
+
+def test_a_rosette_is_thinned_leaf_by_leaf() -> None:
+    """Leaves that meet at the foot are one connected piece, but not one card."""
+    n, rows = 12, 5
+    pos, uv, tri = [], [], []
+    for k in range(n):
+        a = 2 * np.pi * k / n
+        out, side = np.array([np.cos(a), 0.0, np.sin(a)]), np.array([-np.sin(a), 0.0, np.cos(a)])
+        for r in range(rows):
+            t = r / (rows - 1)
+            for s in (-0.5, 0.5):
+                pos.append([0.0, 5.0, 0.0] + out * t + side * s * 0.2 * min(1.0, 4 * t))
+                uv.append([s + 0.5, 1 - t])
+        o = 2 * rows * k
+        for r in range(rows - 1):
+            b = o + 2 * r
+            tri += [[b, b + 1, b + 3], [b, b + 3, b + 2]]
+    q = inst.Part(
+        "leaves_x",
+        np.array(pos, dtype=np.float32),
+        np.tile([0.0, 1.0, 0.0], (len(pos), 1)).astype(np.float32),
+        np.array(uv, dtype=np.float32),
+        np.array(tri, dtype=np.uint32).ravel(),
+    )
+    out_part = middle.thin_cards(q, 0.5)(1.0)
+    assert len(out_part.indices) == len(q.indices) // 2
