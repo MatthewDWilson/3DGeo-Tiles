@@ -249,3 +249,94 @@ The brief's checklist (hub inbox `05-vegetation-from-land-cover.md`):
 1. **The switch:** off by default until the checks pass, then on for v1.0, as you answered.
 2. **The LRIS key for LCDB:** comes on 5 January (the owner, 13:34Z). The global route doesn't need it. PR 5 does, and until then a downloaded LCDB file works too. How the key reaches the workstation is on hub #65.
 3. **Mixes without a citation** are marked `estimate` and still used. Approved as written.
+
+## Amendment, 1 January 2027: each plant's natural range
+
+- **Status:** accepted. The owner, hub #65, 13:38Z 31 December 2026: "Sounds like a good plan, and we will make sure it is in v1.0." The owner had asked for the best approach at 13:15Z: "Perhaps each vegetation model should carry a flag for where it can go [...] the alternative of maintaining lists per zone seems harder. But for urban areas often trees are outside their usual ranges".
+- **Drafted by** flora, from its measurements; **m12** leads and reviews. With `species_from_land` off, no product changes.
+
+### Why
+
+- **A new model reaches nowhere by itself.** The mixes (section 3) are lists per biome: 14 files, 148 rows. Someone must add each new model to every row it suits.
+- **The lists put plants outside their range.** At 16 places worldwide, 64 of 116 low-plant entries were outside the exact species' native range, and 39 of 153 tree entries were. (The places' biomes and realms were assigned by hand, so the numbers are indicative.)
+- **The catalogue can't tell.** Its `regions` field names continents, and 63 of 469 models have none.
+
+### The data
+
+- **Ranges:** the World Checklist of Vascular Plants (WCVP; Royal Botanic Gardens, Kew; CC BY 4.0). For each species it gives the botanical countries where it is native and where it is introduced, and often its climate. A botanical country is a country, or a state or group of states in the large ones. The release is of 4 June 2026, downloaded on 1 January 2027; the licence is the one in its GBIF dataset record (`f382f0ce-323a-4091-bb9f-add557f3a9a2`). Of the 1,252 species the catalogue names, 1,140 are found; most of the others are garden hybrids.
+- **Outlines of the areas:** dissolved from Natural Earth's states and provinces (public domain) with a table of our own. The scheme's own outlines and its list of states come with no stated licence, and the owner's rule allows only CC BY, CC0 and public-domain sources, so neither is used. The table was checked against Wikidata's codes (CC0), which cover 196 states: 193 agree, and three islands differ. Most of Russia's regions, and countries whose split is by island, have no such check; a state we weren't sure of has two areas, which only widens the test.
+- **Both are files of the library,** `ranges.json` and `areas.geojson` (0.8 MB together), made by `scripts/plant_ranges.py`. A build downloads nothing more.
+- **Habitats:** each catalogue entry gains `habitats`, the land values of section 1 where the plant grows in nature. They are our own judgement and marked so.
+
+### Areas are not zones
+
+The botanical countries answer one question only: is this species native here? They say nothing about ecology, and many hold several ecological zones. The zone comes from RESOLVE Ecoregions 2017 (section 3), and a plant must fit both.
+
+**The zone is taken where the plant stands,** so one site can hold several. Trees already do this. Ground cover takes one zone, at the site's centre, and changes to the zone of each cell. The owner asked for it (13:38Z): "multiple ecological zones in one site - say for example a mountain."
+
+| Square of 5 km | RESOLVE zones in it |
+|---|---|
+| Franz Josef | montane grasslands 81%, temperate forest 19% |
+| Catalina Foothills | Sonoran desert 95%, Chihuahuan desert 5% |
+| Nairobi | montane forest 86%, acacia bushland 14% |
+| Tongariro, Zermatt, Mount Lemmon, upper Kilimanjaro | one each |
+
+**Altitude is the gap.** RESOLVE doesn't show the belts of a single mountain. The 10 m land map does show where forest gives way to scrub, grass and rock, which covers part of it. Belts of species by height are left for later:
+
+- **USGS World Terrestrial Ecosystems 2020** (250 m; climate region, landform and vegetation) is the best candidate. Its licence has to be confirmed first.
+- **The Global Ecosystems Atlas** (about 100 m; CC BY 4.0) is in beta, covers 77%, and can't be downloaded yet (planned for early 2027).
+- **One Earth's list** is not used: its terms reserve all rights, and its ecoregions come from the same study as RESOLVE.
+- **A tree line worked out from temperature** was tried at six mountains. It was close at two, and out by up to about 700 m at the others, so it isn't used.
+
+### The rule on natural land
+
+It is a filter inside sections 3 and 5, not a second system. Trees and low plants follow the same rule, through one function in `vegetation/`.
+
+1. **The site's areas** are the botanical countries within 50 km of its edge, measured from the AOI's centre plus the AOI's own radius. Ranges are coarse, and plants don't stop at a border.
+2. **The mix's row** is picked as before. Each entry is kept if the plant is native in one of the areas. An introduced plant is kept too, unless the map says the cell's `origin` is native.
+3. **Models are added from the catalogue** where all four fit:
+   - **range:** native in one of the areas; on grassland and cropland, introduced plants count too;
+   - **climate:** WCVP's climate for the species suits the biome (table below). A species without one isn't added;
+   - **habitat:** the cell's land is one of the model's `habitats`;
+   - **shape:** for trees, as section 3 has it.
+4. **Weights:** kept entries keep their weights. The added models share a quarter of the total equally, or all of it when no entry was kept.
+5. **Stand-ins:** if nothing is left, an entry whose genus is native in the areas stands in for its relative (raupō for Europe's bulrush). If there is none, the row is used unfiltered.
+
+**Why introduced plants are kept in step 2.** Global maps can't tell native from planted forest, so `origin` is mostly unknown. At Kaiapoi the row's pines, willows and eucalypts are all introduced, and they are most of what grows there. A natives-only rule would turn them into native bush. Where a national map says "native", the rule is strict.
+
+| WCVP climate | RESOLVE biomes (an estimate) |
+|---|---|
+| wet tropical | 1, 3, 7, 9, 14 |
+| seasonally dry tropical | 2, 3, 7, 9 |
+| montane tropical | 1, 3, 10 |
+| subtropical | 1, 2, 3, 4, 7, 8, 9, 12, 14 |
+| temperate | 4, 5, 6, 8, 10, 12 |
+| subalpine or subarctic | 5, 6, 10, 11 |
+| desert or dry shrubland | 7, 8, 12, 13 |
+
+The table is generous on purpose: range and habitat do most of the work.
+
+### Where it doesn't apply
+
+- **Towns:** street, garden and park trees, and built land, keep their order: a recorded species, then the city's mix, then the generic choice. The generic choice prefers models whose climate suits the biome.
+- **Planted land** (`origin: planted`), orchards, and a style that names its plants.
+- **Low plants on grassland of unknown origin** outside the grassland biomes: they still need a native origin (section 8).
+
+### Grassland of unknown origin
+
+This changes section 8. In the grassland biomes (7, 8 and 10), grassland whose origin the map doesn't know gets ground cover: grasses native to the area, or introduced pasture grasses where they are established. The owner agreed (hub #65, 13:40Z 31 December 2026): "Yes, I think this is a good approach for v1.0 and we can refine over time." Land mapped as park, lawn, pitch, farmland and the like is still left out (`KEPT_SHORT`).
+
+### Records
+
+- **No new product field.** `species_source` keeps its values.
+- **QA** counts plants by route: in range, introduced, added from the catalogue, stand-in, and unfiltered. It gives the share on natural land kept as introduced, so a mostly exotic row shows up. It lists the entries dropped and the species left out for want of a climate, and names the site's areas.
+- **The method string** of a stand-in says so.
+- **Fingerprint:** the digests of the two files and the version of the rule join it, only with the switch on.
+- **Credit:** WCVP and Natural Earth are listed in the library's sources. A product whose plants were chosen this way credits WCVP.
+
+### Order of work
+
+1. The two files, the script, `habitats` and their tests (flora).
+2. The shared function and the tree stage (m12).
+3. The ground cover stage, with the zone taken at each cell (procgen).
+4. Pictures and counts for Kaiapoi, Zurich, Tucson and Tapajós, for the owner, before the switch goes on.
