@@ -192,7 +192,8 @@
   "The spire's height is the documented 63 m, and a guide book of 1950 gives 210 feet (64.0 m). The photographs alone give about 61.6 m, but fit any height from 60 to 65 m equally well.",
   "A guess, because no open photograph shows them: the windows of the apse, the chancel and the lower transepts.",
   "Left out: the vestries and chapter room of 1962 and the visitors' centre of 1994.",
-  "Colours and the slate pattern: judged from photographs."
+  "Colours and the slate pattern: judged from photographs.",
+  "On 31 December 2026 a fix in the shared code changed how some end faces are cut into triangles, so the model's checksum went from 3b4f5840d8843084 to 781f161de755ad12. The second check was made on the first of these. The points, the materials and the number of triangles are the same."
  ],
  "rights": {
   "architects": [

@@ -115,7 +115,8 @@
   "Tower, windows and doors of the west front: the cameras of three photographs were worked out together, from points that LiDAR also measured. Sizes read from two photographs agree within about 0.2 m. The foot of the vane came out at 20.1 m; the highest LiDAR point on the spire is 20.03 m.",
   "Windows of the north and south sides: measured in one photograph each, within about 0.5 m. The last window of the south aisle is a guess.",
   "Not in any open photograph we found, so guessed: the windows of the south transept, the small transepts, the east end and the choir vestry. The south porch and the clergy's vestry are drawn from their roofs only.",
-  "Colours: judged from photographs."
+  "Colours: judged from photographs.",
+  "On 31 December 2026 a fix in the shared code changed how some end faces are cut into triangles, so the model's checksum went from c8a09c53da9d2d02 to f9edbf99f5b2ada4. The second check was made on the first of these. The points, the materials and the number of triangles are the same."
  ],
  "rights": {
   "architects": [

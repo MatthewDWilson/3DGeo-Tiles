@@ -108,7 +108,8 @@
   "Upper windows of the south side and the south chapel's gable: measured in one photograph, within about 0.5 m.",
   "Not in any open photograph we found, so guessed: the lower windows of the nave, the side windows of the chapels, the back, and the whole north side below the roofs, which is drawn like the south side.",
   "The tracery of the windows is simplified. The statue is a plain shape.",
-  "Colours: judged from photographs."
+  "Colours: judged from photographs.",
+  "On 31 December 2026 a fix in the shared code changed how some end faces are cut into triangles, so the model's checksum went from 289ef8ab9fada779 to 4ed7b313a0a87d93. The second check was made on the first of these. The points, the materials and the number of triangles are the same."
  ],
  "rights": {
   "architects": [

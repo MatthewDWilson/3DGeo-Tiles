@@ -88,7 +88,8 @@
   "The drawing was checked against the photograph of 2024. The tower's windows are 3.0 m apart there and 3.05 m in the model. With the camera worked out, five points that weren't used for it agree within about 0.5 m. The photograph's perspective had been corrected, so its camera is only roughly known, and some points on the tower don't fit.",
   "The front to Lambton Quay: its line, width, gable and height are measured in LiDAR. Its windows are taken to be the same as in the gabled bays on Stout Street, as the photographs show. The entrance and the balconies are judged from photographs, not measured.",
   "Not seen in any open photograph: the back. Its walls are plain; its roofs are measured.",
-  "Colours: judged from photographs."
+  "Colours: judged from photographs.",
+  "On 31 December 2026 a fix in the shared code changed how some end faces are cut into triangles, so the model's checksum went from ad73b769456e8c85 to 37b85b5ec9cc8811. The second check was made on the first of these. The points, the materials and the number of triangles are the same."
  ],
  "rights": {
   "architects": [

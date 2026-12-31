@@ -87,7 +87,8 @@
   "The entrance front, the porch and the south walls of the two front blocks: the cameras of three photographs were worked out together, from points that LiDAR also measured, with misfits mostly of 1 to 5 pixels in pictures scaled to 3,840 pixels. The tops of the two front gables came out at 36.83 m; the highest LiDAR points on them lie between 36.5 and 36.8 m.",
   "The west wall's windows: from an aerial view of 1992, whose camera was worked out from LiDAR points on this building and on Parliament House. The wall's parapet came out at 29.4 m (LiDAR: 29.5 m) and its north corner within 0.6 m. A photograph of June 1993 shows this wall kept, held up by steel frames, while everything behind it was gone. We assume that its windows are still the same.",
   "Guessed, because no open photograph we found shows them as they are now: the windows of the north side, of the low south wing at the back, and the round windows in the rear gables. The walls, roofs, gables and chimneys there are measured.",
-  "Colours: judged from photographs."
+  "Colours: judged from photographs.",
+  "On 31 December 2026 a fix in the shared code changed how some end faces are cut into triangles, so the model's checksum went from 3a4619e52b00797f to 7eb16c1086c74ec5. The second check was made on the first of these. The points, the materials and the number of triangles are the same."
  ],
  "rights": {
   "architects": [
