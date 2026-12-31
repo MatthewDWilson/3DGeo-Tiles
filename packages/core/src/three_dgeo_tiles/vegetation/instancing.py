@@ -993,6 +993,26 @@ def mid_model(m: Model) -> Model:
     return _mid(m, b)
 
 
+MIDDLE_SUFFIX = "_middle"
+#: Bumped whenever the middle versions change; joins the library version of the sites that
+#: use them, as :data:`MID_VERSION` does.
+MIDDLE_VERSION = "1"
+
+
+def middle_model(m: Model, textures: TextureSet) -> Model | None:
+    """A model's middle version (about 2,000 triangles), drawn between its full form and its
+    mid-range twin; None when the full form is light enough to serve (ADR 0101)."""
+    from three_dgeo_tiles.vegetation import middle
+
+    parts = middle.middle_parts(
+        m.parts, middle.cutouts(textures.files, MATERIALS), SEASONAL_PREFIXES
+    )
+    if parts is None:
+        return None
+    return Model(m.name + MIDDLE_SUFFIX, parts, licence=m.licence,
+                 source=f"middle version of {m.name}")  # fmt: skip
+
+
 def _own_twins() -> dict[str, Any]:
     """The twins that the generated models' modules draw themselves, by model name."""
     out: dict[str, Any] = {}

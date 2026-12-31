@@ -1,0 +1,337 @@
+"""The middle version of a tree model, for about 40 to 150 m (ADR 0101, amendment).
+
+A full model has up to 26,000 triangles and its mid-range twin about 60, so everything
+within 150 m was drawn in full. :func:`middle_parts` makes a version of about 2,000 from
+the full model, by one rule for every model:
+
+- **Leaves, flowers and fruit:** an even share of the cards is kept, along a space-filling
+  order, and each is enlarged about its own centre. The enlargement is found by halving:
+  the crown then covers as much of the view as the full one, cut-out included.
+- **Branches made of rings** (every EZ-Tree model): each is rebuilt with three sides and
+  the fewest segments that follow its line, as wide on average as the round one.
+- **Other branches:** simplified (quadric), as far as they go.
+
+It depends on nothing but the model and its leaf textures, so it is the same every time."""
+
+from __future__ import annotations
+
+import heapq
+import math
+from collections.abc import Callable, Mapping, Sequence
+from typing import TYPE_CHECKING, Any
+
+import numpy as np
+import numpy.typing as npt
+
+from three_dgeo_tiles.vegetation import vecmath as vm
+
+if TYPE_CHECKING:
+    from three_dgeo_tiles.vegetation.instancing import Part
+
+F = npt.NDArray[np.float64]
+I = npt.NDArray[np.int64]  # noqa: E741
+#: A part's leaf cut-out: the texture's alpha (rows from the top), or None when opaque.
+Cutout = Callable[[str], "npt.NDArray[np.uint8] | None"]
+
+#: A model at or under this many triangles is its own middle version.
+KEEP_UNDER = 2500
+CARD_TRIANGLES = 1000
+BRANCH_TRIANGLES = 1000
+#: Branches that aren't rings lose too much of a bare tree below this.
+LOOSE_BRANCH_TRIANGLES = 2800
+MAX_ENLARGEMENT = 3.5
+#: The distance the cover is matched at, and the views it is matched from (yaw, radians).
+MATCH_DISTANCE_M = 90.0
+MATCH_YAWS = (0.0, 1.0, 2.1)
+#: Metres a pixel covers at 1 m (1080 px viewport, 60 degrees), and samples across a pixel.
+_PIXEL = 2 * math.tan(math.radians(30)) / 1080
+_SUB = 4
+_ALPHA = 128
+
+
+def _pieces(positions: npt.NDArray[Any], tri: I) -> I:
+    """The connected piece of each triangle, vertices at one place counting as one."""
+    from scipy.sparse import coo_matrix
+    from scipy.sparse.csgraph import connected_components
+
+    _, weld = np.unique(np.round(positions, 4), axis=0, return_inverse=True)
+    f = weld.ravel()[tri]
+    n = int(weld.max()) + 1
+    a, b = np.concatenate([f[:, 0], f[:, 1]]), np.concatenate([f[:, 1], f[:, 2]])
+    lab = connected_components(coo_matrix((np.ones(len(a)), (a, b)), (n, n)), directed=False)[1]
+    return np.unique(lab[f[:, 0]], return_inverse=True)[1].ravel().astype(np.int64)
+
+
+def _areas(p: npt.NDArray[Any], tri: I) -> F:
+    t = p[tri].astype(np.float64)
+    return np.asarray(vm.norm(np.cross(t[:, 1] - t[:, 0], t[:, 2] - t[:, 0]), axis=1) / 2)
+
+
+def _space_order(p: F) -> I:
+    """The points along a Morton curve: neighbours in the crown are neighbours in it."""
+    span = np.maximum(np.ptp(p, axis=0), 1e-9)
+    q = ((p - p.min(axis=0)) / span * 1023).astype(np.int64)
+    key = np.zeros(len(q), dtype=np.int64)
+    for bit in range(10):
+        for axis in range(3):
+            key |= ((q[:, axis] >> bit) & 1) << (3 * bit + axis)
+    return np.lexsort((np.arange(len(q)), key))
+
+
+def _part(q: Part, p: F, n: npt.NDArray[Any], uv: npt.NDArray[Any], tri: npt.NDArray[Any]) -> Part:
+    from three_dgeo_tiles.vegetation.instancing import Part
+
+    return Part(
+        q.name,
+        p.astype(np.float32),
+        n.astype(np.float32),
+        uv.astype(np.float32),
+        np.asarray(tri).ravel().astype(np.uint32),
+    )
+
+
+def thin_cards(q: Part, share: float) -> Callable[[float], Part]:
+    """``share`` of the part's pieces, evenly spread; the result takes the enlargement."""
+    tri = q.indices.reshape(-1, 3).astype(np.int64)
+    c = _pieces(q.positions, tri)
+    n = int(c.max()) + 1
+    mid = q.positions[tri].astype(np.float64).mean(axis=1)
+    count = np.bincount(c, minlength=n)
+    centre = np.stack([np.bincount(c, mid[:, k], n) / count for k in range(3)], axis=1)
+    keep = max(1, min(n, round(n * share)))
+    kept = _space_order(centre)[((np.arange(keep) + 0.5) * n / keep).astype(np.int64)]
+    on = np.isin(c, kept)
+    verts, inv = np.unique(tri[on], return_inverse=True)
+    owner = np.zeros(len(verts), dtype=np.int64)
+    owner[inv.ravel()] = np.repeat(c[on], 3)
+    base, top = q.positions[verts].astype(np.float64), float(q.positions[:, 1].max())
+
+    def enlarged(scale: float) -> Part:
+        p = (base - centre[owner]) * scale + centre[owner]
+        p[:, 1] = np.clip(p[:, 1], min(0.0, float(base[:, 1].min())), top)
+        return _part(q, p, q.normals[verts], q.uvs[verts], inv)
+
+    return enlarged
+
+
+def _ring_size(p: F) -> int | None:
+    """Vertices per ring of a tube written ring by ring, each closed by a repeat of its
+    first vertex; None when it isn't one."""
+    again = np.flatnonzero(np.abs(p[1:] - p[0]).max(axis=1) < 1e-5)
+    if not len(again):
+        return None
+    r = int(again[0]) + 2
+    if r < 4 or len(p) % r or len(p) < 2 * r:
+        return None
+    q = p.reshape(-1, r, 3)
+    return r if np.allclose(q[:, 0], q[:, -1], atol=1e-4) else None
+
+
+def _tubes(q: Part) -> list[tuple[F, F, F]] | None:
+    """Each branch as (ring centres, ring radii, ring texture coordinates), or None when
+    the part isn't made of rings only."""
+    from scipy.sparse import coo_matrix
+    from scipy.sparse.csgraph import connected_components
+
+    tri = q.indices.reshape(-1, 3).astype(np.int64)
+    n = len(q.positions)
+    a, b = np.concatenate([tri[:, 0], tri[:, 1]]), np.concatenate([tri[:, 1], tri[:, 2]])
+    lab = connected_components(coo_matrix((np.ones(len(a)), (a, b)), (n, n)), directed=False)[1]
+    order = np.argsort(lab, kind="stable")
+    out = []
+    for v in np.split(order, np.flatnonzero(np.diff(lab[order])) + 1):
+        p = q.positions[v].astype(np.float64)
+        r = _ring_size(p)
+        if r is None:
+            return None
+        ring = p.reshape(-1, r, 3)
+        centre = ring[:, :-1].mean(axis=1)
+        radius = vm.norm(ring[:, :-1] - centre[:, None], axis=2).mean(axis=1)
+        out.append((centre, radius, q.uvs[v].astype(np.float64).reshape(-1, r, 2)))
+    return out
+
+
+def _strays(c: F, w: F, rings: Sequence[int]) -> tuple[float, int]:
+    """How far the branch strays from its present segments, and the ring where it does."""
+    best = (0.0, -1)
+    for i, j in zip(rings, rings[1:], strict=False):
+        if j - i < 2:
+            continue
+        m = np.arange(i + 1, j)
+        axis = c[j] - c[i]
+        t = np.clip(vm.rowdot(c[m] - c[i], np.broadcast_to(axis, (len(m), 3))), 0, None)
+        t = np.clip(t / max(float(vm.dot(axis, axis)), 1e-12), 0, 1)
+        off = vm.norm(c[m] - c[i] - t[:, None] * axis, axis=1) + np.abs(
+            w[m] - w[i] - t * (w[j] - w[i])
+        )
+        k = int(np.argmax(off))
+        if off[k] > best[0]:
+            best = (float(off[k]), int(m[k]))
+    return best
+
+
+def slim_tubes(q: Part, tubes: Sequence[tuple[F, F, F]], target: int, sides: int = 3) -> Part:
+    """The branches with ``sides`` sides and about ``target`` triangles: one segment each,
+    largest first, then one more at a time where a branch strays furthest."""
+    area = np.array(
+        [float((vm.norm(np.diff(c, axis=0), axis=1) * (w[1:] + w[:-1])).sum()) for c, w, _ in tubes]
+    )
+    room = max(1, target // (2 * sides))
+    keep = [int(k) for k in np.argsort(-area, kind="stable")[:room]]
+    rings = {k: [0, len(tubes[k][0]) - 1] for k in keep}
+    heap = [(-_strays(tubes[k][0], tubes[k][1], rings[k])[0], k) for k in keep]
+    heapq.heapify(heap)
+    for _ in range(room - len(keep)):
+        off, k = heapq.heappop(heap)
+        if off >= -1e-3:
+            break
+        rings[k] = sorted([*rings[k], _strays(tubes[k][0], tubes[k][1], rings[k])[1]])
+        heapq.heappush(heap, (-_strays(tubes[k][0], tubes[k][1], rings[k])[0], k))
+    # a prism's mean width is the round tube's when its corners stand this much further out
+    wide = math.pi / (sides * math.sin(math.pi / sides))
+    turn = np.arange(sides + 1) / sides * 2 * math.pi
+    ps, ns, uvs, tri, o = [], [], [], [], 0
+    for k in sorted(keep):
+        c, w, t = (a[rings[k]] for a in tubes[k])
+        d = np.gradient(c, axis=0)
+        d /= np.maximum(vm.norm(d, axis=1, keepdims=True), 1e-9)
+        x = np.cross(d[0], [0.0, 1.0, 0.0] if abs(d[0][1]) < 0.9 else [1.0, 0.0, 0.0])
+        around = np.round(np.linspace(0, t.shape[1] - 1, sides + 1)).astype(np.int64)
+        for i in range(len(c)):
+            x = x - d[i] * float(vm.dot(x, d[i]))
+            x /= max(float(vm.norm(x)), 1e-9)
+            n = np.cos(turn)[:, None] * x + np.sin(turn)[:, None] * np.cross(d[i], x)
+            ps.append(c[i] + n * w[i] * wide)
+            ns.append(n)
+            uvs.append(t[i][around])
+            if i:
+                for s in range(sides):
+                    a, b = o - (sides + 1) + s, o + s
+                    tri += [[a, a + 1, b], [b, a + 1, b + 1]]
+            o += sides + 1
+    p = np.concatenate(ps)
+    p[:, 1] = np.maximum(p[:, 1], min(0.0, float(q.positions[:, 1].min())))
+    return _part(q, p, np.concatenate(ns), np.concatenate(uvs), np.array(tri))
+
+
+def simplified(q: Part, target: int) -> Part:
+    """The part welded and simplified towards ``target`` triangles, normals made anew."""
+    import fast_simplification
+    from scipy.spatial import cKDTree
+
+    tri = q.indices.reshape(-1, 3).astype(np.int64)
+    pos, weld = np.unique(np.round(q.positions, 4), axis=0, return_inverse=True)
+    p, f = fast_simplification.simplify(
+        pos.astype(np.float32), weld.ravel()[tri].astype(np.int32), target_count=target, agg=3
+    )
+    if not 0 < len(f) < len(tri):
+        return q
+    t = p[f].astype(np.float64)
+    face = np.cross(t[:, 1] - t[:, 0], t[:, 2] - t[:, 0])
+    n = np.stack(
+        [np.bincount(f.ravel(), np.repeat(face[:, k], 3), len(p)) for k in range(3)], axis=1
+    )
+    n /= np.maximum(vm.norm(n, axis=1, keepdims=True), 1e-12)
+    near = cKDTree(q.positions.astype(np.float64)).query(p.astype(np.float64))[1]
+    return _part(q, p.astype(np.float64), n, q.uvs[near], f)
+
+
+def cover(parts: Sequence[Part], cutout: Cutout, distance_m: float = MATCH_DISTANCE_M) -> F:
+    """What the parts cover of the view at a distance, from the side, one picture per yaw of
+    :data:`MATCH_YAWS`: each pixel's share, by points spread over the surfaces."""
+    sub = distance_m * _PIXEL / _SUB
+    rng = np.random.default_rng(1)
+    pts = []
+    for q in parts:
+        tri = q.indices.reshape(-1, 3).astype(np.int64)
+        k = np.repeat(np.arange(len(tri)), rng.poisson(_areas(q.positions, tri) / sub**2 * 2))
+        u = rng.random((len(k), 2))
+        u = np.where(u.sum(axis=1, keepdims=True) > 1, 1 - u, u)
+        w = np.concatenate([1 - u.sum(axis=1, keepdims=True), u], axis=1)
+        alpha = cutout(q.name)
+        if alpha is not None:
+            uv = (q.uvs[tri[k]] * w[:, :, None]).sum(axis=1) % 1.0
+            h, wd = alpha.shape
+            row = np.minimum((uv[:, 1] * h).astype(np.int64), h - 1)
+            on = alpha[row, np.minimum((uv[:, 0] * wd).astype(np.int64), wd - 1)] >= _ALPHA
+            k, w = k[on], w[on]
+        pts.append((q.positions[tri[k]] * w[:, :, None]).sum(axis=1))
+    p = np.concatenate(pts)
+    half, tall = 10.0, 12.0  # metres: a model is 10 m tall
+    nx, ny = int(2 * half / sub) // _SUB * _SUB, int(tall / sub) // _SUB * _SUB
+    out = []
+    for yaw in MATCH_YAWS:
+        x = ((p[:, 0] * math.cos(yaw) + p[:, 2] * math.sin(yaw) + half) / sub).astype(np.int64)
+        y = ((p[:, 1] + 1.0) / sub).astype(np.int64)
+        on = (x >= 0) & (x < nx) & (y >= 0) & (y < ny)
+        g = np.zeros((ny, nx), dtype=bool)
+        g[y[on], x[on]] = True
+        out.append(g.reshape(ny // _SUB, _SUB, nx // _SUB, _SUB).mean(axis=(1, 3)))
+    return np.stack(out)
+
+
+def middle_parts(
+    parts: Sequence[Part], cutout: Cutout, seasonal: tuple[str, ...]
+) -> tuple[Part, ...] | None:
+    """The parts of the middle version, in the model's order, or None when the model is
+    small enough to be its own. Parts whose names start with ``seasonal`` (flowers, fruit)
+    are thinned and enlarged as the leaves are, but don't count towards the crown."""
+    if sum(len(q.indices) // 3 for q in parts) <= KEEP_UNDER:
+        return None
+    is_bark = [q.name.startswith("bark") for q in parts]
+    crown = [q for q, b in zip(parts, is_bark, strict=True) if not b]
+    crown = [q for q in crown if not q.name.startswith(seasonal)]
+    cards = sum(len(q.indices) // 3 for q in crown)
+    share = min(1.0, CARD_TRIANGLES / cards) if cards else 1.0
+    fixed: dict[int, Part] = {}
+    thin: dict[int, Callable[[float], Part]] = {}
+    wood = sum(len(q.indices) // 3 for q, b in zip(parts, is_bark, strict=True) if b)
+    for i, q in enumerate(parts):
+        if not is_bark[i]:
+            thin[i] = thin_cards(q, share)
+            continue
+        own = len(q.indices) // 3 / wood
+        target = max(12, round(BRANCH_TRIANGLES * own))
+        if wood <= BRANCH_TRIANGLES:
+            fixed[i] = q
+        elif (tubes := _tubes(q)) is not None:
+            fixed[i] = slim_tubes(q, tubes, target)
+        else:
+            fixed[i] = simplified(q, max(12, round(LOOSE_BRANCH_TRIANGLES * own)))
+
+    def at(scale: float) -> list[Part]:
+        return [fixed[i] if i in fixed else thin[i](scale) for i in range(len(parts))]
+
+    scale = 1.0
+    if share < 1.0:
+
+        def tree(ps: Sequence[Part]) -> float:
+            return float(cover([q for q in ps if not q.name.startswith(seasonal)], cutout).sum())
+
+        full, lo, hi = tree(parts), 1.0, MAX_ENLARGEMENT
+        for _ in range(6):
+            scale = (lo + hi) / 2
+            lo, hi = (scale, hi) if tree(at(scale)) < full else (lo, scale)
+        scale = round((lo + hi) / 2, 3)
+    return tuple(at(scale))
+
+
+def cutouts(files: Mapping[str, bytes], materials: Mapping[str, Mapping[str, Any]]) -> Cutout:
+    """The leaf cut-outs of a texture set, read once each."""
+    import io
+
+    from PIL import Image
+
+    read: dict[str, npt.NDArray[np.uint8] | None] = {}
+
+    def of(name: str) -> npt.NDArray[np.uint8] | None:
+        spec = materials[name]
+        if not spec.get("alpha"):
+            return None
+        f = str(spec["texture"])
+        if f not in read:
+            with Image.open(io.BytesIO(files[f])) as im:
+                read[f] = np.asarray(im.convert("RGBA"))[..., 3]
+        return read[f]
+
+    return of
