@@ -3431,6 +3431,14 @@ With `vegetation.species_from_land: true`, tree species follow the land they sta
 4. **Species.** For a tree without species from a user's file, a named point comes next: a tree matched to a point with a species or genus (OpenStreetMap's `natural=tree` through `osm.trees`, or an inventory file), within max(crown radius, 1.5 m), one to one and nearest first, takes that species, and the record sets the tree's shape. Otherwise the `vegetation` stage takes a species mix for its land: the ecoregion's, then the country's, then the biome's. The draw is seeded and limited to species whose form matches the tree's shape.
 5. **Trees that keep today's choice:** street, garden and park trees, and trees on built, bare, orchard or unknown land. So do trees for which no mix has a matching shape.
 6. **Adjustments:** a tree in a water cell takes the wetland mix, and one in cropland the grassland mix.
+7. **Natural range** ([ADR 0151](decisions/0151-plants-from-land-cover.md), amendment of 1 January 2027). The mix's row is filtered by where each plant grows, from the World Checklist of Vascular Plants (Kew; CC BY 4.0), before the draw:
+   - **Kept:** an entry native in a botanical country within 50 km of the AOI; one introduced there, unless the land map says the cell is native; and a species whose genus is native there, standing in for its relative.
+   - **Dropped:** every other entry.
+   - **Added:** library models native in a botanical country the AOI itself meets, whose climate suits the cell's biome and whose habitats include the cell's land. On grassland and cropland an introduced grass counts too. They share a quarter of the row's weight, or all of it when nothing was kept.
+   - **Nothing left:** the row is used as it was.
+   A stand-in's `reconstruction_method` says so. Products whose trees were chosen this way credit WCVP.
+8. **The generic choice** (a tree with no species) keeps the archetype's models that grow in the region (the species or its genus, native or introduced within 50 km). If there are none, it keeps those whose climate suits the biome. So a Kaiapoi street tree is no longer drawn as a jacaranda.
+9. **Gaps:** inside an area of `library/gaps.geojson` where a genus is naturally missing, such as the beech gap of central Westland, a natural-land tree's row loses that genus.
 
 ### Parameters
 
@@ -3442,10 +3450,10 @@ With `vegetation.species_from_land: true`, tree species follow the land they sta
 
 ### Outputs
 - **In the work folder:** `landcover_map.tif` (the four properties, and in bands 5 to 8 which source gave each), `landcover_preview.png`, `landcover_ecoregions.geojson` and `landcover_qa.json`, which lists the sources used, the share of each value and any class codes without a mapping.
-- **In `vegetation_qa.json`:** `species_from_land`, with the number of trees from each kind of source (`recorded` among them), the named points read, matched and not resolved to a taxon, the mixes used, and the trees for which a mix had no matching shape.
+- **In `vegetation_qa.json`:** `species_from_land`, with the number of trees from each kind of source (`recorded` among them), the named points read, matched and not resolved to a taxon, the mixes used, and the trees for which a mix had no matching shape. Its `natural_range` part gives the site's botanical countries (`near`, `home`), the trees by route (`in_range`, `introduced`, `stand_in`, `no_range`, `added`, `unfiltered`), the share kept as introduced, the entries dropped and the library species left out for want of a climate.
 
 ### Code
-`three_dgeo_tiles/landcover/`: `stage.py`, `mapping.py` (mapping files), `landmap.py` (merging sources), `ecoregion.py` and `reader.py`. The mixes are in `three_dgeo_tiles/vegetation/mixes/`. [EXTENDING.md](EXTENDING.md#plants-from-land-cover) explains how to add to them.
+`three_dgeo_tiles/landcover/`: `stage.py`, `mapping.py` (mapping files), `landmap.py` (merging sources), `ecoregion.py` and `reader.py`. The mixes are in `three_dgeo_tiles/vegetation/mixes/`, and the natural-range filter, shared with the ground cover stage, in `three_dgeo_tiles/vegetation/ranges.py`. [EXTENDING.md](EXTENDING.md#plants-from-land-cover) explains how to add to them.
 
 ### Limitations
 - **Origin is unknown** with global sources, which can't tell native forest from plantations. Such land takes the mix for native vegetation.

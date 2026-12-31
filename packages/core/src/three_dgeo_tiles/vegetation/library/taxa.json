@@ -1608,6 +1608,10 @@
    "form": "small_multistem",
    "leaf": "E"
   },
+  "Neltuma": {
+   "form": "desert_broadleaf",
+   "leaf": "D"
+  },
   "Neopanax": {
    "form": "small_multistem",
    "leaf": "E"
@@ -2342,6 +2346,10 @@
   },
   "Hesperocyparis": {
    "form": "conical_conifer",
+   "leaf": "E"
+  },
+  "Dracophyllum": {
+   "form": "small_multistem",
    "leaf": "E"
   }
  },
