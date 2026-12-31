@@ -152,7 +152,8 @@ The owner agreed to it on hub #65 (14:01Z, 31 December 2026): "This is foundatio
 
 **What.** A model over 2,500 triangles gets a middle version, `<name>_middle`, drawn from about 40 to 150 m (`mid_range.close_distance_m`), unless it would save less than a quarter of the triangles. It is worked out from the full model by one rule for every model (`vegetation/middle.py`), and uses the same materials and textures:
 
-- **Leaves, flowers and fruit:** 1,000 triangles of leaf cards are kept, spread evenly through the crown, and the flowers and fruit by the same share. Each card is enlarged about its centre until the tree covers as much of the view as the full one.
+- **Leaves, flowers and fruit:** 1,000 triangles of leaf cards are kept, spread evenly through the crown, and the flowers and fruit by the same share. A crown where more than 40% of the cover would move gets more, up to 1,800. Each card is enlarged about its centre until the tree covers as much of the view as the full one.
+- **Leaf size:** an enlarged card shows its picture two or three times over, so the leaves stay near their true size. Stretched pictures gave elms and cabbage trees giant leaves at 60 m in the real viewer, though every cover figure was good. Long blades (three times longer than wide) get wider, never longer. A rosette whose leaves touch at the foot is thinned leaf by leaf.
 - **Branches built from rings:** three sides each, widened to look as thick, with the fewest segments that follow the line. They start at 1,000 triangles and grow to at most 2,600, until at most half of the bare tree's cover has moved and at least 93% of it is there. A leafless elm needs that.
 - **Other branches, and the solid stems of cacti:** simplified with `fast_simplification` (MIT).
 
