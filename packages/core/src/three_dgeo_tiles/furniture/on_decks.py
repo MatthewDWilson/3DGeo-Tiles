@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
-"""Street furniture on a bridge stands on its deck (ADR 0110, amendment of 31 December 2026).
+"""Street furniture on a bridge stands on its deck (ADR 0112, amendment of 31 December 2026).
 
 Every item stood on the terrain, so the lamps of Grafton Bridge at Auckland stood on the
 gully floor below it. With the decks the transport stage draws

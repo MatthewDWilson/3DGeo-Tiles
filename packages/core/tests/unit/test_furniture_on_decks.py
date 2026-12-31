@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
-"""Street furniture on a bridge stands on its deck (ADR 0110, amendment)."""
+"""Street furniture on a bridge stands on its deck (ADR 0112, amendment)."""
 
 from __future__ import annotations
 
