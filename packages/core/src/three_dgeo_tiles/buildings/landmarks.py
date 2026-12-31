@@ -115,15 +115,70 @@ def _any(spec: Mapping[str, Sequence[str]], tags: Mapping[str, str]) -> bool:
     return any(tags.get(key) in values for key, values in spec.items())
 
 
+#: An OSM ``start_date`` that names a year: "1885", "1885-06", "~1885", "1885..1890"
+#: (the first year); "C19" or "late 1800s" name none.
+_START_YEAR = re.compile(r"^~?\s*(\d{4})(?:$|[-.\s/])")
+
+
+def built_year(register_year: Any, tags: Mapping[str, str] | None) -> int | None:
+    """The footprint's built year: the building register's (ADR 0076), else the first
+    year its OSM ``start_date`` names; None when neither gives one."""
+    if register_year is not None:
+        try:
+            return int(register_year)
+        except (TypeError, ValueError):
+            pass
+    m = _START_YEAR.match(str((tags or {}).get("start_date") or "").strip())
+    return int(m.group(1)) if m else None
+
+
+def in_years(entry: Mapping[str, Any], year: int | None) -> bool:
+    """Whether ``entry``'s ``built_years`` (inclusive, null for no bound) admit ``year``;
+    always true without the field or a known year (row 47)."""
+    span = entry.get("built_years")
+    if span is None or year is None:
+        return True
+    lo, hi = span
+    return (lo is None or year >= lo) and (hi is None or year <= hi)
+
+
+def check_built_years(entries: Sequence[Mapping[str, Any]], where: str) -> list[str]:
+    """Problems with the entries' ``built_years``: a range whose end is before its start,
+    and two entries with the same ``match`` whose ranges overlap (the second could never
+    be chosen for a year in both). Checked within one file: a pack's own entry overlaps
+    the library's generic one on purpose, being tried first."""
+    out: list[str] = []
+    spans: list[tuple[str, str, float, float]] = []
+    for e in entries:
+        span = e.get("built_years")
+        if span is None:
+            continue
+        lo, hi = span
+        if lo is not None and hi is not None and hi < lo:
+            out.append(f"{where}.{e['id']}: built_years {span} ends before it starts")
+            continue
+        key = json.dumps(e["match"], sort_keys=True)
+        a = float("-inf") if lo is None else float(lo)
+        b = float("inf") if hi is None else float(hi)
+        for oid, okey, oa, ob in spans:
+            if okey == key and a <= ob and oa <= b:
+                out.append(f"{where}: {oid} and {e['id']} have overlapping built_years")
+        spans.append((str(e["id"]), key, a, b))
+    return out
+
+
 def match(
-    entries: Sequence[Mapping[str, Any]], tags: Mapping[str, str] | None
+    entries: Sequence[Mapping[str, Any]],
+    tags: Mapping[str, str] | None,
+    year: int | None = None,
 ) -> tuple[int, Mapping[str, Any]] | None:
     """The first ``landmark_looks`` entry, with its index, whose ``match`` has a key
-    with one of its listed values in ``tags`` and whose ``exclude`` has none; None
-    without tags or a match."""
+    with one of its listed values in ``tags``, whose ``exclude`` has none, and whose
+    ``built_years`` admit the built ``year`` (row 47; any entry when it is unknown);
+    None without tags or a match."""
     if not tags:
         return None
     for i, e in enumerate(entries):
-        if _any(e["match"], tags) and not _any(e.get("exclude") or {}, tags):
+        if _any(e["match"], tags) and not _any(e.get("exclude") or {}, tags) and in_years(e, year):
             return i, e
     return None

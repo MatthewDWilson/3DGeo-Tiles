@@ -37,9 +37,11 @@ def test_names_and_seeds() -> None:
 
 @pytest.mark.parametrize("name", NAMES)
 def test_shrubs_are_cheap_and_finite(models: dict[str, inst.Model], name: str) -> None:
-    """Well inside the 8,000 budget: many stand in one garden."""
+    """Well inside the 8,000 budget: many stand in one garden. One drawn as a tree is 4 m
+    tall, stands alone and has the tree budget (12,000)."""
     m = models[name]
-    assert 250 <= m.triangles <= 1500, (name, m.triangles)
+    most = 3000 if name in sm.TREES else 1500
+    assert 250 <= m.triangles <= most, (name, m.triangles)
     for p in m.parts:
         assert p.name in inst.MATERIALS, p.name
         assert np.isfinite(p.positions).all() and np.isfinite(p.uvs).all()
@@ -160,6 +162,9 @@ def test_size_m_is_the_built_plant(name: str, monkeypatch: pytest.MonkeyPatch) -
 
     monkeypatch.setattr(sm.Builder, "model", spy)
     m = sm.MODELS[name]()
+    if name in sm.TREES:  # scaled to its record's height, so it states none
+        assert "size_m" not in ENTRIES[name]
+        return
     size = ENTRIES[name]["size_m"]
     assert built["height"] == pytest.approx(size["height"], rel=0.08)
     want = m.crown_radius_m * size["height"] / inst.REF_HEIGHT_M
@@ -246,7 +251,14 @@ def test_the_hedge_shrubs_leave_the_tree_models_their_species() -> None:
     for name in ("pittosporum_kohuhu", "pittosporum_tobira"):
         (species,) = ENTRIES[name]["species"]
         assert trees[species] == "pittosporum_small"
-    assert not set(taxa.load_table().plants.values()) & set(sm.MODELS)
+    # desert shrubs are named: none of their genera is a street tree (ADR 0132, 31 Dec 2026)
+    desert = {"brittlebush", "calotropis", "ruschia", "sagebrush"}
+    # so are the town shrubs whose genus is never a street tree; a camellia or a rhododendron
+    # in an inventory keeps its genus's tree model
+    town = {"croton", "ixora", "lantana", "rosemary"}
+    table = taxa.load_table()
+    assert set(table.plants.values()) & set(sm.MODELS) == desert | town
+    assert not {"Camellia", "Camellia japonica", "Rhododendron"} & set(table.plants)
 
 
 def test_leaf_cards_are_single_sided(models: dict[str, inst.Model]) -> None:

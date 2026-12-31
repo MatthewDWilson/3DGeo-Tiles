@@ -178,10 +178,9 @@ def test_naip_tile_keys_ignore_case_and_pick_the_year() -> None:
 
 
 @pytest.mark.usefixtures("us")
-def test_tucson_heights_use_geoid18_with_proj_horizontal() -> None:
+def test_tucson_heights_use_geoid18_with_proj_horizontal(need_grid) -> None:
     reg = crs.region()
-    if not (crs.proj_grid_dir() / reg.geoid_grid).is_file():
-        pytest.skip("GEOID18 grid not fetched (pixi run fetch-geoid --region us-utm12)")
+    need_grid()
     t = crs.vertical_transformer()
     assert "vgridshift" in t.definition and reg.geoid_grid in t.definition
     lon, lat, h = t.transform(*reg.check_point, 0.0)
@@ -263,13 +262,14 @@ def test_green_keeps_points_on_high_ndvi_cells(tmp_path: Path) -> None:
     assert _green(xyz.astype(float), str(path), 0.1).tolist() == [True, False, False, True, False]
 
 
-def test_burlington_heights_use_geoid18_in_zone_18(monkeypatch: pytest.MonkeyPatch) -> None:
+def test_burlington_heights_use_geoid18_in_zone_18(
+    monkeypatch: pytest.MonkeyPatch, need_grid
+) -> None:
     """us-utm18 (ADR 0094): the same height system as us-utm12, in zone 18N."""
     monkeypatch.setenv(crs.REGION_ENV, "us-utm18")
     reg = crs.region()
     assert reg.horizontal_crs == "EPSG:6347" and reg.vertical_crs == "EPSG:5703"
-    if not (crs.proj_grid_dir() / reg.geoid_grid).is_file():
-        pytest.skip("GEOID18 grid not fetched (pixi run fetch-geoid --region us-utm18)")
+    need_grid()
     lon, lat, h = crs.vertical_transformer().transform(*reg.check_point, 0.0)
     assert reg.separation_range[0] < h < reg.separation_range[1]
     assert h == pytest.approx(-29.10, abs=0.05)  # GEOID18 in the New North End (ADR 0094)

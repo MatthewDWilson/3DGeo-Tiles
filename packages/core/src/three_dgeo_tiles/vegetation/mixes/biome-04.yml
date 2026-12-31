@@ -9,13 +9,13 @@ rows:
   - land: forest
     realm: Palearctic
     trees: {Fagus: 0.30, Quercus: 0.18, Carpinus: 0.10, Fraxinus: 0.08, Acer: 0.08, Tilia: 0.04, Betula: 0.05, Prunus: 0.02, Sorbus: 0.02, Picea: 0.07, Abies: 0.04, Pinus: 0.02}
-    low: {crown_fern: 0.50, bracken: 0.50}
+    low: {woodland_sedge: 0.35, bramble: 0.25, crown_fern: 0.25, bracken: 0.15}
     evidence: estimate
   - land: forest
     realm: Palearctic
     leaf_type: needleleaf
     trees: {Picea: 0.45, Abies: 0.20, Pinus: 0.15, Larix: 0.05, Fagus: 0.10, Betula: 0.05}
-    low: {crown_fern: 0.50, bracken: 0.50}
+    low: {bilberry: 0.50, crown_fern: 0.30, woodland_sedge: 0.10, bracken: 0.10}
     evidence: estimate
   - land: [scrub, grassland]
     realm: Palearctic
@@ -30,13 +30,13 @@ rows:
   - land: forest
     realm: Nearctic
     trees: {Acer: 0.25, Quercus: 0.20, Fagus: 0.08, Betula: 0.08, Carya: 0.06, Fraxinus: 0.06, Tilia: 0.04, Prunus: 0.04, Tsuga: 0.08, Pinus: 0.06, Thuja: 0.05}
-    low: {crown_fern: 0.50, bracken: 0.50}
+    low: {woodland_sedge: 0.30, sword_fern: 0.25, bramble: 0.20, crown_fern: 0.15, bracken: 0.10}
     evidence: estimate
   - land: forest
     realm: Nearctic
     leaf_type: needleleaf
     trees: {Pinus: 0.35, Tsuga: 0.25, Picea: 0.15, Abies: 0.05, Thuja: 0.05, Acer: 0.10, Betula: 0.05}
-    low: {crown_fern: 0.50, bracken: 0.50}
+    low: {sword_fern: 0.30, woodland_sedge: 0.25, crown_fern: 0.25, bracken: 0.20}
     evidence: estimate
   - land: [scrub, grassland]
     realm: Nearctic
@@ -70,7 +70,7 @@ rows:
     evidence: estimate
   - land: forest
     trees: &r10 {Quercus: 0.30, Acer: 0.20, Betula: 0.15, Fraxinus: 0.10, Salix: 0.05, Pinus: 0.15, Picea: 0.05}
-    low: {crown_fern: 0.50, bracken: 0.50}
+    low: {woodland_sedge: 0.40, crown_fern: 0.35, bracken: 0.25}
     evidence: estimate
   - land: [scrub, grassland]
     trees: *r10

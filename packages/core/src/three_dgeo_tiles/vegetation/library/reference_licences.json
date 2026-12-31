@@ -1,0 +1,2456 @@
+{
+ "version": "1.1.0",
+ "allowed": [
+  "CC-BY-2.0",
+  "CC-BY-2.5",
+  "CC-BY-3.0",
+  "CC-BY-3.0-NZ",
+  "CC-BY-4.0",
+  "CC0-1.0",
+  "public-domain"
+ ],
+ "hosts": {
+  "en.wikipedia.org": {
+   "licence": "CC-BY-SA-4.0",
+   "evidence": "https://en.wikipedia.org/wiki/Wikipedia:Copyrights",
+   "alongside_only": true
+  },
+  "www.nzflora.info": {
+   "licence": "CC-BY-3.0-NZ",
+   "evidence": "https://www.nzflora.info/about.html"
+  }
+ },
+ "urls": {
+  "https://archive.org/details/cactaceaedescri03brit": {
+   "licence": "public-domain",
+   "evidence": "published 1922 in the United States: out of copyright by age"
+  },
+  "https://archive.org/details/cactaceaedescrip02brit": {
+   "licence": "public-domain",
+   "evidence": "item record: \"NOT_IN_COPYRIGHT\""
+  },
+  "https://archive.org/details/floracapensisbe00hillgoog": {
+   "licence": "public-domain",
+   "evidence": "item record: \"NOT_IN_COPYRIGHT\""
+  },
+  "https://archive.org/details/floraofmanila1912merr": {
+   "licence": "public-domain",
+   "evidence": "item record: \"NOT_IN_COPYRIGHT\""
+  },
+  "https://archive.org/details/floraofnewmexico00woot": {
+   "licence": "public-domain",
+   "evidence": "item record: \"NOT_IN_COPYRIGHT\""
+  },
+  "https://archive.org/details/floraofsoutheast00smal": {
+   "licence": "public-domain",
+   "evidence": "item record: \"NOT_IN_COPYRIGHT\""
+  },
+  "https://archive.org/details/floraoftropicala06oliv": {
+   "licence": "public-domain",
+   "evidence": "item record: \"NOT_IN_COPYRIGHT\""
+  },
+  "https://archive.org/details/floweringplantsf423kear": {
+   "licence": "public-domain",
+   "evidence": "item record: \"The contributing institution believes that this item is not in copyright.\""
+  },
+  "https://archive.org/details/growingcamellias00unit": {
+   "licence": "public-domain",
+   "evidence": "work of the United States Department of Agriculture, 1966: public domain (17 USC 105)"
+  },
+  "https://archive.org/details/illustratedflora01britrich": {
+   "licence": "public-domain",
+   "evidence": "item record: \"NOT_IN_COPYRIGHT\""
+  },
+  "https://archive.org/details/inhonolulugarden0000unse": {
+   "licence": "public-domain",
+   "evidence": "published 1929 in the United States: out of copyright by age"
+  },
+  "https://archive.org/details/manualofcultiva00bail": {
+   "licence": "public-domain",
+   "evidence": "item record: \"Copyright status reviewed by UF staff - out of copyright\""
+  },
+  "https://archive.org/details/manualoffloweri00jeps": {
+   "licence": "public-domain",
+   "evidence": "published 1925 in the United States: out of copyright by age"
+  },
+  "https://archive.org/details/manualofgrasseso00hitcrich": {
+   "licence": "public-domain",
+   "evidence": "item record: \"NOT_IN_COPYRIGHT\""
+  },
+  "https://archive.org/details/mobot31753003354039": {
+   "licence": "public-domain",
+   "evidence": "volume 2, published 1861-62: out of copyright by age"
+  },
+  "https://archive.org/details/mobot39088011696853": {
+   "licence": "public-domain",
+   "evidence": "item record: \"Not in copyright. The BHL knows of no copyright restrictions on this item.\""
+  },
+  "https://archive.org/details/monographofazale00wilsrich": {
+   "licence": "public-domain",
+   "evidence": "item record: \"NOT_IN_COPYRIGHT\""
+  },
+  "https://archive.org/details/newyorkacademyof0000unse": {
+   "licence": "public-domain",
+   "evidence": "published 1925-30 in the United States: out of copyright by age"
+  },
+  "https://archive.org/details/rangeplanthandbo00unitrich": {
+   "licence": "public-domain",
+   "evidence": "item record: \"NOT_IN_COPYRIGHT\""
+  },
+  "https://archive.org/details/standardcycloped01bailrich": {
+   "licence": "public-domain",
+   "evidence": "item record: \"NOT_IN_COPYRIGHT\""
+  },
+  "https://archive.org/details/standardcycloped02bailrich": {
+   "licence": "public-domain",
+   "evidence": "item record: \"NOT_IN_COPYRIGHT\""
+  },
+  "https://archive.org/details/standardcycloped05bailrich": {
+   "licence": "public-domain",
+   "evidence": "item record: \"NOT_IN_COPYRIGHT\""
+  },
+  "https://archive.org/details/standardcycloped06bailrich": {
+   "licence": "public-domain",
+   "evidence": "item record: \"NOT_IN_COPYRIGHT\""
+  },
+  "https://archive.org/details/sukkulenteeupho00berggoog": {
+   "licence": "public-domain",
+   "evidence": "item record: \"NOT_IN_COPYRIGHT\""
+  },
+  "https://doi.org/10.1007/s11356-024-35366-4": {
+   "licence": "CC-BY-4.0",
+   "evidence": "licence field of https://api.crossref.org/works/10.1007/s11356-024-35366-4"
+  },
+  "https://doi.org/10.1080/19420889.2024.2406754": {
+   "licence": "CC-BY-4.0",
+   "evidence": "licence field of https://api.crossref.org/works/10.1080/19420889.2024.2406754"
+  },
+  "https://doi.org/10.1371/journal.pone.0341425": {
+   "licence": "CC-BY-4.0",
+   "evidence": "licence field of https://api.crossref.org/works/10.1371/journal.pone.0341425"
+  },
+  "https://doi.org/10.3389/fphar.2022.909914": {
+   "licence": "CC-BY-4.0",
+   "evidence": "licence field of https://api.crossref.org/works/10.3389/fphar.2022.909914"
+  },
+  "https://doi.org/10.3389/fpls.2022.824158": {
+   "licence": "CC-BY-4.0",
+   "evidence": "licence field of https://api.crossref.org/works/10.3389/fpls.2022.824158"
+  },
+  "https://doi.org/10.3390/plants14030318": {
+   "licence": "CC-BY-4.0",
+   "evidence": "licence field of https://api.crossref.org/works/10.3390/plants14030318"
+  },
+  "https://doi.org/10.3897/phytokeys.281.206956": {
+   "licence": "CC-BY-4.0",
+   "evidence": "licence field of https://api.crossref.org/works/10.3897/phytokeys.281.206956"
+  },
+  "https://doi.org/10.7717/peerj.20059": {
+   "licence": "CC-BY-4.0",
+   "evidence": "licence field of https://api.crossref.org/works/10.7717/peerj.20059"
+  },
+  "https://www.gbif.org/species/160342509": {
+   "licence": "CC0-1.0",
+   "evidence": "dataset licence: https://www.gbif.org/dataset/65962ba7-eec1-40e7-aed6-cef94e99ca39"
+  },
+  "https://www.gbif.org/species/220351404": {
+   "licence": "CC0-1.0",
+   "evidence": "dataset licence: https://www.gbif.org/dataset/4aedceb1-f224-4ad0-a840-4e167b57ae2d"
+  },
+  "https://www.gbif.org/species/224053792": {
+   "licence": "CC0-1.0",
+   "evidence": "dataset licence: https://www.gbif.org/dataset/e1713d00-13e5-4108-9b41-3cc2ca6bc898"
+  },
+  "https://www.gbif.org/species/224053887": {
+   "licence": "CC0-1.0",
+   "evidence": "dataset licence: https://www.gbif.org/dataset/10d69485-4d03-4315-a915-4f3a53473f67"
+  },
+  "https://www.gbif.org/species/224053937": {
+   "licence": "CC0-1.0",
+   "evidence": "dataset licence: https://www.gbif.org/dataset/e1713d00-13e5-4108-9b41-3cc2ca6bc898"
+  },
+  "https://www.gbif.org/species/224054058": {
+   "licence": "CC0-1.0",
+   "evidence": "dataset licence: https://www.gbif.org/dataset/beb012b6-5f01-4316-8619-a54bb58d92d6"
+  },
+  "https://www.gbif.org/species/224054653": {
+   "licence": "CC0-1.0",
+   "evidence": "dataset licence: https://www.gbif.org/dataset/9972c1a8-94d2-4800-bd5b-2e485f3409a8"
+  },
+  "https://www.gbif.org/species/224056392": {
+   "licence": "CC0-1.0",
+   "evidence": "dataset licence: https://www.gbif.org/dataset/2d138102-d4b6-4487-87d2-035d117ece8f"
+  },
+  "https://www.gbif.org/species/224056400": {
+   "licence": "CC0-1.0",
+   "evidence": "dataset licence: https://www.gbif.org/dataset/2d138102-d4b6-4487-87d2-035d117ece8f"
+  },
+  "https://www.gbif.org/species/316581163": {
+   "licence": "CC0-1.0",
+   "evidence": "dataset licence: https://www.gbif.org/dataset/3b8119dd-ee71-4bc8-a0eb-ac6975dd646c"
+  },
+  "https://www.gbif.org/species/316581164": {
+   "licence": "CC0-1.0",
+   "evidence": "dataset licence: https://www.gbif.org/dataset/3b8119dd-ee71-4bc8-a0eb-ac6975dd646c"
+  }
+ },
+ "judgements": {},
+ "unchecked": {
+  "abies_medium": [
+   "https://commons.wikimedia.org/wiki/Category:Abies_nordmanniana",
+   "https://en.wikipedia.org/wiki/Abies_concolor",
+   "https://en.wikipedia.org/wiki/Abies_grandis",
+   "https://en.wikipedia.org/wiki/Abies_nordmanniana"
+  ],
+  "abies_small": [
+   "https://commons.wikimedia.org/wiki/Category:Abies_koreana",
+   "https://en.wikipedia.org/wiki/Abies_koreana"
+  ],
+  "acacia_medium": [
+   "https://commons.wikimedia.org/wiki/Category:Acacia_melanoxylon",
+   "https://commons.wikimedia.org/wiki/File:Acacia_melanoxylon_by_Rosa_Fiveash.jpg",
+   "https://commons.wikimedia.org/wiki/File:Acacia_spp_Taub64.png",
+   "https://commons.wikimedia.org/wiki/File:Starr-090521-9205-Acacia_melanoxylon-leaves-Polipoli-Maui_(24588978709).jpg",
+   "https://commons.wikimedia.org/wiki/File:Starr-090804-3699-Acacia_melanoxylon-trunk_and_bark-MISC_HQ_Piiholo-Maui_(24877836081).jpg",
+   "https://en.wikipedia.org/wiki/Acacia_baileyana",
+   "https://en.wikipedia.org/wiki/Acacia_melanoxylon",
+   "https://en.wikipedia.org/wiki/Acacia_pycnantha"
+  ],
+  "acacia_small": [
+   "https://commons.wikimedia.org/wiki/Category:Acacia_melanoxylon",
+   "https://commons.wikimedia.org/wiki/File:Acacia_melanoxylon_by_Rosa_Fiveash.jpg",
+   "https://commons.wikimedia.org/wiki/File:Acacia_spp_Taub64.png",
+   "https://commons.wikimedia.org/wiki/File:Starr-090521-9205-Acacia_melanoxylon-leaves-Polipoli-Maui_(24588978709).jpg",
+   "https://commons.wikimedia.org/wiki/File:Starr-090804-3699-Acacia_melanoxylon-trunk_and_bark-MISC_HQ_Piiholo-Maui_(24877836081).jpg",
+   "https://en.wikipedia.org/wiki/Acacia_baileyana",
+   "https://en.wikipedia.org/wiki/Acacia_melanoxylon",
+   "https://en.wikipedia.org/wiki/Acacia_pycnantha"
+  ],
+  "acai_palm": [],
+  "acer_medium": [
+   "https://commons.wikimedia.org/wiki/Category:Acer_platanoides",
+   "https://commons.wikimedia.org/wiki/File:Acer_pseudoplatanus_Chaltenbrunnen.jpg",
+   "https://en.wikipedia.org/wiki/Acer_platanoides",
+   "https://en.wikipedia.org/wiki/Acer_pseudoplatanus"
+  ],
+  "acer_negundo": [
+   "https://commons.wikimedia.org/wiki/Category:Acer_negundo",
+   "https://commons.wikimedia.org/wiki/Category:Acer_negundo_(trunks)",
+   "https://commons.wikimedia.org/wiki/File:Tree_Identification_-_Box_elder_-_DPLA_-_4987257f091783b1157b8bdb9146de49.jpg",
+   "https://en.wikipedia.org/wiki/Acer_negundo"
+  ],
+  "acer_palmatum": [
+   "https://commons.wikimedia.org/wiki/Category:Acer_palmatum",
+   "https://commons.wikimedia.org/wiki/File:E20151210-0001%E2%80%94Acer_palmatum_(23038644233).jpg",
+   "https://en.wikipedia.org/wiki/Acer_circinatum",
+   "https://en.wikipedia.org/wiki/Acer_palmatum"
+  ],
+  "acer_small": [
+   "https://commons.wikimedia.org/wiki/Category:Acer_campestre",
+   "https://en.wikipedia.org/wiki/Acer_campestre"
+  ],
+  "aesculus_medium": [
+   "https://commons.wikimedia.org/wiki/Category:Aesculus_hippocastanum_avenues",
+   "https://commons.wikimedia.org/wiki/Category:Famous_Aesculus_hippocastanum",
+   "https://commons.wikimedia.org/wiki/File:20140209Aesculus_hippocastanum2.jpg",
+   "https://en.wikipedia.org/wiki/Aesculus_hippocastanum"
+  ],
+  "aesculus_small": [
+   "https://commons.wikimedia.org/wiki/Category:Aesculus_%C3%97_carnea",
+   "https://en.wikipedia.org/wiki/Aesculus_%C3%97_carnea"
+  ],
+  "agave_americana": [],
+  "agave_americana_low": [],
+  "agave_attenuata": [],
+  "agave_attenuata_low": [],
+  "ailanthus_medium": [
+   "https://commons.wikimedia.org/wiki/Category:Ailanthus_altissima",
+   "https://commons.wikimedia.org/wiki/Category:Ailanthus_altissima_leaves",
+   "https://commons.wikimedia.org/wiki/File:Tree_Identification_-_Ailanthus_-_DPLA_-_b947a74c2b5d6cb44262ee16f35dd4c4.jpg",
+   "https://en.wikipedia.org/wiki/Ailanthus_altissima"
+  ],
+  "ailanthus_small": [
+   "https://commons.wikimedia.org/wiki/Category:Ailanthus_altissima",
+   "https://commons.wikimedia.org/wiki/Category:Ailanthus_altissima_leaves",
+   "https://en.wikipedia.org/wiki/Ailanthus_altissima"
+  ],
+  "alang_alang": [],
+  "alang_alang_flowering": [],
+  "albizia_medium": [
+   "https://commons.wikimedia.org/wiki/Category:Albizia_julibrissin",
+   "https://commons.wikimedia.org/wiki/File:00_Albizia_julibrissin-_Arbre_de_soie.JPG",
+   "https://commons.wikimedia.org/wiki/File:Albizia_julibrissin_06.jpg",
+   "https://commons.wikimedia.org/wiki/File:Naturalis_Biodiversity_Center_-_RMNH.ART.835_-_Albizia_julibrissin_-_Y%C5%ABshi_Ishizaki_-_Cock_Blomhoff_Collection_-_pencil_drawing_-_water_colour.jpg",
+   "https://en.wikipedia.org/wiki/Albizia_julibrissin",
+   "https://en.wikipedia.org/wiki/Albizia_lebbeck"
+  ],
+  "albizia_small": [
+   "https://commons.wikimedia.org/wiki/Category:Albizia_julibrissin",
+   "https://commons.wikimedia.org/wiki/File:00_Albizia_julibrissin-_Arbre_de_soie.JPG",
+   "https://commons.wikimedia.org/wiki/File:Albizia_julibrissin_06.jpg",
+   "https://commons.wikimedia.org/wiki/File:Naturalis_Biodiversity_Center_-_RMNH.ART.835_-_Albizia_julibrissin_-_Y%C5%ABshi_Ishizaki_-_Cock_Blomhoff_Collection_-_pencil_drawing_-_water_colour.jpg",
+   "https://en.wikipedia.org/wiki/Albizia_julibrissin",
+   "https://en.wikipedia.org/wiki/Albizia_lebbeck"
+  ],
+  "alnus_medium": [
+   "https://commons.wikimedia.org/wiki/Category:Solitary_Alnus_glutinosa",
+   "https://commons.wikimedia.org/wiki/File:Alnus-glutinosa-habitus.JPG",
+   "https://en.wikipedia.org/wiki/Alnus_cordata",
+   "https://en.wikipedia.org/wiki/Alnus_glutinosa"
+  ],
+  "alnus_small": [
+   "https://commons.wikimedia.org/wiki/Category:Alnus_incana",
+   "https://en.wikipedia.org/wiki/Alnus_cordata",
+   "https://en.wikipedia.org/wiki/Alnus_incana"
+  ],
+  "aloe_maculata": [],
+  "aloe_maculata_low": [],
+  "amelanchier_medium": [
+   "https://commons.wikimedia.org/wiki/Category:Amelanchier_arborea",
+   "https://commons.wikimedia.org/wiki/Category:Amelanchier_lamarckii",
+   "https://commons.wikimedia.org/wiki/File:Amelanchier_canadensis_(bark),_Mount_Auburn_Cemetery.JPG",
+   "https://commons.wikimedia.org/wiki/File:Amelanchier_canadensis_leaf_fall_colour.jpg",
+   "https://en.wikipedia.org/wiki/Amelanchier_arborea",
+   "https://en.wikipedia.org/wiki/Amelanchier_lamarckii"
+  ],
+  "amelanchier_small": [
+   "https://commons.wikimedia.org/wiki/Category:Amelanchier_canadensis",
+   "https://commons.wikimedia.org/wiki/File:Amelanchier_canadensis_(bark),_Mount_Auburn_Cemetery.JPG",
+   "https://commons.wikimedia.org/wiki/File:Amelanchier_canadensis_leaf_fall_colour.jpg",
+   "https://commons.wikimedia.org/wiki/File:Amelanchier_lamarckii_struik.jpg",
+   "https://en.wikipedia.org/wiki/Amelanchier_canadensis",
+   "https://en.wikipedia.org/wiki/Amelanchier_lamarckii"
+  ],
+  "angophora_medium": [
+   "https://anbg.gov.au/gnp/gnp8/ango-cos.html",
+   "https://commons.wikimedia.org/wiki/File:Starr-090317-4918-Angophora_costata-bark-Kahakapao_Reservoir_Haleakala_Ranch-Maui_(24652788570).jpg",
+   "https://commons.wikimedia.org/wiki/File:Starr-100503-5848-Angophora_costata-trunk_bark_and_canopy-Flume_Rd_Waikamoi-Maui_(24919312502).jpg",
+   "https://en.wikipedia.org/wiki/Angophora_costata",
+   "https://plantnet.rbgsyd.nsw.gov.au/cgi-bin/NSWfl.pl?page=nswfl&lvl=sp&name=Angophora~costata",
+   "https://plantselector.botanicgardens.sa.gov.au/Plants/Details/613",
+   "https://www.gbif.org/occurrence/2514402587"
+  ],
+  "angophora_small": [
+   "https://anbg.gov.au/gnp/gnp6/ang-hisp.html",
+   "https://en.wikipedia.org/wiki/Angophora_hispida",
+   "https://plantnet.rbgsyd.nsw.gov.au/cgi-bin/NSWfl.pl?page=nswfl&lvl=sp&name=Angophora~hispida",
+   "https://www.gbif.org/occurrence/3893111609",
+   "https://www.gbif.org/occurrence/3893114566",
+   "https://www.inaturalist.org/observations/411662815",
+   "https://www.inaturalist.org/observations/413477814"
+  ],
+  "araucaria_medium": [
+   "https://commons.wikimedia.org/wiki/Category:Araucaria_heterophylla",
+   "https://en.wikipedia.org/wiki/Araucaria_cunninghamii",
+   "https://en.wikipedia.org/wiki/Araucaria_heterophylla"
+  ],
+  "araucaria_small": [
+   "https://commons.wikimedia.org/wiki/Category:Araucaria_araucana",
+   "https://en.wikipedia.org/wiki/Araucaria_araucana",
+   "https://en.wikipedia.org/wiki/Araucaria_bidwillii"
+  ],
+  "arbutus_medium": [
+   "https://commons.wikimedia.org/wiki/File:Arbutus_unedo_habitus_2009November15_SierraMadrona.jpg",
+   "https://commons.wikimedia.org/wiki/File:Smultronträd,_Arbutus_unedo.jpg",
+   "https://en.wikipedia.org/wiki/Arbutus_menziesii",
+   "https://en.wikipedia.org/wiki/Arbutus_unedo"
+  ],
+  "arbutus_small": [
+   "https://commons.wikimedia.org/wiki/File:Arbutus_menziesii_-_Dunedin_Botanic_Garden_-_Dunedin,_NZ_-_DSC04189.jpg",
+   "https://commons.wikimedia.org/wiki/File:Arbutus_unedo_habitus_2009November1_SierraMadrona.jpg",
+   "https://en.wikipedia.org/wiki/Arbutus_unedo"
+  ],
+  "artocarpus_altilis": [
+   "https://apps.worldagroforestry.org/treedb2/AFTPDFS/Artocarpus_altilis.PDF",
+   "https://cgspace.cgiar.org/server/api/core/bitstreams/70952820-7ab6-435e-9dda-05c16355fc7f/content",
+   "https://commons.wikimedia.org/wiki/File:Artocarpus_altilis_(Parkinson)_Fosberg_(AM_AK76867).jpg",
+   "https://commons.wikimedia.org/wiki/File:Starr-091104-0773-Artocarpus_altilis-habit-Kahanu_Gardens_NTBG_Kaeleku_Hana-Maui_(24360710593).jpg",
+   "https://hort.purdue.edu/newcrop/morton/breadfruit.html",
+   "https://plantuse.plantnet.org/en/Artocarpus_altilis_(PROSEA)",
+   "https://webarchive.library.unt.edu/web/20090116105445/http:/www.agroforestry.net/tti/A.altilis-breadfruit.pdf",
+   "https://www.inaturalist.org/observations/136493026",
+   "https://www.inaturalist.org/observations/239187198",
+   "https://www.inaturalist.org/observations/403776171",
+   "https://www.nparks.gov.sg/florafaunaweb/flora/2/7/2731"
+  ],
+  "artocarpus_heterophyllus": [
+   "https://apps.worldagroforestry.org/treedb2/AFTPDFS/Artocarpus_heterophyllus.PDF",
+   "https://commons.wikimedia.org/wiki/File:Artocarpus_heterophyllus_(Jackfruit)_(28260490263).jpg",
+   "https://commons.wikimedia.org/wiki/File:Jackfruit_hanging_from_a_trunk,_Rio_de_Janeiro.jpg",
+   "https://commons.wikimedia.org/wiki/File:Jak_or_jack_tree_(Artocarpus_heterophyllus_Lam.)_with_man_co_Wellcome_V0043042.jpg",
+   "https://commons.wikimedia.org/wiki/File:Saccus_arboreus_Rumphius_1741_Herbarium_amboinense_pl._XXX.png",
+   "https://commons.wikimedia.org/wiki/File:Starr-091104-0961-Artocarpus_heterophyllus-trunk_and_bark-Kahanu_Gardens_NTBG_Kaeleku_Hana-Maui_(24987917365).jpg",
+   "https://hort.purdue.edu/newcrop/morton/jackfruit_ars.html",
+   "https://npn.rngr.net/publications/ttsm/species/Artocarpus%20heterophyllus.pdf/at_download/file",
+   "https://plantuse.plantnet.org/en/Artocarpus_heterophyllus_(PROSEA)",
+   "https://webarchive.library.unt.edu/web/20090116105445/http://www.agroforestry.net/tti/A.heterophyllus-jackfruit.pdf"
+  ],
+  "ash_medium": [],
+  "aspen_medium": [],
+  "attalea_palm": [],
+  "azadirachta_medium": [
+   "https://apps.worldagroforestry.org/treedb2/speciesprofile.php?Spid=271",
+   "https://commons.wikimedia.org/wiki/File:Azadirachta_indica_tree_in_the_United_Arab_Emirates.jpg",
+   "https://commons.wikimedia.org/wiki/File:Neem_tree_Azadirachta_indica_in_Thiruvaiyaru_JEG0007.jpg",
+   "https://indianforester.co.in/index.php/indianforester/article/view/2000",
+   "https://landscapeplants.oregonstate.edu/plants/azadirachta-indica",
+   "https://www.inaturalist.org/observations/328289768",
+   "https://www.nparks.gov.sg/florafaunaweb/flora/2/7/2738"
+  ],
+  "azadirachta_small": [
+   "https://apps.worldagroforestry.org/treedb2/speciesprofile.php?Spid=271",
+   "https://commons.wikimedia.org/wiki/File:Neem_Tree_3.jpg",
+   "https://www.nparks.gov.sg/florafaunaweb/flora/2/7/2738"
+  ],
+  "babassu_palm": [],
+  "bamboo": [
+   "https://en.wikipedia.org/wiki/Bambusa",
+   "https://en.wikipedia.org/wiki/Phyllostachys"
+  ],
+  "banksia_medium": [
+   "https://commons.wikimedia.org/wiki/Category:Banksia_integrifolia",
+   "https://commons.wikimedia.org/wiki/File:Banksia_Integrifolia_Specimen,_Botanic_Gardens(GN12369).jpg",
+   "https://commons.wikimedia.org/wiki/File:Starr-110307-2421-Banksia_integrifolia-habit-Kula_Botanical_Garden-Maui_(24447397794).jpg",
+   "https://en.wikipedia.org/wiki/Banksia_integrifolia",
+   "https://en.wikipedia.org/wiki/Banksia_serrata"
+  ],
+  "banksia_small": [
+   "https://commons.wikimedia.org/wiki/Category:Banksia_integrifolia",
+   "https://commons.wikimedia.org/wiki/File:Banksia_Integrifolia_Specimen,_Botanic_Gardens(GN12369).jpg",
+   "https://commons.wikimedia.org/wiki/File:Starr-110307-2421-Banksia_integrifolia-habit-Kula_Botanical_Garden-Maui_(24447397794).jpg",
+   "https://en.wikipedia.org/wiki/Banksia_integrifolia",
+   "https://en.wikipedia.org/wiki/Banksia_serrata"
+  ],
+  "banyan": [
+   "https://en.wikipedia.org/wiki/Ficus_benghalensis",
+   "https://en.wikipedia.org/wiki/Ficus_macrophylla"
+  ],
+  "baobab_digitata": [
+   "https://doi.org/10.1038/s41477-018-0170-5",
+   "https://www.biodiversitylibrary.org/part/7683"
+  ],
+  "baobab_grandidieri": [
+   "https://doi.org/10.3390/f12091258",
+   "https://www.biodiversitylibrary.org/part/7683"
+  ],
+  "baobab_gregorii": [
+   "https://florabase.dpaw.wa.gov.au/browse/profile/4867"
+  ],
+  "bauhinia_medium": [
+   "https://commons.wikimedia.org/wiki/Category:Bauhinia_forficata",
+   "https://commons.wikimedia.org/wiki/Category:Bauhinia_variegata",
+   "https://commons.wikimedia.org/wiki/File:Bauhinia_forficata_BCN.JPG",
+   "https://en.wikipedia.org/wiki/Bauhinia_forficata",
+   "https://en.wikipedia.org/wiki/Bauhinia_variegata"
+  ],
+  "bauhinia_small": [
+   "https://commons.wikimedia.org/wiki/Category:Bauhinia_forficata",
+   "https://commons.wikimedia.org/wiki/Category:Bauhinia_variegata",
+   "https://commons.wikimedia.org/wiki/File:Bauhinia_forficata_BCN.JPG",
+   "https://en.wikipedia.org/wiki/Bauhinia_forficata",
+   "https://en.wikipedia.org/wiki/Bauhinia_variegata"
+  ],
+  "betula_medium": [
+   "https://commons.wikimedia.org/wiki/Category:Solitary_Betula_pendula",
+   "https://commons.wikimedia.org/wiki/File:Silver_birch_Betula_pendula_in_Autumn_Bounds_Green_Road_Wood_Green_London_England.jpg",
+   "https://en.wikipedia.org/wiki/Betula_papyrifera",
+   "https://en.wikipedia.org/wiki/Betula_pendula"
+  ],
+  "betula_small": [
+   "https://commons.wikimedia.org/wiki/Category:Betula_utilis_var._jacquemontii",
+   "https://en.wikipedia.org/wiki/Betula_nigra",
+   "https://en.wikipedia.org/wiki/Betula_utilis"
+  ],
+  "bluestem_little": [],
+  "bougainvillea": [],
+  "bougainvillea_low": [],
+  "brachychiton_medium": [
+   "https://commons.wikimedia.org/wiki/Category:Brachychiton_acerifolius",
+   "https://commons.wikimedia.org/wiki/Category:Brachychiton_populneus",
+   "https://commons.wikimedia.org/wiki/File:Brachychiton_populneus_tree_(2).jpg",
+   "https://en.wikipedia.org/wiki/Brachychiton_acerifolius",
+   "https://en.wikipedia.org/wiki/Brachychiton_populneus"
+  ],
+  "brachychiton_rupestris": [
+   "https://commons.wikimedia.org/wiki/Category:Brachychiton_rupestris",
+   "https://en.wikipedia.org/wiki/Brachychiton_rupestris"
+  ],
+  "brachychiton_small": [
+   "https://commons.wikimedia.org/wiki/Category:Brachychiton_acerifolius",
+   "https://commons.wikimedia.org/wiki/Category:Brachychiton_populneus",
+   "https://commons.wikimedia.org/wiki/File:Brachychiton_populneus_tree_(2).jpg",
+   "https://en.wikipedia.org/wiki/Brachychiton_acerifolius",
+   "https://en.wikipedia.org/wiki/Brachychiton_populneus"
+  ],
+  "brazil_nut_alive": [],
+  "brazil_nut_dead": [],
+  "brazil_nut_dying": [],
+  "bristlecone_strip": [
+   "https://doi.org/10.2307/1934662",
+   "https://pubs.usgs.gov/sir/2006/5219/pdf/SIR06-5219_508.pdf",
+   "https://sheppard.ltrr.arizona.edu/tour/BristleconePine1958-03.pdf",
+   "https://www.conifers.org/pi/Pinus_longaeva.php"
+  ],
+  "bristlecone_young": [
+   "https://pubs.usgs.gov/sir/2006/5219/pdf/SIR06-5219_508.pdf",
+   "https://www.conifers.org/pi/Pinus_aristata.php",
+   "https://www.conifers.org/pi/Pinus_longaeva.php",
+   "https://www.nps.gov/grba/planyourvisit/identifying-bristlecone-pines.htm"
+  ],
+  "broussonetia_medium": [
+   "https://data.rbge.org.uk/herb/E00849023",
+   "https://dendro.cnre.vt.edu/dendrology/syllabus/factsheet.cfm?ID=340",
+   "https://en.wikipedia.org/wiki/Broussonetia_papyrifera",
+   "https://www.inaturalist.org/observations/99555760",
+   "https://www.treesandshrubsonline.org/articles/broussonetia/broussonetia-papyrifera"
+  ],
+  "broussonetia_small": [
+   "https://data.rbge.org.uk/herb/E00849023",
+   "https://dendro.cnre.vt.edu/dendrology/syllabus/factsheet.cfm?ID=340",
+   "https://en.wikipedia.org/wiki/Broussonetia_papyrifera",
+   "https://www.inaturalist.org/observations/99555760",
+   "https://www.treesandshrubsonline.org/articles/broussonetia/broussonetia-papyrifera"
+  ],
+  "buriti_palm": [],
+  "buxus": [],
+  "buxus_ball": [],
+  "buxus_low": [],
+  "cabbage_tree": [],
+  "calocedrus_medium": [
+   "https://data.rbge.org.uk/herb/E01021587",
+   "https://plants.ces.ncsu.edu/plants/calocedrus-decurrens/",
+   "https://www.conifers.org/cu/Calocedrus_decurrens.php"
+  ],
+  "calocedrus_small": [
+   "https://data.rbge.org.uk/herb/E01021587",
+   "https://plants.ces.ncsu.edu/plants/calocedrus-decurrens/",
+   "https://www.conifers.org/cu/Calocedrus_decurrens.php"
+  ],
+  "canopy_filler_0": [],
+  "canopy_filler_1": [],
+  "canopy_filler_2": [],
+  "canopy_filler_3": [],
+  "carapa_guianensis": [
+   "https://apps.worldagroforestry.org/treedb2/speciesprofile.php?Spid=1738",
+   "https://commons.wikimedia.org/wiki/Category:Carapa_guianensis",
+   "https://commons.wikimedia.org/wiki/File:Starr-091104-9175-Carapa_guianensis-trunk_and_canopy-Kahanu_Gardens_NTBG_Kaeleku_Hana-Maui_(24870755182).jpg",
+   "https://commons.wikimedia.org/wiki/File:Starr-120606-6850-Carapa_guianensis-habit-Kahanu_Garden_NTBG_Hana-Maui_(25118063306).jpg",
+   "https://seer.sct.embrapa.br/index.php/pab/article/download/7005/4053",
+   "https://sweetgum.nybg.org/science/projects/fg/monograph-details/?irn=10546",
+   "https://tropical.theferns.info/viewtropical.php?id=Carapa+guianensis",
+   "https://www.alice.cnptia.embrapa.br/alice/bitstream/doc/691600/1/499.pdf",
+   "https://www.nparks.gov.sg/florafaunaweb/flora/2/7/2784"
+  ],
+  "carpinus_medium": [
+   "https://commons.wikimedia.org/wiki/Category:Carpinus_betulus",
+   "https://commons.wikimedia.org/wiki/Category:Carpinus_betulus_in_winter",
+   "https://commons.wikimedia.org/wiki/File:Carpinus_betulus_bark_K%C5%99ivokl%C3%A1tsko.jpg",
+   "https://en.wikipedia.org/wiki/Carpinus_betulus"
+  ],
+  "carpinus_small": [
+   "https://commons.wikimedia.org/wiki/Category:Carpinus_caroliniana",
+   "https://en.wikipedia.org/wiki/Carpinus_betulus",
+   "https://en.wikipedia.org/wiki/Carpinus_caroliniana"
+  ],
+  "carya_medium": [
+   "https://commons.wikimedia.org/wiki/Category:Carya_ovata",
+   "https://commons.wikimedia.org/wiki/File:Carya_ovata_bark.jpg",
+   "https://commons.wikimedia.org/wiki/File:NAS-032_Carya_illinoinensis.png",
+   "https://en.wikipedia.org/wiki/Carya_cordiformis",
+   "https://en.wikipedia.org/wiki/Carya_glabra",
+   "https://en.wikipedia.org/wiki/Carya_ovata",
+   "https://en.wikipedia.org/wiki/Pecan"
+  ],
+  "carya_small": [
+   "https://en.wikipedia.org/wiki/Carya_cordiformis",
+   "https://en.wikipedia.org/wiki/Carya_ovata"
+  ],
+  "cassia_fistula": [
+   "https://apps.worldagroforestry.org/treedb2/AFTPDFS/Cassia_fistula.PDF",
+   "https://archive.org/details/silvicultureofin02trouuoft",
+   "https://caesalpinioideae.linnaeus.naturalis.nl/linnaeus_ng/app/views/species/taxon.php?id=91811",
+   "https://commons.wikimedia.org/wiki/Category:Cassia_fistula",
+   "https://commons.wikimedia.org/wiki/File:PikiWiki_Israel_20503_Cassia_fistula_in_Ramat_Gan.JPG",
+   "https://phytojournal.com/archives/2019/vol8issue5/PartAA/8-5-63-555.pdf",
+   "https://plantuse.plantnet.org/en/Cassia_fistula_(PROSEA)",
+   "https://www.inaturalist.org/observations/264617855",
+   "https://www.inaturalist.org/observations/331610326",
+   "https://www.inaturalist.org/observations/338197013",
+   "https://www.inaturalist.org/observations/362747841",
+   "https://www.nparks.gov.sg/florafaunaweb/flora/2/7/2787"
+  ],
+  "castanea_medium": [
+   "https://commons.wikimedia.org/wiki/Category:Castanea_sativa",
+   "https://commons.wikimedia.org/wiki/Category:Castanea_sativa_(trees)",
+   "https://commons.wikimedia.org/wiki/File:Castanea_sativa_L._(AM_AK357127-1).jpg",
+   "https://commons.wikimedia.org/wiki/File:Sweet_chestnut_DSCF0160.JPG",
+   "https://en.wikipedia.org/wiki/Castanea_sativa"
+  ],
+  "castanea_small": [
+   "https://commons.wikimedia.org/wiki/Category:Castanea_mollissima",
+   "https://commons.wikimedia.org/wiki/File:Castanea_sativa_L._(AM_AK357127-1).jpg",
+   "https://commons.wikimedia.org/wiki/File:Sweet_chestnut_DSCF0160.JPG",
+   "https://en.wikipedia.org/wiki/Castanea_mollissima",
+   "https://en.wikipedia.org/wiki/Castanea_sativa"
+  ],
+  "catalpa_medium": [
+   "https://commons.wikimedia.org/wiki/Category:Catalpa_speciosa",
+   "https://commons.wikimedia.org/wiki/File:Northern_Catalpa_(32288079717).jpg",
+   "https://commons.wikimedia.org/wiki/File:Northern_Catalpa_(32288079767).jpg",
+   "https://en.wikipedia.org/wiki/Catalpa_bignonioides",
+   "https://en.wikipedia.org/wiki/Catalpa_speciosa"
+  ],
+  "catalpa_small": [
+   "https://en.wikipedia.org/wiki/Catalpa_bignonioides",
+   "https://en.wikipedia.org/wiki/Catalpa_bungei",
+   "https://en.wikipedia.org/wiki/Catalpa_ovata",
+   "https://www.rhs.org.uk/plants/3123/catalpa-bignonioides-nana/details"
+  ],
+  "cecropia": [],
+  "cedrus_medium": [
+   "https://commons.wikimedia.org/wiki/Category:Cedrus_deodara",
+   "https://commons.wikimedia.org/wiki/File:Trunk,_branches,_and_bark_of_Cedrus_atlantica.jpg",
+   "https://en.wikipedia.org/wiki/Cedrus_atlantica",
+   "https://en.wikipedia.org/wiki/Cedrus_deodara",
+   "https://en.wikipedia.org/wiki/Cedrus_libani"
+  ],
+  "cedrus_small": [
+   "https://commons.wikimedia.org/wiki/Category:Cedrus_atlantica",
+   "https://en.wikipedia.org/wiki/Cedrus_brevifolia",
+   "https://en.wikipedia.org/wiki/Cedrus_deodara"
+  ],
+  "ceiba_emergent": [
+   "https://apps.worldagroforestry.org/treedb/AFTPDFS/Ceiba_pentandra.PDF",
+   "https://www.prota4u.org/database/protav8.asp?g=pe&p=Ceiba+pentandra+(L.)+Gaertn."
+  ],
+  "celtis_medium": [
+   "https://commons.wikimedia.org/wiki/Category:Celtis_australis",
+   "https://commons.wikimedia.org/wiki/Category:Celtis_occidentalis",
+   "https://en.wikipedia.org/wiki/Celtis_australis",
+   "https://en.wikipedia.org/wiki/Celtis_occidentalis"
+  ],
+  "celtis_small": [
+   "https://en.wikipedia.org/wiki/Celtis_occidentalis",
+   "https://en.wikipedia.org/wiki/Celtis_sinensis"
+  ],
+  "cercidiphyllum_medium": [
+   "https://commons.wikimedia.org/wiki/File:Cercidiphyllum_japonicum_JPG01a.jpg",
+   "https://commons.wikimedia.org/wiki/File:Cercidiphyllum_japonicum_JPG01c.jpg",
+   "https://commons.wikimedia.org/wiki/File:Cercidiphyllum_japonicum_in_the_Morris_Arboretum_06.jpg",
+   "https://data.rbge.org.uk/herb/E00424063",
+   "https://en.wikipedia.org/wiki/Cercidiphyllum_japonicum",
+   "https://plants.ces.ncsu.edu/plants/cercidiphyllum-japonicum/"
+  ],
+  "cercidiphyllum_small": [
+   "https://commons.wikimedia.org/wiki/File:Cercidiphyllum_japonicum_JPG01a.jpg",
+   "https://commons.wikimedia.org/wiki/File:Cercidiphyllum_japonicum_JPG01c.jpg",
+   "https://commons.wikimedia.org/wiki/File:Cercidiphyllum_japonicum_in_the_Morris_Arboretum_06.jpg",
+   "https://data.rbge.org.uk/herb/E00424063",
+   "https://en.wikipedia.org/wiki/Cercidiphyllum_japonicum",
+   "https://plants.ces.ncsu.edu/plants/cercidiphyllum-japonicum/"
+  ],
+  "cercis_medium": [
+   "https://commons.wikimedia.org/wiki/Category:Cercis_canadensis",
+   "https://commons.wikimedia.org/wiki/Category:Cercis_siliquastrum",
+   "https://en.wikipedia.org/wiki/Cercis_canadensis",
+   "https://en.wikipedia.org/wiki/Cercis_siliquastrum"
+  ],
+  "cercis_small": [
+   "https://en.wikipedia.org/wiki/Cercis_chinensis",
+   "https://en.wikipedia.org/wiki/Cercis_occidentalis",
+   "https://en.wikipedia.org/wiki/Cercis_siliquastrum"
+  ],
+  "chamaecyparis_medium": [
+   "https://commons.wikimedia.org/wiki/File:Chamaecyparis_lawsoniana_2.jpg",
+   "https://woodlandtrust.org.uk/trees-woods-and-wildlife/british-trees/a-z-of-british-trees/lawson-cypress",
+   "https://www.conifers.org/cu/Chamaecyparis_lawsoniana.php",
+   "https://www.rhs.org.uk/plants/3571/wd/details",
+   "https://www.treesandshrubsonline.org/articles/chamaecyparis/chamaecyparis-lawsoniana/"
+  ],
+  "chamaecyparis_small": [
+   "https://commons.wikimedia.org/wiki/File:Chamaecyparis_lawsoniana_-_Jardim_Bot%C3%A2nico_da_Universidade_de_Coimbra_-_Coimbra,_Portugal_-_DSC08772.jpg",
+   "https://www.treesandshrubsonline.org/articles/chamaecyparis/chamaecyparis-obtusa/",
+   "https://www.treesandshrubsonline.org/articles/chamaecyparis/chamaecyparis-pisifera/"
+  ],
+  "chengal": [
+   "https://apps.worldagroforestry.org/treedb2/AFTPDFS/Neobalanocarpus_heimii.PDF",
+   "https://plantuse.plantnet.org/en/Hopea_odorata_(PROSEA)",
+   "https://plantuse.plantnet.org/en/Neobalanocarpus_heimii_(PROSEA)"
+  ],
+  "cholla": [
+   "https://en.wikipedia.org/wiki/Cylindropuntia"
+  ],
+  "cinnamomum_medium": [
+   "https://commons.wikimedia.org/wiki/File:Cinnamomum_camphora_-_Christchurch_Botanic_Gardens_-_Christchurch,_NZ_-_DSC01078.jpg",
+   "https://commons.wikimedia.org/wiki/File:Goulburn_Court_House_Cinnamonum_camphora_001.JPG",
+   "https://edis.ifas.ufl.edu/publication/ST167",
+   "https://en.wikipedia.org/wiki/Camphora_officinarum",
+   "https://ipm.ucanr.edu/home-and-landscape/camphor-tree/",
+   "https://nzpcn.org.nz/flora/species/cinnamomum-camphora",
+   "https://vicflora.rbg.vic.gov.au/flora/taxon/10149a56-cf6d-47ba-8e6c-96b30a4addce",
+   "https://www.nparks.gov.sg/FloraFaunaWeb/Flora/2/8/2805"
+  ],
+  "cinnamomum_small": [
+   "https://commons.wikimedia.org/wiki/File:Starr_060225-6159_Cinnamomum_camphora.jpg",
+   "https://nzpcn.org.nz/flora/species/cinnamomum-camphora",
+   "https://vicflora.rbg.vic.gov.au/flora/taxon/10149a56-cf6d-47ba-8e6c-96b30a4addce",
+   "https://www.nparks.gov.sg/FloraFaunaWeb/Flora/2/8/2805"
+  ],
+  "citrus_medium": [
+   "https://commons.wikimedia.org/wiki/Category:Citrus_trees",
+   "https://commons.wikimedia.org/wiki/Category:Orange_trees",
+   "https://en.wikipedia.org/wiki/Bitter_orange",
+   "https://en.wikipedia.org/wiki/Lemon",
+   "https://en.wikipedia.org/wiki/Orange_(fruit)",
+   "https://es.wikipedia.org/wiki/Citrus_%C3%97_aurantium"
+  ],
+  "citrus_small": [
+   "https://commons.wikimedia.org/wiki/Category:Citrus_trees_(potted)",
+   "https://commons.wikimedia.org/wiki/Category:Lemon_trees",
+   "https://en.wikipedia.org/wiki/Key_lime",
+   "https://en.wikipedia.org/wiki/Kumquat",
+   "https://en.wikipedia.org/wiki/Lemon"
+  ],
+  "coconut_palm": [
+   "https://en.wikipedia.org/wiki/Coconut"
+  ],
+  "colophospermum_mopane": [
+   "https://apps.worldagroforestry.org/treedb/AFTPDFS/Colophospermum_mopane.PDF",
+   "https://assets.publishing.service.gov.uk/media/57a08d55ed915d622c001921/R7822_-_Q2_-_Management_mopane_veld.pdf",
+   "https://commons.wikimedia.org/wiki/Category:Colophospermum_mopane_(woodland)",
+   "https://doi.org/10.1111/aec.12302",
+   "https://uses.plantnet-project.org/en/Colophospermum_mopane_(PROTA)",
+   "https://web.archive.org/web/20241208024702/https://pza.sanbi.org/colophospermum-mopane",
+   "https://www.inaturalist.org/observations/123583509",
+   "https://www.inaturalist.org/observations/124074651",
+   "https://www.inaturalist.org/observations/194327777",
+   "https://www.inaturalist.org/observations/246958310",
+   "https://www.inaturalist.org/observations/282855452",
+   "https://www.inaturalist.org/observations/324282348",
+   "https://www.inaturalist.org/observations/393722881",
+   "https://www.zimbabweflora.co.zw/speciesdata/species.php?species_id=126560"
+  ],
+  "colophospermum_mopane_small": [
+   "https://apps.worldagroforestry.org/treedb/AFTPDFS/Colophospermum_mopane.PDF",
+   "https://assets.publishing.service.gov.uk/media/57a08d55ed915d622c001921/R7822_-_Q2_-_Management_mopane_veld.pdf",
+   "https://commons.wikimedia.org/wiki/Category:Colophospermum_mopane_(woodland)",
+   "https://doi.org/10.1111/aec.12302",
+   "https://uses.plantnet-project.org/en/Colophospermum_mopane_(PROTA)",
+   "https://web.archive.org/web/20241208024702/https://pza.sanbi.org/colophospermum-mopane",
+   "https://www.inaturalist.org/observations/123583509",
+   "https://www.inaturalist.org/observations/124074651",
+   "https://www.inaturalist.org/observations/194327777",
+   "https://www.inaturalist.org/observations/246958310",
+   "https://www.inaturalist.org/observations/282855452",
+   "https://www.inaturalist.org/observations/324282348",
+   "https://www.inaturalist.org/observations/393722881",
+   "https://www.zimbabweflora.co.zw/speciesdata/species.php?species_id=126560"
+  ],
+  "combretum_imberbe": [
+   "https://doi.org/10.32859/era.30.50.1-14",
+   "https://en.wikipedia.org/wiki/Combretum_imberbe",
+   "https://uses.plantnet-project.org/en/Combretum_imberbe_(PROTA)",
+   "https://web.archive.org/web/20241206024126/https://pza.sanbi.org/combretum-imberbe",
+   "https://www.inaturalist.org/observations/14947704",
+   "https://www.inaturalist.org/observations/192522880",
+   "https://www.inaturalist.org/observations/193471204",
+   "https://www.inaturalist.org/observations/9700725",
+   "https://www.inaturalist.org/taxa/Combretum-imberbe",
+   "https://www.zimbabweflora.co.zw/speciesdata/species.php?species_id=141940"
+  ],
+  "cornus_medium": [
+   "https://commons.wikimedia.org/wiki/Category:Cornus_florida",
+   "https://commons.wikimedia.org/wiki/Category:Cornus_kousa",
+   "https://en.wikipedia.org/wiki/Cornus_florida",
+   "https://en.wikipedia.org/wiki/Cornus_kousa"
+  ],
+  "cornus_small": [
+   "https://commons.wikimedia.org/wiki/Category:Cornus_mas",
+   "https://commons.wikimedia.org/wiki/Category:Cornus_mas_(bark)",
+   "https://en.wikipedia.org/wiki/Cornus_mas"
+  ],
+  "corylus_medium": [
+   "https://commons.wikimedia.org/wiki/Category:Corylus_colurna",
+   "https://commons.wikimedia.org/wiki/File:Corylus-colurna-20-09-2009-16.jpg",
+   "https://commons.wikimedia.org/wiki/File:Jacques_Le_Moyne_de_Morgues._Cob-nut.jpg",
+   "https://commons.wikimedia.org/wiki/File:Turkish_hazel_(Corylus_colurna),_Planty_Park,_Basztowa_street,_Old_Town,_Krak%C3%B3w,_Poland.jpg",
+   "https://en.wikipedia.org/wiki/Corylus_colurna"
+  ],
+  "corylus_small": [
+   "https://commons.wikimedia.org/wiki/Category:Corylus_avellana",
+   "https://en.wikipedia.org/wiki/Corylus_avellana",
+   "https://en.wikipedia.org/wiki/Corylus_maxima"
+  ],
+  "corymbia_medium": [
+   "https://commons.wikimedia.org/wiki/File:Spotted_gum_bark_(6957248495).jpg",
+   "https://commons.wikimedia.org/wiki/File:Spotted_gum_forest_(3242838455).jpg",
+   "https://en.wikipedia.org/wiki/Corymbia_citriodora",
+   "https://en.wikipedia.org/wiki/Corymbia_maculata"
+  ],
+  "corymbia_small": [
+   "https://commons.wikimedia.org/wiki/File:Corymbia_ficifolia_(F.Muell.)_K.D.Hill_and_L.A.S.Johnson_(AM_AK344177).jpg",
+   "https://en.wikipedia.org/wiki/Corymbia_ficifolia"
+  ],
+  "crataegus_medium": [
+   "https://commons.wikimedia.org/wiki/Category:Crataegus_monogyna_(notable_specimens)",
+   "https://commons.wikimedia.org/wiki/Category:Crataegus_monogyna_(trunk)",
+   "https://commons.wikimedia.org/wiki/File:20150207Crataegus_monogyna1.jpg",
+   "https://commons.wikimedia.org/wiki/File:Crataegus_monogyna_JPG2Aa.jpg",
+   "https://en.wikipedia.org/wiki/Crataegus_monogyna"
+  ],
+  "crataegus_small": [
+   "https://commons.wikimedia.org/wiki/Category:Crataegus_%C3%97_lavalleei",
+   "https://commons.wikimedia.org/wiki/Category:Crataegus_crus-galli",
+   "https://commons.wikimedia.org/wiki/Category:Hawthorn_streets",
+   "https://en.wikipedia.org/wiki/Crataegus_crus-galli",
+   "https://en.wikipedia.org/wiki/Crataegus_laevigata"
+  ],
+  "creosote": [],
+  "crownshaft_palm": [],
+  "cryptomeria_medium": [
+   "https://data.rbge.org.uk/herb/E00913213",
+   "https://en.wikipedia.org/wiki/Cryptomeria",
+   "https://www.conifers.org/cu/Cryptomeria.php",
+   "https://www.inaturalist.org/observations/203461506"
+  ],
+  "cryptomeria_small": [
+   "https://data.rbge.org.uk/herb/E00913213",
+   "https://en.wikipedia.org/wiki/Cryptomeria",
+   "https://www.conifers.org/cu/Cryptomeria.php",
+   "https://www.inaturalist.org/observations/203461506"
+  ],
+  "cupressus_medium": [
+   "https://commons.wikimedia.org/wiki/Category:Cupressus_macrocarpa_(trees)",
+   "https://en.wikipedia.org/wiki/Cupressus_macrocarpa",
+   "https://www.nzpcn.org.nz/"
+  ],
+  "cupressus_sempervirens": [
+   "https://commons.wikimedia.org/wiki/Category:Cupressus_sempervirens",
+   "https://en.wikipedia.org/wiki/Cupressus_sempervirens"
+  ],
+  "cupressus_small": [
+   "https://en.wikipedia.org/wiki/Cupressus_arizonica",
+   "https://en.wikipedia.org/wiki/Cupressus_macrocarpa",
+   "https://en.wikipedia.org/wiki/Cupressus_torulosa"
+  ],
+  "cyrtophyllum_fragrans": [
+   "https://commons.wikimedia.org/wiki/File:Fagraea_fragrans_A.jpg",
+   "https://commons.wikimedia.org/wiki/File:Fagraea_fragrans_at_Kepong_Botanical_Garden_20230625_111744.jpg",
+   "https://commons.wikimedia.org/wiki/File:Tembusu_tree_at_Lawn_E,_Singapore_Botanic_Gardens_20240210_182200.jpg",
+   "https://ecocrop.apps.fao.org/ecocrop/srv/en/cropView?id=6077",
+   "https://heritagetrees.nparks.gov.sg/heritagetrees/ht-2001-26/",
+   "https://plantuse.plantnet.org/en/Fagraea_(PROSEA)",
+   "https://tropical.theferns.info/viewtropical.php?id=Fagraea+fragrans",
+   "https://www.gbif.org/species/7863745",
+   "https://www.inaturalist.org/observations/328458233",
+   "https://www.nparks.gov.sg/-/media/sbg/flora-of-singapore/volume-13-gentianales/13,-d-,2_gentianaceae_lr.pdf",
+   "https://www.nparks.gov.sg/florafaunaweb/flora/2/8/2895"
+  ],
+  "dacrycarpus_medium": [
+   "https://commons.wikimedia.org/wiki/File:Dacrycarpus_dacrydioides_in_West_Coast_Region.jpg",
+   "https://commons.wikimedia.org/wiki/File:Kahikatea.jpg",
+   "https://commons.wikimedia.org/wiki/File:Tallest_kahikatea,_Pirongia_Forest_-_portrait_panorama.jpg",
+   "https://en.wikipedia.org/wiki/Dacrycarpus_dacrydioides",
+   "https://www.nzpcn.org.nz/flora/species/dacrycarpus-dacrydioides/"
+  ],
+  "dacrycarpus_small": [
+   "https://commons.wikimedia.org/wiki/File:Dacrycarpus_dacrydioides_young_adult.jpg",
+   "https://commons.wikimedia.org/wiki/File:Young_kahikatea_tree,_Rosedale_Park.jpg"
+  ],
+  "dacrydium_cupressinum": [
+   "https://commons.wikimedia.org/wiki/File:Dacrydium_cupressinum_tree.jpg",
+   "https://commons.wikimedia.org/wiki/File:Rimu-Waitakere.jpg",
+   "https://commons.wikimedia.org/wiki/File:Rimu-emergent.jpg",
+   "https://commons.wikimedia.org/wiki/File:Rimu.jpg",
+   "https://www.conifers.org/po/Dacrydium_cupressinum.php",
+   "https://www.nzflora.info/factsheet/Taxon/Dacrydium-cupressinum.html",
+   "https://www.nzpcn.org.nz/flora/species/dacrydium-cupressinum/"
+  ],
+  "deergrass": [
+   "https://www.smmflowers.org/bloom/ANF-descriptions/Muhlenbergia_rigens_UCLA_SantaMonicas.pdf",
+   "https://yavapaiplants.extension.arizona.edu/muhlenbergia-rigens"
+  ],
+  "delonix_medium": [
+   "https://commons.wikimedia.org/wiki/Category:Delonix_regia_in_Australia",
+   "https://commons.wikimedia.org/wiki/Category:Delonix_regia_in_Israel",
+   "https://commons.wikimedia.org/wiki/File:Flamboyant_BW_1.jpg",
+   "https://en.wikipedia.org/wiki/Delonix_regia",
+   "https://selectree.calpoly.edu/tree-detail/delonix-regia"
+  ],
+  "delonix_small": [
+   "https://commons.wikimedia.org/wiki/Category:Delonix_regia_in_Australia",
+   "https://commons.wikimedia.org/wiki/Category:Delonix_regia_in_Israel",
+   "https://commons.wikimedia.org/wiki/File:Flamboyant_BW_1.jpg",
+   "https://en.wikipedia.org/wiki/Delonix_regia",
+   "https://selectree.calpoly.edu/tree-detail/delonix-regia"
+  ],
+  "dinizia_emergent": [
+   "https://doi.org/10.1002/fee.2085",
+   "https://doi.org/10.1007/s12225-017-9688-5"
+  ],
+  "diospyros_medium": [
+   "https://bioportal.naturalis.nl/specimen/L.2667106",
+   "https://commons.wikimedia.org/wiki/File:Diospyros_kaki_-_Villa_Taranto_(Verbania)_-_DSC03774.JPG",
+   "https://dendro.cnre.vt.edu/dendrology/syllabus/factsheet.cfm?ID=1122",
+   "https://en.wikipedia.org/wiki/Diospyros_kaki",
+   "https://hort.purdue.edu/newcrop/morton/japanese_persimmon.html",
+   "https://plants.ces.ncsu.edu/plants/diospyros-kaki/"
+  ],
+  "diospyros_small": [
+   "https://bioportal.naturalis.nl/specimen/L.2667106",
+   "https://commons.wikimedia.org/wiki/File:Diospyros_kaki_-_Villa_Taranto_(Verbania)_-_DSC03774.JPG",
+   "https://dendro.cnre.vt.edu/dendrology/syllabus/factsheet.cfm?ID=1122",
+   "https://en.wikipedia.org/wiki/Diospyros_kaki",
+   "https://hort.purdue.edu/newcrop/morton/japanese_persimmon.html",
+   "https://plants.ces.ncsu.edu/plants/diospyros-kaki/"
+  ],
+  "dipteryx_emergent": [],
+  "dragon_blood": [
+   "doi:10.1007/s00468-012-0704-9",
+   "doi:10.1016/j.sjbs.2015.09.011",
+   "https://doi.org/10.3390/f14040840",
+   "https://www.mdpi.com/1999-4907/11/4/389"
+  ],
+  "durio_zibethinus": [
+   "https://apps.worldagroforestry.org/treedb2/AFTPDFS/Durio_zibethinus.PDF",
+   "https://commons.wikimedia.org/wiki/File:Durian_(Durio_zibethinus_L.);_flowering_and_fruiting_branch,_Wellcome_V0042690.jpg",
+   "https://commons.wikimedia.org/wiki/File:Durian_tree.jpg",
+   "https://commons.wikimedia.org/wiki/File:Durio_zibethinus_170548527.jpg",
+   "https://commons.wikimedia.org/wiki/File:Durio_zibethinus_312172469.jpg",
+   "https://commons.wikimedia.org/wiki/File:Durio_zibethinus_62924865.jpg",
+   "https://commons.wikimedia.org/wiki/File:Durio_zibethinus_A.jpg",
+   "https://heritagetrees.nparks.gov.sg/heritagetrees/ht-2007-154/",
+   "https://hort.purdue.edu/newcrop/morton/durian_ars.html",
+   "https://plantuse.plantnet.org/en/Durio_zibethinus_(PROSEA)",
+   "https://www.nparks.gov.sg/florafaunaweb/flora/2/8/2865"
+  ],
+  "durio_zibethinus_small": [
+   "https://apps.worldagroforestry.org/treedb2/AFTPDFS/Durio_zibethinus.PDF",
+   "https://commons.wikimedia.org/wiki/File:Durian_(Durio_zibethinus_L.);_flowering_and_fruiting_branch,_Wellcome_V0042690.jpg",
+   "https://commons.wikimedia.org/wiki/File:Durian_tree.jpg",
+   "https://commons.wikimedia.org/wiki/File:Durio_zibethinus_170548527.jpg",
+   "https://commons.wikimedia.org/wiki/File:Durio_zibethinus_312172469.jpg",
+   "https://commons.wikimedia.org/wiki/File:Durio_zibethinus_62924865.jpg",
+   "https://commons.wikimedia.org/wiki/File:Durio_zibethinus_A.jpg",
+   "https://heritagetrees.nparks.gov.sg/heritagetrees/ht-2007-154/",
+   "https://hort.purdue.edu/newcrop/morton/durian_ars.html",
+   "https://plantuse.plantnet.org/en/Durio_zibethinus_(PROSEA)",
+   "https://www.nparks.gov.sg/florafaunaweb/flora/2/8/2865"
+  ],
+  "elaeagnus_medium": [
+   "https://data.rbge.org.uk/herb/E00710620",
+   "https://data.rbge.org.uk/herb/E00839833",
+   "https://en.wikipedia.org/wiki/Elaeagnus_angustifolia",
+   "https://www.fs.usda.gov/database/feis/plants/tree/elaang/all.html",
+   "https://www.inaturalist.org/observations/41972618",
+   "https://www.missouribotanicalgarden.org/PlantFinder/PlantFinderDetails.aspx?taxonid=281006"
+  ],
+  "elaeagnus_small": [
+   "https://data.rbge.org.uk/herb/E00710620",
+   "https://data.rbge.org.uk/herb/E00839833",
+   "https://en.wikipedia.org/wiki/Elaeagnus_angustifolia",
+   "https://www.fs.usda.gov/database/feis/plants/tree/elaang/all.html",
+   "https://www.inaturalist.org/observations/41972618",
+   "https://www.missouribotanicalgarden.org/PlantFinder/PlantFinderDetails.aspx?taxonid=281006"
+  ],
+  "embothrium_coccineum": [
+   "https://commons.wikimedia.org/wiki/Category:Embothrium_coccineum",
+   "https://commons.wikimedia.org/wiki/File:EmbothriumTreeinFlower_w.jpg",
+   "https://commons.wikimedia.org/wiki/File:Embothrium_coccineum_Alerce_Andino_1.jpg",
+   "https://commons.wikimedia.org/wiki/File:Embothrium_in_flower.jpg",
+   "https://reforestemos.org/wp-content/uploads/2025/10/notro-47.pdf",
+   "https://www.redalyc.org/pdf/3699/369944278008.pdf",
+   "https://www.rhs.org.uk/plants/81713/embothrium-coccineum-(lanceolatum-group)-orquinco/details",
+   "https://www.treesandshrubsonline.org/articles/embothrium/embothrium-coccineum/"
+  ],
+  "erythrina_medium": [
+   "https://commons.wikimedia.org/wiki/Category:Erythrina_crista-galli",
+   "https://commons.wikimedia.org/wiki/Category:Erythrina_crista-galli_in_Argentina",
+   "https://en.wikipedia.org/wiki/Erythrina_caffra",
+   "https://en.wikipedia.org/wiki/Erythrina_crista-galli",
+   "https://selectree.calpoly.edu/tree-detail/erythrina-caffra"
+  ],
+  "erythrina_small": [
+   "https://commons.wikimedia.org/wiki/Category:Erythrina_crista-galli",
+   "https://commons.wikimedia.org/wiki/Category:Erythrina_crista-galli_in_Argentina",
+   "https://en.wikipedia.org/wiki/Erythrina_caffra",
+   "https://en.wikipedia.org/wiki/Erythrina_crista-galli",
+   "https://selectree.calpoly.edu/tree-detail/erythrina-caffra"
+  ],
+  "eucalyptus_deglupta": [
+   "https://commons.wikimedia.org/wiki/Category:Eucalyptus_deglupta",
+   "https://commons.wikimedia.org/wiki/File:Eucalyptus_Deglupta_Tree._Dole_Plantation,_Plantation_Rd,_Wahiawa_(503601)_(20214521349).jpg",
+   "https://commons.wikimedia.org/wiki/File:Eucalyptus_Deglupta_Tree._Dole_Plantation,_Plantation_Rd,_Wahiawa_(503605)_(19815297603).jpg",
+   "https://commons.wikimedia.org/wiki/File:Eucalyptus_deglupta_Blume_(AM_AK355609).jpg",
+   "https://commons.wikimedia.org/wiki/File:Starr-090618-1063-Eucalyptus_deglupta-trunk_and_bark-Hana_Hwy-Maui_(24872186541).jpg",
+   "https://plantuse.plantnet.org/en/Eucalyptus_deglupta_(PROSEA)",
+   "https://plantuse.plantnet.org/en/Eucalyptus_deglupta_(PROTA)",
+   "https://www3.ctahr.hawaii.edu/gsp/doc/Forestry/Little_Skolmen_CFT/CFT_Eucalyptus_deglupta.pdf"
+  ],
+  "eucalyptus_medium": [
+   "https://commons.wikimedia.org/wiki/Category:Eucalyptus_camaldulensis",
+   "https://commons.wikimedia.org/wiki/File:Eucalyptus_camaldulensis_obtusa_Denhardt_(AM_AK346107).jpg",
+   "https://en.wikipedia.org/wiki/Eucalyptus_camaldulensis",
+   "https://en.wikipedia.org/wiki/Eucalyptus_globulus"
+  ],
+  "eucalyptus_regnans": [
+   "https://apps.lucidcentral.org/euclid/text/entities/eucalyptus_regnans.htm",
+   "https://commons.wikimedia.org/wiki/Category:Eucalyptus_regnans",
+   "https://doi.org/10.1071/BT23088",
+   "https://experts.nau.edu/en/publications/biomass-and-growth-potential-of-eucalyptus-regnans-up-to-100m-tal/",
+   "https://plantuse.plantnet.org/en/Eucalyptus_regnans_(PROTA)",
+   "https://www.inaturalist.org/observations/143523305",
+   "https://www.inaturalist.org/observations/146099837",
+   "https://www.inaturalist.org/observations/411564082",
+   "https://www.publish.csiro.au/BT/BT9750867",
+   "https://www.treeregister.nz/tree/view/1479"
+  ],
+  "eucalyptus_regnans_small": [
+   "https://apps.lucidcentral.org/euclid/text/entities/eucalyptus_regnans.htm",
+   "https://commons.wikimedia.org/wiki/Category:Eucalyptus_regnans",
+   "https://doi.org/10.1071/BT23088",
+   "https://experts.nau.edu/en/publications/biomass-and-growth-potential-of-eucalyptus-regnans-up-to-100m-tal/",
+   "https://plantuse.plantnet.org/en/Eucalyptus_regnans_(PROTA)",
+   "https://www.inaturalist.org/observations/143523305",
+   "https://www.inaturalist.org/observations/146099837",
+   "https://www.inaturalist.org/observations/411564082",
+   "https://www.publish.csiro.au/BT/BT9750867",
+   "https://www.treeregister.nz/tree/view/1479"
+  ],
+  "eucalyptus_small": [
+   "https://en.wikipedia.org/wiki/Eucalyptus_leucoxylon",
+   "https://en.wikipedia.org/wiki/Mallee_(habit)"
+  ],
+  "eugenia_medium": [
+   "https://commons.wikimedia.org/wiki/Category:Eugenia_uniflora",
+   "https://commons.wikimedia.org/wiki/File:Pitangueirasaclimacao.JPG",
+   "https://en.wikipedia.org/wiki/Eugenia_involucrata",
+   "https://en.wikipedia.org/wiki/Eugenia_uniflora",
+   "https://pt.wikipedia.org/wiki/Pitangueira"
+  ],
+  "eugenia_small": [
+   "https://commons.wikimedia.org/wiki/Category:Eugenia_uniflora",
+   "https://en.wikipedia.org/wiki/Eugenia_axillaris",
+   "https://en.wikipedia.org/wiki/Eugenia_reinwardtiana",
+   "https://en.wikipedia.org/wiki/Eugenia_uniflora"
+  ],
+  "euterpe_palm": [],
+  "fagus_medium": [
+   "https://commons.wikimedia.org/wiki/Category:Fagus_sylvatica_(bark)",
+   "https://commons.wikimedia.org/wiki/Category:Fagus_sylvatica_(standalone)",
+   "https://commons.wikimedia.org/wiki/Category:Fagus_sylvatica_in_winter",
+   "https://en.wikipedia.org/wiki/Fagus_sylvatica"
+  ],
+  "fagus_small": [
+   "https://commons.wikimedia.org/wiki/Category:Fagus_grandifolia",
+   "https://commons.wikimedia.org/wiki/Category:Young_Fagus_sylvatica",
+   "https://en.wikipedia.org/wiki/Fagus_grandifolia",
+   "https://en.wikipedia.org/wiki/Fagus_sylvatica"
+  ],
+  "fan_palm": [],
+  "feather_palm": [],
+  "ficus_medium": [
+   "https://commons.wikimedia.org/wiki/Category:Ficus_benjamina_(cultivated)",
+   "https://commons.wikimedia.org/wiki/Category:Ficus_microcarpa_(cultivated)",
+   "https://commons.wikimedia.org/wiki/File:Ficus_microcarpa_L.f._(AM_AK361086).jpg",
+   "https://en.wikipedia.org/wiki/Ficus_benjamina",
+   "https://en.wikipedia.org/wiki/Ficus_microcarpa"
+  ],
+  "ficus_religiosa": [
+   "https://apps.worldagroforestry.org/treedb2/AFTPDFS/Ficus_religiosa.PDF",
+   "https://archive.org/details/in.ernet.dli.2015.220883",
+   "https://commons.wikimedia.org/wiki/Category:Ficus_religiosa_(trunks)",
+   "https://commons.wikimedia.org/wiki/File:Ficus_religiosa_L._(AM_AK361016).jpg",
+   "https://commons.wikimedia.org/wiki/File:Ficus_religiosa_trunk,_City_Botanic_Gardens,_Brisbane_L1030445.jpg",
+   "https://commons.wikimedia.org/wiki/File:Starr-090806-3888-Ficus_religiosa-trunk-Maui_Arts_and_Cultural_Center_Kahului-Maui_(24853543262).jpg",
+   "https://heritagetrees.nparks.gov.sg/heritagetrees/ht-2001-18/",
+   "https://heritagetrees.nparks.gov.sg/ht-2014-225",
+   "https://plantuse.plantnet.org/en/Ficus_religiosa_(PROSEA)",
+   "https://www.greening.gov.hk/en/community-outreach/qrcode-tree-labels/index_id_69.html",
+   "https://www.nparks.gov.sg/florafaunaweb/flora/2/9/2915"
+  ],
+  "ficus_small": [
+   "https://commons.wikimedia.org/wiki/Category:Ficus_carica_(trees)",
+   "https://en.wikipedia.org/wiki/Common_fig",
+   "https://www.rhs.org.uk/plants/7276/ficus-carica/details"
+  ],
+  "ficus_sycomorus": [
+   "https://apps.worldagroforestry.org/treedb/AFTPDFS/Ficus_sycomorus.PDF",
+   "https://apps.worldagroforestry.org/usefultrees/pdflib/Ficus_sycomorus_ZAM.pdf",
+   "https://treesa.org/ficus-sycomorus/",
+   "https://web.archive.org/web/20241011173103/https://pza.sanbi.org/ficus-sycomorus-subsp-sycomorus%C2%A0",
+   "https://www.inaturalist.org/observations/209713009",
+   "https://www.inaturalist.org/observations/325321313",
+   "https://www.inaturalist.org/photos/351049722",
+   "https://www.inaturalist.org/photos/413456755",
+   "https://www.inaturalist.org/photos/772742720",
+   "https://www.inaturalist.org/taxa/Ficus-sycomorus"
+  ],
+  "fitzroya_cupressoides": [
+   "https://clasificacionespecies.mma.gob.cl/wp-content/uploads/2019/10/Fitzroya_cupressoides_FINAL.pdf",
+   "https://commons.wikimedia.org/wiki/Category:Fitzroya_cupressoides",
+   "https://commons.wikimedia.org/wiki/File:Fitzroya_cupressoides_kz10.jpg",
+   "https://commons.wikimedia.org/wiki/File:Fitzroya_cupressoides_kz15.jpg",
+   "https://commons.wikimedia.org/wiki/File:Fitzroya_cupressoides_kz16.jpg",
+   "https://commons.wikimedia.org/wiki/File:Fitzroya_cupressoides_kz17.jpg",
+   "https://www.conifers.org/cu/Fitzroya.php",
+   "https://www.treesandshrubsonline.org/articles/fitzroya/fitzroya-cupressoides/"
+  ],
+  "frangipani": [
+   "https://en.wikipedia.org/wiki/Plumeria_obtusa",
+   "https://en.wikipedia.org/wiki/Plumeria_rubra"
+  ],
+  "garcinia_mangostana": [
+   "https://apps.worldagroforestry.org/treedb2/AFTPDFS/Garcinia_mangostana.PDF",
+   "https://commons.wikimedia.org/wiki/File:Garcinia_mangostana_221325301.jpg",
+   "https://commons.wikimedia.org/wiki/File:Garcinia_mangostana_466038429.jpg",
+   "https://commons.wikimedia.org/wiki/File:Mangoesteen_tree_(Garcinia_mangostana).JPG",
+   "https://commons.wikimedia.org/wiki/File:Naturalis_Biodiversity_Center_-_L.0939721_-_Anoniem_-_Garcinia_mangostana_-_Artwork.jpeg",
+   "https://commons.wikimedia.org/wiki/File:Pokok_manggis.jpg",
+   "https://commons.wikimedia.org/wiki/File:Pokok_manggis_di_SANTIKA_Hulu_Langat.jpg",
+   "https://commons.wikimedia.org/wiki/File:Starr-110330-4207-Garcinia_mangostana-habit-Garden_of_Eden_Keanae-Maui_(25055056866).jpg",
+   "https://ecocrop.apps.fao.org/ecocrop/srv/en/cropView?id=1122",
+   "https://hort.purdue.edu/newcrop/morton/mangosteen.html",
+   "https://plantuse.plantnet.org/en/Garcinia_mangostana_(PROSEA)",
+   "https://tropical.theferns.info/viewtropical.php?id=Garcinia+mangostana",
+   "https://www.inaturalist.org/observations/130169219"
+  ],
+  "ginkgo_medium": [
+   "https://commons.wikimedia.org/wiki/Category:Ginkgo_biloba_(trunks)",
+   "https://commons.wikimedia.org/wiki/Category:Ginkgo_biloba_by_season",
+   "https://en.wikipedia.org/wiki/Ginkgo_biloba"
+  ],
+  "ginkgo_small": [
+   "https://commons.wikimedia.org/wiki/Category:Ginkgo_biloba_(cultivars)",
+   "https://en.wikipedia.org/wiki/Ginkgo_biloba"
+  ],
+  "gleditsia_medium": [
+   "https://commons.wikimedia.org/wiki/Category:Gleditsia_triacanthos",
+   "https://commons.wikimedia.org/wiki/Category:Gleditsia_triacanthos_%27Sunburst%27",
+   "https://commons.wikimedia.org/wiki/File:20120827Gleditsia_triacanthos4.jpg",
+   "https://commons.wikimedia.org/wiki/File:Common_Honeylocust_(24694384918).jpg",
+   "https://commons.wikimedia.org/wiki/File:Gleditsia_tricanthos_0.6_R.jpg",
+   "https://commons.wikimedia.org/wiki/File:NAS-079_Gleditsia_triacanthos.png",
+   "https://en.wikipedia.org/wiki/Honey_locust"
+  ],
+  "gleditsia_small": [
+   "https://commons.wikimedia.org/wiki/Category:Gleditsia_triacanthos",
+   "https://commons.wikimedia.org/wiki/Category:Gleditsia_triacanthos_%27Sunburst%27",
+   "https://commons.wikimedia.org/wiki/File:Gleditsia_tricanthos_0.6_R.jpg",
+   "https://commons.wikimedia.org/wiki/File:NAS-079_Gleditsia_triacanthos.png",
+   "https://en.wikipedia.org/wiki/Honey_locust"
+  ],
+  "grass_rough": [],
+  "grevillea_medium": [
+   "https://commons.wikimedia.org/wiki/File:Gregillea_Robusta_Specimen,_Botanic_Gardens(GN12368).jpg",
+   "https://commons.wikimedia.org/wiki/File:Grevillea_robusta_-_Leaning_Pine_Arboretum_-_DSC05463.JPG",
+   "https://commons.wikimedia.org/wiki/File:Silver_oak_tree.jpg",
+   "https://en.wikipedia.org/wiki/Grevillea_robusta",
+   "https://selectree.calpoly.edu/tree-detail/grevillea-robusta"
+  ],
+  "grevillea_small": [
+   "https://commons.wikimedia.org/wiki/File:Gregillea_Robusta_Specimen,_Botanic_Gardens(GN12368).jpg",
+   "https://commons.wikimedia.org/wiki/File:Grevillea_robusta_-_Leaning_Pine_Arboretum_-_DSC05463.JPG",
+   "https://commons.wikimedia.org/wiki/File:Silver_oak_tree.jpg",
+   "https://en.wikipedia.org/wiki/Grevillea_robusta",
+   "https://selectree.calpoly.edu/tree-detail/grevillea-robusta"
+  ],
+  "gymnocladus_medium": [
+   "https://en.wikipedia.org/wiki/Gymnocladus_dioicus",
+   "https://plants.ces.ncsu.edu/plants/gymnocladus-dioicus/",
+   "https://www.gbif.org/occurrence/1929248546",
+   "https://www.inaturalist.org/observations/36227765",
+   "https://www.inaturalist.org/observations/66639235"
+  ],
+  "gymnocladus_small": [
+   "https://en.wikipedia.org/wiki/Gymnocladus_dioicus",
+   "https://plants.ces.ncsu.edu/plants/gymnocladus-dioicus/",
+   "https://www.gbif.org/occurrence/1929248546",
+   "https://www.inaturalist.org/observations/36227765",
+   "https://www.inaturalist.org/observations/66639235"
+  ],
+  "handroanthus_medium": [
+   "https://commons.wikimedia.org/wiki/File:Handroanthus_chrysanthus_333230273.jpg",
+   "https://commons.wikimedia.org/wiki/File:Ip%C3%AA-roxo_(do_tupi_%27yp%C3%A9),_Handroanthus_heptaphyllus_01.jpg",
+   "https://commons.wikimedia.org/wiki/File:Tabebuia_heptaphylla_(Bras%C3%ADlia).jpg",
+   "https://data.rbge.org.uk/herb/E01423200",
+   "https://en.wikipedia.org/wiki/Handroanthus_chrysanthus",
+   "https://en.wikipedia.org/wiki/Handroanthus_heptaphyllus",
+   "https://en.wikipedia.org/wiki/Handroanthus_impetiginosus",
+   "https://en.wikipedia.org/wiki/Tabebuia_rosea",
+   "https://landscapeplants.aub.edu.lb/Plants/GetPDF/bae39478-cfaa-4ae4-b958-0b0e726085a1",
+   "https://www.nparks.gov.sg/florafaunaweb/flora/3/1/3171"
+  ],
+  "handroanthus_small": [
+   "https://commons.wikimedia.org/wiki/File:Handroanthus_chrysanthus_333230273.jpg",
+   "https://commons.wikimedia.org/wiki/File:Ip%C3%AA-roxo_(do_tupi_%27yp%C3%A9),_Handroanthus_heptaphyllus_01.jpg",
+   "https://commons.wikimedia.org/wiki/File:Tabebuia_heptaphylla_(Bras%C3%ADlia).jpg",
+   "https://data.rbge.org.uk/herb/E01423200",
+   "https://en.wikipedia.org/wiki/Handroanthus_chrysanthus",
+   "https://en.wikipedia.org/wiki/Handroanthus_heptaphyllus",
+   "https://en.wikipedia.org/wiki/Handroanthus_impetiginosus",
+   "https://en.wikipedia.org/wiki/Tabebuia_rosea",
+   "https://landscapeplants.aub.edu.lb/Plants/GetPDF/bae39478-cfaa-4ae4-b958-0b0e726085a1",
+   "https://www.nparks.gov.sg/florafaunaweb/flora/3/1/3171"
+  ],
+  "harakeke": [],
+  "harakeke_flowering": [
+   "https://commons.wikimedia.org/wiki/File:New_Zealand_flax_(Phormium_tenax)_flower_spike_against_blue_sky.jpg",
+   "https://commons.wikimedia.org/wiki/File:Phormium_tenax_Piha01.jpg"
+  ],
+  "hebe": [],
+  "hebe_box": [],
+  "hebe_box_low": [],
+  "hebe_low": [],
+  "hevea_brasiliensis": [
+   "https://apps.worldagroforestry.org/treedb/AFTPDFS/Hevea_brasiliensis.PDF",
+   "https://commons.wikimedia.org/wiki/Category:Hevea_brasiliensis",
+   "https://commons.wikimedia.org/wiki/File:%C3%81rbol_del_caucho_Hevea.jpg",
+   "https://commons.wikimedia.org/wiki/File:Koh_Chang,_Thailand,_Rubber_tree.jpg",
+   "https://prosea.prota4u.org/view.aspx?id=92",
+   "https://www.alice.cnptia.embrapa.br/alice/bitstream/doc/395217/1/Caracteristicasbotanicas.pdf",
+   "https://www.inaturalist.org/observations/329987736",
+   "https://www.nationaalherbarium.nl/Euphorbs/specH/Hevea.htm"
+  ],
+  "hibiscus": [],
+  "hibiscus_low": [],
+  "hoheria_medium": [
+   "https://en.wikipedia.org/wiki/Hoheria",
+   "https://en.wikipedia.org/wiki/Hoheria_populnea",
+   "https://www.nzpcn.org.nz/flora/species/hoheria-angustifolia/",
+   "https://www.nzpcn.org.nz/flora/species/hoheria-sexstylosa/"
+  ],
+  "hoheria_small": [
+   "https://en.wikipedia.org/wiki/Hoheria",
+   "https://en.wikipedia.org/wiki/Hoheria_populnea",
+   "https://www.nzpcn.org.nz/flora/species/hoheria-angustifolia/",
+   "https://www.nzpcn.org.nz/flora/species/hoheria-sexstylosa/"
+  ],
+  "hopea_subcanopy": [
+   "https://myflora.frim.gov.my/PDF/TFSS/Dipterocarpaceae.pdf",
+   "https://plantuse.plantnet.org/en/Hopea_(giam_(PROSEA))",
+   "https://plantuse.plantnet.org/en/Hopea_(merawan_(PROSEA))"
+  ],
+  "hydrangea": [],
+  "hydrangea_low": [],
+  "hydrangea_paniculata": [],
+  "hydrangea_paniculata_low": [],
+  "ilex_medium": [
+   "https://commons.wikimedia.org/wiki/Category:Ilex_aquifolium_(trees)",
+   "https://en.wikipedia.org/wiki/Ilex_%C3%97_altaclerensis",
+   "https://en.wikipedia.org/wiki/Ilex_aquifolium",
+   "https://en.wikipedia.org/wiki/Ilex_opaca"
+  ],
+  "ilex_small": [
+   "https://en.wikipedia.org/wiki/Ilex_%C3%97_meserveae",
+   "https://en.wikipedia.org/wiki/Ilex_aquifolium",
+   "https://en.wikipedia.org/wiki/Ilex_cornuta",
+   "https://en.wikipedia.org/wiki/Ilex_crenata"
+  ],
+  "iriartea_palm": [],
+  "jacaranda": [],
+  "juglans_medium": [
+   "https://commons.wikimedia.org/wiki/Category:Juglans_regia_(trees)",
+   "https://commons.wikimedia.org/wiki/File:20130428Juglans_regia1.jpg",
+   "https://en.wikipedia.org/wiki/Juglans_nigra",
+   "https://en.wikipedia.org/wiki/Juglans_regia"
+  ],
+  "juglans_small": [
+   "https://en.wikipedia.org/wiki/Juglans_californica",
+   "https://en.wikipedia.org/wiki/Juglans_microcarpa",
+   "https://en.wikipedia.org/wiki/Juglans_regia"
+  ],
+  "juniperus_medium": [
+   "https://commons.wikimedia.org/wiki/File:Juniperus_virginiana_(eastern_red_cedar),_tree_(SaatPilot).jpg",
+   "https://en.wikipedia.org/wiki/Juniperus_scopulorum",
+   "https://en.wikipedia.org/wiki/Juniperus_virginiana",
+   "https://plants.usda.gov/home/plantProfile?symbol=JUVI"
+  ],
+  "juniperus_small": [
+   "https://commons.wikimedia.org/wiki/File:Juniperus_chinensis_%27Torulosa%27.jpg",
+   "https://en.wikipedia.org/wiki/Juniperus_chinensis",
+   "https://en.wikipedia.org/wiki/Juniperus_communis"
+  ],
+  "kanuka": [
+   "https://keys.landcareresearch.co.nz/nzmyrtaceae/key/nzmyrtaceae/Media/Html/entities/Kunzea_robusta.htm",
+   "https://tanestrees.org.nz/species-profiles/kanuka/",
+   "https://www.nzpcn.org.nz/flora/species/kunzea-robusta/"
+  ],
+  "kanuka_young": [
+   "https://keys.landcareresearch.co.nz/nzmyrtaceae/key/nzmyrtaceae/Media/Html/entities/Kunzea_robusta.htm",
+   "https://tanestrees.org.nz/species-profiles/kanuka/",
+   "https://www.nzpcn.org.nz/flora/species/kunzea-robusta/"
+  ],
+  "kapur": [
+   "https://myflora.frim.gov.my/PDF/TFSS/Dipterocarpaceae.pdf",
+   "https://plantuse.plantnet.org/en/Dryobalanops_(PROSEA)",
+   "https://plantuse.plantnet.org/en/Dryobalanops_aromatica_(PROSEA)",
+   "https://www.frim.gov.my/trees-maintaining-social-distancing-too/"
+  ],
+  "kauri_mature": [
+   "https://www.conifers.org/ar/Agathis_australis.php",
+   "https://www.nzflora.info/factsheet/Taxon/Agathis-australis.html",
+   "https://www.nzpcn.org.nz/flora/species/agathis-australis/",
+   "https://www.treeregister.nz/tree/view/800"
+  ],
+  "kauri_ricker": [
+   "https://www.conifers.org/ar/Agathis_australis.php",
+   "https://www.doc.govt.nz/nature/native-plants/kauri/",
+   "https://www.nzpcn.org.nz/flora/species/agathis-australis/"
+  ],
+  "keruing": [
+   "https://myflora.frim.gov.my/PDF/TFSS/Dipterocarpaceae.pdf",
+   "https://prosea.prota4u.org/view.aspx?id=3448",
+   "https://prosea.prota4u.org/view.aspx?id=778",
+   "https://repository.naturalis.nl/pub/532631/FM1S1979009001005.pdf"
+  ],
+  "khaya_senegalensis": [
+   "https://apps.worldagroforestry.org/treedb/AFTPDFS/Khaya_senegalensis.PDF",
+   "https://plantuse.plantnet.org/en/Khaya_grandifoliola_(PROTA)",
+   "https://plantuse.plantnet.org/en/Khaya_senegalensis_(PROTA)",
+   "https://www.inaturalist.org/observations/19084994",
+   "https://www.inaturalist.org/observations/334688753",
+   "https://www.inaturalist.org/observations/336944981",
+   "https://www.inaturalist.org/observations/381333188",
+   "https://www.inaturalist.org/observations/402892883",
+   "https://www.nparks.gov.sg/florafaunaweb/flora/2/9/2979"
+  ],
+  "kigelia_sausage": [
+   "doi:10.4102/koedoe.v61i1.1512",
+   "https://uses.plantnet-project.org/en/Kigelia_africana_(PROTA)",
+   "https://web.archive.org/web/20250214022748/https://pza.sanbi.org/kigelia-africana",
+   "https://www.zimbabweflora.co.zw/speciesdata/species.php?species_id=152450"
+  ],
+  "kikuyu": [
+   "https://floraseries.landcareresearch.co.nz/taxa/431b04f5-ad07-4f1d-aa27-8ea866ed1f08"
+  ],
+  "koelreuteria_medium": [
+   "https://commons.wikimedia.org/wiki/File:Koelreuteria_paniculata_(1)_foto_uit_Meise_Nationale_Plantentuin.jpg",
+   "https://commons.wikimedia.org/wiki/File:Koelreuteria_paniculata_(Jardin_des_plantes_de_Paris)_1.jpg",
+   "https://commons.wikimedia.org/wiki/File:Koelreuteria_paniculata_D.jpg",
+   "https://plants.ces.ncsu.edu/plants/koelreuteria-paniculata/",
+   "https://www.treesandshrubsonline.org/articles/koelreuteria/koelreuteria-bipinnata/",
+   "https://www.treesandshrubsonline.org/articles/koelreuteria/koelreuteria-paniculata/"
+  ],
+  "koelreuteria_small": [
+   "https://plants.ces.ncsu.edu/plants/koelreuteria-paniculata/",
+   "https://www.rhs.org.uk/plants/49265/wd/details",
+   "https://www.treesandshrubsonline.org/articles/koelreuteria/koelreuteria-paniculata/"
+  ],
+  "kuawa": [
+   "https://www.nzpcn.org.nz/flora/species/schoenoplectus-tabernaemontani/"
+  ],
+  "lagerstroemia_medium": [
+   "https://commons.wikimedia.org/wiki/Category:Lagerstroemia_indica",
+   "https://en.wikipedia.org/wiki/Lagerstroemia",
+   "https://en.wikipedia.org/wiki/Lagerstroemia_indica"
+  ],
+  "lagerstroemia_small": [
+   "https://commons.wikimedia.org/wiki/Category:Lagerstroemia_indica",
+   "https://en.wikipedia.org/wiki/Lagerstroemia",
+   "https://en.wikipedia.org/wiki/Lagerstroemia_indica"
+  ],
+  "lagunaria_medium": [
+   "https://anpsa.org.au/?p=8829",
+   "https://data.rbge.org.uk/herb/E00788842",
+   "https://en.wikipedia.org/wiki/Lagunaria",
+   "https://landscapeplants.aub.edu.lb/Plants/PlantProfile/25f0f46a-b9d8-47de-8b84-53ecd21176c6",
+   "https://nzor.org.nz/names/fd4fb63b-412b-4c9a-bd35-6946f5d5f9e0",
+   "https://selectree.calpoly.edu/tree-detail/lagunaria-patersonia",
+   "https://vicflora.rbg.vic.gov.au/flora/taxon/8d3817af-11d8-4c2b-ac2f-c1183cbd6e26"
+  ],
+  "lagunaria_small": [
+   "https://anpsa.org.au/?p=8829",
+   "https://data.rbge.org.uk/herb/E00788842",
+   "https://en.wikipedia.org/wiki/Lagunaria",
+   "https://landscapeplants.aub.edu.lb/Plants/PlantProfile/25f0f46a-b9d8-47de-8b84-53ecd21176c6",
+   "https://nzor.org.nz/names/fd4fb63b-412b-4c9a-bd35-6946f5d5f9e0",
+   "https://selectree.calpoly.edu/tree-detail/lagunaria-patersonia",
+   "https://vicflora.rbg.vic.gov.au/flora/taxon/8d3817af-11d8-4c2b-ac2f-c1183cbd6e26"
+  ],
+  "larix_medium": [
+   "https://commons.wikimedia.org/wiki/File:Der_Wald_(Ro%C3%9Fm%C3%A4%C3%9Fler,_1863)_-_Kupferstich_06_L%C3%A4rche_-_Larix_decidua.jpg",
+   "https://commons.wikimedia.org/wiki/File:Larix-decidua-04-fws.jpg",
+   "https://plants.ces.ncsu.edu/plants/larix-decidua/",
+   "https://www.conifers.org/pi/Larix_decidua.php",
+   "https://www.treesandshrubsonline.org/articles/larix/larix-decidua/"
+  ],
+  "larix_small": [
+   "https://plants.ces.ncsu.edu/plants/larix-decidua/",
+   "https://www.treesandshrubsonline.org/articles/larix/larix-decidua/"
+  ],
+  "lavender": [],
+  "lavender_large": [],
+  "ligustrum_medium": [
+   "https://commons.wikimedia.org/wiki/Category:Ligustrum_lucidum",
+   "https://commons.wikimedia.org/wiki/Category:Ligustrum_lucidum_of_7th_Brigade_Park,_Chermside",
+   "https://en.wikipedia.org/wiki/Ligustrum_lucidum",
+   "https://es.wikipedia.org/wiki/Ligustrum_lucidum"
+  ],
+  "ligustrum_small": [
+   "https://commons.wikimedia.org/wiki/Category:Ligustrum_japonicum",
+   "https://en.wikipedia.org/wiki/Ligustrum_japonicum",
+   "https://en.wikipedia.org/wiki/Ligustrum_ovalifolium",
+   "https://en.wikipedia.org/wiki/Ligustrum_vulgare"
+  ],
+  "liquidambar_medium": [
+   "https://en.wikipedia.org/wiki/Liquidambar_styraciflua",
+   "https://plants.ces.ncsu.edu/plants/liquidambar-styraciflua/",
+   "https://www.fs.usda.gov/database/feis/plants/tree/liqsty/all.html"
+  ],
+  "liquidambar_small": [
+   "https://en.wikipedia.org/wiki/Liquidambar_formosana",
+   "https://en.wikipedia.org/wiki/Liquidambar_orientalis",
+   "https://en.wikipedia.org/wiki/Liquidambar_styraciflua"
+  ],
+  "liriodendron_medium": [
+   "https://commons.wikimedia.org/wiki/Category:Liriodendron_tulipifera_(trees)",
+   "https://commons.wikimedia.org/wiki/File:Tulip_Tree_(30784897081).jpg",
+   "https://en.wikipedia.org/wiki/Liriodendron_tulipifera"
+  ],
+  "liriodendron_small": [
+   "https://en.wikipedia.org/wiki/Liriodendron_chinense",
+   "https://en.wikipedia.org/wiki/Liriodendron_tulipifera"
+  ],
+  "lophostemon_medium": [
+   "https://commons.wikimedia.org/wiki/File:Starr-120510-5684-Lophostemon_confertus-bark-Ka_Hale_Olinda-Maui_(24511736204).jpg",
+   "https://commons.wikimedia.org/wiki/File:Tristania_Conferta_Specimen,_Botanic_Gardens(GN12372).jpg",
+   "https://plantnet.rbgsyd.nsw.gov.au/cgi-bin/NSWfl.pl?page=nswfl&lvl=sp&name=Lophostemon~confertus",
+   "https://plantselector.botanicgardens.sa.gov.au/Plants/Details/141"
+  ],
+  "lophostemon_small": [
+   "https://plantnet.rbgsyd.nsw.gov.au/cgi-bin/NSWfl.pl?page=nswfl&lvl=sp&name=Lophostemon~confertus",
+   "https://plantselector.botanicgardens.sa.gov.au/Plants/Details/141"
+  ],
+  "luma_medium": [
+   "https://commons.wikimedia.org/wiki/File:Array%C3%A1n_(Luma_apiculata)_en_el_Lago_Puelo,_Chubut.jpg",
+   "https://commons.wikimedia.org/wiki/File:Luma_apiculata_-_Dunedin_Botanic_Garden_-_Dunedin,_NZ_-_DSC04152.jpg",
+   "https://commons.wikimedia.org/wiki/File:Luma_apiculata_-_Glendurgan_Garden_-_Cornwall,_England_-_DSC01754.jpg",
+   "https://commons.wikimedia.org/wiki/File:Luma_apiculata_-_Trebah_Garden_-_Cornwall,_England_-_DSC01674.jpg",
+   "https://keys.landcareresearch.co.nz/nzmyrtaceae/key/nzmyrtaceae/Media/Html/entities/Luma_apiculata.htm",
+   "https://landscapeplants.oregonstate.edu/plants/luma-apiculata",
+   "https://www.treesandshrubsonline.org/articles/luma/luma-apiculata/"
+  ],
+  "luma_small": [
+   "https://keys.landcareresearch.co.nz/nzmyrtaceae/key/nzmyrtaceae/Media/Html/entities/Luma_apiculata.htm",
+   "https://landscapeplants.oregonstate.edu/plants/luma-apiculata",
+   "https://www.treesandshrubsonline.org/articles/luma/luma-apiculata/"
+  ],
+  "macadamia_integrifolia": [
+   "https://apps.worldagroforestry.org/treedb2/AFTPDFS/Macadamia_integrifolia.PDF",
+   "https://commons.wikimedia.org/wiki/File:Flowering_Macadamia.jpg",
+   "https://commons.wikimedia.org/wiki/File:Starr-110331-4415-Macadamia_integrifolia-habit-Shibuya_Farm_Kula-Maui_(24712802559).jpg",
+   "https://commons.wikimedia.org/wiki/File:Starr_070215-4507_Macadamia_integrifolia.jpg",
+   "https://commons.wikimedia.org/wiki/File:Starr_080715-9219_Macadamia_integrifolia.jpg",
+   "https://ntbg.org/database/plants/detail/macadamia-integrifolia",
+   "https://plantnet.rbgsyd.nsw.gov.au/cgi-bin/NSWfl.pl?page=nswfl&lvl=sp&name=Macadamia~integrifolia",
+   "https://plantnet.rbgsyd.nsw.gov.au/cgi-bin/NSWfl.pl?page=nswfl&lvl=sp&name=Macadamia~tetraphylla",
+   "https://profiles.ala.org.au/opus/foa/profile/Macadamia%20integrifolia",
+   "https://www.inaturalist.org/observations/329791019",
+   "https://www.inaturalist.org/observations/339605334",
+   "https://www.nparks.gov.sg/florafaunaweb/flora/3/0/3004"
+  ],
+  "magnolia_medium": [
+   "https://commons.wikimedia.org/wiki/Category:Magnolia_grandiflora",
+   "https://en.wikipedia.org/wiki/Magnolia_grandiflora",
+   "https://www.fs.usda.gov/database/feis/plants/tree/maggra/all.html"
+  ],
+  "magnolia_small": [
+   "https://commons.wikimedia.org/wiki/Category:Magnolia_%C3%97_soulangeana",
+   "https://en.wikipedia.org/wiki/Magnolia_%C3%97_soulangeana",
+   "https://en.wikipedia.org/wiki/Magnolia_kobus"
+  ],
+  "malus_medium": [
+   "https://commons.wikimedia.org/wiki/Category:Kaunas_Old_Apple_Tree",
+   "https://commons.wikimedia.org/wiki/Category:Malus_domestica_(bark)",
+   "https://commons.wikimedia.org/wiki/File:Kaunas,_senoji_obelis.JPG",
+   "https://en.wikipedia.org/wiki/Apple",
+   "https://en.wikipedia.org/wiki/Malus_sylvestris"
+  ],
+  "malus_small": [
+   "https://commons.wikimedia.org/wiki/File:Crabapple_Tree_on_Church_Street_-_panoramio.jpg",
+   "https://commons.wikimedia.org/wiki/File:Japanese_CrabApple_(Malus_floribunda)_8763.jpg",
+   "https://commons.wikimedia.org/wiki/File:MalusBaccataTrunk.jpg",
+   "https://commons.wikimedia.org/wiki/File:Malus_floribunda,_mid_April_2023.jpg",
+   "https://en.wikipedia.org/wiki/Malus_floribunda"
+  ],
+  "mangifera_medium": [
+   "https://commons.wikimedia.org/wiki/Category:Mangifera_indica",
+   "https://commons.wikimedia.org/wiki/Category:Mangifera_indica_by_country",
+   "https://en.wikipedia.org/wiki/Mangifera_indica",
+   "https://en.wikipedia.org/wiki/Mango"
+  ],
+  "mangifera_small": [
+   "https://commons.wikimedia.org/wiki/File:Young_mango_tree.jpg",
+   "https://en.wikipedia.org/wiki/Mangifera_indica",
+   "https://en.wikipedia.org/wiki/Mango"
+  ],
+  "mangrove": [
+   "https://en.wikipedia.org/wiki/Rhizophora_mangle"
+  ],
+  "manuka": [
+   "https://floraseries.landcareresearch.co.nz/taxa/fce947ec-bbf0-459e-99c4-32da87f95376",
+   "https://keys.landcareresearch.co.nz/nzmyrtaceae/key/nzmyrtaceae/Media/Html/entities/Leptospermum_scoparium.htm",
+   "https://www.nzpcn.org.nz/flora/species/leptospermum-scoparium-var-scoparium/"
+  ],
+  "marram": [],
+  "maytenus_medium": [
+   "https://commons.wikimedia.org/wiki/File:Mait%C3%A9n.JPG",
+   "https://commons.wikimedia.org/wiki/File:Maytenus_boaria_-_Jard%C3%ADn_Bot%C3%A1nico_de_Barcelona_-_Barcelona,_Spain_-_DSC09301.JPG",
+   "https://commons.wikimedia.org/wiki/File:Maytenus_boaria_-_San_Luis_Obispo_Botanical_Garden_-_DSC05987.JPG",
+   "https://en.wikipedia.org/wiki/Maytenus_boaria",
+   "https://ipm.ucanr.edu/home-and-landscape/mayten/",
+   "https://trees.stanford.edu/ENCYC/MAYbo.htm",
+   "https://www.csustan.edu/campus-tree-story-map/mayten-tree-maytenus-boaria",
+   "https://www.treesandshrubsonline.org/articles/maytenus/maytenus-boaria/"
+  ],
+  "maytenus_small": [
+   "https://ipm.ucanr.edu/home-and-landscape/mayten/",
+   "https://trees.stanford.edu/ENCYC/MAYbo.htm",
+   "https://www.csustan.edu/campus-tree-story-map/mayten-tree-maytenus-boaria",
+   "https://www.treesandshrubsonline.org/articles/maytenus/maytenus-boaria/"
+  ],
+  "melaleuca_medium": [
+   "https://commons.wikimedia.org/wiki/Category:Melaleuca_linariifolia",
+   "https://commons.wikimedia.org/wiki/Category:Melaleuca_quinquenervia",
+   "https://commons.wikimedia.org/wiki/File:Starr-040713-0018-Melaleuca_quinquenervia-bark-Kopiliula-Maui_(24714323265).jpg",
+   "https://en.wikipedia.org/wiki/Melaleuca_linariifolia",
+   "https://en.wikipedia.org/wiki/Melaleuca_quinquenervia",
+   "https://en.wikipedia.org/wiki/Melaleuca_styphelioides"
+  ],
+  "melaleuca_small": [
+   "https://commons.wikimedia.org/wiki/Category:Melaleuca_armillaris",
+   "https://commons.wikimedia.org/wiki/File:Melaleuca_armillaris_Sm._(AM_AK350858).jpg",
+   "https://en.wikipedia.org/wiki/Callistemon",
+   "https://en.wikipedia.org/wiki/Melaleuca_armillaris",
+   "https://en.wikipedia.org/wiki/Melaleuca_citrina",
+   "https://en.wikipedia.org/wiki/Melaleuca_viminalis"
+  ],
+  "melia_medium": [
+   "https://commons.wikimedia.org/wiki/Category:Melia_azedarach",
+   "https://en.wikipedia.org/wiki/Melia_azedarach",
+   "https://selectree.calpoly.edu/tree-detail/melia-azedarach"
+  ],
+  "melia_small": [
+   "https://commons.wikimedia.org/wiki/Category:Melia_azedarach",
+   "https://en.wikipedia.org/wiki/Melia_azedarach",
+   "https://selectree.calpoly.edu/tree-detail/melia-azedarach"
+  ],
+  "meranti_red_lowland": [
+   "https://doi.org/10.3389/ffgc.2019.00032",
+   "https://myflora.frim.gov.my/PDF/TFSS/Dipterocarpaceae.pdf",
+   "https://plantuse.plantnet.org/en/Shorea_(red_meranti_(PROSEA))",
+   "https://plantuse.plantnet.org/en/Shorea_leprosula_(PROSEA)"
+  ],
+  "mesquite": [],
+  "metasequoia_medium": [
+   "https://commons.wikimedia.org/wiki/File:Metasequoia_glyptostroboides_-_Trebah_Garden_-_Cornwall,_England_-_DSC01271.jpg",
+   "https://commons.wikimedia.org/wiki/File:Metasequoia_glyptostroboides_Hu_%26_Cheng_JdP.jpg",
+   "https://plants.ces.ncsu.edu/plants/metasequoia-glyptostroboides/",
+   "https://www.conifers.org/cu/Metasequoia.php",
+   "https://www.treesandshrubsonline.org/articles/metasequoia/metasequoia-glyptostroboides/"
+  ],
+  "metasequoia_small": [
+   "https://www.conifers.org/cu/Metasequoia.php",
+   "https://www.treesandshrubsonline.org/articles/metasequoia/metasequoia-glyptostroboides/"
+  ],
+  "montezuma_cypress": [
+   "https://archive.org/download/biostor-163440/biostor-163440.pdf",
+   "https://npn.rngr.net/publications/semillas-de-especies-forestales/monografias/taxodium-huegelii-hort.ex-cupressaceae/at_download/file",
+   "https://plants.ces.ncsu.edu/plants/taxodium-mucronatum/",
+   "https://www.conifers.org/cu/Taxodium_mucronatum.php"
+  ],
+  "morus_medium": [
+   "https://commons.wikimedia.org/wiki/Category:Allée_des_Mûriers_de_Brindejonc_(Toulouse)",
+   "https://commons.wikimedia.org/wiki/Category:Morus_alba_avenues",
+   "https://en.wikipedia.org/wiki/Morus_alba",
+   "https://www.rhs.org.uk/plants/11506/morus-alba/details"
+  ],
+  "morus_small": [
+   "https://commons.wikimedia.org/wiki/Category:Morus_nigra",
+   "https://en.wikipedia.org/wiki/Morus_nigra",
+   "https://www.rhs.org.uk/plants/11510/morus-nigra/details"
+  ],
+  "multistem": [],
+  "myrcia_medium": [
+   "https://commons.wikimedia.org/wiki/Category:Myrcia_splendens",
+   "https://commons.wikimedia.org/wiki/File:Myrcia_splendens_-_Bizarro_et_al_2021_-_Figure_21.jpg",
+   "https://doi.org/10.1590/2175-7860202172063",
+   "https://en.wikipedia.org/wiki/Myrcia_splendens"
+  ],
+  "myrcia_small": [
+   "https://commons.wikimedia.org/wiki/Category:Myrcia_guianensis",
+   "https://commons.wikimedia.org/wiki/File:Myrcia_selloi-CA68MVFA-FAGRO-UDELAR.jpg",
+   "https://en.wikipedia.org/wiki/Myrcia"
+  ],
+  "nikau_palm": [
+   "https://doi.org/10.1111/j.1442-9993.1985.tb00907.x",
+   "https://www.doc.govt.nz/nature/native-plants/nikau-palm/",
+   "https://www.nzflora.info/factsheet/Taxon/Rhopalostylis-sapida.html",
+   "https://www.nzpcn.org.nz/flora/species/rhopalostylis-sapida/"
+  ],
+  "norfolk_pine": [
+   "https://en.wikipedia.org/wiki/Araucaria_columnaris",
+   "https://en.wikipedia.org/wiki/Araucaria_heterophylla"
+  ],
+  "nothofagus_medium": [
+   "https://commons.wikimedia.org/wiki/File:Nothofagus_dombeyi.jpg",
+   "https://commons.wikimedia.org/wiki/File:Nothofagus_dombeyi_-_Camino_Puc%C3%B3n_-_Volc%C3%A1n_Villarrica_by_Pato_Novoa.jpg",
+   "https://commons.wikimedia.org/wiki/File:Nothofagus_dombeyi_kz01.jpg",
+   "https://en.wikipedia.org/wiki/Nothofagus_dombeyi",
+   "https://landscapeplants.oregonstate.edu/plants/nothofagus-dombeyi",
+   "https://www.treesandshrubsonline.org/articles/nothofagus/nothofagus-dombeyi/"
+  ],
+  "nothofagus_small": [
+   "https://commons.wikimedia.org/wiki/File:Nothofagus_antarctica_-_Flickr_-_Pato_Novoa.jpg",
+   "https://commons.wikimedia.org/wiki/File:Nothofagus_antarctica_A.jpg",
+   "https://www.treesandshrubsonline.org/articles/nothofagus/nothofagus-antarctica/"
+  ],
+  "oak_medium": [],
+  "ocotillo": [],
+  "oenocarpus_palm": [],
+  "ohia": [
+   "https://pmc.ncbi.nlm.nih.gov/articles/PMC10229453/",
+   "https://research.fs.usda.gov/silvics/ohia-lehua",
+   "https://www.ctahr.hawaii.edu/gsp/doc/Forestry/Little_Skolmen_CFT/CFT_Metrosideros_polymorpha.pdf",
+   "https://www.nps.gov/havo/learn/nature/trees.htm"
+  ],
+  "oioi": [
+   "https://www.nzpcn.org.nz/flora/species/apodasmia-similis/"
+  ],
+  "olea_medium": [
+   "https://commons.wikimedia.org/wiki/Category:Olea_europaea_(cultivated)",
+   "https://commons.wikimedia.org/wiki/Category:Olea_europaea_trunks",
+   "https://en.wikipedia.org/wiki/Olive",
+   "https://www.rhs.org.uk/plants/12039/olea-europaea/details"
+  ],
+  "olea_small": [
+   "https://commons.wikimedia.org/wiki/Category:Olea_europaea_(potted)",
+   "https://en.wikipedia.org/wiki/Olive"
+  ],
+  "oleander": [],
+  "oleander_low": [],
+  "ombu": [
+   "https://apps.worldagroforestry.org/treedb2/speciesprofile.php?Spid=1294",
+   "https://www.museofigari.gub.uy/innovaportal/file/97001/1/catalogo_ombues_web.pdf",
+   "https://www.treeregister.nz/tree/view/1448",
+   "https://www.treeregister.nz/tree/view/1449"
+  ],
+  "ostrya_medium": [
+   "https://commons.wikimedia.org/wiki/Category:Ostrya_carpinifolia",
+   "https://commons.wikimedia.org/wiki/Category:Ostrya_carpinifolia_(cultivated)",
+   "https://commons.wikimedia.org/wiki/File:Ostrya_carpinifolia_in_Ljubljana_BG_(1).jpg",
+   "https://en.wikipedia.org/wiki/Ostrya_carpinifolia"
+  ],
+  "ostrya_small": [
+   "https://commons.wikimedia.org/wiki/Category:Ostrya_virginiana",
+   "https://commons.wikimedia.org/wiki/File:Ostrya_virginiana_(31016339365).jpg",
+   "https://en.wikipedia.org/wiki/Ostrya_virginiana"
+  ],
+  "palo_verde": [],
+  "pampas": [
+   "https://commons.wikimedia.org/wiki/File:Plumeiro_da_pampa_-_Alvedro_(Galicia).JPG"
+  ],
+  "pandanus": [
+   "https://plantuse.plantnet.org/en/Pandanus_tectorius_(PROSEA)",
+   "https://web.archive.org/web/20130512033959/http://www.agroforestry.net/tti/P.tectorius-pandanus.pdf",
+   "https://www.fao.org/4/ai387e/AI387E08.htm",
+   "https://www.nparks.gov.sg/florafaunaweb/flora/2/3/2303"
+  ],
+  "parrotia_medium": [
+   "https://commons.wikimedia.org/wiki/File:Parrotia_persica_1.jpg",
+   "https://hgic.clemson.edu/factsheet/persian-parrotia/",
+   "https://www.inaturalist.org/observations/378215311",
+   "https://www.inaturalist.org/observations/403761777",
+   "https://www.treesandshrubsonline.org/articles/parrotia/parrotia-persica/"
+  ],
+  "parrotia_small": [
+   "https://hgic.clemson.edu/factsheet/persian-parrotia/",
+   "https://seattle.gov/trees/past-plantings/vanessa-persian-parrotia",
+   "https://www.inaturalist.org/observations/410642393",
+   "https://www.rhs.org.uk/plants/54136/parrotia-persica-vanessa/details",
+   "https://www.treesandshrubsonline.org/articles/parrotia/parrotia-persica/"
+  ],
+  "paspalum": [
+   "https://floraseries.landcareresearch.co.nz/taxa/e5dd758b-853d-4d55-9515-a5ed82334460"
+  ],
+  "paubrasilia_echinata": [
+   "https://botany.one/2023/09/scientists-reveal-hidden-diversity-in-brazils-iconic-national-tree/",
+   "https://commons.wikimedia.org/wiki/Category:Paubrasilia_echinata",
+   "https://commons.wikimedia.org/wiki/File:Brazilwood_tree_in_Vit%C3%B3ria,_ES,_Brazil.jpg",
+   "https://commons.wikimedia.org/wiki/File:Caesalpinia_echinata_Tree_3.jpg",
+   "https://commons.wikimedia.org/wiki/File:Pau-brasil,_ou_ibirapitanga_(do_tupi_ybyrapytanga).jpg",
+   "https://commons.wikimedia.org/wiki/File:Paubrasildoceret.JPG",
+   "https://commons.wikimedia.org/wiki/File:Tronco_de_Pau-brasil,_Horto_em_Taubat%C3%A9.jpg",
+   "https://doi.org/10.3897/phytokeys.71.9203",
+   "https://en.wikipedia.org/wiki/Paubrasilia",
+   "https://www.alice.cnptia.embrapa.br/alice/bitstream/doc/1140103/1/Especies-Arboreas-Brasileiras-vol-1-Pau-Brasil.pdf",
+   "https://www.inaturalist.org/observations/32803611"
+  ],
+  "paulownia_medium": [
+   "https://commons.wikimedia.org/wiki/File:Paulownia_tomentosa_in_Auer-Welsbach-Park,_Vienna.jpg",
+   "https://floraseries.landcareresearch.co.nz/taxa/1850a728-f4ed-48d9-bf3c-ed2a0079863c",
+   "https://plants.ces.ncsu.edu/plants/paulownia-tomentosa/",
+   "https://www.treesandshrubsonline.org/articles/paulownia/paulownia-tomentosa/"
+  ],
+  "paulownia_small": [
+   "https://commons.wikimedia.org/wiki/File:20120816Paulownia_tomentosa11.jpg",
+   "https://commons.wikimedia.org/wiki/File:Ronchin_paulownia_rue_faches.jpg",
+   "https://floraseries.landcareresearch.co.nz/taxa/1850a728-f4ed-48d9-bf3c-ed2a0079863c",
+   "https://www.treesandshrubsonline.org/articles/paulownia/paulownia-tomentosa/"
+  ],
+  "persea_medium": [
+   "https://apps.worldagroforestry.org/treedb2/speciesprofile.php?Spid=1274",
+   "https://commons.wikimedia.org/wiki/File:Rural_landscape_and_avocado_tree_in_Uganda.jpg",
+   "https://commons.wikimedia.org/wiki/File:Starr_060928-0513_Persea_americana.jpg",
+   "https://commons.wikimedia.org/wiki/File:Starr_061231-3028_Persea_americana.jpg",
+   "https://dendro.cnre.vt.edu/DENDROLOGY/carddetail.cfm?ID=1136",
+   "https://growables.org/information/TropicalFruit/AvocadoAgroForest.htm",
+   "https://growables.org/information/TropicalFruit/AvocadoJuliaMorton.htm"
+  ],
+  "persea_small": [
+   "https://commons.wikimedia.org/wiki/File:Starr-140117-4000-Persea_americana-Little_Cado_habit-Hawea_Pl_Olinda-Maui_(24608463284).jpg",
+   "https://commons.wikimedia.org/wiki/File:Starr_061225-2974_Persea_americana.jpg",
+   "https://growables.org/information/TropicalFruit/AvocadoAgroForest.htm",
+   "https://growables.org/information/TropicalFruit/AvocadoJuliaMorton.htm"
+  ],
+  "photinia": [],
+  "photinia_low": [],
+  "picea_medium": [
+   "https://commons.wikimedia.org/wiki/Category:Picea_abies",
+   "https://commons.wikimedia.org/wiki/File:Picea_pungens_USDA1.jpg",
+   "https://en.wikipedia.org/wiki/Picea_abies",
+   "https://en.wikipedia.org/wiki/Picea_pungens"
+  ],
+  "picea_pungens": [
+   "https://commons.wikimedia.org/wiki/Category:Picea_pungens",
+   "https://commons.wikimedia.org/wiki/File:Picea_pungens_USDA1.jpg",
+   "https://en.wikipedia.org/wiki/Picea_pungens",
+   "https://plants.usda.gov/plantguide/pdf/cs_pipu.pdf"
+  ],
+  "picea_small": [
+   "https://commons.wikimedia.org/wiki/Category:Picea_omorika",
+   "https://en.wikipedia.org/wiki/Picea_omorika",
+   "https://en.wikipedia.org/wiki/Picea_pungens"
+  ],
+  "pine_mature": [],
+  "pine_medium": [],
+  "pingao": [
+   "https://coastalrestorationtrust.org.nz/site/assets/files/1633/7.3_pingao_-_ecology.pdf",
+   "https://www.nzpcn.org.nz/flora/species/ficinia-spiralis/"
+  ],
+  "pingao_flowering": [
+   "https://coastalrestorationtrust.org.nz/site/assets/files/1633/7.3_pingao_-_ecology.pdf",
+   "https://www.nzpcn.org.nz/flora/species/ficinia-spiralis/"
+  ],
+  "pinus_nigra": [
+   "https://commons.wikimedia.org/wiki/Category:Pinus_nigra",
+   "https://commons.wikimedia.org/wiki/Category:Pinus_nigra_subsp._nigra",
+   "https://en.wikipedia.org/wiki/Pinus_nigra",
+   "https://www.missouribotanicalgarden.org/PlantFinder/PlantFinderDetails.aspx?taxonid=287233"
+  ],
+  "pinus_nigra_small": [
+   "https://commons.wikimedia.org/wiki/Category:Pinus_nigra",
+   "https://en.wikipedia.org/wiki/Pinus_nigra"
+  ],
+  "pinus_pinea": [
+   "https://commons.wikimedia.org/wiki/Category:Pinus_pinea",
+   "https://commons.wikimedia.org/wiki/Category:Pinus_pinea_(bark)",
+   "https://en.wikipedia.org/wiki/Pinus_pinea"
+  ],
+  "pinus_pinea_small": [
+   "https://commons.wikimedia.org/wiki/Category:Pinus_pinea",
+   "https://en.wikipedia.org/wiki/Pinus_pinea"
+  ],
+  "pinus_sylvestris": [
+   "https://commons.wikimedia.org/wiki/Category:Pinus_sylvestris",
+   "https://commons.wikimedia.org/wiki/Category:Pinus_sylvestris_(bark)",
+   "https://en.wikipedia.org/wiki/Pinus_sylvestris"
+  ],
+  "pinus_sylvestris_small": [
+   "https://commons.wikimedia.org/wiki/Category:Pinus_sylvestris",
+   "https://en.wikipedia.org/wiki/Pinus_sylvestris"
+  ],
+  "pinus_thunbergii": [
+   "https://en.wikipedia.org/wiki/Pinus_thunbergii",
+   "https://plants.ces.ncsu.edu/plants/pinus-thunbergii/",
+   "https://www.conifers.org/pi/Pinus_thunbergii.php",
+   "https://www.inaturalist.org/observations/239474570",
+   "https://www.inaturalist.org/observations/35872821",
+   "https://www.iplant.cn/foc/pdf/Pinus.pdf",
+   "https://www.jstage.jst.go.jp/article/kaiganrin/15/1/15_15/_article/-char/en",
+   "https://www.pref.miyagi.jp/soshiki/bunkazai/31tukiminomatu.html",
+   "https://www.treesandshrubsonline.org/articles/pinus/pinus-thunbergii/"
+  ],
+  "pinus_thunbergii_small": [
+   "https://en.wikipedia.org/wiki/Pinus_thunbergii",
+   "https://plants.ces.ncsu.edu/plants/pinus-thunbergii/",
+   "https://www.inaturalist.org/observations/239474570",
+   "https://www.pref.miyagi.jp/soshiki/bunkazai/31tukiminomatu.html"
+  ],
+  "pinus_thunbergii_small_upright": [
+   "https://en.wikipedia.org/wiki/Pinus_thunbergii",
+   "https://plants.ces.ncsu.edu/plants/pinus-thunbergii/",
+   "https://www.conifers.org/pi/Pinus_thunbergii.php",
+   "https://www.inaturalist.org/observations/239474570",
+   "https://www.jstage.jst.go.jp/article/kaiganrin/15/1/15_15/_article/-char/en",
+   "https://www.pref.miyagi.jp/soshiki/bunkazai/31tukiminomatu.html"
+  ],
+  "pinus_thunbergii_upright": [
+   "https://en.wikipedia.org/wiki/Pinus_thunbergii",
+   "https://plants.ces.ncsu.edu/plants/pinus-thunbergii/",
+   "https://www.conifers.org/pi/Pinus_thunbergii.php",
+   "https://www.inaturalist.org/observations/239474570",
+   "https://www.inaturalist.org/observations/35872821",
+   "https://www.iplant.cn/foc/pdf/Pinus.pdf",
+   "https://www.jstage.jst.go.jp/article/kaiganrin/15/1/15_15/_article/-char/en",
+   "https://www.pref.miyagi.jp/soshiki/bunkazai/31tukiminomatu.html",
+   "https://www.treesandshrubsonline.org/articles/pinus/pinus-thunbergii/"
+  ],
+  "pittosporum_ball": [],
+  "pittosporum_kohuhu": [],
+  "pittosporum_kohuhu_low": [],
+  "pittosporum_medium": [
+   "https://commons.wikimedia.org/wiki/Category:Pittosporum_eugenioides",
+   "https://commons.wikimedia.org/wiki/Category:Pittosporum_undulatum",
+   "https://commons.wikimedia.org/wiki/File:Christchurch_Botanic_Gardens,_New_Zealand_section,_lemonwood_2016-02-04.jpg",
+   "https://en.wikipedia.org/wiki/Pittosporum_eugenioides",
+   "https://en.wikipedia.org/wiki/Pittosporum_tenuifolium",
+   "https://en.wikipedia.org/wiki/Pittosporum_undulatum",
+   "https://www.nzpcn.org.nz/flora/species/pittosporum-eugenioides/"
+  ],
+  "pittosporum_small": [
+   "https://commons.wikimedia.org/wiki/Category:Pittosporum_tenuifolium",
+   "https://commons.wikimedia.org/wiki/File:Pittosporum_tenuifolium_456444824.jpg",
+   "https://en.wikipedia.org/wiki/Pittosporum_crassifolium",
+   "https://en.wikipedia.org/wiki/Pittosporum_tenuifolium",
+   "https://www.nzpcn.org.nz/flora/species/pittosporum-tenuifolium/"
+  ],
+  "pittosporum_tobira": [],
+  "pittosporum_tobira_low": [],
+  "plagianthus_medium": [
+   "https://commons.wikimedia.org/wiki/Category:Plagianthus_regius",
+   "https://en.wikipedia.org/wiki/Plagianthus_regius",
+   "https://www.nzpcn.org.nz/flora/species/plagianthus-regius-subsp-regius/"
+  ],
+  "plagianthus_small": [
+   "https://commons.wikimedia.org/wiki/Category:Plagianthus_regius",
+   "https://en.wikipedia.org/wiki/Plagianthus_regius",
+   "https://www.nzpcn.org.nz/flora/species/plagianthus-divaricatus/",
+   "https://www.nzpcn.org.nz/flora/species/plagianthus-regius-subsp-regius/"
+  ],
+  "platanus_medium": [
+   "https://commons.wikimedia.org/wiki/File:Platan_javorolist%C3%BD,_Hyde_Park,_Westminster,_Lond%C3%BDn.jpg",
+   "https://commons.wikimedia.org/wiki/File:Platane_am_Bahnhof_Langen.jpg",
+   "https://commons.wikimedia.org/wiki/File:Platanus_hispanica.jpg",
+   "https://commons.wikimedia.org/wiki/File:Platanus_hispanica_Meise_Nationale_Plantentuin.jpg",
+   "https://en.wikipedia.org/wiki/Platanus_%C3%97_acerifolia"
+  ],
+  "platanus_small": [
+   "https://commons.wikimedia.org/wiki/File:A_young_Platanus_tree.png",
+   "https://commons.wikimedia.org/wiki/File:Platanus_hispanica.jpg",
+   "https://en.wikipedia.org/wiki/Platanus_%C3%97_acerifolia"
+  ],
+  "platycladus_medium": [
+   "https://data.rbge.org.uk/herb/E00069525",
+   "https://plants.ces.ncsu.edu/plants/platycladus-orientalis/",
+   "https://www.conifers.org/cu/Platycladus.php"
+  ],
+  "platycladus_small": [
+   "https://data.rbge.org.uk/herb/E00069525",
+   "https://plants.ces.ncsu.edu/plants/platycladus-orientalis/",
+   "https://www.conifers.org/cu/Platycladus.php"
+  ],
+  "podocarpus_medium": [
+   "https://commons.wikimedia.org/wiki/Category:Podocarpus_totara_(cultivated)",
+   "https://commons.wikimedia.org/wiki/File:Memorial_t%C5%8Dtara_tree_-_Albany_Memorial_Library.jpg",
+   "https://commons.wikimedia.org/wiki/File:Podocarpus_totara_street_tree_20250716_123114_01.jpg",
+   "https://en.wikipedia.org/wiki/Podocarpus_totara",
+   "https://www.nzpcn.org.nz/flora/species/podocarpus-totara-var-totara/"
+  ],
+  "podocarpus_small": [
+   "https://commons.wikimedia.org/wiki/Category:Podocarpus_totara_(cultivated)",
+   "https://en.wikipedia.org/wiki/Podocarpus_laetus",
+   "https://en.wikipedia.org/wiki/Podocarpus_macrophyllus"
+  ],
+  "pohutukawa_dome": [],
+  "populus_nigra": [
+   "https://commons.wikimedia.org/wiki/Category:Populus_nigra_%27Italica%27",
+   "https://commons.wikimedia.org/wiki/File:Lombardy_Poplar_Windbreak_in_Winter_-_panoramio.jpg",
+   "https://commons.wikimedia.org/wiki/File:Populus_nigra_Italica.jpg",
+   "https://commons.wikimedia.org/wiki/File:Saeulenpappel.JPG",
+   "https://en.wikipedia.org/wiki/Populus_nigra"
+  ],
+  "populus_nigra_broad": [
+   "https://commons.wikimedia.org/wiki/Category:Populus_%C3%97_canadensis",
+   "https://commons.wikimedia.org/wiki/Category:Populus_nigra",
+   "https://en.wikipedia.org/wiki/Populus_%C3%97_canadensis",
+   "https://en.wikipedia.org/wiki/Populus_nigra"
+  ],
+  "prickly_pear": [],
+  "prunus_cerasifera": [
+   "https://commons.wikimedia.org/wiki/Category:Prunus_cerasifera",
+   "https://en.wikipedia.org/wiki/Prunus_%C3%97_blireana",
+   "https://en.wikipedia.org/wiki/Prunus_cerasifera"
+  ],
+  "prunus_medium": [
+   "https://commons.wikimedia.org/wiki/File:Kirsche_Wenigh%C3%B6sbach,_2.jpg",
+   "https://commons.wikimedia.org/wiki/File:Wildkirsche_bei_Mottingeramt_01_2014-10_NDM_KR-100.jpg",
+   "https://en.wikipedia.org/wiki/Prunus_avium"
+  ],
+  "prunus_serrulata": [
+   "https://commons.wikimedia.org/wiki/File:2026-08-08_09_01_07_Kanzan_Cherry_along_Terrace_Boulevard_in_the_Parkway_Village_section_of_Ewing_Township,_Mercer_County,_New_Jersey.jpg",
+   "https://commons.wikimedia.org/wiki/File:Kanzan_Cherry_Tree.jpg",
+   "https://commons.wikimedia.org/wiki/File:Prunus_%27Kanzan%27,_Christchurch_Botanic_Gardens,_Canterbury,_New_Zealand_15.jpg",
+   "https://en.wikipedia.org/wiki/Prunus_%C3%97_yedoensis",
+   "https://en.wikipedia.org/wiki/Prunus_serrulata"
+  ],
+  "prunus_small": [
+   "https://commons.wikimedia.org/wiki/File:2026-08-08_09_01_07_Kanzan_Cherry_along_Terrace_Boulevard_in_the_Parkway_Village_section_of_Ewing_Township,_Mercer_County,_New_Jersey.jpg",
+   "https://commons.wikimedia.org/wiki/File:Kanzan_Cherry_Tree.jpg",
+   "https://commons.wikimedia.org/wiki/File:Prunus_%27Kanzan%27,_Christchurch_Botanic_Gardens,_Canterbury,_New_Zealand_15.jpg",
+   "https://en.wikipedia.org/wiki/Prunus_serrulata"
+  ],
+  "pseudopanax_medium": [
+   "https://commons.wikimedia.org/wiki/File:Five_finger_tree,_Brookfield_Stream_Reserve.jpg",
+   "https://commons.wikimedia.org/wiki/File:PseudopanaxCrassifolius8.jpg",
+   "https://commons.wikimedia.org/wiki/File:Pseudopanaxcrassifoliusadulttree1.jpg",
+   "https://en.wikipedia.org/wiki/Pseudopanax_arboreus",
+   "https://en.wikipedia.org/wiki/Pseudopanax_crassifolius",
+   "https://www.nzpcn.org.nz/flora/species/pseudopanax-crassifolius/"
+  ],
+  "pseudopanax_small": [
+   "https://commons.wikimedia.org/wiki/File:Lancewood_(Pseudopanax_crassifolius).jpg",
+   "https://commons.wikimedia.org/wiki/File:Pseudopanaxcrassifoliusjuvenileadulttransition.jpg",
+   "https://en.wikipedia.org/wiki/Pseudopanax_crassifolius",
+   "https://www.nzpcn.org.nz/flora/species/pseudopanax-crassifolius/"
+  ],
+  "pseudotsuga_medium": [
+   "https://commons.wikimedia.org/wiki/File:A_Douglas_fir_(pseudotsuga_menziesii)_in_Churchill_Gardens,_Salisbury,_UK_adjacent_to_Churchill_Way_west.jpg",
+   "https://commons.wikimedia.org/wiki/File:Pseudotsuga_menziesii_subsp._menziesii_bark.jpg",
+   "https://en.wikipedia.org/wiki/Pseudotsuga_menziesii"
+  ],
+  "pseudotsuga_small": [
+   "https://commons.wikimedia.org/wiki/File:Pseudotsuga_menziesii_Jungpflanzen_Th_Dreger.jpg",
+   "https://en.wikipedia.org/wiki/Pseudotsuga_menziesii"
+  ],
+  "pterocarpus_indicus": [
+   "https://agroforestry.org/images/pdfs/Pterocarpus-narra.pdf",
+   "https://apps.worldagroforestry.org/treedb2/AFTPDFS/Pterocarpus_indicus.PDF",
+   "https://commons.wikimedia.org/wiki/Category:Pterocarpus_indicus",
+   "https://commons.wikimedia.org/wiki/File:Starr-090714-2694-Pterocarpus_indicus-habit-Napili-Maui_(24674079370).jpg",
+   "https://commons.wikimedia.org/wiki/File:Starr-090806-4050-Pterocarpus_indicus-canopy-Kahului-Maui_(24945509116).jpg",
+   "https://commons.wikimedia.org/wiki/File:Starr-090818-4467-Pterocarpus_indicus-habit-Kihei-Maui_(24972519165).jpg",
+   "https://heritagetrees.nparks.gov.sg/ht-2003-98",
+   "https://plantuse.plantnet.org/en/Pterocarpus_(PROSEA)",
+   "https://plantuse.plantnet.org/en/Pterocarpus_indicus_(PROSEA)",
+   "https://www.inaturalist.org/observations/100247537",
+   "https://www.nparks.gov.sg/florafaunaweb/flora/3/0/3093"
+  ],
+  "pterocarya_medium": [
+   "https://en.wikipedia.org/wiki/Pterocarya_fraxinifolia",
+   "https://www.ebben.nl/en/treeebb/ptfraxin-pterocarya-fraxinifolia/",
+   "https://www.inaturalist.org/observations/111208304",
+   "https://www.inaturalist.org/observations/93623635",
+   "https://www.treesandshrubsonline.org/articles/pterocarya/pterocarya-fraxinifolia/"
+  ],
+  "pterocarya_small": [
+   "https://plants.ces.ncsu.edu/plants/pterocarya-stenoptera/",
+   "https://www.inaturalist.org/observations/126494401",
+   "https://www.treesandshrubsonline.org/articles/pterocarya/pterocarya-fraxinifolia/"
+  ],
+  "purei": [
+   "https://www.nzpcn.org.nz/flora/species/carex-secta/"
+  ],
+  "pyrus_medium": [
+   "https://commons.wikimedia.org/wiki/Category:Pyrus_calleryana",
+   "https://commons.wikimedia.org/wiki/File:20140212Pyrus_communis03.jpg",
+   "https://commons.wikimedia.org/wiki/File:Aristocrat_Callery_Pear_(31820749983).jpg",
+   "https://commons.wikimedia.org/wiki/File:Bradford_pear_tree,_Reidsville.jpg",
+   "https://en.wikipedia.org/wiki/Pyrus_calleryana"
+  ],
+  "pyrus_small": [
+   "https://commons.wikimedia.org/wiki/File:COI00062694_-_Pyrus_bourgaeana_-_Bourgeau,_Eugne_-_2437.jpg",
+   "https://commons.wikimedia.org/wiki/File:Chinesische_Wild-Birne,_Zs%C3%A1mboki,_2026_Pilisv%C3%B6r%C3%B6sv%C3%A1r.jpg",
+   "https://en.wikipedia.org/wiki/Pyrus_calleryana",
+   "https://en.wikipedia.org/wiki/Pyrus_salicifolia"
+  ],
+  "quercus_ilex": [
+   "https://commons.wikimedia.org/wiki/Category:Quercus_ilex",
+   "https://en.wikipedia.org/wiki/Quercus_ilex",
+   "https://www.treesandshrubsonline.org/articles/quercus/quercus-ilex/"
+  ],
+  "quercus_ilex_small": [
+   "https://commons.wikimedia.org/wiki/Category:Quercus_ilex",
+   "https://en.wikipedia.org/wiki/Quercus_ilex"
+  ],
+  "quercus_medium": [
+   "https://commons.wikimedia.org/wiki/Category:Quercus_robur_(named_individual_trees)",
+   "https://commons.wikimedia.org/wiki/Category:Quercus_robur_(trunks)",
+   "https://commons.wikimedia.org/wiki/Category:Solitary_Quercus_robur",
+   "https://en.wikipedia.org/wiki/Quercus_robur"
+  ],
+  "quercus_palustris": [
+   "https://commons.wikimedia.org/wiki/Category:Quercus_palustris",
+   "https://commons.wikimedia.org/wiki/Category:Quercus_palustris_in_winter",
+   "https://commons.wikimedia.org/wiki/File:NAS-027_Quercus_palustris_clean.png",
+   "https://en.wikipedia.org/wiki/Quercus_palustris"
+  ],
+  "quercus_small": [
+   "https://commons.wikimedia.org/wiki/Category:Young_Quercus_robur",
+   "https://en.wikipedia.org/wiki/Quercus_robur"
+  ],
+  "quercus_suber": [
+   "https://commons.wikimedia.org/wiki/File:A_Cork_Tree_-_Apr_2011.jpg",
+   "https://commons.wikimedia.org/wiki/File:Cork_-_bark_in_Portugal.jpg",
+   "https://commons.wikimedia.org/wiki/File:Cork_trees_above_Monchique_(5226968475).jpg",
+   "https://commons.wikimedia.org/wiki/File:Newly_stripped_Cork_Oaks_-_Flickr_-_gailhampshire.jpg",
+   "https://commons.wikimedia.org/wiki/File:Quercus_suber_LeavesandAcorn2_DehesaBoyaldePuertollano.jpg",
+   "https://www.euforgen.org/species/quercus-suber",
+   "https://www.inaturalist.org/observations/279529006",
+   "https://www.treesandshrubsonline.org/articles/quercus/quercus-ilex/",
+   "https://www.treesandshrubsonline.org/articles/quercus/quercus-suber/"
+  ],
+  "quercus_virginiana": [
+   "https://commons.wikimedia.org/wiki/Category:Quercus_virginiana",
+   "https://commons.wikimedia.org/wiki/File:Starr-031108-3170-Quercus_virginiana-habit-Long_Key-Florida_(24046967744).jpg",
+   "https://en.wikipedia.org/wiki/Quercus_agrifolia",
+   "https://en.wikipedia.org/wiki/Quercus_virginiana"
+  ],
+  "quillaja_medium": [
+   "https://chileanendemics.rbge.org.uk/taxa/quillaja-saponaria-molina",
+   "https://commons.wikimedia.org/wiki/File:Quillaja_saponaria_-_McConnell_Arboretum_%26_Botanical_Gardens_-_DSC02955.JPG",
+   "https://en.wikipedia.org/wiki/Quillaja_saponaria",
+   "https://vitacura.cl/descargas/especies%20arboreas/Quillay.pdf",
+   "https://www.inaturalist.org/observations/93672773"
+  ],
+  "quillaja_small": [
+   "https://chileanendemics.rbge.org.uk/taxa/quillaja-saponaria-molina",
+   "https://commons.wikimedia.org/wiki/File:Quillaja_saponaria_-_McConnell_Arboretum_%26_Botanical_Gardens_-_DSC02955.JPG",
+   "https://en.wikipedia.org/wiki/Quillaja_saponaria",
+   "https://vitacura.cl/descargas/especies%20arboreas/Quillay.pdf",
+   "https://www.inaturalist.org/observations/93672773"
+  ],
+  "quiver_tree": [
+   "doi:10.1186/1472-6785-14-7",
+   "https://llifle.com/Encyclopedia/TREES/Family/Aloaceae/616/Aloe_dichotoma",
+   "https://web.archive.org/web/20241207011856/https://pza.sanbi.org/aloidendron-dichotomum"
+  ],
+  "raintree": [],
+  "raupo": [
+   "https://www.nzpcn.org.nz/flora/species/typha-orientalis/"
+  ],
+  "raupo_flowering": [
+   "https://www.nzpcn.org.nz/flora/species/typha-orientalis/"
+  ],
+  "robinia_medium": [
+   "https://commons.wikimedia.org/wiki/Category:Robinia_pseudoacacia_(bark)",
+   "https://commons.wikimedia.org/wiki/File:20140211Robinia_pseudoacacia3.jpg",
+   "https://commons.wikimedia.org/wiki/File:20160117Robinia_pseudoacacia1.jpg",
+   "https://commons.wikimedia.org/wiki/File:NAS-076_Robinia_pseudoacacia.png",
+   "https://en.wikipedia.org/wiki/Robinia_pseudoacacia"
+  ],
+  "robinia_small": [
+   "https://commons.wikimedia.org/wiki/Category:Robinia_pseudoacacia",
+   "https://en.wikipedia.org/wiki/Robinia_hispida",
+   "https://en.wikipedia.org/wiki/Robinia_pseudoacacia"
+  ],
+  "rose_bush": [],
+  "rose_bush_low": [],
+  "rose_rugosa": [],
+  "rose_rugosa_low": [],
+  "saguaro": [],
+  "salix_babylonica": [
+   "https://commons.wikimedia.org/wiki/Category:Salix_%C3%97_sepulcralis",
+   "https://commons.wikimedia.org/wiki/Category:Salix_babylonica",
+   "https://en.wikipedia.org/wiki/Salix_%C3%97_sepulcralis",
+   "https://en.wikipedia.org/wiki/Salix_babylonica",
+   "https://selectree.calpoly.edu/tree-detail/salix-babylonica"
+  ],
+  "salix_medium": [
+   "https://commons.wikimedia.org/wiki/Category:Salix_alba",
+   "https://commons.wikimedia.org/wiki/File:Group_of_Salix_alba_-_geograph.org.uk_-_841570.jpg",
+   "https://commons.wikimedia.org/wiki/File:Salix_alba_(white_willow),_willow_tree_with_a_thick_trunk_and_narrow_leaves_beside_water_(SaatPilot).jpg",
+   "https://en.wikipedia.org/wiki/Salix_alba",
+   "https://en.wikipedia.org/wiki/Salix_fragilis"
+  ],
+  "salix_small": [
+   "https://commons.wikimedia.org/wiki/Category:Salix_caprea",
+   "https://en.wikipedia.org/wiki/Salix_caprea"
+  ],
+  "sambucus_medium": [
+   "https://commons.wikimedia.org/wiki/Category:Sambucus_nigra",
+   "https://en.wikipedia.org/wiki/Sambucus_cerulea",
+   "https://en.wikipedia.org/wiki/Sambucus_nigra"
+  ],
+  "sambucus_small": [
+   "https://commons.wikimedia.org/wiki/Category:Sambucus_nigra",
+   "https://en.wikipedia.org/wiki/Sambucus_nigra",
+   "https://en.wikipedia.org/wiki/Sambucus_racemosa"
+  ],
+  "schinus_medium": [
+   "https://commons.wikimedia.org/wiki/Category:Schinus_molle",
+   "https://commons.wikimedia.org/wiki/Category:Schinus_terebinthifolia",
+   "https://en.wikipedia.org/wiki/Schinus_molle",
+   "https://en.wikipedia.org/wiki/Schinus_terebinthifolia",
+   "https://selectree.calpoly.edu/tree-detail/schinus-molle",
+   "https://selectree.calpoly.edu/tree-detail/schinus-terebinthifolius"
+  ],
+  "schinus_small": [
+   "https://commons.wikimedia.org/wiki/Category:Schinus_molle",
+   "https://commons.wikimedia.org/wiki/Category:Schinus_terebinthifolia",
+   "https://en.wikipedia.org/wiki/Schinus_molle",
+   "https://en.wikipedia.org/wiki/Schinus_terebinthifolia",
+   "https://selectree.calpoly.edu/tree-detail/schinus-molle",
+   "https://selectree.calpoly.edu/tree-detail/schinus-terebinthifolius"
+  ],
+  "sclerocarya_birrea": [
+   "https://assets.publishing.service.gov.uk/media/57a08d44e5274a27b200173f/R7227sclerocarya_monograph.pdf",
+   "https://commons.wikimedia.org/wiki/Category:Sclerocarya_birrea",
+   "https://commons.wikimedia.org/wiki/File:Kruger_Park_Scenery_-_HDR_(7645852578).jpg",
+   "https://commons.wikimedia.org/wiki/File:Marula02.jpg",
+   "https://commons.wikimedia.org/wiki/File:Marula_tree.jpg",
+   "https://uses.plantnet-project.org/en/Sclerocarya_birrea_(PROTA)",
+   "https://web.archive.org/web/20250225121722/https://pza.sanbi.org/sclerocarya-birrea",
+   "https://www.inaturalist.org/observations/157716613",
+   "https://www.inaturalist.org/observations/324233017",
+   "https://www.zimbabweflora.co.zw/speciesdata/species.php?species_id=136510"
+  ],
+  "sequoia_medium": [
+   "https://commons.wikimedia.org/wiki/Category:Sequoia_sempervirens",
+   "https://en.wikipedia.org/wiki/Sequoia_sempervirens"
+  ],
+  "sequoia_small": [
+   "https://commons.wikimedia.org/wiki/Category:Sequoia_sempervirens",
+   "https://en.wikipedia.org/wiki/Sequoia_sempervirens"
+  ],
+  "sequoiadendron_giganteum": [
+   "https://commons.wikimedia.org/wiki/Category:Sequoiadendron_giganteum",
+   "https://commons.wikimedia.org/wiki/File:Mature_sequoia_crown.jpg",
+   "https://npshistory.com/publications/seki/stagner/sec3.htm",
+   "https://ucanr.edu/site/forest-research-and-outreach/giant-sequoia-sequoiadendron-giganteum",
+   "https://www.conifers.org/cu/Sequoiadendron.php",
+   "https://www.nps.gov/seki/learn/nature/sherman.htm",
+   "https://www.npshistory.com/series/science/giant-sequoia.pdf"
+  ],
+  "sequoiadendron_giganteum_small": [
+   "https://commons.wikimedia.org/wiki/Category:Sequoiadendron_giganteum",
+   "https://commons.wikimedia.org/wiki/File:Mature_sequoia_crown.jpg",
+   "https://npshistory.com/publications/seki/stagner/sec3.htm",
+   "https://ucanr.edu/site/forest-research-and-outreach/giant-sequoia-sequoiadendron-giganteum",
+   "https://www.conifers.org/cu/Sequoiadendron.php",
+   "https://www.nps.gov/seki/learn/nature/sherman.htm",
+   "https://www.npshistory.com/series/science/giant-sequoia.pdf"
+  ],
+  "seraya_hill": [
+   "https://myflora.frim.gov.my/PDF/TFSS/Dipterocarpaceae.pdf",
+   "https://plantuse.plantnet.org/en/Shorea_(red_meranti_(PROSEA))",
+   "https://rimbundahan.org/?p=3300"
+  ],
+  "shorea_robusta": [
+   "https://apps.worldagroforestry.org/treedb2/AFTPDFS/Shorea_robusta.PDF",
+   "https://archive.org/details/in.ernet.dli.2015.220881",
+   "https://commons.wikimedia.org/wiki/File:Acharya_Jagadish_Chandra_Bose_Indian_Botanic_Garden_-_Howrah_2011-01-08_9797.JPG",
+   "https://commons.wikimedia.org/wiki/File:Shorea_robusta_Roxburgh_1819.jpg",
+   "https://essay.utwente.nl/fileshare/file/84985/shah.pdf",
+   "https://nepjol.info/index.php/BANKO/article/view/20544",
+   "https://scialert.net/fulltext/?doi=ijb.2012.66.72",
+   "https://tropical.theferns.info/viewtropical.php?id=Shorea+robusta",
+   "https://www.gbif.org/species/3189684",
+   "https://www.inaturalist.org/observations/113736666",
+   "https://www.inaturalist.org/observations/262351761",
+   "https://www.inaturalist.org/observations/318201007",
+   "https://www.nparks.gov.sg/florafaunaweb/flora/6/7/6720"
+  ],
+  "silk_floss": [
+   "https://doi.org/10.3989/ajbm.2002.v60.i2.92",
+   "https://www.alice.cnptia.embrapa.br/alice/bitstream/doc/1140100/1/Especies-Arboreas-Brasileiras-vol-1-Paineira.pdf"
+  ],
+  "snag": [],
+  "socratea_palm": [
+   "https://www.scielo.sa.cr/scielo.php?script=sci_arttext&pid=S0034-77442007000300003"
+  ],
+  "sophora_medium": [
+   "https://commons.wikimedia.org/wiki/File:Sophora_microphylla_in_Auckland_Botanic_Gardens.jpg",
+   "https://en.wikipedia.org/wiki/Sophora_microphylla",
+   "https://en.wikipedia.org/wiki/Sophora_tetraptera",
+   "https://www.nzpcn.org.nz/flora/species/sophora-microphylla/"
+  ],
+  "sophora_small": [
+   "https://commons.wikimedia.org/wiki/File:Sophora_microphylla_02.jpg",
+   "https://en.wikipedia.org/wiki/Sophora_microphylla",
+   "https://www.nzpcn.org.nz/flora/species/sophora-tetraptera/"
+  ],
+  "sorbus_medium": [
+   "https://commons.wikimedia.org/wiki/Category:Sorbus_aria",
+   "https://commons.wikimedia.org/wiki/Category:Sorbus_intermedia",
+   "https://commons.wikimedia.org/wiki/File:Lenticels_on_Rowan_bark,_Chapeltoun,_North_Ayrshire.jpg",
+   "https://en.wikipedia.org/wiki/Sorbus_aria",
+   "https://en.wikipedia.org/wiki/Sorbus_intermedia"
+  ],
+  "sorbus_small": [
+   "https://commons.wikimedia.org/wiki/Category:Sorbus_aucuparia",
+   "https://commons.wikimedia.org/wiki/File:Lenticels_on_Rowan_bark,_Chapeltoun,_North_Ayrshire.jpg",
+   "https://commons.wikimedia.org/wiki/File:Sorbus_aucuparia_in_Araches-la-Frasse_(1).jpg",
+   "https://commons.wikimedia.org/wiki/File:Sorbus_aucuparia_leaf_fall_colour.jpg",
+   "https://en.wikipedia.org/wiki/Sorbus_aucuparia"
+  ],
+  "spinifex": [
+   "https://floraseries.landcareresearch.co.nz/taxa/451885ae-17fe-4daa-8fc3-5c6fe9045abf",
+   "https://www.coastalrestorationtrust.org.nz/site/assets/files/1064/7.1_spinifex_ecology_2011.pdf"
+  ],
+  "spinifex_flowering": [
+   "https://floraseries.landcareresearch.co.nz/taxa/451885ae-17fe-4daa-8fc3-5c6fe9045abf",
+   "https://www.coastalrestorationtrust.org.nz/site/assets/files/1064/7.1_spinifex_ecology_2011.pdf"
+  ],
+  "stump": [],
+  "styphnolobium_medium": [
+   "https://commons.wikimedia.org/wiki/File:Friedensstra%C3%9Fe_14_(Schulhof),_Schwerin_-_Schnurbaum_(2026-05-03).jpg",
+   "https://commons.wikimedia.org/wiki/File:Japanese_Pagoda_(Styphnolobium_japonicum)_(29093116085).jpg",
+   "https://commons.wikimedia.org/wiki/File:Sophora_japonica_JPG2Aa.jpg",
+   "https://en.wikipedia.org/wiki/Styphnolobium_japonicum",
+   "https://plants.ces.ncsu.edu/plants/styphnolobium-japonicum/",
+   "https://sweetgum.nybg.org/science/vh/monographs-details/?irn=24280",
+   "https://www.treesandshrubsonline.org/articles/styphnolobium/styphnolobium-japonicum/"
+  ],
+  "styphnolobium_small": [
+   "https://commons.wikimedia.org/wiki/File:Styphnolobium_japonicum,_Arnold_Arboretum_-_IMG_6050.JPG",
+   "https://plants.ces.ncsu.edu/plants/styphnolobium-japonicum/",
+   "https://www.treesandshrubsonline.org/articles/styphnolobium/styphnolobium-japonicum/"
+  ],
+  "swietenia_macrophylla": [
+   "https://apps.worldagroforestry.org/treedb/AFTPDFS/Swietenia_macrophylla.PDF",
+   "https://commons.wikimedia.org/wiki/Category:Swietenia_macrophylla",
+   "https://commons.wikimedia.org/wiki/File:Starr-180406-0651-Swietenia_macrophylla-fruiting_habit-Airpot_Hilo-Hawaii_(26497888637).jpg",
+   "https://commons.wikimedia.org/wiki/File:Swietenia_macrophylla_(30680883066).jpg",
+   "https://npn.rngr.net/publications/ttsm/species/PDF.2004-03-16.3348/at_download/file",
+   "https://pmc.ncbi.nlm.nih.gov/articles/PMC3049789/",
+   "https://sweetgum.nybg.org/science/vh/monographs-details/?irn=10538",
+   "https://www.inaturalist.org/observations/342722482"
+  ],
+  "syringa_medium": [
+   "https://commons.wikimedia.org/wiki/Category:Syringa_reticulata",
+   "https://commons.wikimedia.org/wiki/File:Japanese_Tree_Lilac_(34971099482).jpg",
+   "https://commons.wikimedia.org/wiki/File:Syringa_reticulata_-_Quarryhill_Botanical_Garden_-_DSC03297.JPG",
+   "https://en.wikipedia.org/wiki/Syringa_reticulata"
+  ],
+  "syringa_small": [
+   "https://commons.wikimedia.org/wiki/Category:Syringa_vulgaris",
+   "https://en.wikipedia.org/wiki/Syringa_vulgaris"
+  ],
+  "syzygium_medium": [
+   "https://commons.wikimedia.org/wiki/Category:Syzygium_smithii",
+   "https://commons.wikimedia.org/wiki/File:Syzygium_smithii_(13368821554).jpg",
+   "https://en.wikipedia.org/wiki/Syzygium_cumini",
+   "https://en.wikipedia.org/wiki/Syzygium_smithii",
+   "https://www.anbg.gov.au/gnp/interns-2002/syzygium-smithii.html"
+  ],
+  "syzygium_small": [
+   "https://commons.wikimedia.org/wiki/Category:Syzygium_australe",
+   "https://commons.wikimedia.org/wiki/Category:Syzygium_paniculatum",
+   "https://en.wikipedia.org/wiki/Syzygium_australe",
+   "https://en.wikipedia.org/wiki/Syzygium_paniculatum"
+  ],
+  "taxus_medium": [
+   "https://commons.wikimedia.org/wiki/Category:Taxus_baccata_(trees)",
+   "https://en.wikipedia.org/wiki/Taxus_baccata"
+  ],
+  "taxus_small": [
+   "https://en.wikipedia.org/wiki/Taxus_%C3%97_media",
+   "https://en.wikipedia.org/wiki/Taxus_baccata",
+   "https://en.wikipedia.org/wiki/Taxus_cuspidata"
+  ],
+  "tecoma_medium": [
+   "https://commons.wikimedia.org/wiki/Category:Tecoma_stans",
+   "https://commons.wikimedia.org/wiki/Category:Tecoma_stans_in_Argentina",
+   "https://en.wikipedia.org/wiki/Tecoma_stans",
+   "https://es.wikipedia.org/wiki/Tecoma_stans"
+  ],
+  "tecoma_small": [
+   "https://en.wikipedia.org/wiki/Tecoma_capensis",
+   "https://en.wikipedia.org/wiki/Tecoma_stans",
+   "https://es.wikipedia.org/wiki/Tecoma_stans"
+  ],
+  "tectona_grandis": [
+   "https://apps.worldagroforestry.org/treedb2/AFTPDFS/Tectona_grandis.PDF",
+   "https://archive.org/details/silvicultureofin02trouuoft",
+   "https://commons.wikimedia.org/wiki/Category:Tectona_grandis",
+   "https://commons.wikimedia.org/wiki/File:Starr_030807-0063_Tectona_grandis.jpg",
+   "https://commons.wikimedia.org/wiki/File:Tectona_grandis_-_Kolkata_2011-05-03_2604.JPG",
+   "https://commons.wikimedia.org/wiki/File:Tectona_grandis_-_Kolkata_2011-05-03_2606.JPG",
+   "https://www.academia.edu/37512154/",
+   "https://www.fao.org/4/x4565e/x4565e03.htm",
+   "https://www.inaturalist.org/observations/178289663",
+   "https://www.inaturalist.org/observations/311379015"
+  ],
+  "tectona_grandis_small": [
+   "https://apps.worldagroforestry.org/treedb2/AFTPDFS/Tectona_grandis.PDF",
+   "https://archive.org/details/silvicultureofin02trouuoft",
+   "https://commons.wikimedia.org/wiki/Category:Tectona_grandis",
+   "https://commons.wikimedia.org/wiki/File:Starr_030807-0063_Tectona_grandis.jpg",
+   "https://commons.wikimedia.org/wiki/File:Tectona_grandis_-_Kolkata_2011-05-03_2604.JPG",
+   "https://commons.wikimedia.org/wiki/File:Tectona_grandis_-_Kolkata_2011-05-03_2606.JPG",
+   "https://www.academia.edu/37512154/",
+   "https://www.fao.org/4/x4565e/x4565e03.htm",
+   "https://www.inaturalist.org/observations/178289663",
+   "https://www.inaturalist.org/observations/311379015"
+  ],
+  "terminalia": [
+   "https://en.wikipedia.org/wiki/Terminalia_catappa"
+  ],
+  "thuja_medium": [
+   "https://commons.wikimedia.org/wiki/File:Thuja_occidentalis_(American_arborvitae)_1.jpg",
+   "https://commons.wikimedia.org/wiki/File:Thuja_plicata,_Cmentarz_Bródnowski,_Warszawa,_tree.jpg",
+   "https://en.wikipedia.org/wiki/Thuja_occidentalis",
+   "https://en.wikipedia.org/wiki/Thuja_plicata"
+  ],
+  "thuja_small": [
+   "https://commons.wikimedia.org/wiki/File:Chicago_Botanic_Gdn,_West_Flower_Walk_180723_459_Hemerocallis_'Dominic',_'Kindly_Light'_and_'Fooled_Me',_Cercis_canadensis_Redbud,_Thuja_occidentalis_'Pyramidalis'_Arborvitae.jpg",
+   "https://en.wikipedia.org/wiki/Thuja_occidentalis"
+  ],
+  "tilia_medium": [
+   "https://commons.wikimedia.org/wiki/Category:Lime_streets",
+   "https://commons.wikimedia.org/wiki/Category:Tilia_%C3%97_europaea_(avenues)",
+   "https://commons.wikimedia.org/wiki/File:20141107Tilia_cordata4.jpg",
+   "https://en.wikipedia.org/wiki/Tilia_%C3%97_europaea",
+   "https://en.wikipedia.org/wiki/Tilia_cordata"
+  ],
+  "tilia_small": [
+   "https://commons.wikimedia.org/wiki/Category:Tilia_cordata_(cultivated)",
+   "https://commons.wikimedia.org/wiki/File:20130705Tilia_cordata3.jpg",
+   "https://en.wikipedia.org/wiki/Tilia_cordata"
+  ],
+  "tipuana_medium": [
+   "https://apps.worldagroforestry.org/treedb2/speciesprofile.php?Spid=1648",
+   "https://buenosaires.gob.ar/gcaba_historico/noticias/tipuana-tipu",
+   "https://commons.wikimedia.org/wiki/File:Buenos_Aires_Plaza_Vicente_L%C3%B3pez.jpg",
+   "https://commons.wikimedia.org/wiki/File:Tipas_1_pque_3_de_febrero.jpg",
+   "https://commons.wikimedia.org/wiki/File:Tipuana_tipu_Kentze1.jpg",
+   "https://ntbg.org/database/plants/detail/tipuana-tipu",
+   "https://trees.stanford.edu/ENCYC/TIPtip.htm",
+   "https://www.botanybrisbane.com/?p=12772",
+   "https://www.inaturalist.org/observations/335849033"
+  ],
+  "tipuana_small": [
+   "https://apps.worldagroforestry.org/treedb2/speciesprofile.php?Spid=1648",
+   "https://commons.wikimedia.org/wiki/File:Tipuana_Tipu_(Pride_Of_Bolivia,_Rosewood)_(28608469140).jpg",
+   "https://commons.wikimedia.org/wiki/File:Tipuana_Tipu_(Pride_Of_Bolivia,_Rosewood)_(28817944071).jpg"
+  ],
+  "toetoe": [],
+  "toetoe_flowering": [
+   "https://commons.wikimedia.org/wiki/File:Austroderia.(commonly_known_as_toetoe_or_toitoi)_(35217479544).jpg"
+  ],
+  "toona_medium": [
+   "https://commons.wikimedia.org/wiki/File:Toona_sinensis_-_Kunming_Botanical_Garden_-_DSC02813.JPG",
+   "https://commons.wikimedia.org/wiki/File:Toona_sinensis_-_Quarryhill_Botanical_Garden_-_DSC03563.JPG",
+   "https://commons.wikimedia.org/wiki/File:Toona_sinensis_di_Paninggahan,_Kabupaten_Solok_150826.jpg",
+   "https://data.rbge.org.uk/herb/E00751304",
+   "https://en.wikipedia.org/wiki/Toona_sinensis",
+   "https://www.treesandshrubsonline.org/articles/toona/toona-sinensis/",
+   "https://www.vdberk.co.uk/trees/toona-sinensis/"
+  ],
+  "toona_small": [
+   "https://commons.wikimedia.org/wiki/File:Toona_sinensis_-_Kunming_Botanical_Garden_-_DSC02813.JPG",
+   "https://commons.wikimedia.org/wiki/File:Toona_sinensis_-_Quarryhill_Botanical_Garden_-_DSC03563.JPG",
+   "https://commons.wikimedia.org/wiki/File:Toona_sinensis_di_Paninggahan,_Kabupaten_Solok_150826.jpg",
+   "https://data.rbge.org.uk/herb/E00751304",
+   "https://en.wikipedia.org/wiki/Toona_sinensis",
+   "https://www.treesandshrubsonline.org/articles/toona/toona-sinensis/",
+   "https://www.vdberk.co.uk/trees/toona-sinensis/"
+  ],
+  "tree_fern": [],
+  "triodia_hummock": [],
+  "triodia_hummock_flowering": [],
+  "tsuga_medium": [
+   "https://commons.wikimedia.org/wiki/File:Tsuga_canadensis_1.jpg",
+   "https://commons.wikimedia.org/wiki/File:Tsuga_heterophylla_JPG1.jpg",
+   "https://en.wikipedia.org/wiki/Tsuga_canadensis",
+   "https://en.wikipedia.org/wiki/Tsuga_heterophylla"
+  ],
+  "tsuga_small": [
+   "https://commons.wikimedia.org/wiki/Category:Tsuga_canadensis_(saplings)",
+   "https://en.wikipedia.org/wiki/Tsuga_canadensis",
+   "https://en.wikipedia.org/wiki/Tsuga_diversifolia"
+  ],
+  "tualang": [
+   "https://archive.org/download/biostor-245350/biostor-245350.pdf",
+   "https://plantuse.plantnet.org/en/Koompassia_excelsa_(PROSEA)",
+   "https://repository.naturalis.nl/pub/532557/FM1S1996012002001.pdf",
+   "https://www.nparks.gov.sg/florafaunaweb/flora/2/9/2983"
+  ],
+  "tussock_red": [],
+  "tussock_red_flowering": [],
+  "tussock_silver": [],
+  "ulmus_medium": [
+   "https://en.wikipedia.org/wiki/Ulmus_%C3%97_hollandica",
+   "https://en.wikipedia.org/wiki/Ulmus_americana",
+   "https://en.wikipedia.org/wiki/Ulmus_minor"
+  ],
+  "ulmus_small": [
+   "https://en.wikipedia.org/wiki/Ulmus_parvifolia",
+   "https://en.wikipedia.org/wiki/Ulmus_pumila"
+  ],
+  "umbellularia_medium": [
+   "https://commons.wikimedia.org/wiki/File:Umbellularia_californica_Grizzly_peak_multi-trunked_habit_1.jpg",
+   "https://commons.wikimedia.org/wiki/File:Umbellularia_californica_trunk_and_bark_Briones_Preserve_6.jpg",
+   "https://commons.wikimedia.org/wiki/File:Umbellularia_californica_whole_tree_Wildcat_Canyon_preserve_1.jpg",
+   "https://en.wikipedia.org/wiki/Umbellularia"
+  ],
+  "umbellularia_small": [
+   "https://commons.wikimedia.org/wiki/File:Umbellularia_californica_Grizzly_peak_open_form_6.jpg",
+   "https://commons.wikimedia.org/wiki/File:Umbellularia_californica_shrubby_form_Briones_Preserve_7.jpg",
+   "https://en.wikipedia.org/wiki/Umbellularia"
+  ],
+  "umbrella_emergent": [],
+  "umbrella_thorn_flat": [
+   "https://apps.worldagroforestry.org/treedb/AFTPDFS/Acacia_tortilis.PDF",
+   "https://edepot.wur.nl/44005",
+   "https://web.archive.org/web/20250321112901/https://pza.sanbi.org/vachellia-tortilis",
+   "https://www.fao.org/4/Q2934E/Q2934E05.htm"
+  ],
+  "umbrella_thorn_round": [
+   "doi:10.1038/s41598-020-79542-1",
+   "https://apps.worldagroforestry.org/treedb/AFTPDFS/Acacia_tortilis.PDF",
+   "https://oliviergimenez.github.io/pubs/Doetal2005ForEcolMan.pdf",
+   "https://www.fao.org/4/Q2934E/Q2934E05.htm"
+  ],
+  "vachellia_xanthophloea": [
+   "https://apps.worldagroforestry.org/treedb/AFTPDFS/Acacia_xanthophloea.PDF",
+   "https://commons.wikimedia.org/wiki/Category:Acacia_xanthophloea",
+   "https://commons.wikimedia.org/wiki/File:Acacia_xanthophloea-_Koko_Crater_Botanical_Garden_-_IMG_2342.JPG",
+   "https://commons.wikimedia.org/wiki/File:Fever_tree_on_South_Campus_lawns_TUT.jpg",
+   "https://commons.wikimedia.org/wiki/File:GP1030159_(36805118524).jpg",
+   "https://commons.wikimedia.org/wiki/File:Ngorongoro_Acacia_xanthophloea.jpg",
+   "https://uses.plantnet-project.org/en/Acacia_xanthophloea_(PROTA)",
+   "https://web.archive.org/web/20241205162621/https://pza.sanbi.org/vachellia-xanthophloea",
+   "https://www.inaturalist.org/observations/255388885",
+   "https://www.inaturalist.org/observations/330872763",
+   "https://www.inaturalist.org/observations/386729422",
+   "https://www.zimbabweflora.co.zw/speciesdata/species.php?species_id=126260"
+  ],
+  "viburnum_opulus": [],
+  "viburnum_opulus_low": [],
+  "viburnum_tinus": [],
+  "viburnum_tinus_low": [],
+  "wax_palm": [
+   "https://mapress.com/phytotaxa/content/2011/f/pt00034p064.pdf",
+   "https://revistas.udistrital.edu.co/index.php/colfor/article/download/3959/5891/17578"
+  ],
+  "weeping": [],
+  "wiwi": [
+   "https://www.nzpcn.org.nz/flora/species/juncus-edgariae/"
+  ],
+  "zelkova_medium": [
+   "https://commons.wikimedia.org/wiki/File:Japanese_Zelkova_(38509824416).jpg",
+   "https://commons.wikimedia.org/wiki/File:Zelkova_serrata_-_Tyler_Arboretum_-_DSC01769.JPG",
+   "https://dendro.cnre.vt.edu/dendrology/syllabus/factsheet.cfm?ID=93",
+   "https://plantdatabase.uconn.edu/detail.php?pid=554",
+   "https://plants.ces.ncsu.edu/plants/zelkova-serrata/",
+   "https://www.treesandshrubsonline.org/articles/zelkova/zelkova-serrata/"
+  ],
+  "zelkova_small": [
+   "https://commons.wikimedia.org/wiki/File:Zelkova_serrata_Autumn.jpg",
+   "https://plants.ces.ncsu.edu/plants/zelkova-serrata/"
+  ]
+ }
+}
