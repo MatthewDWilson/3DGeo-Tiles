@@ -239,6 +239,48 @@ SHRUBS: dict[str, ShrubForm] = {
         flowers=44, flower_m=(0.075, 0.075), flower_from=0.3, head="cap", core=0.7,
         back_from=0.2, core_rough=0.16, flower_in=0.05,
     ),
+    # croton (Codiaeum variegatum): stiff upright stems, large leathery leaves of all colours
+    "croton": ShrubForm(
+        1.4, 1.15, (0.62, 0.9, 1.0, 0.96, 0.8, 0.45), 0.08, 6, 0.013,
+        cards=110, card_m=(0.42, 0.36), card_el=(18.0, 72.0), rough=0.14,
+        back_from=0.2, core_rough=0.16, core=0.55,
+    ),
+    # ixora (Ixora coccinea): a dense dome, a ball of scarlet flowers on each shoot
+    "ixora": ShrubForm(
+        1.2, 1.2, (0.84, 1.0, 1.0, 0.92, 0.72, 0.36), 0.03, 7, 0.011,
+        cards=150, card_m=(0.30, 0.26), card_el=(8.0, 66.0), rough=0.08,
+        flowers=48, flower_m=(0.10, 0.10), flower_from=0.25, head="cap",
+        back_from=0.2, core_rough=0.16, core=0.6, flower_in=0.05,
+    ),
+    # rosemary (Salvia rosmarinus): upright, needle-leaved shoots, small pale blue flowers
+    "rosemary": ShrubForm(
+        1.0, 1.0, (0.82, 1.0, 1.0, 0.9, 0.7, 0.36), 0.0, 6, 0.012,
+        cards=170, card_m=(0.28, 0.19), card_el=(38.0, 84.0), inner=0.25, rough=0.14,
+        flowers=60, flower_m=(0.17, 0.07), flower_from=0.3, head="shoot",
+        back_from=0.2, core_rough=0.18, core=0.58, flower_in=0.05,
+    ),
+    # lantana (Lantana camara): a loose sprawling mound, small flat heads of two colours
+    "lantana": ShrubForm(
+        1.0, 1.4, (0.86, 1.0, 0.98, 0.88, 0.66, 0.3), 0.02, 9, 0.009,
+        cards=150, card_m=(0.31, 0.27), card_el=(-6.0, 62.0), rough=0.16,
+        flowers=100, flower_m=(0.05, 0.05), flower_from=0.15, head="cap",
+        back_from=0.2, core_rough=0.18, core=0.58, flower_in=0.04,
+    ),
+    # evergreen azalea (Rhododendron indicum, R. simsii, R. obtusum): low, wide, twiggy,
+    # hidden by its flowers in spring
+    "azalea": ShrubForm(
+        1.0, 1.35, (0.86, 1.0, 1.0, 0.9, 0.7, 0.34), 0.03, 8, 0.012,
+        cards=170, card_m=(0.24, 0.22), card_el=(6.0, 66.0), rough=0.08,
+        flowers=120, flower_m=(0.10, 0.10), flower_from=0.12, head="cap",
+        back_from=0.2, core_rough=0.16, core=0.62, flower_in=0.04,
+    ),
+    # camellia (Camellia japonica): an upright, dense, glossy egg, single flowers
+    "camellia": ShrubForm(
+        2.4, 1.8, (0.7, 0.94, 1.0, 0.94, 0.74, 0.36), 0.06, 4, 0.024,
+        cards=230, card_m=(0.35, 0.29), card_el=(4.0, 62.0), rough=0.08,
+        flowers=34, flower_m=(0.10, 0.10), flower_from=0.15, head="funnel",
+        back_from=0.2, core_rough=0.16, core=0.6, flower_in=0.05,
+    ),
     # box (Buxus sempervirens), unclipped: broadly rounded, dense, small dark leaves
     "buxus": ShrubForm(
         1.5, 1.6, (0.82, 0.98, 1.0, 0.95, 0.76, 0.38), 0.01, 6, 0.014,
@@ -345,6 +387,12 @@ SEEDS: dict[str, int] = {
     "ruschia": 1024,
     "calotropis": 1025,
     "tamarisk": 1026,
+    "croton": 1027,
+    "ixora": 1028,
+    "rosemary": 1029,
+    "lantana": 1030,
+    "azalea": 1031,
+    "camellia": 1032,
 }
 #: Drawn as a tree: tinted by its crown colour, so its cards are neutral, and with no low
 #: version (a tree has its mid-range twin).
@@ -801,6 +849,37 @@ class Twig:
 
 
 TWIGS: dict[str, Twig] = {
+    "croton": Twig(
+        (0.38, 0.50), 0.36, 0.52, 3, 5, (66.0, 20.0),
+        (("#4f6b2e", 3), ("#8a9a3a", 1.6), ("#d9b43c", 1.7), ("#c9702e", 1.3), ("#a03a30", 1.6),
+         ("#6e2a34", 1)),
+        "#d8a04a", "#7a6f58", sides=1, gloss=0.4,
+    ),
+    "ixora": Twig(
+        (0.22, 0.31), 0.50, 0.48, 2, 7, (64.0, 34.0),
+        (("#3f6430", 4), ("#335427", 2), ("#557d3e", 2), ("#7a5a38", 0.3)),
+        "#8fa562", "#7b6a4c", sides=4, gloss=0.38,
+    ),
+    "rosemary": Twig(
+        (0.11, 0.16), 0.17, 0.5, 4, 20, (56.0, 26.0),
+        (("#5f7354", 4), ("#50644a", 2.5), ("#7d8e70", 2), ("#a3ae98", 0.8)),
+        "#93a186", "#8a7d66", sides=14, gloss=0.12, open=(8.0, 52.0),
+    ),
+    "lantana": Twig(
+        (0.17, 0.27), 0.60, 0.36, 2, 6, (66.0, 36.0),
+        (("#567a38", 4), ("#47692e", 2), ("#6e9148", 2)),
+        "#8aa860", "#7f8652", sides=4, gloss=0.08,
+    ),
+    "azalea": Twig(
+        (0.12, 0.19), 0.36, 0.56, 4, 6, (72.0, 34.0),
+        (("#45652f", 4), ("#385527", 2), ("#5b7d3d", 2), ("#7a5b34", 0.3)),
+        "#86a05c", "#6f5a46", sides=7, gloss=0.16, open=(16.0, 52.0),
+    ),
+    "camellia": Twig(
+        (0.20, 0.29), 0.50, 0.50, 1, 10, (66.0, 34.0),
+        (("#2f5026", 4), ("#26431f", 3), ("#416632", 2), ("#6f8f45", 0.3)),
+        "#6d8a4a", "#7d715c", sides=4, gloss=0.45,
+    ),
     "sagebrush": Twig(
         (0.13, 0.18), 0.42, 0.72, 2, 14, (52.0, 24.0),
         (("#a3b09a", 4), ("#929f8a", 2.5), ("#b9c3af", 1.5), ("#87927c", 1)),
@@ -1439,6 +1518,45 @@ def _plume(sp: str, stalk: str) -> bytes:
     return _finish(im, 256, 256)
 
 
+@cache
+def _rosemary_flowers() -> bytes:
+    """Small two-lipped flowers in the upper leaf axils of a shoot."""
+    from PIL import Image, ImageDraw
+
+    rng = np.random.default_rng([SEEDS["rosemary"], 22])
+    w, h = 256, 512
+    im = Image.new("RGBA", (w, h), (0, 0, 0, 0))
+    d = ImageDraw.Draw(im)
+    d.line([(w / 2, h), (w / 2, h * 0.08)], fill=_shade(_rgb("#6b7d5c"), 1.0), width=16)
+    for k in range(22):
+        y, side = h * (0.10 + 0.80 * k / 22), 1 if k % 2 else -1
+        x = w / 2 + side * w * rng.uniform(0.10, 0.24)
+        c = _rgb(("#9fb0e0", "#b3c0e8", "#8c9dd6")[int(rng.integers(0, 3))])
+        for a in (-1.2, -0.4, 0.5, 1.3):
+            turn = a + (0.0 if side > 0 else math.pi)
+            _petal(d, x, y, turn, w * 0.17, w * 0.10, 0.6, _shade(c, rng.uniform(0.92, 1.08)))
+    return _finish(im, 128, 256)
+
+
+@cache
+def _lantana_head() -> bytes:
+    """A flat head: the open flowers outside orange-red, the young ones inside yellow."""
+    from PIL import Image, ImageDraw
+
+    rng = np.random.default_rng([SEEDS["lantana"], 22])
+    s, n = 512, 34
+    im = Image.new("RGBA", (s, s), (0, 0, 0, 0))
+    d = ImageDraw.Draw(im)
+    for k in range(n):
+        out = math.sqrt((n - k) / n)
+        x, y = (s / 2 + f(k * _GOLDEN) * s * 0.39 * out for f in (math.cos, math.sin))
+        c = _rgb("#e0602c" if out > 0.72 else "#ee9a34" if out > 0.45 else "#f4cf48")
+        for p in range(5):
+            a = k + 2 * math.pi * p / 5
+            _petal(d, x, y, a, s * 0.085, s * 0.08, 0.62, _shade(c, rng.uniform(0.9, 1.08)))
+    return _finish(im, 256, 256)
+
+
 def _untinted(make: Callable[[], bytes]) -> Callable[[], bytes]:
     """A tree's card is neutral: the crown colour is multiplied in."""
 
@@ -1666,6 +1784,41 @@ TEXTURES |= {
     "flower_tamarisk.png": lambda: _plume("tamarisk", "#b98a7c"),
     "flower_ruschia.png": lambda: _cluster(
         "ruschia", ("#b04a9c", "#c25cae"), 18, 1, 0.0, (0.44, 0.46), (0.2, 0.6), "#e8dcc0", 0.2
+    ),
+    "flower_ixora.png": lambda: _cluster(
+        "ixora",
+        ("#d8321f", "#e2432a", "#c92a1c"),
+        4,
+        46,
+        0.41,
+        (0.085, 0.10),
+        (0.5, 0.55),
+        "#f0a03c",
+        0.14,
+    ),
+    "flower_rosemary.png": _rosemary_flowers,
+    "flower_lantana.png": _lantana_head,
+    "flower_azalea.png": lambda: _cluster(
+        "azalea",
+        ("#d9558f", "#e06a9e", "#cf4683"),
+        5,
+        4,
+        0.25,
+        (0.25, 0.28),
+        (0.72, 0.62),
+        "#b03068",
+        0.13,
+    ),
+    "flower_camellia.png": lambda: _cluster(
+        "camellia",
+        ("#c22f3e",),
+        6,
+        1,
+        0.0,
+        (0.47, 0.48),
+        (0.92, 0.66),
+        "#e9c55a",
+        0.24,
     ),
     "flower_calotropis.png": lambda: _cluster(
         "calotropis",
