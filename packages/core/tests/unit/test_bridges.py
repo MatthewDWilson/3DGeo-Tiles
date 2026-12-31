@@ -389,13 +389,23 @@ def test_stairs_keep_their_slope() -> None:
 
 
 @pytest.mark.parametrize(
-    ("cls", "stairs"), [("steps", True), ("footway", False), ("path", False), (None, False)]
+    ("cls", "bridge", "stairs"),
+    [
+        ("steps", True, True),
+        ("steps", False, False),  # inside a building at Auckland: up to its roof
+        ("steps", None, False),
+        ("footway", True, False),
+        ("path", True, False),
+        (None, True, False),
+    ],
 )
-def test_only_the_class_steps_is_steeper_than_a_road(cls: str | None, stairs: bool) -> None:
+def test_only_stairs_on_a_bridge_are_steeper_than_a_road(
+    cls: str | None, bridge: bool | None, stairs: bool
+) -> None:
     """The same slope mapped as a footway ramp keeps the limit of 8%. Overture carries no
     ``step_count``, so the class is all there is to tell stairs by."""
     line = shapely.LineString([(0, 0), (14, 0)])
-    rec = {"class": cls, "geometry": line, "level": 1, "is_bridge": True, "level_rules": None}
+    rec = {"class": cls, "geometry": line, "level": 1, "is_bridge": bridge, "level_rules": None}
     deck = deck_lines([rec], {}, 2.0)[0]
     heights = DeckHeights(
         [deck],

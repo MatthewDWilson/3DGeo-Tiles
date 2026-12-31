@@ -134,7 +134,11 @@ class DeckLine:
 
 
 def is_stairs(rec: Mapping[str, Any]) -> bool:
-    return bool(rec.get("class") == "steps")
+    """Whether a record is a stairway mapped as a bridge. Stairs with a level but no bridge
+    flag are often inside a building, where the surface model is its roof: they keep the
+    limit for roads."""
+    bridge = rec.get("is_bridge")
+    return rec.get("class") == "steps" and isinstance(bridge, bool | np.bool_) and bool(bridge)
 
 
 def mapped_level(source_properties: str | None) -> int:
