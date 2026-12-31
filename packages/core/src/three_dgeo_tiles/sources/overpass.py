@@ -83,7 +83,11 @@ ROAD_KEYS = (
 )  # fmt: skip
 #: Tags that select an area, and the tags kept on one (ADR 0133).
 AREA_SELECT = ("building", "historic", "castle_type", "barrier=city_wall")
-AREA_KEYS = ("building", "historic", "barrier", "castle_type", "ruins", "name")
+AREA_KEYS = ("building", "historic", "barrier", "castle_type", "ruins", "name", "start_date")
+#: The default ``area_keys`` of earlier versions, so that a lock made with one is fetched
+#: again as it was (the lock records only the digest of its keys): before 0.291.0, no
+#: ``start_date``, which landmark looks' ``built_years`` read (register row 47).
+OLDER_AREA_KEYS = (("building", "historic", "barrier", "castle_type", "ruins", "name"),)
 KINDS = ("roads", "areas")
 #: The role, the fetch and the defaults of the tree points source (ADR 0151, step 2).
 TREE_ROLE = "tree_points"
@@ -391,7 +395,7 @@ class Overpass:
         date = str(entry.query["date"])
         bbox = tuple(entry.query["bbox_crs84"])
         out = []
-        params = dict(desc.params)
+        params = as_locked(dict(desc.params), str(entry.version.get("keys", "")))
         if "points" in entry.query:  # the same points are asked about again
             params["points"] = [tuple(pt) for pt in entry.query["points"]]
         for a in entry.assets:
@@ -419,6 +423,19 @@ class Overpass:
             dest.write_bytes(data)
             out.append(a.model_copy(update={"path": ctx.rel(dest)}))
         return entry.model_copy(update={"assets": out})
+
+
+def as_locked(p: dict[str, Any], locked: str) -> dict[str, Any]:
+    """``p`` with the default area keys the lock was made with: when the lock's key digest
+    is not today's but matches an earlier default (:data:`OLDER_AREA_KEYS`), those keys,
+    so the file is fetched again exactly as locked. Otherwise ``p`` unchanged (a lock
+    with keys of its own, or with today's)."""
+    if not locked or "area_keys" in p or _key_digest(p) == locked:
+        return p
+    for keys in OLDER_AREA_KEYS:
+        if _key_digest({**p, "area_keys": keys}) == locked:
+            return {**p, "area_keys": keys}
+    return p
 
 
 def _key_digest(p: Mapping[str, Any], *, trees: bool = False) -> str:
