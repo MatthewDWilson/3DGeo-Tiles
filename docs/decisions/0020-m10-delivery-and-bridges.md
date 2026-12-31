@@ -169,8 +169,58 @@ Of the 234 decks that move at all sites, 232 have bridge points on their centre 
 
 Heights here are above the vertical datum. Over all moved decks, 131 ends moved by more than 0.3 m and have level ground within 10 m beyond them: their median distance from it falls from 1.72 to 0.47 m, 105 come closer and 24 move away. Many of the rest end in mid-span, over a river or a street, where that ground says nothing.
 
-**Tried and dropped: decks that the survey does not mark.** Three rules were tried to find a deck among points of other classes: flat patches of vegetation points, a smooth line of the DSM along the deck, and flat cells on one straight line. In random samples with those rules, decks with marked points along half of their length came out 17 right and 1 worse; the others 18 right and 4 worse. So unmarked decks stay as they were (register row 71).
+**Tried and dropped: decks that the survey does not mark.** Three rules were tried to find a deck among points of other classes: flat patches of vegetation points, a smooth line of the DSM along the deck, and flat cells on one straight line. In random samples with those rules, decks with marked points along half of their length came out 17 right and 1 worse; the others 18 right and 4 worse. So unmarked decks stay as they were (register row 71; the next amendment covers the short ones).
 
 **Left as they were.** Where the survey does not mark the deck, nothing changes. **That includes the first report of this fault, at Emmendingen**: Bismarckstraße (`c559a9bf`) is still drawn 7.3 m up in the trees, because the survey has only ground and vegetation points there. The tried rules would have moved this many more decks, not all of them rightly: Auckland 115, Zurich 27, Christchurch 26, Luxembourg 11, Tucson 6, Emmendingen 8, Ottawa 2, Franz Josef 1. They are register row 71.
 
 **Limits.** Three decks end up more than 0.5 m further from their points: `cf5cd9a6` (Jacobs Ladder Bridge, 4 m long, from 1.4 to 2.7 m) and `dbebfc4f` (7 m long, from 1.7 to 2.4 m), both at Auckland with points at two levels, and the stairs `803cc9fc` (Auckland), which have no bridge flag and so keep the 8% limit. The deck surface follows a mapped line, so where that line runs beside its bridge the height is that of the nearest bridge points.
+
+## Amendment, 1 January 2027: short bridges from ground to ground stay out of the trees
+
+**Problem** (register row 71, issue #361). Where the survey does not mark a bridge, its height comes from the surface model (DSM), and under trees that is the treetops. The grade limit does not help when trees cover the whole deck, because there is no lower station to start from. Five footbridges at Emmendingen, the first ones reported, were drawn 2 to 7 m up, and a footbridge in Christchurch 31 m up.
+
+**Decision.** The mapped roads say what the survey does not: a short bridge whose two ends both meet a road on the ground has to start and end there. `mark_crossings` (`transport/bridges.py`) picks a bridge part when all of these hold:
+1. it is at most `max_length_m` (20 m) long, and is no stairway and no railway;
+2. each end is within 0.5 m of the ground part of a road, and at least 1 m from every other bridge part;
+3. neither end is within `building_clear_m` (2 m) of a building, unless at least half of the bridge lies inside a building. Then it is the passage under it.
+
+Such a deck, if the survey does not mark it, may be no higher than the ground at each end plus `end_clearance_m` (0.5 m), rising from there by `max_grade` (8%). The ground at an end is the highest within `end_reach_m` (8 m) past it, because a mapped end often lies on the slope of the bank. The limit comes after all other steps, so it can only lower a deck. An end within `end_pin_m` of the ground is then joined to it, like any other. The settings are `transport.bridges.crossing`; the roads, buildings, barriers and furniture stages share them and the function.
+
+**How the 20 m were chosen.** They were chosen after seeing test 1 below, on the same decks, so test 1 is not independent evidence for them. Without a limit the rule made decks worse about as often as better. The clearest case is the Blenheim Road overpass at Christchurch (`7cbfd5f7`, `2de1605c`, `b4cb5f2d`, 27 to 28 m long): it is mapped as a bridge only over the railway, its approaches are embankments mapped as ground roads, and the rule pressed the decks about 6 m down. Test 2 was drawn afterwards, with the 20 m fixed.
+
+**Test 1: marked decks with their marks hidden.** At the 13 sites, 99 of the short bridges found by the rule are marked by the survey. Their marks were hidden, the heights measured with and without the rule, and compared with the marks:
+
+| | Without the rule | With it |
+|---|---|---|
+| Mean error, m | 0.81 | 0.40 |
+| Decks more than 1 m wrong | 12 | 7 |
+
+28 of them change by more than 0.3 m: 8 get better by more than that and 4 worse. The worst is `0d721beb` (Luxembourg), a real high footbridge that would come down from 7.9 m. **In a build none of these 99 changes**, because their marks are used.
+
+**Test 2: a random sample of the decks that do change.** 28 of the 81 unmarked decks that a first version changed were drawn at random and checked against the survey's points and the aerial photo: 23 were right, 2 wrong and 3 unclear.
+
+**The buildings condition** came from the two wrong ones, both at Auckland, which lead into a building (`fcf71245` ends at its wall, `1be3e506` 1.2 m from it). With it, both stay as they were, and so does one unclear one (`d41fe99b`). None of the 23 right ones is lost. The exception for a bridge inside a building keeps one of them, `64844bf2` (Zurich), a passage that was drawn at the roof, 19.7 m up. Because the condition was made to fit these cases, the sample does not test it.
+
+**The ends.** Leaving them 0.5 m above the road instead of joining them gave the same mean error (0.40 m) and 2 decks worse instead of 4, but a step at each end of the bridge.
+
+**Effect.**
+
+| Site | Decks | Short bridges from ground to ground | Marked by the survey | Lowered by more than 0.3 m | By more than 2 m |
+|---|---|---|---|---|---|
+| Auckland | 632 | 106 | 42 | 39 | 30 |
+| Christchurch | 174 | 59 | 24 | 23 | 18 |
+| Zurich | 274 | 22 | 6 | 8 | 6 |
+| Emmendingen | 25 | 14 | 0 | 7 | 5 |
+| Luxembourg | 153 | 27 | 20 | 2 | 1 |
+| Tucson | 58 | 9 | 2 | 2 | 1 |
+| Basel | 33 | 4 | 3 | 1 | 0 |
+| Kaiapoi | 32 | 10 | 0 | 1 | 0 |
+| Ottawa | 10 | 2 | 0 | 1 | 0 |
+| Franz Josef | 27 | 12 | 0 | 0 | 0 |
+| Northland | 4 | 2 | 2 | 0 | 0 |
+| Catalina Foothills | 4 | 3 | 0 | 0 | 0 |
+| Burlington | 1 | 0 | 0 | 0 | 0 |
+
+The 84 decks come down by 5.0 m in the median and 29.7 m at most. No deck goes up, and no deck that the rule does not pick changes. The transport stage's QA lists every deck that the rule lowered, and by how much (`bridges.crossings`).
+
+**Limits.** Longer bridges under trees stay as they were, such as `abc6bcd8` at Auckland (20.7 m long, 4.7 m up). A real high footbridge shorter than 20 m between two banks with a mapped path at each end is safe only if the ground within 8 m of its ends is as high as the deck, or the survey marks it.

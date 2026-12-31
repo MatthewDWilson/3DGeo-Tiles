@@ -57,7 +57,7 @@ from three_dgeo_tiles.tiles.tileset import (
     tiles_version,
     write_json,
 )
-from three_dgeo_tiles.transport.bridges import deck_lines, measured_decks
+from three_dgeo_tiles.transport.bridges import deck_lines, mark_crossings, measured_decks
 from three_dgeo_tiles.transport.stage import (
     TransportStage,
     skip_reason,
@@ -212,7 +212,8 @@ class BarriersStage:
     # 5: hedge leaf cards (ADR 0102)
     # 6: mapped walls and fences on a bridge stand on its deck
     # 9: rule lines stop at the channels drawn for water lines
-    algorithm_version = "9"
+    # 10: a short bridge from ground to ground stays out of the trees (ADR 0020)
+    algorithm_version = "10"
     writes_tileset = True  # tiles.version enters the fingerprint (ADR 0087)
     upstream: tuple[str, ...] = ("prepare", "features", "terrain")
     # The porch footprints of the buildings stage (review on #327), only when it wrote
@@ -617,7 +618,8 @@ class BarriersStage:
             return {}, []
         margin, share_min = float(cfg["margin_m"]), float(cfg["min_share"])
         tcfg = style_config(ctx.config["transport"], style_of(ctx))
-        recs = [t for t in transport if skip_reason(t, tcfg) is None]
+        marked = mark_crossings(transport, tcfg, TransportStage.footprints(feats))
+        recs = [t for t in marked if skip_reason(t, tcfg) is None]
         index = on_decks.DeckIndex(
             deck_lines(recs, tcfg["width_by_class"], float(tcfg["default_width_m"])), margin
         )

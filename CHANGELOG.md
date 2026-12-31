@@ -2,6 +2,14 @@
 
 All notable changes to 3DGeo-Tiles are recorded here. The format loosely follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions follow [Semantic Versioning](https://semver.org); see `VERSIONING.md` for the project's policy and why it starts at 0.1.0.
 
+## [0.314.0] — 2027-01-01
+
+### Fixed
+- **Short bridges under trees are no longer drawn up in the treetops** (register row 71, #361). Where the survey doesn't mark a bridge, its height comes from the highest thing above it. A bridge of at most 20 m that meets a road on the ground at both ends now starts and ends on the ground, and rises by at most 8% in between. Bridges that end at a building, stairs and railways are left out.
+  - **Effect:** 84 bridges at 9 of 13 sites come down by more than 0.3 m, in the median by 5.0 m and at most by 29.7 m; none goes up. In a random sample of 28 such bridges, 23 were right, 2 wrong (now left out, because they lead into a building) and 3 unclear.
+  - **Not fixed:** longer bridges under trees.
+- **Setting:** `transport.bridges.crossing`. The transport QA lists every bridge that it lowered (`bridges.crossings`) (ADR 0020 amendment).
+
 ## [0.313.0] — 2027-01-01
 
 ### Fixed

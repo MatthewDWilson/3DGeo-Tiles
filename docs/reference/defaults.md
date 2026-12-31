@@ -111,6 +111,7 @@ it as `false` when it is absent. Every other switch above is in the file or the 
 | `transport.bridges.max_grade` | `0.08` | deck slope limit: removes what the DSM sees above the deck |
 | `transport.bridges.max_grade_marked` | `0.12` | the same for decks that the survey marks as a bridge |
 | `transport.bridges.max_grade_stairs` | `0.8` | the same for stairs mapped as a bridge |
+| `transport.bridges.crossing` | `{max_length_m: 20.0, end_clearance_m: 0.5, end_reach_m: 8.0, building_clear_m: 2.0}` | A short bridge that meets a road on the ground at both ends starts and ends there: under trees the DSM is the treetops. building_clear_m: not one that ends this close to a building. |
 | `transport.bridges.thickness_m` | `1.0` | skirt and underside depth below the deck top |
 | `transport.bridges.ground_cut_below_m` | `2.0` | ground roads are cut under deck parts lower than this |
 | `transport.priority` | `[motorway, trunk, primary, secondary, tertiary, residential, living_street, unclassified, unknown, service, track, cycleway, pedestrian, footway, path, steps]` | — |

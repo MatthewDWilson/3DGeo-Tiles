@@ -962,13 +962,17 @@ def check_decks(
     those roofs again. Returns the number of points left out per building."""
     cfg = job["deck_check"]
     lines = [decks.DeckLine(shapely.from_wkb(bytes.fromhex(w)), *m) for w, *m in job["decks"]]
-    box = shapely.union_all([d.line for d in lines] + list(polys.values())).buffer(5.0).bounds
+    box = (
+        shapely.union_all([d.line for d in lines] + list(polys.values()))
+        .buffer(decks.PAST_END_M)
+        .bounds
+    )
     dsm, dem = DeckProbe(job["deck_surfaces"], box), RasterProbe(job["dem"], box)
     all_decks = [
         decks.Deck(
             d.line,
             d.width_m / 2 + float(cfg["reach_m"]),
-            deck_profile(d.line, d.width_m, dsm, dem, job["deck_profile"], d.stairs),
+            deck_profile(d.line, d.width_m, dsm, dem, job["deck_profile"], d.stairs, d.crossing),
             d.level,
         )
         for d in lines
@@ -2604,7 +2608,8 @@ class BuildingsStage:
     # 35: estimated record heights say "model"
     # 36: stairs on a bridge keep their slope, and the deck height with it (ADR 0020)
     # 37: decks that the survey marks are measured on their own points (ADR 0020)
-    algorithm_version = "37"
+    # 38: a short bridge from ground to ground stays out of the trees (ADR 0020)
+    algorithm_version = "38"
     writes_tileset = True  # tiles.version enters the fingerprint (ADR 0087)
     # context (ADR 0072): each building's context label selects its style rule
     upstream: tuple[str, ...] = ("prepare", "features", "terrain", "context")
@@ -2868,7 +2873,13 @@ class BuildingsStage:
         deck_cfg = cfg.get("deck_check")
         bridge_lines = (
             decks.deck_lines(
-                gpd.read_parquet(feats.dir / feats.outputs["transport"]["file"]).to_dict("records"),
+                decks.mark_crossings(
+                    gpd.read_parquet(feats.dir / feats.outputs["transport"]["file"]).to_dict(
+                        "records"
+                    ),
+                    ctx.config["transport"],
+                    list(gdf.geometry.values),
+                ),
                 road["width_by_class"],
                 float(road["default_width_m"]),
             )
@@ -2989,7 +3000,7 @@ class BuildingsStage:
                 "roofer": str(roofer),
                 "surface_check": cfg.get("surface_check"),
                 "decks": [
-                    (shapely.to_wkb(d.line, hex=True), d.width_m, d.level, d.stairs)
+                    (shapely.to_wkb(d.line, hex=True), d.width_m, d.level, d.stairs, d.crossing)
                     for d in decks.lines_near(
                         bridge_lines, list(geoms), float(deck_cfg["reach_m"]) if deck_cfg else 0.0
                     )

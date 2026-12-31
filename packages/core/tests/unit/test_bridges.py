@@ -4,10 +4,13 @@
 from __future__ import annotations
 
 import json
+from pathlib import Path
 
 import numpy as np
 import pytest
+import rasterio
 import shapely
+from rasterio.transform import from_origin
 
 from three_dgeo_tiles.features.overture import linear_ranges
 from three_dgeo_tiles.surfaces import triangulate
@@ -21,17 +24,21 @@ from three_dgeo_tiles.transport.bridges import (
     TUNNEL,
     DeckHeights,
     DeckLine,
+    DeckProbe,
     deck_lines,
     deck_profile,
     extend_decks,
     is_stairs,
     low_zone,
+    mark_crossings,
+    measured_decks,
     open_roofs_on_decks,
     profile_sampler,
     range_kind,
     skirt,
     split_parts,
 )
+from three_dgeo_tiles.transport.stage import crossing_qa
 
 BCFG = {
     "station_m": 2.0,
@@ -422,3 +429,176 @@ def test_only_stairs_on_a_bridge_are_steeper_than_a_road(
     slope = np.abs(np.diff(prof.z) / np.diff(prof.stations)).max()
     assert is_stairs(rec) is stairs and deck.stairs is stairs
     assert slope > 0.3 if stairs else slope <= 0.08 + 1e-9
+
+
+CROSSING = {
+    "max_length_m": 20.0,
+    "end_clearance_m": 0.5,
+    "end_reach_m": 8.0,
+    "building_clear_m": 2.0,
+}
+TCFG = {"skip_subtypes": ["water"], "bridges": {**BCFG, "crossing": CROSSING}}
+
+
+def _creek(length: float = 10.0, **kw: object) -> list[dict[str, object]]:
+    """A path from x = 0 to 100 with a bridge of ``length`` from x = 40."""
+    a, b = 0.4, 0.4 + length / 100
+    ranges = [
+        {"from": 0.0, "to": a, "level": 0, "flags": []},
+        {"from": a, "to": b, "level": 1, "flags": ["is_bridge"]},
+        {"from": b, "to": 1.0, "level": 0, "flags": []},
+    ]
+    return [{"feature_id": "p", "subtype": "road", "class": "footway", **_rec(ranges), **kw}]
+
+
+def _crossings(
+    recs: list[dict[str, object]], outlines: list[shapely.Polygon] | None = None
+) -> list[bool]:
+    marked = mark_crossings(recs, TCFG, outlines or [])
+    return [p.crossing for r in marked for p in split_parts(r) if p.kind == DECK]
+
+
+def _bank(x: object, y: object) -> np.ndarray:
+    """A 2 m deep creek between x = 41 and 49, banks at 10 m."""
+    v = np.asarray(x, dtype=np.float64)
+    return np.where((v > 41) & (v < 49), 8.0, 10.0)
+
+
+def _trees(x: object, y: object) -> np.ndarray:
+    return np.full(len(np.asarray(x)), 17.0)
+
+
+def test_a_short_bridge_from_ground_to_ground_is_a_crossing() -> None:
+    assert _crossings(_creek()) == [True]
+    assert _crossings(_creek(19.9)) == [True]
+    assert _crossings(_creek(21.0)) == [False]  # long enough for a real ramp
+    assert _crossings(_creek(**{"class": "steps", "is_bridge": True})) == [False]
+    assert _crossings(_creek(subtype="rail")) == [False]
+    # an end in the air: no road part there
+    ranges = [{"from": 0.0, "to": 0.1, "level": 1, "flags": ["is_bridge"]}]
+    lone = [{**_creek()[0], "linear_ranges": json.dumps(ranges)}]
+    assert _crossings(lone) == [False]
+    # the ends of a bridge mapped in two pieces meet the other piece
+    ranges = [
+        {"from": 0.0, "to": 0.4, "level": 0, "flags": []},
+        {"from": 0.4, "to": 0.5, "level": 1, "flags": ["is_bridge"]},
+    ]
+    second = {
+        "feature_id": "q", "subtype": "road", "class": "footway",
+        "geometry": shapely.LineString([(50, 0), (90, 0)]),
+        "linear_ranges": json.dumps([
+            {"from": 0.0, "to": 0.25, "level": 1, "flags": ["is_bridge"]},
+            {"from": 0.25, "to": 1.0, "level": 0, "flags": []},
+        ]),
+    }  # fmt: skip
+    assert _crossings([{**_creek()[0], "linear_ranges": json.dumps(ranges)}, second]) == [False] * 2
+
+
+def test_a_bridge_that_ends_at_a_building_is_not_a_crossing() -> None:
+    assert _crossings(_creek(), [shapely.box(51.5, -5, 60, 5)]) == [False]
+    assert _crossings(_creek(), [shapely.box(53, -5, 60, 5)]) == [True]
+    # inside the building over most of its length: the passage under it
+    assert _crossings(_creek(), [shapely.box(39, -5, 49.5, 5)]) == [True]
+
+
+def test_mark_crossings_leaves_the_records_alone() -> None:
+    recs = _creek()
+    before = dict(recs[0])
+    assert mark_crossings(recs, {**TCFG, "bridges": BCFG}, []) == recs  # no such setting
+    mark_crossings(recs, TCFG, [])
+    assert recs[0] == before
+
+
+def test_a_crossing_stays_out_of_the_trees() -> None:
+    line = shapely.LineString([(40, 0), (50, 0)])
+    cfg = TCFG["bridges"]
+    without = deck_profile(line, 2.0, _trees, _bank, cfg)
+    assert without.z.min() == pytest.approx(17.0)
+    assert without.lowered_m == 0.0
+    p = deck_profile(line, 2.0, _trees, _bank, cfg, crossing=True)
+    assert (p.z[0], p.z[-1]) == (10.0, 10.0)  # joined to the road
+    mid = np.interp(5.0, p.stations, p.z)
+    assert 10.5 < mid <= 10.5 + 0.08 * 5.0 + 1e-9  # over the creek, not in it
+    assert p.lowered_m == pytest.approx(7.0)
+    # a setting without the rule: as before
+    old = deck_profile(line, 2.0, _trees, _bank, BCFG, crossing=True)
+    np.testing.assert_array_equal(old.z, without.z)
+
+
+def test_a_crossing_is_never_raised() -> None:
+    line = shapely.LineString([(40, 0), (50, 0)])
+
+    def low(x: object, y: object) -> np.ndarray:
+        return np.full(len(np.asarray(x)), 10.1)
+
+    cfg = TCFG["bridges"]
+    plain = deck_profile(line, 2.0, low, _bank, cfg)
+    p = deck_profile(line, 2.0, low, _bank, cfg, crossing=True)
+    np.testing.assert_array_equal(p.z, plain.z)
+    assert p.lowered_m == 0.0
+
+
+def test_a_crossing_that_starts_on_the_slope_looks_past_its_end() -> None:
+    """The mapped ends lie 1.5 m down the bank; the road is at 10 m from 4 m past them."""
+
+    def slope(x: object, y: object) -> np.ndarray:
+        d = np.maximum(40 - np.asarray(x, dtype=np.float64), np.asarray(x) - 50)
+        return np.clip(8.5 + d * 1.5 / 4, 8.0, 10.0)
+
+    line = shapely.LineString([(40, 0), (50, 0)])
+    cfg = TCFG["bridges"]
+    p = deck_profile(line, 2.0, _trees, slope, cfg, crossing=True)
+    assert p.z[0] == pytest.approx(10.5)
+    heights = DeckHeights([], [], _trees, slope, cfg, 2.0)
+    rec = mark_crossings(_creek(), TCFG, [])[0]
+    parts = heights.extended(rec["geometry"], split_parts(rec), 2.0)
+    deck = next(q for q in parts if q.kind == DECK)
+    assert deck.crossing and deck.extended_m[0] > 0  # moved up the bank to the road
+    # without the rule the ends are in the treetops, and stay there
+    assert heights.profile(DeckLine(deck.line, 2.0))[0].z[0] == pytest.approx(17.0)
+    end = heights.profile(DeckLine(deck.line, 2.0, crossing=True))[0]
+    assert end.end_step_m[0] == 0.0
+
+
+def test_a_crossing_that_the_survey_marks_is_measured(tmp_path: Path) -> None:
+    line = shapely.LineString([(10, 10), (20, 10)])
+    marks = np.full((2, 20, 30), 12.0, dtype=np.float32)
+    files = []
+    for name, bands in (("dsm", np.full((1, 20, 30), 17.0, dtype=np.float32)), ("deck", marks)):
+        path = tmp_path / f"{name}.tif"
+        with rasterio.open(
+            path, "w", driver="GTiff", width=30, height=20, count=len(bands), dtype="float32",
+            transform=from_origin(0, 20, 1, 1), nodata=-9999.0,
+        ) as ds:  # fmt: skip
+            ds.write(bands)
+        files.append(str(path))
+
+    def flat(x: object, y: object) -> np.ndarray:
+        return np.full(len(np.asarray(x)), 10.0)
+
+    probe = DeckProbe(files, (0, 0, 30, 20))
+    p = deck_profile(line, 2.0, probe, flat, TCFG["bridges"], crossing=True)
+    assert p.z[2] == pytest.approx(12.0)
+    assert p.lowered_m == 0.0
+
+
+def test_every_stage_measures_a_crossing_alike() -> None:
+    """``measured_decks`` (fences and street furniture) and :class:`DeckHeights` (roads)
+    agree, and the choice does not depend on which records are near."""
+    recs = mark_crossings(_creek(), TCFG, [])
+    decks = measured_decks(recs, lambda r: 2.0, [], _trees, _bank, TCFG["bridges"])
+    assert len(decks) == 1 and decks[0][0].crossing
+    assert decks[0][1].max_height_m < 3.0  # over the creek bed; 9 m in the trees
+    assert deck_lines(recs, {}, 2.0)[0].crossing
+
+
+def test_crossing_qa_lists_what_was_lowered() -> None:
+    qa = crossing_qa({"b#0": 4.0, "a#0": 2.0, "c#0": 0.0})
+    assert qa == {
+        "decks": 3,
+        "lowered": 2,
+        "lowered_max_m": 4.0,
+        "lowered_median_m": 3.0,
+        "lowered_m": {"a#0": 2.0, "b#0": 4.0},
+    }
+    assert crossing_qa({})["lowered_max_m"] == 0.0
