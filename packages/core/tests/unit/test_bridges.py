@@ -21,6 +21,7 @@ from three_dgeo_tiles.transport.bridges import (
     TUNNEL,
     DeckHeights,
     DeckLine,
+    deck_lines,
     deck_profile,
     extend_decks,
     is_stairs,
@@ -385,6 +386,26 @@ def test_stairs_keep_their_slope() -> None:
     stairs = deck_profile(line, 2.0, dsm, dem, BCFG, stairs=True)
     assert road.max_height_m < 2.0
     assert stairs.max_height_m > 4.5 and stairs.grade_clipped_share == 0.0
-    # and through the class that Overture gives them
-    rec = {"class": "steps", "geometry": line, "level": 1, "level_rules": None}
-    assert is_stairs(rec) and not is_stairs({"class": "footway"}) and not is_stairs({"class": None})
+
+
+@pytest.mark.parametrize(
+    ("cls", "stairs"), [("steps", True), ("footway", False), ("path", False), (None, False)]
+)
+def test_only_the_class_steps_is_steeper_than_a_road(cls: str | None, stairs: bool) -> None:
+    """The same slope mapped as a footway ramp keeps the limit of 8%. Overture carries no
+    ``step_count``, so the class is all there is to tell stairs by."""
+    line = shapely.LineString([(0, 0), (14, 0)])
+    rec = {"class": cls, "geometry": line, "level": 1, "is_bridge": True, "level_rules": None}
+    deck = deck_lines([rec], {}, 2.0)[0]
+    heights = DeckHeights(
+        [deck],
+        [],
+        lambda x, y: 0.5 + 0.36 * np.asarray(x),
+        lambda x, y: np.zeros(len(x)),
+        BCFG,
+        0.5,
+    )
+    prof, _ = heights.profile(deck)
+    slope = np.abs(np.diff(prof.z) / np.diff(prof.stations)).max()
+    assert is_stairs(rec) is stairs and deck.stairs is stairs
+    assert slope > 0.3 if stairs else slope <= 0.08 + 1e-9
