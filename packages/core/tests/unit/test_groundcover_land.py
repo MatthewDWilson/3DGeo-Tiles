@@ -420,3 +420,14 @@ def test_an_understorey_stands_only_under_or_beside_a_crown(tmp_path: Path) -> N
     holed = grid("dsm_hole.tif", surface)
     assert land.under_canopy(np.array([1007.5]), np.array([2012.5]), holed, dem).tolist() == [True]
     assert land.under_canopy(np.zeros(0), np.zeros(0), dsm, dem).tolist() == []
+
+
+def test_every_forest_floor_plant_has_its_own_spacing() -> None:
+    """The forest-floor plants differ tenfold in size, so none takes the default form;
+    a wider plant stands further apart."""
+    names = inst.FORM_MODULES["floor_models"]
+    assert len(names) == 9 and set(names) <= set(land.FORM_OF)
+    assert land.FORM_OF["bramble"][1] > land.FORM_OF["woodland_sedge"][1] > 0.5
+    es, unknown = land.entries({"bramble": 1, "bilberry": 1}, dict.fromkeys(names, ""), 0.45)
+    assert not unknown and sum(e["weight"] for e in es) == pytest.approx(0.45)
+    assert land.COVER["forest"] == 0.45
