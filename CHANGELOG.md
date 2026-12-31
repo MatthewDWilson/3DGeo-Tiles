@@ -5,7 +5,6 @@ All notable changes to 3DGeo-Tiles are recorded here. The format loosely follows
 ## [0.290.4] — 2026-12-31
 
 ### Added
-- Notes for the paper and for listings at 1.0 (`docs/PAPER-NOTES.md`): two works to cite, how WorldKit's evidence terms compare with ours, and draft entries for Geoscope and Roam Here.
 - OpenStreetMap tags by worldwide use: sports pitches, building parts, and golf courses, marinas and bus stations join the list of what to add. Pitches, golf courses and marinas now count as partly drawn, because they are only a ground colour.
 - The coverage table says that `start_date` is used and that `man_made` is fetched for new locks (0.290.3).
 
