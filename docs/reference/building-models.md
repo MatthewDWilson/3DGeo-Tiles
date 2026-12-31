@@ -36,6 +36,7 @@ Models of well-known buildings that the project has made itself. [ADR 0156](../d
 | National Tobacco Company Building | Napier | 0.10 m; 0.06 m on the parapets | 0.58 m; 1.28 m on the parapets, which it loses | 8,124 | Out of copyright; opt-in and removed on request |
 | Hokitika Clock Tower | Hokitika | 0.15 m in any direction | Nothing: the map has it as a point, so no build draws it | 14,548 | Taken as out of copyright; opt-in and removed on request |
 | Basilica of the Sacred Heart | Timaru | 0.23 m in any direction; 0.19 m on the tops of the towers | 0.42 m; 0.52 m on the tops of the towers, which it breaks up | 14,996 | Out of copyright; opt-in and removed on request |
+| Bath House (Rotorua Museum) | Rotorua | 0.22 m in any direction; 0.34 m on the turrets | 0.57 m; 2.21 m on the turrets, most of which it loses | 14,990 | The parts added from 1982 to 2011 may be in copyright: opt-in, removed on request |
 | ChristChurch Cathedral, before the 2011 earthquakes (the default) | Christchurch | 0.18 m on the roofs that still stand | 0.21 m on the same roofs; no tower or west front, which are gone | 14,698 | Out of copyright; opt-in and removed on request |
 | ChristChurch Cathedral, as surveyed in December 2024 | Christchurch | 0.15 m (median, not RMSE) from a 1 m grid | 0.31 m (median) | 7,954 | As above |
 
@@ -745,3 +746,31 @@ Distance from the LiDAR points of 2020, in any direction, in metres:
 - **Not seen:** the back. Its shape is from LiDAR, and its walls are plain brick, which is a guess.
 - **Simplified:** the courses of the stone are drawn only on the towers, and the drum has fewer brackets than the real one.
 - **Rights:** Petre died in 1918, so the design is out of copyright. The strengthening finished in 2020 added nothing to the outside that we could see.
+
+## Bath House (Rotorua Museum), Rotorua
+
+![Left: plain grey blocks with one steep roof. Right: the model, a long half-timbered building with orange tiled roofs, a tall middle block with a slender spire, and many small turrets](../evidence/building-models/rotorua-bath-house-current-code.jpg)
+
+*Left: what the code makes today from the same LiDAR. Right: the model. Drawn with a simple script, not in the viewer. Copyright in the underlying dataset from which this work has been derived is owned by BOPLASS Ltd, CC BY 4.0.*
+
+B. S. Corlett and Dr A. S. Wohlmann designed this building, which opened in 1908 as a government spa. The model shows it as it stood from 2011 until the strengthening of 2024 to 2026.
+
+Distance from the LiDAR points of 2022, in any direction, in metres:
+
+| Part | Points | The model, RMSE | Today's code, RMSE |
+|---|---|---|---|
+| All, above 288 m | 13,229 | 0.22 | 0.57 |
+| Roof of the tall block | 1,929 | 0.11 | 0.93 |
+| Paired gables | 4,455 | 0.19 | 0.59 |
+| Turrets | 276 | 0.34 | 2.21 |
+| End wings | 1,972 | 0.22 | 0.36 |
+| Links | 2,112 | 0.30 | 0.36 |
+| Verandahs | 2,024 | 0.18 | 0.40 |
+
+- **What it adds:** the spire, the turrets, the two viewing platforms, the dormers, the balcony and verandahs, every window, and the timber framing. Half of the points lie closer to today's shape (0.05 m) than to the model (0.09 m), because today's code fits each plain roof plane to the points.
+- **Sizes:** the roofs from LiDAR, and the walls from seven photographs whose cameras were worked out from LiDAR.
+- **By likeness:** the north end is the mirror of the south end, and the north half of the back is the mirror of the south half.
+- **Not seen:** the back walls behind the two verandahs next to the tall block. Their windows are a guess.
+- **Simplified:** the carved gable boards and small curved timbers are left out, and the round lattice at the front is drawn as crosses.
+- **The map's outline is too large:** it takes in about 360 m² of open ground at the back.
+- **Rights:** the design of 1908 is taken as out of copyright, though we didn't find when two people who helped with the plans died. The wings were extended between 1982 and 2011, and we didn't find who designed those parts.

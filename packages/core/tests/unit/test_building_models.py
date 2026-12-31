@@ -40,6 +40,7 @@ DIGESTS = {
     "parliamentary_library_wellington": "7eb16c1086c74ec5",
     "public_trust_wellington": "37b85b5ec9cc8811",
     "st_mary_of_the_angels_wellington": "4ed7b313a0a87d93",
+    "rotorua_bath_house": "bd26e648f1781016",
     "sacred_heart_timaru": "13b4e4e599e1af83",
     "sky_tower": "dd53224ae8aba9a2",
     "st_matthews_auckland": "2d104bf534ae923e",
@@ -615,6 +616,29 @@ def test_sacred_heart_timaru_matches_its_measurements() -> None:
     for z0, z1 in ((0.0, 14.0), (18.0, 27.0)):  # the south side mirrors the north side
         part = front[(front[:, 2] > z0) & (front[:, 2] < z1)]
         assert part[:, 0].max() == pytest.approx(-part[:, 0].min(), abs=2e-3)
+
+
+def test_rotorua_bath_house_matches_its_measurements() -> None:
+    """The heights that LiDAR gives, and what the two halves of the building share."""
+    m = models.build("rotorua_bath_house")
+    turn = np.radians(-91.67)
+    c, s = np.cos(turn), np.sin(turn)
+
+    def points(material: str) -> np.ndarray:
+        v = np.concatenate([q.vertices for q in m.solids if q.material == material])
+        return np.stack([v[:, 0] * c + v[:, 1] * s, v[:, 1] * c - v[:, 0] * s, v[:, 2] + 284.75], 1)
+
+    tile, render = points("tile"), points("render")
+    hall = tile[(np.abs(tile[:, 0]) < 0.01) & (np.abs(tile[:, 1]) > 12)]
+    assert hall[:, 2].max() == pytest.approx(305.8, abs=1e-3)
+    for side, top in ((1, 296.37), (-1, 296.12)):
+        end = tile[(tile[:, 0] * side > 50) & (tile[:, 0] * side < 53)]
+        assert end[:, 2].max() == pytest.approx(top, abs=1e-3)
+        for x in (27.1, 36.2):  # the ridges of the paired gables
+            ridge = tile[np.abs(tile[:, 0] - side * x) < 1e-3]
+            assert ridge[ridge[:, 1] < -19][:, 2].max() == pytest.approx(295.0, abs=1e-3)
+    assert render[:, 0].max() == pytest.approx(-render[:, 0].min(), abs=2e-3)
+    assert render[:, 2].min() == pytest.approx(280.9, abs=1e-3)
 
 
 def _groups() -> dict[str, list[models.Record]]:
