@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 from collections.abc import Iterator
+from pathlib import Path
 
 import pytest
 import shapely
@@ -197,3 +198,32 @@ def test_jacaranda_is_not_a_generic_choice_at_kaiapoi() -> None:
     names = ["oak_medium", "ash_medium", "jacaranda", "cabbage_tree", "multistem"]
     got = rg_mod.prefer_for_town(names, kaiapoi, 4)
     assert "jacaranda" not in got and "cabbage_tree" in got
+
+
+def test_a_genus_missing_in_a_gap_is_dropped_and_never_added(fake: None) -> None:
+    """ranges.GAPS_PATH: inside a gap the genus's entries are dropped, its models are not
+    added, and a row left with nothing keeps its other entries."""
+    f = _f({"Nativus localis": 1.0, "Relativus farus": 1.0}, absent=frozenset({"Nativus"}))
+    assert "Nativus localis" in f.dropped and "Nativus localis" not in f.weights
+    g = _f({"Nativus localis": 1.0}, absent=frozenset({"Addus"}))
+    assert not any(n.startswith("Addus") for n in g.weights)
+    h = _f({"Nativus localis": 1.0, "Exoticus farus": 1.0}, land="wetland", origin="native",
+           absent=frozenset({"Nativus"}))  # fmt: skip
+    assert h.row_route == "unfiltered" and h.weights == {"Exoticus farus": 1.0}
+
+
+def test_gaps_file_and_points(tmp_path: Path) -> None:
+    import json
+
+    p = tmp_path / "gaps.geojson"
+    p.write_text(json.dumps({"type": "FeatureCollection", "features": [{
+        "type": "Feature", "geometry": shapely.geometry.mapping(_box(170.0, -43.0, 0.5)),
+        "properties": {"id": "westland-beech", "genera": ["Nothofagus", "Fuscospora"],
+                       "source": "test"},
+    }]}))  # fmt: skip
+    assert rg_mod.gaps(_box(100.0, 0.0), p) == ()
+    gs = rg_mod.gaps(_box(170.2, -43.0), p)
+    assert [g.id for g in gs] == ["westland-beech"]
+    at = rg_mod.gaps_at(gs, [170.1, 171.0], [-43.0, -43.0])
+    assert at == [frozenset({"Nothofagus", "Fuscospora"}), frozenset()]
+    assert rg_mod.gaps(_box(170.2, -43.0), tmp_path / "none.geojson") == ()

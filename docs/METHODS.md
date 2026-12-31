@@ -3438,6 +3438,7 @@ With `vegetation.species_from_land: true`, tree species follow the land they sta
    - **Nothing left:** the row is used as it was.
    A stand-in's `reconstruction_method` says so. Products whose trees were chosen this way credit WCVP.
 8. **The generic choice** (a tree with no species) keeps the archetype's models that grow in the region (the species or its genus, native or introduced within 50 km). If there are none, it keeps those whose climate suits the biome. So a Kaiapoi street tree is no longer drawn as a jacaranda.
+9. **Gaps:** inside an area of `library/gaps.geojson` where a genus is naturally missing, such as the beech gap of central Westland, a natural-land tree's row loses that genus.
 
 ### Parameters
 

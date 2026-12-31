@@ -42,6 +42,8 @@ from shapely.geometry.base import BaseGeometry
 LIBRARY_DIR = Path(__file__).parent / "library"
 RANGES_PATH = LIBRARY_DIR / "ranges.json"
 AREAS_PATH = LIBRARY_DIR / "areas.geojson"
+#: Areas where a genus the ranges allow is naturally missing (the Westland beech gap).
+GAPS_PATH = LIBRARY_DIR / "gaps.geojson"
 CATALOGUE_PATH = LIBRARY_DIR / "catalogue.json"
 #: The rule's version, for the fingerprint (with the two files' digests).
 RULE_VERSION = "2"
@@ -128,8 +130,54 @@ def load() -> Ranges:
 
 
 def digests() -> dict[str, str]:
-    """The sha256 of the two data files, for the fingerprint."""
-    return {p.name: hashlib.sha256(p.read_bytes()).hexdigest() for p in (RANGES_PATH, AREAS_PATH)}
+    """The sha256 of the data files, for the fingerprint."""
+    return {
+        p.name: hashlib.sha256(p.read_bytes()).hexdigest()
+        for p in (RANGES_PATH, AREAS_PATH, GAPS_PATH)
+        if p.exists()
+    }
+
+
+@dataclass(frozen=True)
+class Gap:
+    """An area where ``genera`` are naturally missing, in CRS84."""
+
+    id: str
+    genera: frozenset[str]
+    geometry: BaseGeometry
+    source: str
+
+
+def gaps(aoi_crs84: BaseGeometry, path: Path | None = None) -> tuple[Gap, ...]:
+    """The gaps meeting the AOI (none when the library has no gaps file)."""
+    p = path or GAPS_PATH
+    if not p.exists():
+        return ()
+    doc = json.loads(p.read_text(encoding="utf-8"))
+    out = []
+    for f in doc.get("features") or ():
+        g = shapely.make_valid(shapely.geometry.shape(f["geometry"]))
+        if not g.intersects(aoi_crs84):
+            continue
+        pr = f.get("properties") or {}
+        raw = pr.get("genera") or pr.get("genus") or ()
+        genera = [raw] if isinstance(raw, str) else list(raw)
+        out.append(
+            Gap(str(pr.get("id", "")), frozenset(map(str, genera)), g, str(pr.get("source", "")))
+        )
+    return tuple(out)
+
+
+def gaps_at(site_gaps: tuple[Gap, ...], lon: object, lat: object) -> list[frozenset[str]]:
+    """For points in CRS84, the genera missing at each (an empty set where none)."""
+    import numpy as np
+
+    xs, ys = np.asarray(lon, dtype=float), np.asarray(lat, dtype=float)
+    out: list[set[str]] = [set() for _ in range(xs.size)]
+    for gp in site_gaps:
+        for i in np.flatnonzero(shapely.contains_xy(gp.geometry, xs, ys)):
+            out[int(i)] |= gp.genera
+    return [frozenset(o) for o in out]
 
 
 def credit() -> dict[str, str]:
@@ -317,10 +365,15 @@ def filter_entries(
     origin: str,
     biome: int | None,
     areas: SiteAreas,
+    absent: frozenset[str] = frozenset(),
 ) -> Filtered:
     """A mix row's ``entries`` (taxon names for trees, model names for low plants)
-    filtered by natural range, with catalogue models added (module docstring)."""
-    return _filter(tuple(sorted(entries.items())), kind, land, origin, int(biome or 0), areas)
+    filtered by natural range, with catalogue models added (module docstring).
+    ``absent``: genera naturally missing where the plant stands (:func:`gaps_at`); their
+    entries are dropped and none of their models added."""
+    return _filter(
+        tuple(sorted(entries.items())), kind, land, origin, int(biome or 0), areas, absent
+    )
 
 
 @lru_cache(maxsize=4096)
@@ -331,6 +384,7 @@ def _filter(
     origin: str,
     biome: int,
     areas: SiteAreas,
+    absent: frozenset[str] = frozenset(),
 ) -> Filtered:
     r = load()
     here, home = frozenset(areas.near), frozenset(areas.home)
@@ -339,9 +393,15 @@ def _filter(
     weights: dict[str, float] = {}
     routes: dict[str, str] = {}
     dropped: list[str] = []
+
+    def genus(name: str) -> str:
+        return (sci.get(name, "") if kind == "low" else name).split(" ")[0]
+
     for name, w in entries:
         rg = r.of(sci.get(name, "") if kind == "low" else name)
-        if rg is None:
+        if genus(name) in absent:
+            dropped.append(name)
+        elif rg is None:
             weights[name], routes[name] = w, "no_range"
         elif rg.native & here:
             weights[name], routes[name] = w, "in_range"
@@ -358,8 +418,10 @@ def _filter(
     no_climate: list[str] = []
     named = {n for n, _ in entries} | {sci.get(n, "") for n, _ in entries}
     for c in candidates(kind):
-        genus = c.scientific_name.split(" ")[0]
-        if c.name in named or c.scientific_name in named or genus in named:
+        c_genus = c.scientific_name.split(" ")[0]
+        if c.name in named or c.scientific_name in named or c_genus in named:
+            continue
+        if c_genus in absent:
             continue
         if land not in c.habitats:
             continue
@@ -384,6 +446,6 @@ def _filter(
             weights[n], routes[n] = share, "added"
     if weights:
         return Filtered(weights, routes, tuple(dropped), "filtered", tuple(no_climate))
-    # nothing fits: the row as it was
-    full = dict(entries)
+    # nothing fits: the row as it was, but for genera missing here (unless that is all)
+    full = {n: w for n, w in entries if genus(n) not in absent} or dict(entries)
     return Filtered(full, dict.fromkeys(full, "unfiltered"), (), "unfiltered", tuple(no_climate))
