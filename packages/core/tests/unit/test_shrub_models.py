@@ -253,7 +253,12 @@ def test_the_hedge_shrubs_leave_the_tree_models_their_species() -> None:
         assert trees[species] == "pittosporum_small"
     # desert shrubs are named: none of their genera is a street tree (ADR 0132, 31 Dec 2026)
     desert = {"brittlebush", "calotropis", "ruschia", "sagebrush"}
-    assert set(taxa.load_table().plants.values()) & set(sm.MODELS) == desert
+    # so are the town shrubs whose genus is never a street tree; a camellia or a rhododendron
+    # in an inventory keeps its genus's tree model
+    town = {"croton", "ixora", "lantana", "rosemary"}
+    table = taxa.load_table()
+    assert set(table.plants.values()) & set(sm.MODELS) == desert | town
+    assert not {"Camellia", "Camellia japonica", "Rhododendron"} & set(table.plants)
 
 
 def test_leaf_cards_are_single_sided(models: dict[str, inst.Model]) -> None:
