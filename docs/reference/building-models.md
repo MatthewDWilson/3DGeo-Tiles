@@ -17,6 +17,7 @@ Models of well-known buildings that the project has made itself. [ADR 0156](../d
 | Ferry Building | Auckland | 0.16 m | 0.30 m | 14,976 | Mostly out of copyright; the fifth storey of 1988 may not be: opt-in, removed on request |
 | Old Government Buildings | Wellington | 0.23 m | 0.44 m | 14,908 | Out of copyright; opt-in and removed on request |
 | Old St Paul's | Wellington | 0.24 m | 0.85 m | 7,974 | Out of copyright, without the vestry of 1944; opt-in and removed on request |
+| St Mary of the Angels | Wellington | 0.20 m; 0.11 m (median) on a survey not used for the shape | 0.46 m | 14,596 | Out of copyright; opt-in and removed on request |
 | ChristChurch Cathedral, before the 2011 earthquakes (the default) | Christchurch | 0.18 m on the roofs that still stand | 0.21 m on the same roofs; no tower or west front, which are gone | 14,698 | Out of copyright; opt-in and removed on request |
 | ChristChurch Cathedral, as surveyed in December 2024 | Christchurch | 0.15 m (median, not RMSE) from a 1 m grid | 0.31 m (median) | 7,954 | As above |
 
@@ -288,3 +289,22 @@ We have no Wellington site yet. For the comparison, we ran the project's roof re
 - **Guesses:** the windows of the south transept, the small transepts, the east end and the choir vestry, and the last window of the south aisle. No open photograph shows them.
 - **Left out for its rights:** the flat-roofed vestry of 1944, between the choir vestry and the altar's end. Its architect, William Gray Young, died in 1962, so by our rule its design is protected until the end of 2032.
 - **Simplified:** the wall boards are drawn wider apart than they are, and the stained glass is plain dark glass.
+
+## St Mary of the Angels, Wellington
+
+![Left, a grey shape with two blunt towers and no windows. Right, a church of orange brick and pale concrete: two towers with turrets, a rose window in a great arch, an arcade over a curved porch, and dark roofs with rows of small pinnacles](../evidence/building-models/st-mary-of-the-angels-current-code.jpg)
+
+*From the south-east. Left: what today's code makes from the map outline and LiDAR. Right: the model. Drawn with a simple script, not in the viewer. Contains data sourced from Toitū Te Whenua Land Information New Zealand and partners, CC BY 4.0.*
+
+Distance from the LiDAR points of 2019 to 2020, in metres:
+
+| Part | Points | Model: median | 90% within | RMSE | Today: median | 90% within | RMSE |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Whole church | 21,315 | 0.04 | 0.31 | **0.20** | 0.06 | 0.70 | **0.46** |
+| Towers, front and porch | 3,628 | 0.08 | 0.34 | **0.23** | 0.24 | 1.04 | **0.80** |
+
+- **Another survey agrees:** the median difference from the 1 m grid of 2025, which we didn't use for the shape, is 0.11 m. For the coarser grid of 2013 to 2014 it is 0.50 m.
+- **The street front** is measured from two photographs, taken decades apart. The turrets' tops came out at 42.93 m; the highest LiDAR point there is 42.98 m.
+- **Guesses:** the lower windows of the nave, the side windows of the chapels, the back, and the north side below the roofs, which is drawn like the south side. No open photograph shows them.
+- **Simplified:** the tracery of the windows. The statue over the front is a plain shape, because we don't know who made it or when.
+- **Rights:** the architect, Frederick de Jersey Clere, died in 1952. He had a partner, Llewellyn Williams, from 1919 to 1923. No source we read says that Williams worked on this church; the second check looks at this again.

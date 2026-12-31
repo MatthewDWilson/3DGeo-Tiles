@@ -1,0 +1,147 @@
+{
+ "name": "st_mary_of_the_angels_wellington",
+ "title": "St Mary of the Angels",
+ "city": "Wellington",
+ "country": "NZL",
+ "completed": 1922,
+ "ids": {
+  "osm": [
+   "w256656474"
+  ],
+  "wikidata": "Q1671102",
+  "overture": [
+   "a3b39f21-d00b-43eb-9457-1456c2381a64"
+  ]
+ },
+ "anchor": {
+  "lon": 174.7739297,
+  "lat": -41.2887734,
+  "region": "nz",
+  "horizontal_crs": "EPSG:2193",
+  "easting": 1748540.274,
+  "northing": 5427667.975,
+  "vertical_crs": "EPSG:7839",
+  "height_m": 13.0,
+  "height_reference": "NZVD2016; the ground on the south side, rounded (13.2 m). The street in front of the porch is at about 9.9 m",
+  "method": "A point under the nave's ridge, from the roofs in the LiDAR points"
+ },
+ "height_m": 30.0,
+ "model_licence": "CC-BY-4.0",
+ "model_credit": "3DGeo-Tiles building models",
+ "capture_method": "Measured from LiDAR and modelled in code.",
+ "made_by": "Written as code by the project's docs agent (Claude Opus 5.6) from the inputs listed here, 31 December 2026. No other 3D model was used or opened.",
+ "inputs": [
+  {
+   "kind": "lidar",
+   "title": "Wellington City, New Zealand 2019-2020 LiDAR (NZ19_Wellington), tile CL2_BQ31_2019_1000_2035",
+   "author": "Wellington City Council, Toitū Te Whenua Land Information New Zealand (2020); collected by Aerial Surveys, distributed by OpenTopography and LINZ",
+   "licence": "CC-BY-4.0",
+   "url": "https://doi.org/10.5069/G9K935QX",
+   "date": "2019-03-20 to 2020-03-14",
+   "used_for": "position, direction, outline, all roofs, parapets, buttresses, pinnacles, towers, the porch and the steps"
+  },
+  {
+   "kind": "photograph",
+   "title": "Crkva svete Marije Anđeoske.jpg",
+   "author": "August Dominus",
+   "licence": "CC0-1.0",
+   "url": "https://commons.wikimedia.org/wiki/File:Crkva_svete_Marije_An%C4%91eoske.jpg",
+   "date": "2023-11-18",
+   "used_for": "measured: the whole street front, with photograph 'St. Mary of the Angels, Catholic Church'; colours",
+   "sha1": "9e2a784c6a5bd6455b8c494319cf534e296cab2f"
+  },
+  {
+   "kind": "photograph",
+   "title": "St. Mary of the Angels, Catholic Church, Wellington City.jpg",
+   "author": "Archives New Zealand",
+   "licence": "CC-BY-2.0",
+   "url": "https://commons.wikimedia.org/wiki/File:St._Mary_of_the_Angels,_Catholic_Church,_Wellington_City.jpg",
+   "date": "undated; the file gives 30 January 2018, but the cars are much older",
+   "used_for": "measured: the street front, the east gable of the south chapel and the upper windows of the south side",
+   "sha1": "de3e5f9efd4d4efd0f2c785e77ddb13d89e3cf15"
+  },
+  {
+   "kind": "photograph",
+   "title": "Crkva svete Marije Anđeoske u Wellingtonu.jpg",
+   "author": "August Dominus",
+   "licence": "CC0-1.0",
+   "url": "https://commons.wikimedia.org/wiki/File:Crkva_svete_Marije_An%C4%91eoske_u_Wellingtonu.jpg",
+   "date": "2023-11-18",
+   "used_for": "the great arch, the rose window, the niche and the turrets, from below",
+   "sha1": "1f81e22c9d7331ca1b4e48c9eb7fb55ae4431d7c"
+  },
+  {
+   "kind": "photograph",
+   "title": "Wellington (6793546737).jpg",
+   "author": "itravelNZ® - New Zealand in your pocket™ from Auckland, New Zealand",
+   "licence": "CC-BY-2.0",
+   "url": "https://commons.wikimedia.org/wiki/File:Wellington_(6793546737).jpg",
+   "date": "2011-06-28",
+   "used_for": "the south side, the gable and the porch; colours",
+   "sha1": "599e63c29bcd56c0a7d87415e035f99eba2e107b"
+  },
+  {
+   "kind": "photograph",
+   "title": "St Mary of the Angels Wellington PA01.jpg",
+   "author": "Paora",
+   "licence": "CC0-1.0",
+   "url": "https://commons.wikimedia.org/wiki/File:St_Mary_of_the_Angels_Wellington_PA01.jpg",
+   "date": "2025-12-05",
+   "used_for": "the front as it is now",
+   "sha1": "da4cd160038beab65d7bc8a82abc4e72c96d3135"
+  },
+  {
+   "kind": "photograph",
+   "title": "Willis and Boulcott Streets, Wellington, with the Hotel St George under construction, 1930.jpg",
+   "author": "National Library NZ on The Commons",
+   "licence": "public domain",
+   "url": "https://commons.wikimedia.org/wiki/File:Willis_and_Boulcott_Streets,_Wellington,_with_the_Hotel_St_George_under_construction,_1930.jpg",
+   "date": "1930",
+   "used_for": "the south tower and its turret as first built, for comparison only",
+   "sha1": "b39978d0712735b4d4a090c7e602a54077e4b068"
+  }
+ ],
+ "accuracy": [
+  "Measured parts: a median of 0.04 m from the 21,315 LiDAR points that the survey marks as building or leaves unmarked, on and close to the church, 90% within 0.31 m, and an RMSE of 0.20 m. The model was shaped from the same points, so this isn't an independent test.",
+  "Another survey, not used for the shape: a median difference of 0.11 m from the 1 m surface grid of 2025, over 812 cells inside the outline. The older grid of 2013 to 2014 differs by 0.50 m.",
+  "Street front: the cameras of two photographs were worked out together, from points that LiDAR also measured. The turrets' tops came out at 42.93 m; the highest LiDAR point there is 42.98 m. Sizes on the two towers, measured separately, agree within about 0.15 m.",
+  "Upper windows of the south side and the south chapel's gable: measured in one photograph, within about 0.5 m.",
+  "Not in any open photograph we found, so guessed: the lower windows of the nave, the side windows of the chapels, the back, and the whole north side below the roofs, which is drawn like the south side.",
+  "The tracery of the windows is simplified. The statue is a plain shape.",
+  "Colours: judged from photographs."
+ ],
+ "rights": {
+  "architects": [
+   {
+    "name": "Frederick de Jersey Clere",
+    "died": 1952,
+    "note": "Architect of the church; plans of 1919 (Heritage New Zealand, List No. 36, which names no one else)."
+   }
+  ],
+  "design_copyright": "Expired by New Zealand's term (life plus 50 years) and by the policy's test, life plus 70: Clere died on 13 August 1952. One question is open: Wikipedia says that Clere was in partnership with Llewellyn Williams from 1919 until 1923, while the church was being built. No source we read says that Williams had a part in this design, and we found no year of death. The strengthening finished in 2017 is recent. Wikipedia says that the inside looks largely unchanged; no source mentions a change of design outside.",
+  "panorama_table": "Wikimedia Commons, Freedom of panorama table, New Zealand, Buildings: yes (read 31 December 2026). By the owner's rule this table decides (hub #24, 02:03 UTC 27 December 2026; confirmed for our own models on hub #65, 16:00 UTC 30 December 2026).",
+  "heritage_law": "Historic Place Category 1, List No. 36 (Heritage New Zealand).",
+  "trademarks": "Not searched yet. The New Zealand register asks for a captcha, and we don't get round those. The project's owner has offered to search by hand.",
+  "other": "The statue of Mary over the front is a sculpture whose maker and date we don't know. It is drawn as a plain tapered shape, not copied. The stained glass, the lettering on the porch and the sign boards are not modelled.",
+  "owner_terms": "The parish's website (smoa.org.nz) gave us no text to read on 31 December 2026, so its terms are not known.",
+  "archived": "Copies of the photographs' licence details and the heritage listing, read on 31 December 2026, are kept by the docs agent outside the repository."
+ },
+ "decision": {
+  "outcome": "use",
+  "design": "expired",
+  "opt_in": true,
+  "remove_on_request": true,
+  "release_alone": "after letters",
+  "conditions": [
+   "A letter goes to the parish before the model is released on its own, for example on Zenodo."
+  ],
+  "filled_by": "docs agent, 31 December 2026",
+  "approved_by": "The project's owner, in general: 'you should go ahead and merge others \"like this\" as they come', to be shown in batches of about ten (hub #65, 00:24 UTC 31 December 2026, about First Church). This holds only while the design is out of copyright without doubt.",
+  "second_check": null,
+  "open_points": [
+   "Second check: pending (styles agent). It should settle whether Llewellyn Williams, Clere's partner from 1919 to 1923, had a part in the design, and when he died. If he had, the model needs the owner's yes first.",
+   "The trade mark register still has to be searched for 'St Mary of the Angels'."
+  ]
+ },
+ "checked": "2026-12-31"
+}
