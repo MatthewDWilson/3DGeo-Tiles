@@ -17,12 +17,11 @@ from three_dgeo_tiles import crs
         ("my-utm50", ("EPSG:32650", "EPSG:3855"), 56.32, (117.70, 4.90, 117.85, 5.00)),
     ],
 )
-def test_heights_and_place(region, codes, separation, around, monkeypatch) -> None:
+def test_heights_and_place(region, codes, separation, around, monkeypatch, need_grid) -> None:
     monkeypatch.setenv(crs.REGION_ENV, region)
     reg = crs.region()
     assert (reg.horizontal_crs, reg.vertical_crs) == codes
-    if not (crs.proj_grid_dir() / reg.geoid_grid).is_file():
-        pytest.skip(f"{reg.geoid_grid} not fetched (pixi run fetch-geoid --region {region})")
+    need_grid()
     lon, lat, h = crs.vertical_transformer().transform(*reg.check_point, 0.0)
     assert reg.separation_range[0] < h < reg.separation_range[1]
     assert h == pytest.approx(separation, abs=0.05)

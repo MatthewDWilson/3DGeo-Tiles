@@ -19,7 +19,7 @@ The owner saw the Grossmünster in Zurich drawn with office windows (hub #65, 30
 2. **What is read from the block:** `shape`, `bay_m`, `storey_m`, `width`, `height`, `sill_m`, `frame_m`, `panes`, and `shutters` (drawn where at least half of a look's buildings have them, as in the gallery). The window's top stays 0.05 m below the next storey.
 3. **What is not:** `frame` colour. A wall texture is a grey tone that multiplies the building's wall colour, so the frame is a light tone of the wall.
 4. **Shapes:** `portrait`, `landscape`, `square` and `ribbon` are one rectangle in each bay; `none` is plain wall; `curtain` keeps its group's glazed texture.
-5. **Two new shapes** in the library's schema (`windows.shape`, library 0.47.0; the schema owner approved both):
+5. **Two new shapes** in the library's schema (`windows.shape`, library 0.48.0; the schema owner approved both):
    - `lancet`: a pointed head, two arcs rising 0.87 of the window's width;
    - `arched`: a round head, half a circle rising half the width.
    The head takes at most half the window's height.

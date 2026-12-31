@@ -176,13 +176,15 @@ def appearance(
     context: str | None = None,
     archetype: tuple[str, float, str] | None = None,
     tags: Mapping[str, str] | None = None,
+    year: int | None = None,
 ) -> tuple[tuple[int, int, int, int], tuple[int, int, int, int], dict[str, Any]]:
     """Facade colour from the style; the roof keeps its ortho colour when observed,
     else a fallback from the style (§5.10 measured-first rule). ``context`` is the
     building's context label: a matching ``context_rules`` entry overrides the building
     section (ADR 0072). ``archetype`` is ``(archetype, confidence, evidence)`` (ADR 0075),
     recorded and available to the rules. ``tags``: the footprint's OSM tags, for the
-    pack's landmark looks (ADR 0133). Returns (facade, roof, style_choices)."""
+    pack's landmark looks (ADR 0133); ``year``: its built year, for those with
+    ``built_years`` (row 47). Returns (facade, roof, style_choices)."""
     group = style.facade_group(group, archetype)  # ADR 0077 (opt-in per style)
     b, rule = style.building_section(context, group, archetype[0] if archetype else None)
     rng = style.rng(feature_id)
@@ -216,7 +218,7 @@ def appearance(
     doors: list[Mapping[str, Any]] = list(b["door"]["palette"]) if b.get("door") else []
     if style.pack_id is not None:  # ADR 0115: a look from the style's pack (opt-in)
         facade, roof = _pack_look(style, feature_id, b, group, context, archetype, roof_observed,
-                                  facade, roof, choices, tags, doors)  # fmt: skip
+                                  facade, roof, choices, tags, doors, year)  # fmt: skip
     if "door_colour" in choices:
         # Against the wall as drawn, once, after any pack look: a door almost the colour
         # of its wall takes another of the palette it came from (review on #327).
@@ -239,6 +241,7 @@ def _pack_look(
     choices: dict[str, Any],
     tags: Mapping[str, str] | None = None,
     doors: list[Mapping[str, Any]] | None = None,
+    year: int | None = None,
 ) -> tuple[str, tuple[int, ...]]:
     """The facade colour and roof colour with a look from the style's pack (ADR 0115),
     updating ``choices``; unchanged when the pack has no list for the building.
@@ -261,7 +264,7 @@ def _pack_look(
     the look's ``parapet`` is passed on for the facade code. The library's generic
     landmark looks (ADR 0136) are tried after the pack's own; ``landmark_source`` says
     which (``"pack"`` or ``"generic"``), and the index counts within it."""
-    landmark = style.pack_landmark(tags)
+    landmark = style.pack_landmark(tags, year)
     if landmark is not None:
         source, index, entry = landmark
         look = entry["look"]
@@ -269,6 +272,8 @@ def _pack_look(
         choices["landmark_source"] = source
         choices["landmark_index"] = index
         choices["landmark_id"] = str(entry["id"])
+        if entry.get("built_years") is not None and year is not None:
+            choices["landmark_built_year"] = year  # the year that chose it (row 47)
         if look.get("parapet"):
             choices["parapet"] = dict(look["parapet"])
     else:
@@ -1090,9 +1095,12 @@ def process_batch(job: dict[str, Any]) -> dict[str, Any]:
                 [form], [tuple(a["classes"])], [a["land"]], [b.get("context")], job["arch_cfg"],
                 [a.get("register")],
             )[0]  # fmt: skip
+        reg = (b.get("arch") or {}).get("register") or {}
+        year = landmarks.built_year(reg.get("year"), b.get("tags"))  # row 47
         facade_rgba, rgba, choices = appearance(
-            style, fid, b["group"], rgba, roof_observed, b.get("context"), arch, b.get("tags")
-        )
+            style, fid, b["group"], rgba, roof_observed, b.get("context"), arch, b.get("tags"),
+            year,
+        )  # fmt: skip
         if b.get("arch") is not None:
             choices.update(register_choices(b["arch"].get("register")))
         if auto:
@@ -2546,7 +2554,11 @@ PROPERTY_KEYS = (
 
 
 def _property_row(r: Mapping[str, Any]) -> dict[str, Any]:
-    return {k: r[k] for k in PROPERTY_KEYS if r.get(k) is not None}
+    from three_dgeo_tiles.evidence import evidence_of
+
+    # the evidence is derived from the whole record, which also knows whether the roof
+    # colour was observed (ADR 0150 §3); the table itself carries only PROPERTY_KEYS
+    return {**evidence_of(r), **{k: r[k] for k in PROPERTY_KEYS if r.get(k) is not None}}
 
 
 # ---------------------------------------------------------------- stage
@@ -2579,7 +2591,8 @@ class BuildingsStage:
     # 31: the area check no longer rejects a model for rounding (ADR 0016)
     # 32: roofer 1.1.0-beta.2, and the surface check against cranes (ADR 0016)
     # 33: a bridge deck's points are left out of the buildings below it (ADR 0016, #381)
-    algorithm_version = "33"
+    # 34: open roofs that stand on a bridge are left out (ADR 0016)
+    algorithm_version = "34"
     writes_tileset = True  # tiles.version enters the fingerprint (ADR 0087)
     # context (ADR 0072): each building's context label selects its style rule
     upstream: tuple[str, ...] = ("prepare", "features", "terrain", "context")
@@ -2596,7 +2609,8 @@ class BuildingsStage:
         edit would not rebuild. Without either, None: the fingerprint is unchanged."""
         style = style_of(ctx)
         extra: dict[str, Any] = {}
-        if ctx.config["buildings"].get("deck_check"):
+        bcfg = ctx.config["buildings"]
+        if bcfg.get("deck_check") or bcfg.get("bridge_roof"):
             # the deck heights are measured with the transport stage's own settings
             extra["deck_profile"] = dict(ctx.config["transport"]["bridges"])
         rt = style.section("building").get("roof_texture") or {}
@@ -2685,6 +2699,9 @@ class BuildingsStage:
             raise StageError(
                 f"buildings.street_conflict.mode must be one of {STREET_CONFLICT_MODES}"
             )
+        bridge_roof = dict(cfg.get("bridge_roof") or {"mode": "keep"})
+        if bridge_roof["mode"] not in decks.BRIDGE_ROOF_MODES:
+            raise StageError(f"buildings.bridge_roof.mode must be one of {decks.BRIDGE_ROOF_MODES}")
         roofer = roofer_path()
         found = roofer_version(roofer)
         if found != ROOFER_VERSION:
@@ -2836,6 +2853,36 @@ class BuildingsStage:
                 pack_styles[pid] = style.with_pack(str(pid))
             return pack_styles[pid]
 
+        deck_cfg = cfg.get("deck_check")
+        bridge_lines = (
+            decks.deck_lines(
+                gpd.read_parquet(feats.dir / feats.outputs["transport"]["file"]).to_dict("records"),
+                road["width_by_class"],
+                float(road["default_width_m"]),
+            )
+            if (deck_cfg or bridge_roof["mode"] == "drop") and "transport" in feats.outputs
+            else []
+        )
+        on_bridge: dict[str, float] = {}
+        if bridge_lines and bridge_roof["mode"] == "drop" and "dsm" in prep.outputs:
+            dsm_file, dem_file = (prep.dir / prep.outputs[k]["file"] for k in ("dsm", "dem"))
+            on_bridge = decks.roofs_on_bridges(
+                (
+                    (str(f), _str_or_none(c), decks.mapped_level(p), g)
+                    for f, c, p, g in zip(
+                        gdf["feature_id"],
+                        gdf["class"],
+                        gdf["source_properties"],
+                        gdf.geometry.values,
+                        strict=True,
+                    )
+                ),
+                bridge_lines,
+                lambda box: (RasterProbe(dsm_file, box), RasterProbe(dem_file, box)),
+                ctx.config["transport"]["bridges"],
+                bridge_roof,
+            )
+        bridge_roofs: dict[str, float] = {}
         on_street: list[str] = []
         owned: dict[Cell, list[dict[str, Any]]] = {}
         base_rows: dict[str, dict[str, Any]] = {}
@@ -2846,6 +2893,9 @@ class BuildingsStage:
             if not aoi.contains(rp):
                 continue
             if row["feature_id"] in replaced_set:
+                continue
+            if row["feature_id"] in on_bridge:
+                bridge_roofs[row["feature_id"]] = on_bridge[row["feature_id"]]
                 continue
             if shares[row["feature_id"]] >= float(conflict["min_share"]):
                 on_street.append(row["feature_id"])
@@ -2911,16 +2961,6 @@ class BuildingsStage:
             )
         }
         door_terrain = TerrainAt(terrain_meshes, grid.cell_size(leaf))
-        deck_cfg = cfg.get("deck_check")
-        bridge_lines = (
-            decks.deck_lines(
-                gpd.read_parquet(feats.dir / feats.outputs["transport"]["file"]).to_dict("records"),
-                road["width_by_class"],
-                float(road["default_width_m"]),
-            )
-            if deck_cfg and "transport" in feats.outputs
-            else []
-        )
         jobs: dict[str, dict[str, Any]] = {}
         for l2 in sorted(owned):
             bl = owned[l2]
@@ -3387,6 +3427,11 @@ class BuildingsStage:
             "buildings": len(official),
             "replaced_overture": len(replaced),
             "replaced_feature_ids": replaced,
+        }
+        qa["bridge_roof"] = {  # open roofs on a bridge: id, and the deck's height (m)
+            **bridge_roof,
+            "count": len(bridge_roofs),
+            "deck_above_ground_m": dict(sorted(bridge_roofs.items())),
         }
         qa["street_conflict"] = {
             **conflict,

@@ -354,6 +354,18 @@
      "exclude": {
       "$ref": "#/$defs/tag_match"
      },
+     "built_years": {
+      "type": "array",
+      "minItems": 2,
+      "maxItems": 2,
+      "items": {
+       "type": [
+        "integer",
+        "null"
+       ]
+      },
+      "description": "Row 47: [from, to], inclusive, null for no bound. When set and the footprint's built year is known (the building register, or OSM start_date), the entry is skipped if the year is outside it; with no known year it matches as before. Unlike the descriptive 'eras', this is read."
+     },
      "look": {
       "$ref": "#/$defs/look"
      }

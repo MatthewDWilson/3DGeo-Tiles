@@ -91,3 +91,13 @@ Kaiapoi POC, R4 product `2dc5db84fc596a27` → `97bb7ffa8a090ad0`:
 | Validator | 0 errors | 0 errors, 0 warnings |
 
 Screenshots: `docs/evidence/m10/bridges/before-after.jpg` (motorway river bridge, overpass with the motorway beneath, Williams Street and Smith Street) and `deck-ends.jpg`. Both are described in dev PR 18.
+
+## Amendment, 31 December 2026: decks under an open roof
+
+**Problem.** The footpaths of Grafton Bridge at Auckland were drawn as wavy ribbons up to 3 m above the road deck. Shelters cover them, so the DSM there is the shelter's roof. The grade limit does not help, because the roof covers the whole length.
+
+**Decision.** DSM samples under an open roof on a mapped bridge take the height of a deck beside it at the same level. Without such a deck they are left out and filled in from the other stations. The test for these roofs is the one the buildings stage uses (ADR 0016, amendment of 31 December 2026), without its height test. A deck that no roof reaches is measured as before.
+
+**Alternatives measured at Grafton:** leaving the samples out alone puts the footpaths 2.2 m too low (nothing is left to measure, so the deck is flat between its ground ends); a low percentile of the samples gives jumps of 9 to 11 m.
+
+**Effect.** Of 1,788 decks at 18 sites, four move by more than 0.3 m, all at Auckland. Two are the Grafton footpaths. The other two are pavements at 46 to 47 m under bus-shelter canopies at 50 to 51 m, checked in the aerial photo and the LiDAR.
