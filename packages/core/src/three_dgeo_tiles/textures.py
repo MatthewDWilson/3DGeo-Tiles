@@ -106,6 +106,79 @@ def facade(
     return _jpeg(rgb)
 
 
+@cache
+def opening(
+    seed: int = 0,
+    size: int = 256,
+    width: float = 0.4,
+    height: float = 0.5,
+    sill: float = 0.3,
+    frame: tuple[float, float] = (0.02, 0.02),
+    panes: tuple[int, int] = (1, 1),
+    arch: float = 0.0,
+    contrast: float = 0.5,
+    shutter: float = 0.0,
+    pointed: bool = True,
+) -> bytes:
+    """One facade bay by one storey with a look's own window (ADR 0115, ADR 0157): a
+    pane ``width`` of the bay wide and centred, from ``sill`` of the storey up by
+    ``height``, with a light frame (``frame``: its width as shares of the bay and of the
+    storey), glazing bars for ``panes`` (across, up) and a sill. ``arch``: the top part
+    of the height (a share of the storey) taken by the head's curve: two arcs to a
+    point, as a lancet's (``pointed``), or half a circle; 0 is a flat head.
+    ``shutter``: the width of a darker panel each side (a share of the bay).
+    ``width`` 0 draws plain wall. Tones as :func:`facade`."""
+    rng = np.random.Generator(np.random.PCG64(seed))
+    render = 0.96 + 0.04 * _field(rng, size, size / 64)
+    rgb = np.stack([render, render, render], axis=-1)
+    if width <= 0 or height <= 0:
+        return _jpeg(rgb)
+    v, u = _uv(size)
+    fu, fv = frame
+    top = sill + height
+    spring = top - arch
+
+    def inside(grow_u: float, grow_v: float) -> npt.NDArray[np.bool_]:
+        """The opening, grown by a margin (the frame's outer edge)."""
+        half = width / 2 + grow_u
+        x = np.abs(u - 0.5)
+        box = (x <= half) & (v >= sill - grow_v) & (v <= spring)
+        if arch <= 0:
+            return box | ((x <= half) & (v > spring) & (v <= top + grow_v))
+        # Pointed: two arcs, each centred on the other side's springing point, so the
+        # half-width falls from the full one at the springing to none at the point.
+        t = np.clip((v - spring) / (arch + grow_v), 0.0, 1.0)
+        if pointed:
+            narrow = half * (np.sqrt(1.0 - 0.75 * t * t) - 0.5) / 0.5
+        else:
+            narrow = half * np.sqrt(1.0 - t * t)
+        return box | ((v > spring) & (v <= top + grow_v) & (x <= narrow))
+
+    pane = inside(0.0, 0.0)
+    in_frame = inside(fu, fv)
+    nx, ny = max(int(panes[0]), 1), max(int(panes[1]), 1)
+    bars = np.zeros_like(pane)
+    for k in range(1, nx):
+        bars |= np.abs(u - (0.5 - width / 2 + width * k / nx)) < fu / 3
+    for k in range(1, ny):
+        bars |= np.abs(v - (sill + height * k / ny)) < fv / 3
+    ledge = (np.abs(u - 0.5) <= width / 2 + 2 * fu) & (v >= sill - 2.5 * fv) & (v < sill - fv)
+    if shutter > 0:
+        side = np.abs(u - 0.5)
+        panel = (
+            (side > width / 2 + fu) & (side <= width / 2 + fu + shutter)
+            & (v >= sill) & (v <= spring)
+        )  # fmt: skip
+        slat = 0.80 + 0.06 * np.cos(2 * np.pi * (v - sill) / max(height, 1e-6) * 14)
+        for c in range(3):
+            rgb[..., c] = np.where(panel, slat, rgb[..., c])
+    glass = 1.0 - contrast * (0.85 + 0.15 * _field(rng, size, size / 16))
+    rgb[in_frame] = 0.98
+    rgb[ledge] = 0.88
+    _cool_glass(rgb, pane & ~bars, glass)
+    return _jpeg(rgb)
+
+
 def _uv(size: int) -> tuple[npt.NDArray[np.float64], npt.NDArray[np.float64]]:
     """(v, u) grids in [0, 1); v = 0 at the bottom row."""
     v = (size - 1 - np.arange(size))[:, None] / size

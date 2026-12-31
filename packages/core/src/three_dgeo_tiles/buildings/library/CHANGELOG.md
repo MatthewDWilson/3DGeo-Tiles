@@ -4,6 +4,10 @@
 
 - **Tanks, silos and water towers matched by `man_made`, and conservatories as glasshouses** (building kinds, V2b items 1 and 1b). The `silo` look now also matches a building outline tagged `man_made=silo` or `man_made=storage_tank`. Worldwide, 285k of the 422k tank buildings are `building=yes` with `man_made=storage_tank` (taginfo, 30 Dec 2026), so matching on the building tag alone missed about three in four. A new `water-tower` look (concrete, some brick and render, small shaft windows, flat roof) matches `building=water_tower` or `man_made=water_tower`, ahead of `silo`, so a tower is not drawn as a tank. The `glasshouse` look also matches `building=conservatory`. A building's own `man_made` tag reaches the stage from 0.290.3 (#436); older locks need `osm.way_tags` locked again. The water tower's colours are judgement, not yet checked against photographs.
 
+## 0.48.0 — 2026-12-31
+
+- **Two window shapes: `lancet` and `arched`** (`shared.schema.json`, `windows.shape`; ADR 0157). Both are tall openings sized by `width`, `height` and `sill_m` as `portrait` is. `lancet` has a pointed head (two arcs, rising 0.87 of the window's width), `arched` a round one (a semicircle, rising half the width). The schema owner approved both. No look uses them yet: the church looks are switched in a later release, from the photograph count in ADR 0157 (round-headed about twice as common as pointed).
+
 ## 0.47.0 — 2026-12-31
 
 - **Churches by the year they were built** (register row 47). The generic `church` look is now limited to buildings built up to 1945 (`built_years: [null, 1945]`), and a new `church-modern` look, with the same tags, takes those built from 1946. It has plain render, concrete and brick walls, tall plain windows and a lower roof, so a post-war church or parish hall reads as a church or hall, not an office. Without a known year, a building keeps the old look, as before. In Zurich, 4 of the 24 buildings with the church look change (1959, 1959, 1965 and 1980). Its colours are judgement, not yet checked against photographs.

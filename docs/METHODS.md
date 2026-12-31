@@ -3355,7 +3355,7 @@ The `furniture` stage runs only when the style has a `furniture` section ([ADR 0
 | `parked_cars` | **By rule**, in a share of the car-park bays and, as an option, in kerbside strips | 0116, 0134 |
 | `wires` | Between mapped poles that are joined by a mapped line | 0123 |
 
-- **Position.** An object mapped on the carriageway is moved to its edge. If that is further than `max_move_m`, it is dropped. Objects stand on the drawn terrain.
+- **Position.** An object mapped on the carriageway is moved to its edge. If that is further than `max_move_m`, it is dropped. Objects stand on the drawn terrain. On a bridge they stand on its deck ([ADR 0112](decisions/0112-street-furniture-and-kerbs.md), amendment of 31 December 2026): an object that belongs to a street (a lamp placed by rule, a sign, a signal, a gate, a car in a kerbside bay) follows that street's own deck, and a mapped object takes the deck's height when the source gives it a level of 1 or more, or a bridge tag, and its point lies over a mapped deck. The deck heights are the transport stage's, and the margin and the blend back to the terrain past the deck's end are those of the barriers (`barriers.bridges`). A mapped object without a level over a high deck stays on the terrain and is listed in `furniture_qa.json` under `on_bridges.left_on_the_ground`.
 - **Direction.** The mapped direction, if there is one. Otherwise an object faces the nearest street.
 - **Side of the road** comes from the region's `traffic_side`.
 - **Out of the way (ADR 0112, amendment of 29 December 2026).** A sign or signal never stands in a carriageway: it moves back along its own road, else outwards, and is left out when no place is clear. A lamp placed by rule keeps to the road side of a footpath. A bus shelter across the edge of a raised footpath moves off it when a clear place is within 3 m. Kerbside cars and parking strips keep `corner_clear_m` (6 m) clear of joining streets and `stop_clear_m` (6 m) of bus stops.
@@ -3403,13 +3403,13 @@ With `vegetation.species_from_land` on, and a style that names no plants of its 
 
 1. **Which plants.** The plant mix for the site is picked once, at the AOI's centre: by ecoregion, then country, then biome. Each land class takes the mix's `low` list, a list of model names with weights. The water edge takes the wetland list.
 2. **Where.** The cells of the land map are joined into zones by land class. These rules then apply:
-   - Scrub and wetland are planted. Forest is a planted class, but gets no plants yet: the mixes name two ferns for temperate forest, and the stage has no models for them, so QA lists them under `unknown_models`.
+   - Scrub and wetland are planted. Forest is planted as an understorey (two ferns in the temperate mixes), and only under or beside trees: where the surface model is at least 3 m above the ground, or within 2 m of such a place. The land map's forest cells are coarse and take in clearings and paddock edges. Where there is no surface model, or it has a hole, the forest plants stay.
    - Grassland is planted only where the map says its origin is native. Global land cover gives no origin, so with global data alone no grassland is planted.
    - Bare land is planted only within 500 m of mapped sea, because the mixes' bare plants are dune plants.
    - Mapped lawns and fields (park, grass, garden, pitch, golf course, residential, farmland and similar) are not planted.
    - Built land, cropland, orchard, mangrove, water and unknown cells are not planted.
 3. **Water.** The water edge is a 3 m strip beside water and comes before the land classes. Raupō and kuawa grow in shallow water, so they stand only in a 2 m margin of water at least 5 m wide. Nothing is planted beside drains, ditches, swimming pools, reflecting pools, fountains and wastewater ponds, nor along the sea.
-4. **How densely.** Each land class has a share of lattice cells that are planted: grassland 0.7, wetland 0.7, scrub 0.6, forest 0.2, bare 0.15. A tall model stands in loose groups 2.5 m apart, any other in drifts 0.8 m apart. These values are estimates.
+4. **How densely.** Each land class has a share of lattice cells that are planted: grassland 0.7, wetland 0.7, scrub 0.6, forest 0.2, bare 0.15. A tall model stands in loose groups 2.5 m apart, any other in drifts 0.8 m apart. Three plants have their own spacing: pūrei in drifts 1.5 m apart, bracken in drifts 2.0 m apart and crown fern in loose groups 1.0 m apart. These values are estimates.
 5. **Everything else is as for a style:** the clearances, the placing by lattice and hash, the two tile levels and the limits.
 
 The landcover stage's site record, the version of these rules and a digest of the mixes join the stage's fingerprint only when plants are chosen this way. QA gains `from_land`: the mix of each class, models the library does not have, and the area of each zone.

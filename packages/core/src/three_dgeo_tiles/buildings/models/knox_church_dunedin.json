@@ -1,0 +1,141 @@
+{
+ "name": "knox_church_dunedin",
+ "title": "Knox Church",
+ "city": "Dunedin",
+ "country": "NZL",
+ "completed": 1876,
+ "ids": {
+  "osm": [
+   "w381857615"
+  ],
+  "wikidata": "Q4504852",
+  "overture": [
+   "8368ab07-9e26-487e-bde0-bb4b7c6edf86"
+  ]
+ },
+ "anchor": {
+  "lon": 170.507156,
+  "lat": -45.8674313,
+  "region": "nz",
+  "horizontal_crs": "EPSG:2193",
+  "easting": 1406514.628,
+  "northing": 4917659.68,
+  "vertical_crs": "EPSG:7839",
+  "height_m": 13.0,
+  "height_reference": "NZVD2016; the ground in front of the church and beside the street front (12.7 to 13.2 m). On the uphill side the ground rises to about 17 m, and the street is about 11.3 m, below a retaining wall",
+  "method": "The axis of the spire, from the LiDAR points on it"
+ },
+ "height_m": 47.0,
+ "model_licence": "CC-BY-4.0",
+ "model_credit": "3DGeo-Tiles building models",
+ "capture_method": "Measured from LiDAR and modelled in code.",
+ "made_by": "Written as code by the project's docs agent (Claude Opus 5.6) from the inputs listed here, 31 December 2026. No other 3D model was used or opened.",
+ "inputs": [
+  {
+   "kind": "lidar",
+   "title": "Dunedin and Mosgiel, Otago, New Zealand 2021 LiDAR (NZ21_Dunedin), tile CL2_CE17_2021_1000_2922",
+   "author": "Otago Regional Council, Toitū Te Whenua Land Information New Zealand (2022); collected by AAM, distributed by OpenTopography and LINZ",
+   "licence": "CC-BY-4.0",
+   "url": "https://doi.org/10.5069/G91J97ZM",
+   "date": "2021-06-24",
+   "used_for": "position, direction and outline; every roof; the walls' places; the tower, the spire and the places and heights of the pinnacles; the cameras of three photographs"
+  },
+  {
+   "kind": "photograph",
+   "title": "Emerald Hours in New Zealand (1906) · Lowth · 181.jpg",
+   "author": "Unknown photographer; from Alys Lowth, Emerald Hours in New Zealand (1906), page 181",
+   "licence": "public domain",
+   "url": "https://commons.wikimedia.org/wiki/File:Emerald_Hours_in_New_Zealand_(1906)_%C2%B7_Lowth_%C2%B7_181.jpg",
+   "date": "1906",
+   "used_for": "measured, with its camera worked out from LiDAR: the front, the stair room and the front of the tower",
+   "sha1": "234ff0f8ff65213b5c13083edcbaa5b5847ce356"
+  },
+  {
+   "kind": "photograph",
+   "title": "Prezbiterska crkva u novozelandskom gradu Dunedinu.jpg",
+   "author": "August Dominus",
+   "licence": "CC0-1.0",
+   "url": "https://commons.wikimedia.org/wiki/File:Prezbiterska_crkva_u_novozelandskom_gradu_Dunedinu.jpg",
+   "date": "2023-12-01",
+   "used_for": "measured, with its camera worked out from LiDAR: the transept, the porch, the low aisle and the lower tower; colours",
+   "sha1": "98e795d00d3438587c60937744c7fab1523a4aa3"
+  },
+  {
+   "kind": "photograph",
+   "title": "Prezbiterska crkva u Dunedinu.jpg",
+   "author": "August Dominus",
+   "licence": "CC0-1.0",
+   "url": "https://commons.wikimedia.org/wiki/File:Prezbiterska_crkva_u_Dunedinu.jpg",
+   "date": "2023-12-01",
+   "used_for": "measured, with its camera worked out from LiDAR: the upper tower and the spire",
+   "sha1": "bea1f73ae0f56c3410d270d297525e848a13c18c"
+  },
+  {
+   "kind": "photograph",
+   "title": "Exterior view of Knox Church, Dunedin, ca 1925 ATLIB 288113.png",
+   "author": "Albert Percy Godber (1875-1949), Godber Collection, Alexander Turnbull Library",
+   "licence": "public domain",
+   "url": "https://commons.wikimedia.org/wiki/File:Exterior_view_of_Knox_Church,_Dunedin,_ca_1925_ATLIB_288113.png",
+   "date": "about 1925",
+   "used_for": "the stair room's uphill side, and the roof",
+   "sha1": "587c5bde201c297469cff3fded12d0e2cbb2ce96"
+  },
+  {
+   "kind": "photograph",
+   "title": "Knox Church, Dunedin (Picturesque Dunedin).jpg",
+   "author": "Unknown photographer; from Alexander Bathgate (editor), Picturesque Dunedin (1890)",
+   "licence": "public domain",
+   "url": "https://commons.wikimedia.org/wiki/File:Knox_Church,_Dunedin_(Picturesque_Dunedin).jpg",
+   "date": "1890",
+   "used_for": "that the front and the street side have not changed since",
+   "sha1": "aebf1833a10934bb35bf0fd06635bd084611df23"
+  }
+ ],
+ "accuracy": [
+  "Measured parts: a median of 0.04 m from 5,448 LiDAR points of 2021 that the survey marks as building or leaves unmarked, within 0.6 m of the church's outline; 90% within 0.09 m, and an RMSE of 0.14 m. The model was shaped from the same points, so this isn't an independent test.",
+  "The survey marks most of the tower's points as high vegetation, so they aren't in that figure. On the 248 points of the pinnacles and the spire the RMSE is 0.07 m.",
+  "Windows, doors, buttresses and tips of the front and the street side: measured in one photograph of about 1906 and two of 2023. Their cameras were worked out together from points that LiDAR also measured. The points agree within about 0.1 m in the photographs of 2023 and 0.35 m in that of 1906. Thin tips could stand higher than their highest LiDAR point: by 0.0 to 0.3 m in the result, and 0.8 m for the cross on the front.",
+  "The height counts the iron finial on the spire. Two sources give the spire as 50.3 m (Heritage New Zealand) and 51 m (Wikipedia). Ours is 47.0 m above the ground beside it, and about 48.7 m above the street.",
+  "The west side below the roofs is a copy of the street side, except the stair room. The back isn't in any open photograph that we found, and has plain walls.",
+  "Colours: judged from photographs."
+ ],
+ "rights": {
+  "architects": [
+   {
+    "name": "Robert Arthur Lawson",
+    "died": 1902,
+    "note": "Architect of the church as built (Heritage New Zealand, List No. 4372, which gives his years as 1833 to 1902)."
+   },
+   {
+    "name": "David Ross",
+    "died": 1908,
+    "note": "Began the work to an earlier design, and was dismissed in January 1873 (the same listing). His years are from Wikipedia."
+   }
+  ],
+  "design_copyright": "Expired by New Zealand's term (life plus 50 years) and by the policy's test, life plus 70. Heritage New Zealand's listing also has a vestry (1931), a furnace room (1935), spire repairs (1994) and a rear extension (2001), and names no designer for any of them. The low flat block at the back, which is probably the extension of 2001, is left out. We don't know whether the gabled wing across the back is Lawson's or the vestry of 1931; here it is a plain block with a roof and one window. The front and the street side look the same in the photographs of 1890, 1906 and 2023, as far as each shows them, apart from the small roof vents, which are gone.",
+  "panorama_table": "Wikimedia Commons, Freedom of panorama table, New Zealand, Buildings: yes (read 31 December 2026). Not needed, because the design is out of copyright.",
+  "heritage_law": "On the New Zealand Heritage List as No. 4372, Category 1. A listing covers work on the building, not models of it.",
+  "trademarks": "Not searched yet. The New Zealand register asks for a captcha, and we don't get round those. The project's owner makes the search by hand (row T19 of issue #361).",
+  "other": "A church in use. The carvings, signs, fence, lamps and the pictures in the windows are not modelled.",
+  "owner_terms": "Five pages of the church's website (knoxchurch.org.nz, read 31 December 2026) have no rule about photographs, filming or commercial images. We didn't find who owns the building. The church's old address, knoxchurch.net, now leads to an unrelated site, so don't use it for the letter.",
+  "archived": "Copies of the photographs' licence details, read on 31 December 2026, are kept by the docs agent outside the repository."
+ },
+ "decision": {
+  "outcome": "use with conditions",
+  "design": "expired",
+  "opt_in": true,
+  "remove_on_request": true,
+  "release_alone": "after letters",
+  "conditions": [
+   "A letter goes to the building's owner before the model is released on its own, for example on Zenodo.",
+   "The building's name and shape are not used in the project's branding, product names, logos or thumbnails, and nothing suggests that its owner endorses the project."
+  ],
+  "filled_by": "docs agent, 31 December 2026",
+  "approved_by": "The project's owner, in general: 'I would like us to do a range of models for key buildings' (hub #65, 22:16 UTC 30 December 2026). After seeing the batch of ten models that this one is in: 'All look good.' (hub #65, 11:57 UTC 31 December 2026).",
+  "second_check": "Passed. styles agent, 31 December 2026 (12:20 UTC). Rights and sources checked against the landmark policy (section 6.3) at #472 head 52d22c19; the licence, author and sha1 of its 5 Wikimedia Commons inputs confirmed on Commons the same day (all CC BY 2.0 to 4.0, CC0 or public domain; none share-alike).",
+  "open_points": [
+   "The search of New Zealand's trade mark register, which the project's owner makes (row T19 of issue #361)."
+  ]
+ },
+ "checked": "2026-12-31"
+}
