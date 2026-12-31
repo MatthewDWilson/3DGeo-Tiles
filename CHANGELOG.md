@@ -5,8 +5,7 @@ All notable changes to 3DGeo-Tiles are recorded here. The format loosely follows
 ## [0.290.2] — 2026-12-31
 
 ### Added
-- Notes for the paper and for listings at 1.0 (`docs/PAPER-NOTES.md`): two works to cite, how WorldKit's evidence terms compare with ours, and draft entries for Geoscope and Roam Here.
-- OpenStreetMap tags by worldwide use: sports pitches, building parts, and golf courses, marinas and bus stations join the list of what to add. Pitches, golf courses and marinas now count as partly drawn, because they are only a ground colour.
+- **What each input adds to a product** (`scripts/evaluate/input_removal.py`; METHODS section 12): Zurich built with everything, then without one input at a time, then from global data only, and scored against the official buildings and the LiDAR. Without LiDAR the median building is 5.1 m too short; without the national terrain, 5.9 m. The experiment has its own profile, `ch-zurich-global`. No product changes.
 
 ## [0.290.1] — 2026-12-31
 
