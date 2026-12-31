@@ -28,8 +28,8 @@ from __future__ import annotations
 
 import math
 
-from three_dgeo_tiles.buildings.models.mesh import Model, Point
-from three_dgeo_tiles.buildings.models.walls import Section, Walls, arched, rect
+from three_dgeo_tiles.buildings.models.mesh import Model
+from three_dgeo_tiles.buildings.models.walls import Front, Section, arched, bow, rect
 
 #: The pavement at the corner, which is height 0 in the finished model.
 DATUM = 2.6
@@ -49,8 +49,6 @@ MATERIALS: dict[str, tuple[str, float]] = {
     "glazing": ("#9fb0b6", 0.3),
     "glass": ("#2b3034", 0.25),
 }
-
-Plan = list[tuple[float, float]]
 
 #: Where each front starts, and the way it runs (degrees from east, anticlockwise).
 FRONTS: dict[str, tuple[tuple[float, float], float]] = {
@@ -121,12 +119,6 @@ COURT_BOX = (
 )  # fmt: skip
 
 
-def _bow(half: float, rise: float, z: float, steps: int = 5) -> Section:
-    """The top of a flat arch, from right to left."""
-    return [(half * math.cos(math.pi * k / steps), z + rise * math.sin(math.pi * k / steps))
-            for k in range(steps + 1)]  # fmt: skip
-
-
 def _along(front: str, s: float, out: float) -> tuple[float, float]:
     """East and north of a point ``s`` along a front and ``out`` in front of it."""
     (x, y), deg = FRONTS[front]
@@ -134,32 +126,8 @@ def _along(front: str, s: float, out: float) -> tuple[float, float]:
     return x + s * c + out * n, y + s * n - out * c
 
 
-class _Front(Walls):
-    """A piece of a front in its own axes: the front's line is y = 0 and the street is -y."""
-
-    def __init__(self, name: str) -> None:
-        super().__init__(Model(name))
-
-    def on(self, material: str, section: Section, at: float, out: float, deep: float = 0.25) -> None:  # noqa: E501  # fmt: skip
-        """A flat shape at ``at``, from ``deep`` behind to ``out`` in front of the line."""
-        self.m.prism(material, [(at + u, z) for u, z in section], "y", -out, deep - out)
-
-    def band(self, material: str, x0: float, x1: float, z0: float, z1: float, out: float, back: float = 0.8) -> None:  # noqa: E501  # fmt: skip
-        self.box(material, x0, x1, -out, back, z0, z1)
-
-    def sash(self, at: float, half: float, z0: float, z1: float, out: float) -> None:
-        self.on("glass", rect(half, z0, z1), at, out + 0.02)
-
-    def hood(self, at: float, half: float, z: float, rise: float, bowed: bool, out: float) -> None:
-        top = _bow(half, rise, z) if bowed else [(half, z), (0.0, z + rise), (-half, z)]
-        self.on("stone", [(-half, z - 0.15), (half, z - 0.15), *top], at, out, 0.7)
-
-    def brackets(self, x0: float, x1: float, step: float, z0: float, z1: float, back: float, out: float) -> None:  # noqa: E501  # fmt: skip
-        """The row of brackets under a cornice."""
-        n = max(1, round((x1 - x0) / step))
-        for k in range(n):
-            x = x0 + (k + 0.5) * (x1 - x0) / n
-            self.m.prism("stone", [(-back, z0), (-back, z1), (-out, z1)], "x", x - 0.15, x + 0.15)
+class _Front(Front):
+    """A piece of one of the four buildings' fronts."""
 
     def pediment(self, at: float, half: float, z: float, rise: float, out: float, deep: float) -> None:  # noqa: E501  # fmt: skip
         """A gable: a sunk face between two sloping mouldings, with a roof behind."""
@@ -178,40 +146,6 @@ class _Front(Walls):
         if pots:
             for y in (0.8, 1.4):
                 self.m.rod("pots", (at, y, 23.1), (at, y, 24.32), 0.17, 0.13, 5)
-
-    def mesh(self, material: str, roof: tuple[dict[str, Point], str], z0: float) -> None:
-        """A roof of triangles, closed by upright sides and a flat bottom at ``z0``."""
-        points, text = roof
-        keys = list(points)
-        faces: list[tuple[int, int, int]] = []
-        for word in text.split(","):
-            i, j, k = (keys.index(name) for name in word.split())
-            (ax, ay, _), (bx, by, _), (cx, cy, _) = (points[keys[n]] for n in (i, j, k))
-            left = (bx - ax) * (cy - ay) - (by - ay) * (cx - ax) > 0
-            faces.append((i, j, k) if left else (i, k, j))
-        n = len(keys)
-        verts: list[Point] = [points[k] for k in keys]
-        verts += [(x, y, z0) for x, y, _ in points.values()]
-        edges = {(f[a], f[(a + 1) % 3]) for f in faces for a in range(3)}
-        tris = faces + [(n + i, n + k, n + j) for i, j, k in faces]
-        for i, j in sorted(e for e in edges if (e[1], e[0]) not in edges):
-            tris += [(i, n + i, n + j), (i, n + j, j)]
-        self.m.add(material, verts, tris)
-
-    def upright(self, material: str, plan: Plan, z0: float, z1: float) -> None:
-        """A solid on a convex plan, anticlockwise from above."""
-        n = len(plan)
-        v: list[Point] = [(x, y, z) for z in (z0, z1) for x, y in plan]
-        tris = [(0, k + 1, k) for k in range(1, n - 1)]
-        tris += [(n, n + k, n + k + 1) for k in range(1, n - 1)]
-        for k in range(n):
-            j = (k + 1) % n
-            tris += [(k, j, n + j), (k, n + j, n + k)]
-        self.m.add(material, v, tris)
-
-    def put(self, part: _Front, turn_deg: float, at: tuple[float, float]) -> None:
-        """Adds ``part``, turned about its own origin and moved to ``at``."""
-        self.m.solids += part.m.placed(turn_deg, (0, 0)).placed(0, (-at[0], -at[1])).solids
 
     # -- No. 1 ------------------------------------------------------------------------
 
@@ -246,7 +180,7 @@ class _Front(Walls):
             self.band("wall", x - 0.5, x + 0.5, 4.9, 7.1, 0.05)
             self.band("ochre", x - 0.65, x + 0.65, FOOT, 4.9, 0.2)
             self.box("stone", x - 0.5, x + 0.5, -0.95, 0.1, 10.4, 11.35)
-            cap = [(x - 0.55, 11.3), (x + 0.55, 11.3)] + [(x + u, z) for u, z in _bow(0.55, 0.35, 11.4)]  # noqa: E501  # fmt: skip
+            cap = [(x - 0.55, 11.3), (x + 0.55, 11.3)] + [(x + u, z) for u, z in bow(0.55, 0.35, 11.4)]  # noqa: E501  # fmt: skip
             self.m.prism("stone", cap, "y", -1.0, 0.1)
         self.box("stone", at - 1.95, at + 1.95, -0.85, -0.6, 10.4, 11.15)
         self.on("stone", arched(1.5, FOOT, 7.0, 10), at, 0.1 - LOW)
@@ -352,7 +286,7 @@ def _number_one(w: _Front) -> None:
     f.box("stone", 1.0, 4.9, 0.55, 2.0, 21.0, 21.85)
     f.box("wall", 1.2, 4.7, 0.8, 2.0, 21.85, 23.4)
     f.box("stone", 1.1, 4.8, 0.7, 2.0, 22.85, 23.05)
-    f.on("stone", [(-1.75, 23.4), (1.75, 23.4), *_bow(1.75, 0.5, 23.42, 8)], 2.95, -0.65, 1.2)
+    f.on("stone", [(-1.75, 23.4), (1.75, 23.4), *bow(1.75, 0.5, 23.42, 8)], 2.95, -0.65, 1.2)
     f.box("stone", 1.5, 4.4, 0.95, 2.3, 23.4, 24.12)
     for x in (0.7, 5.2):
         f.box("stone", x - 0.4, x + 0.4, 0.95, 2.4, 21.0, 23.1)
@@ -365,10 +299,10 @@ def _number_one(w: _Front) -> None:
         ("stone", 4.5, 2.8, 10.0, 10.43), ("stone", 4.3, 2.45, 10.4, 11.3),
     ):  # fmt: skip
         full = math.asin(half / radius)
-        bow = [(radius * math.sin(a), -radius * math.cos(a))
+        edge = [(radius * math.sin(a), -radius * math.cos(a))
                for a in (full * (k / 6 - 1) for k in range(13))]  # fmt: skip
         back = 2.9 if z0 < 10.4 else 3.55
-        w.upright(mat, [(x - 1.05, y - 38.45) for x, y in [*bow, (half, -back), (-half, -back)]], z0, z1)  # noqa: E501  # fmt: skip
+        w.upright(mat, [(x - 1.05, y - 38.45) for x, y in [*edge, (half, -back), (-half, -back)]], z0, z1)  # noqa: E501  # fmt: skip
 
 
 def _number_two(w: _Front) -> None:
@@ -389,7 +323,7 @@ def _number_two(w: _Front) -> None:
     f.pediment(23.13, 1.9, 22.45, 0.78, 0.55, 1.6)
     f.pediment(mid, 4.6, 22.45, 1.55, 0.55, 2.2)
     f.box("stone", 11.8, 14.1, 0.6, 2.5, 22.5, 25.6)
-    f.m.prism("stone", [(11.6, 25.5), (14.3, 25.5), *[(mid + u, z) for u, z in _bow(1.35, 0.4, 25.7)]], "y", 0.4, 2.7)  # noqa: E501  # fmt: skip
+    f.m.prism("stone", [(11.6, 25.5), (14.3, 25.5), *[(mid + u, z) for u, z in bow(1.35, 0.4, 25.7)]], "y", 0.4, 2.7)  # noqa: E501  # fmt: skip
     for x in (0.5, mid - 7.15, mid - 3.2, mid + 3.2, mid + 7.15, 25.75):  # the giant order
         f.on("wall", rect(0.42, 9.9, 16.2), x, 0.3 - UP)
         f.on("stone", [(-0.42, 16.1), (0.42, 16.1), (0.56, 16.95), (-0.56, 16.95)], x, 0.4 - UP)
@@ -479,7 +413,7 @@ def _number_four(w: _Front) -> None:
     f.box("stone", 0.0, 9.75, 0.15, 0.55, 17.3, 18.5)
     for x in (2.5, 8.4):
         f.box("stone", x - 0.95, x + 0.95, 0.05, 0.75, 17.3, 18.95)
-        f.on("stone", [(-0.95, 18.9), (0.95, 18.9), *_bow(0.95, 0.5, 18.95)], x, -0.05, 0.7)
+        f.on("stone", [(-0.95, 18.9), (0.95, 18.9), *bow(0.95, 0.5, 18.95)], x, -0.05, 0.7)
     w.put(f, FRONTS["four"][1], FRONTS["four"][0])
 
 

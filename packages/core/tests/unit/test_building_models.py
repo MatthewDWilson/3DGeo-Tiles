@@ -14,6 +14,7 @@ from three_dgeo_tiles.buildings.models import mesh
 OPEN = ("CC0-1.0", "CC-BY-4.0", "CC-BY-3.0", "CC-BY-2.5", "CC-BY-2.0", "public domain")
 #: A changed shape must be a decision: update this with the model.
 DIGESTS = {
+    "auckland_town_hall": "0f95c8337c8dff10",
     "beehive": "d1600c600a60801e",
     "christchurch_cathedral_2024": "6f52d5f90d3a8258",
     "christchurch_cathedral_before_2011": "3b4f5840d8843084",
@@ -325,6 +326,21 @@ def test_old_bank_arcade_matches_its_measurements() -> None:
         behind = -(pots[:, :2] - start) @ [np.sin(a), -np.cos(a)]
         assert np.sum(np.abs(behind - 0.8) < 0.01) == count / 2
         assert np.sum(np.abs(behind - 1.4) < 0.01) == count / 2
+
+
+def test_auckland_town_hall_matches_its_measurements() -> None:
+    """The flagpole over the tower where LiDAR has it, the great hall's ridge, and the four
+    clock faces round the tower at one height."""
+    m = models.build("auckland_town_hall")
+    top = max(m.solids, key=lambda s: float(s.vertices[:, 2].max())).vertices
+    assert top[:, 2].max() == pytest.approx(68.57 - 21.85, abs=0.001)
+    assert top[:, :2].mean(axis=0) == pytest.approx([30.32, 44.07], abs=0.02)
+    slate = np.concatenate([s.vertices for s in m.solids if s.material == "slate"])
+    assert slate[:, 2].max() == pytest.approx(42.2 - 21.85, abs=0.001)
+    dials = np.array([s.vertices.mean(axis=0) for s in m.solids if s.material == "dial"])
+    assert len(dials) == 4
+    assert np.ptp(dials[:, 2]) < 1e-6
+    assert dials[:, :2].mean(axis=0) == pytest.approx([30.32, 44.07], abs=0.02)
 
 
 def _groups() -> dict[str, list[models.Record]]:

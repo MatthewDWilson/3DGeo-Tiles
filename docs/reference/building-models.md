@@ -22,6 +22,7 @@ Models of well-known buildings that the project has made itself. [ADR 0156](../d
 | Parliament House | Wellington | 0.25 m; 0.22 m (median) on a survey not used for the shape | 0.29 m | 13,612 | Mostly out of copyright; the low storey of the 1990s behind the parapets may not be. A government building in use: opt-in, removed on request |
 | Public Trust Building | Wellington | 0.30 m; 0.15 m on the fronts and the tower | 0.43 m | 14,896 | Out of copyright; opt-in and removed on request |
 | Old Bank Arcade | Wellington | 0.24 m; 0.13 m on the fronts of No. 1 | 0.53 m | 14,884 | Out of copyright, with one open question; opt-in and removed on request |
+| Auckland Town Hall | Auckland | 0.26 m; 0.17 m on the tower | 0.61 m | 14,908 | Out of copyright; opt-in and removed on request |
 | ChristChurch Cathedral, before the 2011 earthquakes (the default) | Christchurch | 0.18 m on the roofs that still stand | 0.21 m on the same roofs; no tower or west front, which are gone | 14,698 | Out of copyright; opt-in and removed on request |
 | ChristChurch Cathedral, as surveyed in December 2024 | Christchurch | 0.15 m (median, not RMSE) from a 1 m grid | 0.31 m (median) | 7,954 | As above |
 
@@ -408,3 +409,28 @@ Distance from the LiDAR points of 2019 to 2020, in metres:
 - **Not seen:** the front of No. 4, which no open photograph shows. It has its measured ledges, but no windows. A photograph under CC BY or CC0 would let us finish it.
 - **Left out:** the carving, the words on the building, the signs, and the modern canopies over the pavement. Their points aren't counted, and neither are those on the taller buildings next door.
 - **Rights:** the designers died between 1904 and 1944, so the four buildings are out of copyright. We didn't find who designed the arcade's work of the 1990s. The parts of the roof that may belong to it are plain shapes.
+
+## Auckland Town Hall
+
+![Left, a grey wedge with a jagged tower and lumpy roofs. Right, a cream building in the shape of a wedge on dark stone, with a round end, a clock tower with a green dome, rows of windows and slate roofs](../evidence/building-models/auckland-town-hall-current-code.jpg)
+
+*From the north. Left: what today's code makes from the map outline and LiDAR. Right: the model. Drawn with a simple script, not in the viewer. Contains data sourced from Toitū Te Whenua Land Information New Zealand and partners, CC BY 4.0.*
+
+A wedge between Queen Street and Aotea Square, with two halls, a council chamber and a clock tower over its round end. J. J. Clark and his son E. J. Clark designed it, and it opened in 1911.
+
+Distance from the LiDAR points of 2024, in metres:
+
+| Part | Points | Model: median | 90% within | RMSE | Today: median | 90% within | RMSE |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Whole building | 52,261 | 0.08 | 0.31 | **0.26** | 0.06 | 0.49 | **0.61** |
+| Tower | 1,823 | 0.08 | 0.28 | **0.17** | 0.21 | 0.72 | **0.69** |
+| Front to the square | 4,565 | 0.08 | 0.27 | **0.20** | 0.23 | 0.78 | **0.50** |
+| Front to Queen Street | 3,514 | 0.07 | 0.29 | **0.21** | 0.34 | 1.18 | **0.62** |
+| Roofs | 42,177 | 0.08 | 0.32 | **0.28** | 0.05 | 0.28 | **0.62** |
+
+- **Scaffolding in the survey:** in 2024 the round end stood behind scaffolding. Its points aren't counted, and we shaped that part from the surveys of 2013 and 2016 instead. There the RMSE is 0.20 m and 0.21 m.
+- **Two other surveys agree:** on the rest of the building, which we didn't shape from them, the RMSE is 0.24 m for 2013 and 0.30 m for 2016.
+- **Measured in three photographs:** we worked out where each camera stood from corners that LiDAR shows, and read the windows from there. One is a view from the Sky Tower. One was taken in 1924, and it shows the southern half of the front to Queen Street better than any open photograph of today.
+- **Not seen:** the ground floor behind the verandah on Queen Street, and the back, against the next building. They are plain walls.
+- **Left out:** the carving, the signs and flags, the modern canopies over the doors to the square, and the fence and steps at the round end.
+- **Rights:** the designers died in 1915 and 1950, so the design is out of copyright.
