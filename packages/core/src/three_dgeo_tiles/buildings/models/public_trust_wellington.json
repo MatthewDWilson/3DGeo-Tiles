@@ -1,0 +1,134 @@
+{
+ "name": "public_trust_wellington",
+ "title": "Public Trust Building",
+ "city": "Wellington",
+ "country": "NZL",
+ "completed": 1909,
+ "ids": {
+  "osm": [
+   "w256795827"
+  ],
+  "wikidata": "Q24189426",
+  "overture": [
+   "01bd0346-50b7-4477-b416-51b212c5a146"
+  ]
+ },
+ "anchor": {
+  "lon": 174.7763748,
+  "lat": -41.280989,
+  "region": "nz",
+  "horizontal_crs": "EPSG:2193",
+  "easting": 1748762.71,
+  "northing": 5428528.02,
+  "vertical_crs": "EPSG:7839",
+  "height_m": 1.9,
+  "height_reference": "NZVD2016; the pavement round the building, which lies between 1.8 and 2.1 m",
+  "method": "A point inside the building; walls, roofs and direction from the LiDAR points"
+ },
+ "height_m": 34.5,
+ "model_licence": "CC-BY-4.0",
+ "model_credit": "3DGeo-Tiles building models",
+ "capture_method": "Measured from LiDAR and modelled in code.",
+ "made_by": "Written as code by the project's docs agent (Claude Opus 5.6) from the inputs listed here, 31 December 2026. No other 3D model was used or opened.",
+ "inputs": [
+  {
+   "kind": "lidar",
+   "title": "Wellington City, New Zealand 2019-2020 LiDAR (NZ19_Wellington), tile CL2_BQ31_2019_1000_1935",
+   "author": "Wellington City Council, Toitū Te Whenua Land Information New Zealand (2020); collected by Aerial Surveys, distributed by OpenTopography and LINZ",
+   "licence": "CC-BY-4.0",
+   "url": "https://doi.org/10.5069/G9K935QX",
+   "date": "2019-03-20 to 2020-03-14",
+   "used_for": "position, direction, the lines of both fronts, cornices, the round gables, the tower and dome, all roofs, the low roofs at the back; the scale of the drawing"
+  },
+  {
+   "kind": "photograph",
+   "title": "Public Trust Building plans.jpg",
+   "author": "John Campbell (drawing); photograph by Muir and Mackinlay in the Auckland Weekly News",
+   "licence": "public domain",
+   "url": "https://commons.wikimedia.org/wiki/File:Public_Trust_Building_plans.jpg",
+   "date": "1907-04-11",
+   "used_for": "measured: the architect's elevation to Stout Street, with every window, column and dormer of that front and the tower",
+   "sha1": "cd28320dc51a1e06c81663273bc654e3cbaf97b3"
+  },
+  {
+   "kind": "photograph",
+   "title": "Public Trust Office Building, Wellington - New Zealand - DSC00115.jpg",
+   "author": "Daderot",
+   "licence": "CC0-1.0",
+   "url": "https://commons.wikimedia.org/wiki/File:Public_Trust_Office_Building,_Wellington_-_New_Zealand_-_DSC00115.jpg",
+   "date": "2024-10-14",
+   "used_for": "what was built differently from the drawing: the balconies under the gables, the door in Stout Street; a check of the tower's windows; colours",
+   "sha1": "05a9a564047b1289a3185d093d4621b3957b8ef5"
+  },
+  {
+   "kind": "photograph",
+   "title": "Architecture of Wellington - Te Whanganui-a-Tara - WellingtonArchitecture9201.jpg",
+   "author": "lumoplank",
+   "licence": "CC0-1.0",
+   "url": "https://commons.wikimedia.org/wiki/File:Architecture_of_Wellington_-_Te_Whanganui-a-Tara_-_WellingtonArchitecture9201.jpg",
+   "date": "before 2026-08-04",
+   "used_for": "the entrance, the front to Lambton Quay, the order of columns and windows on the tower; colours",
+   "sha1": "1ca5e80a94ab6b834220ede5188577a93ed303e3"
+  },
+  {
+   "kind": "photograph",
+   "title": "Public Trust Office Building, Wellington 6146.jpg",
+   "author": "Bruce Tuten",
+   "licence": "CC-BY-2.0",
+   "url": "https://commons.wikimedia.org/wiki/File:Public_Trust_Office_Building,_Wellington_6146.jpg",
+   "date": "2011-02-06",
+   "used_for": "the same parts, seen from further away",
+   "sha1": "8f42e254ac9dc7e4a39b6c9aa8e76434ab98543b"
+  }
+ ],
+ "accuracy": [
+  "Measured parts: a median of 0.07 m from 19,635 LiDAR points that the survey marks as building or leaves unmarked, within 0.6 m of the building's outline; 90% within 0.40 m, and an RMSE of 0.30 m. On the two fronts and the tower (6,293 points) the RMSE is 0.15 m; on the tower alone (2,267 points) it is 0.12 m. Not counted: points on the walls of the next buildings, which stand inside the outline at both back corners. The model was shaped from the same points, so this isn't an independent test.",
+  "Another survey, as a 1 m surface grid that was not used for the shape: the median difference from the survey of 2025 is 0.08 m, and the median size of the difference is 0.40 m, over 635 cells.",
+  "Windows, columns and dormers: from the drawing of 1907. One scale, 0.050 m to a pixel, puts both gables where LiDAR has them. Levels were set by the ledges that LiDAR measured.",
+  "The drawing was checked against the photograph of 2024. The tower's windows are 3.0 m apart there and 3.05 m in the model. With the camera worked out, five points that weren't used for it agree within about 0.5 m. The photograph's perspective had been corrected, so its camera is only roughly known, and some points on the tower don't fit.",
+  "The front to Lambton Quay: its line, width, gable and height are measured in LiDAR. Its windows are taken to be the same as in the gabled bays on Stout Street, as the photographs show. The entrance and the balconies are judged from photographs, not measured.",
+  "Not seen in any open photograph: the back. Its walls are plain; its roofs are measured.",
+  "Colours: judged from photographs."
+ ],
+ "rights": {
+  "architects": [
+   {
+    "name": "John Campbell",
+    "died": 1942,
+    "note": "Government architect; named as the designer by Heritage New Zealand (List No. 224)."
+   },
+   {
+    "name": "Llewelyn Richards",
+    "died": 1945,
+    "note": "Designed it with Campbell, says Wikipedia's article on Campbell, citing Martin (2004); Heritage New Zealand doesn't name them. The year has this one source."
+   }
+  ],
+  "design_copyright": "Expired, by New Zealand's term (life plus 50 years) and by the policy's test, life plus 70 (Richards: the end of 2015). Reid Brothers of San Francisco had proposed a steel frame in 1904, which was rejected; the brothers died between 1932 and 1944. We found no later change to the outside: the work of 2014 to 2015 is described as cleaning and repair.",
+  "panorama_table": "Not needed. Wikimedia Commons, Freedom of panorama table, New Zealand, Buildings: yes (read 31 December 2026).",
+  "heritage_law": "Historic Place Category 1 on the New Zealand Heritage List, No. 224 (Heritage New Zealand's page, read 31 December 2026). A listing covers work on the building, not models of it.",
+  "trademarks": "Not searched yet. The New Zealand register asks for a captcha, and we don't get round those. The project's owner makes the search by hand (row T13 of issue #361). Public Trust still trades, so its name is probably registered.",
+  "other": "A private office building. The words on the building, its signs and flags are left out.",
+  "owner_terms": "We didn't find who owns the building now. The website of Public Trust, which built it, refused automated reading.",
+  "archived": "Copies of the photographs' licence details, read on 31 December 2026, are kept by the docs agent outside the repository."
+ },
+ "decision": {
+  "outcome": "use with conditions",
+  "design": "expired",
+  "opt_in": true,
+  "remove_on_request": true,
+  "release_alone": "after letters",
+  "conditions": [
+   "A letter goes to the building's owner before the model is released on its own, for example on Zenodo.",
+   "The building's name and shape are not used in the project's branding, product names, logos or thumbnails, and nothing suggests that Public Trust endorses the project."
+  ],
+  "filled_by": "docs agent, 31 December 2026",
+  "approved_by": "The project's owner, in general, for landmark models that are out of copyright: 'go ahead and merge others \"like this\" as they come, but please send me in batches of about 10 so that I can check' (hub #65, 00:24 UTC 31 December 2026). They have not seen this model yet.",
+  "second_check": null,
+  "open_points": [
+   "Second check: pending (styles agent).",
+   "The search of New Zealand's trade mark register, which the project's owner makes (row T13 of issue #361).",
+   "A second source for the year in which Llewelyn Richards died."
+  ]
+ },
+ "checked": "2026-12-31"
+}

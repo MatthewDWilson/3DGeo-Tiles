@@ -20,6 +20,7 @@ Models of well-known buildings that the project has made itself. [ADR 0156](../d
 | St Mary of the Angels | Wellington | 0.20 m; 0.11 m (median) on a survey not used for the shape | 0.46 m | 14,596 | Perhaps in copyright, through one of its two architects: opt-in, removed on request |
 | Parliamentary Library | Wellington | 0.30 m; 0.16 m without the rooflights, which are left out | 0.55 m | 14,936 | Mostly out of copyright; the rear, rebuilt in the 1990s, may not be. A government building in use: opt-in, removed on request |
 | Parliament House | Wellington | 0.25 m; 0.22 m (median) on a survey not used for the shape | 0.29 m | 13,612 | Mostly out of copyright; the low storey of the 1990s behind the parapets may not be. A government building in use: opt-in, removed on request |
+| Public Trust Building | Wellington | 0.30 m; 0.15 m on the fronts and the tower | 0.43 m | 14,896 | Out of copyright; opt-in and removed on request |
 | ChristChurch Cathedral, before the 2011 earthquakes (the default) | Christchurch | 0.18 m on the roofs that still stand | 0.21 m on the same roofs; no tower or west front, which are gone | 14,698 | Out of copyright; opt-in and removed on request |
 | ChristChurch Cathedral, as surveyed in December 2024 | Christchurch | 0.15 m (median, not RMSE) from a 1 m grid | 0.31 m (median) | 7,954 | As above |
 
@@ -358,3 +359,26 @@ Distance from the LiDAR points of 2019 to 2020, in metres:
 - **Simplified:** the carving, the brackets under the cornice, and the low storey behind the parapets, which is a plain shape without windows. The coat of arms over the door is a plain block.
 - **Left out:** the bridges to the Library and the Beehive, flagpoles, and the carved posts of Te Kāhui Mōuri in front of the building.
 - **Rights:** the designers John Campbell, Claude Paton and Charles Lawrence died in 1942, 1953 and 1933, so their design is out of copyright. The low storey behind the parapets was added in the 1990s by designers we haven't found named, so it may still be in copyright.
+
+## Public Trust Building, Wellington
+
+![Left, a grey shape with a rounded corner and a jagged roof edge, and a taller grey wall at its far end. Right, a stone and red brick building with a round corner tower under a green dome, three round gables, rows of columns and windows, and green dormers](../evidence/building-models/public-trust-current-code.jpg)
+
+*From the south. Left: what today's code makes from the map outline and LiDAR. Right: the model. Drawn with a simple script, not in the viewer. Contains data sourced from Toitū Te Whenua Land Information New Zealand and partners, CC BY 4.0.*
+
+Distance from the LiDAR points of 2019 to 2020, in metres:
+
+| Part | Points | Model: median | 90% within | RMSE | Today: median | 90% within | RMSE |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Whole building | 19,635 | 0.07 | 0.40 | **0.30** | 0.10 | 0.58 | **0.43** |
+| Fronts and tower | 6,293 | 0.06 | 0.20 | **0.15** | 0.17 | 0.62 | **0.43** |
+| Tower | 2,267 | 0.05 | 0.16 | **0.12** | 0.16 | 0.73 | **0.56** |
+
+- **Measured in the architect's own drawing:** a newspaper published the elevation to Stout Street in April 1907, before the building was finished. LiDAR gives its scale, and it gives every window, column and dormer. A photograph of 2024 shows that the building went up as drawn, except for the balconies under the gables.
+- **The front to Lambton Quay** has the same bay as Stout Street, at the same height, so the model uses the same parts.
+- **The tall wall in the left picture** is the next building's, which stands just inside the map outline. The model leaves it out, and its points aren't counted.
+- **Another survey agrees:** the median difference from the 1 m grid of 2025, which we didn't use for the shape, is 0.08 m, and the median size of the difference is 0.40 m.
+- **Judged by eye:** the entrance and the balconies.
+- **Not seen:** the back, which no open photograph shows. Its walls are plain, but its roofs are measured.
+- **Left out:** the carving, the words on the building, and the signs.
+- **Rights:** the designers John Campbell and Llewelyn Richards died in 1942 and 1945, so the design is out of copyright. The year for Richards has one source.

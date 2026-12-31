@@ -26,6 +26,7 @@ DIGESTS = {
     "old_st_pauls_wellington": "c8a09c53da9d2d02",
     "parliament_house_wellington": "81b5c41da69fb8f8",
     "parliamentary_library_wellington": "3a4619e52b00797f",
+    "public_trust_wellington": "ad73b769456e8c85",
     "st_mary_of_the_angels_wellington": "289ef8ab9fada779",
     "sky_tower": "dd53224ae8aba9a2",
     "st_matthews_auckland": "2d104bf534ae923e",
@@ -290,6 +291,23 @@ def test_parliament_house_matches_its_measurements() -> None:
     assert np.diff(row) == pytest.approx([4.07] * 7, abs=0.001)
     porch = np.sort(front[front @ y < -8] @ y)
     assert porch == pytest.approx([-26.9, -22.92, -17.92, -13.94], abs=0.001)
+
+
+def test_public_trust_matches_its_measurements() -> None:
+    """The dome over the corner, the three round gables, equally high, and the tower's
+    windows, evenly about the entrance."""
+    m = models.build("public_trust_wellington")
+    a = np.radians(34.3)
+    x, y = [np.cos(a), np.sin(a), 0.0], [-np.sin(a), np.cos(a), 0.0]
+    dome = next(s.vertices for s in m.solids if s.material == "copper" and len(s.vertices) > 200)
+    assert dome.mean(axis=0) @ x == pytest.approx(-20.62, abs=0.01)
+    assert dome.mean(axis=0) @ y == pytest.approx(-3.55, abs=0.01)
+    assert dome[:, 2].max() == pytest.approx(30.0 - 1.9, abs=0.001)
+    glass = [s.vertices.mean(axis=0) for s in m.solids if s.material == "glass"]
+    round_windows = [c for c in glass if abs(c[2] - (22.9 - 1.9)) < 0.001]
+    assert len(round_windows) == 3
+    street = sorted(float(c @ x) for c in round_windows)[1:]
+    assert street == pytest.approx([-14.03, 9.46], abs=0.01)
 
 
 def _groups() -> dict[str, list[models.Record]]:
