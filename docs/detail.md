@@ -26,7 +26,7 @@ Leave out `--season time-slider` or `--vehicles` if you don't want them.
 
 ## Street detail
 
-**Give `--style detailed` to `acquire` too.** The building styles need two sources from OpenStreetMap that no profile lists: boundaries and landmark tags. Without the boundaries, the build stops with `--style auto needs the osm.boundaries source in the lock`. If you already have a source lock, add only those two:
+**Give `--style detailed` to `acquire` too.** The building styles need two sources from OpenStreetMap that no profile lists: boundaries and landmark tags. Without the boundaries, the build stops at once and says that the lock has no `osm.boundaries` source. This can also happen after a full `acquire`, if OpenStreetMap's server was too busy to answer. To add only those two to a source lock that you have:
 
 ```bash
 pixi run 3dgeo-tiles acquire --only osm.boundaries --only osm.way_tags --style detailed \
@@ -37,14 +37,14 @@ pixi run 3dgeo-tiles acquire --only osm.boundaries --only osm.way_tags --style d
 
 ### With a regional style
 
-`--style detailed` starts from the default style. In a place with a style of its own, use that style with `--detail`:
+`--style detailed` starts from the default style. In a place with a style of its own, use that style with `--detail`, in both commands:
 
 ```bash
-pixi run 3dgeo-tiles acquire --style detailed --aoi ... --profile ...
+pixi run 3dgeo-tiles acquire --style styles/sonoran.json --detail --aoi ... --profile ...
 pixi run 3dgeo-tiles build --style styles/sonoran.json --detail --aoi ... --profile ... --output build/
 ```
 
-The style keeps its own walls, hedges, trees and colours, and gains only the detail that it lacks. At Catalina, in the Sonoran desert, `--style detailed` alone drew 29 km of hedges. `acquire` still takes `--style detailed` here, because that is what adds the two sources.
+The style keeps its own walls, hedges, trees and colours, and gains only the detail that it lacks. At Catalina, in the Sonoran desert, `--style detailed` alone drew 29 km of hedges.
 
 [Choose a style](ADD-A-LOCATION.md#choose-a-style) lists the regional styles.
 
