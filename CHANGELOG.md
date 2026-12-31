@@ -2,6 +2,11 @@
 
 All notable changes to 3DGeo-Tiles are recorded here. The format loosely follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions follow [Semantic Versioning](https://semver.org); see `VERSIONING.md` for the project's policy and why it starts at 0.1.0.
 
+## [0.309.1] — 2027-01-01
+
+### Fixed
+- **`detailed` drew jacarandas and cabbage trees in Zurich.** 0.309.0 turned library trees on, but the choice of models that grow in the region ran only with `species_from_land`. It now runs wherever library trees are on, using the botanical countries alone when there is no land map: a tree with no species takes oak or ash at Zurich, and oak, ash or cabbage tree at Kaiapoi. Builds with library trees rebuild their vegetation once (ADR 0151, update).
+
 ## [0.309.0] — 2027-01-01
 
 ### Changed
