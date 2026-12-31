@@ -115,31 +115,38 @@
    {
     "name": "Frederick de Jersey Clere",
     "died": 1952,
-    "note": "Architect of the church; plans of 1919 (Heritage New Zealand, List No. 36, which names no one else)."
+    "note": "Named as the church's architect by Heritage New Zealand (List No. 36), and as its 'designer' by the parish's own history (smoa.org.nz/about)."
+   },
+   {
+    "name": "Llewellyn Williams",
+    "died": 1967,
+    "note": "Clere's business partner. The parish's history says 'Clere and Williams, architects' won the commission, and that a drawing of the front is by Clere & Williams. The year 1967 comes only from a blog that the styles agent found, so it is weak. His own part in the design is not known."
    }
   ],
-  "design_copyright": "Expired by New Zealand's term (life plus 50 years) and by the policy's test, life plus 70: Clere died on 13 August 1952. One question is open: Wikipedia says that Clere was in partnership with Llewellyn Williams from 1919 until 1923, while the church was being built. No source we read says that Williams had a part in this design, and we found no year of death. The strengthening finished in 2017 is recent. Wikipedia says that the inside looks largely unchanged; no source mentions a change of design outside.",
+  "design_copyright": "Treated as in copyright. Clere's part has expired by New Zealand's term (life plus 50 years) and by the policy's test, life plus 70. But the commission was his firm's, and his partner Llewellyn Williams may have shared the design. If Williams did, and died in 1967, New Zealand's term ended with 2017, and the policy's test protects the design until the end of 2037. The strengthening finished in 2017 is recent. Wikipedia says that the inside looks largely unchanged; no source mentions a change of design outside.",
   "panorama_table": "Wikimedia Commons, Freedom of panorama table, New Zealand, Buildings: yes (read 31 December 2026). By the owner's rule this table decides (hub #24, 02:03 UTC 27 December 2026; confirmed for our own models on hub #65, 16:00 UTC 30 December 2026).",
   "heritage_law": "Historic Place Category 1, List No. 36 (Heritage New Zealand).",
   "trademarks": "Not searched yet. The New Zealand register asks for a captcha, and we don't get round those. The project's owner has offered to search by hand.",
   "other": "The statue of Mary over the front is a sculpture whose maker and date we don't know. It is drawn as a plain tapered shape, not copied. The stained glass, the lettering on the porch and the sign boards are not modelled.",
-  "owner_terms": "The parish's website (smoa.org.nz) gave us no text to read on 31 December 2026, so its terms are not known.",
+  "owner_terms": "The parish's website (smoa.org.nz/about, read 31 December 2026) states no terms of use, and nothing about images of the church.",
   "archived": "Copies of the photographs' licence details and the heritage listing, read on 31 December 2026, are kept by the docs agent outside the repository."
  },
  "decision": {
-  "outcome": "use",
-  "design": "expired",
+  "outcome": "use with conditions",
+  "design": "freedom of panorama",
   "opt_in": true,
   "remove_on_request": true,
   "release_alone": "after letters",
   "conditions": [
-   "A letter goes to the parish before the model is released on its own, for example on Zenodo."
+   "A letter goes to the parish before the model is released on its own, for example on Zenodo.",
+   "The church's name and shape are not used in the project's branding, product names, logos or thumbnails."
   ],
   "filled_by": "docs agent, 31 December 2026",
-  "approved_by": "The project's owner, in general: 'you should go ahead and merge others \"like this\" as they come', to be shown in batches of about ten (hub #65, 00:24 UTC 31 December 2026, about First Church). This holds only while the design is out of copyright without doubt.",
+  "approved_by": "The project's owner, in general: 'I would like us to do a range of models for key buildings' (hub #65, 22:16 UTC 30 December 2026). Not yet for this model.",
   "second_check": null,
   "open_points": [
-   "Second check: pending (styles agent). It should settle whether Llewellyn Williams, Clere's partner from 1919 to 1923, had a part in the design, and when he died. If he had, the model needs the owner's yes first.",
+   "The project's owner has not seen this model yet. Its design may be in copyright, so it needs their yes.",
+   "Second check: pending (styles agent), with Llewellyn Williams' part in the design and his year of death.",
    "The trade mark register still has to be searched for 'St Mary of the Angels'."
   ]
  },

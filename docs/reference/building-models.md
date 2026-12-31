@@ -17,7 +17,7 @@ Models of well-known buildings that the project has made itself. [ADR 0156](../d
 | Ferry Building | Auckland | 0.16 m | 0.30 m | 14,976 | Mostly out of copyright; the fifth storey of 1988 may not be: opt-in, removed on request |
 | Old Government Buildings | Wellington | 0.23 m | 0.44 m | 14,908 | Out of copyright; opt-in and removed on request |
 | Old St Paul's | Wellington | 0.24 m | 0.85 m | 7,974 | Out of copyright, without the vestry of 1944; opt-in and removed on request |
-| St Mary of the Angels | Wellington | 0.20 m; 0.11 m (median) on a survey not used for the shape | 0.46 m | 14,596 | Out of copyright; opt-in and removed on request |
+| St Mary of the Angels | Wellington | 0.20 m; 0.11 m (median) on a survey not used for the shape | 0.46 m | 14,596 | Perhaps in copyright, through one of its two architects: opt-in, removed on request |
 | ChristChurch Cathedral, before the 2011 earthquakes (the default) | Christchurch | 0.18 m on the roofs that still stand | 0.21 m on the same roofs; no tower or west front, which are gone | 14,698 | Out of copyright; opt-in and removed on request |
 | ChristChurch Cathedral, as surveyed in December 2024 | Christchurch | 0.15 m (median, not RMSE) from a 1 m grid | 0.31 m (median) | 7,954 | As above |
 
@@ -307,4 +307,4 @@ Distance from the LiDAR points of 2019 to 2020, in metres:
 - **The street front** is measured from two photographs, taken decades apart. The turrets' tops came out at 42.93 m; the highest LiDAR point there is 42.98 m.
 - **Guesses:** the lower windows of the nave, the side windows of the chapels, the back, and the north side below the roofs, which is drawn like the south side. No open photograph shows them.
 - **Simplified:** the tracery of the windows. The statue over the front is a plain shape, because we don't know who made it or when.
-- **Rights:** the architect, Frederick de Jersey Clere, died in 1952. He had a partner, Llewellyn Williams, from 1919 to 1923. No source we read says that Williams worked on this church; the second check looks at this again.
+- **Rights:** the designer named by Heritage New Zealand, Frederick de Jersey Clere, died in 1952. But the parish's history says that the commission went to his firm, Clere & Williams. His partner Llewellyn Williams may have shared the design and probably died in 1967, so we treat it as in copyright by our test, until the end of 2037.
