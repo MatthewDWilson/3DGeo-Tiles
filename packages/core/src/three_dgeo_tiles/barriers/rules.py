@@ -27,7 +27,7 @@ from __future__ import annotations
 
 import dataclasses
 import itertools
-from collections.abc import Iterable, Mapping, Sequence
+from collections.abc import Callable, Iterable, Mapping, Sequence
 from dataclasses import dataclass, field
 from typing import Any
 
@@ -154,6 +154,27 @@ def mapped_barriers(
             )
         )
     out.sort(key=lambda b: b.feature_id)
+    return out
+
+
+def clip_unique(
+    boundaries: Iterable[Boundary],
+    aoi: BaseGeometry,
+    cut: Callable[[BaseGeometry], BaseGeometry] = lambda g: g,
+) -> dict[str, Boundary]:
+    """The boundaries clipped to ``aoi`` and cut by ``cut``, by feature id. Lines that
+    share an id (two can share a midpoint) get ``:2``, ``:3``. All else stays as it is."""
+    out: dict[str, Boundary] = {}
+    for b in sorted(boundaries, key=lambda b: (b.feature_id, b.line.wkt[:64])):
+        parts = lines_of(cut(inter(b.line, aoi)))
+        if not parts:
+            continue
+        fid, k = b.feature_id, 1
+        while fid in out:
+            k += 1
+            fid = f"{b.feature_id}:{k}"
+        line = parts[0] if len(parts) == 1 else shapely.MultiLineString(parts)
+        out[fid] = dataclasses.replace(b, feature_id=fid, line=line)
     return out
 
 

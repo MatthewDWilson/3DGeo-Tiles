@@ -3,12 +3,14 @@
 
 from __future__ import annotations
 
+import dataclasses
 from typing import Any
 
 import numpy as np
 import pytest
 import shapely
 
+from three_dgeo_tiles.barriers import rules
 from three_dgeo_tiles.barriers.on_decks import DeckGround, DeckIndex, source_level
 from three_dgeo_tiles.transport.bridges import DeckLine, DeckProfile, measured_decks
 
@@ -109,3 +111,20 @@ def test_measured_decks_are_the_bridge_parts_with_their_heights() -> None:
     assert deck.level == 1 and deck.width_m == 8.0
     assert deck.line.length > 60.0  # moved out to the bank, as the road is drawn
     assert np.allclose(prof.z, 5.0)
+
+
+def test_the_level_survives_the_way_through_the_stage() -> None:
+    """The first Grafton build moved no wall: clipping to the site dropped the level."""
+    rec = {
+        "id": "w", "subtype": "barrier", "class": "wall", "level": 1, "height": 1.5,
+        "geometry": shapely.LineString([(-50, 5), (150, 5)]),
+    }  # fmt: skip
+    aoi = shapely.box(0, -50, 100, 50)
+    (b,) = rules.mapped_barriers([rec], {"mapped": {"wall": "wall"}}, aoi.buffer(20))
+    assert b.level == 1
+    out = rules.clip_unique([b, b], aoi)
+    assert list(out) == [b.feature_id, f"{b.feature_id}:2"]
+    for fid, c in out.items():
+        assert c == dataclasses.replace(b, feature_id=fid, line=c.line)
+        assert c.level == 1 and c.line.length == pytest.approx(100.0)
+    assert rules.clip_unique([b], shapely.box(500, 500, 600, 600)) == {}

@@ -321,21 +321,8 @@ class BarriersStage:
             n_plots += len(cells)
 
         # Clip to the AOI exactly; unique IDs (two lines can share a midpoint).
-        lines: dict[str, rules.Boundary] = {}
         porch_gaps = porches.PorchGaps(porches.read(upstream.get("buildings")))
-        for b in sorted(mapped + found, key=lambda b: (b.feature_id, b.line.wkt[:64])):
-            g = porch_gaps.cut(rules.inter(b.line, aoi))
-            parts = rules.lines_of(g)
-            if not parts:
-                continue
-            fid, k = b.feature_id, 1
-            while fid in lines:
-                k += 1
-                fid = f"{b.feature_id}:{k}"
-            line = parts[0] if len(parts) == 1 else shapely.MultiLineString(parts)
-            lines[fid] = rules.Boundary(
-                fid, b.type, b.role, line, b.height_m, b.source_record_id, b.source_class, b.owner
-            )
+        lines = rules.clip_unique(mapped + found, aoi, porch_gaps.cut)
         if not lines:
             log.info("barriers: none in the AOI")
             return {"barriers": 0}
