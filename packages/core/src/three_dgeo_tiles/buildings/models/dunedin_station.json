@@ -143,9 +143,8 @@
   ],
   "filled_by": "docs agent, 31 December 2026",
   "approved_by": "The project's owner, to make the model: 'Yes, please do those as identified' (hub #65, 22:16 UTC 30 December 2026). After seeing it: 'Thanks, these are good to merge' (hub #65, 23:52 UTC 30 December 2026).",
-  "second_check": null,
+  "second_check": "Passed. styles agent, 31 December 2026 (12:20 UTC). Rights and sources checked against the landmark policy (section 6.3) at #472 head 52d22c19; the licence, author and sha1 of its 7 Wikimedia Commons inputs confirmed on Commons the same day (all CC BY 2.0 to 4.0, CC0 or public domain; none share-alike).",
   "open_points": [
-   "Second check: pending (styles agent).",
    "The terms of the owner, Dunedin City Council, are unread, because its website refused to open. The letter asks about them."
   ]
  },

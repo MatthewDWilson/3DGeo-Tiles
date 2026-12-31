@@ -143,9 +143,8 @@
   ],
   "filled_by": "docs agent, 31 December 2026",
   "approved_by": "The project's owner, in general: 'I would like us to do a range of models for key buildings' (hub #65, 22:16 UTC 30 December 2026). After seeing the batch of ten models that this one is in, and asked about its later parts: 'All look good. Yes to all three under the same principles as the others.' (hub #65, 11:57 UTC 31 December 2026). The question was whether it may merge with its later parts shown as plain shapes: opt-in, and removed on request.",
-  "second_check": null,
+  "second_check": "Passed. styles agent, 31 December 2026 (12:20 UTC). Rights and sources checked against the landmark policy (section 6.3) at #472 head 52d22c19; the licence, author and sha1 of its 6 Wikimedia Commons inputs confirmed on Commons the same day (all CC BY 2.0 to 4.0, CC0 or public domain; none share-alike). The later roof, perhaps McCoy's (d. 2018), is a plain LiDAR shape, used on the owner's yes of 31 Dec 11:57 UTC.",
   "open_points": [
-   "Second check: pending (styles agent).",
    "The search of New Zealand's trade mark register, which the project's owner makes (row T22 of issue #361)."
   ]
  },
