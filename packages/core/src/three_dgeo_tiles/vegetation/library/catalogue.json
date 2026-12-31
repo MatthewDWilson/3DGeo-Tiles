@@ -3,6 +3,7 @@
  "models": {
   "acai_palm": {
    "scientific_name": "Euterpe oleracea",
+   "name_basis": "first listed species",
    "common_names": {
     "en": [
      "açaí palm"
@@ -46,6 +47,7 @@
   },
   "ash_medium": {
    "scientific_name": "Fraxinus excelsior",
+   "name_basis": "first listed species",
    "common_names": {
     "en": [
      "ash",
@@ -95,6 +97,7 @@
   },
   "aspen_medium": {
    "scientific_name": "Populus tremula",
+   "name_basis": "first listed species",
    "common_names": {
     "en": [
      "Eurasian aspen"
@@ -142,6 +145,7 @@
   },
   "attalea_palm": {
    "scientific_name": "Attalea butyracea",
+   "name_basis": "first listed species",
    "common_names": {
     "en": [
      "yagua palm"
@@ -186,6 +190,7 @@
   },
   "babassu_palm": {
    "scientific_name": "Attalea speciosa",
+   "name_basis": "first listed species",
    "common_names": {
     "en": [
      "babassu palm"
@@ -229,6 +234,7 @@
   },
   "brazil_nut_alive": {
    "scientific_name": "Bertholletia excelsa",
+   "name_basis": "first listed species",
    "common_names": {
     "en": [
      "Brazil nut tree"
@@ -272,6 +278,7 @@
   },
   "brazil_nut_dead": {
    "scientific_name": "Bertholletia excelsa",
+   "name_basis": "first listed species",
    "common_names": {
     "en": [
      "Brazil nut tree"
@@ -314,6 +321,7 @@
   },
   "brazil_nut_dying": {
    "scientific_name": "Bertholletia excelsa",
+   "name_basis": "first listed species",
    "common_names": {
     "en": [
      "Brazil nut tree"
@@ -357,6 +365,7 @@
   },
   "buriti_palm": {
    "scientific_name": "Mauritia flexuosa",
+   "name_basis": "first listed species",
    "common_names": {
     "en": [
      "moriche palm",
@@ -401,6 +410,7 @@
   },
   "cabbage_tree": {
    "scientific_name": "Cordyline australis",
+   "name_basis": "first listed species",
    "common_names": {
     "en": [
      "cabbage tree"
@@ -585,6 +595,7 @@
   },
   "cecropia": {
    "scientific_name": "Cecropia spp.",
+   "name_basis": "checked by hand",
    "common_names": {
     "en": [
      "trumpet tree",
@@ -629,6 +640,7 @@
   },
   "creosote": {
    "scientific_name": "Larrea tridentata",
+   "name_basis": "only species",
    "common_names": {
     "en": [
      "creosote bush"
@@ -672,6 +684,7 @@
   },
   "crownshaft_palm": {
    "scientific_name": "Archontophoenix spp.",
+   "name_basis": "checked by hand",
    "common_names": {
     "en": [
      "king palm"
@@ -716,6 +729,7 @@
   },
   "euterpe_palm": {
    "scientific_name": "Euterpe precatoria",
+   "name_basis": "first listed species",
    "common_names": {
     "en": [
      "Amazon açaí"
@@ -759,6 +773,7 @@
   },
   "fan_palm": {
    "scientific_name": "Washingtonia spp.",
+   "name_basis": "checked by hand",
    "common_names": {
     "en": [
      "fan palm"
@@ -802,6 +817,7 @@
   },
   "feather_palm": {
    "scientific_name": "Phoenix canariensis",
+   "name_basis": "first listed species",
    "common_names": {
     "en": [
      "Canary Island date palm"
@@ -846,6 +862,7 @@
   },
   "jacaranda": {
    "scientific_name": "Jacaranda mimosifolia",
+   "name_basis": "first listed species",
    "common_names": {
     "en": [
      "jacaranda",
@@ -893,6 +910,7 @@
   },
   "mesquite": {
    "scientific_name": "Prosopis spp.",
+   "name_basis": "checked by hand",
    "common_names": {
     "en": [
      "mesquite"
@@ -970,6 +988,7 @@
   },
   "oak_medium": {
    "scientific_name": "Quercus robur",
+   "name_basis": "first listed species",
    "common_names": {
     "en": [
      "pedunculate oak"
@@ -1017,6 +1036,7 @@
   },
   "ocotillo": {
    "scientific_name": "Fouquieria splendens",
+   "name_basis": "only species",
    "common_names": {
     "en": [
      "ocotillo"
@@ -1060,6 +1080,7 @@
   },
   "oenocarpus_palm": {
    "scientific_name": "Oenocarpus spp.",
+   "name_basis": "checked by hand",
    "name_sources": {
     "scientific_name": "GBIF Backbone (CC BY 4.0)"
    },
@@ -1097,6 +1118,7 @@
   },
   "palo_verde": {
    "scientific_name": "Parkinsonia spp.",
+   "name_basis": "checked by hand",
    "common_names": {
     "en": [
      "paloverde"
@@ -1140,6 +1162,7 @@
   },
   "pine_mature": {
    "scientific_name": "Pinus radiata",
+   "name_basis": "preset note",
    "common_names": {
     "en": [
      "Monterey pine"
@@ -1184,6 +1207,7 @@
   },
   "pine_medium": {
    "scientific_name": "Pinus spp.",
+   "name_basis": "checked by hand",
    "common_names": {
     "en": [
      "pine"
@@ -1228,6 +1252,7 @@
   },
   "pohutukawa_dome": {
    "scientific_name": "Metrosideros excelsa",
+   "name_basis": "first listed species",
    "common_names": {
     "en": [
      "pōhutukawa",
@@ -1277,6 +1302,7 @@
   },
   "prickly_pear": {
    "scientific_name": "Opuntia spp.",
+   "name_basis": "genus only in species",
    "common_names": {
     "en": [
      "prickly pears",
@@ -1321,6 +1347,7 @@
   },
   "raintree": {
    "scientific_name": "Samanea saman",
+   "name_basis": "first listed species",
    "common_names": {
     "en": [
      "rain tree"
@@ -1367,6 +1394,7 @@
   },
   "saguaro": {
    "scientific_name": "Carnegiea gigantea",
+   "name_basis": "first listed species",
    "common_names": {
     "en": [
      "saguaro",
@@ -1463,6 +1491,7 @@
   },
   "tree_fern": {
    "scientific_name": "Cyathea spp.",
+   "name_basis": "checked by hand",
    "common_names": {
     "en": [
      "tree fern"
@@ -1512,6 +1541,7 @@
   },
   "umbrella_emergent": {
    "scientific_name": "Parkia spp.",
+   "name_basis": "checked by hand",
    "name_sources": {
     "scientific_name": "GBIF Backbone (CC BY 4.0)"
    },
@@ -1549,6 +1579,7 @@
   },
   "weeping": {
    "scientific_name": "Salix babylonica",
+   "name_basis": "first listed species",
    "common_names": {
     "en": [
      "weeping willow"
@@ -1595,6 +1626,7 @@
   },
   "acer_medium": {
    "scientific_name": "Acer platanoides",
+   "name_basis": "preset note",
    "common_names": {
     "en": [
      "Norway maple"
@@ -1651,6 +1683,7 @@
   },
   "acer_small": {
    "scientific_name": "Acer campestre",
+   "name_basis": "preset note",
    "common_names": {
     "en": [
      "field maple"
@@ -1704,6 +1737,7 @@
   },
   "platanus_medium": {
    "scientific_name": "Platanus × hispanica",
+   "name_basis": "references; spelling fixed by hand",
    "common_names": {
     "en": [
      "London plane"
@@ -1758,6 +1792,7 @@
   },
   "platanus_small": {
    "scientific_name": "Platanus × hispanica",
+   "name_basis": "references; spelling fixed by hand",
    "common_names": {
     "en": [
      "London plane"
@@ -1804,6 +1839,7 @@
   },
   "prunus_medium": {
    "scientific_name": "Prunus avium",
+   "name_basis": "references",
    "common_names": {
     "en": [
      "wild cherry",
@@ -1855,6 +1891,7 @@
   },
   "prunus_small": {
    "scientific_name": "Prunus serrulata",
+   "name_basis": "references",
    "common_names": {
     "en": [
      "Japanese flowering cherry",
@@ -1908,6 +1945,7 @@
   },
   "ulmus_medium": {
    "scientific_name": "Ulmus americana",
+   "name_basis": "preset note",
    "common_names": {
     "en": [
      "American elm"
@@ -1965,6 +2003,7 @@
   },
   "ulmus_small": {
    "scientific_name": "Ulmus parvifolia",
+   "name_basis": "preset note",
    "common_names": {
     "en": [
      "Chinese elm"
@@ -2014,6 +2053,7 @@
   },
   "tilia_medium": {
    "scientific_name": "Tilia cordata",
+   "name_basis": "references",
    "common_names": {
     "en": [
      "small-leaved lime"
@@ -2069,6 +2109,7 @@
   },
   "tilia_small": {
    "scientific_name": "Tilia cordata",
+   "name_basis": "references",
    "common_names": {
     "en": [
      "small-leaved lime"
@@ -2118,6 +2159,7 @@
   },
   "eucalyptus_medium": {
    "scientific_name": "Eucalyptus camaldulensis",
+   "name_basis": "preset note",
    "common_names": {
     "en": [
      "river redgum"
@@ -2170,6 +2212,7 @@
   },
   "eucalyptus_small": {
    "scientific_name": "Eucalyptus leucoxylon",
+   "name_basis": "references",
    "common_names": {
     "en": [
      "white ironbark"
@@ -2219,6 +2262,7 @@
   },
   "betula_medium": {
    "scientific_name": "Betula pendula",
+   "name_basis": "preset note",
    "common_names": {
     "en": [
      "silver birch",
@@ -2274,6 +2318,7 @@
   },
   "betula_small": {
    "scientific_name": "Betula utilis",
+   "name_basis": "preset note",
    "common_names": {
     "en": [
      "Himalayan birch"
@@ -2327,6 +2372,7 @@
   },
   "picea_medium": {
    "scientific_name": "Picea abies",
+   "name_basis": "preset note",
    "common_names": {
     "en": [
      "Norway spruce"
@@ -2381,6 +2427,7 @@
   },
   "picea_small": {
    "scientific_name": "Picea pungens",
+   "name_basis": "preset note",
    "common_names": {
     "en": [
      "blue spruce"
@@ -2427,6 +2474,7 @@
   },
   "carpinus_medium": {
    "scientific_name": "Carpinus betulus",
+   "name_basis": "preset note",
    "common_names": {
     "en": [
      "European hornbeam",
@@ -2479,6 +2527,7 @@
   },
   "carpinus_small": {
    "scientific_name": "Carpinus caroliniana",
+   "name_basis": "preset note",
    "common_names": {
     "en": [
      "American hornbeam",
@@ -2531,6 +2580,7 @@
   },
   "malus_medium": {
    "scientific_name": "Malus sylvestris",
+   "name_basis": "references",
    "common_names": {
     "en": [
      "European crab apple",
@@ -2586,6 +2636,7 @@
   },
   "malus_small": {
    "scientific_name": "Malus × floribunda",
+   "name_basis": "references; spelling fixed by hand",
    "common_names": {
     "en": [
      "Japanese crab",
@@ -2650,6 +2701,7 @@
   },
   "pyrus_medium": {
    "scientific_name": "Pyrus calleryana",
+   "name_basis": "references",
    "common_names": {
     "en": [
      "Bradford pear",
@@ -2713,6 +2765,7 @@
   },
   "pyrus_small": {
    "scientific_name": "Pyrus calleryana",
+   "name_basis": "checked by hand",
    "common_names": {
     "en": [
      "Bradford pear",
@@ -2771,6 +2824,7 @@
   },
   "aesculus_medium": {
    "scientific_name": "Aesculus hippocastanum",
+   "name_basis": "preset note",
    "common_names": {
     "en": [
      "horse-chestnut"
@@ -2824,6 +2878,7 @@
   },
   "aesculus_small": {
    "scientific_name": "Aesculus × carnea",
+   "name_basis": "checked by hand",
    "common_names": {
     "en": [
      "red horse-chestnut"
@@ -2872,6 +2927,7 @@
   },
   "celtis_medium": {
    "scientific_name": "Celtis occidentalis",
+   "name_basis": "checked by hand",
    "common_names": {
     "en": [
      "common hackberry"
@@ -2928,6 +2984,7 @@
   },
   "celtis_small": {
    "scientific_name": "Celtis occidentalis",
+   "name_basis": "checked by hand",
    "common_names": {
     "en": [
      "common hackberry"
@@ -2978,6 +3035,7 @@
   },
   "robinia_medium": {
    "scientific_name": "Robinia pseudoacacia",
+   "name_basis": "preset note",
    "common_names": {
     "en": [
      "black locust",
@@ -3030,6 +3088,7 @@
   },
   "robinia_small": {
    "scientific_name": "Robinia pseudoacacia",
+   "name_basis": "references",
    "common_names": {
     "en": [
      "black locust",
@@ -3080,6 +3139,7 @@
   },
   "sorbus_medium": {
    "scientific_name": "Sorbus intermedia",
+   "name_basis": "checked by hand; GBIF treats it as a synonym, kept because the model's genus is Sorbus and the name is the one in use",
    "common_names": {
     "en": [
      "Swedish whitebeam"
@@ -3087,7 +3147,7 @@
    },
    "name_sources": {
     "en": "Wikidata (CC0)",
-    "scientific_name": "GBIF Backbone (CC BY 4.0); accepted there in another genus"
+    "scientific_name": "GBIF Backbone (CC BY 4.0); accepted there as Scandosorbus × intermedia"
    },
    "wikipedia": "https://en.wikipedia.org/wiki/Sorbus_intermedia",
    "wikidata": "Q27980",
@@ -3137,6 +3197,7 @@
   },
   "sorbus_small": {
    "scientific_name": "Sorbus aucuparia",
+   "name_basis": "references",
    "common_names": {
     "en": [
      "rowan"
@@ -3197,6 +3258,7 @@
   },
   "gleditsia_medium": {
    "scientific_name": "Gleditsia triacanthos",
+   "name_basis": "preset note",
    "common_names": {
     "en": [
      "honeylocust",
@@ -3253,6 +3315,7 @@
   },
   "gleditsia_small": {
    "scientific_name": "Gleditsia triacanthos",
+   "name_basis": "references",
    "common_names": {
     "en": [
      "honeylocust",
@@ -3304,6 +3367,7 @@
   },
   "crataegus_medium": {
    "scientific_name": "Crataegus monogyna",
+   "name_basis": "references",
    "common_names": {
     "en": [
      "hawthorn",
@@ -3360,6 +3424,7 @@
   },
   "crataegus_small": {
    "scientific_name": "Crataegus crus-galli",
+   "name_basis": "references",
    "common_names": {
     "en": [
      "cockspur hawthorn"
@@ -3419,6 +3484,7 @@
   },
   "alnus_medium": {
    "scientific_name": "Alnus glutinosa",
+   "name_basis": "preset note",
    "common_names": {
     "en": [
      "black alder",
@@ -3478,6 +3544,7 @@
   },
   "alnus_small": {
    "scientific_name": "Alnus incana",
+   "name_basis": "references",
    "common_names": {
     "en": [
      "grey alder"
@@ -3529,6 +3596,7 @@
   },
   "corymbia_medium": {
    "scientific_name": "Corymbia maculata",
+   "name_basis": "checked by hand",
    "common_names": {
     "en": [
      "spotted gum",
@@ -3581,6 +3649,7 @@
   },
   "corymbia_small": {
    "scientific_name": "Corymbia ficifolia",
+   "name_basis": "references",
    "common_names": {
     "en": [
      "redflower gum"
@@ -3626,6 +3695,7 @@
   },
   "fagus_medium": {
    "scientific_name": "Fagus sylvatica",
+   "name_basis": "preset note",
    "common_names": {
     "en": [
      "European beech"
@@ -3678,6 +3748,7 @@
   },
   "fagus_small": {
    "scientific_name": "Fagus sylvatica",
+   "name_basis": "preset note",
    "common_names": {
     "en": [
      "European beech"
@@ -3726,6 +3797,7 @@
   },
   "cupressus_medium": {
    "scientific_name": "Cupressus macrocarpa",
+   "name_basis": "preset note",
    "common_names": {
     "en": [
      "Monterey cypress"
@@ -3775,6 +3847,7 @@
   },
   "cupressus_small": {
    "scientific_name": "Cupressus macrocarpa",
+   "name_basis": "checked by hand",
    "common_names": {
     "en": [
      "Monterey cypress"
@@ -3828,6 +3901,7 @@
   },
   "cupressus_sempervirens": {
    "scientific_name": "Cupressus sempervirens",
+   "name_basis": "model name",
    "common_names": {
     "en": [
      "Mediterranean cypress"
@@ -3870,6 +3944,7 @@
   },
   "taxus_medium": {
    "scientific_name": "Taxus baccata",
+   "name_basis": "preset note",
    "common_names": {
     "en": [
      "yew",
@@ -3916,6 +3991,7 @@
   },
   "taxus_small": {
    "scientific_name": "Taxus baccata",
+   "name_basis": "checked by hand",
    "common_names": {
     "en": [
      "yew",
@@ -3964,6 +4040,7 @@
   },
   "podocarpus_medium": {
    "scientific_name": "Podocarpus totara",
+   "name_basis": "preset note",
    "common_names": {
     "en": [
      "tōtara"
@@ -4026,6 +4103,7 @@
   },
   "podocarpus_small": {
    "scientific_name": "Podocarpus totara",
+   "name_basis": "checked by hand",
    "common_names": {
     "en": [
      "tōtara"
@@ -4085,6 +4163,7 @@
   },
   "dacrycarpus_medium": {
    "scientific_name": "Dacrycarpus dacrydioides",
+   "name_basis": "preset note",
    "common_names": {
     "en": [
      "white pine"
@@ -4140,6 +4219,7 @@
   },
   "dacrycarpus_small": {
    "scientific_name": "Dacrycarpus dacrydioides",
+   "name_basis": "checked by hand",
    "common_names": {
     "en": [
      "white pine"
@@ -4186,6 +4266,7 @@
   },
   "pittosporum_medium": {
    "scientific_name": "Pittosporum eugenioides",
+   "name_basis": "references",
    "common_names": {
     "en": [
      "lemonwood"
@@ -4238,6 +4319,7 @@
   },
   "pittosporum_small": {
    "scientific_name": "Pittosporum tenuifolium",
+   "name_basis": "references",
    "common_names": {
     "en": [
      "black matipo"
@@ -4291,6 +4373,7 @@
   },
   "pseudopanax_medium": {
    "scientific_name": "Pseudopanax crassifolius",
+   "name_basis": "references",
    "common_names": {
     "en": [
      "lancewood"
@@ -4346,6 +4429,7 @@
   },
   "pseudopanax_small": {
    "scientific_name": "Pseudopanax crassifolius",
+   "name_basis": "preset note",
    "common_names": {
     "en": [
      "lancewood"
@@ -4396,6 +4480,7 @@
   },
   "plagianthus_medium": {
    "scientific_name": "Plagianthus regius",
+   "name_basis": "references",
    "common_names": {
     "en": [
      "ribbonwood",
@@ -4450,6 +4535,7 @@
   },
   "plagianthus_small": {
    "scientific_name": "Plagianthus regius",
+   "name_basis": "references",
    "common_names": {
     "en": [
      "ribbonwood",
@@ -4503,6 +4589,7 @@
   },
   "hoheria_medium": {
    "scientific_name": "Hoheria angustifolia",
+   "name_basis": "checked by hand",
    "common_names": {
     "en": [
      "narrow-leaved lacebark"
@@ -4557,6 +4644,7 @@
   },
   "hoheria_small": {
    "scientific_name": "Hoheria sexstylosa",
+   "name_basis": "checked by hand",
    "common_names": {
     "en": [
      "lacebark",
@@ -4610,6 +4698,7 @@
   },
   "sophora_medium": {
    "scientific_name": "Sophora microphylla",
+   "name_basis": "references",
    "common_names": {
     "en": [
      "kōwhai"
@@ -4664,6 +4753,7 @@
   },
   "sophora_small": {
    "scientific_name": "Sophora microphylla",
+   "name_basis": "checked by hand",
    "common_names": {
     "en": [
      "kōwhai"
@@ -4719,6 +4809,7 @@
   },
   "liquidambar_medium": {
    "scientific_name": "Liquidambar styraciflua",
+   "name_basis": "references",
    "common_names": {
     "en": [
      "American sweetgum",
@@ -4768,6 +4859,7 @@
   },
   "liquidambar_small": {
    "scientific_name": "Liquidambar styraciflua",
+   "name_basis": "checked by hand",
    "common_names": {
     "en": [
      "American sweetgum",
@@ -4818,6 +4910,7 @@
   },
   "juglans_medium": {
    "scientific_name": "Juglans regia",
+   "name_basis": "preset note",
    "common_names": {
     "en": [
      "Persian walnut"
@@ -4875,6 +4968,7 @@
   },
   "juglans_small": {
    "scientific_name": "Juglans regia",
+   "name_basis": "preset note",
    "common_names": {
     "en": [
      "Persian walnut"
@@ -4921,6 +5015,7 @@
   },
   "liriodendron_medium": {
    "scientific_name": "Liriodendron tulipifera",
+   "name_basis": "preset note",
    "common_names": {
     "en": [
      "tuliptree",
@@ -4970,6 +5065,7 @@
   },
   "liriodendron_small": {
    "scientific_name": "Liriodendron tulipifera",
+   "name_basis": "preset note",
    "common_names": {
     "en": [
      "tuliptree",
@@ -5016,6 +5112,7 @@
   },
   "cedrus_medium": {
    "scientific_name": "Cedrus deodara",
+   "name_basis": "preset note",
    "common_names": {
     "en": [
      "deodar cedar"
@@ -5064,6 +5161,7 @@
   },
   "cedrus_small": {
    "scientific_name": "Cedrus deodara",
+   "name_basis": "checked by hand",
    "common_names": {
     "en": [
      "deodar cedar"
@@ -5107,6 +5205,7 @@
   },
   "pinus_pinea": {
    "scientific_name": "Pinus pinea",
+   "name_basis": "model name",
    "common_names": {
     "en": [
      "stone pine"
@@ -5152,6 +5251,7 @@
   },
   "pinus_pinea_small": {
    "scientific_name": "Pinus pinea",
+   "name_basis": "model name",
    "common_names": {
     "en": [
      "stone pine"
@@ -5194,6 +5294,7 @@
   },
   "olea_medium": {
    "scientific_name": "Olea europaea",
+   "name_basis": "preset note",
    "common_names": {
     "en": [
      "olive",
@@ -5240,6 +5341,7 @@
   },
   "olea_small": {
    "scientific_name": "Olea europaea",
+   "name_basis": "preset note",
    "common_names": {
     "en": [
      "olive",
@@ -5281,6 +5383,7 @@
   },
   "ginkgo_medium": {
    "scientific_name": "Ginkgo biloba",
+   "name_basis": "preset note",
    "common_names": {
     "en": [
      "ginkgo",
@@ -5331,6 +5434,7 @@
   },
   "ginkgo_small": {
    "scientific_name": "Ginkgo biloba",
+   "name_basis": "preset note",
    "common_names": {
     "en": [
      "ginkgo",
@@ -5376,6 +5480,7 @@
   },
   "acer_negundo": {
    "scientific_name": "Acer negundo",
+   "name_basis": "model name",
    "common_names": {
     "en": [
      "ash-leaved maple",
@@ -5429,6 +5534,7 @@
   },
   "ailanthus_medium": {
    "scientific_name": "Ailanthus altissima",
+   "name_basis": "preset note",
    "common_names": {
     "en": [
      "tree of heaven"
@@ -5480,6 +5586,7 @@
   },
   "ailanthus_small": {
    "scientific_name": "Ailanthus altissima",
+   "name_basis": "references",
    "common_names": {
     "en": [
      "tree of heaven"
@@ -5529,6 +5636,7 @@
   },
   "ilex_medium": {
    "scientific_name": "Ilex aquifolium",
+   "name_basis": "preset note",
    "common_names": {
     "en": [
      "holly",
@@ -5580,6 +5688,7 @@
   },
   "ilex_small": {
    "scientific_name": "Ilex aquifolium",
+   "name_basis": "checked by hand",
    "common_names": {
     "en": [
      "holly",
@@ -5633,6 +5742,7 @@
   },
   "lagerstroemia_medium": {
    "scientific_name": "Lagerstroemia indica",
+   "name_basis": "preset note",
    "common_names": {
     "en": [
      "crape myrtle"
@@ -5687,6 +5797,7 @@
   },
   "lagerstroemia_small": {
    "scientific_name": "Lagerstroemia indica",
+   "name_basis": "references",
    "common_names": {
     "en": [
      "crape myrtle"
@@ -5733,6 +5844,7 @@
   },
   "acacia_medium": {
    "scientific_name": "Acacia melanoxylon",
+   "name_basis": "preset note",
    "common_names": {
     "en": [
      "Australian blackwood",
@@ -5798,6 +5910,7 @@
   },
   "acacia_small": {
    "scientific_name": "Acacia baileyana",
+   "name_basis": "preset note",
    "common_names": {
     "en": [
      "cootamundra wattle"
@@ -5880,6 +5993,7 @@
   },
   "albizia_medium": {
    "scientific_name": "Albizia julibrissin",
+   "name_basis": "preset note",
    "common_names": {
     "en": [
      "pink siris tree",
@@ -5938,6 +6052,7 @@
   },
   "albizia_small": {
    "scientific_name": "Albizia julibrissin",
+   "name_basis": "preset note",
    "common_names": {
     "en": [
      "pink siris tree",
@@ -5990,6 +6105,7 @@
   },
   "populus_nigra": {
    "scientific_name": "Populus nigra",
+   "name_basis": "model name",
    "common_names": {
     "en": [
      "black poplar"
@@ -6044,6 +6160,7 @@
   },
   "cornus_medium": {
    "scientific_name": "Cornus florida",
+   "name_basis": "checked by hand",
    "common_names": {
     "en": [
      "flowering dogwood"
@@ -6103,6 +6220,7 @@
   },
   "cornus_small": {
    "scientific_name": "Cornus mas",
+   "name_basis": "references",
    "common_names": {
     "en": [
      "Cornelian cherry"
@@ -6159,6 +6277,7 @@
   },
   "ficus_medium": {
    "scientific_name": "Ficus microcarpa",
+   "name_basis": "preset note",
    "common_names": {
     "en": [
      "Chinese banyan",
@@ -6212,6 +6331,7 @@
   },
   "ficus_small": {
    "scientific_name": "Ficus carica",
+   "name_basis": "preset note",
    "common_names": {
     "en": [
      "fig"
@@ -6260,6 +6380,7 @@
   },
   "morus_medium": {
    "scientific_name": "Morus alba",
+   "name_basis": "preset note",
    "common_names": {
     "en": [
      "white mulberry"
@@ -6310,6 +6431,7 @@
   },
   "morus_small": {
    "scientific_name": "Morus nigra",
+   "name_basis": "preset note",
    "common_names": {
     "en": [
      "black mulberry"
@@ -6355,6 +6477,7 @@
   },
   "tsuga_medium": {
    "scientific_name": "Tsuga canadensis",
+   "name_basis": "preset note",
    "common_names": {
     "en": [
      "eastern hemlock"
@@ -6408,6 +6531,7 @@
   },
   "tsuga_small": {
    "scientific_name": "Tsuga canadensis",
+   "name_basis": "preset note",
    "common_names": {
     "en": [
      "eastern hemlock"
@@ -6456,6 +6580,7 @@
   },
   "thuja_medium": {
    "scientific_name": "Thuja occidentalis",
+   "name_basis": "preset note",
    "common_names": {
     "en": [
      "northern white cedar",
@@ -6509,6 +6634,7 @@
   },
   "thuja_small": {
    "scientific_name": "Thuja occidentalis",
+   "name_basis": "references",
    "common_names": {
     "en": [
      "northern white cedar",
@@ -6556,6 +6682,7 @@
   },
   "juniperus_medium": {
    "scientific_name": "Juniperus virginiana",
+   "name_basis": "preset note",
    "common_names": {
     "en": [
      "eastern redcedar",
@@ -6622,6 +6749,7 @@
   },
   "juniperus_small": {
    "scientific_name": "Juniperus chinensis",
+   "name_basis": "checked by hand",
    "common_names": {
     "en": [
      "Chinese juniper"
@@ -6679,6 +6807,7 @@
   },
   "araucaria_medium": {
    "scientific_name": "Araucaria heterophylla",
+   "name_basis": "preset note",
    "common_names": {
     "en": [
      "Norfolk Island pine"
@@ -6733,6 +6862,7 @@
   },
   "araucaria_small": {
    "scientific_name": "Araucaria araucana",
+   "name_basis": "references",
    "common_names": {
     "en": [
      "monkey-puzzle"
@@ -6781,6 +6911,7 @@
   },
   "carya_medium": {
    "scientific_name": "Carya cordiformis",
+   "name_basis": "preset note",
    "common_names": {
     "en": [
      "bitternut hickory"
@@ -6842,6 +6973,7 @@
   },
   "carya_small": {
    "scientific_name": "Carya ovata",
+   "name_basis": "checked by hand",
    "common_names": {
     "en": [
      "shagbark hickory",
@@ -6885,6 +7017,7 @@
   },
   "melaleuca_medium": {
    "scientific_name": "Melaleuca linariifolia",
+   "name_basis": "preset note",
    "common_names": {
     "en": [
      "flax-leaved paperbark",
@@ -6949,6 +7082,7 @@
   },
   "melaleuca_small": {
    "scientific_name": "Melaleuca armillaris",
+   "name_basis": "references",
    "common_names": {
     "en": [
      "bracelet honey myrtle"
@@ -7026,6 +7160,7 @@
   },
   "corylus_medium": {
    "scientific_name": "Corylus colurna",
+   "name_basis": "preset note",
    "common_names": {
     "en": [
      "Turkish hazel"
@@ -7080,6 +7215,7 @@
   },
   "corylus_small": {
    "scientific_name": "Corylus avellana",
+   "name_basis": "preset note",
    "common_names": {
     "en": [
      "hazel",
@@ -7132,6 +7268,7 @@
   },
   "cercis_medium": {
    "scientific_name": "Cercis siliquastrum",
+   "name_basis": "preset note",
    "common_names": {
     "en": [
      "European cercis",
@@ -7184,6 +7321,7 @@
   },
   "cercis_small": {
    "scientific_name": "Cercis siliquastrum",
+   "name_basis": "checked by hand",
    "common_names": {
     "en": [
      "European cercis",
@@ -7233,6 +7371,7 @@
   },
   "schinus_medium": {
    "scientific_name": "Schinus molle",
+   "name_basis": "preset note",
    "common_names": {
     "en": [
      "Peruvian peppertree"
@@ -7286,6 +7425,7 @@
   },
   "schinus_small": {
    "scientific_name": "Schinus terebinthifolia",
+   "name_basis": "preset note",
    "common_names": {
     "en": [
      "Brazilian pepper tree"
@@ -7339,6 +7479,7 @@
   },
   "melia_medium": {
    "scientific_name": "Melia azedarach",
+   "name_basis": "preset note",
    "common_names": {
     "en": [
      "pride of India",
@@ -7391,6 +7532,7 @@
   },
   "melia_small": {
    "scientific_name": "Melia azedarach",
+   "name_basis": "preset note",
    "common_names": {
     "en": [
      "pride of India",
@@ -7440,6 +7582,7 @@
   },
   "citrus_medium": {
    "scientific_name": "Citrus × aurantium",
+   "name_basis": "checked by hand",
    "common_names": {
     "en": [
      "bitter orange",
@@ -7499,6 +7642,7 @@
   },
   "citrus_small": {
    "scientific_name": "Citrus × sinensis",
+   "name_basis": "checked by hand; GBIF treats it as a synonym, kept because the model's genus is Citrus and the name is the one in use",
    "common_names": {
     "en": [
      "sweet orange"
@@ -7557,6 +7701,7 @@
   },
   "ligustrum_medium": {
    "scientific_name": "Ligustrum lucidum",
+   "name_basis": "references",
    "common_names": {
     "en": [
      "glossy privet"
@@ -7604,6 +7749,7 @@
   },
   "ligustrum_small": {
    "scientific_name": "Ligustrum japonicum",
+   "name_basis": "references",
    "common_names": {
     "en": [
      "Japanese privet"
@@ -7656,6 +7802,7 @@
   },
   "amelanchier_medium": {
    "scientific_name": "Amelanchier arborea",
+   "name_basis": "checked by hand",
    "common_names": {
     "en": [
      "common serviceberry",
@@ -7712,6 +7859,7 @@
   },
   "amelanchier_small": {
    "scientific_name": "Amelanchier canadensis",
+   "name_basis": "references",
    "common_names": {
     "en": [
      "serviceberry",
@@ -7768,6 +7916,7 @@
   },
   "castanea_medium": {
    "scientific_name": "Castanea sativa",
+   "name_basis": "references",
    "common_names": {
     "en": [
      "sweet chestnut"
@@ -7821,6 +7970,7 @@
   },
   "castanea_small": {
    "scientific_name": "Castanea mollissima",
+   "name_basis": "references",
    "common_names": {
     "en": [
      "Chinese chestnut"
@@ -7873,6 +8023,7 @@
   },
   "bauhinia_medium": {
    "scientific_name": "Bauhinia variegata",
+   "name_basis": "preset note",
    "common_names": {
     "en": [
      "mountain ebony"
@@ -7930,6 +8081,7 @@
   },
   "bauhinia_small": {
    "scientific_name": "Bauhinia variegata",
+   "name_basis": "checked by hand",
    "common_names": {
     "en": [
      "mountain ebony"
@@ -7979,6 +8131,7 @@
   },
   "brachychiton_medium": {
    "scientific_name": "Brachychiton populneus",
+   "name_basis": "preset note",
    "common_names": {
     "en": [
      "kurrajong",
@@ -8040,6 +8193,7 @@
   },
   "brachychiton_small": {
    "scientific_name": "Brachychiton populneus",
+   "name_basis": "checked by hand",
    "common_names": {
     "en": [
      "kurrajong",
@@ -8089,6 +8243,7 @@
   },
   "brachychiton_rupestris": {
    "scientific_name": "Brachychiton rupestris",
+   "name_basis": "model name",
    "common_names": {
     "en": [
      "kurrajong",
@@ -8137,6 +8292,7 @@
   },
   "pinus_sylvestris": {
    "scientific_name": "Pinus sylvestris",
+   "name_basis": "model name",
    "common_names": {
     "en": [
      "Scots pine"
@@ -8183,6 +8339,7 @@
   },
   "pinus_sylvestris_small": {
    "scientific_name": "Pinus sylvestris",
+   "name_basis": "model name",
    "common_names": {
     "en": [
      "Scots pine"
@@ -8226,6 +8383,7 @@
   },
   "populus_nigra_broad": {
    "scientific_name": "Populus nigra",
+   "name_basis": "preset note",
    "common_names": {
     "en": [
      "black poplar"
@@ -8280,6 +8438,7 @@
   },
   "ostrya_medium": {
    "scientific_name": "Ostrya carpinifolia",
+   "name_basis": "preset note",
    "common_names": {
     "en": [
      "European hop-hornbeam",
@@ -8332,6 +8491,7 @@
   },
   "ostrya_small": {
    "scientific_name": "Ostrya virginiana",
+   "name_basis": "preset note",
    "common_names": {
     "en": [
      "ironwood",
@@ -8383,6 +8543,7 @@
   },
   "catalpa_medium": {
    "scientific_name": "Catalpa bignonioides",
+   "name_basis": "preset note",
    "common_names": {
     "en": [
      "southern catalpa"
@@ -8437,6 +8598,7 @@
   },
   "catalpa_small": {
    "scientific_name": "Catalpa bignonioides",
+   "name_basis": "checked by hand",
    "common_names": {
     "en": [
      "southern catalpa"
@@ -8487,6 +8649,7 @@
   },
   "arbutus_medium": {
    "scientific_name": "Arbutus unedo",
+   "name_basis": "preset note",
    "common_names": {
     "en": [
      "strawberry tree"
@@ -8542,6 +8705,7 @@
   },
   "arbutus_small": {
    "scientific_name": "Arbutus unedo",
+   "name_basis": "preset note",
    "common_names": {
     "en": [
      "strawberry tree"
@@ -8587,6 +8751,7 @@
   },
   "pseudotsuga_medium": {
    "scientific_name": "Pseudotsuga menziesii",
+   "name_basis": "preset note",
    "common_names": {
     "en": [
      "Douglas fir"
@@ -8638,6 +8803,7 @@
   },
   "pseudotsuga_small": {
    "scientific_name": "Pseudotsuga menziesii",
+   "name_basis": "preset note",
    "common_names": {
     "en": [
      "Douglas fir"
@@ -8682,6 +8848,7 @@
   },
   "pinus_nigra": {
    "scientific_name": "Pinus nigra",
+   "name_basis": "model name",
    "common_names": {
     "en": [
      "black pine",
@@ -8730,6 +8897,7 @@
   },
   "pinus_nigra_small": {
    "scientific_name": "Pinus nigra",
+   "name_basis": "model name",
    "common_names": {
     "en": [
      "black pine",
@@ -8774,6 +8942,7 @@
   },
   "picea_pungens": {
    "scientific_name": "Picea pungens",
+   "name_basis": "model name",
    "common_names": {
     "en": [
      "blue spruce"
@@ -8819,6 +8988,7 @@
   },
   "abies_medium": {
    "scientific_name": "Abies nordmanniana",
+   "name_basis": "preset note",
    "common_names": {
     "en": [
      "Caucasian fir"
@@ -8887,6 +9057,7 @@
   },
   "abies_small": {
    "scientific_name": "Abies koreana",
+   "name_basis": "preset note",
    "common_names": {
     "en": [
      "Korean fir"
@@ -8933,6 +9104,7 @@
   },
   "sequoia_medium": {
    "scientific_name": "Sequoia sempervirens",
+   "name_basis": "preset note",
    "common_names": {
     "en": [
      "coast redwood"
@@ -8980,6 +9152,7 @@
   },
   "sequoia_small": {
    "scientific_name": "Sequoia sempervirens",
+   "name_basis": "preset note",
    "common_names": {
     "en": [
      "coast redwood"
@@ -9024,6 +9197,7 @@
   },
   "grevillea_medium": {
    "scientific_name": "Grevillea robusta",
+   "name_basis": "preset note",
    "common_names": {
     "en": [
      "southern silky-oak"
@@ -9074,6 +9248,7 @@
   },
   "grevillea_small": {
    "scientific_name": "Grevillea robusta",
+   "name_basis": "preset note",
    "common_names": {
     "en": [
      "southern silky-oak"
@@ -9129,6 +9304,7 @@
   },
   "banksia_medium": {
    "scientific_name": "Banksia integrifolia",
+   "name_basis": "preset note",
    "common_names": {
     "en": [
      "coast banksia",
@@ -9184,6 +9360,7 @@
   },
   "banksia_small": {
    "scientific_name": "Banksia integrifolia",
+   "name_basis": "references",
    "common_names": {
     "en": [
      "coast banksia",
@@ -9241,6 +9418,7 @@
   },
   "syzygium_medium": {
    "scientific_name": "Syzygium smithii",
+   "name_basis": "references",
    "common_names": {
     "en": [
      "lilly pilly",
@@ -9299,6 +9477,7 @@
   },
   "syzygium_small": {
    "scientific_name": "Syzygium australe",
+   "name_basis": "checked by hand",
    "common_names": {
     "en": [
      "creek satinash",
@@ -9348,6 +9527,7 @@
   },
   "eugenia_medium": {
    "scientific_name": "Eugenia uniflora",
+   "name_basis": "references",
    "common_names": {
     "en": [
      "Surinam cherry"
@@ -9400,6 +9580,7 @@
   },
   "eugenia_small": {
    "scientific_name": "Eugenia uniflora",
+   "name_basis": "references",
    "common_names": {
     "en": [
      "Surinam cherry"
@@ -9449,6 +9630,7 @@
   },
   "myrcia_medium": {
    "scientific_name": "Myrcia splendens",
+   "name_basis": "references",
    "common_names": {
     "en": [
      "punchberry"
@@ -9509,6 +9691,7 @@
   },
   "myrcia_small": {
    "scientific_name": "Myrcia guianensis",
+   "name_basis": "checked by hand",
    "name_sources": {
     "scientific_name": "GBIF Backbone (CC BY 4.0)"
    },
@@ -9546,6 +9729,7 @@
   },
   "umbellularia_medium": {
    "scientific_name": "Umbellularia californica",
+   "name_basis": "preset note",
    "common_names": {
     "en": [
      "California laurel"
@@ -9595,6 +9779,7 @@
   },
   "umbellularia_small": {
    "scientific_name": "Umbellularia californica",
+   "name_basis": "preset note",
    "common_names": {
     "en": [
      "California laurel"
@@ -9640,6 +9825,7 @@
   },
   "erythrina_medium": {
    "scientific_name": "Erythrina crista-galli",
+   "name_basis": "preset note",
    "common_names": {
     "en": [
      "cockspur coral tree"
@@ -9698,6 +9884,7 @@
   },
   "erythrina_small": {
    "scientific_name": "Erythrina crista-galli",
+   "name_basis": "preset note",
    "common_names": {
     "en": [
      "cockspur coral tree"
@@ -9747,6 +9934,7 @@
   },
   "delonix_medium": {
    "scientific_name": "Delonix regia",
+   "name_basis": "preset note",
    "common_names": {
     "en": [
      "flamboyant",
@@ -9798,6 +9986,7 @@
   },
   "delonix_small": {
    "scientific_name": "Delonix regia",
+   "name_basis": "preset note",
    "common_names": {
     "en": [
      "flamboyant",
@@ -9847,6 +10036,7 @@
   },
   "syringa_medium": {
    "scientific_name": "Syringa reticulata",
+   "name_basis": "references",
    "common_names": {
     "en": [
      "Japanese tree lilac"
@@ -9898,6 +10088,7 @@
   },
   "syringa_small": {
    "scientific_name": "Syringa vulgaris",
+   "name_basis": "references",
    "common_names": {
     "en": [
      "common lilac"
@@ -9958,6 +10149,7 @@
   },
   "sambucus_medium": {
    "scientific_name": "Sambucus nigra",
+   "name_basis": "references",
    "common_names": {
     "en": [
      "elder",
@@ -10011,6 +10203,7 @@
   },
   "sambucus_small": {
    "scientific_name": "Sambucus nigra",
+   "name_basis": "references",
    "common_names": {
     "en": [
      "elder",
@@ -10064,6 +10257,7 @@
   },
   "mangifera_medium": {
    "scientific_name": "Mangifera indica",
+   "name_basis": "preset note",
    "common_names": {
     "en": [
      "mango"
@@ -10109,6 +10303,7 @@
   },
   "mangifera_small": {
    "scientific_name": "Mangifera indica",
+   "name_basis": "preset note",
    "common_names": {
     "en": [
      "mango"
@@ -10150,6 +10345,7 @@
   },
   "tecoma_medium": {
    "scientific_name": "Tecoma stans",
+   "name_basis": "preset note",
    "common_names": {
     "en": [
      "yellow trumpetbush"
@@ -10195,6 +10391,7 @@
   },
   "tecoma_small": {
    "scientific_name": "Tecoma capensis",
+   "name_basis": "preset note; GBIF treats it as a synonym, kept because the model's genus is Tecoma and the name is the one in use",
    "common_names": {
     "en": [
      "Cape honeysuckle"
@@ -10239,6 +10436,7 @@
   },
   "quercus_medium": {
    "scientific_name": "Quercus robur",
+   "name_basis": "preset note",
    "common_names": {
     "en": [
      "pedunculate oak"
@@ -10338,6 +10536,7 @@
   },
   "quercus_small": {
    "scientific_name": "Quercus robur",
+   "name_basis": "preset note",
    "common_names": {
     "en": [
      "pedunculate oak"
@@ -10389,6 +10588,7 @@
   },
   "quercus_palustris": {
    "scientific_name": "Quercus palustris",
+   "name_basis": "model name",
    "common_names": {
     "en": [
      "pin oak",
@@ -10441,6 +10641,7 @@
   },
   "quercus_ilex": {
    "scientific_name": "Quercus ilex",
+   "name_basis": "model name",
    "common_names": {
     "en": [
      "holm oak"
@@ -10490,6 +10691,7 @@
   },
   "quercus_ilex_small": {
    "scientific_name": "Quercus ilex",
+   "name_basis": "model name",
    "common_names": {
     "en": [
      "holm oak"
@@ -10534,6 +10736,7 @@
   },
   "quercus_virginiana": {
    "scientific_name": "Quercus virginiana",
+   "name_basis": "model name",
    "common_names": {
     "en": [
      "live oak",
@@ -10586,6 +10789,7 @@
   },
   "magnolia_medium": {
    "scientific_name": "Magnolia grandiflora",
+   "name_basis": "references",
    "common_names": {
     "en": [
      "southern magnolia",
@@ -10642,6 +10846,7 @@
   },
   "magnolia_small": {
    "scientific_name": "Magnolia kobus",
+   "name_basis": "references",
    "common_names": {
     "en": [
      "kobus magnolia",
@@ -10710,6 +10915,7 @@
   },
   "salix_medium": {
    "scientific_name": "Salix alba",
+   "name_basis": "preset note",
    "common_names": {
     "en": [
      "golden willow",
@@ -10775,6 +10981,7 @@
   },
   "salix_small": {
    "scientific_name": "Salix caprea",
+   "name_basis": "preset note",
    "common_names": {
     "en": [
      "goat willow"
@@ -10851,6 +11058,7 @@
   },
   "salix_babylonica": {
    "scientific_name": "Salix babylonica",
+   "name_basis": "model name",
    "common_names": {
     "en": [
      "weeping willow"
@@ -10904,6 +11112,7 @@
   },
   "prunus_serrulata": {
    "scientific_name": "Prunus serrulata",
+   "name_basis": "model name",
    "common_names": {
     "en": [
      "Japanese flowering cherry",
@@ -10957,6 +11166,7 @@
   },
   "prunus_cerasifera": {
    "scientific_name": "Prunus cerasifera",
+   "name_basis": "model name",
    "common_names": {
     "en": [
      "cherry plum",
@@ -11008,6 +11218,7 @@
   },
   "acer_palmatum": {
    "scientific_name": "Acer palmatum",
+   "name_basis": "model name",
    "common_names": {
     "en": [
      "Japanese maple"
@@ -11062,6 +11273,7 @@
   },
   "norfolk_pine": {
    "scientific_name": "Araucaria heterophylla",
+   "name_basis": "references",
    "common_names": {
     "en": [
      "Norfolk Island pine"
@@ -11110,6 +11322,7 @@
   },
   "terminalia": {
    "scientific_name": "Terminalia catappa",
+   "name_basis": "references",
    "common_names": {
     "en": [
      "Indian almond"
@@ -11156,6 +11369,7 @@
   },
   "banyan": {
    "scientific_name": "Ficus benghalensis",
+   "name_basis": "checked by hand",
    "common_names": {
     "en": [
      "banyan",
@@ -11205,6 +11419,7 @@
   },
   "mangrove": {
    "scientific_name": "Rhizophora mangle",
+   "name_basis": "references",
    "common_names": {
     "en": [
      "American mangrove",
@@ -11253,6 +11468,7 @@
   },
   "bamboo": {
    "scientific_name": "Phyllostachys spp.",
+   "name_basis": "checked by hand",
    "common_names": {
     "en": [
      "bamboo"
@@ -11300,6 +11516,7 @@
   },
   "cholla": {
    "scientific_name": "Cylindropuntia spp.",
+   "name_basis": "stands for the genus",
    "common_names": {
     "en": [
      "cholla"
@@ -11342,6 +11559,7 @@
   },
   "coconut_palm": {
    "scientific_name": "Cocos nucifera",
+   "name_basis": "first listed species",
    "common_names": {
     "en": [
      "coconut palm"
@@ -11389,6 +11607,7 @@
   },
   "frangipani": {
    "scientific_name": "Plumeria rubra",
+   "name_basis": "references",
    "common_names": {
     "en": [
      "frangipani",
@@ -11439,6 +11658,7 @@
   },
   "swietenia_macrophylla": {
    "scientific_name": "Swietenia macrophylla",
+   "name_basis": "model name",
    "common_names": {
     "en": [
      "big-leaf mahogany",
@@ -11492,6 +11712,7 @@
   },
   "hevea_brasiliensis": {
    "scientific_name": "Hevea brasiliensis",
+   "name_basis": "model name",
    "common_names": {
     "en": [
      "rubber tree",
@@ -11546,6 +11767,7 @@
   },
   "carapa_guianensis": {
    "scientific_name": "Carapa guianensis",
+   "name_basis": "model name",
    "common_names": {
     "en": [
      "crabwood"
@@ -11600,6 +11822,7 @@
   },
   "ceiba_emergent": {
    "scientific_name": "Ceiba pentandra",
+   "name_basis": "references",
    "common_names": {
     "en": [
      "kapok"
@@ -11648,6 +11871,7 @@
   },
   "dinizia_emergent": {
    "scientific_name": "Dinizia excelsa",
+   "name_basis": "first listed species",
    "common_names": {
     "en": [
      "red angelim"
@@ -11694,6 +11918,7 @@
   },
   "dipteryx_emergent": {
    "scientific_name": "Dipteryx micrantha",
+   "name_basis": "first listed species",
    "common_names": {
     "en": [
      "Brazilian teak"
@@ -11738,6 +11963,7 @@
   },
   "socratea_palm": {
    "scientific_name": "Socratea exorrhiza",
+   "name_basis": "first listed species",
    "common_names": {
     "en": [
      "cashapona",
@@ -11787,6 +12013,7 @@
   },
   "iriartea_palm": {
    "scientific_name": "Iriartea deltoidea",
+   "name_basis": "first listed species",
    "common_names": {
     "en": [
      "copa palm",
@@ -11835,6 +12062,7 @@
   },
   "baobab_digitata": {
    "scientific_name": "Adansonia digitata",
+   "name_basis": "first listed species",
    "common_names": {
     "en": [
      "African baobab"
@@ -11882,6 +12110,7 @@
   },
   "baobab_grandidieri": {
    "scientific_name": "Adansonia grandidieri",
+   "name_basis": "first listed species",
    "common_names": {
     "en": [
      "Grandidier's baobab"
@@ -11930,6 +12159,7 @@
   },
   "baobab_gregorii": {
    "scientific_name": "Adansonia gregorii",
+   "name_basis": "first listed species",
    "common_names": {
     "en": [
      "boab"
@@ -11977,6 +12207,7 @@
   },
   "dacrydium_cupressinum": {
    "scientific_name": "Dacrydium cupressinum",
+   "name_basis": "model name",
    "common_names": {
     "en": [
      "red pine",
@@ -12032,6 +12263,7 @@
   },
   "fitzroya_cupressoides": {
    "scientific_name": "Fitzroya cupressoides",
+   "name_basis": "model name",
    "common_names": {
     "en": [
      "Patagonian cypress"
@@ -12084,6 +12316,7 @@
   },
   "eucalyptus_regnans": {
    "scientific_name": "Eucalyptus regnans",
+   "name_basis": "model name",
    "common_names": {
     "en": [
      "mountain ash",
@@ -12138,6 +12371,7 @@
   },
   "eucalyptus_regnans_small": {
    "scientific_name": "Eucalyptus regnans",
+   "name_basis": "model name",
    "common_names": {
     "en": [
      "mountain ash",
@@ -12192,6 +12426,7 @@
   },
   "eucalyptus_deglupta": {
    "scientific_name": "Eucalyptus deglupta",
+   "name_basis": "model name",
    "common_names": {
     "en": [
      "rainbow eucalyptus"
@@ -12245,6 +12480,7 @@
   },
   "ficus_religiosa": {
    "scientific_name": "Ficus religiosa",
+   "name_basis": "model name",
    "common_names": {
     "en": [
      "sacred fig",
@@ -12301,6 +12537,7 @@
   },
   "vachellia_xanthophloea": {
    "scientific_name": "Vachellia xanthophloea",
+   "name_basis": "model name",
    "common_names": {
     "en": [
      "fever tree"
@@ -12357,6 +12594,7 @@
   },
   "sequoiadendron_giganteum": {
    "scientific_name": "Sequoiadendron giganteum",
+   "name_basis": "model name",
    "common_names": {
     "en": [
      "giant sequoia"
@@ -12407,6 +12645,7 @@
   },
   "sequoiadendron_giganteum_small": {
    "scientific_name": "Sequoiadendron giganteum",
+   "name_basis": "model name",
    "common_names": {
     "en": [
      "giant sequoia"
@@ -12456,6 +12695,7 @@
   },
   "sclerocarya_birrea": {
    "scientific_name": "Sclerocarya birrea",
+   "name_basis": "model name",
    "common_names": {
     "en": [
      "marula"
@@ -12514,6 +12754,7 @@
   },
   "colophospermum_mopane": {
    "scientific_name": "Colophospermum mopane",
+   "name_basis": "model name",
    "common_names": {
     "en": [
      "balsam tree"
@@ -12575,6 +12816,7 @@
   },
   "colophospermum_mopane_small": {
    "scientific_name": "Colophospermum mopane",
+   "name_basis": "model name",
    "common_names": {
     "en": [
      "balsam tree"
@@ -12633,6 +12875,7 @@
   },
   "quercus_suber": {
    "scientific_name": "Quercus suber",
+   "name_basis": "model name",
    "common_names": {
     "en": [
      "cork oak"
@@ -12687,6 +12930,7 @@
   },
   "tectona_grandis": {
    "scientific_name": "Tectona grandis",
+   "name_basis": "model name",
    "common_names": {
     "en": [
      "teak",
@@ -12745,6 +12989,7 @@
   },
   "tectona_grandis_small": {
    "scientific_name": "Tectona grandis",
+   "name_basis": "model name",
    "common_names": {
     "en": [
      "teak",
@@ -12800,6 +13045,7 @@
   },
   "durio_zibethinus": {
    "scientific_name": "Durio zibethinus",
+   "name_basis": "model name",
    "common_names": {
     "en": [
      "durian"
@@ -12855,6 +13101,7 @@
   },
   "durio_zibethinus_small": {
    "scientific_name": "Durio zibethinus",
+   "name_basis": "model name",
    "common_names": {
     "en": [
      "durian"
@@ -12907,6 +13154,7 @@
   },
   "artocarpus_altilis": {
    "scientific_name": "Artocarpus altilis",
+   "name_basis": "model name",
    "common_names": {
     "en": [
      "breadfruit"
@@ -12964,6 +13212,7 @@
   },
   "artocarpus_heterophyllus": {
    "scientific_name": "Artocarpus heterophyllus",
+   "name_basis": "model name",
    "common_names": {
     "en": [
      "jackfruit tree"
@@ -13020,6 +13269,7 @@
   },
   "cassia_fistula": {
    "scientific_name": "Cassia fistula",
+   "name_basis": "model name",
    "common_names": {
     "en": [
      "golden shower tree",
@@ -13084,6 +13334,7 @@
   },
   "combretum_imberbe": {
    "scientific_name": "Combretum imberbe",
+   "name_basis": "model name",
    "common_names": {
     "en": [
      "leadwood"
@@ -13141,6 +13392,7 @@
   },
   "cyrtophyllum_fragrans": {
    "scientific_name": "Cyrtophyllum fragrans",
+   "name_basis": "model name",
    "common_names": {
     "en": [
      "tembusu"
@@ -13196,6 +13448,7 @@
   },
   "embothrium_coccineum": {
    "scientific_name": "Embothrium coccineum",
+   "name_basis": "model name",
    "common_names": {
     "en": [
      "Chilean firebush"
@@ -13249,6 +13502,7 @@
   },
   "ficus_sycomorus": {
    "scientific_name": "Ficus sycomorus",
+   "name_basis": "model name",
    "common_names": {
     "en": [
      "sycamore fig"
@@ -13307,6 +13561,7 @@
   },
   "garcinia_mangostana": {
    "scientific_name": "Garcinia mangostana",
+   "name_basis": "model name",
    "common_names": {
     "en": [
      "mangosteen"
@@ -13366,6 +13621,7 @@
   },
   "khaya_senegalensis": {
    "scientific_name": "Khaya senegalensis",
+   "name_basis": "model name",
    "common_names": {
     "en": [
      "African mahogany",
@@ -13423,6 +13679,7 @@
   },
   "macadamia_integrifolia": {
    "scientific_name": "Macadamia integrifolia",
+   "name_basis": "model name",
    "common_names": {
     "en": [
      "macadamia"
@@ -13480,6 +13737,7 @@
   },
   "paubrasilia_echinata": {
    "scientific_name": "Paubrasilia echinata",
+   "name_basis": "model name",
    "common_names": {
     "en": [
      "brazilwood",
@@ -13536,6 +13794,7 @@
   },
   "pinus_thunbergii": {
    "scientific_name": "Pinus thunbergii",
+   "name_basis": "model name",
    "common_names": {
     "en": [
      "Japanese black pine"
@@ -13590,6 +13849,7 @@
   },
   "pinus_thunbergii_small": {
    "scientific_name": "Pinus thunbergii",
+   "name_basis": "model name",
    "common_names": {
     "en": [
      "Japanese black pine"
@@ -13637,6 +13897,7 @@
   },
   "pinus_thunbergii_small_upright": {
    "scientific_name": "Pinus thunbergii",
+   "name_basis": "model name",
    "common_names": {
     "en": [
      "Japanese black pine"
@@ -13686,6 +13947,7 @@
   },
   "pinus_thunbergii_upright": {
    "scientific_name": "Pinus thunbergii",
+   "name_basis": "model name",
    "common_names": {
     "en": [
      "Japanese black pine"
@@ -13738,6 +14000,7 @@
   },
   "pterocarpus_indicus": {
    "scientific_name": "Pterocarpus indicus",
+   "name_basis": "model name",
    "common_names": {
     "en": [
      "Burmese rosewood",
@@ -13794,6 +14057,7 @@
   },
   "shorea_robusta": {
    "scientific_name": "Shorea robusta",
+   "name_basis": "model name",
    "common_names": {
     "en": [
      "sal tree"
@@ -13849,6 +14113,7 @@
   },
   "kauri_mature": {
    "scientific_name": "Agathis australis",
+   "name_basis": "references",
    "common_names": {
     "en": [
      "kauri"
@@ -13901,6 +14166,7 @@
   },
   "kauri_ricker": {
    "scientific_name": "Agathis australis",
+   "name_basis": "references",
    "common_names": {
     "en": [
      "kauri"
@@ -13952,6 +14218,7 @@
   },
   "nikau_palm": {
    "scientific_name": "Rhopalostylis sapida",
+   "name_basis": "references",
    "common_names": {
     "en": [
      "nīkau palm"
@@ -14005,6 +14272,7 @@
   },
   "quiver_tree": {
    "scientific_name": "Aloidendron dichotomum",
+   "name_basis": "references",
    "common_names": {
     "en": [
      "quiver tree"
@@ -14051,6 +14319,7 @@
   },
   "kigelia_sausage": {
    "scientific_name": "Kigelia africana",
+   "name_basis": "model name; spelling fixed by hand",
    "common_names": {
     "en": [
      "sausage tree"
@@ -14098,6 +14367,7 @@
   },
   "wax_palm": {
    "scientific_name": "Ceroxylon quindiuense",
+   "name_basis": "first listed species",
    "common_names": {
     "en": [
      "wax palm"
@@ -14145,6 +14415,7 @@
   },
   "ombu": {
    "scientific_name": "Phytolacca dioica",
+   "name_basis": "first listed species",
    "common_names": {
     "en": [
      "ombú"
@@ -14193,6 +14464,7 @@
   },
   "silk_floss": {
    "scientific_name": "Ceiba speciosa",
+   "name_basis": "first listed species",
    "common_names": {
     "en": [
      "silk floss tree"
@@ -14240,6 +14512,7 @@
   },
   "tualang": {
    "scientific_name": "Koompassia excelsa",
+   "name_basis": "first listed species",
    "common_names": {
     "en": [
      "tualang"
@@ -14288,6 +14561,7 @@
   },
   "keruing": {
    "scientific_name": "Dipterocarpus grandiflorus",
+   "name_basis": "first listed species",
    "common_names": {
     "en": [
      "keruing"
@@ -14338,6 +14612,7 @@
   },
   "bristlecone_strip": {
    "scientific_name": "Pinus longaeva",
+   "name_basis": "references",
    "common_names": {
     "en": [
      "Great Basin bristlecone pine"
@@ -14388,6 +14663,7 @@
   },
   "bristlecone_young": {
    "scientific_name": "Pinus longaeva",
+   "name_basis": "references",
    "common_names": {
     "en": [
      "Great Basin bristlecone pine"
@@ -14437,6 +14713,7 @@
   },
   "montezuma_cypress": {
    "scientific_name": "Taxodium mucronatum",
+   "name_basis": "references",
    "common_names": {
     "en": [
      "Montezuma bald cypress",
@@ -14487,6 +14764,7 @@
   },
   "dragon_blood": {
    "scientific_name": "Dracaena cinnabari",
+   "name_basis": "first listed species",
    "common_names": {
     "en": [
      "Socotra dragon tree",
@@ -14536,6 +14814,7 @@
   },
   "umbrella_thorn_flat": {
    "scientific_name": "Vachellia tortilis",
+   "name_basis": "references",
    "common_names": {
     "en": [
      "umbrella thorn"
@@ -14585,6 +14864,7 @@
   },
   "umbrella_thorn_round": {
    "scientific_name": "Vachellia tortilis",
+   "name_basis": "checked by hand",
    "common_names": {
     "en": [
      "umbrella thorn"
@@ -14632,6 +14912,7 @@
   },
   "pandanus": {
    "scientific_name": "Pandanus tectorius",
+   "name_basis": "first listed species",
    "common_names": {
     "en": [
      "Tahitian screwpine"
@@ -14683,6 +14964,7 @@
   },
   "meranti_red_lowland": {
    "scientific_name": "Shorea leprosula",
+   "name_basis": "first listed species",
    "common_names": {
     "en": [
      "meranti",
@@ -14741,6 +15023,7 @@
   },
   "seraya_hill": {
    "scientific_name": "Shorea curtisii",
+   "name_basis": "first listed species",
    "common_names": {
     "en": [
      "dark red meranti"
@@ -14788,6 +15071,7 @@
   },
   "kapur": {
    "scientific_name": "Dryobalanops aromatica",
+   "name_basis": "first listed species",
    "common_names": {
     "en": [
      "Borneo camphor"
@@ -14838,6 +15122,7 @@
   },
   "chengal": {
    "scientific_name": "Neobalanocarpus heimii",
+   "name_basis": "references",
    "common_names": {
     "en": [
      "chengal"
@@ -14888,6 +15173,7 @@
   },
   "hopea_subcanopy": {
    "scientific_name": "Hopea nervosa",
+   "name_basis": "first listed species",
    "name_sources": {
     "scientific_name": "GBIF Backbone (CC BY 4.0)"
    },
@@ -14933,6 +15219,7 @@
   },
   "styphnolobium_medium": {
    "scientific_name": "Styphnolobium japonicum",
+   "name_basis": "preset note",
    "common_names": {
     "en": [
      "Japanese pagoda tree",
@@ -14988,6 +15275,7 @@
   },
   "styphnolobium_small": {
    "scientific_name": "Styphnolobium japonicum",
+   "name_basis": "preset note",
    "common_names": {
     "en": [
      "Japanese pagoda tree",
@@ -15036,6 +15324,7 @@
   },
   "koelreuteria_medium": {
    "scientific_name": "Koelreuteria paniculata",
+   "name_basis": "preset note",
    "common_names": {
     "en": [
      "goldenrain tree",
@@ -15093,6 +15382,7 @@
   },
   "koelreuteria_small": {
    "scientific_name": "Koelreuteria paniculata",
+   "name_basis": "references",
    "common_names": {
     "en": [
      "goldenrain tree",
@@ -15141,6 +15431,7 @@
   },
   "cinnamomum_medium": {
    "scientific_name": "Cinnamomum camphora",
+   "name_basis": "preset note",
    "common_names": {
     "en": [
      "camphor laurel",
@@ -15193,6 +15484,7 @@
   },
   "cinnamomum_small": {
    "scientific_name": "Cinnamomum camphora",
+   "name_basis": "preset note",
    "common_names": {
     "en": [
      "camphor laurel",
@@ -15240,6 +15532,7 @@
   },
   "persea_medium": {
    "scientific_name": "Persea americana",
+   "name_basis": "preset note",
    "common_names": {
     "en": [
      "avocado",
@@ -15292,6 +15585,7 @@
   },
   "persea_small": {
    "scientific_name": "Persea americana",
+   "name_basis": "preset note",
    "common_names": {
     "en": [
      "avocado",
@@ -15335,6 +15629,7 @@
   },
   "zelkova_medium": {
    "scientific_name": "Zelkova serrata",
+   "name_basis": "preset note",
    "common_names": {
     "en": [
      "Japanese zelkova",
@@ -15391,6 +15686,7 @@
   },
   "zelkova_small": {
    "scientific_name": "Zelkova serrata",
+   "name_basis": "references",
    "common_names": {
     "en": [
      "Japanese zelkova",
@@ -15438,6 +15734,7 @@
   },
   "chamaecyparis_medium": {
    "scientific_name": "Chamaecyparis lawsoniana",
+   "name_basis": "references",
    "common_names": {
     "en": [
      "Lawson's cypress"
@@ -15491,6 +15788,7 @@
   },
   "chamaecyparis_small": {
    "scientific_name": "Chamaecyparis lawsoniana",
+   "name_basis": "checked by hand",
    "common_names": {
     "en": [
      "Lawson's cypress"
@@ -15539,6 +15837,7 @@
   },
   "larix_medium": {
    "scientific_name": "Larix decidua",
+   "name_basis": "references",
    "common_names": {
     "en": [
      "European larch"
@@ -15598,6 +15897,7 @@
   },
   "larix_small": {
    "scientific_name": "Larix decidua",
+   "name_basis": "references",
    "common_names": {
     "en": [
      "European larch"
@@ -15643,6 +15943,7 @@
   },
   "metasequoia_medium": {
    "scientific_name": "Metasequoia glyptostroboides",
+   "name_basis": "references",
    "common_names": {
     "en": [
      "dawn redwood"
@@ -15695,6 +15996,7 @@
   },
   "metasequoia_small": {
    "scientific_name": "Metasequoia glyptostroboides",
+   "name_basis": "references",
    "common_names": {
     "en": [
      "dawn redwood"
@@ -15741,6 +16043,7 @@
   },
   "paulownia_medium": {
    "scientific_name": "Paulownia tomentosa",
+   "name_basis": "preset note",
    "common_names": {
     "en": [
      "princess tree"
@@ -15799,6 +16102,7 @@
   },
   "paulownia_small": {
    "scientific_name": "Paulownia tomentosa",
+   "name_basis": "references",
    "common_names": {
     "en": [
      "princess tree"
@@ -15847,6 +16151,7 @@
   },
   "pterocarya_medium": {
    "scientific_name": "Pterocarya fraxinifolia",
+   "name_basis": "preset note",
    "common_names": {
     "en": [
      "Caucasian wingnut"
@@ -15906,6 +16211,7 @@
   },
   "pterocarya_small": {
    "scientific_name": "Pterocarya fraxinifolia",
+   "name_basis": "checked by hand",
    "common_names": {
     "en": [
      "Caucasian wingnut"
@@ -15952,6 +16258,7 @@
   },
   "azadirachta_medium": {
    "scientific_name": "Azadirachta indica",
+   "name_basis": "preset note",
    "common_names": {
     "en": [
      "neem",
@@ -16001,6 +16308,7 @@
   },
   "azadirachta_small": {
    "scientific_name": "Azadirachta indica",
+   "name_basis": "preset note",
    "common_names": {
     "en": [
      "neem",
@@ -16043,6 +16351,7 @@
   },
   "tipuana_medium": {
    "scientific_name": "Tipuana tipu",
+   "name_basis": "preset note",
    "common_names": {
     "en": [
      "tipa"
@@ -16096,6 +16405,7 @@
   },
   "tipuana_small": {
    "scientific_name": "Tipuana tipu",
+   "name_basis": "preset note",
    "common_names": {
     "en": [
      "tipa"
@@ -16140,6 +16450,7 @@
   },
   "lophostemon_medium": {
    "scientific_name": "Lophostemon confertus",
+   "name_basis": "references",
    "common_names": {
     "en": [
      "brush box",
@@ -16190,6 +16501,7 @@
   },
   "lophostemon_small": {
    "scientific_name": "Lophostemon confertus",
+   "name_basis": "checked by hand",
    "common_names": {
     "en": [
      "brush box",
@@ -16234,6 +16546,7 @@
   },
   "nothofagus_medium": {
    "scientific_name": "Nothofagus dombeyi",
+   "name_basis": "references",
    "common_names": {
     "en": [
      "coigue",
@@ -16304,6 +16617,7 @@
   },
   "nothofagus_small": {
    "scientific_name": "Nothofagus antarctica",
+   "name_basis": "references",
    "common_names": {
     "en": [
      "Antarctic beech"
@@ -16365,6 +16679,7 @@
   },
   "luma_medium": {
    "scientific_name": "Luma apiculata",
+   "name_basis": "preset note",
    "common_names": {
     "en": [
      "Chilean myrtle"
@@ -16415,6 +16730,7 @@
   },
   "luma_small": {
    "scientific_name": "Luma apiculata",
+   "name_basis": "preset note",
    "common_names": {
     "en": [
      "Chilean myrtle"
@@ -16460,6 +16776,7 @@
   },
   "maytenus_medium": {
    "scientific_name": "Maytenus boaria",
+   "name_basis": "preset note",
    "common_names": {
     "en": [
      "mayten"
@@ -16509,6 +16826,7 @@
   },
   "maytenus_small": {
    "scientific_name": "Maytenus boaria",
+   "name_basis": "preset note",
    "common_names": {
     "en": [
      "mayten"
@@ -16551,6 +16869,7 @@
   },
   "parrotia_medium": {
    "scientific_name": "Parrotia persica",
+   "name_basis": "preset note",
    "common_names": {
     "en": [
      "Persian ironwood"
@@ -16599,6 +16918,7 @@
   },
   "parrotia_small": {
    "scientific_name": "Parrotia persica",
+   "name_basis": "preset note",
    "common_names": {
     "en": [
      "Persian ironwood"
@@ -16645,6 +16965,7 @@
   },
   "quillaja_medium": {
    "scientific_name": "Quillaja saponaria",
+   "name_basis": "preset note",
    "common_names": {
     "en": [
      "soapbark"
@@ -16691,6 +17012,7 @@
   },
   "quillaja_small": {
    "scientific_name": "Quillaja saponaria",
+   "name_basis": "preset note",
    "common_names": {
     "en": [
      "soapbark"
@@ -16734,6 +17056,7 @@
   },
   "deergrass": {
    "scientific_name": "Muhlenbergia rigens",
+   "name_basis": "only species",
    "common_names": {
     "en": [
      "deer grass"
@@ -16780,6 +17103,7 @@
   },
   "kikuyu": {
    "scientific_name": "Cenchrus clandestinus",
+   "name_basis": "only species",
    "common_names": {
     "en": [
      "kikuyu grass"
@@ -16826,6 +17150,7 @@
   },
   "paspalum": {
    "scientific_name": "Paspalum dilatatum",
+   "name_basis": "only species",
    "common_names": {
     "en": [
      "dallis grass",
@@ -16875,6 +17200,7 @@
   },
   "pingao": {
    "scientific_name": "Ficinia spiralis",
+   "name_basis": "only species",
    "common_names": {
     "en": [
      "golden sand sedge"
@@ -16924,6 +17250,7 @@
   },
   "pingao_flowering": {
    "scientific_name": "Ficinia spiralis",
+   "name_basis": "only species",
    "common_names": {
     "en": [
      "golden sand sedge"
@@ -16974,6 +17301,7 @@
   },
   "spinifex": {
    "scientific_name": "Spinifex sericeus",
+   "name_basis": "only species",
    "common_names": {
     "en": [
      "beach spinifex"
@@ -17023,6 +17351,7 @@
   },
   "spinifex_flowering": {
    "scientific_name": "Spinifex sericeus",
+   "name_basis": "only species",
    "common_names": {
     "en": [
      "beach spinifex"
@@ -17073,6 +17402,7 @@
   },
   "raupo": {
    "scientific_name": "Typha orientalis",
+   "name_basis": "only species",
    "common_names": {
     "en": [
      "eastern bulrush",
@@ -17122,6 +17452,7 @@
   },
   "raupo_flowering": {
    "scientific_name": "Typha orientalis",
+   "name_basis": "only species",
    "common_names": {
     "en": [
      "eastern bulrush",
@@ -17172,6 +17503,7 @@
   },
   "wiwi": {
    "scientific_name": "Juncus edgariae",
+   "name_basis": "only species",
    "common_names": {
     "en": [
      "wiwi"
@@ -17220,6 +17552,7 @@
   },
   "oioi": {
    "scientific_name": "Apodasmia similis",
+   "name_basis": "only species",
    "common_names": {
     "en": [
      "jointed rush"
@@ -17268,6 +17601,7 @@
   },
   "purei": {
    "scientific_name": "Carex secta",
+   "name_basis": "only species",
    "common_names": {
     "en": [
      "makura sedge"
@@ -17319,6 +17653,7 @@
   },
   "kuawa": {
    "scientific_name": "Schoenoplectus tabernaemontani",
+   "name_basis": "only species",
    "common_names": {
     "en": [
      "softstem bulrush",
@@ -17368,6 +17703,7 @@
   },
   "crown_fern": {
    "scientific_name": "Lomaria discolor",
+   "name_basis": "the most typical of its species",
    "common_names": {
     "en": [
      "crown fern"
@@ -17420,6 +17756,7 @@
   },
   "bracken": {
    "scientific_name": "Pteridium esculentum",
+   "name_basis": "the most typical of its species",
    "common_names": {
     "en": [
      "bracken fern",
@@ -17475,6 +17812,7 @@
   },
   "bilberry": {
    "scientific_name": "Vaccinium myrtillus",
+   "name_basis": "only species",
    "common_names": {
     "en": [
      "bilberry",
@@ -17524,6 +17862,7 @@
   },
   "bramble": {
    "scientific_name": "Rubus armeniacus",
+   "name_basis": "the most typical of its species",
    "common_names": {
     "en": [
      "Armenian bramble",
@@ -17574,6 +17913,7 @@
   },
   "cottongrass": {
    "scientific_name": "Eriophorum vaginatum",
+   "name_basis": "the most typical of its species",
    "common_names": {
     "en": [
      "cottongrass",
@@ -17624,6 +17964,7 @@
   },
   "prayer_plant": {
    "scientific_name": "Goeppertia spp.",
+   "name_basis": "stands for the genus",
    "common_names": {
     "en": [
      "prayer plant"
@@ -17673,6 +18014,7 @@
   },
   "sword_fern": {
    "scientific_name": "Polystichum munitum",
+   "name_basis": "the most typical of its species",
    "common_names": {
     "en": [
      "sword fern",
@@ -17722,6 +18064,7 @@
   },
   "understorey_palm": {
    "scientific_name": "Geonoma spp.",
+   "name_basis": "stands for the genus",
    "common_names": {
     "en": [
      "shadowpalm"
@@ -17768,6 +18111,7 @@
   },
   "vegetable_fern": {
    "scientific_name": "Diplazium esculentum",
+   "name_basis": "only species",
    "common_names": {
     "en": [
      "vegetable fern"
@@ -17814,6 +18158,7 @@
   },
   "wild_coffee": {
    "scientific_name": "Psychotria nervosa",
+   "name_basis": "the most typical of its species",
    "common_names": {
     "en": [
      "wild coffee"
@@ -17864,6 +18209,7 @@
   },
   "woodland_sedge": {
    "scientific_name": "Carex sylvatica",
+   "name_basis": "the most typical of its species",
    "common_names": {
     "en": [
      "wood sedge",
@@ -17913,6 +18259,7 @@
   },
   "alang_alang": {
    "scientific_name": "Imperata cylindrica",
+   "name_basis": "only species",
    "common_names": {
     "en": [
      "cogongrass",
@@ -17959,6 +18306,7 @@
   },
   "alang_alang_flowering": {
    "scientific_name": "Imperata cylindrica",
+   "name_basis": "only species",
    "common_names": {
     "en": [
      "cogongrass",
@@ -18006,6 +18354,7 @@
   },
   "bluestem_little": {
    "scientific_name": "Schizachyrium scoparium",
+   "name_basis": "the most typical of its species",
    "common_names": {
     "en": [
      "little bluestem"
@@ -18051,6 +18400,7 @@
   },
   "grass_rough": {
    "scientific_name": "Dactylis glomerata",
+   "name_basis": "the most typical of its species",
    "common_names": {
     "en": [
      "cocksfoot",
@@ -18100,6 +18450,7 @@
   },
   "harakeke": {
    "scientific_name": "Phormium tenax",
+   "name_basis": "the most typical of its species",
    "common_names": {
     "en": [
      "New Zealand flax",
@@ -18150,6 +18501,7 @@
   },
   "harakeke_flowering": {
    "scientific_name": "Phormium tenax",
+   "name_basis": "the most typical of its species",
    "common_names": {
     "en": [
      "New Zealand flax",
@@ -18204,6 +18556,7 @@
   },
   "marram": {
    "scientific_name": "Ammophila arenaria",
+   "name_basis": "the most typical of its species",
    "common_names": {
     "en": [
      "European marram grass",
@@ -18252,6 +18605,7 @@
   },
   "pampas": {
    "scientific_name": "Cortaderia selloana",
+   "name_basis": "only species",
    "common_names": {
     "en": [
      "pampas grass"
@@ -18299,6 +18653,7 @@
   },
   "toetoe": {
    "scientific_name": "Austroderia richardii",
+   "name_basis": "the most typical of its species",
    "common_names": {
     "en": [
      "toetoe"
@@ -18352,6 +18707,7 @@
   },
   "toetoe_flowering": {
    "scientific_name": "Austroderia richardii",
+   "name_basis": "the most typical of its species",
    "common_names": {
     "en": [
      "toetoe"
@@ -18407,6 +18763,7 @@
   },
   "triodia_hummock": {
    "scientific_name": "Triodia basedowii",
+   "name_basis": "the most typical of its species",
    "common_names": {
     "en": [
      "hard spinifex"
@@ -18451,6 +18808,7 @@
   },
   "triodia_hummock_flowering": {
    "scientific_name": "Triodia basedowii",
+   "name_basis": "the most typical of its species",
    "common_names": {
     "en": [
      "hard spinifex"
@@ -18496,6 +18854,7 @@
   },
   "tussock_red": {
    "scientific_name": "Chionochloa rubra",
+   "name_basis": "the most typical of its species",
    "common_names": {
     "en": [
      "red tussock"
@@ -18541,6 +18900,7 @@
   },
   "tussock_red_flowering": {
    "scientific_name": "Chionochloa rubra",
+   "name_basis": "the most typical of its species",
    "common_names": {
     "en": [
      "red tussock"
@@ -18587,6 +18947,7 @@
   },
   "tussock_silver": {
    "scientific_name": "Poa cita",
+   "name_basis": "only species",
    "common_names": {
     "en": [
      "silver tussock"
@@ -18635,6 +18996,7 @@
   },
   "agave_americana": {
    "scientific_name": "Agave americana",
+   "name_basis": "only species",
    "common_names": {
     "en": [
      "century plant",
@@ -18681,6 +19043,7 @@
   },
   "agave_attenuata": {
    "scientific_name": "Agave attenuata",
+   "name_basis": "only species",
    "common_names": {
     "en": [
      "swan-neck agave",
@@ -18727,6 +19090,7 @@
   },
   "aloe_maculata": {
    "scientific_name": "Aloe maculata",
+   "name_basis": "only species",
    "common_names": {
     "en": [
      "soap aloe"
@@ -18772,6 +19136,7 @@
   },
   "bougainvillea": {
    "scientific_name": "Bougainvillea glabra",
+   "name_basis": "the most typical of its species",
    "common_names": {
     "en": [
      "bougainvillea",
@@ -18824,6 +19189,7 @@
   },
   "hibiscus": {
    "scientific_name": "Hibiscus rosa-sinensis",
+   "name_basis": "only species",
    "common_names": {
     "en": [
      "Chinese hibiscus",
@@ -18871,6 +19237,7 @@
   },
   "oleander": {
    "scientific_name": "Nerium oleander",
+   "name_basis": "only species",
    "common_names": {
     "en": [
      "oleander"
@@ -18920,6 +19287,7 @@
   },
   "hydrangea": {
    "scientific_name": "Hydrangea macrophylla",
+   "name_basis": "only species",
    "common_names": {
     "en": [
      "bigleaf hydrangea",
@@ -18972,6 +19340,7 @@
   },
   "hydrangea_paniculata": {
    "scientific_name": "Hydrangea paniculata",
+   "name_basis": "only species",
    "common_names": {
     "en": [
      "panicled hydrangea"
@@ -19022,6 +19391,7 @@
   },
   "lavender": {
    "scientific_name": "Lavandula angustifolia",
+   "name_basis": "only species",
    "common_names": {
     "en": [
      "English lavender"
@@ -19070,6 +19440,7 @@
   },
   "lavender_large": {
    "scientific_name": "Lavandula intermedia",
+   "name_basis": "only species",
    "common_names": {
     "en": [
      "lavandin"
@@ -19116,6 +19487,7 @@
   },
   "rose_bush": {
    "scientific_name": "Rosa spp.",
+   "name_basis": "stands for the genus",
    "common_names": {
     "en": [
      "rose"
@@ -19166,6 +19538,7 @@
   },
   "rose_rugosa": {
    "scientific_name": "Rosa rugosa",
+   "name_basis": "only species",
    "common_names": {
     "en": [
      "rugosa rose",
@@ -19218,6 +19591,7 @@
   },
   "viburnum_opulus": {
    "scientific_name": "Viburnum opulus",
+   "name_basis": "only species",
    "common_names": {
     "en": [
      "guelder rose",
@@ -19269,6 +19643,7 @@
   },
   "viburnum_tinus": {
    "scientific_name": "Viburnum tinus",
+   "name_basis": "only species",
    "common_names": {
     "en": [
      "laurustinus"
@@ -19316,6 +19691,7 @@
   },
   "agave_americana_low": {
    "scientific_name": "Agave americana",
+   "name_basis": "only species",
    "common_names": {
     "en": [
      "century plant",
@@ -19362,6 +19738,7 @@
   },
   "agave_attenuata_low": {
    "scientific_name": "Agave attenuata",
+   "name_basis": "only species",
    "common_names": {
     "en": [
      "swan-neck agave",
@@ -19408,6 +19785,7 @@
   },
   "aloe_maculata_low": {
    "scientific_name": "Aloe maculata",
+   "name_basis": "only species",
    "common_names": {
     "en": [
      "soap aloe"
@@ -19453,6 +19831,7 @@
   },
   "bougainvillea_low": {
    "scientific_name": "Bougainvillea glabra",
+   "name_basis": "the most typical of its species",
    "common_names": {
     "en": [
      "bougainvillea",
@@ -19505,6 +19884,7 @@
   },
   "hibiscus_low": {
    "scientific_name": "Hibiscus rosa-sinensis",
+   "name_basis": "only species",
    "common_names": {
     "en": [
      "Chinese hibiscus",
@@ -19552,6 +19932,7 @@
   },
   "hydrangea_low": {
    "scientific_name": "Hydrangea macrophylla",
+   "name_basis": "only species",
    "common_names": {
     "en": [
      "bigleaf hydrangea",
@@ -19604,6 +19985,7 @@
   },
   "hydrangea_paniculata_low": {
    "scientific_name": "Hydrangea paniculata",
+   "name_basis": "only species",
    "common_names": {
     "en": [
      "panicled hydrangea"
@@ -19654,6 +20036,7 @@
   },
   "oleander_low": {
    "scientific_name": "Nerium oleander",
+   "name_basis": "only species",
    "common_names": {
     "en": [
      "oleander"
@@ -19703,6 +20086,7 @@
   },
   "rose_bush_low": {
    "scientific_name": "Rosa spp.",
+   "name_basis": "stands for the genus",
    "common_names": {
     "en": [
      "rose"
@@ -19753,6 +20137,7 @@
   },
   "rose_rugosa_low": {
    "scientific_name": "Rosa rugosa",
+   "name_basis": "only species",
    "common_names": {
     "en": [
      "rugosa rose",
@@ -19805,6 +20190,7 @@
   },
   "viburnum_opulus_low": {
    "scientific_name": "Viburnum opulus",
+   "name_basis": "only species",
    "common_names": {
     "en": [
      "guelder rose",
@@ -19856,6 +20242,7 @@
   },
   "viburnum_tinus_low": {
    "scientific_name": "Viburnum tinus",
+   "name_basis": "only species",
    "common_names": {
     "en": [
      "laurustinus"
@@ -19903,6 +20290,7 @@
   },
   "pittosporum_kohuhu": {
    "scientific_name": "Pittosporum tenuifolium",
+   "name_basis": "only species",
    "common_names": {
     "en": [
      "black matipo"
@@ -19954,6 +20342,7 @@
   },
   "pittosporum_kohuhu_low": {
    "scientific_name": "Pittosporum tenuifolium",
+   "name_basis": "only species",
    "common_names": {
     "en": [
      "black matipo"
@@ -20005,6 +20394,7 @@
   },
   "pittosporum_ball": {
    "scientific_name": "Pittosporum tenuifolium",
+   "name_basis": "only species",
    "common_names": {
     "en": [
      "black matipo"
@@ -20056,6 +20446,7 @@
   },
   "pittosporum_tobira": {
    "scientific_name": "Pittosporum tobira",
+   "name_basis": "only species",
    "common_names": {
     "en": [
      "Japanese mock-orange",
@@ -20106,6 +20497,7 @@
   },
   "pittosporum_tobira_low": {
    "scientific_name": "Pittosporum tobira",
+   "name_basis": "only species",
    "common_names": {
     "en": [
      "Japanese mock-orange",
@@ -20156,6 +20548,7 @@
   },
   "hebe": {
    "scientific_name": "Veronica speciosa",
+   "name_basis": "the most typical of its species",
    "common_names": {
     "en": [
      "New Zealand hebe",
@@ -20210,6 +20603,7 @@
   },
   "hebe_low": {
    "scientific_name": "Veronica speciosa",
+   "name_basis": "the most typical of its species",
    "common_names": {
     "en": [
      "New Zealand hebe",
@@ -20264,6 +20658,7 @@
   },
   "hebe_box": {
    "scientific_name": "Veronica odora",
+   "name_basis": "the most typical of its species",
    "common_names": {
     "en": [
      "boxleaf hebe"
@@ -20313,6 +20708,7 @@
   },
   "hebe_box_low": {
    "scientific_name": "Veronica odora",
+   "name_basis": "the most typical of its species",
    "common_names": {
     "en": [
      "boxleaf hebe"
@@ -20362,6 +20758,7 @@
   },
   "buxus": {
    "scientific_name": "Buxus sempervirens",
+   "name_basis": "only species",
    "common_names": {
     "en": [
      "common box",
@@ -20410,6 +20807,7 @@
   },
   "buxus_low": {
    "scientific_name": "Buxus sempervirens",
+   "name_basis": "only species",
    "common_names": {
     "en": [
      "common box",
@@ -20458,6 +20856,7 @@
   },
   "buxus_ball": {
    "scientific_name": "Buxus sempervirens",
+   "name_basis": "only species",
    "common_names": {
     "en": [
      "common box",
@@ -20506,6 +20905,7 @@
   },
   "photinia": {
    "scientific_name": "Photinia fraseri",
+   "name_basis": "only species",
    "common_names": {
     "en": [
      "redtip",
@@ -20553,6 +20953,7 @@
   },
   "photinia_low": {
    "scientific_name": "Photinia fraseri",
+   "name_basis": "only species",
    "common_names": {
     "en": [
      "redtip",
@@ -20600,6 +21001,7 @@
   },
   "ohia": {
    "scientific_name": "Metrosideros polymorpha",
+   "name_basis": "first listed species",
    "common_names": {
     "haw": [
      "ʻōhiʻa lehua"
@@ -20648,6 +21050,7 @@
   },
   "kanuka": {
    "scientific_name": "Kunzea robusta",
+   "name_basis": "references",
    "common_names": {
     "mi": [
      "kānuka"
@@ -20698,6 +21101,7 @@
   },
   "kanuka_young": {
    "scientific_name": "Kunzea robusta",
+   "name_basis": "references",
    "common_names": {
     "mi": [
      "kānuka"
@@ -20748,6 +21152,7 @@
   },
   "manuka": {
    "scientific_name": "Leptospermum scoparium",
+   "name_basis": "references",
    "common_names": {
     "en": [
      "mānuka",
@@ -20801,6 +21206,7 @@
   },
   "diospyros_medium": {
    "scientific_name": "Diospyros kaki",
+   "name_basis": "preset note",
    "common_names": {
     "en": [
      "Japanese persimmon",
@@ -20864,6 +21270,7 @@
   },
   "diospyros_small": {
    "scientific_name": "Diospyros kaki",
+   "name_basis": "preset note",
    "common_names": {
     "en": [
      "Japanese persimmon",
@@ -20921,6 +21328,7 @@
   },
   "lagunaria_medium": {
    "scientific_name": "Lagunaria patersonia",
+   "name_basis": "preset note",
    "common_names": {
     "en": [
      "Norfolk Island hibiscus"
@@ -20981,6 +21389,7 @@
   },
   "lagunaria_small": {
    "scientific_name": "Lagunaria patersonia",
+   "name_basis": "preset note",
    "common_names": {
     "en": [
      "Norfolk Island hibiscus"
@@ -21038,6 +21447,7 @@
   },
   "handroanthus_medium": {
    "scientific_name": "Handroanthus heptaphyllus",
+   "name_basis": "preset note",
    "common_names": {
     "en": [
      "pink trumpet tree",
@@ -21099,6 +21509,7 @@
   },
   "handroanthus_small": {
    "scientific_name": "Handroanthus chrysanthus",
+   "name_basis": "preset note",
    "common_names": {
     "en": [
      "araguaney",
@@ -21155,6 +21566,7 @@
   },
   "broussonetia_medium": {
    "scientific_name": "Broussonetia papyrifera",
+   "name_basis": "preset note",
    "common_names": {
     "en": [
      "paper mulberry"
@@ -21207,6 +21619,7 @@
   },
   "broussonetia_small": {
    "scientific_name": "Broussonetia papyrifera",
+   "name_basis": "references",
    "common_names": {
     "en": [
      "paper mulberry"
@@ -21260,6 +21673,7 @@
   },
   "angophora_medium": {
    "scientific_name": "Angophora costata",
+   "name_basis": "preset note",
    "common_names": {
     "en": [
      "Sydney red gum"
@@ -21311,6 +21725,7 @@
   },
   "angophora_small": {
    "scientific_name": "Angophora hispida",
+   "name_basis": "preset note",
    "common_names": {
     "en": [
      "dwarf angophora",
@@ -21362,6 +21777,7 @@
   },
   "toona_medium": {
    "scientific_name": "Toona sinensis",
+   "name_basis": "preset note",
    "common_names": {
     "en": [
      "Chinese cedar",
@@ -21414,6 +21830,7 @@
   },
   "toona_small": {
    "scientific_name": "Toona sinensis",
+   "name_basis": "preset note",
    "common_names": {
     "en": [
      "Chinese cedar",
@@ -21463,6 +21880,7 @@
   },
   "platycladus_medium": {
    "scientific_name": "Platycladus orientalis",
+   "name_basis": "references",
    "common_names": {
     "en": [
      "Oriental arbor-vitae"
@@ -21511,6 +21929,7 @@
   },
   "platycladus_small": {
    "scientific_name": "Platycladus orientalis",
+   "name_basis": "references",
    "common_names": {
     "en": [
      "Oriental arbor-vitae"
@@ -21556,6 +21975,7 @@
   },
   "calocedrus_medium": {
    "scientific_name": "Calocedrus decurrens",
+   "name_basis": "references",
    "common_names": {
     "en": [
      "California incense-cedar"
@@ -21607,6 +22027,7 @@
   },
   "calocedrus_small": {
    "scientific_name": "Calocedrus decurrens",
+   "name_basis": "references",
    "common_names": {
     "en": [
      "California incense-cedar"
@@ -21653,6 +22074,7 @@
   },
   "cercidiphyllum_medium": {
    "scientific_name": "Cercidiphyllum japonicum",
+   "name_basis": "preset note",
    "common_names": {
     "en": [
      "katsura tree"
@@ -21713,6 +22135,7 @@
   },
   "cercidiphyllum_small": {
    "scientific_name": "Cercidiphyllum japonicum",
+   "name_basis": "preset note",
    "common_names": {
     "en": [
      "katsura tree"
@@ -21769,6 +22192,7 @@
   },
   "gymnocladus_medium": {
    "scientific_name": "Gymnocladus dioicus",
+   "name_basis": "preset note",
    "common_names": {
     "en": [
      "Kentucky coffeetree"
@@ -21828,6 +22252,7 @@
   },
   "gymnocladus_small": {
    "scientific_name": "Gymnocladus dioicus",
+   "name_basis": "preset note",
    "common_names": {
     "en": [
      "Kentucky coffeetree"
@@ -21883,6 +22308,7 @@
   },
   "elaeagnus_medium": {
    "scientific_name": "Elaeagnus angustifolia",
+   "name_basis": "preset note",
    "common_names": {
     "en": [
      "Russian olive",
@@ -21945,6 +22371,7 @@
   },
   "elaeagnus_small": {
    "scientific_name": "Elaeagnus angustifolia",
+   "name_basis": "references",
    "common_names": {
     "en": [
      "Russian olive",
@@ -22007,6 +22434,7 @@
   },
   "cryptomeria_medium": {
    "scientific_name": "Cryptomeria japonica",
+   "name_basis": "preset note",
    "common_names": {
     "en": [
      "sugi"
@@ -22063,6 +22491,7 @@
   },
   "cryptomeria_small": {
    "scientific_name": "Cryptomeria japonica",
+   "name_basis": "checked by hand",
    "common_names": {
     "en": [
      "sugi"
@@ -22115,6 +22544,7 @@
   },
   "barrel_cactus": {
    "scientific_name": "Ferocactus spp.",
+   "name_basis": "stands for the genus",
    "common_names": {
     "en": [
      "barrel cactus"
@@ -22161,6 +22591,7 @@
   },
   "hedgehog_cactus": {
    "scientific_name": "Echinocereus spp.",
+   "name_basis": "stands for the genus",
    "common_names": {
     "en": [
      "hedgehog cactus"
@@ -22207,6 +22638,7 @@
   },
   "cushion_euphorbia": {
    "scientific_name": "Euphorbia resinifera",
+   "name_basis": "only species",
    "common_names": {
     "en": [
      "resin spurge"
@@ -22252,6 +22684,7 @@
   },
   "sotol": {
    "scientific_name": "Dasylirion spp.",
+   "name_basis": "stands for the genus",
    "common_names": {
     "en": [
      "sotol"
@@ -22297,6 +22730,7 @@
   },
   "sagebrush": {
    "scientific_name": "Artemisia tridentata",
+   "name_basis": "only species",
    "common_names": {
     "en": [
      "big sagebrush"
@@ -22347,6 +22781,7 @@
   },
   "brittlebush": {
    "scientific_name": "Encelia farinosa",
+   "name_basis": "only species",
    "common_names": {
     "en": [
      "brittlebush"
@@ -22395,6 +22830,7 @@
   },
   "ruschia": {
    "scientific_name": "Ruschia spinosa",
+   "name_basis": "only species",
    "common_names": {
     "en": [
      "spiny tentfig"
@@ -22441,6 +22877,7 @@
   },
   "calotropis": {
    "scientific_name": "Calotropis procera",
+   "name_basis": "only species",
    "common_names": {
     "en": [
      "apple of Sodom",
@@ -22491,6 +22928,7 @@
   },
   "desert_bunchgrass": {
    "scientific_name": "Stipagrostis spp.",
+   "name_basis": "stands for the genus",
    "common_names": {
     "en": [
      "bushman grasses"
@@ -22539,6 +22977,7 @@
   },
   "organ_pipe_cactus": {
    "scientific_name": "Stenocereus thurberi",
+   "name_basis": "the most typical of its species",
    "common_names": {
     "en": [
      "organ pipe cactus"
@@ -22588,6 +23027,7 @@
   },
   "candelabra_euphorbia": {
    "scientific_name": "Euphorbia candelabrum",
+   "name_basis": "the most typical of its species",
    "common_names": {
     "en": [
      "candelabra tree"
@@ -22638,6 +23078,7 @@
   },
   "yucca_soaptree": {
    "scientific_name": "Yucca elata",
+   "name_basis": "only species",
    "common_names": {
     "en": [
      "soaptree yucca"
@@ -22686,6 +23127,7 @@
   },
   "tamarisk": {
    "scientific_name": "Tamarix ramosissima",
+   "name_basis": "the most typical of its species",
    "common_names": {
     "en": [
      "tamarisk",
@@ -22738,6 +23180,7 @@
   },
   "sagebrush_low": {
    "scientific_name": "Artemisia tridentata",
+   "name_basis": "only species",
    "common_names": {
     "en": [
      "big sagebrush"
@@ -22788,6 +23231,7 @@
   },
   "brittlebush_low": {
    "scientific_name": "Encelia farinosa",
+   "name_basis": "only species",
    "common_names": {
     "en": [
      "brittlebush"
@@ -22836,6 +23280,7 @@
   },
   "ruschia_low": {
    "scientific_name": "Ruschia spinosa",
+   "name_basis": "only species",
    "common_names": {
     "en": [
      "spiny tentfig"
@@ -22882,6 +23327,7 @@
   },
   "calotropis_low": {
    "scientific_name": "Calotropis procera",
+   "name_basis": "only species",
    "common_names": {
     "en": [
      "apple of Sodom",

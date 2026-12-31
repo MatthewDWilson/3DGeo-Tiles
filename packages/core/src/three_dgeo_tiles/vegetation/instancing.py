@@ -169,6 +169,8 @@ def check_names(
                 out.append(f"{where}: {lang!r} is not a language tag")
             if not names or len(set(names)) != len(names) or any(n != n.strip() for n in names):
                 out.append(f"{where}: common_names {lang}: empty or repeated")
+        if sci and not e.get("name_basis"):
+            out.append(f"{where}: name_basis must say why it is {sci!r}")
         wanted = {*common, *(["scientific_name"] if sci else [])}
         if {k for k, v in e.get("name_sources", {}).items() if v} != wanted:
             out.append(f"{where}: name_sources must be given for {sorted(wanted)}")

@@ -20,6 +20,7 @@ The instanced tree, palm, shrub and plant models that the vegetation stage place
 **Names of a plant** in `catalogue.json`:
 
 - `scientific_name` comes first and is required: the species the model was drawn from, or "Ferocactus spp." for a whole genus. No author. A model of no one plant, such as the stump, says why in `no_scientific_name`.
+- `name_basis` says why the model has that name, such as the preset's note or the references it was drawn from. It is required with a scientific name.
 - `common_names` lists the other names by language (`en` English, `mi` te reo Māori, `haw` Hawaiian; add a country where names differ, such as `en-AU`), the preferred name first. New Zealand's plants have their Māori names.
 - `name_sources` says where the scientific name and each language's names come from. A name with no open source is a judgement.
 - `wikipedia` is a page to read more, not a source. `wikidata` is the plant's item there, which often lists names in more languages.
