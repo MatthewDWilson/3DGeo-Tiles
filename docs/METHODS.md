@@ -162,7 +162,7 @@ These adapters are not in the table yet:
 | `ept` | USGS point clouds in Entwine format |
 | `tnm` | USGS 1 m ground-model tiles |
 | `arcgis_image` | Orthophotos from an ArcGIS ImageServer |
-| `modelled_terrain` | Ground, surface and points modelled from global rasters, for sites without LiDAR (ADR 0097) |
+| `modelled_terrain` | Ground, surface and points modelled from global rasters, for sites without LiDAR (ADR 0097). With `ground_url`, the ground is that model (GEDTM30, ADR 0153) and the rest is built on it |
 | `overpass` | OpenStreetMap tags and boundaries at a fixed date (ADR 0131, ADR 0142) |
 
 Notes on specific adapters:
@@ -999,7 +999,7 @@ Plan §6.5 fixes only the `default` confidence; the others are the project's cho
 **Fallback chain** (plan §6.6 step 5), per building:
 
 1. If the building is missing from roofer's output, `rf_success` is false, or `rf_extrusion_mode` is not `standard` (roofer's own `lod11_fallback` or `skip`): our LoD1 extrusion.
-2. Otherwise roofer LoD2.2, if it converts and passes `validate_lod22`: at least one roof surface, all vertices finite, top at most `MAX_HEIGHT_M` = 150 m above the base, nothing more than `MIN_BELOW_GROUND_M` = 5 m below it. It must also pass the surface check: at most `surface_check.over_m` = 5 m above the highest DSM cell in or within 1 m of the footprint. A model above that is first made again without the LiDAR building points more than `margin_m` = 1 m above that cell, if they are at most `max_point_share` = half of its points (a crane). With a larger share the building is newer than the DSM, and the model is kept ([ADR 0016](decisions/0016-m6-buildings-roofer.md), amended). The same limit applies to roofer's LoD1.2 block of a rejected model.
+2. Otherwise roofer LoD2.2, if it converts and passes `validate_lod22`: at least one roof surface, all vertices finite, top at most `MAX_HEIGHT_M` = 150 m above the base, nothing more than `MIN_BELOW_GROUND_M` = 5 m below it. It must also pass the surface check: at most `surface_check.over_m` = 5 m above the highest DSM cell in or within 1 m of the footprint. A model above that is first made again without the LiDAR building points more than `margin_m` = 1 m above that cell, if they are at most `max_point_share` = half of its points (a crane). With a larger share the building is newer than the DSM, and the model is kept ([ADR 0016](decisions/0016-m6-buildings-roofer.md), amended). The same limit applies to roofer's LoD1.2 block of a rejected model. Before this, the bridge check (`deck_check`) looks at buildings under a mapped bridge (at a lower mapped `level` than the bridge; a footprint without a level counts as ground level, 0). Where the building's points at the deck are separated from those below by `gap_m` = 6 m with almost no points, they are the bridge's: they are left out, and roofer makes the building again from the rest. For these buildings the DSM shows the deck, so it gives neither a block's height nor the roof comparison.
 3. Otherwise roofer LoD1.2, if it converts.
 4. Otherwise our LoD1 extrusion.
 
@@ -1011,7 +1011,7 @@ Plan §6.5 fixes only the `default` confidence; the others are the project's cho
 | roofer LoD1.2 | `LoD1.2` | `roofer 1.1.0-beta.2 LoD1.2` | `lidar_roofer` | 0.9 if `rf_rmse_lod12` < 0.5 m, else 0.7 |
 | our LoD1 | `LoD1` | `lod1 extrusion (P70)` | from section 5.4 | from section 5.4 |
 
-`height_m` is the highest roof vertex minus `ground_elev_m`. `roof_elev_at_point_m` is the roof height at the footprint's representative point. All `rf_*` attributes except `rf_t_run` (a timing that varies between runs) are stored as JSON in the companion column `reconstruction_params`. A building made again by the surface check also has `points_left_out` there: how many LiDAR building points were left out as a crane's.
+`height_m` is the highest roof vertex minus `ground_elev_m`. `roof_elev_at_point_m` is the roof height at the footprint's representative point. All `rf_*` attributes except `rf_t_run` (a timing that varies between runs) are stored as JSON in the companion column `reconstruction_params`. A building made again by the surface check or the bridge check also has `points_left_out` there: how many LiDAR building points were left out as a crane's or a bridge's.
 
 #### 5.6 Official 3D buildings (role `buildings_3d`)
 
@@ -3017,6 +3017,12 @@ Under forest (LiDAR canopy of at least 10 m), 1 m cells, median / RMSE in metres
 - **GEDTM30 in the open** (canopy under 2 m): +0.26 / 3.43 m at Tapajós and +2.31 / 4.19 m at Mamirauá.
 - **GEDTM30's version and scale:** its v1.3.1 record links to v1.2 for the 30 m files, so v1.2 is scored. The files carry a scale tag of 0.1, but their values are already metres; the scores use a scale of 1.
 - **GEDTM30's uncertainty layer** does not predict its error at these sites: over 30 m blocks, the rank correlation with the absolute error is 0.19 at Tapajós and −0.20 at Mamirauá.
+- **GEDTM30 as the ground of sites without LiDAR (ADR 0153 §2, 31 December 2026).** New builds of Tapajós, Mamirauá and Emmendingen take their terrain from GEDTM30 v1.2, and build the modelled surface (terrain plus canopy height) and point cloud on it. GLO-30 still finds the flattened water, whose bed is 1 m below its water height. A site whose profile names no ground source takes GEDTM30 too. Products built from older locks keep the corrected model. Each GEDTM30 product's QA report states the expected error by land class, from `terrain/expected_error.yml`:
+
+  | GEDTM30, 30 m blocks | Median (m) | RMSE (m) | Sites |
+  |---|---|---|---|
+  | Open ground (canopy under 2 m) | −5.0 to +2.1 | 1.2 to 4.4 | 13 |
+  | Closed forest (cover over 80%, canopy over 3 m) | −5.1 to +13.4 | 3.8 to 16.3 | 10 |
 - **Check of the reference:** the report gives the spread of the LiDAR ground within 30 m blocks. At Mamirauá the file's own ground class holds canopy, so the ground is filtered from the last returns (`--filter-ground`).
 - **Height datum at Mamirauá:** the LiDAR file states none. The scores assume that its heights are 2.26 m too high (ellipsoidal). Without that, every median error there is 2.26 m lower.
 - **Code:** `scripts/evaluate/score_terrain.py`; tests in `packages/core/tests/unit/test_score_terrain.py`.
@@ -3338,5 +3344,6 @@ With `vegetation.species_from_land: true`, tree species follow the land they sta
 
 ### Limitations
 - **Origin is unknown** with global sources, which can't tell native forest from plantations. Such land takes the mix for native vegetation.
-- **The shipped mixes are estimates,** for nine of the 14 biomes.
+- **The shipped mixes are estimates,** one for each of the 14 biomes, by realm.
+- **Low plants stand for their genus or kind outside New Zealand.** The models carry New Zealand names: `raupo` is drawn for any *Typha* (cattail), `kuawa` for any *Schoenoplectus* (bulrush), `wiwi` for other rushes and sawgrass, and `tussock_silver` for the bunchgrasses of the puna and the African mountains (*Festuca*, *Stipa*, *Calamagrostis*). Both wetland genera grow on every continent.
 - **The forest type** has 100 m cells and WorldCover 10 m cells, so a tree near an edge can get the wrong land.

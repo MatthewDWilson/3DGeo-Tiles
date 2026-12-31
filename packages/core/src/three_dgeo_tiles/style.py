@@ -265,12 +265,13 @@ class Style:
         return list(zip(kept, weights, strict=True))
 
     def pack_landmark(
-        self, tags: Mapping[str, str] | None
+        self, tags: Mapping[str, str] | None, year: int | None = None
     ) -> tuple[str, int, Mapping[str, Any]] | None:
         """The landmark look for a footprint with OSM ``tags``, as ``(source, index,
         entry)``: the style pack's own ``landmark_looks`` first (ADR 0133; source
         ``"pack"``), then the library's generic ones (ADR 0136; ``"generic"``), the index
-        counted within its source. None without a pack, an entry or a match."""
+        counted within its source. ``year``: the built year, for entries with
+        ``built_years`` (row 47). None without a pack, an entry or a match."""
         pid = self.pack_id
         if pid is None or not tags:
             return None
@@ -278,7 +279,7 @@ class Style:
 
         pack = building_pack(pid, self.pack_sha256)
         for source, key in (("pack", "landmark_looks"), ("generic", "generic_landmarks")):
-            hit = landmarks.match(pack.get(key) or (), tags)
+            hit = landmarks.match(pack.get(key) or (), tags, year)
             if hit is not None:
                 return source, hit[0], hit[1]
         return None

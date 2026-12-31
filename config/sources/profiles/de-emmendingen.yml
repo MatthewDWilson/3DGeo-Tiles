@@ -4,9 +4,9 @@ aoi_id: emmendingen
 region: ch-utm32
 halo_m: 50
 sources:
-  - model.emmendingen_dtm
-  - model.emmendingen_dsm
-  - model.emmendingen_points
+  - model.emmendingen_g30_dtm
+  - model.emmendingen_g30_dsm
+  - model.emmendingen_g30_points
   - copernicus.sentinel2_tci_32umu_20250811
   - overture.buildings
   - overture.transportation

@@ -85,3 +85,10 @@ Approved by the owner from pictures and triangle counts (hub #65, 23:59 UTC 28 D
 - **Cost:** 100 to 306 triangles more for each of the 14, and 24 for the bush rose. The most is now guelder rose, 1,278. Low versions stay at 300 or fewer, heights are unchanged, and radii change by 2 cm at most.
 - **Lesson:** approval pictures show each plant standing alone, as well as in a group.
 - **Catalogue:** the first fifteen tufts have entries in `catalogue.json`, and a test holds that every small plant has one whose textures are in the lock.
+
+## Amendment, 31 December 2026: desert shrubs in the `plants` table
+
+Library 1.47.0 adds desert plants of kind `shrub`: *Artemisia*, *Atriplex*, *Ambrosia*, *Encelia*, *Ruschia*, *Calotropis*, *Dasylirion*, *Ferocactus*, *Echinocactus*, *Echinocereus*, *Copiapoa* and *Euphorbia resinifera*.
+
+- **They have entries in `plants`.** The rule against shrub entries is there because garden shrubs share names with street trees. None of these is a street tree, so a record of one can only mean the small plant. The rule stands for the garden shrubs, and a unit test names the exceptions.
+- **Two genera change what they draw:** *Atriplex* and *Encelia* had the general desert shrub, a tree model, and are now drawn as `sagebrush` and `brittlebush`.

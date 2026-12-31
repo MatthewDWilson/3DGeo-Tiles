@@ -121,7 +121,7 @@ With `vegetation.species_from_land: true`, a build chooses tree species by the l
 
 ### A species mix
 
-The shipped mixes cover nine of the world's 14 biomes, and all of them are estimates. A mix for your country or ecoregion replaces them there, and builds use it as soon as it is merged as `reviewed`.
+The shipped mixes cover all 14 of the world's biomes, and all of them are estimates. A mix for your country or ecoregion replaces them there, and builds use it as soon as it is merged as `reviewed`.
 
 1. **Choose the area.** A build looks for the ecoregion's file first, then the country's, then the biome's. Within a file, a row that fits better wins. If no row fits the land, the next file is tried, so a file may hold only the rows you know about.
 
@@ -217,6 +217,7 @@ All three files are in `core/vegetation/library/`. The easiest way is to copy th
 - **`models.json`** says how the model is used: `source` (`exported` for EZ-Tree, `generated` for Python), its `leaf` and `bark`, the `species` it is for, its `height_m` range, and `by_shape`. With `by_shape: false`, it is drawn only for its species, never as a general tree.
 - **`catalogue.json`** says what it is: genus, family, form, size, regions, licence, references and the textures it uses. **Put the entry inside `models`,** or the checks will not see it. Here `source` is `ez-tree` or `generator`.
 - **`taxa.json`** needs the genus, if it is new.
+- **`reference_licences.json`** needs the licence of each new reference (ADR 0158). Cite sources under CC BY 4.0, CC0 or in the public domain. A Wikipedia page may be cited only beside one of those, never alone. With no open source, record the reason under `judgements`. `test_reference_licences.py` checks it.
 
 For autumn colour, blossom or fruit, add a profile to `core/vegetation/phenology_profiles.json`.
 

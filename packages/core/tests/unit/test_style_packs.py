@@ -198,7 +198,8 @@ def test_fingerprint_without_a_pack_is_unchanged() -> None:
             continue
         style = load_style(path)
         assert style.pack_id is None, path.name
-        extra = stage.extra_fingerprint(SimpleNamespace(style=style)) or {}  # type: ignore[arg-type]
+        ctx = SimpleNamespace(style=style, config={"buildings": {}})
+        extra = stage.extra_fingerprint(ctx) or {}  # type: ignore[arg-type]
         building = style.section("building")
         want = set()
         if (building.get("roof_texture") or {}).get("relief"):
@@ -219,7 +220,8 @@ def test_fingerprint_without_a_pack_is_unchanged() -> None:
 
 def test_fingerprint_with_a_pack_carries_its_id_and_hash(tmp_path: Path) -> None:
     style = load_style(_write(tmp_path, _pin_doc(pack={"id": "nzl-canterbury"})))
-    extra = BuildingsStage().extra_fingerprint(SimpleNamespace(style=style))  # type: ignore[arg-type]
+    ctx = SimpleNamespace(style=style, config={"buildings": {}})
+    extra = BuildingsStage().extra_fingerprint(ctx)  # type: ignore[arg-type]
     # ADR 0137, 0139: the parapet and balcony renderers enter only where the pack (or a
     # generic landmark look) has such a look; nzl-canterbury has balconies.
     assert style.pack_has_balcony
@@ -252,6 +254,7 @@ def test_fingerprint_with_a_pack_carries_its_id_and_hash(tmp_path: Path) -> None
         # can apply under any pack
         "parapet": {"version": PARAPET_VERSION, "max_triangles": PARAPET_MAX_TRIANGLES},
         "gable": "7",  # ADR 0146: gable ends and cut wall tops, with a pack
+        "look_of": "2",  # landmark looks found again for drawing (church windows)
         "walls": WALLS_VERSION,  # ADR 0078: the fit and shared walls
         "door": DOOR_VERSION,  # the pinned style draws doors on a facade texture
     }
@@ -692,6 +695,42 @@ def test_generic_landmark_looks_after_the_packs_own(
     assert ch["look"] == "nave" and ch["look_by"] == "landmark"
     for tags in ({"building": "house"}, None):  # no match: the class draw, as before
         assert appearance(s, *args, tags) == appearance(s, *args)
+
+
+def test_a_landmark_look_is_found_again_for_drawing(
+    synth: SimpleNamespace, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """A building with a landmark look (the pack's own or a generic one) finds that look
+    again when its walls are drawn, so its ``windows`` and eaves are the look's, not the
+    facade group's: the Grossmünster drew office windows (hub #65, 30 Dec)."""
+    from three_dgeo_tiles.buildings.stage import _look_of, look_eaves_m, look_windows
+
+    lancets = {"bay_m": 4.5, "storey_m": 8.0, "shape": "lancet"}
+    roof = {
+        "materials": {"slate": 1.0},
+        "eaves_m": 0.4,
+        "fallback_palette": [{"colour": "#4a4f55", "weight": 1.0}],
+    }
+    look = {**_look("nave", 1.0, ["#8c8a84"], "#4a4f55", windows=lancets), "roof": roof}
+    church = {"id": "church", "match": {"building": ["church", "chapel"]}, "look": look}
+    monkeypatch.setitem(
+        style_mod._PACKS,
+        (PACK_ID, SYNTH_SHA),
+        {**SYNTH_PACK, "landmark_looks": [CASTLE], "generic_landmarks": [church]},
+    )
+    s = synth.pack
+    args = ("bldg:w:1", "industrial", (9, 9, 9, 255), False, None, None)
+    _, _, ch = appearance(s, *args, {"building": "church"})
+    assert look_windows(s, ch) == lancets and look_eaves_m(s, ch) == 0.4
+    _, _, keep = appearance(s, *args, {"historic": "castle"})  # the pack's own entry
+    assert (_look_of(s, keep) or {})["id"] == "keep" and look_windows(s, keep) is None
+    # a stale record (the entry at that index is another look) finds nothing
+    assert _look_of(s, {**ch, "landmark_index": 5}) is None
+    assert _look_of(s, {**ch, "landmark_source": "pack"}) is None
+    # a class look is found by id, as before
+    _, _, house = appearance(s, "bldg:w:2", "residential", (9, 9, 9, 255), False, None, None)
+    if "look" in house:
+        assert (_look_of(s, house) or {})["id"] == house["look"]
 
 
 def test_no_landmark_lookup_without_entries_or_a_pack(

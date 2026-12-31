@@ -13164,7 +13164,7 @@
    "status": "own",
    "seed": 941,
    "height_m": 1.1,
-   "version": "1.0.0"
+   "version": "1.0.1"
   },
   "alang_alang": {
    "genus": "Imperata",
@@ -16283,6 +16283,620 @@
     "h_over_w_extent": 1.77
    },
    "added_in": "1.42.0",
+   "version": "1.0.0"
+  },
+  "barrel_cactus": {
+   "genus": "Ferocactus",
+   "species": [
+    "Ferocactus"
+   ],
+   "family": "Cactaceae",
+   "form": "barrel_cactus",
+   "size": "shrub",
+   "regions": [
+    "North America"
+   ],
+   "season": [
+    "leaf_on"
+   ],
+   "source": "generator",
+   "recipe": "three_dgeo_tiles.vegetation.arid_models.barrel_cactus()",
+   "licence": "CC-BY-4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+   "credit": "3DGeo-Flora contributors",
+   "textures": [
+    "flower_barrel_cactus.png",
+    "leaf_barrel_cactus.png"
+   ],
+   "references": [
+    "docs/decisions/0132-grass-tufts.md",
+    "https://en.wikipedia.org/wiki/Ferocactus_wislizeni"
+   ],
+   "added_in": "1.47.0",
+   "status": "own",
+   "seed": 950,
+   "height_m": 1.1,
+   "version": "1.0.0"
+  },
+  "hedgehog_cactus": {
+   "genus": "Echinocereus",
+   "species": [
+    "Echinocereus"
+   ],
+   "family": "Cactaceae",
+   "form": "cactus_clump",
+   "size": "shrub",
+   "regions": [
+    "North America",
+    "South America"
+   ],
+   "season": [
+    "leaf_on"
+   ],
+   "source": "generator",
+   "recipe": "three_dgeo_tiles.vegetation.arid_models.hedgehog_cactus()",
+   "licence": "CC-BY-4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+   "credit": "3DGeo-Flora contributors",
+   "textures": [
+    "flower_hedgehog_cactus.png",
+    "leaf_hedgehog_cactus.png"
+   ],
+   "references": [
+    "docs/decisions/0132-grass-tufts.md",
+    "https://en.wikipedia.org/wiki/Echinocereus_engelmannii",
+    "https://en.wikipedia.org/wiki/Copiapoa_cinerea"
+   ],
+   "added_in": "1.47.0",
+   "status": "own",
+   "seed": 951,
+   "height_m": 0.39,
+   "version": "1.0.0"
+  },
+  "cushion_euphorbia": {
+   "genus": "Euphorbia",
+   "species": [
+    "Euphorbia resinifera"
+   ],
+   "family": "Euphorbiaceae",
+   "form": "cushion",
+   "size": "shrub",
+   "regions": [
+    "Africa"
+   ],
+   "season": [
+    "leaf_on"
+   ],
+   "source": "generator",
+   "recipe": "three_dgeo_tiles.vegetation.arid_models.cushion_euphorbia()",
+   "licence": "CC-BY-4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+   "credit": "3DGeo-Flora contributors",
+   "textures": [
+    "leaf_cushion_euphorbia.png",
+    "leaf_cushion_top.png"
+   ],
+   "references": [
+    "docs/decisions/0132-grass-tufts.md",
+    "https://en.wikipedia.org/wiki/Euphorbia_resinifera"
+   ],
+   "added_in": "1.47.0",
+   "status": "own",
+   "seed": 954,
+   "height_m": 0.47,
+   "version": "1.0.0"
+  },
+  "sotol": {
+   "genus": "Dasylirion",
+   "species": [
+    "Dasylirion"
+   ],
+   "family": "Asparagaceae",
+   "form": "succulent_rosette",
+   "size": "shrub",
+   "regions": [
+    "North America"
+   ],
+   "season": [
+    "leaf_on"
+   ],
+   "source": "generator",
+   "recipe": "three_dgeo_tiles.vegetation.arid_models.sotol()",
+   "licence": "CC-BY-4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+   "credit": "3DGeo-Flora contributors",
+   "textures": [
+    "flower_sotol.png",
+    "leaf_sotol.png"
+   ],
+   "references": [
+    "docs/decisions/0132-grass-tufts.md",
+    "https://en.wikipedia.org/wiki/Dasylirion_wheeleri"
+   ],
+   "added_in": "1.47.0",
+   "status": "own",
+   "seed": 955,
+   "height_m": 1.22,
+   "version": "1.0.0"
+  },
+  "sagebrush": {
+   "genus": "Artemisia",
+   "species": [
+    "Artemisia tridentata"
+   ],
+   "family": "Asteraceae",
+   "form": "desert_shrub",
+   "size": "shrub",
+   "regions": [
+    "North America",
+    "Asia",
+    "Africa"
+   ],
+   "season": [
+    "leaf_on"
+   ],
+   "source": "generator",
+   "recipe": "three_dgeo_tiles.vegetation.shrub_models.shrub('sagebrush')",
+   "licence": "CC-BY-4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+   "credit": "3DGeo-Flora contributors",
+   "textures": [
+    "flower_sagebrush.png",
+    "leaf_shrub_core_sagebrush.png",
+    "leaf_shrub_sagebrush.png",
+    "stem_shrub_pale.png"
+   ],
+   "references": [
+    "docs/decisions/0132-grass-tufts.md",
+    "https://en.wikipedia.org/wiki/Artemisia_tridentata",
+    "https://en.wikipedia.org/wiki/Atriplex_canescens",
+    "https://en.wikipedia.org/wiki/Ambrosia_dumosa"
+   ],
+   "added_in": "1.47.0",
+   "status": "own",
+   "seed": 1022,
+   "height_m": 1.1,
+   "version": "1.0.0"
+  },
+  "brittlebush": {
+   "genus": "Encelia",
+   "species": [
+    "Encelia farinosa"
+   ],
+   "family": "Asteraceae",
+   "form": "desert_shrub",
+   "size": "shrub",
+   "regions": [
+    "North America"
+   ],
+   "season": [
+    "leaf_on"
+   ],
+   "source": "generator",
+   "recipe": "three_dgeo_tiles.vegetation.shrub_models.shrub('brittlebush')",
+   "licence": "CC-BY-4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+   "credit": "3DGeo-Flora contributors",
+   "textures": [
+    "flower_brittlebush.png",
+    "leaf_shrub_brittlebush.png",
+    "leaf_shrub_core_brittlebush.png",
+    "stem_shrub_pale.png"
+   ],
+   "references": [
+    "docs/decisions/0132-grass-tufts.md",
+    "https://en.wikipedia.org/wiki/Encelia_farinosa",
+    "https://nrcs.usda.gov/plantmaterials/azpmcpg14222.pdf"
+   ],
+   "added_in": "1.47.0",
+   "status": "own",
+   "seed": 1023,
+   "height_m": 0.75,
+   "version": "1.0.0"
+  },
+  "ruschia": {
+   "genus": "Ruschia",
+   "species": [
+    "Ruschia spinosa"
+   ],
+   "family": "Aizoaceae",
+   "form": "cushion",
+   "size": "shrub",
+   "regions": [
+    "Africa"
+   ],
+   "season": [
+    "leaf_on"
+   ],
+   "source": "generator",
+   "recipe": "three_dgeo_tiles.vegetation.shrub_models.shrub('ruschia')",
+   "licence": "CC-BY-4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+   "credit": "3DGeo-Flora contributors",
+   "textures": [
+    "flower_ruschia.png",
+    "leaf_shrub_core_ruschia.png",
+    "leaf_shrub_ruschia.png",
+    "stem_shrub_pale.png"
+   ],
+   "references": [
+    "docs/decisions/0132-grass-tufts.md",
+    "https://en.wikipedia.org/wiki/Ruschia",
+    "https://pza.sanbi.org/ruschia"
+   ],
+   "added_in": "1.47.0",
+   "status": "own",
+   "seed": 1024,
+   "height_m": 0.5,
+   "version": "1.0.0"
+  },
+  "calotropis": {
+   "genus": "Calotropis",
+   "species": [
+    "Calotropis procera"
+   ],
+   "family": "Apocynaceae",
+   "form": "upright_shrub",
+   "size": "shrub",
+   "regions": [
+    "Africa",
+    "Asia"
+   ],
+   "season": [
+    "leaf_on"
+   ],
+   "source": "generator",
+   "recipe": "three_dgeo_tiles.vegetation.shrub_models.shrub('calotropis')",
+   "licence": "CC-BY-4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+   "credit": "3DGeo-Flora contributors",
+   "textures": [
+    "flower_calotropis.png",
+    "leaf_shrub_calotropis.png",
+    "leaf_shrub_core_calotropis.png",
+    "stem_shrub_pale.png"
+   ],
+   "references": [
+    "docs/decisions/0132-grass-tufts.md",
+    "https://en.wikipedia.org/wiki/Calotropis_procera",
+    "https://doi.org/10.1371/journal.pone.0341425"
+   ],
+   "added_in": "1.47.0",
+   "status": "own",
+   "seed": 1025,
+   "height_m": 2.1,
+   "version": "1.0.0"
+  },
+  "desert_bunchgrass": {
+   "genus": "Stipagrostis",
+   "species": [
+    "Stipagrostis"
+   ],
+   "family": "Poaceae",
+   "form": "grass_crossed",
+   "size": "shrub",
+   "regions": [
+    "Africa",
+    "Asia",
+    "North America"
+   ],
+   "season": [
+    "leaf_on"
+   ],
+   "source": "generator",
+   "recipe": "three_dgeo_tiles.vegetation.grass_models.tuft('desert_bunchgrass')",
+   "licence": "CC-BY-4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+   "credit": "3DGeo-Flora contributors",
+   "textures": [
+    "flower_desert_bunchgrass.png",
+    "leaf_grass_desert_bunchgrass.png"
+   ],
+   "references": [
+    "docs/decisions/0132-grass-tufts.md",
+    "https://en.wikipedia.org/wiki/Aristida_purpurea",
+    "https://www.kew.org/data/grasses-db/www/gen00612.htm"
+   ],
+   "added_in": "1.47.0",
+   "status": "own",
+   "seed": 922,
+   "height_m": 0.35,
+   "version": "1.0.0"
+  },
+  "organ_pipe_cactus": {
+   "genus": "Stenocereus",
+   "species": [
+    "Stenocereus",
+    "Lophocereus",
+    "Eulychnia",
+    "Pachycereus marginatus"
+   ],
+   "family": "Cactaceae",
+   "form": "clustered_cactus",
+   "size": "small",
+   "regions": [
+    "North America",
+    "South America"
+   ],
+   "season": [
+    "leaf_on"
+   ],
+   "source": "generator",
+   "recipe": "three_dgeo_tiles.vegetation.arid_models.organ_pipe_cactus()",
+   "licence": "CC-BY-4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+   "credit": "3DGeo-Flora contributors",
+   "textures": [
+    "leaf_organ_pipe_cactus.png"
+   ],
+   "references": [
+    "docs/decisions/0132-grass-tufts.md",
+    "https://en.wikipedia.org/wiki/Stenocereus_thurberi",
+    "https://en.wikipedia.org/wiki/Eulychnia"
+   ],
+   "added_in": "1.47.0",
+   "status": "own",
+   "seed": 952,
+   "height_m": 4.3,
+   "version": "1.0.0"
+  },
+  "candelabra_euphorbia": {
+   "genus": "Euphorbia",
+   "species": [
+    "Euphorbia ingens",
+    "Euphorbia candelabrum",
+    "Euphorbia abyssinica",
+    "Euphorbia ampliphylla",
+    "Euphorbia cooperi"
+   ],
+   "family": "Euphorbiaceae",
+   "form": "candelabra_succulent",
+   "size": "small",
+   "regions": [
+    "Africa"
+   ],
+   "season": [
+    "leaf_on"
+   ],
+   "source": "generator",
+   "recipe": "three_dgeo_tiles.vegetation.arid_models.candelabra_euphorbia()",
+   "licence": "CC-BY-4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+   "credit": "3DGeo-Flora contributors",
+   "textures": [
+    "leaf_candelabra_euphorbia.png",
+    "stem_shrub_pale.png"
+   ],
+   "references": [
+    "docs/decisions/0132-grass-tufts.md",
+    "https://en.wikipedia.org/wiki/Euphorbia_ingens"
+   ],
+   "added_in": "1.47.0",
+   "status": "own",
+   "seed": 953,
+   "height_m": 6.8,
+   "version": "1.0.0"
+  },
+  "yucca_soaptree": {
+   "genus": "Yucca",
+   "species": [
+    "Yucca elata"
+   ],
+   "family": "Asparagaceae",
+   "form": "yucca_tree",
+   "size": "small",
+   "regions": [
+    "North America"
+   ],
+   "season": [
+    "leaf_on"
+   ],
+   "source": "generator",
+   "recipe": "three_dgeo_tiles.vegetation.arid_models.yucca_soaptree()",
+   "licence": "CC-BY-4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+   "credit": "3DGeo-Flora contributors",
+   "textures": [
+    "flower_yucca_soaptree.png",
+    "leaf_strap.png",
+    "leaf_yucca_soaptree.png",
+    "skirt_yucca.png"
+   ],
+   "references": [
+    "docs/decisions/0132-grass-tufts.md",
+    "https://en.wikipedia.org/wiki/Yucca_elata"
+   ],
+   "added_in": "1.47.0",
+   "status": "own",
+   "seed": 956,
+   "height_m": 2.9,
+   "version": "1.0.0"
+  },
+  "tamarisk": {
+   "genus": "Tamarix",
+   "species": [
+    "Tamarix ramosissima",
+    "Tamarix chinensis"
+   ],
+   "family": "Tamaricaceae",
+   "form": "feathery_multistem",
+   "size": "small",
+   "regions": [
+    "Asia",
+    "Africa",
+    "North America"
+   ],
+   "season": [
+    "leaf_on"
+   ],
+   "source": "generator",
+   "recipe": "three_dgeo_tiles.vegetation.shrub_models.shrub('tamarisk')",
+   "licence": "CC-BY-4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+   "credit": "3DGeo-Flora contributors",
+   "textures": [
+    "bark.png",
+    "flower_tamarisk.png",
+    "leaf_shrub_core_tamarisk.png",
+    "leaf_shrub_tamarisk.png",
+    "twigs_shrub_tamarisk.png"
+   ],
+   "references": [
+    "docs/decisions/0132-grass-tufts.md",
+    "https://en.wikipedia.org/wiki/Tamarix_ramosissima"
+   ],
+   "added_in": "1.47.0",
+   "status": "own",
+   "seed": 1026,
+   "height_m": 4.1,
+   "version": "1.0.0"
+  },
+  "sagebrush_low": {
+   "genus": "Artemisia",
+   "species": [
+    "Artemisia tridentata"
+   ],
+   "family": "Asteraceae",
+   "form": "desert_shrub",
+   "size": "shrub",
+   "regions": [
+    "North America",
+    "Asia",
+    "Africa"
+   ],
+   "season": [
+    "leaf_on"
+   ],
+   "source": "generator",
+   "recipe": "three_dgeo_tiles.vegetation.shrub_models.shrub('sagebrush', low=True)",
+   "licence": "CC-BY-4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+   "credit": "3DGeo-Flora contributors",
+   "textures": [
+    "flower_sagebrush.png",
+    "leaf_shrub_core_sagebrush.png",
+    "leaf_shrub_sagebrush.png",
+    "stem_shrub_pale.png"
+   ],
+   "references": [
+    "docs/decisions/0132-grass-tufts.md",
+    "https://en.wikipedia.org/wiki/Artemisia_tridentata",
+    "https://en.wikipedia.org/wiki/Atriplex_canescens",
+    "https://en.wikipedia.org/wiki/Ambrosia_dumosa"
+   ],
+   "added_in": "1.47.0",
+   "status": "own",
+   "seed": 1022,
+   "height_m": 1.1,
+   "version": "1.0.0"
+  },
+  "brittlebush_low": {
+   "genus": "Encelia",
+   "species": [
+    "Encelia farinosa"
+   ],
+   "family": "Asteraceae",
+   "form": "desert_shrub",
+   "size": "shrub",
+   "regions": [
+    "North America"
+   ],
+   "season": [
+    "leaf_on"
+   ],
+   "source": "generator",
+   "recipe": "three_dgeo_tiles.vegetation.shrub_models.shrub('brittlebush', low=True)",
+   "licence": "CC-BY-4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+   "credit": "3DGeo-Flora contributors",
+   "textures": [
+    "flower_brittlebush.png",
+    "leaf_shrub_brittlebush.png",
+    "leaf_shrub_core_brittlebush.png",
+    "stem_shrub_pale.png"
+   ],
+   "references": [
+    "docs/decisions/0132-grass-tufts.md",
+    "https://en.wikipedia.org/wiki/Encelia_farinosa",
+    "https://nrcs.usda.gov/plantmaterials/azpmcpg14222.pdf"
+   ],
+   "added_in": "1.47.0",
+   "status": "own",
+   "seed": 1023,
+   "height_m": 0.75,
+   "version": "1.0.0"
+  },
+  "ruschia_low": {
+   "genus": "Ruschia",
+   "species": [
+    "Ruschia spinosa"
+   ],
+   "family": "Aizoaceae",
+   "form": "cushion",
+   "size": "shrub",
+   "regions": [
+    "Africa"
+   ],
+   "season": [
+    "leaf_on"
+   ],
+   "source": "generator",
+   "recipe": "three_dgeo_tiles.vegetation.shrub_models.shrub('ruschia', low=True)",
+   "licence": "CC-BY-4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+   "credit": "3DGeo-Flora contributors",
+   "textures": [
+    "flower_ruschia.png",
+    "leaf_shrub_core_ruschia.png",
+    "leaf_shrub_ruschia.png",
+    "stem_shrub_pale.png"
+   ],
+   "references": [
+    "docs/decisions/0132-grass-tufts.md",
+    "https://en.wikipedia.org/wiki/Ruschia",
+    "https://pza.sanbi.org/ruschia"
+   ],
+   "added_in": "1.47.0",
+   "status": "own",
+   "seed": 1024,
+   "height_m": 0.5,
+   "version": "1.0.0"
+  },
+  "calotropis_low": {
+   "genus": "Calotropis",
+   "species": [
+    "Calotropis procera"
+   ],
+   "family": "Apocynaceae",
+   "form": "upright_shrub",
+   "size": "shrub",
+   "regions": [
+    "Africa",
+    "Asia"
+   ],
+   "season": [
+    "leaf_on"
+   ],
+   "source": "generator",
+   "recipe": "three_dgeo_tiles.vegetation.shrub_models.shrub('calotropis', low=True)",
+   "licence": "CC-BY-4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+   "credit": "3DGeo-Flora contributors",
+   "textures": [
+    "flower_calotropis.png",
+    "leaf_shrub_calotropis.png",
+    "leaf_shrub_core_calotropis.png",
+    "stem_shrub_pale.png"
+   ],
+   "references": [
+    "docs/decisions/0132-grass-tufts.md",
+    "https://en.wikipedia.org/wiki/Calotropis_procera",
+    "https://doi.org/10.1371/journal.pone.0341425"
+   ],
+   "added_in": "1.47.0",
+   "status": "own",
+   "seed": 1025,
+   "height_m": 2.1,
    "version": "1.0.0"
   }
  }

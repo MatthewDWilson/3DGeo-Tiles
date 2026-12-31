@@ -187,6 +187,10 @@ def _check_landmarks(
         raise PackError(f"{where} ids must be unique")
     for e in entries:
         _check_look(e["look"], f"{where}.{e['id']}", need)
+    from three_dgeo_tiles.buildings.landmarks import check_built_years
+
+    if problems := check_built_years(entries, where):  # row 47
+        raise PackError("; ".join(problems))
 
 
 def load_landmarks(library: Path = LIBRARY_DIR) -> list[dict[str, Any]]:

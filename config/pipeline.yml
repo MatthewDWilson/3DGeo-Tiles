@@ -63,6 +63,11 @@ buildings:          # plan §6.5, §6.6; roofer pinned in ADR 0016
   # LiDAR building points are more than margin_m above that cell, roofer runs again without
   # them; with a larger share the building is newer than the DSM and is kept. null: off.
   surface_check: {over_m: 5.0, margin_m: 1.0, max_point_share: 0.5}
+  # Buildings under a mapped bridge (ADR 0016, #381): the points from the deck up are left
+  # out when the gap_m below it is empty, and the roof is made again. Null: no check.
+  deck_check: {reach_m: 6.0, min_height_m: 5.0, below_m: 2.0, gap_m: 6.0, max_gap_share: 0.02,
+               above_m: 4.0, max_above_share: 0.1, level_m: 1.5, min_level_share: 0.5,
+               max_away_share: 0.1, min_points: 20}
   # Footprints the LiDAR does not confirm (ADR 0016 item 14, ADR 0042, #54):
   # - no building (LOD1 from the DSM, under max_height_m tall): `mode`;
   # - a roofer roof the DSM disagrees with by more than dsm_conflict_m (median: tree
