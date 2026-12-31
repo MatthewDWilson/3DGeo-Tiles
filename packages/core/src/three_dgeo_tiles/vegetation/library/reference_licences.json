@@ -1,6 +1,10 @@
 {
- "version": "1.0.0",
+ "version": "1.1.0",
  "allowed": [
+  "CC-BY-2.0",
+  "CC-BY-2.5",
+  "CC-BY-3.0",
+  "CC-BY-3.0-NZ",
   "CC-BY-4.0",
   "CC0-1.0",
   "public-domain"

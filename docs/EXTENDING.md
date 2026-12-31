@@ -217,7 +217,7 @@ All three files are in `core/vegetation/library/`. The easiest way is to copy th
 - **`models.json`** says how the model is used: `source` (`exported` for EZ-Tree, `generated` for Python), its `leaf` and `bark`, the `species` it is for, its `height_m` range, and `by_shape`. With `by_shape: false`, it is drawn only for its species, never as a general tree.
 - **`catalogue.json`** says what it is: genus, family, form, size, regions, licence, references and the textures it uses. **Put the entry inside `models`,** or the checks will not see it. Here `source` is `ez-tree` or `generator`.
 - **`taxa.json`** needs the genus, if it is new.
-- **`reference_licences.json`** needs the licence of each new reference (ADR 0158). Cite sources under CC BY 4.0, CC0 or in the public domain. A Wikipedia page may be cited only beside one of those, never alone. With no open source, record the reason under `judgements`. `test_reference_licences.py` checks it.
+- **`reference_licences.json`** needs the licence of each new reference (ADR 0158). Cite sources under CC BY (any version, ported ones included), CC0 or in the public domain. A Wikipedia page may be cited only beside one of those, never alone. With no open source, record the reason under `judgements`. `test_reference_licences.py` checks it.
 
 For autumn colour, blossom or fruit, add a profile to `core/vegetation/phenology_profiles.json`.
 
