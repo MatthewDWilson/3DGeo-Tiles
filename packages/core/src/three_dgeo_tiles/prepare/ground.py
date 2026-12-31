@@ -5,8 +5,9 @@ A global terrain model without LiDAR (GEDTM30, the corrected Copernicus model; A
 ADR 0153) partly records large buildings as ground, so a mound stays inside their
 outlines and can rise through the roof (Emmendingen: 11.6 m under a 19,014 m² hall).
 Inside each mapped outline of at least :data:`MIN_AREA_M2`, where the ground is
-modelled, the ground is filled again from the cells around the outline (inverse
-distance, ``rasterio.fill.fillnodata``), and only lowered, never raised. Observed
+modelled, the ground is replaced by a plane fitted to the ground in a ring around the
+outline (least squares, so a slope stays a slope), and only lowered, never raised.
+Observed
 ground (a national survey) is never changed: an outline that lies mostly on observed
 cells (ADR 0145) is left out.
 
@@ -32,6 +33,8 @@ MIN_AREA_M2 = 2000.0
 #: median ground inside fell from 210.9 m to 208.3 m with 3 m, and to 205.0 m with
 #: 30 m, against 205.3 m in a ring 5 to 40 m outside it.
 EDGE_M = 30.0
+#: The plane under each outline is fitted to the ground in a ring this wide around it.
+RING_M = 20.0
 #: Cells are lowered only by more than this: the fill is not exact on a slope, and a
 #: few centimetres either way are not a mound.
 MIN_DROP_M = 0.5
@@ -49,7 +52,6 @@ def flatten_under(
     them, lowered only. Returns counts for QA."""
     import rasterio
     from rasterio.features import rasterize
-    from rasterio.fill import fillnodata
 
     with rasterio.open(dem) as ds:
         profile = ds.profile
@@ -86,23 +88,30 @@ def flatten_under(
     }
     out = z
     if kept:
+        from scipy import ndimage
+
         hole = rasterize(
             [(g.buffer(EDGE_M), 1) for g in kept],
             out_shape=z.shape,
             transform=transform,
             dtype="uint8",
         ).astype(bool)
-        valid = ~hole
-        if nodata is not None:
-            valid &= z != nodata
-        span = max(max(g.bounds[2] - g.bounds[0], g.bounds[3] - g.bounds[1]) for g in kept)
-        filled = fillnodata(
-            z.copy(), mask=valid.astype("uint8"), max_search_distance=span / res + 10
-        )
-        lower = hole & (filled < z - MIN_DROP_M)
-        if nodata is not None:
-            lower &= z != nodata
-        out = np.where(lower, filled, z)
+        valid = np.isfinite(z) if nodata is None else (z != nodata) & np.isfinite(z)
+        plane = np.full_like(z, np.inf)
+        labels, n = ndimage.label(hole)
+        ring_cells = max(1, round(RING_M / res))
+        for k in range(1, n + 1):
+            part = labels == k
+            ring = ndimage.binary_dilation(part, iterations=ring_cells) & ~hole & valid
+            iy, ix = np.nonzero(ring)
+            if iy.size < 10:
+                continue
+            a = np.column_stack([np.ones(iy.size), ix * res, iy * res])
+            coef = np.linalg.lstsq(a, z[iy, ix], rcond=None)[0]
+            py, px = np.nonzero(part)
+            plane[py, px] = coef[0] + coef[1] * px * res + coef[2] * py * res
+        lower = hole & valid & (plane < z - MIN_DROP_M)
+        out = np.where(lower, plane, z)
         drop = (z - out)[lower]
         stats["lowered_cells"] = int(lower.sum())
         stats["lowered_max_m"] = round(float(drop.max()), 2) if drop.size else 0.0

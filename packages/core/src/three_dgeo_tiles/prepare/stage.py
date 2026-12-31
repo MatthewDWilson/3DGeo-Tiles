@@ -158,6 +158,7 @@ class PrepareStage:
                 "min_area_m2": ground.MIN_AREA_M2,
                 "edge_m": ground.EDGE_M,
                 "min_drop_m": ground.MIN_DROP_M,
+                "ring_m": ground.RING_M,
                 "max_observed_share": ground.MAX_OBSERVED_SHARE,
             }
         }
