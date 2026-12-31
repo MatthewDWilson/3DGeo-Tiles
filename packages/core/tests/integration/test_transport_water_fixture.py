@@ -1049,6 +1049,12 @@ def test_trees_from_the_land_map_credit_its_sources(built: dict[str, Any]) -> No
     by_wc = {f for f, r in refs.items() if "esa.worldcover_2021" in r}
     by_eco = {f for f, r in refs.items() if "resolve.ecoregions_2017" in r}
     assert len(by_wc) == n_land and by_eco == by_wc  # biome 4's rows: by the ecoregions
+    # ADR 0151 amendment: the row was filtered by natural range, and WCVP is credited
+    nr = qa["species_from_land"]["natural_range"]
+    assert nr["areas"]["home"] == ["NZS"], nr["areas"]
+    assert sum(nr["trees"].values()) == n_land, nr
+    credits = res["vegetation"].outputs.get("asset_credits") or []
+    assert any(c["file"] == "ranges.json" for c in credits)
 
 
 def test_trees_whose_leaf_habit_the_forest_type_decided_credit_it(
