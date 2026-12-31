@@ -4,6 +4,29 @@ All notable changes to 3DGeo-Tiles are recorded here. The format loosely follows
 
 ## [Unreleased]
 - **Modelled ground no longer rises through large buildings** (#321, register row 59, found again in the full-detail Emmendingen build). Where the ground is modelled (no LiDAR: GEDTM30 or the corrected Copernicus model), the prepare stage replaces it inside each mapped outline of at least 2,000 m², widened by 30 m (one GEDTM30 cell), with a plane fitted to the ground in a 20 m ring around it, lowering only (`prepare/ground.py`). At Emmendingen 5 outlines change, by up to 11.0 m; under the 19,014 m² hall the median ground falls from 210.9 m to 204.8 m, against 205.3 m around it. Sites on observed ground keep their prepare fingerprints and their products; at sites that mix the two, outlines on mostly observed ground are left alone. Counts are in the prepare output (`dem.ground_under_buildings`).
+## [0.299.0] — 2026-12-31
+
+### Added
+- **Forest-floor ferns placed by the land map (ADR 0135 amendment; follows #368 and #382).** With `vegetation.species_from_land` on, the ground cover stage now places the two ferns that the plant mixes name for temperate forest: bracken in drifts and crown fern in loose groups, on a fifth of the lattice. A forest plant stands only under or beside trees, where the surface model is at least 3 m above the ground or within 2 m of such a place, because the land map's forest cells also take in clearings and paddock edges; a site without a surface model keeps them all. QA counts the plants left out (`from_land.forest_off_canopy`). With the switch off nothing changes. Living streets and service roads are kept clear at their drawn width, for plants named by a style too. Kaiapoi with the switch on: 4,094 ferns, 2,392 left out as off the canopy, validator 0 errors and 0 warnings.
+
+## [0.298.0] — 2026-12-31
+
+### Added
+- **Churches by the year they were built** (issues register row 47; building-styles library 0.47.0). The generic `church` look now covers churches built up to 1945, and a new `church-modern` look ("Post-war church or parish hall": smooth light render, standing-seam or concrete-tile roofs, plain portrait windows) covers those built from 1946, using the landmark `built_years` match (#417). A church with no known year keeps the `church` look. In Zurich central, 4 of 24 churches and chapels take the new look. Opt-in, as all styles (`--style`).
+
+## [0.297.4] — 2026-12-31
+
+### Added
+- **A script for the validation results table** (v1.0 plan, V5f). `scripts/evaluate/results_table.py` collects each site's QA figures and each accuracy check from finished products, and writes `docs/reference/validation.{json,md}`. It refuses a product that failed QA, and a terrain score for a site that was not built from that terrain. The page itself is filled once, from the rebuild for v1.0.
+
+## [0.297.3] — 2026-12-31
+- **`fetch-library` gets tree library 1.49.0** ([3DGeo-Flora v1.49.0](https://github.com/MatthewDWilson/3DGeo-Flora/releases/tag/v1.49.0), lock sha256 `3943f8ac…6038a`: 469 models, 517 textures, 3 catalogue files). The checked-in `flora.lock.json` was still the 1.45.0 lock (#373), so a fetched library now matches main, with every plant's scientific, English and te reo Māori names and the town plants. No build output changes: a build uses the library version its code names.
+
+## [0.297.2] — 2026-12-31
+
+### Added
+- OpenStreetMap tags by worldwide use: sports pitches, building parts, and golf courses, marinas and bus stations join the list of what to add. Pitches, golf courses and marinas now count as partly drawn, because they are only a ground colour.
+- The coverage table says that `start_date` is used and that `man_made` is fetched for new locks (0.290.3).
 
 ## [0.297.1] — 2026-12-31
 
