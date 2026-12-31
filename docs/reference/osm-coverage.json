@@ -4530,7 +4530,7 @@
    "overture": null,
    "layer": "buildings",
    "evidence": "judgement",
-   "note": "Drawn as an ordinary building if it is also mapped as one. This tag is not received, so nothing marks it out."
+   "note": "Drawn as an ordinary building if it is also mapped as one. The optional osm.way_tags source fetches this tag (locks made from 0.290.3 on), but no look uses it yet."
   },
   {
    "tag": "man_made=clarifier",
@@ -4608,7 +4608,7 @@
    "overture": null,
    "layer": "buildings",
    "evidence": "judgement",
-   "note": "Drawn as an ordinary building if it is also mapped as one. This tag is not received, so nothing marks it out."
+   "note": "Drawn as an ordinary building if it is also mapped as one. The optional osm.way_tags source fetches this tag (locks made from 0.290.3 on), but no look uses it yet."
   },
   {
    "tag": "man_made=dyke",
@@ -4734,7 +4734,7 @@
    "overture": null,
    "layer": "buildings",
    "evidence": "judgement",
-   "note": "Drawn as an ordinary building if it is also mapped as one. This tag is not received, so nothing marks it out."
+   "note": "Drawn as an ordinary building if it is also mapped as one. The optional osm.way_tags source fetches this tag (locks made from 0.290.3 on), but no look uses it yet."
   },
   {
    "tag": "man_made=manhole",
@@ -4799,7 +4799,7 @@
    "overture": null,
    "layer": "buildings",
    "evidence": "judgement",
-   "note": "Drawn as an ordinary building if it is also mapped as one. This tag is not received, so nothing marks it out."
+   "note": "Drawn as an ordinary building if it is also mapped as one. The optional osm.way_tags source fetches this tag (locks made from 0.290.3 on), but no look uses it yet."
   },
   {
    "tag": "man_made=petroleum_well",
@@ -4853,7 +4853,7 @@
    "overture": null,
    "layer": "buildings",
    "evidence": "judgement",
-   "note": "Drawn as an ordinary building if it is also mapped as one. This tag is not received, so nothing marks it out."
+   "note": "Drawn as an ordinary building if it is also mapped as one. The optional osm.way_tags source fetches this tag (locks made from 0.290.3 on), but no look uses it yet."
   },
   {
    "tag": "man_made=quay",
@@ -5013,7 +5013,7 @@
    "overture": null,
    "layer": "buildings",
    "evidence": "judgement",
-   "note": "Drawn as an ordinary building if it is also mapped as one. This tag is not received, so nothing marks it out."
+   "note": "Drawn as an ordinary building if it is also mapped as one. The optional osm.way_tags source fetches this tag (locks made from 0.290.3 on), but no look uses it yet."
   },
   {
    "tag": "man_made=water_tap",
@@ -5054,7 +5054,7 @@
    "overture": null,
    "layer": "buildings",
    "evidence": "judgement",
-   "note": "Drawn as an ordinary building if it is also mapped as one. This tag is not received, so nothing marks it out."
+   "note": "Drawn as an ordinary building if it is also mapped as one. The optional osm.way_tags source fetches this tag (locks made from 0.290.3 on), but no look uses it yet."
   },
   {
    "tag": "man_made=watermill",
@@ -5062,7 +5062,7 @@
    "overture": null,
    "layer": "buildings",
    "evidence": "judgement",
-   "note": "Drawn as an ordinary building if it is also mapped as one. This tag is not received, so nothing marks it out."
+   "note": "Drawn as an ordinary building if it is also mapped as one. The optional osm.way_tags source fetches this tag (locks made from 0.290.3 on), but no look uses it yet."
   },
   {
    "tag": "man_made=windmill",
@@ -5070,7 +5070,7 @@
    "overture": null,
    "layer": "buildings",
    "evidence": "judgement",
-   "note": "Drawn as an ordinary building if it is also mapped as one. This tag is not received, so nothing marks it out."
+   "note": "Drawn as an ordinary building if it is also mapped as one. The optional osm.way_tags source fetches this tag (locks made from 0.290.3 on), but no look uses it yet."
   },
   {
    "tag": "man_made=windpump",
@@ -9856,8 +9856,8 @@
   },
   {
    "tags": "start_date (buildings)",
-   "status": "not_read",
-   "note": "The landmark looks can use a building's year, but the optional osm.way_tags source does not fetch this tag."
+   "status": "used",
+   "note": "Gives a building's year to the landmark looks when the register has none, with a style pack and the optional osm.way_tags source (locks made from 0.290.3 on)."
   },
   {
    "tags": "tower:type, bridge:structure",

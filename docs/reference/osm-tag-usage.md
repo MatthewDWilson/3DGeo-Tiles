@@ -564,7 +564,7 @@ The 474 tags with at least 10,000 uses: 134 drawn, 16 shown from other data, 30 
 | `diameter_crown` | 749,943 | Not read | A tree's size and form come from LiDAR or the canopy height model. |
 | `historic` | 2,377,261 | Used | Pick a landmark's look, when the style has style packs and the lock has the optional osm.way_tags source (ADR 0133). |
 | `castle_type` | 29,505 | Used | Pick a landmark's look, when the style has style packs and the lock has the optional osm.way_tags source (ADR 0133). |
-| `start_date` | 19,780,397 | Not read | The landmark looks can use a building's year, but the optional osm.way_tags source does not fetch this tag. |
+| `start_date` | 19,780,397 | Used | Gives a building's year to the landmark looks when the register has none, with a style pack and the optional osm.way_tags source (locks made from 0.290.3 on). |
 | `tower:type` | 913,306 | Not read | Towers are not drawn, and every bridge is a plain deck. |
 | `bridge:structure` | 177,912 | Not read | Towers are not drawn, and every bridge is a plain deck. |
 | `generator:method` | 6,785,604 | Not read | Generators, such as wind turbines and solar panels, are not drawn. |
