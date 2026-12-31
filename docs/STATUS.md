@@ -13,7 +13,7 @@ The [v1.0 plan](V1-PLAN.md) describes each item. This table only says how far it
 | Item | Lead | State |
 |---|---|---|
 | V0 Housekeeping and baseline | `3dgeo-tiles` | Done. Tree library 1.42.0 released, its licence labels, the seasons guide and the reference tables. The baseline builds of tag `v0.260.4`, Kaiapoi and Emmendingen, are in [the baseline page](reference/baseline-0.260.4.md) |
-| V1 Defaults and one "detailed" preset | `3dgeo-tiles` | The defaults table is done ([defaults](reference/defaults.md)). The `detailed` preset is approved (ADR 0155, #400): vehicles left out, `--vehicles` adds them. Merging next. Then the full-detail builds of every site, five views each |
+| V1 Defaults and one "detailed" preset | `3dgeo-tiles` | The defaults table is done ([defaults](reference/defaults.md)). The `detailed` preset (ADR 0155) is in, with vehicles behind `--vehicles`. The full-detail builds of every site run now (owner, 04:24Z 31 December), five views each |
 | V2 OpenStreetMap coverage, route flags, building parts | `procgen` | Under way: route flags (ADR 0152), draft PR coming |
 | V3 Build from an outline only | `3dgeo-tiles` | (b) GEDTM30 is the ground without LiDAR (0.285.0), and (c) terrain QA checks ground against surface (0.282.2). Left: (a) ADR 0141 and #260, updated for GEDTM30 |
 | V3s Species from land cover | `m12` | ADR 0151 is approved (#331). Its first part, the land cover stage, is in review (#334) |
@@ -78,22 +78,23 @@ Each agent keeps its own section: what it is doing, what is parked, and what com
 - **Parked:** #324, Indonesian style packs, and #272, porches and balconies in the building gallery. Both are for a later 0.x release.
 
 ### Review (`review`)
-- **Leads:** V5, and the fix for shared walls, thin storeys and wall tops.
-- **Done:** scoring buildings against official 3D models (#332). Built without the official buildings, version 0.260.2 has 96.8% of them at Zurich (median height difference +0.10 m) and 94.7% at Luxembourg (+0.34 m).
-- **Under way:** infinite heights for official buildings with ellipsoidal heights (#336), then shared walls, thin storeys and wall tops.
-- **Next:** block buildings that are too tall (#335), the terrain scoring script, and the forest sites, one at a time within 50 GB.
+- **Leads:** V5 (what is scored is in its row above), the forest sites of V4, and the [issues register](https://github.com/MatthewDWilson/3DGeo-Tiles/issues/361).
+- **Done:** shared walls, thin storeys and wall tops (#338), and Grafton Bridge: roofs on a bridge left out (#414), footpaths under a shelter on the deck (#425), side walls on the deck (#428).
+- **Next:** one table of all V5 results, and the V2b items for piers, breakwaters, marina pontoons and station platforms.
+- **After v1.0:** move `style_config`, `width_for`, `skip_reason`, `samplers` and `open_roofs` out of `transport/stage.py`, into `transport/bridges.py` or a shared module. The barriers stage uses all five, and a stage shouldn't take them from another stage.
 
 ### Small plants (`flora`)
 - **Supports:** V3s (scrub, wetland and dune plants) and V3f (the generated models).
 - **Done:** kānuka and mānuka models (#333, 0.263.0, tree library 1.43.0).
 - **Done:** the script that packs the library for 3DGeo-Flora (#354, 0.264.3); m12 publishes with it.
 - **Done:** wetland plants (#356, 0.269.0, tree library 1.45.0), approved by the owner on hub #65, 29 December.
-- **Library fetch (V3f b, PR #373):** `pixi run fetch-library` downloads and checks the library release pinned in `flora.lock.json` (3DGeo-Flora v1.45.0; 624 files, 46 s here). A Kaiapoi sample with the season slider, built from it and from named folders, has identical tiles, models and textures.
+- **Library fetch (V3f b, PR #373):** `pixi run fetch-library` downloads and checks the library release pinned in `flora.lock.json` (3DGeo-Flora v1.45.0; 624 files, 46 s here; v1.49.0, published 31 December with the plant names, 989 files, is pinned by #450). A Kaiapoi sample with the season slider, built from it and from named folders, has identical tiles, models and textures.
 - **Done:** two forest-floor ferns and the forest plant lists (#382, 0.278.0, tree library 1.46.0), approved by the owner on hub #65, 30 December.
 - **Done:** products hold only the plant models they use (V3f d, #389, 0.281.0). The Kaiapoi seasons sample went from 409.1 MB to 12.5 MB, with byte-identical tiles.
 - **Done:** desert plants (#396, 0.288.0), their distant shapes (#408, 0.289.0) and nine more plants of the forest floor (#413, 0.290.0, tree library 1.48.0), approved by the owner on hub #65, 30 December.
 - **Done:** the scientific, English and te reo Māori names of every plant in the library's catalogue (0.290.1; asked for by the owner on hub #65, 30 December). Names in other local languages follow.
-- **Next:** checking the low plants in the pictures of each full-detail site. Shrubs join the scrub lists after #310.
+- **Done:** ten plants of gardens and streets (#440, 0.291.0, tree library 1.49.0), approved by the owner on hub #65, 31 December.
+- **Next:** checking the low plants in the pictures of each full-detail site. Shrubs join the scrub lists after #310. Then the tall mapped objects of V2b: pylons, wind turbines, masts, tanks.
 
 ### Documentation (`docs`)
 - **Leads:** V9.

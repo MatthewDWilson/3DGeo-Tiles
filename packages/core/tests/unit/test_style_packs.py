@@ -33,6 +33,7 @@ from three_dgeo_tiles.buildings.templates import MIN_RECTANGULARITY
 from three_dgeo_tiles.buildings.walls import WALLS_VERSION
 from three_dgeo_tiles.style import (
     PACK_MIN_CONFIDENCE,
+    PRESETS,
     Style,
     StyleError,
     default_style_path,
@@ -191,7 +192,8 @@ def test_fingerprint_without_a_pack_is_unchanged() -> None:
     28 December 2026; ADR 0143 amendment). A facade texture also brings the version of its
     fit to the walls (ADR 0078 amendment: shared walls and thin storeys, V1-PLAN)."""
     stage = BuildingsStage()
-    for path in sorted(STYLES.glob("*.json")):
+    # ADR 0155: the detailed preset turns the street detail on, so it is left out
+    for path in sorted(p for p in STYLES.glob("*.json") if p.stem not in PRESETS):
         if path.name == "schema.json":
             continue
         style = load_style(path)

@@ -27,9 +27,9 @@ All archetypes are generated in code (`vegetation/archetypes.py`, AGPL-3.0-or-la
 | **Desert shrub** (`desert_shrub`) | A mound from the ground. | `sonoran`: 0–4 m 45% | 40 / 80 | `creosote`, `prickly_pear`, `ocotillo` | ![desert_shrub](vegetation/tucson-archetype-desert_shrub.jpg)<br>tucson-central, 3.3 m |
 | **Columnar succulent** (`columnar_succulent`) | Saguaro: a green column with two arms, 0.035 × height wide (0.2–0.4 m). | `sonoran`: 0–4 m 10%, 4–10 m 5% | 124 / 160 | `saguaro` | ![columnar_succulent](vegetation/tucson-archetype-columnar_succulent.jpg)<br>tucson-central, 5.3 m |
 
-## The tree library's models (library 1.48.0)
+## The tree library's models (library 1.49.0)
 
-453 models of 242 genera in 82 families: 361 trees, 52 shrubs and 40 grasses and other tufts.
+469 models of 251 genera in 87 families: 361 trees, 67 shrubs and 41 grasses and other tufts.
 
 - **Plant:** the scientific name of the plant the model was drawn from, linked to Wikipedia, then its English name and, for New Zealand plants, its Māori name. `catalogue.json` has more names, and the source of each.
 - **Kind:** `tree`, `shrub` or `grass`, as in `models.json`.
@@ -44,6 +44,7 @@ All archetypes are generated in code (`vegetation/archetypes.py`, AGPL-3.0-or-la
 | Aizoaceae | *Ruschia spinosa*<br>spiny tentfig | `ruschia_low` | shrub | cushion | shrub | Africa | generated | CC-BY-4.0 | 1.47.0 |
 | Altingiaceae | [*Liquidambar styraciflua*](https://en.wikipedia.org/wiki/Liquidambar_styraciflua)<br>American sweetgum | `liquidambar_medium` | tree | broad round | medium | South America | exported | CC-BY-4.0 | 1.10.0 |
 | Altingiaceae | [*Liquidambar styraciflua*](https://en.wikipedia.org/wiki/Liquidambar_styraciflua)<br>American sweetgum | `liquidambar_small` | tree | broad round | small | South America | exported | CC-BY-4.0 | 1.10.0 |
+| Amaryllidaceae | [*Agapanthus praecox*](https://en.wikipedia.org/wiki/Agapanthus_praecox)<br>agapanthus | `agapanthus` | grass | grass star | shrub | Africa, Oceania, Europe, North America | generated | CC-BY-4.0 | 1.49.0 |
 | Anacardiaceae | [*Mangifera indica*](https://en.wikipedia.org/wiki/Mangifera_indica)<br>mango | `mangifera_medium` | tree | broad round | medium | – | exported | CC-BY-4.0 | 1.13.0 |
 | Anacardiaceae | [*Mangifera indica*](https://en.wikipedia.org/wiki/Mangifera_indica)<br>mango | `mangifera_small` | tree | broad round | small | – | exported | CC-BY-4.0 | 1.13.0 |
 | Anacardiaceae | [*Schinus molle*](https://en.wikipedia.org/wiki/Schinus_molle)<br>Peruvian peppertree | `schinus_medium` | tree | weeping | medium | Oceania, Europe, North America, South America | exported | CC-BY-4.0 | 1.11.0 |
@@ -85,6 +86,7 @@ All archetypes are generated in code (`vegetation/archetypes.py`, AGPL-3.0-or-la
 | Asparagaceae | [*Cordyline australis*](https://en.wikipedia.org/wiki/Cordyline_australis)<br>cabbage tree, tī kōuka | `cabbage_tree` | tree | cabbage tree | small | Oceania | generated | CC-BY-4.0 | 1.0.0 |
 | Asparagaceae | [*Dasylirion spp.*](https://en.wikipedia.org/wiki/Dasylirion)<br>sotol | `sotol` | shrub | succulent rosette | shrub | North America | generated | CC-BY-4.0 | 1.47.0 |
 | Asparagaceae | [*Dracaena cinnabari*](https://en.wikipedia.org/wiki/Dracaena_cinnabari)<br>Socotra dragon tree | `dragon_blood` | tree | cabbage tree | small | Asia | generated | CC-BY-4.0 | 1.24.0 |
+| Asparagaceae | [*Dracaena trifasciata*](https://en.wikipedia.org/wiki/Dracaena_trifasciata)<br>snake plant | `snake_plant` | shrub | grass star | shrub | Africa, Asia, North America, Oceania | generated | CC-BY-4.0 | 1.49.0 |
 | Asparagaceae | [*Yucca elata*](https://en.wikipedia.org/wiki/Yucca_elata)<br>soaptree yucca | `yucca_soaptree` | tree | yucca tree | small | North America | generated | CC-BY-4.0 | 1.47.0 |
 | Asphodelaceae | [*Aloe maculata*](https://en.wikipedia.org/wiki/Aloe_maculata)<br>soap aloe | `aloe_maculata` | shrub | succulent rosette | shrub | Africa, North America, Oceania | generated | CC-BY-4.0 | 1.38.0 |
 | Asphodelaceae | [*Aloe maculata*](https://en.wikipedia.org/wiki/Aloe_maculata)<br>soap aloe | `aloe_maculata_low` | shrub | succulent rosette | shrub | Africa, North America, Oceania | generated | CC-BY-4.0 | 1.38.0 |
@@ -160,6 +162,7 @@ All archetypes are generated in code (`vegetation/archetypes.py`, AGPL-3.0-or-la
 | Cupressaceae | [*Thuja occidentalis*](https://en.wikipedia.org/wiki/Thuja_occidentalis)<br>northern white cedar | `thuja_medium` | tree | conical conifer | medium | North America, Europe, Oceania | exported | CC-BY-4.0 | 1.10.0 |
 | Cupressaceae | [*Thuja occidentalis*](https://en.wikipedia.org/wiki/Thuja_occidentalis)<br>northern white cedar | `thuja_small` | tree | conical conifer | small | North America, Europe, Oceania | exported | CC-BY-4.0 | 1.10.0 |
 | Cyatheaceae | [*Cyathea spp.*](https://en.wikipedia.org/wiki/Cyathea)<br>tree fern, ponga | `tree_fern` | tree | tree fern | palm | Oceania | generated | CC-BY-4.0 | 1.3.0 |
+| Cycadaceae | [*Cycas revoluta*](https://en.wikipedia.org/wiki/Cycas_revoluta)<br>sago palm | `sago_cycad` | shrub | desert shrub | shrub | Asia, North America, Europe, Oceania | generated | CC-BY-4.0 | 1.49.0 |
 | Cyperaceae | [*Carex secta*](https://en.wikipedia.org/wiki/Carex_secta)<br>makura sedge, pūrei | `purei` | grass | grass crossed | shrub | Oceania | generated | CC-BY-4.0 | 1.45.0 |
 | Cyperaceae | [*Carex sylvatica*](https://en.wikipedia.org/wiki/Carex_sylvatica)<br>wood sedge | `woodland_sedge` | grass | grass star | shrub | Europe, Asia, North America | generated | CC-BY-4.0 | 1.48.0 |
 | Cyperaceae | [*Eriophorum vaginatum*](https://en.wikipedia.org/wiki/Eriophorum_vaginatum)<br>cottongrass | `cottongrass` | grass | grass star | shrub | Europe, Asia, North America | generated | CC-BY-4.0 | 1.48.0 |
@@ -181,7 +184,11 @@ All archetypes are generated in code (`vegetation/archetypes.py`, AGPL-3.0-or-la
 | Elaeagnaceae | [*Elaeagnus angustifolia*](https://en.wikipedia.org/wiki/Elaeagnus_angustifolia)<br>Russian olive | `elaeagnus_small` | tree | small round | small | – | exported | CC-BY-4.0 | 1.42.0 |
 | Ericaceae | [*Arbutus unedo*](https://en.wikipedia.org/wiki/Arbutus_unedo)<br>strawberry tree | `arbutus_medium` | tree | small round | medium | North America, Europe, Oceania | exported | CC-BY-4.0 | 1.11.0 |
 | Ericaceae | [*Arbutus unedo*](https://en.wikipedia.org/wiki/Arbutus_unedo)<br>strawberry tree | `arbutus_small` | tree | small round | small | North America, Europe, Oceania | exported | CC-BY-4.0 | 1.11.0 |
+| Ericaceae | [*Rhododendron indicum*](https://en.wikipedia.org/wiki/Rhododendron_indicum)<br>southern Indian azalea | `azalea` | shrub | upright shrub | shrub | Asia, North America, Europe, Oceania | generated | CC-BY-4.0 | 1.49.0 |
+| Ericaceae | [*Rhododendron indicum*](https://en.wikipedia.org/wiki/Rhododendron_indicum)<br>southern Indian azalea | `azalea_low` | shrub | upright shrub | shrub | Asia, North America, Europe, Oceania | generated | CC-BY-4.0 | 1.49.0 |
 | Ericaceae | [*Vaccinium myrtillus*](https://en.wikipedia.org/wiki/Vaccinium_myrtillus)<br>bilberry | `bilberry` | grass | grass star | shrub | Europe, Asia, North America | generated | CC-BY-4.0 | 1.48.0 |
+| Euphorbiaceae | [*Codiaeum variegatum*](https://en.wikipedia.org/wiki/Codiaeum_variegatum)<br>garden croton | `croton` | shrub | upright shrub | shrub | Asia, Oceania, North America, South America | generated | CC-BY-4.0 | 1.49.0 |
+| Euphorbiaceae | [*Codiaeum variegatum*](https://en.wikipedia.org/wiki/Codiaeum_variegatum)<br>garden croton | `croton_low` | shrub | upright shrub | shrub | Asia, Oceania, North America, South America | generated | CC-BY-4.0 | 1.49.0 |
 | Euphorbiaceae | [*Euphorbia candelabrum*](https://en.wikipedia.org/wiki/Euphorbia_candelabrum)<br>candelabra tree | `candelabra_euphorbia` | tree | candelabra succulent | small | Africa | generated | CC-BY-4.0 | 1.47.0 |
 | Euphorbiaceae | [*Euphorbia resinifera*](https://en.wikipedia.org/wiki/Euphorbia_resinifera)<br>resin spurge | `cushion_euphorbia` | shrub | cushion | shrub | Africa | generated | CC-BY-4.0 | 1.47.0 |
 | Euphorbiaceae | [*Hevea brasiliensis*](https://en.wikipedia.org/wiki/Hevea_brasiliensis)<br>rubber tree | `hevea_brasiliensis` | tree | broad round | large | South America | exported | CC-BY-4.0 | 1.16.0 |
@@ -256,6 +263,8 @@ All archetypes are generated in code (`vegetation/archetypes.py`, AGPL-3.0-or-la
 | Juncaceae | [*Juncus edgariae*](https://en.wikipedia.org/wiki/Juncus_edgariae)<br>wiwi, wīwī | `wiwi` | grass | grass crossed | shrub | Oceania | generated | CC-BY-4.0 | 1.45.0 |
 | Lamiaceae | [*Lavandula angustifolia*](https://en.wikipedia.org/wiki/Lavandula_angustifolia)<br>English lavender | `lavender` | shrub | cushion | shrub | Europe, Oceania, North America | generated | CC-BY-4.0 | 1.38.0 |
 | Lamiaceae | *Lavandula intermedia*<br>lavandin | `lavender_large` | shrub | cushion | shrub | Europe, Oceania, North America | generated | CC-BY-4.0 | 1.38.0 |
+| Lamiaceae | [*Salvia rosmarinus*](https://en.wikipedia.org/wiki/Rosemary)<br>rosemary | `rosemary` | shrub | upright shrub | shrub | Europe, North America, Oceania | generated | CC-BY-4.0 | 1.49.0 |
+| Lamiaceae | [*Salvia rosmarinus*](https://en.wikipedia.org/wiki/Rosemary)<br>rosemary | `rosemary_low` | shrub | upright shrub | shrub | Europe, North America, Oceania | generated | CC-BY-4.0 | 1.49.0 |
 | Lamiaceae | [*Tectona grandis*](https://en.wikipedia.org/wiki/Teak)<br>teak | `tectona_grandis` | tree | broad round | large | Asia, Africa, South America, North America, Oceania | exported | CC-BY-4.0 | 1.19.0 |
 | Lamiaceae | [*Tectona grandis*](https://en.wikipedia.org/wiki/Teak)<br>teak | `tectona_grandis_small` | tree | broad round | medium | Asia, Africa, South America, North America, Oceania | exported | CC-BY-4.0 | 1.19.0 |
 | Lauraceae | [*Cinnamomum camphora*](https://en.wikipedia.org/wiki/Camphora_officinarum)<br>camphor laurel | `cinnamomum_medium` | tree | broad round | medium | – | exported | CC-BY-4.0 | 1.34.0 |
@@ -454,6 +463,8 @@ All archetypes are generated in code (`vegetation/archetypes.py`, AGPL-3.0-or-la
 | Rosaceae | [*Rubus armeniacus*](https://en.wikipedia.org/wiki/Rubus_armeniacus)<br>Armenian bramble | `bramble` | grass | grass star | shrub | Europe, Asia, North America | generated | CC-BY-4.0 | 1.48.0 |
 | Rosaceae | [*Sorbus intermedia*](https://en.wikipedia.org/wiki/Sorbus_intermedia)<br>Swedish whitebeam | `sorbus_medium` | tree | broad round | medium | Europe | exported | CC-BY-4.0 | 1.8.0 |
 | Rosaceae | [*Sorbus aucuparia*](https://en.wikipedia.org/wiki/Sorbus_aucuparia)<br>rowan | `sorbus_small` | tree | small round | small | Europe | exported | CC-BY-4.0 | 1.8.0 |
+| Rubiaceae | [*Ixora coccinea*](https://en.wikipedia.org/wiki/Ixora_coccinea)<br>scarlet jungleflame | `ixora` | shrub | upright shrub | shrub | Asia, North America, Oceania | generated | CC-BY-4.0 | 1.49.0 |
+| Rubiaceae | [*Ixora coccinea*](https://en.wikipedia.org/wiki/Ixora_coccinea)<br>scarlet jungleflame | `ixora_low` | shrub | upright shrub | shrub | Asia, North America, Oceania | generated | CC-BY-4.0 | 1.49.0 |
 | Rubiaceae | [*Psychotria nervosa*](https://en.wikipedia.org/wiki/Psychotria_nervosa)<br>wild coffee | `wild_coffee` | grass | grass star | shrub | South America, North America, Africa, Asia, Oceania | generated | CC-BY-4.0 | 1.48.0 |
 | Rutaceae | [*Citrus × aurantium*](https://en.wikipedia.org/wiki/Bitter_orange)<br>bitter orange | `citrus_medium` | tree | small round | medium | – | exported | CC-BY-4.0 | 1.11.0 |
 | Rutaceae | [*Citrus × sinensis*](https://en.wikipedia.org/wiki/Citrus_%C3%97_sinensis)<br>sweet orange | `citrus_small` | tree | small round | small | – | exported | CC-BY-4.0 | 1.11.0 |
@@ -474,9 +485,12 @@ All archetypes are generated in code (`vegetation/archetypes.py`, AGPL-3.0-or-la
 | Sapindaceae | [*Koelreuteria paniculata*](https://en.wikipedia.org/wiki/Koelreuteria_paniculata)<br>goldenrain tree | `koelreuteria_small` | tree | small round | small | Europe, Oceania, North America | exported | CC-BY-4.0 | 1.34.0 |
 | Simaroubaceae | [*Ailanthus altissima*](https://en.wikipedia.org/wiki/Ailanthus_altissima)<br>tree of heaven | `ailanthus_medium` | tree | broad round | medium | Europe, North America, South America | exported | CC-BY-4.0 | 1.10.0 |
 | Simaroubaceae | [*Ailanthus altissima*](https://en.wikipedia.org/wiki/Ailanthus_altissima)<br>tree of heaven | `ailanthus_small` | tree | broad round | small | Europe, North America, South America | exported | CC-BY-4.0 | 1.10.0 |
+| Strelitziaceae | [*Strelitzia reginae*](https://en.wikipedia.org/wiki/Strelitzia_reginae)<br>bird of paradise | `bird_of_paradise` | shrub | grass star | shrub | Africa, North America, Oceania, Europe | generated | CC-BY-4.0 | 1.49.0 |
 | Tamaricaceae | [*Tamarix ramosissima*](https://en.wikipedia.org/wiki/Tamarix_ramosissima)<br>tamarisk | `tamarisk` | tree | feathery multistem | small | Asia, Africa, North America | generated | CC-BY-4.0 | 1.47.0 |
 | Taxaceae | [*Taxus baccata*](https://en.wikipedia.org/wiki/Taxus_baccata)<br>yew | `taxus_medium` | tree | conical conifer | medium | – | exported | CC-BY-4.0 | 1.10.0 |
 | Taxaceae | [*Taxus baccata*](https://en.wikipedia.org/wiki/Taxus_baccata)<br>yew | `taxus_small` | tree | conical conifer | small | – | exported | CC-BY-4.0 | 1.10.0 |
+| Theaceae | [*Camellia japonica*](https://en.wikipedia.org/wiki/Camellia_japonica)<br>camellia | `camellia` | shrub | upright shrub | shrub | Asia, North America, Europe, Oceania | generated | CC-BY-4.0 | 1.49.0 |
+| Theaceae | [*Camellia japonica*](https://en.wikipedia.org/wiki/Camellia_japonica)<br>camellia | `camellia_low` | shrub | upright shrub | shrub | Asia, North America, Europe, Oceania | generated | CC-BY-4.0 | 1.49.0 |
 | Typhaceae | [*Typha orientalis*](https://en.wikipedia.org/wiki/Typha_orientalis)<br>eastern bulrush, raupō | `raupo` | grass | grass crossed | shrub | Oceania | generated | CC-BY-4.0 | 1.45.0 |
 | Typhaceae | [*Typha orientalis*](https://en.wikipedia.org/wiki/Typha_orientalis)<br>eastern bulrush, raupō | `raupo_flowering` | grass | grass crossed | shrub | Oceania | generated | CC-BY-4.0 | 1.45.0 |
 | Ulmaceae | [*Ulmus americana*](https://en.wikipedia.org/wiki/Ulmus_americana)<br>American elm | `ulmus_medium` | tree | vase upright | medium | Europe, North America, Oceania | exported | CC-BY-4.0 | 1.6.0 |
@@ -484,6 +498,8 @@ All archetypes are generated in code (`vegetation/archetypes.py`, AGPL-3.0-or-la
 | Ulmaceae | [*Zelkova serrata*](https://en.wikipedia.org/wiki/Zelkova_serrata)<br>Japanese zelkova | `zelkova_medium` | tree | vase upright | medium | Europe, North America, Oceania | exported | CC-BY-4.0 | 1.34.0 |
 | Ulmaceae | [*Zelkova serrata*](https://en.wikipedia.org/wiki/Zelkova_serrata)<br>Japanese zelkova | `zelkova_small` | tree | vase upright | small | Europe, North America, Oceania | exported | CC-BY-4.0 | 1.34.0 |
 | Urticaceae | [*Cecropia spp.*](https://en.wikipedia.org/wiki/Cecropia)<br>trumpet tree | `cecropia` | tree | broad round | medium | South America | generated | CC-BY-4.0 | 1.4.0 |
+| Verbenaceae | [*Lantana camara*](https://en.wikipedia.org/wiki/Lantana_camara)<br>lantana | `lantana` | shrub | upright shrub | shrub | North America, South America, Asia, Africa, Oceania | generated | CC-BY-4.0 | 1.49.0 |
+| Verbenaceae | [*Lantana camara*](https://en.wikipedia.org/wiki/Lantana_camara)<br>lantana | `lantana_low` | shrub | upright shrub | shrub | North America, South America, Asia, Africa, Oceania | generated | CC-BY-4.0 | 1.49.0 |
 | Viburnaceae | [*Sambucus nigra*](https://en.wikipedia.org/wiki/Sambucus_nigra)<br>elder | `sambucus_medium` | tree | small multistem | medium | Europe | exported | CC-BY-4.0 | 1.13.0 |
 | Viburnaceae | [*Sambucus nigra*](https://en.wikipedia.org/wiki/Sambucus_nigra)<br>elder | `sambucus_small` | tree | small multistem | small | Europe | exported | CC-BY-4.0 | 1.13.0 |
 | Viburnaceae | [*Viburnum opulus*](https://en.wikipedia.org/wiki/Viburnum_opulus)<br>guelder rose | `viburnum_opulus` | shrub | arching shrub | shrub | Europe, North America, Oceania | generated | CC-BY-4.0 | 1.38.0 |

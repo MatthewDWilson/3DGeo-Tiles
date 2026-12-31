@@ -170,3 +170,56 @@ def test_check_decks_makes_the_roof_again(
     assert features["under"].vertices[:, 2].max() == 11.0
     assert features["away"].vertices[:, 2].max() == 12.0
     assert len(class6["under"]) == 300 == len(class6["away"])
+
+
+ROOF_CFG = CONFIG["buildings"]["bridge_roof"]
+PROFILE_CFG = CONFIG["transport"]["bridges"]
+
+
+def _on_bridges(
+    *footprints: tuple[str, str | None, int, shapely.Geometry],
+    deck_m: float = 37.0,
+    lines: tuple[decks.DeckLine, ...] = (
+        decks.DeckLine(shapely.LineString([(0, 0), (200, 0)]), 12.0, 1),
+    ),
+) -> dict[str, float]:
+    """The rule over flat ground at 10 m, with the surface at ``deck_m`` above it on the
+    bridge."""
+
+    def ground(x: Any, y: Any) -> Any:
+        return np.full(len(np.asarray(x)), 10.0)
+
+    def surface(x: Any, y: Any) -> Any:
+        return np.where(np.abs(np.asarray(y)) <= 8.0, 10.0 + deck_m, 10.0)
+
+    return decks.roofs_on_bridges(
+        footprints, lines, lambda box: (surface, ground), PROFILE_CFG, ROOF_CFG
+    )
+
+
+def test_a_shelter_on_a_high_bridge_is_found_with_the_deck_height() -> None:
+    roof = shapely.box(20, 3, 180, 5)  # Grafton Bridge: 2 m wide along the footpath
+    assert _on_bridges(("a", "roof", 2, roof)) == {"a": 37.0}
+    assert _on_bridges(("a", "shelter", 1, roof)) == {"a": 37.0}  # mapped at the deck's level
+
+
+@pytest.mark.parametrize(
+    ("cls", "level", "geom", "deck_m"),
+    [
+        ("roof", 1, shapely.box(20, 3, 60, 5), 37.0),  # mapped below a bridge at level 2
+        ("roof", 0, shapely.box(20, 3, 60, 5), 37.0),  # at the ground
+        (None, 3, shapely.box(20, 3, 60, 5), 37.0),  # a building: it may have walls
+        ("roof", 3, shapely.box(20, 0, 60, 40), 37.0),  # mostly beside the bridge
+        ("roof", 3, shapely.box(20, 60, 60, 70), 37.0),  # nowhere near it
+        ("roof", 3, shapely.box(20, 3, 60, 5), 0.5),  # a "bridge" at the ground (Zurich)
+    ],
+)
+def test_other_roofs_are_left_alone(
+    cls: str | None, level: int, geom: shapely.Geometry, deck_m: float
+) -> None:
+    line = decks.DeckLine(shapely.LineString([(0, 0), (200, 0)]), 12.0, 2)
+    assert _on_bridges(("a", cls, level, geom), deck_m=deck_m, lines=(line,)) == {}
+
+
+def test_no_bridges_no_roofs_on_them() -> None:
+    assert _on_bridges(("a", "roof", 2, shapely.box(0, 0, 5, 5)), lines=()) == {}
