@@ -5,7 +5,6 @@ applying it once the grid directory is on their path."""
 from __future__ import annotations
 
 import json
-import os
 import subprocess
 import sys
 from pathlib import Path
@@ -15,21 +14,12 @@ import numpy as np
 import pytest
 
 from three_dgeo_tiles import crs
-from three_dgeo_tiles.config import proj_grid_dir
 from three_dgeo_tiles.prepare import vertical
-
-LN02_GRID = "ch_swisstopo_chgeo2004_ETRS89_LN02.tif"
-EGM_GRID = "us_nga_egm08_25.tif"
 
 
 @pytest.fixture
-def basel(monkeypatch: pytest.MonkeyPatch) -> None:
-    grids = proj_grid_dir().expanduser()
-    if not ((grids / LN02_GRID).is_file() and (grids / EGM_GRID).is_file()):
-        why = "CHGeo2004 or EGM2008 grid not fetched (pixi run fetch-geoid --region ch, ch-utm32)"
-        if os.environ.get("THREEDGEO_REQUIRE_GRIDS"):  # CI: these tests must not go quiet
-            pytest.fail(why)
-        pytest.skip(why)
+def basel(monkeypatch: pytest.MonkeyPatch, need_grid) -> None:
+    need_grid("ch", "ch-utm32")  # the LN02 grid and EGM2008
     monkeypatch.setenv(crs.REGION_ENV, "ch-utm32")
 
 
