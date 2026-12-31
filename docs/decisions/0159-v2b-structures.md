@@ -30,7 +30,7 @@ The figures below are theirs.
   | Group | Classes |
   |---|---|
   | Decks | `pier`, `breakwater`, `platform` |
-  | Containers | `storage_tank`, `silo`, `water_tower` |
+  | Containers | `storage_tank`, `silo`, `water_tower`, `cooling_tower` |
   | Towers | `communication_tower`, `mobile_phone_tower`, `observation`, `lighting`, `mast` |
   | Power | `power_tower`, `portal`, `wind_turbine` |
 
@@ -51,7 +51,9 @@ The figures below are theirs.
 | Sports pitches by `surface` and `sport` | **The ground**: new terrain classes, no feature | They are coloured areas. Court lines come later, as markings. |
 | Markings (turn arrows, cycle lanes, court lines), speed humps, doors, roof shapes and building parts | **No new feature** | They change a road or a building that exists. A building keeps its ID when its parts are drawn (ADR 0154). |
 
-Two further rules:
+Further rules:
+- **Platforms:** Overture gives railway and bus or tram platforms the same class. Only a platform whose source tags include `railway` is a raised deck (`structure`, `platform`). One tagged only `highway=platform` or `public_transport=platform` is left as it is drawn today (325 and 247 of Zurich's 524 platforms).
+- **Items mapped as lines** get a default width from `config/pipeline.yml` when no `width` is mapped: piers, breakwaters, platforms and taxiways (none of Wellington's 81 taxiways has a width). The item's PR sets the value from its test site.
 - **Statues:** only an `artwork` whose `artwork_type` is `statue`, `sculpture` or `bust` becomes one, so murals don't become statues. Drinking fountains (`drinking_water`) are small posts, not basins.
 - **Helipads:** one that lies on a building outline is left out (4 of 6 in Wellington, 4 of 5 in Zurich).
 
@@ -124,7 +126,7 @@ Each item's PR shows its pictures through the real viewer, on a site that has th
 ### 8. The contract change
 
 - **The change:** `feature_type` gains `structure`, and `class` gains the values above. This is the only contract change in this ADR.
-- **Schema:** the metadata schema goes to 1.7.0 with the first PR that writes a structure.
+- **Schema:** the metadata schema goes to 1.8.0 with the first PR that writes a structure, and the seasonal schema to 1.9.0. 1.7.0 is already the seasonal form of 1.6.0, the pattern since 1.3.0.
 - **Products:** those without structures don't change.
 
 ## Consequences
