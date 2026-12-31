@@ -82,11 +82,12 @@ Two more cases:
 - **Height, in order:**
   1. a mapped tag (`height`, or `ele` plus the tag);
   2. LiDAR: a high percentile of the non-ground points within the item, where the site has LiDAR;
-  3. a default per class, in `config/pipeline.yml`, from the measured quartiles where there are any (free-standing masts: 27 m; pylons: by the line's voltage, from flora's LiDAR measurements).
-- **Pylon shape, in order:**
+  3. a default per class, in `config/pipeline.yml`, from the measured quartiles where there are any (free-standing masts: 27 m; pylons: see below).
+- **Pylon shape and height, in order:**
   1. `design` or `structure`, where mapped;
-  2. the voltage and `circuits` of the line it carries (`circuits` rather than `cables` alone);
-  3. a default.
+  2. the site's LiDAR, for the height;
+  3. a table by region, voltage and `circuits` (rather than `cables` alone), which flora supplies from LiDAR. The same voltage differs by region: at 220 kV, Christchurch has lattice towers (median 34 m), and at 230 kV Tucson has H-frames (median 20 m). Tucson's 46 kV supports are single poles;
+  4. a default.
 
   The pylon stage reads the power lines for the direction and the voltage. Each pylon model's record gives the wire attachment points, which procgen's wires use: each end of a span uses its own pylon model's points.
 - **Turbines:** a mapped height or rotor diameter, or the LiDAR height. Otherwise a default for the hub height and the rotor.
