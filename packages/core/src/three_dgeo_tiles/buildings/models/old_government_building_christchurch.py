@@ -238,7 +238,7 @@ def _front(b: Face) -> None:
         b.box("stone", s * PILASTER - 0.55, s * PILASTER + 0.55, YW - 0.40, YW, FLOOR1, 13.72)
         b.box("stone", s * PILASTER - 0.42, s * PILASTER + 0.42, YW - 0.25, YW, 13.72, 20.6)
         b.m.prism("stone", [(s * PILASTER - 0.45, 20.6), (s * PILASTER + 0.45, 20.6), (s * PILASTER + 0.66, ARCH), (s * PILASTER - 0.66, ARCH)], "y", YW - 0.36, YW)  # noqa: E501  # fmt: skip
-        b.parapet(*sorted((s * 6.2, s * 10.25)), YW - 0.27, YW + 0.5)
+        b.parapet(min(s * 6.2, s * 10.25), max(s * 6.2, s * 10.25), YW - 0.27, YW + 0.5)
         for u in COLUMNS:
             b.put(_column(), 0, (s * u, -12.27))
     # the wall behind the columns
@@ -262,14 +262,14 @@ def _middle(b: Face) -> None:
         x0, x1 = sorted((s * r, s * u))
         side = [h for h in holes if h[0] * s > 0]
         a.fill("rock", x0, x1, PLINTH, STONE, side)
-        a.box("rock", *sorted((s * 6.0, s * u)), 0.4, 1.4, PLINTH, STONE)
+        a.box("rock", min(s * 6.0, s * u), max(s * 6.0, s * u), 0.4, 1.4, PLINTH, STONE)
         a.box("base", x0 - (s < 0) * 0.1, x1 + (s > 0) * 0.1, -0.1, 1.6, FOOT, PLINTH)
         a.courses(x0, x1, side)
         a.ground(s * 4.03, 0.67, 10.4)
     a.box("rock", -r, r, 0.0, 1.0, z + r, STONE)
     a.archway("rock", 0.0, r, z, 1.0)
     for s in (-1, 1):  # the sides of the porch
-        a.box("rock", *sorted((s * r, s * (r + 0.4))), 0.0, 2.4, PLINTH, STONE)
+        a.box("rock", min(s * r, s * (r + 0.4)), max(s * r, s * (r + 0.4)), 0.0, 2.4, PLINTH, STONE)
     a.box("dark", -r, r, 2.3, 2.6, FOOT, STONE)
     for k in range(4):
         a.box("base", -r, r, 0.35 * k, 2.4, FOOT, 5.70 + 0.35 * k)
@@ -369,7 +369,7 @@ def _roofs(b: Face) -> None:
     # the parapets, one strip for each side
     t = 0.75
     for s in (-1, 1):
-        b.parapet(*sorted((s * XI, s * XO)), YP, YP + t)
+        b.parapet(min(s * XI, s * XO), max(s * XI, s * XO), YP, YP + t)
     b.parapet(XO - t, XO, YP + t, W0)
     b.parapet(XO - t, XO, W1, BACK_R)
     b.parapet(-XO, -XO + t, YP + t, -6.4)
