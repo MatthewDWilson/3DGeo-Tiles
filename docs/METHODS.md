@@ -2087,7 +2087,7 @@ From the style profile → `barrier.rules` (default style; `switzerland` and `lu
 | `house_area_m2` | [60, 400] | Footprints in this area range are houses. |
 | `front_setback_m` | 2.5 | Streets are widened by this (footpath and verge) before they cut the residential zone into blocks. |
 | `front_max_m` | 8.0 | A plot-rim segment whose midpoint is within this distance of a street is a front. OSM residential polygons often stop several metres short of the road, so a fixed setback alone missed most fronts. |
-| `reach_m` | 30 | Lines are kept only within this distance of a house in the block. |
+| `reach_m` | 30 (`sonoran.json`: 15) | Lines are kept only within this distance of a house in the block. |
 | `clearance_m` | 0.4 | Lines keep this clear of every building. |
 | `mapped_clear_m` | 1.5 | Rule lines keep this clear of mapped barriers. |
 | `driveway_gap_m` | 3.0 | Gap left in a front line. |

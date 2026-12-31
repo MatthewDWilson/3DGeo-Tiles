@@ -176,6 +176,25 @@ def test_a_dry_style_makes_no_hedge_from_green_along_a_plot_line() -> None:
         assert rules.choose_type(mapped, rng, sonoran, seen) == "hedge"
 
 
+def test_a_dry_style_keeps_plot_lines_near_the_house() -> None:
+    """Register row 64: the plots of Catalina's houses run into open desert."""
+    block = shapely.box(X0, Y0, X0 + 120, Y0 + 90)
+    house = shapely.box(X0 + 20, Y0 + 8, X0 + 32, Y0 + 18)
+    other = shapely.box(X0 + 90, Y0 + 8, X0 + 100, Y0 + 18)
+    fps = {"h0": house, "h1": other}
+    cells = rules.plots(block, list(fps.items()))
+    street = shapely.box(X0 - 10, Y0 - 12.5, X0 + 130, Y0 - 2.5)
+    homes = shapely.union_all(list(fps.values()))
+    far = {}
+    for style in ("default", "sonoran"):
+        spec = load_style(default_style_path().with_name(f"{style}.json")).section("barrier")
+        got = rules.rule_boundaries(block, cells, fps, street, homes.buffer(0.4), spec, rng_for)
+        assert got
+        ends = [shapely.Point(c) for b in got for c in shapely.get_coordinates(b.line)]
+        far[style] = max(homes.distance(p) for p in ends)
+    assert far["sonoran"] <= 15.0 + 0.1 < far["default"] <= 30.0 + 0.1
+
+
 def test_only_the_dry_style_sets_hedge_evidence() -> None:
     """The other styles are as they were, so their products keep their fingerprints."""
     styles = default_style_path().parent

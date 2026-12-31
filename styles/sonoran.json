@@ -1090,7 +1090,7 @@
     }
   },
   "barrier": {
-    "description": "Fences, hedges and walls (issue #31, ADR 0038). Mapped OSM barriers keep their class's type; elsewhere rule lines around the plots of houses in residential land use. Front lines take a type per plot from front_weights (none leaves the front open), side and edge lines from side_weights. The photo and nDSM make no hedges here: at Catalina 910 rule lines passed that test, and in a sample of 24 one or two were planted (register row 64).",
+    "description": "Fences, hedges and walls (issue #31, ADR 0038). Mapped OSM barriers keep their class's type; elsewhere rule lines around the plots of houses in residential land use. Front lines take a type per plot from front_weights (none leaves the front open), side and edge lines from side_weights. The photo and nDSM make no hedges here: at Catalina 910 rule lines passed that test, and in a sample of 24 one or two were planted. Rule lines stay within 15 m of a house, where the other styles have 30: the plots here run into open desert (register row 64).",
     "hedge_evidence": false,
     "roughness": 0.9,
     "types": {
@@ -1260,7 +1260,7 @@
       ],
       "front_setback_m": 2.5,
       "front_max_m": 8.0,
-      "reach_m": 30,
+      "reach_m": 15,
       "clearance_m": 0.4,
       "mapped_clear_m": 1.5,
       "driveway_gap_m": 3.0,

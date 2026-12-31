@@ -66,4 +66,4 @@
 
 `sonoran.json` (0.3.0) sets it to false. It is the only one of our styles for dry country.
 
-**What this doesn't settle.** All 910 lines come from our plot rule, none from OpenStreetMap. 260 of them (5.3 km) lie 15 m or more from the nearest building, some in open desert where the photo shows nothing at all. They now get the style's walls and fences.
+**Lines in open desert.** Without the hedges, the same rule lines get the style's walls and fences, and 260 of the 910 (5.3 km) lie 15 m or more from the nearest building. All come from our plot rule, none from OpenStreetMap. So `sonoran.json` also sets `barrier.rules.reach_m` to 15, where the other styles have 30: a rule line stays within 15 m of a house. Of the rule lines at Catalina, 17.3 of 62.3 km go, and at Tucson 10.0 of 90.2 km. Of 20 dropped pieces, 10 taken at random at each site and compared with the aerial photo, none is a real wall or fence. Mapped barriers don't depend on the reach.
