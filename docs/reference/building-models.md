@@ -49,6 +49,7 @@ Models of well-known buildings that the project has made itself. [ADR 0156](../d
 | Wharf Office Building (Shed 7) | Wellington | 0.34 m in any direction; 0.41 m on the walls | 0.49 m; 0.96 m on the walls | 14,936 | The design is out of copyright, but plain later parts on the roof may not be: opt-in, removed on request |
 | Head Office and Bond Store (Wellington Museum) | Wellington | 0.16 m in any direction; 0.09 m on the roof and its dormers | 0.57 m; 0.57 m on the same roof | 14,770 | The design is out of copyright, but the plain lift tower behind it may not be: opt-in, removed on request |
 | Our City Ōtautahi (former Municipal Chambers) | Christchurch | 0.16 m in any direction, on the main roofs | 0.19 m on the same roofs; no turret, gables or chimneys of the right shape | 11,544 | The design is out of copyright, but two plain boxes on the roof may not be: opt-in, removed on request |
+| Former Government Buildings (Seddon House) | Hokitika | 0.11 m in any direction, on the roofs and parapets | 0.37 m on the same points; no parapet, windows or columns | 14,224 | The design is out of copyright, but the plain parapet of unknown date may not be: opt-in, removed on request |
 | ChristChurch Cathedral, before the 2011 earthquakes (the default) | Christchurch | 0.18 m on the roofs that still stand | 0.21 m on the same roofs; no tower or west front, which are gone | 14,698 | Out of copyright; opt-in and removed on request |
 | ChristChurch Cathedral, as surveyed in December 2024 | Christchurch | 0.15 m (median, not RMSE) from a 1 m grid | 0.31 m (median) | 7,954 | As above |
 
@@ -1105,3 +1106,26 @@ On the turret's stump, today's shape is closer to the survey of 2021 (0.24 m aga
 - **Not seen in a photograph:** the west side, which is a plain wall in the model, and the middle of the roof after the restoration. The two grey boxes there come from a 1 m surface model of 2024, so their shape is a guess.
 - **Left out:** the carving, the iron gates and the notices. The two figures on the south front are plain shapes.
 - **Rights:** Seager died in 1933. We don't know who designed the boxes on the roof.
+
+## Former Government Buildings (Seddon House), Hokitika
+
+![Left: a plain grey block with sloping roofs and ragged corners. Right: the model, a long two-storey building of red brick with white bands, a white parapet, two storeys of windows in pairs under curved and pointed hoods, an arched window in each end pavilion, paired columns and a red door under a flagpole](../evidence/building-models/hokitika-government-current-code.jpg)
+
+*Left: what the code makes today from the same LiDAR. Right: the model, from the north-west. Drawn with a simple script, not in the viewer. LiDAR: West Coast Regional Council and Toitū Te Whenua Land Information New Zealand, CC BY 4.0.*
+
+Government offices designed by John Campbell, built in two parts: the first by 1909 and the south end in 1912 and 1913. Heritage New Zealand is restoring the building.
+
+Distance from the LiDAR points of May 2020, in any direction, in metres:
+
+| Part | Points | The model, RMSE | Today's code, RMSE |
+|---|---|---|---|
+| The roofs and parapets | 3,254 | 0.11 | 0.37 |
+| The parapets alone | 190 | 0.16 | 1.19 |
+| The walls | 282 | 0.38 | 0.67 |
+
+- **What it adds:** the parapet, the pavilions, the columns and piers, the white bands, and the windows and the door.
+- **Sizes:** the roofs, the parapets and the ground from LiDAR. The front and part of the left end come from three photographs of August 2021, whose cameras were worked out from LiDAR.
+- **The state shown is that of 2021.** Since then the building has a new roof and replica windows. We found no open photograph from after that work, and the colour of the roof is a guess.
+- **Not seen in a photograph:** the back, the right end and most of the left end. They are plain brick walls with white bands in the model.
+- **Left out:** the statue of Richard Seddon in front, and an annexe at the right end that was gone by August 2021.
+- **Rights:** Campbell died in 1942. We don't know who designed the plain parapet that replaced the first cornice and pediments, or when.

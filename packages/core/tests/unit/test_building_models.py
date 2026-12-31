@@ -59,6 +59,7 @@ DIGESTS = {
     "wharf_office_wellington": "327fcd6017b3aa8b",
     "bond_store_wellington": "a2af573704b9a284",
     "our_city_christchurch": "2e830df922b52ee8",
+    "hokitika_government_buildings": "34f086fe537755f4",
 }
 
 
@@ -1056,3 +1057,25 @@ def test_our_city_matches_its_measurements() -> None:
     assert top == pytest.approx([8.43, -7.11, 22.14], abs=0.03), "the tip of the spire"
     urn = v["stone"][(v["stone"][:, 0] > 9.9) & (v["stone"][:, 2] > 17)]
     assert urn[:, 1].mean() == pytest.approx(8.24, abs=0.05), "the east gable's middle"
+
+
+def test_hokitika_government_buildings_match_their_measurements() -> None:
+    """The ridge, the eaves and the parapets from LiDAR, and the ledge, the glass and the door
+    from the photographs, in the building's own axes: x along the front, y to the back."""
+    m = models.build("hokitika_government_buildings").placed(124.0, (0, 0), 0)
+    m = m.placed(0, (1.25, 0), -2.35)
+    v = {k: np.concatenate([q.vertices for q in m.solids if q.material == k]) for k in ("stone", "iron_roof", "glass", "door", "sash")}  # noqa: E501  # fmt: skip
+    roof = v["iron_roof"]
+    assert roof[:, 2].max() == pytest.approx(14.15, abs=0.02), "the ridges"
+    long = roof[(roof[:, 2] > 14) & (roof[:, 1] < -1) & (roof[:, 1] > -2)]
+    assert long[:, 1] == pytest.approx(-1.44, abs=0.05), "the long ridge"
+    parapet = v["stone"][v["stone"][:, 2] > 12.85]
+    assert parapet[:, 2].max() == pytest.approx(13.16, abs=0.03)
+    ends = parapet[parapet[:, 1] > -6]
+    assert ends[:, 1].max() == pytest.approx(-3.8, abs=0.05), "where the ends' parapets stop"
+    middle = (parapet[:, 0].min() + parapet[:, 0].max()) / 2
+    assert middle == pytest.approx(-1.25, abs=0.03)
+    door = v["door"]
+    assert [door[:, 0].min(), door[:, 0].max()] == pytest.approx([-2.05, -0.45], abs=0.02)
+    assert door[:, 2].max() == pytest.approx(4.7, abs=0.03)
+    assert v["sash"][:, 2].max() == pytest.approx(18.5, abs=0.01), "the flagpole"
