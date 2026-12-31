@@ -2,6 +2,11 @@
 
 All notable changes to 3DGeo-Tiles are recorded here. The format loosely follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions follow [Semantic Versioning](https://semver.org); see `VERSIONING.md` for the project's policy and why it starts at 0.1.0.
 
+## [0.293.0] — 2026-12-31
+
+### Changed
+- **Roofs that stand on a bridge are left out** (register row 42; approved by the owner on hub #65, 30 December 2026). OpenStreetMap maps the shelters on Grafton Bridge as roofs, and we drew every roof as a solid block down to the ground, so walls 283 m long stood in the gully. QA lists the roofs left out. They come back when we can draw a raised roof.
+
 ## [0.292.0] — 2026-12-31
 - **CLAUDE.md:** procgen's data folder may use up to 70 GB (owner, hub #65, 04:24Z 31 December).
 - **The `detailed` preset** (ADR 0155, V1 of the v1.0 plan). `build --style detailed` (or `acquire`) takes `styles/detailed.json`: the default style plus the street detail of workstream H, and building styles by region with boundaries from OpenStreetMap. That covers pavements, kerbs, crossings, street furniture, facade detail and the water surface. It changes no default product. Not in it: rule-placed street lamps, the land route for plants, seasons (a switch of their own; they alone make products about 50% larger) and **vehicles**, which are transitory (owner): **`build --vehicles`** adds parked cars to any style with street furniture, and the style's id then ends in `-vehicles`. At Kaiapoi, measured with parked cars before they were left out, it is 11% larger (157.0 against 141.5 MB) and its stages take 16% longer (482 against 416 s), with the same 3.3 GB peak memory. QA passes and the validator reports 0 errors for both.

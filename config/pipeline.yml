@@ -68,6 +68,10 @@ buildings:          # plan §6.5, §6.6; roofer pinned in ADR 0016
   deck_check: {reach_m: 6.0, min_height_m: 5.0, below_m: 2.0, gap_m: 6.0, max_gap_share: 0.02,
                above_m: 4.0, max_above_share: 0.1, level_m: 1.5, min_level_share: 0.5,
                max_away_share: 0.1, min_points: 20}
+  # Open roofs that stand on a bridge (ADR 0016): left out, because a footprint is drawn as
+  # walls down to the ground. min_share: of the roof on the bridge, within margin_m of its
+  # edge; min_height_m: the deck above the ground. keep: drawn as any other footprint.
+  bridge_roof: {mode: drop, min_share: 0.8, min_height_m: 3.0, margin_m: 2.0}
   # Footprints the LiDAR does not confirm (ADR 0016 item 14, ADR 0042, #54):
   # - no building (LOD1 from the DSM, under max_height_m tall): `mode`;
   # - a roofer roof the DSM disagrees with by more than dsm_conflict_m (median: tree

@@ -908,7 +908,8 @@ Footprints come from the `features` stage (`buildings` GeoParquet; Overture `bui
 1. Overture marks it `is_underground`;
 2. its `representative_point()` is outside the AOI (ownership rule of plan §5.2; the building belongs to the L3 cell that contains this point);
 3. at least `buildings.official.replace_min_share` of its area lies under official 3D buildings (section 5.6);
-4. at least `buildings.street_conflict.min_share` of its area lies on public street carriageways and `street_conflict.mode` is `drop` (section 5.7).
+4. at least `buildings.street_conflict.min_share` of its area lies on public street carriageways and `street_conflict.mode` is `drop` (section 5.7);
+5. it is an open roof that stands on a bridge (`buildings.bridge_roof`, section 5.7).
 
 The remaining footprints are grouped into batches, one per L2 cell (the L2 ancestor of the owning L3 cell). A batch is a resumable step run in a worker process (`ws.parallel_steps`, `ctx.workers` processes). Each footprint is assigned a facade group from Overture `subtype`, then `class`:
 
@@ -1064,6 +1065,8 @@ Every affected `feature_id` is listed in `buildings_qa.json` → `unobserved`, w
 
 **Newer footprint record** (`buildings.newer_footprint`; [ADR 0045](decisions/0045-review-fixes-from-50.md), dev PR 39 "the latest source wins"). `capture_end` is the latest `capture_end` date published in the lock for the LiDAR, DEM and DSM sources (the LINZ STAC collections publish one); without it the rule is off. A footprint record wins when its latest `sources[].update_time` is after `capture_end` and its `height` is at least `min_ratio` times the measured `height_m` (measured floored at 0.1 m). The building becomes an LoD1 extrusion from its base to the record's height, with `height_source` `overture` and both dates in `reconstruction_method`. A lower record height never wins: tags that miss upper floors are common.
 
+**Roofs on a bridge** (`buildings.bridge_roof`; [ADR 0016](decisions/0016-m6-buildings-roofer.md), amendment of 31 December 2026). Every footprint is drawn as walls down to the ground, so a shelter on a bridge became a wall as high as the bridge. A footprint is left out when its Overture class is `roof`, `shelter` or `carport`, at least `min_share` of it lies on bridges mapped at its own `level` or lower, and the deck there is at least `min_height_m` above the ground (heights from the transport stage's `deck_profile`). `buildings_qa.json` lists them under `bridge_roof`. Without a surface model the rule is off. **Known gap:** shelters and canopies on bridges are therefore missing from the model until a raised roof can be drawn ([issues register](https://github.com/MatthewDWilson/3DGeo-Tiles/issues/361), row 42). Code: `three_dgeo_tiles/buildings/decks.py:roofs_on_bridges`.
+
 **Street conflicts** (`buildings.street_conflict`; [ADR 0035](decisions/0035-m10-streets-guide-layout.md)). Street pieces are the at-grade parts of road segments (level 0, outside `is_bridge`, `is_tunnel` and `is_covered` ranges) excluding the minor classes service, unknown, footway, path, cycleway, steps, pedestrian, track, bridleway, living_street, sidewalk and crosswalk. Each piece is buffered with flat caps to half its width (the segment's `width_m`, else the measured width where there is one (ADR 0128), else the style's `road.width_by_class`, else `road.default_width_m`), within the AOI buffered by 100 m. A footprint with at least `min_share` of its area on their union is dropped before roofer runs (`mode: drop`) or kept and listed (`mode: keep`).
 
 | Parameter (`config/pipeline.yml`) | Value | Meaning / reason |
@@ -1077,6 +1080,10 @@ Every affected `feature_id` is listed in `buildings_qa.json` → `unobserved`, w
 | `newer_footprint.min_ratio` | 2.0 | Record height / measured height needed to win |
 | `street_conflict.mode` | `drop` | `keep` lists without dropping |
 | `street_conflict.min_share` | 0.25 | Smaller overlaps are usually loose road widths, not conflicts |
+| `bridge_roof.mode` | `drop` | `keep` draws such a roof as any other footprint, with walls down to the ground |
+| `bridge_roof.min_share` | 0.8 | Share of the roof that lies on the bridge |
+| `bridge_roof.min_height_m` | 3.0 m | Deck height above the ground; a lower "bridge" is a platform or a quay at ground level |
+| `bridge_roof.margin_m` | 2.0 m | Mapped widths are often narrower than the deck |
 | `official.replace_min_share` | 0.5 | Overture footprint share under official buildings that drops it |
 
 Profiles override these through their `pipeline:` block, which is deep-merged onto `config/pipeline.yml`.
