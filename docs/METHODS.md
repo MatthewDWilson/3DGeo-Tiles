@@ -162,7 +162,7 @@ These adapters are not in the table yet:
 | `ept` | USGS point clouds in Entwine format |
 | `tnm` | USGS 1 m ground-model tiles |
 | `arcgis_image` | Orthophotos from an ArcGIS ImageServer |
-| `modelled_terrain` | Ground, surface and points modelled from global rasters, for sites without LiDAR (ADR 0097) |
+| `modelled_terrain` | Ground, surface and points modelled from global rasters, for sites without LiDAR (ADR 0097). With `ground_url`, the ground is that model (GEDTM30, ADR 0153) and the rest is built on it |
 | `overpass` | OpenStreetMap tags and boundaries at a fixed date (ADR 0131, ADR 0142) |
 
 Notes on specific adapters:
@@ -999,7 +999,7 @@ Plan §6.5 fixes only the `default` confidence; the others are the project's cho
 **Fallback chain** (plan §6.6 step 5), per building:
 
 1. If the building is missing from roofer's output, `rf_success` is false, or `rf_extrusion_mode` is not `standard` (roofer's own `lod11_fallback` or `skip`): our LoD1 extrusion.
-2. Otherwise roofer LoD2.2, if it converts and passes `validate_lod22`: at least one roof surface, all vertices finite, top at most `MAX_HEIGHT_M` = 150 m above the base, nothing more than `MIN_BELOW_GROUND_M` = 5 m below it. It must also pass the surface check: at most `surface_check.over_m` = 5 m above the highest DSM cell in or within 1 m of the footprint. A model above that is first made again without the LiDAR building points more than `margin_m` = 1 m above that cell, if they are at most `max_point_share` = half of its points (a crane). With a larger share the building is newer than the DSM, and the model is kept ([ADR 0016](decisions/0016-m6-buildings-roofer.md), amended). The same limit applies to roofer's LoD1.2 block of a rejected model.
+2. Otherwise roofer LoD2.2, if it converts and passes `validate_lod22`: at least one roof surface, all vertices finite, top at most `MAX_HEIGHT_M` = 150 m above the base, nothing more than `MIN_BELOW_GROUND_M` = 5 m below it. It must also pass the surface check: at most `surface_check.over_m` = 5 m above the highest DSM cell in or within 1 m of the footprint. A model above that is first made again without the LiDAR building points more than `margin_m` = 1 m above that cell, if they are at most `max_point_share` = half of its points (a crane). With a larger share the building is newer than the DSM, and the model is kept ([ADR 0016](decisions/0016-m6-buildings-roofer.md), amended). The same limit applies to roofer's LoD1.2 block of a rejected model. Before this, the bridge check (`deck_check`) looks at buildings under a mapped bridge (at a lower mapped `level` than the bridge; a footprint without a level counts as ground level, 0). Where the building's points at the deck are separated from those below by `gap_m` = 6 m with almost no points, they are the bridge's: they are left out, and roofer makes the building again from the rest. For these buildings the DSM shows the deck, so it gives neither a block's height nor the roof comparison.
 3. Otherwise roofer LoD1.2, if it converts.
 4. Otherwise our LoD1 extrusion.
 
@@ -1011,7 +1011,7 @@ Plan §6.5 fixes only the `default` confidence; the others are the project's cho
 | roofer LoD1.2 | `LoD1.2` | `roofer 1.1.0-beta.2 LoD1.2` | `lidar_roofer` | 0.9 if `rf_rmse_lod12` < 0.5 m, else 0.7 |
 | our LoD1 | `LoD1` | `lod1 extrusion (P70)` | from section 5.4 | from section 5.4 |
 
-`height_m` is the highest roof vertex minus `ground_elev_m`. `roof_elev_at_point_m` is the roof height at the footprint's representative point. All `rf_*` attributes except `rf_t_run` (a timing that varies between runs) are stored as JSON in the companion column `reconstruction_params`. A building made again by the surface check also has `points_left_out` there: how many LiDAR building points were left out as a crane's.
+`height_m` is the highest roof vertex minus `ground_elev_m`. `roof_elev_at_point_m` is the roof height at the footprint's representative point. All `rf_*` attributes except `rf_t_run` (a timing that varies between runs) are stored as JSON in the companion column `reconstruction_params`. A building made again by the surface check or the bridge check also has `points_left_out` there: how many LiDAR building points were left out as a crane's or a bridge's.
 
 #### 5.6 Official 3D buildings (role `buildings_3d`)
 
@@ -2167,7 +2167,7 @@ Each rule line is tested against the aerial photo and the nDSM. The lines are gr
 4. The evidence share is the fraction of stations that agree. The line is a hedge if the share is at least 0.6 (`share_min`).
 5. The hedge's height is the median height of the agreeing stations, clamped to 0.8–3.0 m.
 
-Evidence only adds hedges. Fences are too thin for the 1 m DSM, and their colours too varied in the photo, to be detected reliably ([ADR 0038](decisions/0038-m10-fences-hedges-walls.md)).
+Without imagery there is no evidence, and the rule lines keep the types the rules give them. Evidence only adds hedges. Fences are too thin for the 1 m DSM, and their colours too varied in the photo, to be detected reliably ([ADR 0038](decisions/0038-m10-fences-hedges-walls.md)).
 
 #### 9.6 Types, heights and colours
 
