@@ -53,7 +53,7 @@ pixi run 3dgeo-tiles serve build/kaiapoi-poc     # follows latest.json; open htt
 - To repeat a build exactly, pass `--lock <source_lock.json>` to both `acquire` and `build`. `3dgeo-tiles qa <product>` re-creates the QA report.
 
 ## Other sites and options
-- **More detail:** `build --style detailed` adds street detail, `--season time-slider` adds seasons, and `--vehicles` adds parked cars. All three are off by default. See [`docs/detail.md`](docs/detail.md).
+- **More detail:** `build --style detailed` adds street detail and detailed trees, `--season time-slider` adds seasons, and `--vehicles` adds parked cars. All three are off by default. See [`docs/detail.md`](docs/detail.md).
 - **Sites:** each AOI in `aois/` has a source profile in `config/sources/profiles/` (Christchurch, Auckland, Northland rural, Franz Josef, Porirua, Zurich, Basel, Luxembourg, Tucson, Catalina Foothills, Ottawa, Burlington, and Tapajós and Mamirauá in Brazil). The profile names a region (`config/regions/<id>.yml`: CRS, height system, geoid grid, tile grid), so the same commands work in every region:
   ```bash
   pixi run fetch-geoid --region lu

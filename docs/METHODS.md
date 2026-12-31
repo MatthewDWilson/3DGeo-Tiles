@@ -3343,7 +3343,7 @@ All are in the stage's work folder, not in the product: `context_cells` and `con
 ## 15. Street furniture
 
 ### Method
-The `furniture` stage runs only when the style has a `furniture` section ([ADR 0112](decisions/0112-street-furniture-and-kerbs.md)). No shipped style has one. Each part below is also a separate choice in that section.
+The `furniture` stage runs only when the style has a `furniture` section ([ADR 0112](decisions/0112-street-furniture-and-kerbs.md)). Of the shipped styles, only `detailed` has one. Each part below is also a separate choice in that section.
 
 | Part | Placed | ADR |
 |---|---|---|
