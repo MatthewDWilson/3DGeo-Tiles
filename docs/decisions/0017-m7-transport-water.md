@@ -54,7 +54,7 @@
 
 **The fault.** A water body's level is the median of the LiDAR water points in it, from 20 points on. The basin at the mouth of Basel's harbour has 208 points on 18,891 m². They gave 245.04 m, while the Rhine and the two harbour basins it touches lie at 244.09 to 244.14 m. The basin stood 0.9 m above the water around it, with a dark line along the edge.
 
-**The decision** (`water/levels.py`, `water.connected_level`): a body with fewer than 0.05 points per m² takes the level of the water it touches, if that water has at least 0.05 and all such bodies agree within 0.2 m. Otherwise it keeps its own.
+**The decision** (`water/levels.py`, `water.connected_level`): a body with fewer than 0.05 points per m² takes the level of the water it touches, if that water has at least 0.05. If it touches several such bodies, their levels must agree with each other within 0.2 m; otherwise it keeps its own level. How far its own level is from theirs doesn't matter.
 
 **The evidence**, points per m² of the bodies with a LiDAR level that touch other water:
 

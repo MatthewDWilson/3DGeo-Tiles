@@ -8,7 +8,8 @@ that is connected is level, so such a body takes the level of the water it touch
 
 - only if its own points are fewer than ``min_points_m2`` per m2, and those of the body it
   touches are not;
-- only if all such bodies agree within ``agree_m``. At Zurich a river between two weirs
+- only if the levels of all such bodies agree with each other within ``agree_m``; how far
+  its own level is from theirs doesn't matter. At Zurich a river between two weirs
   touches water 1.3 m higher and 1.0 m lower: it keeps its own level.
 
 A body whose level comes from the ground model is left alone: it may be a pool or a canal

@@ -26,6 +26,19 @@ def test_a_basin_with_few_points_takes_the_level_around_it() -> None:
     assert connected_levels([BASIN, RIVER, HARBOUR, FAR], levels, CFG) == {"basin": 244.14}
 
 
+@pytest.mark.parametrize(("harbour", "taken"), [(244.33, True), (244.35, False)])
+def test_the_neighbours_must_agree_with_each_other(harbour: float, taken: bool) -> None:
+    """``agree_m`` compares the bodies it touches, not the basin's own level (0.9 m off).
+    Where they disagree, the basin keeps its own."""
+    levels = {
+        "basin": (245.04, LIDAR, 110),
+        "river": (244.14, LIDAR, 49_000),
+        "harbour": (harbour, LIDAR, 9_000),
+    }
+    got = connected_levels([BASIN, RIVER, HARBOUR], levels, CFG)
+    assert got == ({"basin": 244.14} if taken else {})
+
+
 def test_a_reach_between_two_weirs_keeps_its_level() -> None:
     levels = {
         "basin": (403.68, LIDAR, 110),
