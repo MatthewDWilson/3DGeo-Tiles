@@ -99,7 +99,7 @@
     "note": "Named as the architect by Heritage New Zealand (List No. 234), which gives 1856 to 1952."
    }
   ],
-  "design_copyright": "Expired for the design of the 1890s. Heritage New Zealand says that the Harbour Board asked Clere for the building in 1890 and that Robert Carmichael and Son finished it in 1892; its list of Clere's works has 1891. Clere died in 1952, which is past New Zealand's term (life plus 50 years) and the policy's test, life plus 70. The page also names a plasterer, Edmund Platt, without dates. The page lists these later changes: steel joists at the top (1904), a new board room inside by the chief engineer James Marchbanks (1926), strengthening (1942 to 1943), a new roof covering (1958), a committee room (1967), a museum inside (1972), restoration (1988 to 1991) and the attic (2016). It names no designer for any of them but the board room of 1926. It doesn't mention the lift tower behind the building, the bridge to it or the machinery on the roof, so we don't know who designed them or when. If the designer of any of them died after 1956, that part may still be in copyright. These parts are plain shapes. They rest on New Zealand's freedom of panorama, under the project owner's general rule, and can be left out if someone objects.",
+  "design_copyright": "Expired for the design of the 1890s. Heritage New Zealand says that the Harbour Board asked Clere for the building in 1890 and that Robert Carmichael and Son finished it in 1892; its list of Clere's works has 1891. Clere died in 1952, which is past New Zealand's term (life plus 50 years) and the policy's test, life plus 70. The page also names a plasterer, Edmund Platt, without dates. The page lists these later changes: steel joists at the top (1904), a new board room inside by the chief engineer James Marchbanks (1926), strengthening (1942 to 1943), a new roof covering (1958), a committee room (1967), a museum inside (1972), restoration (1988 to 1991) and the attic (2016). It names no designer for any of them but the board room of 1926. The attic of 2016 is described as an exhibition space, so we take it as work inside. The page speaks of the steep roof and its attic as part of Clere's building, but we found no older photograph that shows whether all the dormers are original. The page doesn't mention the lift tower behind the building, the bridge to it or the machinery on the roof, so we don't know who designed them or when. If the designer of any of them died after 1956, that part may still be in copyright. These parts are plain shapes. They rest on New Zealand's freedom of panorama, under the project owner's general rule, and can be left out if someone objects.",
   "panorama_table": "Wikimedia Commons, Freedom of panorama table, New Zealand, Buildings: yes (read 31 December 2026). Needed only if the unnamed designer of the lift tower, the bridge or another later part has rights in it.",
   "heritage_law": "On the New Zealand Heritage List as No. 234, Historic Place Category 1, since 18 March 1982. A listing covers work on the building, not models of it.",
   "trademarks": "Not searched yet. The New Zealand register asks for a captcha, and we don't get round those. The project's owner makes the search by hand (row T42 of issue #361).",
@@ -119,13 +119,12 @@
   ],
   "filled_by": "docs agent, 1 January 2027",
   "approved_by": null,
-  "second_check": null,
+  "second_check": "Passed. styles agent, 31 December 2026 (21:00 UTC). Rights and sources checked against the landmark policy (section 6.3); the licence, author and sha1 of its 4 Wikimedia Commons inputs confirmed on Commons the same day (CC0 three times, public domain once; none share-alike). Clere's design has expired (d. 1952). The lift tower, bridge and roof machinery have no named designer. They are plain shapes, rest on freedom of panorama under the owner's rule, and keep the open point. The lettering, signs, flags, artworks, gates and lamps are not in the model. The Kumutoto Pā open point matches #509.",
   "open_points": [
    "The project's owner has not seen this model yet.",
-   "Who designed the lift tower, the bridge and the machinery on the roof, and when, isn't known. The letter asks.",
+   "Who designed the lift tower, the bridge and the machinery on the roof, and when, isn't known, nor whether the work on the attic in 2016 changed the dormers. The letter asks.",
    "The building stands on reclaimed land near the site of Kumutoto Pā (Heritage New Zealand, List No. 9078). We found no record of a wāhi tapu here. Before the model is released on its own, the letter asks which iwi or hapū hold mana whenua here (perhaps Taranaki Whānui ki te Upoko o te Ika), and we ask them whether they object; the project's owner decides with their answer.",
-   "The search of New Zealand's trade mark register, which the project's owner makes (row T42 of issue #361).",
-   "The second check by another agent."
+   "The search of New Zealand's trade mark register, which the project's owner makes (row T42 of issue #361)."
   ]
  },
  "checked": "2027-01-01"
