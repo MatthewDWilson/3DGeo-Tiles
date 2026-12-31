@@ -187,16 +187,17 @@ def _chain(b: Builder, rng: np.random.Generator, start: F, d: F, depth: int, r: 
         _chain(b, rng, end - d * 0.02, nd, depth - 1 - int(rng.uniform() < 0.2), r * 0.96)
 
 
-def cholla(seed: int = 42) -> Model:
-    """A cholla: a woody trunk 0.6 m tall with three or four short woody arms, each
-    ending in a branching chain of three to four generations of cylindrical joints
-    (0.16-0.28 m long, about 0.09 m across), forming a dense rounded head."""
+def _cholla_draw(b: Builder, seed: int) -> list[F]:
+    """Draw the cholla into ``b``: a woody trunk 0.6 m tall with three or four short woody
+    arms, each ending in a branching chain of three to four generations of cylindrical
+    joints (0.16-0.28 m long, about 0.09 m across), forming a dense rounded head. Returns
+    where each chain of joints starts (the arms' ends, then the leader's)."""
     rng = np.random.default_rng(seed)
-    b = Builder()
     lean = _unit(rng.normal(0, 1, 3) * np.array([1.0, 0.0, 1.0])) * 0.06
     trunk_top = UP * 0.45 + lean
     b.tube("bark_mesquite", np.array([np.zeros(3), (trunk_top + lean) / 2, trunk_top]),
            np.array([0.075, 0.06, 0.05]), 8, v_scale=1.0)  # fmt: skip
+    roots: list[F] = []
     n_arms = int(rng.integers(4, 6))
     az0 = rng.uniform(0, 2 * math.pi)
     for i in range(n_arms):
@@ -208,11 +209,74 @@ def cholla(seed: int = 42) -> Model:
         arm_end = start + d * rng.uniform(0.25, 0.4)
         b.tube("bark_mesquite", np.array([start, arm_end]), np.array([0.045, 0.035]), 6,
                v_scale=1.0)  # fmt: skip
-        _chain(b, rng, arm_end - d * 0.02, _unit(d + UP * 0.3), int(rng.integers(3, 5)), 0.048)
+        roots.append(arm_end - d * 0.02)
+        _chain(b, rng, roots[-1], _unit(d + UP * 0.3), int(rng.integers(3, 5)), 0.048)
     # the trunk's own leader
-    _chain(b, rng, trunk_top - UP * 0.02, UP, 3, 0.048)
+    roots.append(trunk_top - UP * 0.02)
+    _chain(b, rng, roots[-1], UP, 3, 0.048)
+    return roots
+
+
+def cholla(seed: int = 42) -> Model:
+    """A cholla (``_cholla_draw``)."""
+    b = Builder()
+    _cholla_draw(b, seed)
     return b.model("cholla", f"three_dgeo_tiles.vegetation.clump_models.cholla(seed={seed})")
 
 
+class _Paths(Builder):
+    """A builder that only keeps each tube's material, path and radii."""
+
+    def __init__(self) -> None:
+        super().__init__()
+        self.tubes: list[tuple[str, F, F]] = []
+
+    def tube(self, mat: str, path: F, radius: Any, sides: int, ribs: int = 0,
+             rib_depth: float = 0.0, v_scale: float = 1.0) -> None:  # fmt: skip
+        path = np.asarray(path, dtype=np.float64)
+        rad = np.broadcast_to(np.asarray(radius, dtype=np.float64), (len(path),))
+        self.tubes.append((mat, path, rad))
+
+
+def _spread(root: F, tips: list[F], k: int) -> list[F]:
+    """Up to ``k`` of ``tips``: the farthest from ``root``, then each the farthest from
+    those already taken, so the fan covers the cluster."""
+    left = sorted(tips, key=lambda t: -float(vm.norm(t - root)))
+    taken = left[:1]
+    while left and len(taken) < k:
+        nxt = max(left, key=lambda t: min(float(vm.norm(t - q)) for q in taken))
+        if any(nxt is q for q in taken):
+            break
+        taken.append(nxt)
+    return taken
+
+
+def _cholla_twin(seed: int = 42) -> Builder:
+    """The cholla seen from mid range, from the same draws as ``cholla``: its trunk and
+    woody arms, and from each arm's end (and the leader) two or three thick tubes fanning
+    out to the far tips of that arm's joints. An open vase with sky between the arms, as
+    the full model is, not a solid ball."""
+    rec = _Paths()
+    roots = _cholla_draw(rec, seed)
+    b = Builder()
+    groups: list[list[F]] = []
+    for mat, path, rad in rec.tubes:
+        if mat == "bark_mesquite":
+            b.tube("bark", path, rad, 6 if len(path) > 2 else 5)
+        elif any(np.allclose(path[0], r) for r in roots):  # a chain begins
+            groups.append([path[-1]])
+        else:
+            groups[-1].append(path[-1])
+    for root, tips in zip(roots, groups, strict=True):
+        for tip in _spread(root, tips, 3):
+            b.tube("leaves_mid", np.array([root, (root + tip) / 2, tip]),
+                   np.array([0.06, 0.09, 0.07]), 5)  # fmt: skip
+    return b
+
+
+#: Mid-range twins drawn here instead of by ``instancing.mid_model``'s general rule.
+MID_TWINS: dict[str, Callable[[], Builder]] = {"cholla": _cholla_twin}
+#: With the crowns' lift it was 28% brighter than the full model at 150 m; 9% darker without.
+MID_LIFTS: dict[str, float] = {"cholla": 0.0}
 #: Each model's maker, by name (the registration in ``instancing.GENERATED_MODELS``).
 MODELS: dict[str, Callable[[], Model]] = {"bamboo": bamboo, "cholla": cholla}
