@@ -8,9 +8,8 @@ nothing stands over the water:
 1. Parts of one river that touch and have the same name are read together, so that the
    river has one colour across the lines where the map divides it.
 2. Pixels under trees, boats and bridges are left out: where the measured surface is more
-   than ``HIDDEN_HEIGHT_M`` above the ground, or, without a measured surface model, where
-   the vegetation index (NDVI) of the imagery is above ``HIDDEN_NDVI``. Green water stays:
-   its colour alone is no reason to leave it out.
+   than ``HIDDEN_HEIGHT_M`` above the ground. Green water stays: its colour alone is no
+   reason to leave it out.
 3. The pixels at least ``inset_m`` inside the outline are used. If they are less than
    ``min_share`` of the body (a narrow river), a third of that distance is tried, then a
    tenth, then the whole outline. A few hundred pixels at one wide spot don't speak for a
@@ -39,8 +38,6 @@ BoolArray = npt.NDArray[np.bool_]
 
 #: A surface this far above the ground hides the water (trees, boats, bridges).
 HIDDEN_HEIGHT_M = 2.0
-#: Without a measured surface model: a vegetation index above this is a plant.
-HIDDEN_NDVI = 0.3
 #: The distances tried inside the outline, as shares of ``inset_m``.
 INSET_STEPS = (1.0, 1 / 3, 0.1, 0.0)
 #: ``min_share`` where the style gives none.
@@ -62,10 +59,10 @@ class Observed:
 
 
 def hidden_pixels(
-    shape: tuple[int, int], transform: Any, dem: Path, dsm: Path | None, ndvi: Path | None
+    shape: tuple[int, int], transform: Any, dem: Path, dsm: Path | None
 ) -> tuple[BoolArray | None, str]:
     """(where something stands over the ground or water, on the imagery's grid; how it was
-    found: ``surface``, ``ndvi`` or ``none``)."""
+    found: ``surface``, or ``none`` without a surface model)."""
     from rasterio.warp import Resampling, reproject
 
     def on_grid(path: Path) -> npt.NDArray[np.float32]:
@@ -77,11 +74,9 @@ def hidden_pixels(
             )  # fmt: skip
         return out
 
-    if dsm is not None:
-        return on_grid(dsm) - on_grid(dem) > HIDDEN_HEIGHT_M, "surface"
-    if ndvi is not None:
-        return on_grid(ndvi) > HIDDEN_NDVI, "ndvi"
-    return None, "none"
+    if dsm is None:
+        return None, "none"
+    return on_grid(dsm) - on_grid(dem) > HIDDEN_HEIGHT_M, "surface"
 
 
 def observed_colour(
@@ -166,7 +161,7 @@ def same_river(bodies: Sequence[tuple[str, BaseGeometry]], names: Mapping[str, A
     name = [names.get(f) for f, _ in bodies]
     same = np.array(
         [
-            a == b or (isinstance(name[a], str) and name[a] == name[b])
+            a == b or (isinstance(name[a], str) and name[a].strip() != "" and name[a] == name[b])
             for a, b in zip(i, j, strict=True)
         ],
         dtype=bool,
