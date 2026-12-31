@@ -21,7 +21,7 @@ import shapely
 from shapely.geometry.base import BaseGeometry
 
 #: Bump when placement changes, so that cached layers are rebuilt.
-PLACEMENT_VERSION = "1"
+PLACEMENT_VERSION = "2"
 #: The zone beside water (not a land class): ``by_land`` may list it like one.
 WATER_EDGE = "water_edge"
 #: How an entry's tufts are arranged.

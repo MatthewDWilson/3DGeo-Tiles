@@ -23,7 +23,7 @@ from __future__ import annotations
 import hashlib
 import json
 import math
-from collections.abc import Mapping
+from collections.abc import Mapping, Sequence
 from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any
@@ -48,6 +48,7 @@ from three_dgeo_tiles.buildings import colour, decks, landmarks, looks_colour, s
 from three_dgeo_tiles.buildings import door as door_mod
 from three_dgeo_tiles.buildings import eaves as eaves_mod
 from three_dgeo_tiles.buildings import geography as geo_mod
+from three_dgeo_tiles.buildings import lookwin as lookwin_mod
 from three_dgeo_tiles.buildings import parapet as parapet_mod
 from three_dgeo_tiles.buildings import plinth as plinth_mod
 from three_dgeo_tiles.buildings import porch as porch_mod
@@ -1316,9 +1317,14 @@ class Texturing:
     #: Gains one QA entry per building with a door: on its wall face, or why not.
     doors: list[dict[str, Any]] | None = None
 
-    def wall_for(self, group: str | None, variant: int | None = None) -> tuple[str, WallTexture]:
-        """(primitive key, texture) of a building's walls: its group's variant (issue
-        #31), else its group's texture (ADR 0029), else the shared one."""
+    def wall_for(
+        self, group: str | None, variant: int | None = None, look: str | None = None
+    ) -> tuple[str, WallTexture]:
+        """(primitive key, texture) of a building's walls: its look's own windows
+        (``look``: a key of :func:`look_walls`, ADR 0157), else its group's variant
+        (issue #31), else its group's texture (ADR 0029), else the shared one."""
+        if look is not None and look in self.groups:
+            return f"walls-{look}", self.groups[look]
         if group is not None and variant is not None and f"{group}-v{variant}" in self.groups:
             key = f"{group}-v{variant}"
             return f"walls-{key}", self.groups[key]
@@ -1447,6 +1453,46 @@ def wall_textures(
             for k, v in enumerate(variants):
                 groups[f"{g}-v{k}"] = make(f"buildings-walls-{g}-v{k}", v)
     return make("buildings-walls", base), groups
+
+
+#: Where a building's look has windows of its own, the key of their texture (a key of
+#: ``Texturing.groups``), set on the record for the drawing.
+LOOK_WALL = "_look_wall"
+
+
+def look_walls(
+    records: Sequence[dict[str, Any]], style: Style, ft: Mapping[str, Any], roughness: float
+) -> dict[str, WallTexture]:
+    """The facade textures of the landmark looks' own windows (ADR 0157), by key, for
+    the buildings in ``records``; each such record gains its key as ``LOOK_WALL``.
+    Class looks, and looks whose windows are not drawn this way, keep their group's."""
+    out: dict[str, WallTexture] = {}
+    styles: dict[str, Style] = {}
+    contrast = float(ft["contrast"])
+    for r in records:
+        sc = r.get("style_choices")
+        sc = json.loads(sc) if isinstance(sc, str) else (sc or {})
+        if sc.get("look_by") != "landmark" or sc.get("pack") is None:
+            continue
+        pid = str(sc["pack"])
+        if pid not in styles:
+            styles[pid] = style if style.pack_id == pid else style.with_pack(pid)
+        windows = look_windows(styles[pid], sc)
+        if windows is None or not lookwin_mod.drawn(windows):
+            continue
+        lw = lookwin_mod.wall(windows, int(ft["seed"]), contrast)
+        r[LOOK_WALL] = lw.key
+        if lw.key not in out:
+            mat = MaterialSpec(
+                f"buildings-walls-{lw.key}", roughness=roughness,
+                texture=TextureSpec(lw.jpeg, repeat=True),
+            )  # fmt: skip
+            out[lw.key] = WallTexture(
+                mat, lw.bay_m, lw.storey_m, lw.blank, window_head=lw.window_head,
+                window_span=lw.window_span, window_sill=lw.window_sill,
+                pattern="punched", contrast=contrast,
+            )  # fmt: skip
+    return dict(sorted(out.items()))
 
 
 def _wall_uv(tri_xyz: FloatArray, base: float, bay_m: float, storey_m: float) -> FloatArray:
@@ -2062,7 +2108,7 @@ def _textured_tile_glb(
         is_roof = mesh.kind == ROOF
         variant = _style_choice(row, "facade_variant")
         wall_key, wall = tx.wall_for(
-            facade_group_of(row), None if variant is None else int(variant)
+            facade_group_of(row), None if variant is None else int(variant), row.get(LOOK_WALL)
         )
         pattern = _style_choice(row, "roof_pattern")
         roof_tex = tx.roofs.get(pattern) if pattern else None
@@ -2508,7 +2554,11 @@ PROPERTY_KEYS = (
 
 
 def _property_row(r: Mapping[str, Any]) -> dict[str, Any]:
-    return {k: r[k] for k in PROPERTY_KEYS if r.get(k) is not None}
+    from three_dgeo_tiles.evidence import evidence_of
+
+    # the evidence is derived from the whole record, which also knows whether the roof
+    # colour was observed (ADR 0150 §3); the table itself carries only PROPERTY_KEYS
+    return {**evidence_of(r), **{k: r[k] for k in PROPERTY_KEYS if r.get(k) is not None}}
 
 
 # ---------------------------------------------------------------- stage
@@ -2606,6 +2656,8 @@ class BuildingsStage:
             }
             extra["gable"] = walls_mod.GABLE_VERSION  # ADR 0146: gable ends, with a pack
             extra["look_of"] = LOOK_OF_VERSION  # landmark looks found for drawing too
+            if bstyle.get("facade_texture"):  # ADR 0157: a landmark look's own windows
+                extra["look_windows"] = lookwin_mod.LOOKWIN_VERSION
             if style.pack_has_porch:  # ADR 0143: only where a look of the pack has one
                 extra["porch"] = {
                     "version": porch_mod.PORCH_VERSION,
@@ -3148,6 +3200,10 @@ class BuildingsStage:
         ft = bstyle.get("facade_texture")
         textured = bool(ft)
         wall_tex = wall_textures(ft, float(bstyle["facade_roughness"])) if ft else None
+        if wall_tex is not None and ft and (style.pack_id is not None or style.pack_auto):
+            # ADR 0157: a landmark look's own windows (a church's lancets)
+            own = look_walls(records, style, ft, float(bstyle["facade_roughness"]))
+            wall_tex = (wall_tex[0], {**wall_tex[1], **own})
         roof_tex = roof_textures(bstyle.get("roof_texture"), float(bstyle["roof_roughness"]))
         roof_plain = MaterialSpec("buildings-roofs", roughness=float(bstyle["roof_roughness"]))
         # ADR 0078: facades fitted to the walls, with plain party walls (near LOD only).
