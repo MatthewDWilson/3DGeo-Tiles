@@ -88,7 +88,7 @@ Each agent keeps its own section: what it is doing, what is parked, and what com
 - **Done:** kānuka and mānuka models (#333, 0.263.0, tree library 1.43.0).
 - **Done:** the script that packs the library for 3DGeo-Flora (#354, 0.264.3); m12 publishes with it.
 - **Done:** wetland plants (#356, 0.269.0, tree library 1.45.0), approved by the owner on hub #65, 29 December.
-- **Library fetch (V3f b, PR #373):** `pixi run fetch-library` downloads and checks the library release pinned in `flora.lock.json` (3DGeo-Flora v1.45.0; 624 files, 46 s here). A Kaiapoi sample with the season slider, built from it and from named folders, has identical tiles, models and textures.
+- **Library fetch (V3f b, PR #373):** `pixi run fetch-library` downloads and checks the library release pinned in `flora.lock.json` (3DGeo-Flora v1.45.0; 624 files, 46 s here; v1.49.0, published 31 December with the plant names, 989 files, is pinned by #450). A Kaiapoi sample with the season slider, built from it and from named folders, has identical tiles, models and textures.
 - **Done:** two forest-floor ferns and the forest plant lists (#382, 0.278.0, tree library 1.46.0), approved by the owner on hub #65, 30 December.
 - **Done:** products hold only the plant models they use (V3f d, #389, 0.281.0). The Kaiapoi seasons sample went from 409.1 MB to 12.5 MB, with byte-identical tiles.
 - **Done:** desert plants (#396, 0.288.0), their distant shapes (#408, 0.289.0) and nine more plants of the forest floor (#413, 0.290.0, tree library 1.48.0), approved by the owner on hub #65, 30 December.
