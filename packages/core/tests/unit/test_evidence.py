@@ -51,6 +51,8 @@ CASES = [  # (row, position, shape, height, appearance): the cases in a Kaiapoi 
         I,
     ),
     (_row("tree", "model.tap_a03_points", "model", "CHM peak + watershed crown"), M, M, M, I),
+    # ADR 0100 amendment: a filled tree stands on the lattice, its crown by allometry
+    (_row("tree", "model.tap_a03_points", "model", "rule: crown-fill lattice"), I, I, M, I),
     (_row("canopy", "opentopography.nz20_cant2", "lidar_percentile", "smoothed CHM"), O, O, O, I),
     (_row("barrier", "", "default", "rule: side line of a plot (ADR 0038)"), I, I, I, I),
     (_row("barrier", "", "dsm", "rule: front line of a plot (ADR 0038); hedge"), I, I, O, I),
