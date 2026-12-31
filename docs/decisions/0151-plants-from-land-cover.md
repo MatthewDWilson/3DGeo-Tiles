@@ -252,7 +252,7 @@ The brief's checklist (hub inbox `05-vegetation-from-land-cover.md`):
 
 ## Amendment, 1 January 2027: each plant's natural range
 
-- **Status:** proposed. The owner asked for the best approach (hub #65, 13:15Z 31 December 2026): "Perhaps each vegetation model should carry a flag for where it can go [...] the alternative of maintaining lists per zone seems harder. But for urban areas often trees are outside their usual ranges".
+- **Status:** accepted. The owner, hub #65, 13:38Z 31 December 2026: "Sounds like a good plan, and we will make sure it is in v1.0." The owner had asked for the best approach at 13:15Z: "Perhaps each vegetation model should carry a flag for where it can go [...] the alternative of maintaining lists per zone seems harder. But for urban areas often trees are outside their usual ranges".
 - **Drafted by** flora, from its measurements; **m12** leads and reviews. With `species_from_land` off, no product changes.
 
 ### Why
@@ -267,6 +267,26 @@ The brief's checklist (hub inbox `05-vegetation-from-land-cover.md`):
 - **Outlines of the areas:** dissolved from Natural Earth's states and provinces (public domain) with a table of our own. The scheme's own outlines and its list of states come with no stated licence, and the owner's rule allows only CC BY, CC0 and public-domain sources, so neither is used. The table was checked against Wikidata's codes (CC0), which cover 196 states: 193 agree, and three islands differ. Most of Russia's regions, and countries whose split is by island, have no such check; a state we weren't sure of has two areas, which only widens the test.
 - **Both are files of the library,** `ranges.json` and `areas.geojson` (0.8 MB together), made by `scripts/plant_ranges.py`. A build downloads nothing more.
 - **Habitats:** each catalogue entry gains `habitats`, the land values of section 1 where the plant grows in nature. They are our own judgement and marked so.
+
+### Areas are not zones
+
+The botanical countries answer one question only: is this species native here? They say nothing about ecology, and many hold several ecological zones. The zone comes from RESOLVE Ecoregions 2017 (section 3), and a plant must fit both.
+
+**The zone is taken where the plant stands,** so one site can hold several. Trees already do this. Ground cover takes one zone, at the site's centre, and changes to the zone of each cell. The owner asked for it (13:38Z): "multiple ecological zones in one site - say for example a mountain."
+
+| Square of 5 km | RESOLVE zones in it |
+|---|---|
+| Franz Josef | montane grasslands 81%, temperate forest 19% |
+| Catalina Foothills | Sonoran desert 95%, Chihuahuan desert 5% |
+| Nairobi | montane forest 86%, acacia bushland 14% |
+| Tongariro, Zermatt, Mount Lemmon, upper Kilimanjaro | one each |
+
+**Altitude is the gap.** RESOLVE doesn't show the belts of a single mountain. The 10 m land map does show where forest gives way to scrub, grass and rock, which covers part of it. Belts of species by height are left for later:
+
+- **USGS World Terrestrial Ecosystems 2020** (250 m; climate region, landform and vegetation) is the best candidate. Its licence has to be confirmed first.
+- **The Global Ecosystems Atlas** (about 100 m; CC BY 4.0) is in beta, covers 77%, and can't be downloaded yet (planned for early 2027).
+- **One Earth's list** is not used: its terms reserve all rights, and its ecoregions come from the same study as RESOLVE.
+- **A tree line worked out from temperature** was tried at six mountains. It was close at two, and out by up to about 700 m at the others, so it isn't used.
 
 ### The rule on natural land
 
@@ -300,7 +320,11 @@ The table is generous on purpose: range and habitat do most of the work.
 
 - **Towns:** street, garden and park trees, and built land, keep their order: a recorded species, then the city's mix, then the generic choice. The generic choice prefers models whose climate suits the biome.
 - **Planted land** (`origin: planted`), orchards, and a style that names its plants.
-- **Low plants on grassland** still need a native origin (section 8). So farmland stays bare where the map can't tell pasture from native grassland.
+- **Low plants on grassland of unknown origin** outside the grassland biomes: they still need a native origin (section 8).
+
+### Grassland of unknown origin
+
+This changes section 8. In the grassland biomes (7, 8 and 10), grassland whose origin the map doesn't know gets ground cover: grasses native to the area, or introduced pasture grasses where they are established. The owner agreed (hub #65, 13:40Z 31 December 2026): "Yes, I think this is a good approach for v1.0 and we can refine over time." Land mapped as park, lawn, pitch, farmland and the like is still left out (`KEPT_SHORT`).
 
 ### Records
 
@@ -314,5 +338,5 @@ The table is generous on purpose: range and habitat do most of the work.
 
 1. The two files, the script, `habitats` and their tests (flora).
 2. The shared function and the tree stage (m12).
-3. The ground cover stage (procgen).
+3. The ground cover stage, with the zone taken at each cell (procgen).
 4. Pictures and counts for Kaiapoi, Zurich, Tucson and Tapajós, for the owner, before the switch goes on.
