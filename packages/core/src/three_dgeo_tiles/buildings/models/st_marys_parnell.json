@@ -73,7 +73,7 @@
   {
    "kind": "photograph",
    "title": "St Mary's in Parnell from W.jpg",
-   "author": "Gadfium (assumed by Wikimedia Commons from the uploader's claim)",
+   "author": "Gadfium (assumed: Wikimedia Commons has no machine-readable author, and takes the uploader's release into the public domain as the claim)",
    "licence": "public domain",
    "url": "https://commons.wikimedia.org/wiki/File:St_Mary's_in_Parnell_from_W.jpg",
    "date": "2006-01-17",
@@ -83,7 +83,7 @@
   {
    "kind": "photograph",
    "title": "St Mary's in Parnell from S.jpg",
-   "author": "Gadfium (assumed by Wikimedia Commons from the uploader's claim)",
+   "author": "Gadfium (assumed: Wikimedia Commons has no machine-readable author, and takes the uploader's release into the public domain as the claim)",
    "licence": "public domain",
    "url": "https://commons.wikimedia.org/wiki/File:St_Mary's_in_Parnell_from_S.jpg",
    "date": "2006-01-17",
@@ -93,7 +93,7 @@
   {
    "kind": "photograph",
    "title": "St Mary's in Parnell from E.jpg",
-   "author": "Gadfium (assumed by Wikimedia Commons from the uploader's claim)",
+   "author": "Gadfium (assumed: Wikimedia Commons has no machine-readable author, and takes the uploader's release into the public domain as the claim)",
    "licence": "public domain",
    "url": "https://commons.wikimedia.org/wiki/File:St_Mary's_in_Parnell_from_E.jpg",
    "date": "2006-01-17",
@@ -103,7 +103,7 @@
   {
    "kind": "photograph",
    "title": "St Mary's in Parnell from N.jpg",
-   "author": "Gadfium (assumed by Wikimedia Commons from the uploader's claim)",
+   "author": "Gadfium (assumed: Wikimedia Commons has no machine-readable author, and takes the uploader's release into the public domain as the claim)",
    "licence": "public domain",
    "url": "https://commons.wikimedia.org/wiki/File:St_Mary's_in_Parnell_from_N.jpg",
    "date": "2006-01-17",
@@ -115,6 +115,7 @@
   "A median of 0.05 m from 6,855 LiDAR points of 2024 higher than 69.2 m (2 m over the paving), measured in any direction, that the survey marks as building or leaves unmarked, over the model or within 0.5 m of the outline. 90% are within 0.13 m, and the RMSE is 0.09 m. The shape that today's code makes from the same points has an RMSE of 0.18 m. The model was shaped from the same points, so this isn't an independent test.",
   "By part, as RMSE: 0.06 m on the nave, 0.07 m on the south-west wing, 0.10 to 0.11 m on the west aisle and the north-west wing, 0.12 to 0.13 m on the porch, the chancel's end and the east aisle.",
   "In the three photographs of the entrance front the known corners fall within about 12 pixels, in pictures 3,840 pixels wide, which is 5 to 10 cm on the wall. In those of the west, south and east sides most fall within 11 pixels, in pictures 1,920 pixels wide, which is up to 0.3 m.",
+  "These parts rest only on Gadfium's photographs of 2006 (besides LiDAR): the windows, bands and doors of the west and east sides, the west gables of both wings, the windows of the chancel, and the pattern of the slates on the nave.",
   "Trees and bushes hide the lower half of both long sides, the foot of the south-west wing and part of the chancel's east side. The windows there follow the ones that can be seen. The double window of the chancel's east side shows only in part, so its size is approximate.",
   "The small door under the hood between the south-west wing and the chancel can't be seen. It is a plain door in the model.",
   "The east slope of the nave has the pattern of slates only over its south part in a photograph of 2006. No later open photograph shows that side.",
@@ -150,9 +151,8 @@
   ],
   "filled_by": "docs agent, 1 January 2027",
   "approved_by": null,
-  "second_check": null,
+  "second_check": "Passed. styles agent, 31 December 2026 (18:00 UTC). Rights and sources checked against the landmark policy (section 6.3); the licence, author and sha1 of its 7 Wikimedia Commons inputs confirmed on Commons the same day (CC BY 4.0, CC0, public domain; none share-alike). Mountfort's design has expired (d. 1898). The 1982 move adds no outside design that the sources show, and what it may have added, such as the brick base, is plain in the model, with the open point kept. Claudia Pond Eyley's Women's Windows are in copyright and rightly shown only as plain dark glass.",
   "open_points": [
-   "Second check: pending (styles agent).",
    "The project's owner has not seen this model yet.",
    "Who designed the move of 1982, and whether it changed the outside, isn't known. The letter asks.",
    "The search of New Zealand's trade mark register, which the project's owner makes (row T36 of issue #361)."
