@@ -34,6 +34,7 @@ from typing import TYPE_CHECKING, Any
 import numpy as np
 import numpy.typing as npt
 
+from three_dgeo_tiles.vegetation import vecmath as vm
 from three_dgeo_tiles.vegetation.desert_models import UP, Builder
 from three_dgeo_tiles.vegetation.fern_models import (
     HALO,
@@ -124,6 +125,10 @@ def snake_plant() -> Model:
         d = UP * math.sin(el) + out * math.cos(el)
         scale = (1.0 - 0.3 * q) * rng.uniform(0.86, 1.0) if k else 0.98
         succulent_leaf(b, "leaves_snake_plant", out * 0.085 * math.sqrt(q), d, SWORD, scale, 0.0)
+    # upright faces get little light: lean their normals towards the sky, like the ferns'
+    leaves = b.parts["leaves_snake_plant"]
+    lean = [np.asarray(n) * 0.5 + UP * 0.5 for n in leaves[1]]
+    leaves[1] = [n / vm.norm(n, axis=1, keepdims=True) for n in lean]
     return b.model("snake_plant", "generated (town_models)")
 
 
@@ -132,7 +137,7 @@ def sago_cycad() -> Model:
     trunk, radius, n, (width, length), seed = CYCAD
     b, rng = Builder(), np.random.default_rng([seed, 31])
     path = np.array([UP * 0.0, UP * trunk * 0.5, UP * trunk, UP * (trunk + 0.08)])
-    b.tube("bark", path, np.array([1.08, 1.0, 0.96, 0.3]) * radius, 8)
+    b.tube("stems_sago_cycad", path, np.array([1.08, 1.0, 0.96, 0.3]) * radius, 8, v_scale=2.0)
     for k in range(n):
         q = (k + 0.5) / n
         out = _horizontal(k * _GOLDEN)
@@ -143,7 +148,8 @@ def sago_cycad() -> Model:
         for i in range(3):
             a = a0 + (a1 - a0) * i / 2
             pts.append(pts[-1] + (UP * math.cos(a) + out * math.sin(a)) * length * size / 3)
-        roll = math.radians(rng.uniform(2, 14)) * (1 if k % 2 else -1)
+        # the outer leaves are tilted most, or they vanish when seen edge-on
+        roll = math.radians(rng.uniform(4, 14) + 20 * q) * (1 if k % 2 else -1)
         side = _horizontal(k * _GOLDEN + math.pi / 2)
         _frond(b, "leaves_sago_cycad", np.array(pts), width * size, side, roll)
     return b.model("sago_cycad", "generated (town_models)")
@@ -170,10 +176,10 @@ def _strap_card() -> bytes:
     img, mm, foot, rng = _canvas(f, 512)
     w = img.shape[1]
     for k, (x0, x1, top) in enumerate(((0.36, 0.15, 0.10), (0.64, 0.86, 0.06), (0.5, 0.52, 0.0))):
-        rgb, g = _pick(rng, ("#4f7d38", "#5b8a40", "#467234"))
+        rgb, g = _pick(rng, ("#43692f", "#4d7637", "#3b5f2b"))
         _leaf(img, (w * x0, foot + 40), (w * x1, foot * top + 3), 34.0 / mm, rgb,
               g * (0.94 + 0.05 * k), blunt=0.8, rib=2.5)  # fmt: skip
-    return _done(img, f, foot, "#5b8a40")
+    return _done(img, f, foot, "#4d7637")
 
 
 @cache
@@ -191,7 +197,7 @@ def _comb_card() -> bytes:
         y = h * (0.90 - 0.875 * s)
         reach = w * 0.485 * min(1.0, 0.35 + 3.0 * s) * min(1.0, 0.22 + 2.6 * (1.0 - s))
         for way in (-1.0, 1.0):
-            rgb, g = _pick(rng, ("#33552c", "#3d6233", "#2b4a26"))
+            rgb, g = _pick(rng, ("#3d6433", "#48723b", "#34572c"))
             tip = (w / 2 + way * reach, y - reach * (0.42 + 0.5 * s))
             _leaf(img, (w / 2, y), tip, 11.0 / mm, rgb, g, blunt=0.7, rib=1.6)
     _leaf(img, (w / 2, h + 60), (w / 2, h * 0.01), 13.0 / mm, _rgb("#7d8a4a"), 1.0, blunt=0.6)
@@ -213,10 +219,28 @@ def _sword_skin() -> bytes:
         at = ((yy + zig + shift) % period) / period
         wave += size * (1.0 - np.abs(2.0 * at - 1.0))
     pale = np.clip((wave - 1.05) * 1.6, 0.0, 1.0)[..., None]
-    rgb = np.array(_rgb("#33502f")) * (1 - pale) + np.array(_rgb("#8aa381")) * pale
+    rgb = np.array(_rgb("#4d7446")) * (1 - pale) + np.array(_rgb("#a9c09c")) * pale
     edge = np.minimum(xx, w - 1 - xx) < 9
-    rgb = np.where(edge[..., None], np.array(_rgb("#d6c465")), rgb)
+    rgb = np.where(edge[..., None], np.array(_rgb("#e6d878")), rgb)
     out = np.dstack([np.clip(rgb, 0, 255).astype(np.uint8), np.full((h, w), 255, np.uint8)])
+    return _png(out)
+
+
+@cache
+def _trunk_skin() -> bytes:
+    """Overlapping old leaf bases in rows, brown with a dark gap below each; opaque and
+    repeating in both directions."""
+    from three_dgeo_tiles.vegetation.instancing import _png
+
+    s = 256
+    yy, xx = np.mgrid[0:s, 0:s].astype(np.float64)
+    row = np.floor(yy / 32.0)
+    x = (xx + 32.0 * (row % 2)) % 64.0 / 64.0 - 0.5
+    y = (yy % 32.0) / 32.0
+    lip = np.clip(1.0 - y - 1.6 * x * x, 0.0, 1.0)
+    shade = 0.55 + 0.6 * lip - 0.25 * (np.abs(x) > 0.44)
+    rgb = np.array(_rgb("#96795a")) * shade[..., None]
+    out = np.dstack([np.clip(rgb, 0, 255).astype(np.uint8), np.full((s, s), 255, np.uint8)])
     return _png(out)
 
 
@@ -273,6 +297,7 @@ TEXTURES: dict[str, Callable[[], bytes]] = {
     "leaf_agapanthus.png": _strap_card,
     "leaf_sago_cycad.png": _comb_card,
     "leaf_snake_plant.png": _sword_skin,
+    "stem_sago_cycad.png": _trunk_skin,
     "flower_bird_of_paradise.png": _crane_card,
     "flower_agapanthus.png": _umbel_card,
 }
@@ -284,6 +309,12 @@ MATERIALS: dict[str, dict[str, Any]] = {
         "double_sided": False,
     }
     for n in HEIGHT_M
+} | {
+    "stems_sago_cycad": {
+        "texture": "stem_sago_cycad.png",
+        "alpha": False,
+        "color": [1, 1, 1, 1],
+    }
 }
 MODELS: dict[str, Callable[[], Model]] = {
     "agapanthus": lambda: clump("agapanthus"),

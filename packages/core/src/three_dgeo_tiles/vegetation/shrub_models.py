@@ -248,16 +248,16 @@ SHRUBS: dict[str, ShrubForm] = {
     # ixora (Ixora coccinea): a dense dome, a ball of scarlet flowers on each shoot
     "ixora": ShrubForm(
         1.2, 1.2, (0.84, 1.0, 1.0, 0.92, 0.72, 0.36), 0.03, 7, 0.011,
-        cards=150, card_m=(0.30, 0.26), card_el=(8.0, 66.0), rough=0.08,
+        cards=165, card_m=(0.32, 0.29), card_el=(8.0, 66.0), rough=0.12,
         flowers=48, flower_m=(0.10, 0.10), flower_from=0.25, head="cap",
-        back_from=0.2, core_rough=0.16, core=0.6, flower_in=0.05,
+        back_from=0.1, core_rough=0.26, core=0.62, flower_in=0.09,
     ),
     # rosemary (Salvia rosmarinus): upright, needle-leaved shoots, small pale blue flowers
     "rosemary": ShrubForm(
         1.0, 1.0, (0.82, 1.0, 1.0, 0.9, 0.7, 0.36), 0.0, 6, 0.012,
         cards=170, card_m=(0.28, 0.19), card_el=(38.0, 84.0), inner=0.25, rough=0.14,
-        flowers=60, flower_m=(0.17, 0.07), flower_from=0.3, head="shoot",
-        back_from=0.2, core_rough=0.18, core=0.58, flower_in=0.05,
+        flowers=80, flower_m=(0.10, 0.055), flower_from=0.25, head="shoot",
+        back_from=0.1, core_rough=0.24, core=0.6, flower_in=0.09,
     ),
     # lantana (Lantana camara): a loose sprawling mound, small flat heads of two colours
     "lantana": ShrubForm(
@@ -270,16 +270,16 @@ SHRUBS: dict[str, ShrubForm] = {
     # hidden by its flowers in spring
     "azalea": ShrubForm(
         1.0, 1.35, (0.86, 1.0, 1.0, 0.9, 0.7, 0.34), 0.03, 8, 0.012,
-        cards=170, card_m=(0.24, 0.22), card_el=(6.0, 66.0), rough=0.08,
+        cards=180, card_m=(0.27, 0.26), card_el=(6.0, 66.0), rough=0.10,
         flowers=120, flower_m=(0.10, 0.10), flower_from=0.12, head="cap",
-        back_from=0.2, core_rough=0.16, core=0.62, flower_in=0.04,
+        back_from=0.1, core_rough=0.26, core=0.64, flower_in=0.04,
     ),
     # camellia (Camellia japonica): an upright, dense, glossy egg, single flowers
     "camellia": ShrubForm(
         2.4, 1.8, (0.7, 0.94, 1.0, 0.94, 0.74, 0.36), 0.06, 4, 0.024,
-        cards=230, card_m=(0.35, 0.29), card_el=(4.0, 62.0), rough=0.08,
+        cards=240, card_m=(0.42, 0.37), card_el=(4.0, 62.0), rough=0.12,
         flowers=34, flower_m=(0.10, 0.10), flower_from=0.15, head="funnel",
-        back_from=0.2, core_rough=0.16, core=0.6, flower_in=0.05,
+        back_from=0.1, core_rough=0.26, core=0.62, flower_in=0.05,
     ),
     # box (Buxus sempervirens), unclipped: broadly rounded, dense, small dark leaves
     "buxus": ShrubForm(
@@ -857,12 +857,12 @@ TWIGS: dict[str, Twig] = {
     ),
     "ixora": Twig(
         (0.22, 0.31), 0.50, 0.48, 2, 7, (64.0, 34.0),
-        (("#3f6430", 4), ("#335427", 2), ("#557d3e", 2), ("#7a5a38", 0.3)),
+        (("#4b7439", 4), ("#3d622f", 2), ("#628c48", 2), ("#8a6a42", 0.3)),
         "#8fa562", "#7b6a4c", sides=4, gloss=0.38,
     ),
     "rosemary": Twig(
         (0.11, 0.16), 0.17, 0.5, 4, 20, (56.0, 26.0),
-        (("#5f7354", 4), ("#50644a", 2.5), ("#7d8e70", 2), ("#a3ae98", 0.8)),
+        (("#71865f", 4), ("#607654", 2.5), ("#8e9f7c", 2), ("#afb9a2", 0.8)),
         "#93a186", "#8a7d66", sides=14, gloss=0.12, open=(8.0, 52.0),
     ),
     "lantana": Twig(
@@ -872,12 +872,12 @@ TWIGS: dict[str, Twig] = {
     ),
     "azalea": Twig(
         (0.12, 0.19), 0.36, 0.56, 4, 6, (72.0, 34.0),
-        (("#45652f", 4), ("#385527", 2), ("#5b7d3d", 2), ("#7a5b34", 0.3)),
+        (("#517539", 4), ("#43632f", 2), ("#688c47", 2), ("#8a6a3c", 0.3)),
         "#86a05c", "#6f5a46", sides=7, gloss=0.16, open=(16.0, 52.0),
     ),
     "camellia": Twig(
         (0.20, 0.29), 0.50, 0.50, 1, 10, (66.0, 34.0),
-        (("#2f5026", 4), ("#26431f", 3), ("#416632", 2), ("#6f8f45", 0.3)),
+        (("#40663a", 4), ("#345630", 3), ("#527d45", 2), ("#7f9f55", 0.3)),
         "#6d8a4a", "#7d715c", sides=4, gloss=0.45,
     ),
     "sagebrush": Twig(

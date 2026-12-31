@@ -64,9 +64,9 @@ def test_flowers_are_a_seasonal_part_with_a_window(name: str) -> None:
 
 
 @pytest.mark.parametrize("texture", sorted(tm.TEXTURES))
-def test_cards_are_cut_out_and_the_sword_is_solid(texture: str) -> None:
+def test_cards_are_cut_out_and_solid_parts_are_opaque(texture: str) -> None:
     a = np.asarray(Image.open(io.BytesIO(tm.TEXTURES[texture]())).convert("RGBA"))[..., 3]
-    if texture == "leaf_snake_plant.png":
+    if texture in ("leaf_snake_plant.png", "stem_sago_cycad.png"):
         assert (a == 255).all()
         return
     assert 0.2 < (a == 255).mean() < 0.85

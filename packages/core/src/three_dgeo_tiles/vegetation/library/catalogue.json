@@ -24140,8 +24140,8 @@
    "licence_url": "https://creativecommons.org/licenses/by/4.0/",
    "credit": "3DGeo-Flora contributors",
    "textures": [
-    "bark.png",
-    "leaf_sago_cycad.png"
+    "leaf_sago_cycad.png",
+    "stem_sago_cycad.png"
    ],
    "references": [
     "docs/decisions/0132-grass-tufts.md",
