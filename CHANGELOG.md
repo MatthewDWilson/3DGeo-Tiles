@@ -2,6 +2,11 @@
 
 All notable changes to 3DGeo-Tiles are recorded here. The format loosely follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions follow [Semantic Versioning](https://semver.org); see `VERSIONING.md` for the project's policy and why it starts at 0.1.0.
 
+## [0.298.0] — 2026-12-31
+
+### Added
+- **Churches by the year they were built** (issues register row 47; building-styles library 0.47.0). The generic `church` look now covers churches built up to 1945, and a new `church-modern` look ("Post-war church or parish hall": smooth light render, standing-seam or concrete-tile roofs, plain portrait windows) covers those built from 1946, using the landmark `built_years` match (#417). A church with no known year keeps the `church` look. In Zurich central, 4 of 24 churches and chapels take the new look. Opt-in, as all styles (`--style`).
+
 ## [0.297.4] — 2026-12-31
 
 ### Added
