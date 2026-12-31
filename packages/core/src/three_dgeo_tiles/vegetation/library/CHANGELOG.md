@@ -9,11 +9,11 @@ The `trees` library's own versions (see `README.md`). Package versions are in th
 | Model | Plant | Height | Triangles | Low version |
 |---|---|---:|---:|---:|
 | croton | *Codiaeum variegatum* | 1.4 m | 482 | 188 |
-| ixora | *Ixora coccinea* | 1.2 m | 706 | 272 |
-| rosemary | *Salvia rosmarinus* | 1.0 m | 816 | 288 |
+| ixora | *Ixora coccinea* | 1.2 m | 772 | 284 |
+| rosemary | *Salvia rosmarinus* | 1.0 m | 882 | 288 |
 | lantana | *Lantana camara* | 1.0 m | 842 | 272 |
-| azalea | *Rhododendron indicum* | 1.0 m | 926 | 288 |
-| camellia | *Camellia japonica* | 2.4 m | 1008 | 298 |
+| azalea | *Rhododendron indicum* | 1.0 m | 978 | 298 |
+| camellia | *Camellia japonica* | 2.4 m | 1066 | 298 |
 | bird_of_paradise | *Strelitzia reginae* | 1.11 m | 210 | - |
 | sago_cycad | *Cycas revoluta* | 1.19 m | 456 | - |
 | snake_plant | *Dracaena trifasciata* | 0.8 m | 220 | - |
