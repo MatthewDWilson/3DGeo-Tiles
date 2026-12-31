@@ -26,6 +26,7 @@ Models of well-known buildings that the project has made itself. [ADR 0156](../d
 | Clock tower building, University of Otago | Dunedin | 0.14 m; 0.10 m on the tower | 0.28 m; 2.58 m on the tower, which it loses | 14,976 | Out of copyright; opt-in and removed on request |
 | Knox Church | Dunedin | 0.14 m; 0.07 m on the spire | 0.92 m; the tower is missing | 14,020 | Out of copyright; opt-in and removed on request |
 | Victoria Clock Tower | Christchurch | 0.05 m; 0.15 m on a survey not used for the shape | 1.59 m; 1.36 m on the same second survey | 14,904 | Out of copyright; opt-in and removed on request |
+| Dunedin Law Courts | Dunedin | 0.21 m; 0.06 m on the tower | 0.22 m; 1.47 m on the tower, which becomes a wedge | 14,996 | Out of copyright; opt-in and removed on request |
 | ChristChurch Cathedral, before the 2011 earthquakes (the default) | Christchurch | 0.18 m on the roofs that still stand | 0.21 m on the same roofs; no tower or west front, which are gone | 14,698 | Out of copyright; opt-in and removed on request |
 | ChristChurch Cathedral, as surveyed in December 2024 | Christchurch | 0.15 m (median, not RMSE) from a 1 m grid | 0.31 m (median) | 7,954 | As above |
 
@@ -508,3 +509,27 @@ Distance from the LiDAR points, in metres:
 - **Not seen:** no open photograph that we found shows the south side. It is a copy of the north side.
 - **Left out:** the words on the plaques, the carving, and most of the iron leaves. The clocks show an arbitrary time.
 - **Rights:** the designers of the tower and the base died in 1898, 1919 and 1936, so the design is out of copyright. The base was built again in 1930 to a very similar design, and we found no other designer named for it.
+
+## Dunedin Law Courts
+
+![Left, a plain grey block with jagged roofs and a huge slanting wedge where the tower should be. Right, the model: dark stone with pale bands, pointed windows, gables with crosses, slate roofs with green copper edges and a square tower with a railing on top. A plain grey block stands behind](../evidence/building-models/dunedin-law-courts-current-code.jpg)
+
+*From the north-east, across the corner of Stuart Street and Anzac Avenue. Left: what today's code makes from the map outline and LiDAR. Right: the model. Drawn with a simple script, not in the viewer. Contains data sourced from Otago Regional Council and Toitū Te Whenua Land Information New Zealand, CC BY 4.0.*
+
+John Campbell, the government's architect, designed these courts, which opened in 1902. They stand across the road from the railway station. The walls are dark Port Chalmers stone with pale Oamaru stone. The courts closed in 2011 as an earthquake risk, and reopened in 2018 after strengthening. The tower's roof ends 26.5 m above the pavement.
+
+Distance from the LiDAR points of 2021, in metres:
+
+| Part | Points | Model: median | 90% within | RMSE | Today: median | 90% within | RMSE |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Everything but the tower (a random sample) | 6,000 | 0.07 | 0.23 | **0.21** | 0.02 | 0.23 | **0.22** |
+| The courts of 1902, from that sample | 4,165 | 0.08 | 0.24 | **0.22** | 0.02 | 0.24 | **0.24** |
+| The later block, from that sample | 1,835 | 0.05 | 0.19 | **0.15** | 0.02 | 0.19 | **0.16** |
+| Tower, above the main parapet | 223 | 0.04 | 0.09 | **0.06** | 0.66 | 2.51 | **1.47** |
+
+- **What it adds:** the tower, the gables and the fronts. On the roofs, today's code is as close to the points as the model is, and its median is better. But it turns the tower into a wedge that rises 10 m above the real roof.
+- **Measured in photographs:** three, of 2016, 2019 and 2023. We worked out where their cameras stood from points that LiDAR shows, then read off the windows, bands, turrets and porches.
+- **Not seen:** no open photograph that we found shows the south end or the yard side. They have no windows here.
+- **The block at the back is later.** We didn't find who designed it, so it is a plain box with heights from LiDAR.
+- **Left out:** the carving, the coats of arms, the drain pipes and the fire escape. The figure of Justice on the tower is a plain upright shape.
+- **Rights:** Campbell died in 1942, so the design is out of copyright.

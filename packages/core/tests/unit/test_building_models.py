@@ -18,6 +18,7 @@ DIGESTS = {
     "beehive": "d1600c600a60801e",
     "christchurch_cathedral_2024": "9c01a4d69b2e90fe",
     "christchurch_cathedral_before_2011": "781f161de755ad12",
+    "dunedin_law_courts": "9a5e806bcd14e2a2",
     "dunedin_station": "807a1ef02f83cd0c",
     "ferry_building_auckland": "4c0eee1c9b58366c",
     "first_church_otago": "3eab375a58bb2599",
@@ -392,6 +393,24 @@ def test_victoria_clock_tower_matches_its_measurements() -> None:
     low = np.concatenate([s.vertices for s in m.solids if s.vertices[:, 2].max() < 2.0])
     across = np.abs(low[:, 0] * np.cos(turn) + low[:, 1] * np.sin(turn))
     assert across.min() > 0.9
+
+
+def test_dunedin_law_courts_matches_its_measurements() -> None:
+    """The tower's roof and pole, the crosses on the five gables and the ridges, at the heights
+    that LiDAR gives, and the tower's middle where LiDAR has it."""
+    m = models.build("dunedin_law_courts")
+    pole = np.concatenate([s.vertices for s in m.solids if s.material == "white"])
+    assert pole[:, 2].max() == pytest.approx(34.85 - 2.8, abs=0.001)
+    turn = np.radians(160.76)
+    middle = pole[:, :2].mean(axis=0)
+    along = middle[0] * np.cos(turn) + middle[1] * np.sin(turn)
+    back = -middle[0] * np.sin(turn) + middle[1] * np.cos(turn)
+    assert (along, back) == pytest.approx((-1.54, -12.57), abs=0.02)
+    slate = [s.vertices[:, 2].max() for s in m.solids if s.material == "slate"]
+    assert max(slate) == pytest.approx(29.15 - 2.8, abs=0.001)
+    assert sum(z == pytest.approx(17.8 - 2.8, abs=0.001) for z in slate) == 3
+    stone = [s.vertices[:, 2].max() for s in m.solids if s.material == "stone"]
+    assert sum(z == pytest.approx(19.05 - 2.8, abs=0.001) for z in stone) == 5
 
 
 def _groups() -> dict[str, list[models.Record]]:

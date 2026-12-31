@@ -1,0 +1,129 @@
+{
+ "name": "dunedin_law_courts",
+ "title": "Dunedin Law Courts",
+ "city": "Dunedin",
+ "country": "NZL",
+ "completed": 1902,
+ "ids": {
+  "osm": [
+   "w158695340"
+  ],
+  "wikidata": "Q18164698",
+  "overture": [
+   "9181f019-15bf-455c-961e-ba6108672a3f"
+  ]
+ },
+ "anchor": {
+  "lon": 170.5073191,
+  "lat": -45.8754156,
+  "region": "nz",
+  "horizontal_crs": "EPSG:2193",
+  "easting": 1406555.0,
+  "northing": 4916773.0,
+  "vertical_crs": "EPSG:7839",
+  "height_m": 2.8,
+  "height_reference": "NZVD2016; the pavement at the door on Stuart Street. The ground falls from about 3.2 m at the west end to about 2.4 m on Anzac Avenue",
+  "method": "A round number near the middle of the building. The lines of the walls and roofs in LiDAR give the direction"
+ },
+ "height_m": 32.05,
+ "model_licence": "CC-BY-4.0",
+ "model_credit": "3DGeo-Tiles building models",
+ "capture_method": "Measured from LiDAR and modelled in code.",
+ "made_by": "Written as code by the project's docs agent (Claude Opus 5.6) from the inputs listed here, 31 December 2026. No other 3D model was used or opened.",
+ "inputs": [
+  {
+   "kind": "lidar",
+   "title": "Dunedin and Mosgiel, Otago, New Zealand 2021 LiDAR (NZ21_Dunedin), tiles CL2_CE17_2021_1000_3022 and CL2_CE17_2021_1000_3023",
+   "author": "Otago Regional Council, Toitū Te Whenua Land Information New Zealand (2022); collected by AAM, distributed by OpenTopography and LINZ",
+   "licence": "CC-BY-4.0",
+   "url": "https://doi.org/10.5069/G91J97ZM",
+   "date": "2021-06-24",
+   "used_for": "position, direction and outline; every roof; the parapets; the tips of the gables; the tower; the plain block at the back; the cameras of four photographs"
+  },
+  {
+   "kind": "photograph",
+   "title": "Dunedin NZ7 3262 (46108489895).jpg",
+   "author": "Bengt Nyman",
+   "licence": "CC-BY-2.0",
+   "url": "https://commons.wikimedia.org/wiki/File:Dunedin_NZ7_3262_(46108489895).jpg",
+   "date": "2019-02-06",
+   "used_for": "measured, with its camera worked out from LiDAR: the front on Anzac Avenue, its porch and bay; the crosses and the railing on the tower as they are since 2018; colours",
+   "sha1": "0fe821945adfe6385a3f288a41700ee375973402"
+  },
+  {
+   "kind": "photograph",
+   "title": "Dunedin Law Courts building.jpg",
+   "author": "Pseudopanax",
+   "licence": "public domain",
+   "url": "https://commons.wikimedia.org/wiki/File:Dunedin_Law_Courts_building.jpg",
+   "date": "2023-02-12",
+   "used_for": "measured, with its camera worked out from LiDAR: the windows of the front on Stuart Street",
+   "sha1": "49900d6004a6db17775b8662063d992f8573488e"
+  },
+  {
+   "kind": "photograph",
+   "title": "Dunedin 9 (31491606545).jpg",
+   "author": "Tony Hisgett",
+   "licence": "CC-BY-2.0",
+   "url": "https://commons.wikimedia.org/wiki/File:Dunedin_9_(31491606545).jpg",
+   "date": "2016-11-19",
+   "used_for": "measured, with its camera worked out from LiDAR: the tower, the door on Stuart Street, and the windows beside them",
+   "sha1": "0a7f273ae82a203932f62f65f42b024e96f9d5cd"
+  },
+  {
+   "kind": "photograph",
+   "title": "Dunedin Railway Station and Dunedin Law Courts.jpg",
+   "author": "Pseudopanax",
+   "licence": "public domain",
+   "url": "https://commons.wikimedia.org/wiki/File:Dunedin_Railway_Station_and_Dunedin_Law_Courts.jpg",
+   "date": "2013-10-07",
+   "used_for": "the west end: its stone front, dormer and brick side wall (read by eye)",
+   "sha1": "f863a799b4e59b70c97ebd00a576478020c5f5c1"
+  }
+ ],
+ "accuracy": [
+  "Measured parts: a median of 0.07 m from 6,000 LiDAR points of 2021, picked at random from the points that the survey marks as building or leaves unmarked, within 0.6 m of the building's outline and away from the tower; 90% within 0.23 m, and an RMSE of 0.21 m. The model was shaped from the same points, so this isn't an independent test.",
+  "On all 223 points of the tower above the main parapet the RMSE is 0.06 m.",
+  "The largest misfits, of 1 to 1.6 m, are at two skylights in the hall's roof, which the laser saw through.",
+  "Windows, bands, turrets and porches of the two street fronts: measured in photographs of 2016, 2019 and 2023, whose cameras were worked out from points that LiDAR also measured. Heights read separately in the photographs of 2016 and 2019 agree within about 0.1 m.",
+  "The height counts the flagpole, whose top comes from the photograph of 2016. The tower's roof ends 26.5 m above the pavement.",
+  "The windows of the west end were placed by eye. The windows of the south end and the yard side aren't in any open photograph that we found, and are left out.",
+  "Colours: judged from photographs."
+ ],
+ "rights": {
+  "architects": [
+   {
+    "name": "John Campbell",
+    "died": 1942,
+    "note": "Architect of the courts (Heritage New Zealand, List No. 4374, which gives his years as 1857 to 1942)."
+   }
+  ],
+  "design_copyright": "Expired by New Zealand's term (life plus 50 years) and by the policy's test, life plus 70, which ended with 2012. The courts were strengthened and restored before they reopened in 2018 (Stephenson and Turner, architects). The builder's page says that wrought-iron decoration and the crosses on the gables were put back, so we take these as Campbell's design. The large flat-roofed block at the back is later, and we didn't find its designer or date. It is a plain box with heights from LiDAR, and shows nothing else of its design.",
+  "panorama_table": "Wikimedia Commons, Freedom of panorama table, New Zealand, Buildings: yes (read 31 December 2026). Not needed, because the design is out of copyright.",
+  "heritage_law": "On the New Zealand Heritage List as No. 4374, Category 1. A listing covers work on the building, not models of it.",
+  "trademarks": "Not searched yet. The New Zealand register asks for a captcha, and we don't get round those. The project's owner makes the search by hand (row T21 of issue #361).",
+  "other": "A court in use. The model shows only what can be seen from the street, and the shapes of the roofs. The marble figure of Justice on the tower is a plain upright shape: we didn't find who carved it. The coats of arms are left out.",
+  "owner_terms": "We didn't find who owns the building. The Ministry of Justice was the client for the restoration. We found no terms about pictures or models of the outside.",
+  "archived": "Copies of the photographs' licence details, read on 31 December 2026, are kept by the docs agent outside the repository."
+ },
+ "decision": {
+  "outcome": "use with conditions",
+  "design": "expired",
+  "opt_in": true,
+  "remove_on_request": true,
+  "release_alone": "after letters",
+  "conditions": [
+   "A letter goes to the building's owner before the model is released on its own, for example on Zenodo.",
+   "The building's name and shape are not used in the project's branding, product names, logos or thumbnails, and nothing suggests that its owner endorses the project."
+  ],
+  "filled_by": "docs agent, 31 December 2026",
+  "approved_by": null,
+  "second_check": null,
+  "open_points": [
+   "Second check: pending (styles agent).",
+   "The project's owner has not seen this model yet.",
+   "The search of New Zealand's trade mark register, which the project's owner makes (row T21 of issue #361)."
+  ]
+ },
+ "checked": "2026-12-31"
+}
