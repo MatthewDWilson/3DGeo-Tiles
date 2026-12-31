@@ -27,8 +27,10 @@ AOI = shapely.box(0, 0, 1000, 1000)
 
 
 def _drawn(xy: Any, height: Any = 10.0, radius: Any = 2.0) -> gpd.GeoDataFrame:
+    n = len(xy)
     return gpd.GeoDataFrame(
-        {"height_m": height, "crown_radius_m": radius}, geometry=shapely.points(xy)
+        {"height_m": np.broadcast_to(height, n), "crown_radius_m": np.broadcast_to(radius, n)},
+        geometry=shapely.points(xy),
     )
 
 
@@ -79,8 +81,9 @@ def test_a_dense_wood_matches_by_chance() -> None:
     rng = np.random.default_rng(3)
     reg = rng.uniform(100, 900, (200, 2))
     wood = np.stack(np.meshgrid(np.arange(0, 1000, 4.0), np.arange(0, 1000, 4.0)), -1)
-    assert st.by_chance(reg, wood.reshape(-1, 2), 3.0) > 0.95
-    assert st.by_chance(reg, reg, 3.0) < 0.05
+    wood = wood.reshape(-1, 2)
+    assert st.by_chance(reg, lambda xy: st.share_found(xy, wood, 3.0)) > 0.95
+    assert st.by_chance(reg, lambda xy: st.share_found(xy, reg, 3.0)) < 0.05
 
 
 def test_the_report() -> None:
@@ -101,6 +104,23 @@ def test_the_report() -> None:
     assert r["by_height"]["20 m and over"]["found_share"] == 0.0
     assert r["by_height"]["5 to 10 m"]["registered"] == 1
     assert table["distance_m"].notna().tolist() == [True, True, False, False]
+
+
+def test_what_became_of_the_trees_that_were_not_found() -> None:
+    reg = _register([(200, 200), (203.5, 200), (300, 300), (400, 400), (500, 500)])
+    own = _drawn([(200, 200), (304, 300)], radius=[5.0, 6.0])
+    r, table = st.score(reg, own, [shapely.box(390, 390, 410, 410)], AOI, 3.0)
+    assert table["outcome"].tolist() == [
+        "found", "in_another_trees_crown", "crown_off_centre", "in_a_canopy_patch", "not_drawn"
+    ]  # fmt: skip
+    assert set(r["outcome"].values()) == {0.2}
+    assert r["under_crown_share"] == 0.8
+    assert r["under_crown_by_chance"] == 0.0
+
+
+def test_a_register_from_elsewhere_stops() -> None:
+    with pytest.raises(SystemExit, match="no registered tree"):
+        st.score(_register([(5000, 5000)]), _drawn([(1, 1)]), [], AOI, 3.0)
 
 
 def test_a_filter_on_a_missing_column_stops() -> None:

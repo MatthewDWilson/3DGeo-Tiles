@@ -16,7 +16,11 @@ not an error, and this script counts none. What it measures:
   the most matches, then the least total distance.
 - **By chance:** the same share after moving the whole register 15 to 40 m in eight
   directions (the mean). Dense trees match anything, so read "found" against this.
-- **Under a crown:** registered trees that stand under a drawn crown or canopy.
+- **Under a crown:** registered trees that stand under a drawn crown or canopy, and the
+  same by chance.
+- **What became of the others:** the drawn crown over it belongs to no registered tree (the
+  crown's middle is off by more than the reach), or to another one (two trees drawn as
+  one), or only a canopy patch covers it, or nothing does.
 - **Distance, height and crown errors** of the matched pairs, drawn minus registered.
 
 Registered trees nearer to the site's edge than the largest shift are left out, so that every
@@ -28,7 +32,7 @@ from __future__ import annotations
 import argparse
 import json
 import sys
-from collections.abc import Mapping, Sequence
+from collections.abc import Callable, Mapping, Sequence
 from pathlib import Path
 from typing import TYPE_CHECKING, Any
 
@@ -36,9 +40,13 @@ import numpy as np
 
 if TYPE_CHECKING:
     import geopandas as gpd
+    import shapely
 
 Array = np.ndarray[Any, Any]
 SHIFTS_M = (15.0, 40.0)
+OUTCOMES = (
+    "found", "crown_off_centre", "in_another_trees_crown", "in_a_canopy_patch", "not_drawn",
+)  # fmt: skip
 BANDS_M = ((0.0, 5.0), (5.0, 10.0), (10.0, 20.0), (20.0, float("inf")))
 
 
@@ -79,16 +87,27 @@ def match(register: Array, drawn: Array, reach: float) -> tuple[Array, Array]:
     return np.asarray(left, dtype=int)[s], np.asarray(right, dtype=int)[s]
 
 
-def by_chance(register: Array, drawn: Array, reach: float) -> float:
-    """The mean share found when the register is moved 15 to 40 m, eight ways."""
-    if not len(register):
-        return float("nan")
+def by_chance(register: Array, share: Callable[[Array], float]) -> float:
+    """The mean of ``share`` when the register is moved 15 to 40 m, eight ways."""
     out = []
     for k, r in enumerate(np.linspace(*SHIFTS_M, 8)):
         t = k * 3 * np.pi / 4  # neighbours in distance point different ways
-        moved = register + r * np.array([np.cos(t), np.sin(t)])
-        out.append(len(match(moved, drawn, reach)[0]) / len(register))
-    return float(np.mean(out))
+        out.append(share(register + r * np.array([np.cos(t), np.sin(t)])))
+    return round(float(np.mean(out)), 4)
+
+
+def share_found(register: Array, drawn: Array, reach: float) -> float:
+    return len(match(register, drawn, reach)[0]) / len(register)
+
+
+def covered(xy: Array, crowns: shapely.STRtree, canopy: shapely.STRtree) -> Array:
+    """Which points stand under a crown or a canopy patch."""
+    import shapely
+
+    out = np.zeros(len(xy), dtype=bool)
+    for shapes in (crowns, canopy):
+        out[shapes.query(shapely.points(xy), predicate="intersects")[0]] = True
+    return out
 
 
 def errors(e: Array) -> dict[str, float | int]:
@@ -118,6 +137,8 @@ def score(
 
     inner = shapely.buffer(aoi, -SHIFTS_M[1])
     reg = register[shapely.within(register.geometry.to_numpy(), inner)].reset_index(drop=True)
+    if not len(reg):
+        raise SystemExit("no registered tree stands inside the site")
     a = shapely.get_coordinates(reg.geometry.to_numpy())
     b = shapely.get_coordinates(shapely.centroid(trees.geometry.to_numpy()))
     i, j = match(a, b, reach)
@@ -128,13 +149,22 @@ def score(
     reg.loc[i, "distance_m"] = np.hypot(*(a[i] - b[j]).T)
     reg.loc[i, "drawn_height_m"] = height[j]
     reg.loc[i, "drawn_crown_m"] = crown[j]
-    shapes = np.array([*shapely.buffer(shapely.points(b), crown / 2.0), *canopy], dtype=object)
-    under = np.zeros(len(reg), dtype=bool)
-    if len(shapes) and len(reg):
-        hit = shapely.STRtree(shapes).query(reg.geometry.to_numpy(), predicate="intersects")[0]
-        under[np.unique(hit)] = True
-    reg["under_crown"] = under
+    crowns = shapely.buffer(shapely.points(b), crown / 2.0)
+    tree, patch = shapely.STRtree(crowns), shapely.STRtree(np.asarray(canopy, dtype=object))
+    of, by = tree.query(shapely.points(a), predicate="intersects")
+    reg["under_crown"] = under = covered(a, tree, patch)
     found = reg["distance_m"].notna().to_numpy()
+    taken = np.zeros(len(b), dtype=bool)
+    taken[j] = True
+    free = np.zeros(len(reg), dtype=bool)
+    free[of[~taken[by]]] = True
+    shared = np.zeros(len(reg), dtype=bool)
+    shared[of[taken[by]]] = True
+    reg["outcome"] = np.select(
+        [found, free, shared, under],
+        ["found", "crown_off_centre", "in_another_trees_crown", "in_a_canopy_patch"],
+        "not_drawn",
+    )
     h = reg["height"].to_numpy(float)
 
     def share(x: Array) -> float | None:
@@ -148,7 +178,7 @@ def score(
             bands[name] = {
                 "registered": int(k.sum()),
                 "found_share": share(found[k]),
-                "by_chance": round(by_chance(a[k], b, reach), 4),
+                "found_by_chance": by_chance(a[k], lambda xy: share_found(xy, b, reach)),
                 "under_crown_share": share(under[k]),
             }
     return {
@@ -157,8 +187,10 @@ def score(
         "reach_m": reach,
         "found": int(found.sum()),
         "found_share": share(found),
-        "by_chance": round(by_chance(a, b, reach), 4) if len(reg) else None,
+        "found_by_chance": by_chance(a, lambda xy: share_found(xy, b, reach)),
         "under_crown_share": share(under),
+        "under_crown_by_chance": by_chance(a, lambda xy: float(covered(xy, tree, patch).mean())),
+        "outcome": {k: share((reg["outcome"] == k).to_numpy()) for k in OUTCOMES},
         "distance_m": errors(reg["distance_m"].to_numpy(float)),
         "height_m": errors(reg["drawn_height_m"].to_numpy(float) - h),
         "crown_diameter_m": errors(
@@ -181,6 +213,7 @@ def main() -> int:
     import shapely
 
     from three_dgeo_tiles import crs
+    from three_dgeo_tiles.sources.lock import SourceLock
 
     ap = argparse.ArgumentParser(description=__doc__.split("\n", 1)[0])
     ap.add_argument("product", type=Path)
@@ -194,7 +227,8 @@ def main() -> int:
     ap.add_argument("--per-tree", type=Path)
     args = ap.parse_args()
 
-    crs.set_region(json.loads((args.product / "source_lock.json").read_text())["region"])
+    lock = SourceLock.model_validate_json((args.product / "source_lock.json").read_text())
+    crs.set_region(lock.region or "nz")  # locks from before regions are New Zealand
     to = crs.horizontal_crs()
     reg = gpd.read_file(args.register)
     if reg.crs is None:

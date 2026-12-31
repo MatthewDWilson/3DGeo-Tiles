@@ -2999,6 +2999,40 @@ Results from version 0.260.2, both sites built without their official buildings 
   - Blocks more than 3 m too low stay at 6 and 2.
 - **Code:** `scripts/evaluate/score_buildings.py`; tests in `packages/core/tests/unit/test_score_buildings.py`.
 
+#### Trees against a city's tree register (V5d of the v1.0 plan)
+
+`scripts/evaluate/score_trees.py <product> --register <points> --aoi <outline> [--height COL] [--crown COL] [--reach 3]` compares the drawn trees with a tree register that the build did not use.
+
+- **Found:** the registered tree has a drawn tree of its own within 3 m. One drawn tree answers for one registered tree at most.
+- **By chance:** the same share after moving the register 15 to 40 m in eight directions. Dense trees match anything, so read each share against this.
+- **No false trees counted:** a register lists a city's own trees, not private ones, so a drawn tree missing from it is not an error.
+
+Christchurch central, against the City Council's Tree (OpenData) layer (CC BY 4.0, downloaded 31 December 2026). The trees are from the vegetation stage of version 0.289.4, run on the site's cached inputs (LiDAR of 2020–2021). Counted: standing trees with no planting date from June 2020 on.
+
+| | All standing trees | Last inspected 2018 to 2023 |
+|---|---|---|
+| Registered trees | 17,750 | 4,666 |
+| Under a drawn crown or canopy patch (by chance) | 85.8% (45%) | 79.7% (32%) |
+| Found within 3 m (by chance) | 50.7% (12%) | 56.7% (11%) |
+| Height, drawn minus registered: median / RMSE | +0.65 / 3.86 m | +0.58 / 2.49 m |
+| Crown diameter, drawn minus registered: median / RMSE | +1.5 / 4.3 m | +1.5 / 3.5 m |
+
+What became of all 17,750 registered trees, by their registered height:
+
+| Height | Found | Drawn, but its middle is over 3 m away | In the crown of another registered tree | In a canopy patch only | Not drawn |
+|---|---|---|---|---|---|
+| All | 51% | 15% | 11% | 10% | 13% |
+| Up to 5 m | 36% | 7% | 11% | 13% | 32% |
+| 5 to 10 m | 58% | 10% | 14% | 12% | 6% |
+| 10 to 20 m | 61% | 21% | 9% | 7% | 2% |
+| Over 20 m | 47% | 41% | 6% | 5% | 1% |
+
+- **Trees over 5 m are nearly all there.** Of the trees that are not drawn, 81% are up to 5 m tall: we draw no tree under 3 m, and a young street tree gives few LiDAR points.
+- **Tall trees stand in the wrong place by a few metres.** A tree is put under the highest point of its crown, which is often not above the trunk.
+- **Neighbours merge.** Where crowns touch, two trees are often drawn as one, which also makes the drawn crowns wider.
+- **Limits of the register:** 97% of its positions are marked approximate, so part of every distance is its own. 16% of the trees were last inspected before 2010, and heights agree better for the recently inspected ones.
+- **Code:** `scripts/evaluate/score_trees.py`; tests in `packages/core/tests/unit/test_score_trees.py`.
+
 #### Terrain scored against LiDAR ground
 
 `scripts/evaluate/score_terrain.py` scores any terrain raster at any site ([ADR 0097](decisions/0097-br-region-and-no-lidar-sites.md), last amendment). Every candidate is warped to the reference's 1 m grid, and EGM2008 heights are converted to the region's height system through both geoid grids. A missing grid stops the run. The error is candidate minus LiDAR ground, on the cells that every candidate and the reference share, as 1 m cells and as means over 30 m blocks.
