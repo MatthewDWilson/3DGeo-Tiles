@@ -1701,11 +1701,15 @@ sources:
     params:
       url: https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/32/U/MU/2025/8/S2B_32UMU_20250811_0_L2A/TCI.tif
 
+  # ---- V5e experiment only: Zurich's global stand-ins (these four) ----
+  # For the input-removal experiment (scripts/evaluate/input_removal.py, METHODS section
+  # 12). Only the profile ch-zurich-global names them; no shipped site may (tested in
+  # test_input_removal.py).
   - id: model.zurich_g30_dtm
     adapter: modelled_terrain
     role: dem
     native_res_m: 30.0   # modelled from the 30 m Copernicus DEM (ADR 0097)
-    title: "Modelled terrain (no LiDAR; ADR 0097, 0153): GEDTM30 ground, GLO-30 water and Meta/WRI canopy height, Zurich"
+    title: "Modelled terrain (no LiDAR; ADR 0097, 0153): GEDTM30 ground, GLO-30 water and Meta/WRI canopy height, Zurich (V5e experiment)"
     crs: EPSG:2056
     vertical_crs: EPSG:3855
     licence: "Copernicus WorldDEM-30 licence (free; distribution and modification allowed, Art. 4) and CC-BY-4.0"
@@ -1730,7 +1734,7 @@ sources:
   - id: model.zurich_g30_dsm
     adapter: modelled_terrain
     role: dsm
-    title: "Modelled surface (no LiDAR; ADR 0097, 0153): GEDTM30 ground, GLO-30 water and Meta/WRI canopy height, Zurich"
+    title: "Modelled surface (no LiDAR; ADR 0097, 0153): GEDTM30 ground, GLO-30 water and Meta/WRI canopy height, Zurich (V5e experiment)"
     crs: EPSG:2056
     vertical_crs: EPSG:3855
     licence: "Copernicus WorldDEM-30 licence (free; distribution and modification allowed, Art. 4) and CC-BY-4.0"
@@ -1755,7 +1759,7 @@ sources:
   - id: model.zurich_g30_points
     adapter: modelled_terrain
     role: lidar
-    title: "Modelled classified point cloud (no LiDAR; ADR 0097, 0153): GEDTM30 ground, GLO-30 water and Meta/WRI canopy height, Zurich"
+    title: "Modelled classified point cloud (no LiDAR; ADR 0097, 0153): GEDTM30 ground, GLO-30 water and Meta/WRI canopy height, Zurich (V5e experiment)"
     crs: EPSG:2056
     vertical_crs: EPSG:3855
     licence: "Copernicus WorldDEM-30 licence (free; distribution and modification allowed, Art. 4) and CC-BY-4.0"
@@ -1780,7 +1784,7 @@ sources:
   - id: copernicus.sentinel2_tci_32tmt_20250808
     adapter: url_cog
     role: imagery
-    title: "Copernicus Sentinel-2 L2A true colour (10 m), S2A 32TMT 2025-08-08 (0.002% cloud)"
+    title: "Copernicus Sentinel-2 L2A true colour (10 m), S2A 32TMT 2025-08-08 (0.002% cloud) (V5e experiment)"
     crs: EPSG:32632
     licence: "Copernicus Sentinel data legal notice (free, full and open; attribution required)"
     attribution: "Contains modified Copernicus Sentinel data (2025); via Earth Search (Element 84) and the AWS Registry of Open Data"

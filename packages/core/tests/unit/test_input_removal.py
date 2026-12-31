@@ -63,6 +63,18 @@ def test_the_global_variant_is_the_global_profile() -> None:
                 assert got[stage][block][key] == value
 
 
+def test_no_shipped_profile_names_the_experiments_sources() -> None:
+    """They are in the one registry so anyone can re-run the experiment, and nowhere else."""
+    marked = {i for i, d in load_descriptors().items() if "(V5e experiment)" in d["title"]}
+    assert marked == set(ir.STAND_INS) - {"proj.egm2008"}
+    using = {
+        path.stem
+        for path in (ROOT / "config/sources/profiles").glob("*.yml")
+        if marked & {d.id for d in resolve_profile(path)[1]}
+    }
+    assert using == {"ch-zurich-global"}
+
+
 def test_other_variants_keep_the_default_settings() -> None:
     config = yaml.safe_load((ROOT / "config" / "pipeline.yml").read_text(encoding="utf-8"))
     for name in ("full", "no-terrain", "no-imagery", "no-register", "no-style"):
