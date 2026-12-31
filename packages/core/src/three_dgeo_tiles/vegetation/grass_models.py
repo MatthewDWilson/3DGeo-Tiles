@@ -197,12 +197,12 @@ FORMS: dict[str, TuftForm] = {
     # of thread-thin blades, half of them dry, under a haze of feathery awns
     "desert_bunchgrass": TuftForm(
         "crossed",
-        0.35,
-        0.45,
+        0.30,
+        0.42,
         3,
         lean_deg=16.0,
         heads=6,
-        head_height_m=0.65,
+        head_height_m=0.55,
         head_width_m=0.28,
         head_lean_deg=(2.0, 12.0),
     ),

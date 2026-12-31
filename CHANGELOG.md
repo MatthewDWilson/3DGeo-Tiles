@@ -3,9 +3,50 @@
 All notable changes to 3DGeo-Tiles are recorded here. The format loosely follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions follow [Semantic Versioning](https://semver.org); see `VERSIONING.md` for the project's policy and why it starts at 0.1.0.
 
 ## [Unreleased]
+- **CLAUDE.md:** procgen's data folder may use up to 70 GB (owner, hub #65, 04:24Z 31 December).
 - **The `detailed` preset** (ADR 0155, V1 of the v1.0 plan). `build --style detailed` (or `acquire`) takes `styles/detailed.json`: the default style plus the street detail of workstream H, and building styles by region with boundaries from OpenStreetMap. That covers pavements, kerbs, crossings, street furniture, facade detail and the water surface. It changes no default product. Not in it: rule-placed street lamps, the land route for plants, seasons (a switch of their own; they alone make products about 50% larger) and **vehicles**, which are transitory (owner): **`build --vehicles`** adds parked cars to any style with street furniture, and the style's id then ends in `-vehicles`. At Kaiapoi, measured with parked cars before they were left out, it is 11% larger (157.0 against 141.5 MB) and its stages take 16% longer (482 against 416 s), with the same 3.3 GB peak memory. QA passes and the validator reports 0 errors for both.
 - **Styles with building packs fetch the OpenStreetMap tags their landmark looks match.** `osm.way_tags` was in no shipped profile, so every styled build gave churches, castles and mosques ordinary looks (the owner saw the Grossmünster on hub #65, 30 December). `acquire --style` now adds it for `--style auto`, the preset, and any style file naming a pack. Under a pack by region it also adds the boundary source.
 - A bare preset name works wherever a style path does (`style.PRESETS`).
+## [0.290.4] — 2026-12-31
+
+### Added
+- **Trees scored against a city's tree register** (`scripts/evaluate/score_trees.py`; METHODS section 12). At Christchurch central, 86% of 17,750 registered trees stand under a crown we drew, 51% have a drawn tree of their own within 3 m (12% by chance), and 13% are not drawn, mostly trees up to 5 m tall. Other positions for the trunk were tested and none was better. No product changes.
+
+## [0.290.3] — 2026-12-31
+- **OpenStreetMap areas keep `start_date` and `man_made`** (register row 47, found by docs; and V2b's tank, silo and water-tower looks, which match a building's own `man_made`). Landmark looks with `built_years` (0.288.6) fall back to a building's OSM `start_date` when the register gives no year, but `osm.way_tags` never fetched that tag, so the fallback never applied. New locks fetch it. A lock made before keeps its own keys, and is fetched again exactly as locked, through `overpass.OLDER_AREA_KEYS`. No product changes until a style uses `built_years` (the church split, #422).
+## [0.290.2] — 2026-12-31
+
+### Added
+- **What each input adds to a product** (`scripts/evaluate/input_removal.py`; METHODS section 12): Zurich built with everything, then without one input at a time, then from global data only, and scored against the official buildings and the LiDAR. Without LiDAR the median building is 5.1 m too short; without the national terrain, 5.9 m. The experiment has its own profile, `ch-zurich-global`. No product changes.
+
+## [0.290.1] — 2026-12-31
+
+### Added
+- **The names of every plant in the tree library** (asked for by the owner on hub #65, 30 December 2026): the scientific name, English names, te reo Māori names for New Zealand's plants, the source of each, and links to Wikipedia and Wikidata. They are in the library's `catalogue.json`, in the [vegetation catalogue](docs/catalogue/vegetation.md) and, from the next 3DGeo-Flora release, in each model's `LICENCE.txt`. A check stops a plant from being added without a scientific name. No product changes.
+
+## [0.290.0] — 2026-12-31
+
+### Added
+- **Nine plants of the forest floor** (tree library 1.48.0; asked for and approved by the owner on hub #65, 30 December 2026): woodland sedge, bilberry, cottongrass, sword fern, bramble, prayer plant, vegetable fern, understorey palm and wild coffee, of 88 to 120 triangles each. The low-plant lists of the forest biomes 1, 2, 4, 5, 6 and 12 and the tundra (11) name them.
+### Changed
+- **Sizes of four desert plants and the crown fern**, after a check against open sources: hedgehog cactus, tree euphorbia, ruschia, desert bunchgrass; crown fern fronds 17 cm wide.
+- **The yucca keeps its leaves at 150 m.** Yucca and sotol have more and narrower leaves.
+- **Sources of the 13 desert plants and bracken** are CC BY 4.0, CC0 or public domain works, each with its licence on record.
+### Known limits
+- The ground cover stage doesn't place the nine new plants yet; that follows in a pull request of its own.
+
+## [0.289.4] — 2026-12-31
+
+### Added
+- **OpenStreetMap tags by worldwide use** (`docs/reference/osm-tag-usage.md`): every tag with 10,000 uses or more, what a build does with it, and a ranked list of what to add next. It is generated from `osm-coverage.json` and a dated copy of taginfo's counts.
+
+## [0.289.3] — 2026-12-31
+- **Plan:** V1-PLAN gains V5c, building models in the tiles: our own models placed opt-in, and users' own models with a licence and credit record (owner, hub #65, 23:47Z 30 December), and V5d, `--osm-match`: a switch that leaves out features placed by rule with no mapped object, with an inverse OpenStreetMap tag check first (owner, 00:42Z 31 December).
+## [0.289.2] — 2026-12-31
+
+### Fixed
+- **A site without aerial imagery can be built when it has fences or hedges to place.** The barriers stage stopped with `KeyError: 'ortho'`. Without a photo it now finds no evidence of hedges, and the lines keep the type the rules give them. Found by the input-removal experiment at Zurich, whose build without imagery now finishes and passes QA. Products with imagery don't change.
+
 ## [0.289.1] — 2026-12-31
 
 ### Changed
