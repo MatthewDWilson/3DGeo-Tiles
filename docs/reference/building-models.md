@@ -16,9 +16,9 @@ Models of well-known buildings that the project has made itself. [ADR 0156](../d
 | First Church of Otago | Dunedin | 0.14 m | at least 2.50 m; the spire is missing | 14,182 | Out of copyright |
 | Ferry Building | Auckland | 0.16 m | 0.30 m | 14,976 | Mostly out of copyright; the fifth storey of 1988 may not be: opt-in, removed on request |
 | Old Government Buildings | Wellington | 0.23 m | 0.44 m | 14,908 | Out of copyright; opt-in and removed on request |
-| Old St Paul's | Wellington | 0.24 m | 0.85 m | 7,974 | Out of copyright, without the vestry of 1944; opt-in and removed on request |
+| Old St Paul's | Wellington | 0.24 m | 0.24 m | 7,974 | Out of copyright, without the vestry of 1944; opt-in and removed on request |
 | St Mary of the Angels | Wellington | 0.20 m; 0.11 m (median) on a survey not used for the shape | 0.46 m | 14,596 | Perhaps in copyright, through one of its two architects: opt-in, removed on request |
-| Parliamentary Library | Wellington | 0.31 m; 0.18 m without the rooflights, which are left out | 2.11 m | 14,936 | Mostly out of copyright; the rear, rebuilt in the 1990s, may not be. A government building in use: opt-in, removed on request |
+| Parliamentary Library | Wellington | 0.30 m; 0.16 m without the rooflights, which are left out | 0.55 m | 14,936 | Mostly out of copyright; the rear, rebuilt in the 1990s, may not be. A government building in use: opt-in, removed on request |
 | Parliament House | Wellington | 0.25 m; 0.22 m (median) on a survey not used for the shape | 3.08 m | 13,612 | Mostly out of copyright; the low storey of the 1990s behind the parapets may not be. A government building in use: opt-in, removed on request |
 | ChristChurch Cathedral, before the 2011 earthquakes (the default) | Christchurch | 0.18 m on the roofs that still stand | 0.21 m on the same roofs; no tower or west front, which are gone | 14,698 | Out of copyright; opt-in and removed on request |
 | ChristChurch Cathedral, as surveyed in December 2024 | Christchurch | 0.15 m (median, not RMSE) from a 1 m grid | 0.31 m (median) | 7,954 | As above |
@@ -281,11 +281,12 @@ We have no Wellington site yet. For the comparison, we ran the project's roof re
 
 ## Old St Paul's, Wellington
 
-![Left, a grey shape with flat walls, no spire and no windows. Right, a white timber church with a blue-grey spire, crossed grey roofs with copper ridges, three small blue-roofed gables and dark doors](../evidence/building-models/old-st-pauls-current-code.jpg)
+![Left, a grey shape with the right roofs, but no spire and no windows. Right, a white timber church with a blue-grey spire, crossed grey roofs with copper ridges, three small blue-roofed gables and dark doors](../evidence/building-models/old-st-pauls-current-code.jpg)
 
 *From the north-west. Left: what today's code makes from the map outline and LiDAR. Right: the model. Drawn with a simple script, not in the viewer. Contains data sourced from Toitū Te Whenua Land Information New Zealand and partners, CC BY 4.0.*
 
-- **Fit:** from the 14,303 LiDAR points of 2019 to 2020 on the church, the median distance is 0.04 m, 90% are within 0.28 m, and the RMSE is 0.24 m. Today's shape has 0.08, 0.96 and 0.85 m, mostly because it loses the spire. This isn't an independent test, because the model was shaped from the same survey.
+- **Fit:** from the 14,303 LiDAR points of 2019 to 2020 on the church, the median distance is 0.04 m, 90% are within 0.28 m, and the RMSE is 0.24 m. Today's shape has 0.05, 0.24 and 0.24 m, so it fits the points equally well. Without the points on the vestry of 1944, which the model leaves out, the RMSE is 0.15 m for the model and 0.25 m for today's shape. This isn't an independent test, because the model was shaped from the same survey.
+- **The gain is in the spire and the walls.** Today's shape has no spire: the LiDAR has only four points on it. It also has no windows, doors or colours.
 - **The tower, and the windows and doors of the west front,** are measured from three photographs of 2016. Sizes read from two of them agree within about 0.2 m.
 - **The windows of the north and south sides** are each measured from one photograph, within about 0.5 m.
 - **Guesses:** the windows of the south transept, the small transepts, the east end and the choir vestry, and the last window of the south aisle. No open photograph shows them.
@@ -313,7 +314,7 @@ Distance from the LiDAR points of 2019 to 2020, in metres:
 
 ## Parliamentary Library, Wellington
 
-![Left, a plain grey block with a flat top. Right, a cream stone building with red roofs: two gables with round windows, gold bands, pinnacles, a porch with pointed arches, and tall chimneys](../evidence/building-models/parliamentary-library-current-code.jpg)
+![Left, a grey shape with broken roof pieces and no windows. Right, a cream stone building with red roofs: two gables with round windows, gold bands, pinnacles, a porch with pointed arches, and tall chimneys](../evidence/building-models/parliamentary-library-current-code.jpg)
 
 *From the south-east. Left: what today's code makes from the map outline and LiDAR. Right: the model. Drawn with a simple script, not in the viewer. Contains data sourced from Toitū Te Whenua Land Information New Zealand and partners, CC BY 4.0.*
 
@@ -321,11 +322,12 @@ Distance from the LiDAR points of 2019 to 2020, in metres:
 
 | Part | Points | Model: median | 90% within | RMSE | Today: median | 90% within | RMSE |
 |---|---:|---:|---:|---:|---:|---:|---:|
-| Whole building | 43,206 | 0.05 | 0.29 | **0.31** | 1.28 | 3.63 | **2.11** |
-| Without the rooflights | 41,721 | 0.05 | 0.24 | **0.18** | 1.24 | 3.53 | **2.09** |
-| Entrance front and porch | 8,156 | 0.06 | 0.19 | **0.12** | 1.38 | 3.69 | **2.23** |
+| Whole building | 43,285 | 0.05 | 0.28 | **0.30** | 0.05 | 0.68 | **0.55** |
+| Without the rooflights | 41,531 | 0.05 | 0.22 | **0.16** | 0.05 | 0.68 | **0.56** |
+| Entrance front and porch | 10,015 | 0.06 | 0.21 | **0.13** | 0.07 | 0.77 | **0.64** |
 
-- **Why today's shape is a plain block:** the reconstruction gives this roof false spikes, about 75 m above the ground. The build's own check rejects a shape like that and uses a flat-topped block.
+- **The gain is in the fronts, the porch and the gables.** Most roof surfaces are already close today, but the gables and small roofs come out as broken pieces.
+- **Not counted:** the points on the bridge and on the low flat-roofed part at the back, which the model leaves out.
 - **Another survey agrees:** the median difference from the 1 m grid of 2025, which we didn't use for the shape, is 0.01 m, and the median size of the difference is 0.24 m.
 - **The entrance front, the porch and the south walls** are measured from three photographs whose cameras were worked out together.
 - **The west wall's windows** come from an aerial view of August 1992. In June 1993 that wall stood alone, held up by steel frames, while the part behind it was rebuilt. We assume that its windows haven't changed.
