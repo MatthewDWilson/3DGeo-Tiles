@@ -200,11 +200,12 @@ BOUNDARY_SOURCES = {"osm": "osm.boundaries", "naturalearth": "naturalearth.admin
 LANDMARK_TAGS = "osm.way_tags"
 
 
-def style_sources(style: str | None) -> list[str]:
+def style_sources(style: str | None, detail: bool = False) -> list[str]:
     """The sources a style needs beyond the profile's: for a style with building packs
     (``--style auto``, a preset, or a file naming a pack), the OpenStreetMap tags its
-    landmark looks match, and under a pack by region the boundaries it chooses by."""
-    if style is None:
+    landmark looks match, and under a pack by region the boundaries it chooses by.
+    ``detail``: the style as ``--detail`` will build it, with the preset's packs."""
+    if style is None and not detail:
         return []
     sid = STYLE_SOURCES.get(str(style))
     if sid:
@@ -212,7 +213,7 @@ def style_sources(style: str | None) -> list[str]:
     from three_dgeo_tiles.style import StyleError, load_style
 
     try:
-        s = load_style(Path(style))
+        s = load_style(Path(style) if style else None, detail=detail)
     except StyleError:
         return []  # not a style this can read here; the build reports it
     if s.pack_auto:

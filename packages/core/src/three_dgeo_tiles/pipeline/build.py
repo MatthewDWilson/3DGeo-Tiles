@@ -114,8 +114,9 @@ def build_context(
     ):
         raise StageError(
             f"style {style.doc['id']!r} places building packs by OSM boundaries, but the "
-            "lock has no osm.boundaries source (ADR 0142); acquire it again "
-            "(acquire --only osm.boundaries) before building"
+            "lock has no osm.boundaries source (ADR 0142); acquire it first, with the same "
+            "--style and --detail as the build (for example acquire --style detailed, or "
+            "acquire --style styles/sonoran.json --detail), or acquire --only osm.boundaries"
         )
     return BuildContext(
         aoi=aoi,
