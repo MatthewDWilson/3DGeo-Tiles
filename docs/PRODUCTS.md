@@ -239,7 +239,7 @@ They are worked out from the other properties, by one table in the code (`three_
 
 - **A building's appearance is about its roof.** `observed` means that the roof colour came from the imagery. The walls follow the style, unless the building is an official one with its own textures.
 - **A tree's shape is the size of its crown.** The branches and leaves you see are a generic form or a library model, even when the shape is `observed`.
-- **The ground's appearance** should be `observed` only when the imagery itself is laid on it (`terrain.texture: ortho`), and `invented` for the default ground, which is drawn from the land map and only tinted from the imagery. Products built with 0.302.1 or earlier say `observed` for both.
+- **The ground's appearance** should be `observed` only when the imagery itself is laid on it (`terrain.texture: ortho`), and `invented` for the default ground, which is drawn from the land map and only tinted from the imagery. Products built before [#461](https://github.com/MatthewDWilson/3DGeo-Tiles/pull/461) say `observed` for both.
 
 `qa-report.json` gives the share of each value for each feature type, in `features.evidence`.
 
@@ -429,5 +429,5 @@ These are the places where the code at 0.297.4 differs from plan §5.4 to §5.6,
 | The list of id forms | Also wires, `bldg:act:` and `bldg:swisstopo:`, `water:worldcover:`, and canopy surfaces |
 | The product layout | Also `layers/<layer>/<stage>_qa.json`, `street_widths.parquet`, the `assets/` folders, and the `.patches` and `.mid` tiles of detailed trees |
 | `qa/screenshots/` | Not written |
-| `synthetic_appearance` is 1 for generated appearance | Terrain says 0, although its default texture is generated. So its `evidence_appearance` is `observed`. To be corrected after 0.302.1 |
+| `synthetic_appearance` is 1 for generated appearance | Terrain says 0, although its default texture is generated. So its `evidence_appearance` is `observed`. [#461](https://github.com/MatthewDWilson/3DGeo-Tiles/pull/461) corrects it |
 | `roof_material` follows in `style_choices` | Not written. Other keys from style packs are written and not listed. |
