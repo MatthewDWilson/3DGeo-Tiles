@@ -7,7 +7,7 @@ from three_dgeo_tiles.sources import overpass as op
 
 
 def test_areas_keep_start_date() -> None:
-    assert "start_date" in op._keys("areas", {})
+    assert {"start_date", "man_made"} <= set(op._keys("areas", {}))
 
 
 def test_an_older_lock_is_fetched_with_its_own_keys() -> None:

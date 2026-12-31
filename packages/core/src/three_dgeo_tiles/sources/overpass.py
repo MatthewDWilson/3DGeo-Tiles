@@ -83,10 +83,13 @@ ROAD_KEYS = (
 )  # fmt: skip
 #: Tags that select an area, and the tags kept on one (ADR 0133).
 AREA_SELECT = ("building", "historic", "castle_type", "barrier=city_wall")
-AREA_KEYS = ("building", "historic", "barrier", "castle_type", "ruins", "name", "start_date")
+AREA_KEYS = (
+    "building", "historic", "barrier", "castle_type", "ruins", "name", "start_date", "man_made",
+)  # fmt: skip
 #: The default ``area_keys`` of earlier versions, so that a lock made with one is fetched
-#: again as it was (the lock records only the digest of its keys): before 0.291.0, no
-#: ``start_date``, which landmark looks' ``built_years`` read (register row 47).
+#: again as it was (the lock records only the digest of its keys): before 0.290.3, no
+#: ``start_date`` (``built_years``, register row 47) and no ``man_made`` (tank, silo and
+#: water tower looks, V2b).
 OLDER_AREA_KEYS = (("building", "historic", "barrier", "castle_type", "ruins", "name"),)
 KINDS = ("roads", "areas")
 #: The role, the fetch and the defaults of the tree points source (ADR 0151, step 2).
