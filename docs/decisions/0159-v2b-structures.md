@@ -57,15 +57,19 @@ Two further rules:
 
 ### 3. Never draw a thing twice
 
-These are flora's rules, from its measurements. "Share" is the part of the item's area that a building outline covers.
+These are flora's rules, from its measurements. An item mapped as an area has two numbers:
+- **overlap:** the part of the item that lies on a building outline;
+- **share:** the part of the building that the item fills.
 
 | Item | Rule |
 |---|---|
-| A tank, silo, water tower or cooling tower with share ≥ 0.5 | The building is the thing. No structure is added; the building may get the matching look (styles). |
-| A tank, silo or tower with share < 0.5 | Drawn as a structure, unless share > 0.2. Then nothing is added, and QA counts it. |
+| A tank, silo, water tower or cooling tower with overlap < 0.2 | Drawn as a structure, so a free-standing tank appears. |
+| ... with overlap 0.2 to 0.5 | Nothing is added; QA counts it. |
+| ... with overlap > 0.5 and share ≥ 0.5 | The building is the thing. No structure is added, and the building may get the matching look (styles). |
+| ... with overlap > 0.5 and share < 0.5 | Nothing is added, and the building keeps its own look, so a small tank on a roof doesn't give the whole building the tank look. |
 | A tank mapped as a point on a building | The building is the thing. |
 | A point tower on a building under 150 m² that is round (4πA/P² > 0.88) or at least 20 m tall | The building is the tower (10 of 81 cases measured). |
-| A mast or antenna on a building | Starts at the roof. Its height is measured from the ground if the mapped height is greater than the roof's, and is its own length otherwise. |
+| A mast or antenna on a building | Starts at the roof. Its height is measured from the ground if the mapped height is greater than the roof's, and is its own length otherwise; with no height mapped, 11 m above the roof. |
 
 Two more cases:
 - **Breakwaters and piers:** with LiDAR, the ground model may already hold them. Their stage first measures the share of the outline more than 0.5 m above the water, and draws only a deck that the ground doesn't already show.
@@ -76,13 +80,13 @@ Two more cases:
 - **Height, in order:**
   1. a mapped tag (`height`, or `ele` plus the tag);
   2. LiDAR: a high percentile of the non-ground points within the item, where the site has LiDAR;
-  3. a default per class, in `config/pipeline.yml`, from the measured quartiles where there are any (masts: 27 m).
+  3. a default per class, in `config/pipeline.yml`, from the measured quartiles where there are any (free-standing masts: 27 m; pylons: by the line's voltage, from flora's LiDAR measurements).
 - **Pylon shape, in order:**
   1. `design` or `structure`, where mapped;
-  2. the voltage and circuits of the line it carries;
+  2. the voltage and `circuits` of the line it carries (`circuits` rather than `cables` alone);
   3. a default.
 
-  The pylon stage reads the power lines for the direction and the voltage. Each pylon model's record gives the wire attachment points, which procgen's wires use.
+  The pylon stage reads the power lines for the direction and the voltage. Each pylon model's record gives the wire attachment points, which procgen's wires use: each end of a span uses its own pylon model's points.
 - **Turbines:** a mapped height or rotor diameter, or the LiDAR height. Otherwise a default for the hub height and the rotor.
 
 ### 5. Evidence (ADR 0150)
