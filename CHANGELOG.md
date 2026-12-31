@@ -2,6 +2,18 @@
 
 All notable changes to 3DGeo-Tiles are recorded here. The format loosely follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions follow [Semantic Versioning](https://semver.org); see `VERSIONING.md` for the project's policy and why it starts at 0.1.0.
 
+## [0.306.1] — 2027-01-01
+
+### Changed
+- **Natural ranges cover every plant the mixes and `taxa.json` name** (ADR 0151 amendment): 1,173 species and 470 genera, from 1,140 and 274. Each genus also has `climates`, the climates that at least a fifth of its species grow in, for adding whole-genus models from the catalogue. Nothing changes in a product unless `vegetation.species_from_land` is on (off by default).
+- **American mesquite is *Neltuma*** in the catalogue and in three American mix rows, as in the World Checklist of Vascular Plants. The model still answers to *Prosopis*, which tree inventories use.
+
+### Fixed
+- **Genera that the checklist has split or sunk keep their old places.** New Zealand's *Cyathea* tree ferns, for example, are now *Alsophila* and *Sphaeropteris*, so the range filter would have dropped them there. 37 old names take the ranges of the species that once had them, never of the whole new genus.
+
+### Documentation
+- **ADR 0151:** why the USGS World Ecological Land Units 2015 aren't used for height belts (compared on seven mountains), and the forest limit from WorldCover and ground heights as the method to test instead.
+
 ## [0.306.0] — 2027-01-01
 
 ### Added
