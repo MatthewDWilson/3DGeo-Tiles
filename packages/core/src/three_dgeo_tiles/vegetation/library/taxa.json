@@ -2347,6 +2347,10 @@
   "Hesperocyparis": {
    "form": "conical_conifer",
    "leaf": "E"
+  },
+  "Dracophyllum": {
+   "form": "small_multistem",
+   "leaf": "E"
   }
  },
  "plants": {
