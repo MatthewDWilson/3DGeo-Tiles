@@ -2592,7 +2592,8 @@ class BuildingsStage:
     # 32: roofer 1.1.0-beta.2, and the surface check against cranes (ADR 0016)
     # 33: a bridge deck's points are left out of the buildings below it (ADR 0016, #381)
     # 34: open roofs that stand on a bridge are left out (ADR 0016)
-    algorithm_version = "35"
+    # 36: stairs on a bridge keep their slope, and the deck height with it (ADR 0020)
+    algorithm_version = "36"
     writes_tileset = True  # tiles.version enters the fingerprint (ADR 0087)
     # context (ADR 0072): each building's context label selects its style rule
     upstream: tuple[str, ...] = ("prepare", "features", "terrain", "context")
