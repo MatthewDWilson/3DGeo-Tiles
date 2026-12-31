@@ -2,6 +2,9 @@
 
 All notable changes to 3DGeo-Tiles are recorded here. The format loosely follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions follow [Semantic Versioning](https://semver.org); see `VERSIONING.md` for the project's policy and why it starts at 0.1.0.
 
+## [Unreleased]
+- **The `detailed` preset draws the plant library's trees** (owner, hub #65, 31 December 2026). Until now only `--season` turned them on, so `detailed` drew the plain tree forms. The style key `tree.library_models: true` turns instancing on, and `--detail` carries it to a regional style. A build with it needs `3dgeo-tiles fetch-library` once. At Kaiapoi it adds 29% to the detailed product (155.6 → 200.3 MB) and 73 s. The opt-in target is now 40% (ADR 0120, update). Ground cover follows after a test (ADR 0155, update).
+
 ## [0.305.2] — 2027-01-01
 - **A build whose style places building packs by OpenStreetMap boundaries stops at once without that source** (`--style auto`, `detailed`, `--detail`). Before, the build ran every stage up to the buildings and stopped there: at Christchurch on 1 January 2027 that lost 8,220 s, after a busy Overpass server had left the optional `osm.boundaries` out of the lock. The error now comes when the build starts and says how to acquire the source. **`acquire --detail`** fetches the sources that `--detail`'s building packs need, so `acquire --style styles/sonoran.json --detail` matches `build --style styles/sonoran.json --detail` (docs, #477). Natural Earth boundaries (`auto-naturalearth`) and plain styles are unaffected.
 

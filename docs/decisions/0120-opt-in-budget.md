@@ -58,3 +58,12 @@ One build per site with every workstream H option on (contact shadows, ground an
 - **With roof relief as well** (ADR 0118 as amended; measured separately and added): size +10.0%, +17.9% and +7.8% at the default setting, and +12.7%, +21.9% and +9.9% at the strong setting. Frame time unchanged.
 - **Left for vegetation options:** at least 11 points of size without roof relief, 3 points with strong roof relief at Christchurch, and about 14 points of frame time.
 
+
+## Update, 31 December 2026: 40% as the target (owner)
+
+The owner (hub #65, 13:05Z, 31 December 2026): "I think 25% is a target rather than a limit. Yes, detailed should include both, and with this additional information I think we should increase the 25% to 40%, and higher again for season builds."
+
+- **The target for all options together is now 40%,** against the same build with no options (point 2's baseline, unchanged). It is a target, not a hard limit. A PR that goes over it says by how much and why.
+- **Season builds** (`--season`) get a higher target, set from flora's seasons build at Kaiapoi when it is measured. Until then, their size is reported.
+- **What prompted it:** the `detailed` preset with the plant library's trees, at Kaiapoi. Against the plain build of ADR 0155 (141.5 MB, version 0.281.2), it is about +42%. With the Kaiapoi ground cover it is about +44% (flora, 31 December 2026; approximate, as the plain build is from an older version; exact figures follow).
+- Point 3 (frame time) follows the same 40%.
