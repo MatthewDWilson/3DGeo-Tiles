@@ -103,7 +103,8 @@ class _Thatcher:
             self.m.prism(slate, [(c, ridge - 0.18), (c + s * half, eave - 0.18),
                                  (c + s * half, eave), (c, ridge)], axis, lo, hi)  # fmt: skip
         self.m.prism("copper", [(c - 0.14, ridge - 0.19), (c, ridge - 0.1),
-                                (c + 0.14, ridge - 0.19), (c, ridge + 0.03)], axis, lo + 0.05, hi - 0.05)  # fmt: skip
+                                (c + 0.14, ridge - 0.19), (c, ridge + 0.03)],
+                     axis, lo + 0.05, hi - 0.05)  # fmt: skip
 
     def verge(self, axis: str, c: float, half: float, ridge: float, end: float, out: int, slope: float = SLOPE) -> None:  # noqa: E501  # fmt: skip
         """The two white boards along the edge of a gable's roof."""
