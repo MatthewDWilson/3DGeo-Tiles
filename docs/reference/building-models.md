@@ -16,6 +16,7 @@ Models of well-known buildings that the project has made itself. [ADR 0156](../d
 | First Church of Otago | Dunedin | 0.14 m | at least 2.50 m; the spire is missing | 14,182 | Out of copyright |
 | Ferry Building | Auckland | 0.16 m | 0.30 m | 14,976 | Mostly out of copyright; the fifth storey of 1988 may not be: opt-in, removed on request |
 | Old Government Buildings | Wellington | 0.23 m | 0.44 m | 14,908 | Out of copyright; opt-in and removed on request |
+| Old St Paul's | Wellington | 0.24 m | 0.85 m | 7,974 | Out of copyright, without the vestry of 1944; opt-in and removed on request |
 | ChristChurch Cathedral, before the 2011 earthquakes (the default) | Christchurch | 0.18 m on the roofs that still stand | 0.21 m on the same roofs; no tower or west front, which are gone | 14,698 | Out of copyright; opt-in and removed on request |
 | ChristChurch Cathedral, as surveyed in December 2024 | Christchurch | 0.15 m (median, not RMSE) from a 1 m grid | 0.31 m (median) | 7,954 | As above |
 
@@ -274,3 +275,16 @@ We have no Wellington site yet. For the comparison, we ran the project's roof re
 - **Added:** a flat cover over the crossing, a low cover on the north porch, and the wall that closes the west end.
 - **A guess:** the look of that wall, the covers' colours and depth, and that windows look as before. We found no open photograph of the outside after 2022.
 - **Left out:** steel frames, scaffolding, fences and cranes.
+
+## Old St Paul's, Wellington
+
+![Left, a grey shape with flat walls, no spire and no windows. Right, a white timber church with a blue-grey spire, crossed grey roofs with copper ridges, three small blue-roofed gables and dark doors](../evidence/building-models/old-st-pauls-current-code.jpg)
+
+*From the north-west. Left: what today's code makes from the map outline and LiDAR. Right: the model. Drawn with a simple script, not in the viewer. Contains data sourced from Toitū Te Whenua Land Information New Zealand and partners, CC BY 4.0.*
+
+- **Fit:** from the 14,303 LiDAR points of 2019 to 2020 on the church, the median distance is 0.04 m, 90% are within 0.28 m, and the RMSE is 0.24 m. Today's shape has 0.08, 0.96 and 0.85 m, mostly because it loses the spire. This isn't an independent test, because the model was shaped from the same survey.
+- **The tower, and the windows and doors of the west front,** are measured from three photographs of 2016. Sizes read from two of them agree within about 0.2 m.
+- **The windows of the north and south sides** are each measured from one photograph, within about 0.5 m.
+- **Guesses:** the windows of the south transept, the small transepts, the east end and the choir vestry, and the last window of the south aisle. No open photograph shows them.
+- **Left out for its rights:** the flat-roofed vestry of 1944, between the choir vestry and the altar's end. Its architect, William Gray Young, died in 1962, so by our rule its design is protected until the end of 2032.
+- **Simplified:** the wall boards are drawn wider apart than they are, and the stained glass is plain dark glass.

@@ -23,6 +23,7 @@ DIGESTS = {
     "good_shepherd_tekapo": "91c5eef6d5968ac2",
     "larnach_castle": "68e3e99d33470830",
     "old_government_buildings": "2c7f3bf70f81729b",
+    "old_st_pauls_wellington": "c8a09c53da9d2d02",
     "sky_tower": "dd53224ae8aba9a2",
     "st_matthews_auckland": "2d104bf534ae923e",
     "st_patricks_auckland": "29d05a2c73f5728b",
@@ -206,6 +207,24 @@ def test_the_old_government_buildings_match_their_measurements() -> None:
     assert np.ptp(roof @ x) == pytest.approx(80.34, abs=0.01)
     top = np.concatenate([s.vertices for s in m.solids if s.material == "trim"])
     assert np.abs(top[top[:, 2] > 26.5] @ x).max() < 0.06
+
+
+def test_old_st_pauls_matches_its_measurements() -> None:
+    """The spire's axis from LiDAR and photographs, the ridges that cross at the anchor, and
+    no roof where the vestry of 1944 stands, which is left out for its rights."""
+    m = models.build("old_st_pauls_wellington")
+    a = np.radians(-3.6)
+    x, y = [np.cos(a), np.sin(a), 0.0], [-np.sin(a), np.cos(a), 0.0]
+    metal = np.concatenate([s.vertices for s in m.solids if s.material == "metal"])
+    assert metal[:, 2].max() == pytest.approx(21.33)
+    assert (metal @ x).mean() == pytest.approx(-18.0, abs=0.05)
+    assert (metal @ y).mean() == pytest.approx(5.28, abs=0.05)
+    slate = np.concatenate([s.vertices for s in m.solids if s.material == "slate"])
+    ridge = slate[np.isclose(slate[:, 2], 11.82, atol=0.001)]
+    assert np.abs(ridge @ y).max() < 0.001
+    room = np.concatenate([s.vertices for s in m.solids])
+    u, v = room @ x + 1.55, room @ y - 0.88
+    assert not ((u > 17.45) & (v > 2.0) & (v < 5.9)).any()
 
 
 def _groups() -> dict[str, list[models.Record]]:
