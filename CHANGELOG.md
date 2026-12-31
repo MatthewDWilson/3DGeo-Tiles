@@ -2,6 +2,11 @@
 
 All notable changes to 3DGeo-Tiles are recorded here. The format loosely follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions follow [Semantic Versioning](https://semver.org); see `VERSIONING.md` for the project's policy and why it starts at 0.1.0.
 
+## [0.297.1] — 2026-12-31
+
+### Added
+- **A test that no merge conflict marker is tracked.** Neither lint nor the tests read Markdown, so markers left in a file could reach main: it happened once, in `docs/STATUS.md`. `test_repo_hygiene.py` now fails on a tracked text file with such a line.
+
 ## [0.297.0] — 2026-12-31
 - **Trees record their species source and library model** (ADR 0150 §2, V5a part 2). Every tree has `species_source` (`user`, `recorded`, `city`, `local_land_cover`, `global_land_cover` or `generic`); a tree drawn with a library model in the detail tiles also has `model_name`, `model_version` and `model_sha256`, from the 3DGeo-Flora release pinned in `flora.lock.json` (a model not yet released takes its version from `catalogue.json` and no digest). The companion carries all four; the tile property tables carry the first three but not the digest. The manifest's `models` lists each model used once, with its scientific name, version, digest, licence and credit, and a test checks that every (name, version) pair in the tiles is there exactly once.
 - **Feature metadata schema 1.6.0 gains the three tree columns** (seasonal tiles 1.7.0); additions only, "" on other features. **Products with vegetation change**; the binary chunks of the pinned test files are unchanged.
