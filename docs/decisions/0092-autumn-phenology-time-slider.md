@@ -262,4 +262,4 @@ The `phenology` feature-ID set and `extras.phenology` add to the output contract
 
 **Why not the viewer.** Leaving the shader off furniture tiles would also repair products already built, but Cesium has no public way to tell the shader whether a tile has the set, and other viewers (EDDIE) load the same tiles. The product-side rule works in every viewer.
 
-**Consequence.** This adds to the output contract (plan §5.4): a furniture node in a season product has a second instance feature-ID set. It waits for the owner's approval. Season products built before it with street furniture do not draw in the viewer and must be rebuilt.
+**Consequence.** This adds to the output contract (plan §5.4): a furniture node in a season product has a second instance feature-ID set. The owner approved it on hub #65 (31 December 2026, 19:11Z). Season products built before it with street furniture do not draw in the viewer and must be rebuilt.
