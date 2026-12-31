@@ -19,8 +19,13 @@ The [v1.0 plan](V1-PLAN.md) describes each item. This table only says how far it
 | V3s Species from land cover | `m12` | ADR 0151 is approved (#331). Its first part, the land cover stage, is in review (#334) |
 | V3f Tree models fetched from 3DGeo-Flora | `3dgeo-tiles` | Designed (ADR 0149). The version of each building's style pack is recorded since 0.259.0 |
 | V4 New sites | `3dgeo-tiles` | Waits for V3, V3s, V5a and the bug fixes |
+<<<<<<< HEAD
 | V5 Validation | `review` | Google Open Buildings heights are done. Zurich and Luxembourg buildings are scored (#332; table in [METHODS.md](METHODS.md), section 12). The terrain scoring script reproduces ADR 0097, corrects its Mamirauá figures, and scores GEDTM30 at both Amazon sites (#346). Seven more LiDAR sites and the forest sites are scored; the owner decided against a rule that mixes two models under trees ([ADR 0097](decisions/0097-br-region-and-no-lidar-sites.md), last section). Next: building the forest sites, and the input-removal experiment at Zurich, after V3 |
 | V5a Output fields | `3dgeo-tiles` | ADR 0150 is approved. Part 3 (evidence types, #405) and part 2 (tree model fields, m12's #404) wait for the owner's yes. Then `recipe_id`, supplied buildings and a global height |
+=======
+| V5 Validation | `review` | Google Open Buildings heights are done. Zurich and Luxembourg buildings are scored (#332; table in [METHODS.md](METHODS.md), section 12). The terrain scoring script reproduces ADR 0097, corrects its Mamirauá figures, and scores GEDTM30 at both Amazon sites (#346). Seven more LiDAR sites and the forest sites are scored; the owner decided against a rule that mixes two models under trees ([ADR 0097](decisions/0097-br-region-and-no-lidar-sites.md), last section). The input-removal experiment at Zurich is done (#435). Trees are scored against Christchurch's tree register (#442). Next: building the forest sites, after V3, and one results table for all sites |
+| V5a Output fields | `3dgeo-tiles` | ADR 0150 is approved. Each part comes as its own small PR |
+>>>>>>> origin/main
 | V5b Provenance graph and its viewer | `3dgeo-tiles` | Waits for V5a. Its ADR comes first |
 | V5c Building models in the tiles | `3dgeo-tiles` | Planned (owner, 23:47Z 30 December). Docs has made ten models (Sky Tower merged; eight in #432). Waits for V5a, then an ADR |
 | V5d `--osm-match` | `3dgeo-tiles` | Planned (owner, 00:42Z 31 December). Docs' inverse OpenStreetMap check (#434) is its input. Waits for V5a, then an ADR |
