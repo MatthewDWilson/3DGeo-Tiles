@@ -13,7 +13,7 @@ The [v1.0 plan](V1-PLAN.md) describes each item. This table only says how far it
 | Item | Lead | State |
 |---|---|---|
 | V0 Housekeeping and baseline | `3dgeo-tiles` | Done. Tree library 1.42.0 released, its licence labels, the seasons guide and the reference tables. The baseline builds of tag `v0.260.4`, Kaiapoi and Emmendingen, are in [the baseline page](reference/baseline-0.260.4.md) |
-| V1 Defaults and one "detailed" preset | `3dgeo-tiles` | The defaults table is done ([defaults](reference/defaults.md)). The `detailed` preset is approved (ADR 0155, #400): vehicles left out, `--vehicles` adds them. Merging next. Then the full-detail builds of every site, five views each |
+| V1 Defaults and one "detailed" preset | `3dgeo-tiles` | The defaults table is done ([defaults](reference/defaults.md)). The `detailed` preset (ADR 0155) is in, with vehicles behind `--vehicles`. The full-detail builds of every site run now (owner, 04:24Z 31 December), five views each |
 | V2 OpenStreetMap coverage, route flags, building parts | `procgen` | Under way: route flags (ADR 0152), draft PR coming |
 | V3 Build from an outline only | `3dgeo-tiles` | (b) GEDTM30 is the ground without LiDAR (0.285.0), and (c) terrain QA checks ground against surface (0.282.2). Left: (a) ADR 0141 and #260, updated for GEDTM30 |
 | V3s Species from land cover | `m12` | ADR 0151 is approved (#331). Its first part, the land cover stage, is in review (#334) |
