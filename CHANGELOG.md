@@ -2,6 +2,15 @@
 
 All notable changes to 3DGeo-Tiles are recorded here. The format loosely follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions follow [Semantic Versioning](https://semver.org); see `VERSIONING.md` for the project's policy and why it starts at 0.1.0.
 
+## [0.308.1] — 2027-01-01
+
+### Added
+- **Plant lists for two New Zealand zones** (ADR 0151): the Southern Alps (RESOLVE ecoregion 194) and Westland's lowland (180). They replace general Australasian lists that named *Eucalyptus*, tawa and a New Guinea tree there. The plants come from open GBIF records; the weights are estimates. m12 reviewed them.
+- **The first natural gap** (`library/gaps.geojson`): southern beech is naturally missing from the West Coast between the Taramakau and the Paringa, so it isn't planted there on natural land.
+- ***Dracophyllum*** in `taxa.json` and the natural ranges.
+
+Nothing changes in a product unless `vegetation.species_from_land` is on (off by default).
+
 ## [0.308.0] — 2027-01-01
 
 ### Changed
