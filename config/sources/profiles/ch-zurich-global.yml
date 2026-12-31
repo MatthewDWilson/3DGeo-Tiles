@@ -4,7 +4,7 @@
 # the official buildings and the LiDAR it leaves out. Use ch-zurich for a real product.
 # Region ch: LV95 with LN02 heights; the global heights are converted from EGM2008.
 id: ch-zurich-global
-description: Central Zurich from outlines and global data only, to measure what the national data adds
+description: "Experiment (V5e): central Zurich from outlines and global data only, to measure what the national data adds"
 aoi_id: zurich-central
 region: ch
 halo_m: 50
