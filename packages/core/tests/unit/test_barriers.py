@@ -195,6 +195,14 @@ def test_a_dry_style_keeps_plot_lines_near_the_house() -> None:
     assert far["sonoran"] <= 15.0 + 0.1 < far["default"] <= 30.0 + 0.1
 
 
+def test_full_detail_keeps_the_dry_styles_barriers() -> None:
+    """Catalina and Tucson are built with the desert style and ``--detail``."""
+    sonoran = default_style_path().with_name("sonoran.json")
+    detailed = load_style(sonoran, detail=True).section("barrier")
+    assert detailed["hedge_evidence"] is False and detailed["rules"]["reach_m"] == 15
+    assert detailed == load_style(sonoran).section("barrier")
+
+
 def test_only_the_dry_style_sets_hedge_evidence() -> None:
     """The other styles are as they were, so their products keep their fingerprints."""
     styles = default_style_path().parent
