@@ -143,7 +143,7 @@
   "panorama_table": "Wikimedia Commons, Freedom of panorama table, New Zealand, Buildings: yes (read 31 December 2026). Needed only if a partner of Clere's or an unnamed designer of the later parts has rights in them.",
   "heritage_law": "On the New Zealand Heritage List as No. 1446, Historic Place Category 1, since 27 July 1988. A listing covers work on the building, not models of it.",
   "trademarks": "Not searched yet. The New Zealand register asks for a captcha, and we don't get round those. The project's owner makes the search by hand (row T41 of issue #361).",
-  "other": "The words on the building, the signs of the New Zealand Academy of Fine Arts and the patterned pictures in the ground-floor windows, which are artworks, are not in the model. The gates beside the building and the sculpture on the wharf aren't either. Heritage New Zealand's page for the building has a heading for iwi and hapū with nothing under it, and names no pā, burial ground or wāhi tapu. The nearest listing that we found, the wāhi tūpuna Kumutoto (List No. 9078), covers land in Kelburn, not the waterfront. It places Kumutoto Pā at the mouth of the Kumutoto Stream.",
+  "other": "The words on the building, the signs of the New Zealand Academy of Fine Arts and the patterned pictures in the ground-floor windows, which are artworks, are not in the model. The gates beside the building and the sculpture on the wharf aren't either. Heritage New Zealand's page for the building has a heading for iwi and hapū with nothing under it, and names no pā, burial ground or wāhi tapu. Kumutoto Pā stood a few hundred metres away, at the old mouth of the Kumutoto Stream, where Woodward Street and The Terrace meet (Heritage New Zealand's listing of the wāhi tūpuna Kumutoto, List No. 9078). The land that this listing covers is in Kelburn. The building stands on land reclaimed from the harbour.",
   "owner_terms": "Apartments, with the New Zealand Academy of Fine Arts on the ground floor. None of the pages that we read says who owns the building. We found no terms about pictures of its outside.",
   "archived": "Copies of the photographs' licence details, read on 1 January 2027, are kept by the docs agent outside the repository."
  },
@@ -159,10 +159,11 @@
   ],
   "filled_by": "docs agent, 1 January 2027",
   "approved_by": null,
-  "second_check": null,
+  "second_check": "Passed. styles agent, 31 December 2026 (20:30 UTC). Rights and sources checked against the landmark policy (section 6.3); the licence, author and sha1 of its 8 Wikimedia Commons inputs confirmed on Commons the same day (CC0 three times, CC BY 2.0 three times, public domain twice, one from 1913; none share-alike). Clere's design has expired (d. 1952, so life plus 70 ended with 2022). The later parapet, awning, and roof terraces and boxes have no named designer. They are plain shapes, rest on freedom of panorama under the owner's rule, and keep the open point. The lettering, signs, window artworks, gates and the wharf sculpture are not in the model.",
   "open_points": [
    "The project's owner has not seen this model yet.",
    "Whether Clere's partners of the 1890s had a part in the design, and who designed the parapet of 1936, the awning, and the terraces and boxes on the roof, isn't known. The letter asks.",
+   "The building stands on reclaimed land near the site of Kumutoto Pā (Heritage New Zealand, List No. 9078). We found no record of a wāhi tapu here. Before the model is released on its own, the letter asks which iwi or hapū hold mana whenua here (perhaps Taranaki Whānui ki te Upoko o te Ika), and we ask them whether they object; the project's owner decides with their answer.",
    "The search of New Zealand's trade mark register, which the project's owner makes (row T41 of issue #361)."
   ]
  },
