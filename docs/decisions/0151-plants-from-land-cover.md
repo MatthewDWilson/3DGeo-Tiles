@@ -285,7 +285,8 @@ The botanical countries answer one question only: is this species native here? T
 
 **Altitude is the gap.** RESOLVE doesn't show the belts of a single mountain. The 10 m land map does show where forest gives way to scrub, grass and rock, which covers part of it. Belts of species by height are left for later:
 
-- **USGS World Ecological Land Units 2015** (250 m; climate, landform, rock type and land cover) is the best candidate: the owner found it, and it is public domain. Its climate layer was adapted from a dataset by Metzger and others that is for non-commercial use, which the record has to say. It will be compared with USGS World Terrestrial Ecosystems 2020 on one mountain.
+- **USGS World Ecological Land Units 2015** (about 250 m; climate, landform, rock type and land cover) was supplied by the owner and compared by height on seven mountains on 1 January 2027. It shows belts where RESOLVE has one zone, but they often miss the edge of the forest (Zermatt: forest to about 2,200 m, class changes at 2,700 and 3,300 m; Franz Josef: 1,200 m, and 2,200 m), and near the tops of Kilimanjaro and Mt Washington their order is reversed. It isn't used. If it ever is, the record has to say that its climate layer was adapted from a dataset for non-commercial use (Metzger and others).
+- **The forest limit from WorldCover and the ground heights** is the suggestion instead: the highest 100 m band with at least half of the peak share of trees. It needs no new data. Fire and grazing also set that limit, so it has to be tested first.
 - **The Global Ecosystems Atlas** (about 100 m; CC BY 4.0) is in beta, covers 77%, and can't be downloaded yet (planned for early 2027).
 - **One Earth's list** is not used: its terms reserve all rights, and its ecoregions come from the same study as RESOLVE.
 - **A tree line worked out from temperature** was tried at six mountains. It was close at two, and out by up to about 700 m at the others, so it isn't used.
