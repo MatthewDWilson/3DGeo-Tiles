@@ -16,7 +16,7 @@ Models of well-known buildings that the project has made itself. [ADR 0156](../d
 | First Church of Otago | Dunedin | 0.14 m | at least 2.50 m; the spire is missing | 14,182 | Out of copyright |
 | Ferry Building | Auckland | 0.16 m | 0.30 m | 14,976 | Mostly out of copyright; the fifth storey of 1988 may not be: opt-in, removed on request |
 | Old Government Buildings | Wellington | 0.23 m | 0.44 m | 14,908 | Out of copyright; opt-in and removed on request |
-| Old St Paul's | Wellington | 0.24 m | 0.85 m | 7,974 | Out of copyright, without the vestry of 1944; opt-in and removed on request |
+| Old St Paul's | Wellington | 0.24 m | 0.24 m | 7,974 | Out of copyright, without the vestry of 1944; opt-in and removed on request |
 | St Mary of the Angels | Wellington | 0.20 m; 0.11 m (median) on a survey not used for the shape | 0.46 m | 14,596 | Perhaps in copyright, through one of its two architects: opt-in, removed on request |
 | Parliamentary Library | Wellington | 0.31 m; 0.18 m without the rooflights, which are left out | 2.11 m | 14,936 | Mostly out of copyright; the rear, rebuilt in the 1990s, may not be. A government building in use: opt-in, removed on request |
 | ChristChurch Cathedral, before the 2011 earthquakes (the default) | Christchurch | 0.18 m on the roofs that still stand | 0.21 m on the same roofs; no tower or west front, which are gone | 14,698 | Out of copyright; opt-in and removed on request |
@@ -280,11 +280,12 @@ We have no Wellington site yet. For the comparison, we ran the project's roof re
 
 ## Old St Paul's, Wellington
 
-![Left, a grey shape with flat walls, no spire and no windows. Right, a white timber church with a blue-grey spire, crossed grey roofs with copper ridges, three small blue-roofed gables and dark doors](../evidence/building-models/old-st-pauls-current-code.jpg)
+![Left, a grey shape with the right roofs, but no spire and no windows. Right, a white timber church with a blue-grey spire, crossed grey roofs with copper ridges, three small blue-roofed gables and dark doors](../evidence/building-models/old-st-pauls-current-code.jpg)
 
 *From the north-west. Left: what today's code makes from the map outline and LiDAR. Right: the model. Drawn with a simple script, not in the viewer. Contains data sourced from Toitū Te Whenua Land Information New Zealand and partners, CC BY 4.0.*
 
-- **Fit:** from the 14,303 LiDAR points of 2019 to 2020 on the church, the median distance is 0.04 m, 90% are within 0.28 m, and the RMSE is 0.24 m. Today's shape has 0.08, 0.96 and 0.85 m, mostly because it loses the spire. This isn't an independent test, because the model was shaped from the same survey.
+- **Fit:** from the 14,303 LiDAR points of 2019 to 2020 on the church, the median distance is 0.04 m, 90% are within 0.28 m, and the RMSE is 0.24 m. Today's shape has 0.05, 0.24 and 0.24 m, so it fits the points equally well. Without the points on the vestry of 1944, which the model leaves out, the RMSE is 0.15 m for the model and 0.25 m for today's shape. This isn't an independent test, because the model was shaped from the same survey.
+- **The gain is in the spire and the walls.** Today's shape has no spire: the LiDAR has only four points on it. It also has no windows, doors or colours.
 - **The tower, and the windows and doors of the west front,** are measured from three photographs of 2016. Sizes read from two of them agree within about 0.2 m.
 - **The windows of the north and south sides** are each measured from one photograph, within about 0.5 m.
 - **Guesses:** the windows of the south transept, the small transepts, the east end and the choir vestry, and the last window of the south aisle. No open photograph shows them.
