@@ -22,6 +22,7 @@ DIGESTS = {
     "ferry_building_auckland": "4c0eee1c9b58366c",
     "first_church_otago": "3eab375a58bb2599",
     "good_shepherd_tekapo": "91c5eef6d5968ac2",
+    "knox_church_dunedin": "4fb06b225aa50125",
     "larnach_castle": "68e3e99d33470830",
     "old_bank_arcade_wellington": "3cbc65825f48a391",
     "old_government_buildings": "2c7f3bf70f81729b",
@@ -358,6 +359,20 @@ def test_otago_clocktower_matches_its_measurements() -> None:
     assert len(tips) == 4
     middle = np.mean([v.mean(axis=0)[:2] for v in tips], axis=0)
     assert middle == pytest.approx(dials[:, :2].mean(axis=0), abs=0.02)
+
+
+def test_knox_church_dunedin_matches_its_measurements() -> None:
+    """The spire over the anchor, four pinnacles round it at the height that LiDAR gives, and
+    the ridge of the nave."""
+    m = models.build("knox_church_dunedin")
+    metal = np.concatenate([s.vertices for s in m.solids if s.material == "metal"])
+    assert metal[:, :2].mean(axis=0) == pytest.approx([0.0, 0.0], abs=0.01)
+    trim = [s.vertices for s in m.solids if s.material == "trim"]
+    tips = [v for v in trim if v[:, 2].max() == pytest.approx(40.1 - 13.0, abs=0.001)]
+    assert len(tips) == 4
+    assert np.mean([v.mean(axis=0)[:2] for v in tips], axis=0) == pytest.approx([0, 0], abs=0.01)
+    slate = np.concatenate([s.vertices for s in m.solids if s.material == "slate"])
+    assert slate[:, 2].max() == pytest.approx(32.84 - 13.0, abs=0.001)
 
 
 def _groups() -> dict[str, list[models.Record]]:

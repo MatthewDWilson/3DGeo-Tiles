@@ -24,6 +24,7 @@ Models of well-known buildings that the project has made itself. [ADR 0156](../d
 | Old Bank Arcade | Wellington | 0.24 m; 0.13 m on the fronts of No. 1 | 0.53 m | 14,884 | Out of copyright, with one open question; opt-in and removed on request |
 | Auckland Town Hall | Auckland | 0.26 m; 0.17 m on the tower | 0.61 m | 14,908 | Out of copyright; opt-in and removed on request |
 | Clock tower building, University of Otago | Dunedin | 0.14 m; 0.10 m on the tower | 0.28 m; 2.58 m on the tower, which it loses | 14,976 | Out of copyright; opt-in and removed on request |
+| Knox Church | Dunedin | 0.14 m; 0.07 m on the spire | 0.92 m; the tower is missing | 14,020 | Out of copyright; opt-in and removed on request |
 | ChristChurch Cathedral, before the 2011 earthquakes (the default) | Christchurch | 0.18 m on the roofs that still stand | 0.21 m on the same roofs; no tower or west front, which are gone | 14,698 | Out of copyright; opt-in and removed on request |
 | ChristChurch Cathedral, as surveyed in December 2024 | Christchurch | 0.15 m (median, not RMSE) from a 1 m grid | 0.31 m (median) | 7,954 | As above |
 
@@ -459,3 +460,26 @@ Distance from the LiDAR points of 2021, in metres:
 - **Not seen:** the back and the two ends, which no open photograph that we found shows. They are plain walls. A photograph under CC BY or CC0 would let us finish them.
 - **Left out:** the carving, the drain pipes and most of the ironwork on the tower's roof.
 - **Rights:** the designers died in 1912 and 1948, so the design is out of copyright. We didn't find who designed the strengthening work of the 1960s.
+
+## Knox Church, Dunedin
+
+![Left, a plain grey church with one odd spike and no tower. Right, the model with its tall pale spire, pinnacles, dark walls with pale edges, pointed windows and a slate roof](../evidence/building-models/knox-church-current-code.jpg)
+
+*From the street, to the south-east. Left: what today's code makes from the map outline and LiDAR. Right: the model. Drawn with a simple script, not in the viewer. Contains data sourced from Otago Regional Council and Toitū Te Whenua Land Information New Zealand, CC BY 4.0.*
+
+A church of dark stone with pale edges, opened in 1876. Robert Lawson designed it, as he did First Church. Its spire stands 47 m above the ground beside it.
+
+Distance from the LiDAR points of 2021, in metres:
+
+| Part | Points | Model: median | 90% within | RMSE | Today: median | 90% within | RMSE |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Whole building | 5,448 | 0.04 | 0.09 | **0.14** | 0.03 | 0.32 | **0.92** |
+| Roofs | 5,022 | 0.04 | 0.09 | **0.07** | 0.02 | 0.18 | **0.24** |
+| Tower, up to 22.8 m | 88 | 0.05 | 0.13 | **0.08** | 6.84 | 9.85 | **6.93** |
+| Pinnacles and spire, above 22.8 m | 248 | 0.02 | 0.13 | **0.07** | not used | | |
+
+- **What it adds:** the tower and the spire. The survey marks most of their points as high vegetation, and today's code doesn't use those for buildings.
+- **Measured in photographs:** one of about 1906 and two of 2023. We worked out where the three cameras stood from points that LiDAR shows, then read off the windows, doors and buttresses.
+- **Partly unseen:** no open photograph that we found shows the back, and only one, of about 1925, shows the uphill side. The back has plain walls. Most of the uphill side is a copy of the street side.
+- **Left out:** the window tracery, the carvings, the ridge ornaments and a low flat block at the back, which is probably an extension of 2001.
+- **Rights:** Lawson died in 1902, so the design is out of copyright. We found no designer named for the later work.
