@@ -2,6 +2,13 @@
 
 All notable changes to 3DGeo-Tiles are recorded here. The format loosely follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions follow [Semantic Versioning](https://semver.org); see `VERSIONING.md` for the project's policy and why it starts at 0.1.0.
 
+## [0.290.3] — 2026-12-31
+- **OpenStreetMap areas keep `start_date` and `man_made`** (register row 47, found by docs; and V2b's tank, silo and water-tower looks, which match a building's own `man_made`). Landmark looks with `built_years` (0.288.6) fall back to a building's OSM `start_date` when the register gives no year, but `osm.way_tags` never fetched that tag, so the fallback never applied. New locks fetch it. A lock made before keeps its own keys, and is fetched again exactly as locked, through `overpass.OLDER_AREA_KEYS`. No product changes until a style uses `built_years` (the church split, #422).
+## [0.290.2] — 2026-12-31
+
+### Added
+- **What each input adds to a product** (`scripts/evaluate/input_removal.py`; METHODS section 12): Zurich built with everything, then without one input at a time, then from global data only, and scored against the official buildings and the LiDAR. Without LiDAR the median building is 5.1 m too short; without the national terrain, 5.9 m. The experiment has its own profile, `ch-zurich-global`. No product changes.
+
 ## [0.290.1] — 2026-12-31
 
 ### Added
