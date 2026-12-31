@@ -1069,14 +1069,14 @@ def hidden_heights(
     dem: Any,
     dsm: Any,
     under_deck: Collection[str],
-) -> dict[str, Heights]:
+) -> tuple[dict[str, Heights], set[str]]:
     """The heights of the buildings that would be as tall as the trees over them (ADR 0016):
     those with neither a roof from roofer nor enough building points, whose height would
     come from the DSM, under trees for the most part.
 
     The roof found among the tree points gives the height. Without one, it is the mapped
     height or storeys, else the default, but never above the DSM: a building can't stand
-    higher than the trees that hide it."""
+    higher than the trees that hide it. Also returns those that this limit lowered."""
     tall: dict[str, Heights] = {}
     for b in job["buildings"]:
         fid = b["feature_id"]
@@ -1096,6 +1096,7 @@ def hidden_heights(
     )  # fmt: skip
     mapped = {b["feature_id"]: (b["height_m"], b["num_floors"]) for b in job["buildings"]}
     out: dict[str, Heights] = {}
+    capped: set[str] = set()
     for fid, seen in found.items():
         top = tall[fid]
         if seen.roof is not None:
@@ -1104,8 +1105,11 @@ def hidden_heights(
             )
             continue
         h = lod1_heights(polys[fid], dem, None, np.zeros(0), *mapped[fid])
-        out[fid] = replace(h, roof=min(h.roof, top.roof))
-    return out
+        if h.roof > top.roof:
+            capped.add(fid)
+            h = replace(h, roof=top.roof)
+        out[fid] = h
+    return out, capped
 
 
 def process_batch(job: dict[str, Any]) -> dict[str, Any]:
@@ -1153,11 +1157,10 @@ def process_batch(job: dict[str, Any]) -> dict[str, Any]:
         fid: under_deck.get(fid, 0) + checked.removed.get(fid, 0) + under_leaves.get(fid, 0)
         for fid in under_deck.keys() | checked.removed.keys() | under_leaves.keys()
     }
-    hidden = (
-        hidden_heights(job, features, polys, class6, dem, dsm, under_deck)
-        if dsm is not None and job.get("under_trees")
-        else {}
-    )
+    hidden: dict[str, Heights] = {}
+    capped: set[str] = set()
+    if dsm is not None and job.get("under_trees"):
+        hidden, capped = hidden_heights(job, features, polys, class6, dem, dsm, under_deck)
     ortho = rasterio.open(job["ortho"]) if job["ortho"] else None
     terrain_at = TerrainAt(job["terrain_meshes"], job["l3_size"])
 
@@ -1355,6 +1358,7 @@ def process_batch(job: dict[str, Any]) -> dict[str, Any]:
         "solid_roofs": None if trees is None else trees.summary(),
         "under_leaves": sorted(under_leaves),
         "under_trees": {fid: h.source for fid, h in sorted(hidden.items())},
+        "under_trees_capped": sorted(capped),
     }
 
 
@@ -3580,6 +3584,8 @@ class BuildingsStage:
                     s: sorted(f for f, v in hidden.items() if v == s)
                     for s in sorted(set(hidden.values()))
                 },
+                # a mapped or default height lowered to the top of the trees
+                "capped": sorted(f for r in results.values() for f in r["under_trees_capped"]),
             }
         if bridge_lines and results:
             qa["under_deck"] = sorted(fid for r in results.values() for fid in r["under_deck"])

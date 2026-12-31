@@ -297,6 +297,8 @@ def test_the_height_never_comes_from_the_trees(
     laz, polys = woods
     dem, dsm = _Raster(tmp_path / "dem.tif", 0.0).ds, _Raster(tmp_path / "dsm.tif", 17.0).ds
 
+    limited: list[set[str]] = []
+
     def heights(mapped: float | None, **kw: Any) -> Any:
         job = {
             "laz": [laz],
@@ -306,10 +308,12 @@ def test_the_height_never_comes_from_the_trees(
             ],
         }
         args: dict[str, Any] = {"features": {}, "class6": {}, "under_deck": {}, **kw}
-        return stage.hidden_heights(
+        got, capped = stage.hidden_heights(
             job, args["features"], polys, args["class6"], dem, kw.get("dsm", dsm),
             args["under_deck"],
         )  # fmt: skip
+        limited.append(capped)
+        return got
 
     got = heights(None)
     assert {f: h.source for f, h in got.items()} == {
@@ -320,7 +324,9 @@ def test_the_height_never_comes_from_the_trees(
     mapped = heights(4.0)["no_roof"]
     assert (mapped.source, mapped.roof - mapped.ground) == ("overture", pytest.approx(4.0))
     # a mapped height above the trees can't be right
+    assert limited == [set(), set()]
     assert heights(40.0)["no_roof"].roof == pytest.approx(17.0)
+    assert limited[-1] == {"no_roof"}
     low = _Raster(tmp_path / "low.tif", 3.0).ds
     assert heights(None, dsm=low)["no_roof"].roof == pytest.approx(3.0)
     assert heights(None, dsm=low)["no_roof"].source == "default"
@@ -344,5 +350,5 @@ def test_a_roofer_model_is_left_alone(woods: tuple[str, dict[str, Any]], tmp_pat
         ({"rf_success": False}, True),
     ):
         feat = SimpleNamespace(attributes=attrs)
-        got = stage.hidden_heights(job, {"shed": feat}, polys, {}, dem, ds, {})  # type: ignore[dict-item]
+        got, _ = stage.hidden_heights(job, {"shed": feat}, polys, {}, dem, ds, {})  # type: ignore[dict-item]
         assert ("shed" in got) is touched
