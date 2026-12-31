@@ -35,7 +35,16 @@ def test_the_file_matches_its_schema() -> None:
         (LIBRARY_DIR / "reference_licences.schema.json").read_text(encoding="utf-8")
     )
     jsonschema.Draft202012Validator(schema).validate(DOC)
-    assert DOC["allowed"] == ["CC-BY-4.0", "CC0-1.0", "public-domain"]
+    # CC BY in any version, ported ones included, as the owner ruled (hub #65, 31 December 2026)
+    assert DOC["allowed"] == [
+        "CC-BY-2.0",
+        "CC-BY-2.5",
+        "CC-BY-3.0",
+        "CC-BY-3.0-NZ",
+        "CC-BY-4.0",
+        "CC0-1.0",
+        "public-domain",
+    ]
 
 
 def test_the_file_is_written_sorted() -> None:

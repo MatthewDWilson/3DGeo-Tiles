@@ -2,6 +2,11 @@
 
 All notable changes to 3DGeo-Tiles are recorded here. The format loosely follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions follow [Semantic Versioning](https://semver.org); see `VERSIONING.md` for the project's policy and why it starts at 0.1.0.
 
+## [0.289.1] — 2026-12-31
+
+### Changed
+- **Plant sources may be under any version of CC BY** (ADR 0158 note; the owner, hub #65, 31 December: CC BY 2.0, 2.5 and 3.0 are fine). `reference_licences.json` `allowed` gains `CC-BY-2.0`, `CC-BY-2.5`, `CC-BY-3.0` and `CC-BY-3.0-NZ` (version 1.1.0). Share-alike and non-commercial licences stay outside. No product changes.
+
 ## [0.289.0] — 2026-12-31
 
 ### Changed
