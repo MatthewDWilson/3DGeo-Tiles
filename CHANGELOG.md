@@ -2,6 +2,17 @@
 
 All notable changes to 3DGeo-Tiles are recorded here. The format loosely follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions follow [Semantic Versioning](https://semver.org); see `VERSIONING.md` for the project's policy and why it starts at 0.1.0.
 
+## [0.290.0] — 2026-12-31
+
+### Added
+- **Nine plants of the forest floor** (tree library 1.48.0; asked for and approved by the owner on hub #65, 30 December 2026): woodland sedge, bilberry, cottongrass, sword fern, bramble, prayer plant, vegetable fern, understorey palm and wild coffee, of 88 to 120 triangles each. The low-plant lists of the forest biomes 1, 2, 4, 5, 6 and 12 and the tundra (11) name them.
+### Changed
+- **Sizes of four desert plants and the crown fern**, after a check against open sources: hedgehog cactus, tree euphorbia, ruschia, desert bunchgrass; crown fern fronds 17 cm wide.
+- **The yucca keeps its leaves at 150 m.** Yucca and sotol have more and narrower leaves.
+- **Sources of the 13 desert plants and bracken** are CC BY 4.0, CC0 or public domain works, each with its licence on record.
+### Known limits
+- The ground cover stage doesn't place the nine new plants yet; that follows in a pull request of its own.
+
 ## [0.289.4] — 2026-12-31
 
 ### Added
