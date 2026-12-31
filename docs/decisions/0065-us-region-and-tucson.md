@@ -95,6 +95,8 @@ The human asked for it on the Tucson review (#29): "a second AOI with a golf cou
 - **Enough of them:** those more than `over_m` = 3 m above the ordinary points (their 99th percentile) number at least `min_points` = 50 and `min_share` = 15% of the ordinary points.
 - **Over enough of the building:** they lie over at least `min_cover` = 10% of the outline. A wall that a low building shares with a tower does not.
 
+**The margin of 0.5 m stays out of other buildings.** A point there that is over another building's own footprint stays noise. The first real build of Tucson showed why: 251f6444, a building 10 m high beside the Legal Services Building, got the points of the tower's wall along its edge, and roofer made a fin of 79 m on it.
+
 The decision is made once per building over all its tiles: One South Church lies in two. The buildings stage reads the tiles after this, so its surface check (ADR 0016) applies to these points too: where a site has its own DSM, a top that stands far above it is looked at again like a crane. Where the DSM is made from the LiDAR, as at Tucson, it is made after this step, or that check would cut the tops off again.
 
 **Why joined is not enough.** A first version asked only for the join and 50 points. It also took crane jibs at Auckland and Luxembourg, overhead lines, and reflections from glass roofs at Christchurch and Luxembourg:
@@ -109,7 +111,7 @@ The decision is made once per building over all its tiles: One South Church lies
 
 | Site | Outlines with at least 50 noise points above the building, over at least 10% of it | Outlines changed |
 |---|---|---|
-| Tucson | 4 | 4: the three towers and a roof piece (117,797 points) |
+| Tucson | 4 | 4: the three towers and a roof piece (107,629 points) |
 | Auckland | 23 | 0 |
 | Christchurch, Luxembourg | 4 each | 0 |
 | Burlington, Catalina, Franz Josef, Kaiapoi, Northland, Ottawa | 0 | 0 |

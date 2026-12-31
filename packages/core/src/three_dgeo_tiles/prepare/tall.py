@@ -15,6 +15,9 @@ A building's noise points become building points when they are its top:
 - and they lie over at least ``min_cover`` of the outline (1 m cells). A wall that the
   building shares with a tower does not.
 
+The outlines are a little wider than the buildings. A point in that margin that is over
+another building's own footprint stays noise: it would be a fin on that building's roof.
+
 The tiles are searched while they are prepared (:class:`TopFinder`), and the decision is
 made once per building over all its tiles (:func:`restore_tops`).
 """
@@ -160,9 +163,14 @@ def _read(laz: Path) -> tuple[NDArray[Any], dict[str, Any]]:
 
 
 def restore_tops(
-    tiles: Sequence[Path], outlines: Sequence[Any], rc: Mapping[str, Any], aoi: Any
+    tiles: Sequence[Path],
+    outlines: Sequence[Any],
+    rc: Mapping[str, Any],
+    aoi: Any,
+    footprints: Sequence[Any],
 ) -> dict[str, Any]:
     """Give the tops of ``outlines`` the building class in the prepared ``tiles``.
+    ``footprints``: every building's own outline, without the margin.
 
     Returns the outlines changed (by position) and the points changed by class, all and
     inside ``aoi``. Only a tile with a changed point is written again, and only the class
@@ -199,6 +207,8 @@ def restore_tops(
             at = at[shapely.intersects_xy(outlines[k], a["X"][at], a["Y"][at])]
             xyz = np.column_stack([a[c][at].astype(np.float64) for c in ("X", "Y", "Z")])
             parts.setdefault(int(k), []).append((laz, at, xyz, a["Classification"][at].copy()))
+    own = shapely.STRtree(footprints)
+    inner = shapely.buffer(np.asarray(outlines, dtype=object), -float(rc["buffer_m"]))
     take: dict[Path, list[NDArray[np.int64]]] = {}
     changed = []
     for k, found in sorted(parts.items()):
@@ -207,6 +217,9 @@ def restore_tops(
         got = building_top(xyz, noise, float(outlines[k].area), rule)
         if not got.any():
             continue
+        out = np.flatnonzero(got & ~shapely.intersects_xy(inner[k], xyz[:, 0], xyz[:, 1]))
+        hit, _ = own.query(shapely.points(xyz[out, :2]), predicate="intersects")
+        got[out[np.unique(hit)]] = False
         changed.append(k)
         for (laz, at, _, _), part in zip(
             found, np.split(got, np.cumsum([len(p[1]) for p in found])[:-1]), strict=True
