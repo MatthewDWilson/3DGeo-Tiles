@@ -142,7 +142,7 @@ def test_the_library_data_load_and_every_tree_candidate_resolves() -> None:
     trees = rg_mod.candidates("trees")
     assert trees and all(vs._recorded_of(c.name) is not None for c in trees)
     assert rg_mod.candidates("low")
-    assert set(rg_mod.digests()) == {"ranges.json", "areas.geojson"}
+    assert set(rg_mod.digests()) == {"ranges.json", "areas.geojson", "gaps.geojson"}
     assert rg_mod.asset_credit()["licence"] == "CC-BY-4.0"
 
 
@@ -227,3 +227,28 @@ def test_gaps_file_and_points(tmp_path: Path) -> None:
     at = rg_mod.gaps_at(gs, [170.1, 171.0], [-43.0, -43.0])
     assert at == [frozenset({"Nothofagus", "Fuscospora"}), frozenset()]
     assert rg_mod.gaps(_box(170.2, -43.0), tmp_path / "none.geojson") == ()
+
+
+def test_westland_loses_its_beech_only_inside_the_gap() -> None:
+    """The shipped gap: Franz Josef and Hokitika are in it, Haast and Arthur's Pass aren't.
+    The rest of the forest row stays."""
+    from three_dgeo_tiles.vegetation import mixes
+
+    table = mixes.load()
+    places = {
+        "Franz Josef": (170.18, -43.39, 194, 10, False),
+        "Hokitika": (170.97, -42.72, 180, 4, False),
+        "Haast": (169.04, -43.88, 180, 4, True),
+        "Arthur's Pass": (171.56, -42.94, 194, 10, True),
+    }
+    for name, (lon, lat, eco, biome, beech) in places.items():
+        box = _box(lon, lat, 0.05)
+        absent = rg_mod.gaps_at(rg_mod.gaps(box), [lon], [lat])
+        row = table.pick(land="forest", origin="unknown", leaf_type=None, eco_id=eco,
+                         biome=biome, realm="Australasia", country="NZ")  # fmt: skip
+        assert row is not None and "Nothofagus" in row.trees
+        f = rg_mod.filter_entries(row.trees, kind="trees", land="forest", origin="unknown",
+                                  biome=biome, areas=rg_mod.site_areas(box),
+                                  absent=absent[0] if absent else frozenset())  # fmt: skip
+        assert any(n.startswith("Nothofagus") for n in f.weights) is beech, name
+        assert {"Metrosideros", "Weinmannia", "Podocarpus"} <= set(f.weights), name

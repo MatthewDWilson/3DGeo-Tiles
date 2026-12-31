@@ -6403,6 +6403,14 @@
 "wet tropical"
 ]
 },
+"Dracophyllum": {
+"native": "ATP CTM NFK NSW NWC NZN NZS QLD TAS",
+"climates": [
+"subtropical",
+"subalpine or subarctic",
+"temperate"
+]
+},
 "Drimys": {
 "native": "AGE AGS BOL BZC BZE BZL BZN BZS CLC CLM CLS COS ECU ELS GUA HON JNF MXC MXE MXG MXS MXT NIC PAN PAR PER VEN",
 "climates": [
