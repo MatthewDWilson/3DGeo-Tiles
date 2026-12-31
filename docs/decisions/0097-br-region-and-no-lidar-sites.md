@@ -282,7 +282,7 @@ Evidence: `docs/evidence/water/christchurch-observed-colour.jpg` and `docs/evide
 **Known limits:**
 - **One colour per body.** The Hokianga Harbour is one polygon covering the open harbour and a tidal arm of channels, mud flats and mangroves. Its median is a blend of the two. The open harbour, pale and milky green in the imagery (sediment and surf), renders darker and greener than it looks; the tidal arm comes closer. No size cap was added: the result is closer to the imagery than the blue was in both parts. A per-area colour (for example, the imagery smoothed over a few hundred metres) would be the fix, and is not done here.
 - **Tide and season.** The colour is whatever the imagery shows: tidal mud at low water, algae or a sediment plume on the day of capture.
-- **Narrow rivers and streams.** A river narrower than the 30 m shore gradient renders lighter than its observed colour. Its inset is empty, so the median is taken over the whole outline, which can include overhanging trees and bank shadow. That is one reason the Avon's observed colour is so dark.
+- **Narrow rivers and streams.** A river narrower than the 30 m shore gradient renders lighter than its observed colour. Its inset is empty, so the median is taken over the whole outline, which can include overhanging trees and bank shadow. That is one reason the Avon's observed colour is so dark. *(Since 31 December 2026 trees are left out; see "Amendment: a fair sample of each water body" at the end.)*
 - **Small bodies** (fewer than 100 usable pixels: most swimming pools and small ponds), channels drawn from lines, and dry beds keep the style's colour.
 - **Christchurch AOI:** neither the Heathcote nor the estuary is inside `aois/christchurch-central.geojson`, so they were not checked.
 - **Seeds:** the version bump changes the style reference `default@1.17.0`. That reference is part of every §5.10 seed, so every product built with the default style also gets new generated choices, such as facade colours and window variants. This is visible in the evidence, for example as one building's new facade.
@@ -340,3 +340,30 @@ Evidence: `docs/evidence/water/christchurch-observed-colour.jpg` and `docs/evide
 - **Evidence:** ten forests with LiDAR ([METHODS.md](../METHODS.md), section 12). The mean RMSE under forest would go from 9.3 m to 7.5 m. It is better at 8 sites and worse at 2: Nordmarka (6.3 to 8.3 m) and Northland (4.0 to 4.4 m).
 - **Limit:** the form of the rule was chosen after seeing these sites.
 - **What it means for products:** in closed forest without LiDAR, expect a ground error of 3.8 to 16.3 m RMSE, mostly too high.
+
+## Amendment: a fair sample of each water body (register row 58, 2026-12-31)
+
+**The fault.** At Kaiapoi, one part of the Kaiapoi River was olive brown between blue parts, with a sharp line where the map divides the river. The photo was read 30 m inside each outline. The river is about 50 m wide, so only 591 of that part's 58,749 m² were left, all at one wide spot, and willows stand there. The other two parts had no pixels at all and kept the style's blue.
+
+**The decision** (`water/observed.py`):
+1. **A fair share.** The pixels 30 m inside the outline count only if they are at least `min_share` (10%) of the body. Otherwise 10 m is tried, then 3 m, then the whole outline. Below 10% even then, the body keeps the style's colours.
+2. **No trees, boats or bridges.** Pixels where the measured surface model is more than 2 m above the ground are left out. Without a measured surface model, the imagery's NDVI is used (above 0.3 is a plant), where it has a near-infrared band. A colour test was considered and rejected: water with algae is green too. A modelled surface (30 m cells) can't show which pixels, so it isn't used.
+3. **One river, one colour.** Parts that touch and have the same name are read together. Unnamed parts, and parts with different names, keep their own colours: the Rhine and the harbour basins at Basel really differ.
+
+QA (`observed_colour`) names how trees were found and lists the bodies that kept the style's colours.
+
+**The evidence**, from the same photos before and after:
+
+| Site | Body | Before | After |
+|---|---|---|---|
+| Kaiapoi | Kaiapoi River, three parts | `#7a7961`, style, style | `#3d464a` for all three (10 m inside, 33% seen) |
+| Kaiapoi | Cam River | `#4b5452` | `#485253` |
+| Christchurch | Avon, two parts | `#2a3529`, `#293528` | `#262e28`, `#242f27` |
+| Christchurch | Albert Lake | `#576a4d` | `#647456` |
+| Northland rural | Hokianga Harbour | `#556b55` | `#5c6f59` |
+| Basel | Wiese | `#2d3121` | `#26261a` |
+
+At Ottawa, Burlington, Emmendingen, Mamirauá and Basel, no body's drawn colour changes by more than 3 of 255.
+
+- **Both rules are needed.** At the Kaiapoi willows the surface model stands only 0.3 m above the ground (median): the LiDAR survey does not show most of them. The height test alone would have left the river olive.
+- **The limits:** a body mostly under trees that the survey does not show still takes their colour. Two parts of one river without names can still differ.

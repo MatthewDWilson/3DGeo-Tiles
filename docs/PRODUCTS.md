@@ -295,7 +295,7 @@ This column records what the style chose for each feature. Only keys that apply 
 | road, rail | `surface_colour`, `width_m` | Colour and width drawn |
 | water | `colour`, `alpha` | Colour and opacity |
 | | `shore_colour`, `gradient_m`, `far_colour`, `far_gradient_m` | Colours near and far from the shore, and how far they reach |
-| | `sediment`, `ripple`, `observed_colour` | Settings of these effects, where the style has them. `observed_colour` includes the colour measured in the imagery |
+| | `sediment`, `ripple`, `observed_colour` | Settings of these effects, where the style has them. `observed_colour` includes the colour measured in the imagery (`rgb`), the pixels used, how far inside the outline they are (`inset_used_m`) and the share of the body they cover |
 | | `dry_bed` | For a dry bed, in place of all the others |
 | tree | `archetype`, `detail`, `crown_colour` | Form, mesh detail (`high` or `low`) and colour |
 | | `vegetation_context` | `street_tree`, `garden`, `park`, `woodland`, `riparian`, `wetland`, `mangrove`, `shelterbelt` or `other` |

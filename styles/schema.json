@@ -676,11 +676,12 @@
           "type": "object",
           "additionalProperties": false,
           "required": ["strength"],
-          "description": "Hub #24 item 3: tint each water body towards its median colour in the build's imagery (e.g. the Sentinel-2 TCI), so a sediment-laden river reads brown and a black-water river dark. strength 1 takes the observed colour for the deep water and shifts the shore and far colours by the same amount. Pixels are taken inset_m inside the outline (banks and mixed pixels out), and any pixel with a channel above max_value (cloud, glint) or at 0 (no data) is skipped. Bodies with fewer than min_pixels usable pixels keep the style colours. Off when absent.",
+          "description": "Hub #24 item 3: tint each water body towards its median colour in the build's imagery (e.g. the Sentinel-2 TCI), so a sediment-laden river reads brown and a black-water river dark. strength 1 takes the observed colour for the deep water and shifts the shore and far colours by the same amount. Pixels are taken inset_m inside the outline (banks and mixed pixels out); where these are less than min_share of the body (default 0.1), a third of that distance, a tenth or none is used. Any pixel with a channel above max_value (cloud, glint) or at 0 (no data) is skipped, and so is one where the measured surface (or, without one, the NDVI) shows a tree, boat or bridge over the water. Touching parts with the same name have one colour. Bodies with fewer than min_pixels usable pixels, or less than min_share, keep the style colours. Off when absent.",
           "properties": {
             "strength": {"$ref": "#/$defs/unit"},
             "inset_m": {"type": "number", "minimum": 0},
             "min_pixels": {"type": "integer", "minimum": 1},
+            "min_share": {"$ref": "#/$defs/unit"},
             "max_value": {"type": "integer", "minimum": 1, "maximum": 255},
             "render": {
               "type": "object",

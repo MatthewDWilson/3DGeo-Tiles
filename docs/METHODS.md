@@ -1733,6 +1733,7 @@ The Canterbury style sets darker grey-green colours (`#41494c`, shore `#5e6d69`,
 - **DEM P5 fallback:** the fallback level lies below most of an interpolated DEM. Such surfaces depend on the terrain clamp, and their confidence is low (0.4).
 - **Channel widths:** widths are by class, not measured. A channel is not cut where a drain passes under a road in a culvert; the road (+0.15 m) is drawn over it.
 - **Intermittent water:** an intermittent body gets a water surface unless the evidence shows that it is dry, in which case it is drawn as a dry bed (ADR 0066).
+- **Colour from the imagery** (`water.observed_colour`): the median of the photo inside the body. It is read 30 m inside the outline, or closer to the bank where that leaves less than 10% of the body. Trees, boats and bridges over the water are left out by the surface model (or the NDVI). Parts of one river that touch and have the same name share a colour. A body with too little to see keeps the style's colours ([ADR 0097](decisions/0097-br-region-and-no-lidar-sites.md), amended). Trees that the LiDAR survey does not show can still tint a small body.
 - **Shading:** the shore gradient measures distance to the polygon edge, not water depth. The sediment tint has no flow direction, so it is also applied where a river flows out of a lake; the Swiss style turns it off for that reason.
 - **No hull fallback:** water is built only where Overture has polygons or lines. A concave-hull fallback from class-9 points is not implemented.
 
@@ -1746,6 +1747,7 @@ The Canterbury style sets darker grey-green colours (`#41494c`, shore `#5e6d69`,
 - `three_dgeo_tiles/water/satellite.py`; `three_dgeo_tiles/water/stage.py:WaterStage._water_frequency`, `sentinel2_check`; `three_dgeo_tiles/sources/stac_series.py`: Sentinel-2 water frequency and the comparison (ADR 0067).
 - `three_dgeo_tiles/water/dryness.py:decide`, `imagery_evidence`, `PointCounts`, `bed_colours`: the rule, its evidence and the dry-bed colours.
 - `three_dgeo_tiles/prepare/dsm.py:ndwi_raster`, `index_raster`: the NDWI raster from the imagery's green and NIR bands.
+- `three_dgeo_tiles/water/observed.py:observed_colours`, `hidden_pixels`: each water body's colour in the imagery (ADR 0097).
 - `three_dgeo_tiles/water/stage.py:shore_distance`, `graded_colours`: vertex distance to the banks; shore, deep and far colour ramp.
 - `three_dgeo_tiles/water/stage.py:outlets`, `sediment_tint`: river-mouth points and the sediment blend (ADR 0047).
 - `three_dgeo_tiles/water/stage.py:WaterStage._qa`: coverage, class-9 and gap-line QA.

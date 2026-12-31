@@ -81,6 +81,7 @@ from three_dgeo_tiles.water.dryness import (
     decide,
     imagery_evidence,
 )
+from three_dgeo_tiles.water.observed import Observed, hidden_pixels, observed_colours
 from three_dgeo_tiles.water.satellite import WaterFrequency, scene_jobs, scene_water
 
 log = get_logger(__name__)
@@ -218,38 +219,6 @@ def _blurred_ortho(path: Path, sigma_m: float) -> tuple[npt.NDArray[np.uint8], A
     sigma = sigma_m / abs(tf.a)
     out = np.stack([ndimage.gaussian_filter(b.astype(np.float32), sigma) for b in img])
     return np.clip(np.rint(out), 0, 255).astype(np.uint8), tf
-
-
-def observed_colour(
-    geom: BaseGeometry,
-    ortho: npt.NDArray[np.uint8] | None,
-    ortho_transform: Any,
-    inset_m: float,
-    max_value: int,
-    min_pixels: int,
-) -> tuple[tuple[int, int, int] | None, int]:
-    """(median RGB or None, usable pixels) of the imagery inside a water body (hub #24
-    item 3): ``inset_m`` inside the outline (or the whole outline where the inset is
-    empty), without pixels at 0 (no data) or with any channel above ``max_value``
-    (cloud, glint). None below ``min_pixels``."""
-    from rasterio.features import geometry_mask
-
-    if ortho is None or ortho_transform is None or geom.is_empty:
-        return None, 0
-    inner = geom.buffer(-inset_m) if inset_m > 0 else geom
-    if inner.is_empty:
-        inner = geom
-    inside = geometry_mask(
-        [inner], out_shape=ortho.shape[1:], transform=ortho_transform, invert=True
-    )
-    px = ortho[:3][:, inside].T
-    ok = (px.max(axis=1) <= max_value) & (px.min(axis=1) > 0)
-    px = px[ok]
-    if len(px) < min_pixels:
-        return None, len(px)
-    med = np.median(px.astype(float), axis=0)
-    r, g, b = (round(float(v)) for v in med)
-    return (r, g, b), len(px)
 
 
 RGBA = tuple[int, int, int, int]
@@ -444,8 +413,9 @@ class WaterStage:
     # 7: far colour and river-mouth sediment (#52)
     # 10: Sentinel-2 water evidence (ADR 0067); 9: dry beds (ADR 0066);
     # 8: licence_refs list every source (#62); 11: the layer root always refines (hub
-    # #24); 12: observed colour (hub #24 item 3)
-    algorithm_version = "12"
+    # #24); 12: observed colour (hub #24 item 3); 13: not under trees, from a fair share of
+    # the body, and one for the parts of a river (register row 58)
+    algorithm_version = "13"
     writes_tileset = True  # tiles.version enters the fingerprint (ADR 0087)
     upstream: tuple[str, ...] = ("prepare", "features", "terrain")
     lock_roles: tuple[str, ...] = ("satellite_series",)
@@ -600,7 +570,17 @@ class WaterStage:
             if obs_cfg and "ortho" in prep.outputs
             else (None, None)
         )
-        n_observed = 0
+        observed: dict[str, Observed] = {}
+        hidden_by = "none"
+        if obs_cfg and obs_img is not None:
+            covered, hidden_by = self._hidden(ctx, prep, obs_img, obs_tf)
+            open_water = [
+                (fid, g)
+                for fid, g in surfaces
+                if fid not in is_channel and (states.get(fid) or {}).get("state") != DRY
+            ]
+            names = {fid: recs[fid].get("name") for fid, _ in open_water}
+            observed = observed_colours(open_water, names, obs_img, obs_tf, obs_cfg, covered)
 
         off = float(cfg["surface_offset_m"])
         drape_cfg = {
@@ -648,22 +628,16 @@ class WaterStage:
                 )
                 n_mouths += len(mouths) > 0
                 f_rgba, f_shore, f_far = rgba, shore, far
-                obs: tuple[int, int, int] | None = None
-                obs_n = 0
-                if obs_cfg and not channel and not dry:
-                    obs, obs_n = observed_colour(
-                        geom, obs_img, obs_tf, float(obs_cfg.get("inset_m", 30.0)),
-                        int(obs_cfg.get("max_value", 200)), int(obs_cfg.get("min_pixels", 100)),
-                    )  # fmt: skip
-                    if obs is not None:
-                        n_observed += 1
-                        target = np.asarray(obs, float)
-                        rend = obs_cfg.get("render")
-                        if rend:  # solve so the rendered water shows the observed colour
-                            target = solve_render(target, rend["samples"])
-                        by = float(obs_cfg["strength"]) * (target - np.asarray(rgba[:3], float))
-                        f_rgba = shifted(rgba, by) or rgba
-                        f_shore, f_far = shifted(shore, by), shifted(far, by)
+                seen = observed.get(fid)
+                obs = seen.rgb if seen else None
+                if obs_cfg and obs is not None:
+                    target = np.asarray(obs, float)
+                    rend = obs_cfg.get("render")
+                    if rend:  # solve so the rendered water shows the observed colour
+                        target = solve_render(target, rend["samples"])
+                    by = float(obs_cfg["strength"]) * (target - np.asarray(rgba[:3], float))
+                    f_rgba = shifted(rgba, by) or rgba
+                    f_shore, f_far = shifted(shore, by), shifted(far, by)
                 zs = []
                 draped_v = total_v = 0
                 for cell, piece in pieces.items():
@@ -781,10 +755,12 @@ class WaterStage:
                                         "observed_colour": {
                                             **obs_cfg,
                                             "rgb": "#{:02x}{:02x}{:02x}".format(*obs),
-                                            "pixels": obs_n,
+                                            "pixels": seen.pixels,
+                                            "inset_used_m": round(seen.inset_m, 1),
+                                            "share": round(seen.share, 3),
                                         }
                                     }
-                                    if obs_cfg and obs is not None
+                                    if obs_cfg and seen is not None and obs is not None
                                     else {}
                                 ),
                             },
@@ -828,7 +804,15 @@ class WaterStage:
 
         qa = self._qa(recs, surfaces, companion, coverage, c9, aoi, cfg, sizes)
         qa["sediment"] = {"enabled": sed is not None, "bodies_with_mouths": n_mouths}
-        qa["observed_colour"] = {"enabled": bool(obs_cfg), "bodies_tinted": n_observed}
+        tinted = [f for f, o in observed.items() if o.rgb is not None]
+        qa["observed_colour"] = {
+            "enabled": bool(obs_cfg),
+            "bodies_tinted": len(tinted),
+            # How trees over the water were found, and the bodies too little of which can
+            # be seen: these keep the style's colours.
+            "hidden_by": hidden_by,
+            "style_colour": sorted(observed.keys() - set(tinted)),
+        }
         # Every wet-or-dry decision with its evidence (ADR 0066), wet ones included.
         qa["wet_or_dry"] = [{"feature_id": fid, **st} for fid, st in sorted(states.items())]
         if any("s2_only" in st for st in states.values()):
@@ -844,6 +828,21 @@ class WaterStage:
             "qa": "water_qa.json",
             **qa["summary"],
         }
+
+    def _hidden(
+        self, ctx: BuildContext, prep: StageResult, img: npt.NDArray[np.uint8], transform: Any
+    ) -> tuple[npt.NDArray[np.bool_] | None, str]:
+        """Where trees, boats and bridges hide the water in the imagery. A modelled surface
+        (30 m cells at a site without LiDAR) can't show which pixels, so it isn't used."""
+        out = prep.outputs
+        measured = "dsm" in out and not provenance.is_modelled(ctx.lock, "dsm")
+        return hidden_pixels(
+            (img.shape[1], img.shape[2]),
+            transform,
+            prep.dir / out["dem"]["file"],
+            prep.dir / out["dsm"]["file"] if measured else None,
+            prep.dir / out["ndvi"]["file"] if "ndvi" in out else None,
+        )
 
     def _states(
         self,
