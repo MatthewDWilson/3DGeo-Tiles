@@ -394,7 +394,7 @@ class PrepareStage:
                 if f"lidar/{tile}" in jobs:
                     raise StageError(f"two LiDAR sources have a tile named {tile}")
                 bridge_classes[f"lidar/{tile}"] = deck_surface.deck_classes(
-                    cfg["deck_classes"], lidar.source_id
+                    cfg.get("deck_classes", {}), lidar.source_id
                 )
                 jobs[f"lidar/{tile}"] = {
                     "src": src,

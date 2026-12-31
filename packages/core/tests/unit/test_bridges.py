@@ -387,6 +387,8 @@ def test_stairs_keep_their_slope() -> None:
     stairs = deck_profile(line, 2.0, dsm, dem, BCFG, stairs=True)
     assert road.max_height_m < 2.0
     assert stairs.max_height_m > 4.5 and stairs.grade_clipped_share == 0.0
+    old = {k: v for k, v in BCFG.items() if k != "max_grade_stairs"}  # a config without the key
+    assert deck_profile(line, 2.0, dsm, dem, old, stairs=True).to_json() == road.to_json()
 
 
 @pytest.mark.parametrize(

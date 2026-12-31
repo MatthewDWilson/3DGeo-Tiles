@@ -125,6 +125,7 @@ def test_the_bridge_class_is_the_surveys_own() -> None:
     cfg = yaml.safe_load(path.read_text())["prepare"]["deck_classes"]
     assert deck_classes(cfg, "act.lidar2024") == [13]
     assert deck_classes(cfg, "linz.lidar") == [17]
+    assert deck_classes({}, "linz.lidar") == []  # a config from before the key
 
 
 def _deck(tmp_path: Path, marked_m: int) -> tuple[DeckProbe, dict[str, float]]:
@@ -199,6 +200,14 @@ def test_only_marked_decks_may_be_steeper_than_a_road(
     got = DeckHeights([deck], roofs, probe, ground, cfg, 2.0).profile(deck)[0]
     slopes = np.diff(got.z) / np.diff(got.stations)
     assert slopes.max() == pytest.approx(steepest, abs=0.02 * steepest + 0.002)
+
+
+def test_a_config_from_before_the_key_keeps_the_road_limit(tmp_path: Path) -> None:
+    probe, cfg = _ramp(tmp_path, True, 0.11)
+    old = {k: v for k, v in cfg.items() if k != "max_grade_marked"}
+    line = shapely.LineString([(1001, 2005), (1039, 2005)])
+    got = deck_profile(line, 2.0, probe, lambda x, y: np.zeros(len(x)), old)
+    assert (np.diff(got.z) / np.diff(got.stations)).max() == pytest.approx(0.08, abs=0.003)
 
 
 def test_surface_files(tmp_path: Path) -> None:

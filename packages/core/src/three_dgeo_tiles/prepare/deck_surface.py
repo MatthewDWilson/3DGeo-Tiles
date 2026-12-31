@@ -47,8 +47,8 @@ NODATA = -9999.0
 
 def deck_classes(cfg: dict[str, list[int]], source_id: str) -> list[int]:
     """The bridge classes of a LiDAR source: its own (``prepare.deck_classes``), or the
-    default ones."""
-    return [int(c) for c in cfg.get(source_id, cfg["default"])]
+    default ones; none in a config from before the key, so that no deck is marked."""
+    return [int(c) for c in cfg.get(source_id, cfg.get("default", []))]
 
 
 def without_sides(deck: NDArray[np.float32]) -> NDArray[np.float32]:
@@ -122,7 +122,10 @@ def merge(
 def write_surface(
     parts: list[Path], dem_path: Path, dsm_path: Path, dest: Path
 ) -> dict[str, float]:
-    """Write ``dest`` on ``dem_path``'s grid from the tiles' parts and the surface model."""
+    """Write ``dest`` on ``dem_path``'s grid from the tiles' parts and the surface model.
+
+    Holds the whole grid in memory several times: 29 bytes for each cell at its peak, which
+    is 2.9 GB for 100 km² at 1 m. A much larger site would need this done in blocks."""
     with rasterio.open(dem_path) as dem:
         profile = dem.profile.copy()
         shape = (dem.height, dem.width)
