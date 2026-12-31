@@ -16,8 +16,8 @@ OPEN = ("CC0-1.0", "CC-BY-4.0", "CC-BY-3.0", "CC-BY-2.5", "CC-BY-2.0", "public d
 DIGESTS = {
     "auckland_town_hall": "0f95c8337c8dff10",
     "beehive": "d1600c600a60801e",
-    "christchurch_cathedral_2024": "6f52d5f90d3a8258",
-    "christchurch_cathedral_before_2011": "3b4f5840d8843084",
+    "christchurch_cathedral_2024": "9c01a4d69b2e90fe",
+    "christchurch_cathedral_before_2011": "781f161de755ad12",
     "dunedin_station": "807a1ef02f83cd0c",
     "ferry_building_auckland": "4c0eee1c9b58366c",
     "first_church_otago": "3eab375a58bb2599",
@@ -25,12 +25,12 @@ DIGESTS = {
     "larnach_castle": "68e3e99d33470830",
     "old_bank_arcade_wellington": "3cbc65825f48a391",
     "old_government_buildings": "2c7f3bf70f81729b",
-    "old_st_pauls_wellington": "c8a09c53da9d2d02",
+    "old_st_pauls_wellington": "f9edbf99f5b2ada4",
     "otago_clocktower": "e28429a273804df6",
-    "parliament_house_wellington": "81b5c41da69fb8f8",
-    "parliamentary_library_wellington": "3a4619e52b00797f",
-    "public_trust_wellington": "ad73b769456e8c85",
-    "st_mary_of_the_angels_wellington": "289ef8ab9fada779",
+    "parliament_house_wellington": "05ed0b9bc24c4205",
+    "parliamentary_library_wellington": "7eb16c1086c74ec5",
+    "public_trust_wellington": "37b85b5ec9cc8811",
+    "st_mary_of_the_angels_wellington": "4ed7b313a0a87d93",
     "sky_tower": "dd53224ae8aba9a2",
     "st_matthews_auckland": "2d104bf534ae923e",
     "st_patricks_auckland": "29d05a2c73f5728b",
@@ -415,6 +415,30 @@ def test_the_cathedral_matches_its_measurements() -> None:
         assert np.hypot(ridge[:, 0], ridge[:, 1]).max() == pytest.approx(38.7, abs=0.5)
     assert now.bounds[1][2] == pytest.approx(25.25, abs=0.001)
     assert now.bounds[0][0] > whole.bounds[0][0] + 6, "the tower and west porch are gone"
+
+
+def test_a_prism_with_a_hollow_corner_has_flat_ends_of_the_right_size() -> None:
+    """The first corner of this step can't see all of it, so the triangles of its ends must
+    start from another corner."""
+    step = [(3.0, 0.0), (3.0, 1.0), (1.0, 1.0), (1.0, 3.0), (0.0, 3.0), (0.0, 0.0)]
+    for section in (step, step[::-1]):
+        for axis in ("x", "y"):
+            m = mesh.Model("step")
+            m.prism("a", section, axis, 0.0, 2.0)
+            (solid,) = m.solids
+            corners = solid.vertices[solid.triangles]
+            twice = np.cross(corners[:, 1] - corners[:, 0], corners[:, 2] - corners[:, 0])
+            along = 0 if axis == "x" else 1
+            assert np.abs(twice[:, along]).sum() / 2 == pytest.approx(2 * 5.0)
+            assert mesh.volume(solid) == pytest.approx(10.0)
+            assert mesh.open_edges(solid) == 0
+
+
+def test_a_section_that_no_corner_sees_all_of_is_refused() -> None:
+    comb = [(0.0, 0.0), (7.0, 0.0), (7.0, 3.0), (6.0, 3.0), (6.0, 1.0), (4.0, 1.0), (4.0, 3.0),
+            (3.0, 3.0), (3.0, 1.0), (1.0, 1.0), (1.0, 3.0), (0.0, 3.0)]  # fmt: skip
+    with pytest.raises(ValueError, match="no corner"):
+        mesh.Model("comb").prism("a", comb, "x", 0.0, 1.0)
 
 
 def test_a_prism_faces_outwards_either_way_round() -> None:

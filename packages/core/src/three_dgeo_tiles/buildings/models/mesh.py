@@ -150,13 +150,14 @@ class Model:
         hi: float,
     ) -> None:  # fmt: skip
         """A straight bar from ``lo`` to ``hi`` along ``axis`` (``x`` or ``y``). ``section``
-        is its convex outline of (position on the other axis, height) points, in either
-        direction round."""
+        is its outline of (position on the other axis, height) points, in either direction
+        round. All of the outline must be in plain view from at least one of its corners."""
         lo, hi = min(lo, hi), max(lo, hi)
         q = list(section)
         area = sum(a[0] * b[1] - b[0] * a[1] for a, b in zip(q, [*q[1:], q[0]], strict=True))
         if (area > 0) != (axis == "x"):  # y with height is a right-handed pair, x is not
             q.reverse()
+        q = _fan(q)
         n = len(q)
         verts: list[Point] = [
             (t, u, z) if axis == "x" else (u, t, z) for t in (lo, hi) for u, z in q
@@ -219,6 +220,24 @@ class Model:
         e = 4 * steps
         tris += [(e, e + 2, e + 1), (e, e + 3, e + 2)]
         self.add(material, verts, tris)
+
+
+def _fan(q: list[tuple[float, float]]) -> list[tuple[float, float]]:
+    """The outline, started from a corner that sees all of it, so that the triangles from that
+    corner don't fold over each other."""
+    n = len(q)
+    turn = math.copysign(
+        1.0, sum(a[0] * b[1] - b[0] * a[1] for a, b in zip(q, [*q[1:], q[0]], strict=True))
+    )
+    for k in range(n):
+        p = q[k:] + q[:k]
+        (x, z), rest = p[0], p[1:]
+        if all(
+            turn * ((a[0] - x) * (b[1] - z) - (b[0] - x) * (a[1] - z)) > -1e-9
+            for a, b in itertools.pairwise(rest)
+        ):
+            return p
+    raise ValueError("no corner of the section sees all of it: make it in two parts")
 
 
 def _cross(a: Point, b: Point) -> Point:
