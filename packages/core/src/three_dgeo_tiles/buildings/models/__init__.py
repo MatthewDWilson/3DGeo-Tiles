@@ -26,6 +26,8 @@ from three_dgeo_tiles.buildings.models.mesh import Model, shaded
 HERE = Path(__file__).parent
 #: The most triangles a model may have.
 MAX_TRIANGLES = 15_000
+#: A year, or a whole date.
+DAY = r"^\d{4}(-\d{2}-\d{2})?$"
 
 
 class _Strict(BaseModel):
@@ -121,6 +123,26 @@ class Decision(_Strict):
         return self
 
 
+class State(_Strict):
+    """One of several models of the same building at different times. The models of a group
+    stand on the same anchor, so that one can take the other's place, and exactly one of them
+    is the default."""
+
+    model_config = ConfigDict(extra="forbid", populate_by_name=True)
+
+    group: str = Field(description="The same for every model of the building")
+    label: str = Field(description="What to call this state, in a few words")
+    from_: str = Field(alias="from", pattern=DAY, description="When it began: a year or a date")
+    to: str | None = Field(pattern=DAY, description="When it ended; none while it lasts")
+    default: bool
+
+    @model_validator(mode="after")
+    def _in_order(self) -> State:
+        if self.to is not None and self.to < self.from_:
+            raise ValueError("a state can't end before it begins")
+        return self
+
+
 class Record(_Strict):
     """What ``<name>.json`` holds."""
 
@@ -130,6 +152,7 @@ class Record(_Strict):
     country: str
     completed: int
     ids: Ids
+    state: State | None = None
     anchor: Anchor
     height_m: float = Field(description="Top of the model above the anchor")
     model_licence: str

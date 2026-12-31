@@ -2,6 +2,12 @@
 
 All notable changes to 3DGeo-Tiles are recorded here. The format loosely follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions follow [Semantic Versioning](https://semver.org); see `VERSIONING.md` for the project's policy and why it starts at 0.1.0.
 
+## [0.305.1] — 2027-01-01
+
+### Added
+- **25 more models of landmark buildings in New Zealand** (ADR 0156), each with a record of its sources, licences, rights and measured accuracy: six in Auckland, eight in Wellington, seven in Dunedin, three in Christchurch (two of them the cathedral, before and after the earthquakes) and one at Lake Tekapo. `docs/reference/building-models.md` lists them with pictures. The owner approved them and styles made the second checks. **No build uses them yet**, so no product changes. They will be opt-in, and a model is removed on request. The Beehive stays out of all builds until the owner has decided about it.
+- **Records can say which state of a building a model shows** (`state`), used for ChristChurch Cathedral before 2011 (the default) and as surveyed in December 2024.
+
 ## [0.305.0] — 2027-01-01
 - **`--detail` adds the `detailed` preset's street detail to any style** (register row 64, found by flora at Catalina). `--style detailed` replaced a site's regional style, so the Sonoran desert got 29 km of hedges and picket fences. `--style styles/sonoran.json --detail` keeps the regional style's own barriers, trees and colours and adds the furniture, kerbs, footpaths, ground detail, waves and building packs; its id is `sonoran-detailed`. `--style detailed` is unchanged (ADR 0155, update; the owner approved it).
 - **ADR 0159, accepted:** the rules for V2b, the missing OpenStreetMap items. A new feature type, `structure` (piers, platforms, tanks, towers, masts, pylons, turbines), in an optional stage; statues, fountains and golf pins as furniture; airfield paving and bus stations as `road` classes; pitches by surface in the ground; and never drawing a thing twice. The owner approved the contract change; nothing is drawn yet.
