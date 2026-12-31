@@ -124,6 +124,16 @@ def build_context(
         veg = dict(config["vegetation"])
         veg["instancing"] = {**dict(veg.get("instancing") or {}), "enabled": True}
         config = {**config, "vegetation": veg}
+    # Library trees need the fetched plant library: stop here, not after every stage before
+    # the trees (docs, 1 January 2027), as --season time-slider already does
+    inst_cfg = (config.get("vegetation") or {}).get("instancing") or {}
+    if inst_cfg.get("enabled"):
+        from three_dgeo_tiles.vegetation import flora
+
+        try:
+            flora.source_dirs(inst_cfg)
+        except flora.LibraryError as exc:
+            raise StageError(f"the library trees need the plant library: {exc}") from exc
     return BuildContext(
         aoi=aoi,
         halo_m=lock.halo_m,

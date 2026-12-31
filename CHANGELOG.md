@@ -2,6 +2,11 @@
 
 All notable changes to 3DGeo-Tiles are recorded here. The format loosely follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions follow [Semantic Versioning](https://semver.org); see `VERSIONING.md` for the project's policy and why it starts at 0.1.0.
 
+## [0.309.2] — 2027-01-01
+
+### Fixed
+- **A build with library trees and no plant library stopped only at the trees,** after every stage before them (an hour or more on a large site). `build --style detailed`, `--detail`, or a config with instancing on now stop before the first stage with the same message `fetch-library` fixes, as `--season time-slider` already did (found by the docs agent).
+
 ## [0.309.1] — 2027-01-01
 
 ### Fixed
