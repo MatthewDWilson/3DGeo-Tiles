@@ -16,6 +16,7 @@ from three_dgeo_tiles.features.overture import linear_ranges
 from three_dgeo_tiles.surfaces import triangulate
 from three_dgeo_tiles.transport.bridges import (
     BESIDE,
+    CROSSINGS_KEY,
     DECK,
     FILLED,
     GROUND,
@@ -507,6 +508,16 @@ def test_mark_crossings_leaves_the_records_alone() -> None:
     assert mark_crossings(recs, {**TCFG, "bridges": BCFG}, []) == recs  # no such setting
     mark_crossings(recs, TCFG, [])
     assert recs[0] == before
+
+
+def test_a_mark_survives_other_containers_and_rounding() -> None:
+    rec = mark_crossings(_creek(), TCFG, [])[0]
+    (start,) = rec[CROSSINGS_KEY]
+    for marks in ([start], np.array([start]), (start + 1e-12,)):
+        parts = split_parts({**rec, CROSSINGS_KEY: marks})
+        assert [p.crossing for p in parts if p.kind == DECK] == [True]
+    for marks in (None, float("nan"), (), (start + 0.01,)):
+        assert not any(p.crossing for p in split_parts({**rec, CROSSINGS_KEY: marks}))
 
 
 def test_a_crossing_stays_out_of_the_trees() -> None:

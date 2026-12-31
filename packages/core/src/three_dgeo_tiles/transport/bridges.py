@@ -111,6 +111,11 @@ class Part:
     crossing: bool = False  # a short bridge with both ends on the ground
 
 
+def _start_key(start: float) -> float:
+    """Where a part starts, rounded so that a mark finds its part again."""
+    return round(float(start), 9)
+
+
 def split_parts(rec: Mapping[str, Any], min_length_m: float = 0.5) -> list[Part]:
     """The segment cut into maximal runs of the same part kind.
 
@@ -131,12 +136,14 @@ def split_parts(rec: Mapping[str, Any], min_length_m: float = 0.5) -> list[Part]
         kind, a, b, lv = max(runs, key=lambda t: t[2] - t[1])
         return [Part(kind, geom, 0.0, 1.0, lv)]
     marked = rec.get(CROSSINGS_KEY)
-    crossings = marked if isinstance(marked, tuple) else ()
+    crossings = {_start_key(s) for s in marked} if isinstance(marked, Sequence | np.ndarray) else ()
     out: list[Part] = []
     for kind, a, b, lv in runs:
         piece = substring(geom, a, b, normalized=True)
         if piece.geom_type == "LineString" and piece.length >= min_length_m:
-            out.append(Part(kind, piece, a, b, lv, crossing=kind == DECK and a in crossings))
+            out.append(
+                Part(kind, piece, a, b, lv, crossing=kind == DECK and _start_key(a) in crossings)
+            )
     return out
 
 
@@ -192,7 +199,7 @@ def mark_crossings(
                 continue
         found.setdefault(i, []).append(p.start)
     for i, starts in found.items():
-        out[i][CROSSINGS_KEY] = tuple(starts)
+        out[i][CROSSINGS_KEY] = tuple(_start_key(s) for s in starts)
     return out
 
 
