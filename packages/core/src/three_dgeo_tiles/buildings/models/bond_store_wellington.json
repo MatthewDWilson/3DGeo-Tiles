@@ -83,6 +83,7 @@
  ],
  "accuracy": [
   "A median of 0.05 m and an RMSE of 0.16 m from the 21,831 LiDAR points of 2019 on the building, measured in any direction. 90% are within 0.21 m and 99% within 0.69 m. The model was shaped from the same points, so this isn't an independent test.",
+  "That distance runs to the nearest surface of the model, even one hidden inside it. Counting only surfaces that can be seen from outside, the RMSE is 0.29 m. The machinery on the flat roof is drawn as plain boxes that cover the gaps between the real machines.",
   "By part, as RMSE: 0.09 m on the steep roof with its dormers and on the flat roof, 0.14 m on the walls and the cornice, 0.23 m on the lift tower and its bridge, 0.26 m on what stands on the flat roof.",
   "The building's length comes out as 57.3 m. Heritage New Zealand gives 57 m.",
   "The places and heights of the windows, pilasters and doors come from three photographs. The known points fall within 3 to 6 pixels (RMS) at a width of 3,840 pixels.",
