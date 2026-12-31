@@ -534,9 +534,12 @@ def season_page(tmp_path: Path) -> Iterator[ViewerPage]:
 
 
 def season_furniture_product(out: Path) -> Path:
-    """As :func:`season_product`, with a street furniture layer: instanced benches,
-    written as the furniture stage writes them in a season product (with the phenology
-    set, code 0; ADR 0092, update). Without the set the season shader does not compile."""
+    """As :func:`season_product`, with a street furniture layer: instanced benches and a
+    plain wire span, as the furniture stage writes them in a season product (the benches
+    with the phenology set, code 0; ADR 0092, update). Without the set the season shader
+    does not compile; the wire, not instanced, has no set and needs none."""
+    import numpy as np
+
     from three_dgeo_tiles.furniture import models as fm
 
     season_product(out)
@@ -549,6 +552,16 @@ def season_furniture_product(out: Path) -> Path:
         for k, x in enumerate((-5.0, 5.0))
     ]
     rows = [{"feature_id": f"bench:{k}", "feature_type": "street_furniture"} for k in range(2)]
+    rows.append({"feature_id": "wire:0", "feature_type": "street_furniture"})
+    # a wire span, written as it is (not instanced), as the furniture stage writes wires
+    wire = inst.PlainMesh(
+        "wires",
+        "wire",
+        np.array([[-5, 6, 6], [5, 6, 6], [5, 6.05, 6], [-5, 6.05, 6]], dtype=np.float32),
+        np.array([[0, 0, 1]] * 4, dtype=np.float32),
+        np.array([0, 1, 2, 0, 2, 3], dtype=np.uint32),
+        np.full(4, 2, dtype=np.float32),
+    )
     cell = grid.cell_at(grid.max_level, anchor.x, anchor.y)
     uri = content_uri(cell)
     box, _ = inst.instanced_glb(
@@ -559,6 +572,7 @@ def season_furniture_product(out: Path) -> Path:
         library_uri="",
         embed=True,
         materials=fm.MATERIALS,
+        plain=[wire],
         seasonal=True,
     )
     spec = LAYERS["furniture"]
