@@ -144,6 +144,38 @@ def test_rule_boundaries_front_none_and_obstacles() -> None:
     assert not [b for b in got if b.role == "side"]
 
 
+def test_rule_lines_stop_at_a_stream_mapped_as_a_line() -> None:
+    """Register row 72: a line has no width, so fences crossed the stream drawn for it."""
+    from three_dgeo_tiles.barriers.stage import water_obstacles
+    from three_dgeo_tiles.water.stage import channels
+
+    block, cells, fps, street = _two_house_block()
+    line = shapely.LineString([(X0 - 20, Y0 + 24), (X0 + 60, Y0 + 24)])
+    pond = shapely.box(X0 + 100, Y0, X0 + 110, Y0 + 10)
+    recs = [
+        {"feature_id": "s", "class": "stream", "geometry": line},
+        {"feature_id": "p", "class": "pond", "geometry": pond},
+    ]
+    widths = {"stream": 3.0, "default": 2.0}
+    halo = block.buffer(200)
+    water = water_obstacles(recs, halo, widths)
+    drawn = channels({"s": recs[0]}, halo, widths)[0][1]
+    assert water == [pond, drawn]  # as mapped, and exactly what the water stage draws
+    assert drawn.bounds[3] - drawn.bounds[1] == pytest.approx(3.0)
+
+    def crossing(obstacles: list) -> tuple[float, list[float]]:
+        got = rules.rule_boundaries(
+            block, cells, fps, street, shapely.union_all(obstacles), SPEC, rng_for
+        )
+        side = sorted(b.line.length for b in got if b.role == "side")
+        return sum(b.line.intersection(drawn).length for b in got), side
+
+    assert crossing([line])[0] == pytest.approx(9.0, abs=0.1)  # two edges and the side line
+    over, side = crossing(water)
+    assert over == pytest.approx(0.0, abs=1e-6)
+    assert side == pytest.approx([4.5, 22.5])  # the side line stops at both banks
+
+
 def test_choose_type() -> None:
     line = shapely.LineString([(0, 0), (5, 0)])
     rng = np.random.Generator(np.random.PCG64(1))
@@ -468,6 +500,7 @@ def test_gate_gap_enters_the_fingerprint_only_with_the_key(
             self.config = {
                 "transport": {"bridges": {"station_m": 2.0}, "skip_subtypes": ["water"]},
                 "buildings": {},
+                "water": {"channel_width_m": {"stream": 3.0}},
             }
 
         def section(self, name: str) -> dict:
@@ -476,9 +509,10 @@ def test_gate_gap_enters_the_fingerprint_only_with_the_key(
     monkeypatch.setattr(bs, "style_of", lambda ctx: ctx)
     st = bs.BarriersStage()
     plain = st.extra_fingerprint(_Style(doc))  # type: ignore[arg-type]
-    # always: the settings of the decks that mapped barriers may stand on
+    # always: the decks that mapped barriers may stand on, and the widths of the channels
     assert plain == {
-        "bridges": {"profile": {"station_m": 2.0}, "skip_subtypes": ["water"], "roofs": {}}
+        "bridges": {"profile": {"station_m": 2.0}, "skip_subtypes": ["water"], "roofs": {}},
+        "channel_width_m": {"stream": 3.0},
     }
     assert st.extra_fingerprint(_Style({})) is None  # type: ignore[arg-type]
     on = {**doc, "barrier": {**doc["barrier"], "gate_gap_m": 3.8}}

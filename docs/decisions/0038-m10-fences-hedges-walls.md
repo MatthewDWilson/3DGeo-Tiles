@@ -57,3 +57,11 @@
 - **Barriers without a level stay on the terrain,** and QA lists those over a high deck. A guard rail on a bridge and one beside the road below it look the same from above, and the map does not say which it is.
 
 **Evidence.** 84 barriers (7.0 km) at Auckland, Luxembourg and Zurich, and none at the other sites. Nine were checked in the aerial photos, and all stand on a bridge. The base of 79 is within 1.5 m of the DSM. In four of the other five the DSM shows something else: water, a railway, a tall screen or a construction site beside the line. The fifth is one of the Grafton walls, 2.7 m below the DSM; the shelter roof beside it is the likely reason.
+
+## Amendment, 1 January 2027: rule lines stop at the streams that are drawn
+
+**Problem.** Rule lines are meant to stay clear of water (section 2 above). A stream that the map gives only as a line was used as it is, without a width, so it cut nothing, and the fence crossed the channel that the water stage draws (register row 72, #361).
+
+**Decision.** The rule uses the channel of [ADR 0023](0023-m10-water-channels.md) for each water line: the same function (`water.stage.channels`) and the same setting (`water.channel_width_m`), which now enters this stage's fingerprint. Polygons are used as mapped. Mapped barriers are not cut: they are drawn as the map has them.
+
+**Evidence.** The stage's own rule was run before and after on the finished builds of seven sites. Before, it gave every rule line of the product. Lines more than 1 m over water, without those that run along a bank: 48 before (Catalina 24, Tucson 10, Emmendingen 9, Kaiapoi 5) and none after. Nothing changes at Basel, Burlington and Ottawa.

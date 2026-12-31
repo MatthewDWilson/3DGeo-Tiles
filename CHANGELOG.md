@@ -2,6 +2,13 @@
 
 All notable changes to 3DGeo-Tiles are recorded here. The format loosely follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions follow [Semantic Versioning](https://semver.org); see `VERSIONING.md` for the project's policy and why it starts at 0.1.0.
 
+## [0.313.0] — 2027-01-01
+
+### Fixed
+- **Fences, walls and hedges made by the plot rule stop at streams** (register row 72, #361). Where the map gives a stream only as a line, the water stage draws it with a width, but the fence rule still used the bare line, which cut nothing. The rule now uses the same channel (`water.channel_width_m`), from the same function.
+  - **Effect:** 48 such lines crossed a stream by more than 1 m (Catalina 24, Tucson 10, Emmendingen 9, Kaiapoi 5), and none does now. Basel, Burlington and Ottawa don't change.
+  - **Not changed:** fences that the map itself draws over water.
+
 ## [0.312.0] — 2027-01-01
 
 ### Fixed
