@@ -2,8 +2,46 @@
 
 All notable changes to 3DGeo-Tiles are recorded here. The format loosely follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions follow [Semantic Versioning](https://semver.org); see `VERSIONING.md` for the project's policy and why it starts at 0.1.0.
 
-## [Unreleased]
+## [0.297.3] — 2026-12-31
 - **`fetch-library` gets tree library 1.49.0** ([3DGeo-Flora v1.49.0](https://github.com/MatthewDWilson/3DGeo-Flora/releases/tag/v1.49.0), lock sha256 `3943f8ac…6038a`: 469 models, 517 textures, 3 catalogue files). The checked-in `flora.lock.json` was still the 1.45.0 lock (#373), so a fetched library now matches main, with every plant's scientific, English and te reo Māori names and the town plants. No build output changes: a build uses the library version its code names.
+## [0.297.2] — 2026-12-31
+
+### Added
+- OpenStreetMap tags by worldwide use: sports pitches, building parts, and golf courses, marinas and bus stations join the list of what to add. Pitches, golf courses and marinas now count as partly drawn, because they are only a ground colour.
+- The coverage table says that `start_date` is used and that `man_made` is fetched for new locks (0.290.3).
+
+## [0.297.1] — 2026-12-31
+
+### Added
+- **A test that no merge conflict marker is tracked.** Neither lint nor the tests read Markdown, so markers left in a file could reach main: it happened once, in `docs/STATUS.md`. `test_repo_hygiene.py` now fails on a tracked text file with such a line.
+
+## [0.297.0] — 2026-12-31
+- **Trees record their species source and library model** (ADR 0150 §2, V5a part 2). Every tree has `species_source` (`user`, `recorded`, `city`, `local_land_cover`, `global_land_cover` or `generic`); a tree drawn with a library model in the detail tiles also has `model_name`, `model_version` and `model_sha256`, from the 3DGeo-Flora release pinned in `flora.lock.json` (a model not yet released takes its version from `catalogue.json` and no digest). The companion carries all four; the tile property tables carry the first three but not the digest. The manifest's `models` lists each model used once, with its scientific name, version, digest, licence and credit, and a test checks that every (name, version) pair in the tiles is there exactly once.
+- **Feature metadata schema 1.6.0 gains the three tree columns** (seasonal tiles 1.7.0); additions only, "" on other features. **Products with vegetation change**; the binary chunks of the pinned test files are unchanged.
+
+## [0.296.0] — 2026-12-31
+- **Evidence types on every feature** (ADR 0150 §3, V5a part 3). Four new properties, `evidence_position`, `evidence_shape`, `evidence_height` and `evidence_appearance`, each `observed`, `modelled` or `invented`, are in every tile's property table (so the viewer can filter by them) and in the companion layer. They are derived from fields every layer already writes, by one table in `three_dgeo_tiles/evidence.py`. Examples: a LiDAR roof is observed, a template roof invented, a building on a modelled point cloud modelled, a plot fence invented, a mapped bench observed in position with an invented shape. The QA report gives the share of each value per layer.
+- **Feature metadata schema 1.6.0** (seasonal tiles 1.7.0). ADR 0150 named 1.5.0, which the seasonal schema already used, so it is renumbered. Every change is an addition. **All products change** (each GLB's property table), so every layer rebuilds once. Geometry doesn't change.
+## [0.295.0] — 2026-12-31
+
+### Fixed
+- **Walls and fences on a bridge stand on its deck** (register row 49; approved by the owner on hub #65, 31 December 2026). We draped every mapped wall on the terrain, so the side walls of Grafton Bridge ran along the gully floor. A wall now stands on the deck where its source puts it at bridge level and at least half its length lies over a mapped deck: 76 at Auckland, 5 at Luxembourg, 3 at Zurich. QA lists them, and the ones left on the ground (`on_bridges`). Settings: `barriers.bridges`.
+
+## [0.294.0] — 2026-12-31
+
+### Fixed
+- **Footpaths under a shelter on a bridge lie on the deck** (register row 48; approved by the owner on hub #65, 31 December 2026). Their height came from the LiDAR surface, which is the shelter's roof there, so they hung above Grafton Bridge as wavy ribbons. They now take the height of the deck beside them. QA counts them (`bridges.under_roof`).
+
+## [0.293.0] — 2026-12-31
+
+### Changed
+- **Roofs that stand on a bridge are left out** (register row 42; approved by the owner on hub #65, 30 December 2026). OpenStreetMap maps the shelters on Grafton Bridge as roofs, and we drew every roof as a solid block down to the ground, so walls 283 m long stood in the gully. QA lists the roofs left out. They come back when we can draw a raised roof.
+
+## [0.292.0] — 2026-12-31
+- **CLAUDE.md:** procgen's data folder may use up to 70 GB (owner, hub #65, 04:24Z 31 December).
+- **The `detailed` preset** (ADR 0155, V1 of the v1.0 plan). `build --style detailed` (or `acquire`) takes `styles/detailed.json`: the default style plus the street detail of workstream H, and building styles by region with boundaries from OpenStreetMap. That covers pavements, kerbs, crossings, street furniture, facade detail and the water surface. It changes no default product. Not in it: rule-placed street lamps, the land route for plants, seasons (a switch of their own; they alone make products about 50% larger) and **vehicles**, which are transitory (owner): **`build --vehicles`** adds parked cars to any style with street furniture, and the style's id then ends in `-vehicles`. At Kaiapoi, measured with parked cars before they were left out, it is 11% larger (157.0 against 141.5 MB) and its stages take 16% longer (482 against 416 s), with the same 3.3 GB peak memory. QA passes and the validator reports 0 errors for both.
+- **Styles with building packs fetch the OpenStreetMap tags their landmark looks match.** `osm.way_tags` was in no shipped profile, so every styled build gave churches, castles and mosques ordinary looks (the owner saw the Grossmünster on hub #65, 30 December). `acquire --style` now adds it for `--style auto`, the preset, and any style file naming a pack. Under a pack by region it also adds the boundary source.
+- A bare preset name works wherever a style path does (`style.PRESETS`).
 
 ## [0.291.0] — 2026-12-31
 

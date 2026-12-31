@@ -111,6 +111,7 @@ from three_dgeo_tiles.vegetation.chm import (
     tree_tops,
 )
 from three_dgeo_tiles.vegetation.midcanopy import Mosaic, cell_blocks, surface
+from three_dgeo_tiles.vegetation.model_fields import model_record, models_manifest
 
 log = get_logger(__name__)
 FloatArray = npt.NDArray[np.float64]
@@ -131,7 +132,15 @@ PROPERTY_KEYS = (
     "reconstruction_method",
     "synthetic_appearance",
     "style_profile",
+    # ADR 0150 part 2: the tree's model and where its species came from (trees only)
+    "species_source",
+    "model_name",
+    "model_version",
 )
+#: ADR 0150 part 2: the fields a tree's detail model sets, null in the companion where a
+#: tree has no model. The tile tables carry name and version ("" without a model); the
+#: digest is only in the companion and the manifest's ``models`` list (ADR 0150 note).
+MODEL_FIELDS = ("model_name", "model_version", "model_sha256")
 
 
 FALLBACK_REASON = (
@@ -1195,7 +1204,8 @@ class VegetationStage:
     # 16: species weights (ADR 0091); 17: deciduous in every season; 18: time slider (0092)
     # 19: leaf-card gain, so detailed and far trees match (ADR 0101)
     # 21: trees keep off living streets too (review #305)
-    algorithm_version = "21"
+    # 22: species source and model name, version and digest on every tree (ADR 0150 part 2)
+    algorithm_version = "22"
     # ADR 0151: the land map's site record, a side table read only with species_from_land
     optional_upstream_outputs: Mapping[str, str] = {"landcover": "site"}
     writes_tileset = True  # tiles.version enters the fingerprint (ADR 0087)
@@ -1468,6 +1478,8 @@ class VegetationStage:
         )
         land_mixes = mixes_mod.load(drafts=_mix_drafts(ctx)) if land_site is not None else None
         species_sources: dict[str, int] = {}
+        all_sources: dict[str, int] = {}  # ADR 0150 part 2: every build, switch on or off
+        weights_no_match = 0
         no_shape_match: dict[str, int] = {}
         mixes_used: dict[str, int] = {}
         if land_site is not None:
@@ -1555,9 +1567,12 @@ class VegetationStage:
                         taxa_drawn[taxon] = taxa_drawn.get(taxon, 0) + 1
                         taxon_leaf = _leaf_of(weights).get(taxon, "")
                         source = source or "city"
+                    else:
+                        weights_no_match += 1
+                species_key = source or "generic"
                 if species_from_land(ctx):
-                    key = source or "generic"
-                    species_sources[key] = species_sources.get(key, 0) + 1
+                    species_sources[species_key] = species_sources.get(species_key, 0) + 1
+                all_sources[species_key] = all_sources.get(species_key, 0) + 1
                 palette = (sec.get("crown_palette_by_archetype") or {}).get(
                     kind, sec["crown_palette"]
                 )  # issue #31: darker conifers, lighter round broadleaf
@@ -1653,6 +1668,7 @@ class VegetationStage:
                     ),
                     "synthetic_appearance": 1,
                     "style_profile": style.ref,
+                    "species_source": species_key,
                 }
                 by_l3.setdefault(cell, []).append(
                     FeatureMesh(
@@ -1678,6 +1694,7 @@ class VegetationStage:
                 companion.append(
                     {
                         **row,
+                        **dict.fromkeys(MODEL_FIELDS),  # set below for trees drawn by a model
                         "geometry": shapely.Point(t["x"], t["y"]),
                         "tile_ids": [grid.tile_id(cell)],
                         "ground_elev_m": t["ground"],
@@ -1821,8 +1838,8 @@ class VegetationStage:
             sizes[uri] = size
         detail_tiles: dict[Cell, list[dict[str, Any]]] = {}
         inst_qa: dict[str, Any] = {}
+        chosen: dict[str, str] = {}
         if inst_trees:
-            chosen: dict[str, str] = {}
             detail_tiles, inst_qa = self._instanced_detail(
                 ctx, ws, inst_cfg, inst_trees, by_l3, grid, anchor, transformer, material,
                 encoding, chosen, seasonal=slider, patch_shapes=patch_shapes,
@@ -1832,6 +1849,7 @@ class VegetationStage:
                     ch = json.loads(c["style_choices"])
                     ch["detail_model"] = chosen[c["feature_id"]]
                     c["style_choices"] = json.dumps(ch, sort_keys=True)
+                    c.update(model_record(chosen[c["feature_id"]]))
             extra: dict[str, list[str]] = {}
             for kids in detail_tiles.values():
                 for k in kids:
@@ -1917,6 +1935,12 @@ class VegetationStage:
             "contexts": {k: context_counts.get(k, 0) for k in vcx.CONTEXTS},
             "context_rules": dict(sorted(rule_counts.items())),
             **({"taxa_drawn": dict(sorted(taxa_drawn.items()))} if taxa_drawn else {}),
+            # ADR 0150 part 2: where each tree's species came from, in every build
+            "species_source": {
+                "trees": dict(sorted(all_sources.items())),
+                "share": _shares(all_sources),
+                "no_shape_match": weights_no_match + sum(no_shape_match.values()),
+            },
             **land_qa(
                 species_from_land(ctx),
                 land_site,
@@ -1981,6 +2005,8 @@ class VegetationStage:
             ),
             # A user species-area file is a source of the product (ADR 0104)
             **({"user_sources": [areas.credit()]} if areas else {}),
+            # ADR 0150 part 2: the library models the trees use, for the manifest
+            **({"tree_models": models_manifest(set(chosen.values()))} if chosen else {}),
             # A shared library is published beside the product (ADR 0086)
             **(
                 {"libraries": [{**inst_qa["library"], "store": str(_library_store(ctx))}]}
@@ -2223,6 +2249,9 @@ class VegetationStage:
                 )  # fmt: skip
                 if chosen is not None:
                     chosen[str(t["row"]["feature_id"])] = name
+                # ADR 0150 part 2: the detail tile's table names the model drawn
+                rec = model_record(name)
+                t["row"].update(model_name=rec["model_name"], model_version=rec["model_version"])
                 out_p.append(
                     inst.Placement(
                         name,
@@ -2567,5 +2596,11 @@ class VegetationStage:
     def _write_companion(path: Path, rows: list[dict[str, Any]]) -> None:
         gdf = gpd.GeoDataFrame(rows, geometry="geometry", crs=crs.horizontal_crs())
         table = pa.table(gdf.to_arrow(index=False, geometry_encoding="WKB"))
+        for name in ("species_source", *MODEL_FIELDS):  # ADR 0150 part 2: always strings
+            if name not in table.column_names:
+                table = table.append_column(name, pa.nulls(len(table), pa.string()))
+            elif table.schema.field(name).type != pa.string():
+                i = table.column_names.index(name)
+                table = table.set_column(i, name, table.column(name).cast(pa.string()))
         table = table.replace_schema_metadata({b"geo": geo_metadata(gdf)})
         pq.write_table(table, path, compression="zstd")
