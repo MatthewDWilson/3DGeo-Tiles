@@ -32,6 +32,7 @@ Models of well-known buildings that the project has made itself. [ADR 0156](../d
 | Chief Post Office | Auckland | 0.21 m; 0.11 m on the front, 0.12 m on the towers | 0.51 m; 1.07 m on the front and 0.46 m on the towers | 14,992 | The design is out of copyright, but the later roofs and canopies may not be: waits for the owner's yes; opt-in, removed on request |
 | Olveston | Dunedin | 0.10 m; 0.12 m on the tower | 0.41 m; 0.82 m on the tower, and 1.42 m on the chimneys | 13,608 | Out of copyright; opt-in and removed on request |
 | Water Tower | Invercargill | 0.12 m; 0.16 m on the lower cornice | 1.06 m; 1.73 m on the lower cornice, where the square foot is missing | 14,888 | Taken as out of copyright (1889), but we didn't find when the engineer died; opt-in and removed on request |
+| Stone Store | Kerikeri | 0.05 m; 0.04 m on the dormers | 0.41 m; 0.77 m on the dormers, which it loses with the chimney | 13,428 | Out of copyright; opt-in and removed on request |
 | ChristChurch Cathedral, before the 2011 earthquakes (the default) | Christchurch | 0.18 m on the roofs that still stand | 0.21 m on the same roofs; no tower or west front, which are gone | 14,698 | Out of copyright; opt-in and removed on request |
 | ChristChurch Cathedral, as surveyed in December 2024 | Christchurch | 0.15 m (median, not RMSE) from a 1 m grid | 0.31 m (median) | 7,954 | As above |
 
@@ -654,3 +655,26 @@ Distance from the LiDAR points of 2021, in metres:
 - **Left out:** the lettering and the date over the door, the joints of the tank's plates, the wire of the railing and most of the curls in the brackets.
 - **May change:** the tower has been closed since 2012 because of the risk in earthquakes, and strengthening is planned.
 - **Rights:** we didn't find when William Sharp died. The design would still be protected by our test only if he had lived until 1957. The dome was taken down in 1934, and today's has the shape of the first one, as a photograph of about 1925 shows.
+
+## Stone Store, Kerikeri
+
+![Left, a plain grey block with a hipped roof and two cut corners. Right, the model: a two-storey store of dark stones and pale sandstone with small green windows, an arched door, three dormers and a tall brick chimney](../evidence/building-models/stone-store-kerikeri-current-code.jpg)
+
+*From the north-east. Left: what today's code makes from the map outline and LiDAR. Right: the model. Drawn with a simple script, not in the viewer. Contains data sourced from Northland Regional Council and Toitū Te Whenua Land Information New Zealand, CC BY 4.0.*
+
+New Zealand's oldest stone building, built from 1832 to 1836 as a mission's store. John Hobbs, a missionary, designed it.
+
+Distance from the LiDAR points of 2019, in metres:
+
+| Part | Points | Model: median | 90% within | RMSE | Today: median | 90% within | RMSE |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| All the roof | 1,178 | 0.03 | 0.09 | **0.05** | 0.04 | 0.70 | **0.41** |
+| The dormers | 81 | 0.02 | 0.06 | **0.04** | 0.54 | 1.22 | **0.77** |
+| The chimney | 13 | 0.03 | 0.15 | **0.08** | 2.48 | 3.07 | **2.40** |
+
+- **What it adds:** the overhanging eaves, the dormers, the chimney, the windows, the door and the terrace. The map outline is about 1 m off, so today's shape is too.
+- **Measured in two photographs** of 2018 and 2023: the windows and the door of the front, and the windows of the north side.
+- **Invented:** the pattern of the dark stones. Their size and colours follow the photographs, but no stone stands for a real one. Every build gives the same pattern.
+- **Not seen:** the south side, which copies the north side, and most of the back, where trees leave only three windows visible. The model shows those three.
+- **Left out:** the signs, the bars behind the windows, the drain pipes and the barrels.
+- **Rights:** John Hobbs died in 1883, so the design is out of copyright. The dormers and the chimney were rebuilt in restorations after 1978, as copies of the old ones.

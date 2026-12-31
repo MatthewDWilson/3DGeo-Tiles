@@ -41,6 +41,7 @@ DIGESTS = {
     "sky_tower": "dd53224ae8aba9a2",
     "st_matthews_auckland": "2d104bf534ae923e",
     "st_patricks_auckland": "29d05a2c73f5728b",
+    "stone_store_kerikeri": "3d98693b0496cafc",
     "victoria_clock_tower": "dfac15a2c7e4c39c",
 }
 
@@ -523,6 +524,26 @@ def test_invercargill_water_tower_matches_its_measurements() -> None:
     assert iron[:, 2].max() == pytest.approx(40.36, abs=0.01)
     door = points("door")
     assert door[:, 1].max() < -5.4 and np.abs(door[:, 0]).max() == pytest.approx(0.5, abs=0.01)
+
+
+def test_stone_store_kerikeri_matches_its_measurements() -> None:
+    """The eaves and the ridge that LiDAR gives, the chimney at the north end, and the three
+    dormers, which are on the front only."""
+    m = models.build("stone_store_kerikeri")
+    turn = np.radians(93.86)
+    c, s = np.cos(turn), np.sin(turn)
+
+    def points(material: str) -> np.ndarray:
+        v = np.concatenate([q.vertices for q in m.solids if q.material == material])
+        return np.stack([v[:, 0] * c + v[:, 1] * s, v[:, 1] * c - v[:, 0] * s, v[:, 2] + 3.5], 1)
+
+    shingle, brick, board = points("shingle"), points("brick"), points("board")
+    ridge = shingle[np.isclose(shingle[:, 2], 14.12, atol=2e-3)]
+    assert (ridge[:, 0].min(), ridge[:, 0].max()) == pytest.approx((-4.19, 2.0), abs=0.01)
+    assert (shingle[:, 0].min(), shingle[:, 0].max()) == pytest.approx((-9.35, 7.35), abs=0.01)
+    assert (shingle[:, 1].min(), shingle[:, 1].max()) == pytest.approx((-5.02, 5.7), abs=0.01)
+    assert brick[:, 0].min() > 5.7 and brick[:, 2].max() == pytest.approx(14.34, abs=0.01)
+    assert board[:, 1].max() < -1.0  # nothing of a dormer on the back slope
 
 
 def _groups() -> dict[str, list[models.Record]]:
