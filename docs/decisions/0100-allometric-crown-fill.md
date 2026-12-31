@@ -78,7 +78,7 @@
 
 Renders: `docs/evidence/amazon/tapajos-lattice-jitter.jpg`.
 
-## Amendment: every site without LiDAR (1 January 2027)
+## Amendment: every site without LiDAR (31 December 2026)
 
 **Why:** register row 60, found by review in the full-detail views of Emmendingen, a town with no LiDAR whose trees come from the Meta/WRI canopy raster (ADR 0097, 0153). The median crown was 1.49 × as wide as tall, against 0.67 at Kaiapoi and 0.33 at Burlington; 14% were over twice as wide as tall, and the widest was 39.7 m. The raster is smooth, so one watershed crown spans a row of street trees or a block of gardens: the problem this ADR solved for closed forest at Tapajós, in town.
 
