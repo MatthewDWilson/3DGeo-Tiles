@@ -2,6 +2,14 @@
 
 All notable changes to 3DGeo-Tiles are recorded here. The format loosely follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions follow [Semantic Versioning](https://semver.org); see `VERSIONING.md` for the project's policy and why it starts at 0.1.0.
 
+## [0.291.0] — 2026-12-31
+
+### Added
+- **Ten plants of gardens and streets** (tree library 1.49.0; asked for and approved by the owner on hub #65, 30 and 31 December 2026): croton, ixora, rosemary, lantana, azalea, camellia, bird of paradise, sago cycad, snake plant and agapanthus. They have 210 to 1,066 triangles; the six shrubs also have a version of at most 298. Seven of them flower in season.
+- A record of one of these plants in a plant inventory is drawn as its model. Camellias and azaleas keep the tree model of their genus.
+### Known limits
+- Very close to a camellia, its plain inner shape shows in places.
+
 ## [0.290.5] — 2026-12-31
 - **V1-PLAN: V2b, the missing OpenStreetMap items** (owner, hub #65, 02:07Z and 02:24Z 31 December), with who does each, and three test areas (Wellington, a small Manhattan area, the Tararua wind farm). The single rebuild now waits for V2b. Also, from the related-projects review (owner, 02:33Z): V5g, a comparison with OSM2World and Re:Earth Buildings at Zurich after the freeze; OSM2World's tag list checked in V2b; a second OSMF point (produced work or database); and listings in Geoscope and Roam Here at 1.0.
 ## [0.290.4] — 2026-12-31
