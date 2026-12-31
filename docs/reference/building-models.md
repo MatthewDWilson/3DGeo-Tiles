@@ -22,6 +22,10 @@ Models of well-known buildings that the project has made itself. [ADR 0156](../d
 
 *From the south-west. Left: the shape that today's code makes, without colours. Right: the model. Drawn with a simple script, not in the viewer. Contains data sourced from Toitū Te Whenua Land Information New Zealand and partners, CC BY 4.0.*
 
+![The cathedral in the Auckland product: left, a brick block with a short tower; right, the model with its spire, slate roofs and red doors](../evidence/building-models/st-patricks-viewer.jpg)
+
+*In the viewer, from the north-west. Left: our December build of Auckland, made before the fixes to roofs and tall blocks (#350, #360, #372). Right: the model in the building's place. © OpenStreetMap contributors and Overture Maps Foundation (ODbL). Contains data sourced from Auckland Council, Regional Software Holdings Limited and Toitū Te Whenua Land Information New Zealand, CC BY 4.0.*
+
 Distance from all 5,494 points of the 2024 Auckland LiDAR (CC BY 4.0) on the building, in metres, by height above the ground at its foot:
 
 | Part | Points | Model: median | 90% within | RMSE | Today: median | 90% within | RMSE |
