@@ -33,7 +33,7 @@ from collections.abc import Mapping
 from dataclasses import dataclass, field
 from functools import lru_cache
 from pathlib import Path
-from typing import Literal
+from typing import Literal, cast
 
 import shapely
 from pyproj import Transformer
@@ -114,7 +114,7 @@ def _range(d: Mapping[str, object]) -> Range:
         native=frozenset(str(d.get("native") or "").split()),
         introduced=frozenset(str(d.get("introduced") or "").split()),
         climate=str(d["climate"]) if d.get("climate") else None,
-        climates=tuple(str(c) for c in (d.get("climates") or ())),
+        climates=tuple(str(c) for c in cast("list[object]", d.get("climates") or [])),
     )
 
 
