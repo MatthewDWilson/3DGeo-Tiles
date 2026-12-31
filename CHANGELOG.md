@@ -2,8 +2,28 @@
 
 All notable changes to 3DGeo-Tiles are recorded here. The format loosely follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions follow [Semantic Versioning](https://semver.org); see `VERSIONING.md` for the project's policy and why it starts at 0.1.0.
 
-## [Unreleased]
+## [0.303.0] — 2027-01-01
 - **Terrain says when its look is invented** (found by docs on #460). Each terrain tile now records `synthetic_appearance` 1, so `evidence_appearance` is `invented`, unless it is draped with the ortho. Before, every tile said 0 (`observed`), even where the ground is drawn from the land map (the default) or has no texture. Terrain tiles are rebuilt (terrain algorithm 11).
+
+## [0.302.1] — 2026-12-31
+
+### Changed
+- **PRODUCTS.md:** describes the evidence columns, the species sources, the tree model fields and the state of schema 1.6.0 as the code writes them now. It says that the ground's look counts as invented unless the aerial photograph is laid on it, and that #461 brings the products into line.
+
+## [0.302.0] — 2026-12-31
+- **Modelled ground no longer rises through large buildings** (#321, register row 59, found again in the full-detail Emmendingen build). Where the ground is modelled (no LiDAR: GEDTM30 or the corrected Copernicus model), the prepare stage replaces it inside each mapped outline of at least 2,000 m², widened by 30 m (one GEDTM30 cell), with a plane fitted to the ground in a 20 m ring around it, lowering only (`prepare/ground.py`). At Emmendingen 5 outlines change, by up to 11.0 m; under the 19,014 m² hall the median ground falls from 210.9 m to 204.8 m, against 205.3 m around it. Sites on observed ground keep their prepare fingerprints and their products; at sites that mix the two, outlines on mostly observed ground are left alone. Counts are in the prepare output (`dem.ground_under_buildings`).
+
+## [0.301.0] — 2026-12-31
+
+### Changed
+- **Trees from the canopy raster no longer merge into one wide crown** (register row 60; ADR 0100 amendment). At sites without LiDAR the smooth Meta/WRI canopy raster made one watershed crown of a row of street trees: at Emmendingen the median crown was 1.49 × as wide as tall, and the widest 39.7 m. Every shipped profile whose trees may come from a modelled point cloud (Emmendingen, Basel tripoint, the global-sources Zurich, with Tapajós and Mamirauá as before) now refills crowns wider than allometric from a jittered lattice: radius 0.3 × height, 5 m lattice, ±30% per tree (new `crown_fill.radius_spread`), calibrated against swissSURFACE3D trees at Basel (59 trees/ha against 55, median radius 2.8 m against 2.8 m). No crown is refilled inside the observed footprint (ADR 0145), where survey LiDAR resolves single crowns.
+- **About 5× as many trees at Emmendingen** (8 to 45 per ha on its canopy raster; median width 0.60 × height, none over twice as wide as tall). **Their positions are invented, not observed:** a filled tree's `reconstruction_method` starts `rule: crown-fill lattice`, so its evidence is an invented position and shape and a modelled height. Tapajós and Mamirauá change in these two fields only (`CROWN_FILL_ALGORITHM` 5).
+
+## [0.300.0] — 2026-12-31
+
+### Changed
+- **Landmark buildings draw their look's own windows (ADR 0157).** With a building style pack, a church, castle, mosque, temple or other landmark look now gets a facade texture made from its own `windows` block (bay, storey, width, height, sill, panes, shutters), so a church has tall, narrow windows on 8 m storeys and not the office windows of its facade group. Class looks keep their group's texture, and default products do not change. Building style library 0.48.0 adds two window shapes, `lancet` (pointed head) and `arched` (round head); no look uses them yet. Zurich (the styles agent's build): the Grossmünster's office grid is replaced by tall round-headed windows; ordinary buildings are unchanged.
+
 ## [0.299.0] — 2026-12-31
 
 ### Added
