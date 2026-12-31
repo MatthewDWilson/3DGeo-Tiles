@@ -60,6 +60,10 @@ ROSETTE_TRIANGLES = 24
 BLADE_ASPECT = 3.0
 #: Blades get this many times the triangles that other leaves do.
 BLADE_SHARE = 1.8
+#: A blade more than this many times its own width looks like a plank or a solid frond in
+#: the viewer (cabbage tree, dragon tree and Iriartea at three times, against pandanus at
+#: 1.9): the crown gets more blades, and if that isn't enough the model stays whole.
+WIDEST_BLADE = 2.0
 #: A blade whose middle is further than this from the line between foot and tip, as a share
 #: of that line, bends over: it gets two strips.
 BLADE_BEND = 0.12
@@ -167,6 +171,17 @@ def _sizes(q: Part, c: I, tri: I) -> tuple[I, F, F, F]:
     return owner, low, span, vm.norm(slope, axis=2) * span
 
 
+def _long_blades(size: F) -> bool:
+    """Whether most pieces of a part are long blades, from their sizes."""
+    long = size.max(axis=1) >= BLADE_ASPECT * np.maximum(size.min(axis=1), 1e-9)
+    return bool(np.median(long))
+
+
+def _has_blades(q: Part) -> bool:
+    tri = q.indices.reshape(-1, 3).astype(np.int64)
+    return _long_blades(_sizes(q, _leaves(q, tri), tri)[3])
+
+
 def _flat_blades(q: Part, owner: I, low: F, span: F, along: int) -> tuple[Part, int]:
     """Each blade as one flat strip from its foot to its tip, or as two that meet at its
     middle when the part's blades bend over (:data:`BLADE_BEND`), and the number of strips.
@@ -213,8 +228,7 @@ def thin_cards(q: Part, share: float) -> Callable[[float], Part]:
     tri = q.indices.reshape(-1, 3).astype(np.int64)
     c = _leaves(q, tri)
     owner, low, span, size = _sizes(q, c, tri)
-    long = size.max(axis=1) >= BLADE_ASPECT * np.maximum(size.min(axis=1), 1e-9)
-    blades = bool(np.median(long))
+    blades = _long_blades(size)
     n = len(low)
     if blades:
         budget = share * BLADE_SHARE * len(tri)
@@ -465,7 +479,7 @@ def middle_parts(
     parts: Sequence[Part], cutout: Cutout, seasonal: tuple[str, ...]
 ) -> tuple[Part, ...] | None:
     """The parts of the middle version, in the model's order, or None when the model
-    would hardly get lighter.
+    would hardly get lighter, or its blades far too wide (:data:`WIDEST_BLADE`).
 
     Parts whose names start with ``seasonal`` (flowers, fruit) are thinned and enlarged as
     the leaves are, but don't count towards the crown."""
@@ -495,13 +509,18 @@ def middle_parts(
     def tree(ps: Sequence[Part]) -> F:
         return cover([q for q in ps if not q.name.startswith(seasonal)], cutout)
 
-    def with_crown(share: float) -> list[Part]:
-        """The tree with this share of its cards, enlarged to cover what all of them did."""
+    bladed = any(cutout(q.name) is not None and _has_blades(q) for q in crown)
+
+    def with_crown(share: float) -> tuple[list[Part], float]:
+        """The tree with this share of its cards, enlarged to cover what all of them did,
+        and the enlargement."""
         fixed, thin = dict(bark), {}
         for i, q in enumerate(parts):
             if is_bark[i]:
                 continue
-            if cutout(q.name) is None:  # a cactus's stems and pads are solid, not cards
+            if share >= 1.0:  # every card stays: nothing to flatten or widen
+                fixed[i] = q
+            elif cutout(q.name) is None:  # a cactus's stems and pads are solid, not cards
                 fixed[i] = simplified(q, max(12, round(len(q.indices) // 3 * share)))
             else:
                 thin[i] = thin_cards(q, share)
@@ -509,8 +528,8 @@ def middle_parts(
         def at(scale: float) -> list[Part]:
             return [fixed[i] if i in fixed else thin[i](scale) for i in range(len(parts))]
 
-        if share >= 1.0 or not thin:
-            return at(1.0)
+        if not thin:
+            return at(1.0), 1.0
         want, lo, hi = float(full.sum()), 1.0, MAX_ENLARGEMENT
         for _ in range(6):
             scale = (lo + hi) / 2
@@ -518,15 +537,20 @@ def middle_parts(
         # the cover steps up where cards begin to show their picture once more: the search
         # can end on such a step, and the better side of it is taken
         off = {k: abs(float(tree(at(k)).sum()) - want) for k in (lo, hi)}
-        return at(min(off, key=lambda k: (off[k], k)))
+        best = min(off, key=lambda k: (off[k], k))
+        return at(best), best
 
     full = tree(parts)
     out: list[Part] = []
+    wide = False
     for most in range(CARD_TRIANGLES, MOST_CARD_TRIANGLES + 1, CARD_STEP):
         share = min(1.0, most / cards) if cards else 1.0
-        out = with_crown(share)
-        if share >= 1.0 or moved(full, tree(out)) <= CROWN_MOVED:
+        out, scale = with_crown(share)
+        wide = bladed and scale**2 > WIDEST_BLADE
+        if share >= 1.0 or (not wide and moved(full, tree(out)) <= CROWN_MOVED):
             break
+    if wide:
+        return None
     kept = sum(len(q.indices) for q in out) / sum(len(q.indices) for q in parts)
     return tuple(out) if kept <= MOST_KEPT else None
 

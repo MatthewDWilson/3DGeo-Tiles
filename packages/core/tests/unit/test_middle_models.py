@@ -247,6 +247,32 @@ def test_blades_get_wider_and_never_longer() -> None:
     assert len(out.indices) / len(q.indices) == pytest.approx(0.25 * middle.BLADE_SHARE, abs=0.06)
 
 
+def test_blades_that_would_get_far_too_wide_keep_the_model_whole(
+    textures: inst.TextureSet, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    long = _cards(4000, "leaves_oak")
+    centre = np.repeat(long.positions.reshape(-1, 4, 3).mean(axis=1), 4, axis=0)
+    axis = np.repeat(long.positions[1::4] - long.positions[0::4], 4, axis=0)
+    axis /= np.linalg.norm(axis, axis=1, keepdims=True)
+    off = long.positions - centre
+    pos = centre + off + 4 * axis * (off * axis).sum(axis=1, keepdims=True)
+    blades = inst.Part(long.name, pos.astype(np.float32), long.normals, long.uvs, long.indices)
+    model = inst.Model("strappy", (_bark(), blades), licence="CC0", source="test")
+    monkeypatch.setattr(middle, "WIDEST_BLADE", 1.05)
+    assert inst.middle_model(model, textures) is None
+    monkeypatch.setattr(middle, "WIDEST_BLADE", 50.0)
+    out = inst.middle_model(model, textures)
+    assert out is not None and out.triangles < model.triangles
+
+
+def test_a_crown_that_keeps_every_card_is_left_as_it_is(textures: inst.TextureSet) -> None:
+    crown = _cards(300, "leaves_oak")
+    model = inst.Model("sparse", (_bark(40), crown), licence="CC0", source="test")
+    out = inst.middle_model(model, textures)
+    assert out is not None and out.triangles < model.triangles
+    assert np.array_equal(out.parts[1].positions, crown.positions)
+
+
 @pytest.mark.parametrize(("middle_y", "strips"), [(5.5, 1), (5.9, 2)])
 def test_a_blade_becomes_one_strip_or_two_where_it_bends_over(middle_y: float, strips: int) -> None:
     rows = np.array([[0.0, 5.0], [0.4, middle_y], [0.8, 5.8]])  # out and up
