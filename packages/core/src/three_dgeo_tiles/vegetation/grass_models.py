@@ -95,14 +95,14 @@ FORMS: dict[str, TuftForm] = {
     "toetoe_flowering": TuftForm(
         "crossed", 1.8, 2.0, 3, lean_deg=16.0, heads=6, head_height_m=3.0, head_width_m=0.3
     ),
-    "harakeke": TuftForm("fan", 2.0, 0.5, 7, lean_deg=18.0, droop=0.22),
+    "harakeke": TuftForm("fan", 2.0, 0.5, 7, lean_deg=18.0, droop=0.14),
     "harakeke_flowering": TuftForm(
         "fan",
         2.0,
         0.5,
         7,
         lean_deg=18.0,
-        droop=0.22,
+        droop=0.14,
         heads=2,
         head_height_m=3.5,
         head_width_m=0.5,
@@ -350,13 +350,13 @@ def _leaves(b: Builder, rng: np.random.Generator, f: TuftForm, mat: str, az0: fl
         for k in range(f.cards):
             az = az0 + 2 * math.pi * k / f.cards + rng.uniform(-0.15, 0.15)
             out = _horizontal(az)
-            tilt = math.radians(f.lean_deg) * rng.uniform(0.55, 1.4)  # 10-25 degrees
+            tilt = math.radians(f.lean_deg) * rng.uniform(0.35, 1.5)  # 6-27 degrees
             length = h * rng.uniform(0.8, 1.1)
             d = _unit(UP * math.cos(tilt) + out * math.sin(tilt))
             base = out * ring
-            # stiff below, the upper third drooping outwards
-            ts = np.array([0.0, 0.45, 0.72, 1.0])
-            sag = np.clip((ts - 0.6) / 0.4, 0.0, None) ** 2 * f.droop * length
+            # stiff below, then bending outwards more and more, with no one hard kink
+            ts = np.array([0.0, 0.4, 0.72, 1.0])
+            sag = np.clip((ts - 0.15) / 0.85, 0.0, None) ** 2 * f.droop * length
             path = np.array([base + d * length * t - UP * s + out * s * 0.6
                              for t, s in zip(ts, sag, strict=True)])  # fmt: skip
             _strip(b, mat, path, w * rng.uniform(0.85, 1.05), _horizontal(az + math.pi / 2))
@@ -478,6 +478,9 @@ class Blades:
     #: Width (texels) of a faint border round every blade (:func:`_halo`), so that thin tips
     #: are still drawn from a distance.
     halo: int = 4
+    #: Where along a blade its tapering starts. 0: from the foot (grass). A sword leaf keeps
+    #: its width to here, then comes to a point.
+    shoulder: float = 0.0
 
 
 #: Blade shapes, widths and colours from the small-plants agent's report (29 Dec 2026;
@@ -532,9 +535,9 @@ BLADES: dict[str, Blades] = {
         dead="#857a58", dead_share=0.1, dead_rise=0.5, halo=5,
     ),
     "harakeke": Blades(
-        10, 0.42, 0.34, (0.84, 1.16), 0.10, (46.0, 66.0),
-        (("#4a6b40", 4), ("#5b7c4a", 2), ("#3d5836", 2), ("#7b8a55", 0.5)),
-        dead="#8a7a58", dead_share=0.12, dead_rise=0.6, halo=3,
+        10, 0.50, 0.29, (0.62, 0.98), 0.04, (40.0, 58.0),
+        (("#4a6b40", 4), ("#5b7c4a", 2), ("#3d5836", 2), ("#7b8a55", 0.15)),
+        dead="#8a7a58", dead_share=0.12, dead_rise=0.6, halo=3, shoulder=0.5,
     ),
     "grass_rough": Blades(
         130, 0.40, 0.44, (0.5, 1.0), 0.45, (5.0, 8.0),
@@ -582,11 +585,12 @@ def _stroke(
     rgb: tuple[int, int, int],
     shade0: float,
     shade1: float,
+    shoulder: float = 0.0,
 ) -> None:
     """A tapering stroke along a quadratic curve ``pts`` (three points, in texels, x right
-    and y down), ``w0`` texels wide at its start and ``w1`` at its end, its colour scaled
-    from ``shade0`` to ``shade1``. Plain float arithmetic, so the bytes are the same on
-    every CPU."""
+    and y down), ``w0`` texels wide at its start and up to ``shoulder``, and ``w1`` at its
+    end, its colour scaled from ``shade0`` to ``shade1``. Plain float arithmetic, so the
+    bytes are the same on every CPU."""
     (x0, y0), (x1, y1), (x2, y2) = pts
     h, w = img.shape[:2]
     n = max(2, int(1.3 * (abs(x1 - x0) + abs(y1 - y0) + abs(x2 - x1) + abs(y2 - y1))))
@@ -595,7 +599,7 @@ def _stroke(
         u = 1.0 - t
         x = u * u * x0 + 2 * u * t * x1 + t * t * x2
         y = u * u * y0 + 2 * u * t * y1 + t * t * y2
-        r = (w0 + (w1 - w0) * t) / 2
+        r = (w0 + (w1 - w0) * max(0.0, t - shoulder) / (1.0 - shoulder)) / 2
         i0, i1 = max(0, int(x - r + 0.5)), min(w, int(x + r + 0.5) + (1 if r < 0.5 else 0))
         j0, j1 = max(0, int(y - r + 0.5)), min(h, int(y + r + 0.5) + (1 if r < 0.5 else 0))
         if i0 >= i1 or j0 >= j1:
@@ -638,9 +642,12 @@ def _blade_card(sp: str, size: int = 512) -> bytes:
         # the control point stands above the curve's highest point: a blade that falls
         # needs more of it to reach the same height
         peak = rise * (1.0 + 0.45 * drop)
+        middle = (x0 + reach * 0.42, min(1.45, peak))
+        if f.shoulder:  # a sword leaf is nearly straight: the strip it is drawn on bends
+            middle = (x0 + reach * 0.36, rise * 0.55)
         pts = tuple(
             (x * (size - 1), (size - 1) * (1.0 - y))
-            for x, y in ((x0, low), (x0 + reach * 0.42, min(1.45, peak)), (x2, rise * (1 - drop)))
+            for x, y in ((x0, low), middle, (x2, rise * (1 - drop)))
         )
         if dead:
             rgb = _rgb(f.dead)
@@ -653,7 +660,10 @@ def _blade_card(sp: str, size: int = 512) -> bytes:
                     rgb = _rgb(colour)
                     break
         g = rng.uniform(0.82, 1.12)
-        _stroke(img, pts, rng.uniform(*f.width), 1.2, rgb, 0.55 * g, 1.05 * g)
+        wide = rng.uniform(*f.width)
+        _stroke(img, pts, wide, 1.2, rgb, 0.55 * g, 1.05 * g, f.shoulder)
+        if f.shoulder:  # the fold along its middle
+            _stroke(img, pts, wide * 0.12, 1.0, rgb, 0.4 * g, 0.75 * g, f.shoulder)
     img = _at_colour(img, f)
     return _png(_halo(img, f.halo))
 
