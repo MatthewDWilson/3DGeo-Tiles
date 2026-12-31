@@ -588,6 +588,8 @@ def _validate_building(b: Mapping[str, Any], where: str) -> None:
 #: ``--style auto`` and ``--style auto-naturalearth`` (P2-57, ADR 0144): the default
 #: profile with a pack per building, by OSM or Natural Earth boundaries.
 AUTO_STYLES = {"auto": "osm", "auto-naturalearth": "naturalearth"}
+#: Shipped presets (v1.0 plan V1, ADR 0155): ``--style <name>`` reads ``styles/<name>.json``.
+PRESETS = ("detailed",)
 
 
 def auto_style_doc(name: str) -> dict[str, Any]:
@@ -599,11 +601,106 @@ def auto_style_doc(name: str) -> dict[str, Any]:
     return dict(doc)
 
 
-def load_style(path: Path | None = None, *, country: str | None = None) -> Style:
+#: The parked cars that ``--vehicles`` adds to a style with street furniture (ADR 0155):
+#: vehicles are transitory, so the ``detailed`` preset leaves them out and a build adds
+#: them on request (owner, hub #65, 31 December 2026). The values the preset first had.
+VEHICLES: dict[str, Any] = {
+    "occupancy": 0.55,
+    "bays": "mapped_and_generated",
+    "shapes": {"hatch": 0.3, "sedan": 0.15, "suv": 0.3, "ute": 0.17, "van": 0.08},
+    "colours": {
+        "white": 0.27,
+        "silver": 0.17,
+        "grey": 0.2,
+        "black": 0.15,
+        "blue": 0.12,
+        "red": 0.09,
+    },
+}
+#: Appended to the style's id when ``--vehicles`` adds them, so ``style_profile`` says so.
+VEHICLES_SUFFIX = "-vehicles"
+
+
+def with_vehicles(doc: dict[str, Any]) -> dict[str, Any]:
+    """``doc`` with parked cars (:data:`VEHICLES`) in its ``furniture`` section, unless it
+    has its own; its id gains :data:`VEHICLES_SUFFIX`. A style without street furniture
+    cannot place them, so that is an error, not a silent no-op."""
+    if "furniture" not in doc:
+        raise StyleError(
+            f"{doc['id']}: --vehicles needs a style with street furniture "
+            "(for example --style detailed)"
+        )
+    if "parked_cars" in doc["furniture"]:
+        return doc  # its own cars: nothing to add, and the id stays
+    out = {**doc, "furniture": {"parked_cars": copy.deepcopy(VEHICLES), **doc["furniture"]}}
+    out["id"] = f"{doc['id']}{VEHICLES_SUFFIX}"
+    return out
+
+
+#: Appended to the style's id when ``--detail`` adds the preset's detail, so
+#: ``style_profile`` says so.
+DETAIL_SUFFIX = "-detailed"
+
+
+def _additions(base: Any, preset: Any) -> Any:
+    """What ``preset`` adds to ``base``: the keys it has and ``base`` lacks, at any depth.
+    ``None`` when it adds nothing."""
+    if not (isinstance(base, dict) and isinstance(preset, dict)):
+        return None
+    out: dict[str, Any] = {}
+    for k, v in preset.items():
+        if k not in base:
+            out[k] = copy.deepcopy(v)
+        elif (sub := _additions(base[k], v)) is not None:
+            out[k] = sub
+    return out or None
+
+
+def detail_additions() -> dict[str, Any]:
+    """The street detail of the ``detailed`` preset (ADR 0155): what ``styles/detailed.json``
+    adds to ``styles/default.json``. The preset's file stays the one place it is set."""
+    default = json.loads(default_style_path().read_text(encoding="utf-8"))
+    preset = json.loads(default_style_path().with_name("detailed.json").read_text(encoding="utf-8"))
+    return dict(_additions(default, preset) or {})
+
+
+def _add_missing(doc: dict[str, Any], add: Mapping[str, Any]) -> dict[str, Any]:
+    out = dict(doc)
+    for k, v in add.items():
+        if k not in out:
+            out[k] = copy.deepcopy(v)
+        elif isinstance(out[k], dict) and isinstance(v, Mapping):
+            out[k] = _add_missing(out[k], v)
+    return out
+
+
+def with_detail(doc: dict[str, Any]) -> dict[str, Any]:
+    """``doc`` with the ``detailed`` preset's street detail added where it has none of its
+    own (row 64): a regional style keeps its own hedges, walls, trees and colours, and gains
+    the furniture, kerbs, footpaths, ground detail, waves and building packs. Its id gains
+    :data:`DETAIL_SUFFIX`; the preset itself is unchanged."""
+    if doc.get("id") == "detailed" or str(doc.get("id", "")).endswith(DETAIL_SUFFIX):
+        return doc
+    out = _add_missing(doc, detail_additions())
+    out["id"] = f"{doc['id']}{DETAIL_SUFFIX}"
+    return out
+
+
+def load_style(
+    path: Path | None = None,
+    *,
+    country: str | None = None,
+    vehicles: bool = False,
+    detail: bool = False,
+) -> Style:
     """Load and validate a style profile (default: ``styles/default.json``). ``auto`` and
     ``auto-naturalearth``, when no such file exists, are the default profile with a pack
-    per building (:func:`auto_style_doc`)."""
+    per building (:func:`auto_style_doc`); a preset name (:data:`PRESETS`) is its file in
+    ``styles/``. ``detail``: add the preset's street detail (:func:`with_detail`);
+    ``vehicles``: add parked cars (:func:`with_vehicles`)."""
     path = path or default_style_path()
+    if str(path) in PRESETS and not Path(path).exists():  # ADR 0155: --style detailed
+        path = default_style_path().with_name(f"{path}.json")
     if str(path) in AUTO_STYLES and not Path(path).exists():
         doc = auto_style_doc(str(path))
         path = default_style_path()
@@ -612,6 +709,10 @@ def load_style(path: Path | None = None, *, country: str | None = None) -> Style
             doc = json.loads(Path(path).read_text(encoding="utf-8"))
         except (OSError, json.JSONDecodeError) as e:
             raise StyleError(f"{path}: {e}") from None
+    if detail:  # row 64: --detail, the preset's street detail on this style
+        doc = with_detail(doc)
+    if vehicles:  # ADR 0155: --vehicles
+        doc = with_vehicles(doc)
     schema = json.loads(_schema_path(Path(path)).read_text(encoding="utf-8"))
     validate_style(doc, schema)
     scope = doc["scope"]

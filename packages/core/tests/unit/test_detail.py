@@ -16,6 +16,7 @@ from PIL import Image
 
 from three_dgeo_tiles import detail
 from three_dgeo_tiles.gltf.writer import MaterialSpec
+from three_dgeo_tiles.style import PRESETS
 
 STYLES = Path(__file__).resolve().parents[4] / "styles"
 GROUND = {"period_m": 2.0, "relief_m": 0.005, "px": 64, "self_lit": [0.39, 0.34, 0.27]}
@@ -188,7 +189,8 @@ def _style(**sections: dict[str, Any]) -> dict[str, Any]:
 
 def test_style_schema_accepts_detail_and_no_style_sets_it() -> None:
     schema = json.loads((STYLES / "schema.json").read_text())
-    for path in sorted(STYLES.glob("*.json")):
+    # ADR 0155: the detailed preset turns the street detail on, so it is left out
+    for path in sorted(p for p in STYLES.glob("*.json") if p.stem not in PRESETS):
         if path.name == "schema.json":
             continue
         doc = json.loads(path.read_text())
@@ -232,7 +234,8 @@ def test_wave_normal_map_matches_the_ripple_texture() -> None:
 
 def test_style_schema_accepts_water_waves_and_no_style_sets_them() -> None:
     schema = json.loads((STYLES / "schema.json").read_text())
-    for path in sorted(STYLES.glob("*.json")):
+    # ADR 0155: the detailed preset turns the street detail on, so it is left out
+    for path in sorted(p for p in STYLES.glob("*.json") if p.stem not in PRESETS):
         if path.name != "schema.json":
             assert "waves" not in json.loads(path.read_text()).get("water", {}), path.name
     jsonschema.validate(_style(water={"waves": {"relief_m": 0.12, "roughness": 0.1}}), schema)

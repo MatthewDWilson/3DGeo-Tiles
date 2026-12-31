@@ -1,13 +1,15 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
-"""OpenStreetMap coverage page (``docs/reference/osm-coverage.md``).
+"""OpenStreetMap coverage pages (``docs/reference/osm-coverage.md``, ``osm-tag-usage.md``).
 
-Renders the page from ``docs/reference/osm-coverage.json`` and checks that file against
-the default style, so that a class added to the style is not left out of the page.
+Renders the pages from ``docs/reference/osm-coverage.json`` and ``osm-usage.json`` (how
+often each tag is used worldwide), and checks the first file against the default style, so
+that a class added to the style is not left out of the pages.
 
     pixi run python scripts/catalogue/osm_coverage.py [--check] [--json F] [--style F] [--out F]
 
 ``--check`` writes nothing and exits 1 when the JSON disagrees with the style or the
-furniture library, or the page is out of date. ``--recount DATE VERSION COMMIT`` counts
+furniture library, or a page is out of date. ``--usage DATE`` asks taginfo again how often
+each listed tag is used (network, about five minutes). ``--recount DATE VERSION COMMIT`` counts
 the features of the measured areas again from Overture's public bucket (network) and
 writes them, with the check's date and version, into the JSON.
 """
@@ -17,7 +19,11 @@ from __future__ import annotations
 import argparse
 import json
 import sys
+import time
+import urllib.parse
+import urllib.request
 from collections import defaultdict
+from collections.abc import Callable
 from pathlib import Path
 from typing import Any
 
@@ -239,7 +245,9 @@ def render(doc: dict[str, Any]) -> str:
         "`scripts/catalogue/osm_coverage.py`. Edit the JSON file, not this page.",
         "",
         f"Checked on {c['date']} with version {c['software_version']} (commit `{c['commit']}`), "
-        f"the default style and Overture release {c['overture_release']}.",
+        f"the default style and Overture release {c['overture_release']}. "
+        "[OpenStreetMap tags by worldwide use](osm-tag-usage.md) has the common ones, most used "
+        "first, and what to add next.",
         "",
         "## Summary",
         "",
@@ -301,7 +309,8 @@ def render(doc: dict[str, Any]) -> str:
         "",
         f"- **Tags:** the main tag of every feature preset in {c['tag_list']}, the list behind "
         "OpenStreetMap’s own web editor. Large families without a shape of their own, such as "
-        "`shop`, are one row. Rare and undocumented tags are not covered.",
+        "`shop`, are one row. Other tags with a physical form and at least 10,000 uses worldwide "
+        "were added from taginfo. Rare tags are not covered.",
         "- **Received or not:** the original tags that Overture keeps on its land, water, land-use "
         "and infrastructure features, sampled in ten areas: Berlin, London, Tokyo, the western "
         "Alps, Christchurch, Salt Lake City, Nairobi, Rotterdam, Rio de Janeiro and southern "
@@ -316,6 +325,157 @@ def render(doc: dict[str, Any]) -> str:
     return "\n".join(out)
 
 
+TAGINFO = "https://taginfo.openstreetmap.org/api/4/"
+#: The least worldwide use of a tag on the usage page.
+MIN_USES = 10_000
+#: The statuses of features with a physical form.
+PHYSICAL = (*SHOWN, "not_received")
+
+
+def attribute_keys(doc: dict[str, Any]) -> list[str]:
+    """The keys and tags named in the JSON's attributes, without the words in brackets."""
+    names = [n.split(" (")[0].strip() for a in doc["attributes"] for n in a["tags"].split(",")]
+    return [n for n in names if n and not n.endswith(")")]
+
+
+def usage_names(doc: dict[str, Any]) -> list[str]:
+    """Everything the usage file counts: ``key=value``, or ``key`` for a whole key."""
+    tags = [t["tag"].removesuffix("=*") for t in doc["tags"]]
+    gaps = [t for g in doc["gaps"] for t in g["tags"]]
+    return sorted({n for n in [*tags, *gaps, *attribute_keys(doc)] if not n.endswith(":*")})
+
+
+def ask_taginfo(path: str, **query: str | int) -> dict[str, Any]:
+    """One request to the taginfo API, at most one a second (network)."""
+    time.sleep(1.0)
+    url = f"{TAGINFO}{path}?{urllib.parse.urlencode(query)}"
+    req = urllib.request.Request(url, headers={"User-Agent": "osm-tag-coverage/1.0"})
+    with urllib.request.urlopen(req, timeout=60) as r:
+        return dict(json.load(r))
+
+
+def count_usage(
+    names: list[str], ask: Callable[..., dict[str, Any]] = ask_taginfo
+) -> tuple[dict[str, int], str]:
+    """Objects worldwide with each tag or key, and the date the data runs to. A value
+    outside its key's 500 most used ones is asked about on its own."""
+    by_key: dict[str, list[str]] = defaultdict(list)
+    for n in names:
+        key, eq, value = n.partition("=")
+        by_key[key] += [value] if eq else [""]
+
+    def total(got: dict[str, Any]) -> int:
+        return next(int(d["count"]) for d in got["data"] if d["type"] == "all")
+
+    out: dict[str, int] = {}
+    until = ""
+    for key, values in sorted(by_key.items()):
+        if "" in values:
+            out[key] = total(ask("key/stats", key=key))
+        wanted = [v for v in values if v]
+        if not wanted:
+            continue
+        got = ask("key/values", key=key, page=1, rp=500, sortname="count", sortorder="desc")
+        until = max(until, str(got["data_until"]))
+        top = {d["value"]: int(d["count"]) for d in got["data"]}
+        for v in wanted:
+            out[f"{key}={v}"] = top[v] if v in top else total(ask("tag/stats", key=key, value=v))
+    return dict(sorted(out.items())), until
+
+
+def render_usage(doc: dict[str, Any], usage: dict[str, Any]) -> str:
+    """The page of tags by worldwide use, with the ranked gaps."""
+    n = usage["counts"]
+    c = doc["checked"]
+
+    def uses(name: str) -> str:
+        name = name.removesuffix("=*")
+        return f"{n[name]:,}" if name in n else "not counted"
+
+    rows = []
+    for t in doc["tags"]:
+        name = t["tag"].removesuffix("=*")
+        if t["status"] in PHYSICAL and n.get(name, 0) >= MIN_USES:
+            gap = next((str(i) for i, g in enumerate(doc["gaps"], 1) if t["tag"] in g["tags"]), "")
+            shown = name if "=" in name else f"{name}=*"
+            rows.append((-n[name], [f"`{shown}`", uses(name), LABELS[t["status"]],
+                                    (t["layer"] or "").capitalize(), gap]))  # fmt: skip
+    rows.sort(key=lambda r: (r[0], r[1][0]))
+    by: dict[str, int] = defaultdict(int)
+    for _, cells in rows:
+        by[cells[2]] += 1
+    use = {"used": "Used", "read_not_used": "Stored, not used", "not_read": "Not read"}
+    return "\n".join(
+        [
+            "# OpenStreetMap tags by worldwide use",
+            "",
+            "Which common OpenStreetMap tags 3DGeo-Tiles draws, most used first, and what to add "
+            "next. [OpenStreetMap coverage](osm-coverage.md) has every tag, with notes.",
+            "",
+            "This page is generated from [`osm-coverage.json`](osm-coverage.json) and "
+            "[`osm-usage.json`](osm-usage.json) by `scripts/catalogue/osm_coverage.py`. Edit the "
+            "JSON files, not this page.",
+            "",
+            f"- **Use:** the number of objects worldwide with the tag, from "
+            f"[taginfo](https://taginfo.openstreetmap.org/), data to {usage['data_until'][:10]}. "
+            "© OpenStreetMap contributors, [ODbL 1.0](https://www.openstreetmap.org/copyright).",
+            f"- **What we draw:** the default style, checked with version {c['software_version']}.",
+            "",
+            "## What to add next",
+            "",
+            "In the order we suggest. It is a judgement: how often the tag is used, how much it "
+            "changes the picture, and how much work it needs. A common tag can matter little: "
+            "a manhole is hard to see, and a pylon is not. Most of it is planned for version 1.0.",
+            "",
+            *_table(
+                ["", "What", "Tags and their use", "What we have", "What it needs"],
+                [
+                    [
+                        str(i),
+                        g["title"],
+                        ", ".join(f"`{t}` {uses(t)}" for t in g["tags"]),
+                        g["have"],
+                        g["needs"],
+                    ]
+                    for i, g in enumerate(doc["gaps"], 1)
+                ],
+            ),
+            "Common, but not suggested:",
+            "",
+            "- **Solar panels**, most of `power=generator`: small and flat.",
+            "- **Kerbs** (`barrier=kerb`): the style can already put kerbs along every street.",
+            "- **Manholes, railway switches, survey and pipeline markers:** too small to see.",
+            "",
+            "## Tags with a physical form",
+            "",
+            f"The {len(rows)} tags with at least {MIN_USES:,} uses: "
+            + ", ".join(f"{by[LABELS[s]]} {LABELS[s].lower()}" for s in PHYSICAL if by[LABELS[s]])
+            + ". The last column gives the row of the table above. “Not received” means that "
+            "Overture, our source, leaves the tag out, or brings it only on an object that has "
+            "another main tag too.",
+            "",
+            *_table(["Tag", "Uses", "What we do", "Layer", "Next"], [r[1] for r in rows]),
+            "## Tags that describe a feature",
+            "",
+            *_table(
+                ["Tag", "Uses", "What we do", "Notes"],
+                [
+                    [f"`{k}`", uses(k), use[a["status"]], a["note"]]
+                    for a in doc["attributes"]
+                    for k in attribute_keys({"attributes": [a]})
+                ],
+            ),
+            "## What is left out",
+            "",
+            "- **No physical form:** shops, offices, names, boundaries, routes and traffic rules.",
+            "- **Values that only refine another tag,** such as `residential=rural`, "
+            "`industrial=oil` or `crossing=zebra`, and national sign codes, such as "
+            "`traffic_sign=DE:240`.",
+            "",
+        ]
+    )
+
+
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("--check", action="store_true")
@@ -323,6 +483,9 @@ def main() -> int:
     ap.add_argument("--style", type=Path, default=ROOT / "styles/default.json")
     ap.add_argument("--models", type=Path, default=ROOT / FURNITURE_MODELS)
     ap.add_argument("--out", type=Path, default=ROOT / "docs/reference/osm-coverage.md")
+    ap.add_argument("--usage-json", type=Path, default=ROOT / "docs/reference/osm-usage.json")
+    ap.add_argument("--usage-out", type=Path, default=ROOT / "docs/reference/osm-tag-usage.md")
+    ap.add_argument("--usage", metavar="DATE", help="count the tags' use again (network)")
     ap.add_argument(
         "--recount",
         nargs=3,
@@ -340,12 +503,25 @@ def main() -> int:
         date, version, commit = a.recount
         bad += recount(doc, {"date": date, "software_version": version, "commit": commit})
         a.json.write_text(json.dumps(doc, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
-    page = render(doc)
-    if a.check:
-        if not a.out.is_file() or a.out.read_text(encoding="utf-8") != page:
-            bad.append(f"{a.out}: out of date; run this script without --check")
-    else:
-        a.out.write_text(page, encoding="utf-8")
+    if a.usage and not a.check:
+        counts, until = count_usage(usage_names(doc))
+        usage = {
+            "title": "Worldwide use of OpenStreetMap tags",
+            "source": TAGINFO,
+            "licence": "ODbL-1.0",
+            "credit": "© OpenStreetMap contributors",
+            "fetched": a.usage,
+            "data_until": until,
+            "counts": counts,
+        }
+        text = json.dumps(usage, indent=1, ensure_ascii=False) + "\n"
+        a.usage_json.write_text(text, encoding="utf-8")
+    usage = json.loads(a.usage_json.read_text(encoding="utf-8"))
+    for out, page in ((a.out, render(doc)), (a.usage_out, render_usage(doc, usage))):
+        if not a.check:
+            out.write_text(page, encoding="utf-8")
+        elif not out.is_file() or out.read_text(encoding="utf-8") != page:
+            bad.append(f"{out}: out of date; run this script without --check")
     for b in bad:
         sys.stderr.write(f"{b}\n")
     return 1 if bad else 0

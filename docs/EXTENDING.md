@@ -151,7 +151,7 @@ The shipped mixes cover all 14 of the world's biomes, and all of them are estima
    ```
    In the vegetation stage's `vegetation_qa.json`, `species_from_land` shows which mixes were used and for how many trees. `no_shape_match` counts the trees that a mix had no matching shape for. If it is high, add species of the missing shape.
 
-   In the ground cover stage's `groundcover_qa.json`, `from_land` shows the mix used for each kind of land. `unknown_models` lists the low plants that the stage couldn't place. Today that includes the two ferns that the shipped mixes name for temperate forest, so forest gets no low plants yet.
+   In the ground cover stage's `groundcover_qa.json`, `from_land` shows the mix used for each kind of land. `unknown_models` lists the low plants that the stage couldn't place: names that are not tuft models in the library (shrubs, for example, which the stage doesn't place yet). `forest_off_canopy` counts the forest plants left out because no tree stands near them.
 
 The stage files are under `$THREEDGEO_DATA_DIR/work/<aoi_id>/`, in `landcover/`, `vegetation/` and `groundcover/`.
 
@@ -215,9 +215,9 @@ There are two ways to make one:
 All three files are in `core/vegetation/library/`. The easiest way is to copy the entries of a similar model.
 
 - **`models.json`** says how the model is used: `source` (`exported` for EZ-Tree, `generated` for Python), its `leaf` and `bark`, the `species` it is for, its `height_m` range, and `by_shape`. With `by_shape: false`, it is drawn only for its species, never as a general tree.
-- **`catalogue.json`** says what it is: genus, family, form, size, regions, licence, references and the textures it uses. **Put the entry inside `models`,** or the checks will not see it. Here `source` is `ez-tree` or `generator`.
+- **`catalogue.json`** says what it is: the plant's names (the scientific name is required; see the library's `README.md`), genus, family, form, size, regions, licence, references and the textures it uses. **Put the entry inside `models`,** or the checks will not see it. Here `source` is `ez-tree` or `generator`.
 - **`taxa.json`** needs the genus, if it is new.
-- **`reference_licences.json`** needs the licence of each new reference (ADR 0158). Cite sources under CC BY 4.0, CC0 or in the public domain. A Wikipedia page may be cited only beside one of those, never alone. With no open source, record the reason under `judgements`. `test_reference_licences.py` checks it.
+- **`reference_licences.json`** needs the licence of each new reference (ADR 0158). Cite sources under CC BY (any version, ported ones included), CC0 or in the public domain. A Wikipedia page may be cited only beside one of those, never alone. With no open source, record the reason under `judgements`. `test_reference_licences.py` checks it.
 
 For autumn colour, blossom or fruit, add a profile to `core/vegetation/phenology_profiles.json`.
 
