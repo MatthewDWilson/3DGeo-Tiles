@@ -1,0 +1,30 @@
+# RESOLVE ecoregion 194, New Zealand South Island montane grasslands (biome 10): the Southern
+# Alps. Despite its name it holds forest up to about 1,200 m, so it has its own list: the
+# biome's Australasian rows are for the Australian Alps and New Guinea.
+# Which plants grow here, and how high, comes from records in GBIF (CC0 and CC BY 4.0 only);
+# the weights are estimates, since collections don't measure how common a plant is.
+# Known limit: southern beech is naturally missing from the middle of the West Coast (1 record
+# around Fox Glacier and Franz Josef, 203 at Arthur's Pass), which one list can't show.
+scope: ecoregion
+id: "194"
+name: New Zealand South Island montane grasslands
+author: flora
+date: "2027-01-01"
+status: draft
+rows:
+  - land: forest
+    trees: {Nothofagus: 0.35, Podocarpus: 0.12, Phyllocladus: 0.10, Metrosideros: 0.08, Weinmannia: 0.07, Halocarpus: 0.06, Libocedrus: 0.05, Hoheria: 0.05, Griselinia: 0.04, Pseudopanax: 0.04, Olearia: 0.02, Prumnopitys: 0.02}
+    low: {crown_fern: 0.75, bracken: 0.25}
+    evidence: &gbif "species and heights: GBIF occurrence search, 1 January 2027 (CC0 and CC BY 4.0 records); weights: estimate"
+  - land: scrub
+    trees: {Dracophyllum: 0.25, Olearia: 0.17, Coprosma: 0.15, Leptospermum: 0.10, Phyllocladus: 0.10, Halocarpus: 0.10, Podocarpus: 0.06, Hoheria: 0.05, Kunzea: 0.02}
+    low: {tussock_red: 0.45, hebe_box: 0.35, tussock_silver: 0.10, bracken: 0.10}
+    evidence: *gbif
+  - land: grassland
+    trees: {Dracophyllum: 0.30, Olearia: 0.30, Coprosma: 0.20, Podocarpus: 0.10, Phyllocladus: 0.10}
+    low: {tussock_red: 0.65, tussock_silver: 0.25, hebe_box: 0.10}
+    evidence: *gbif
+  - land: wetland
+    trees: {Halocarpus: 0.40, Leptospermum: 0.35, Dracophyllum: 0.25}
+    low: {purei: 0.35, wiwi: 0.35, tussock_red: 0.30}
+    evidence: *gbif

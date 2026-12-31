@@ -49,7 +49,7 @@ def test_wetlands_have_wetland_plants() -> None:
     continent; bare rows have low plants and no trees. Mountain grassland (biome 10) and
     tundra (biome 11) are exempt: their wet ground is sedge, rush and cottongrass, which
     raupo doesn't stand for, and tundra's are shorter than any wetland plant we have."""
-    exempt = {"biome-14.yml", "biome-10.yml", "biome-11.yml"}
+    exempt = {"biome-14.yml", "biome-10.yml", "biome-11.yml", "ecoregion-194.yml"}
     for name, rs in mixes.all_rows().items():
         for r in rs:
             if "wetland" in r.land and name not in exempt:
