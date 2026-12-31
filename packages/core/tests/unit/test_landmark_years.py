@@ -77,3 +77,18 @@ def test_overlapping_ranges_with_the_same_match_are_refused() -> None:
 
 def test_the_shipped_library_passes() -> None:
     assert load_landmarks()  # loads, with check_built_years applied
+
+
+@pytest.mark.parametrize(
+    ("year", "look"),
+    [
+        (1100, "church"),
+        (1945, "church"),
+        (1946, "church-modern"),
+        (1980, "church-modern"),
+        (None, "church"),
+    ],
+)
+def test_the_shipped_church_looks_split_at_1945(year: int | None, look: str) -> None:
+    hit = landmarks.match(load_landmarks(), {"building": "church"}, year)
+    assert hit is not None and hit[1]["id"] == look

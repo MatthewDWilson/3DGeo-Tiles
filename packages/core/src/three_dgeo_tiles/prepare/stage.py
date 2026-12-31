@@ -22,7 +22,7 @@ from three_dgeo_tiles.pipeline.runner import (
     Workspace,
     atomic_output,
 )
-from three_dgeo_tiles.prepare import vertical
+from three_dgeo_tiles.prepare import ground, vertical
 from three_dgeo_tiles.prepare.dsm import lidar_dsm, ndvi_raster, ndwi_raster
 from three_dgeo_tiles.prepare.gdalenv import data_sources
 from three_dgeo_tiles.prepare.lidar import (
@@ -140,6 +140,28 @@ class PrepareStage:
     upstream: tuple[str, ...] = ()
     lock_roles: tuple[str, ...] = ("dem", "dsm", "imagery", "lidar", "buildings")
     config_key = "prepare"
+
+    @staticmethod
+    def dem_modelled(ctx: BuildContext) -> bool:
+        """Whether any ground source is modelled (ADR 0097), alone or as the fallback
+        beside an observed one (ADR 0145)."""
+        return any((e.version or {}).get("modelled") is True for e in ctx.entries_by_role("dem"))
+
+    def extra_fingerprint(self, ctx: BuildContext) -> dict[str, Any] | None:
+        """The rule for modelled ground under large buildings (#321), only where the
+        ground is modelled: sites on observed ground keep their fingerprints."""
+        if not self.dem_modelled(ctx):
+            return None
+        return {
+            "ground_under_buildings": {
+                "version": ground.VERSION,
+                "min_area_m2": ground.MIN_AREA_M2,
+                "edge_m": ground.EDGE_M,
+                "min_drop_m": ground.MIN_DROP_M,
+                "ring_m": ground.RING_M,
+                "max_observed_share": ground.MAX_OBSERVED_SHARE,
+            }
+        }
 
     def run(
         self, ctx: BuildContext, upstream: Mapping[str, StageResult], ws: Workspace
@@ -269,6 +291,31 @@ class PrepareStage:
             return {"file": dest.name, "count": len(polys)}
 
         out["footprints"] = ws.step("footprints", make_footprints)
+
+        # 3b. Modelled ground under large buildings is filled from around them (#321):
+        # the stages after this one read the ground from the file named here.
+        if "dem" in out and self.dem_modelled(ctx):
+
+            def make_ground() -> dict[str, Any]:
+                outlines = []
+                for rec in read_records(ctx.asset_file(buildings)):
+                    g = shapely.make_valid(rec["geometry"])
+                    outlines += [p for p in getattr(g, "geoms", [g]) if p.geom_type == "Polygon"]
+                dest = ws.path / "dem_1m_ground.tif"
+                mask = out["dem"].get("observed_mask")
+                with atomic_output(dest) as tmp:
+                    stats = ground.flatten_under(
+                        ws.path / out["dem"]["file"], tmp, outlines,
+                        ws.path / mask if mask else None,
+                    )  # fmt: skip
+                return {"file": dest.name, **stats}
+
+            got = ws.step("ground_under_buildings", make_ground)
+            out["dem"] = {
+                **out["dem"],
+                "file": got["file"],
+                "ground_under_buildings": {k: v for k, v in got.items() if k != "file"},
+            }
 
         # 4. LiDAR tiles in parallel; each finished tile is a resumable step.
         lidars = ctx.entries_by_role("lidar")

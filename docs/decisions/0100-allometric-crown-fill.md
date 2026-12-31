@@ -77,3 +77,41 @@
 | Size | 112 MB | 112 MB |
 
 Renders: `docs/evidence/amazon/tapajos-lattice-jitter.jpg`.
+
+## Amendment: every site without LiDAR (31 December 2026)
+
+**Why:** register row 60, found by review in the full-detail views of Emmendingen, a town with no LiDAR whose trees come from the Meta/WRI canopy raster (ADR 0097, 0153). The median crown was 1.49 × as wide as tall, against 0.67 at Kaiapoi and 0.33 at Burlington; 14% were over twice as wide as tall, and the widest was 39.7 m. The raster is smooth, so one watershed crown spans a row of street trees or a block of gardens: the problem this ADR solved for closed forest at Tapajós, in town.
+
+**The change:**
+1. **Crown fill is on for every shipped profile whose trees may come from a modelled point cloud**: Emmendingen, Basel tripoint and the global-sources Zurich join Tapajós and Mamirauá. A test checks that no such profile is without it.
+2. **`radius_spread`** (new, default 0): each filled crown's radius is the allometric radius times a factor in [1 − spread, 1 + spread], drawn by a hash of the lattice point. Without it every filled tree has one crown ratio, and so one library model, since models are chosen by crown ratio. Positions and heights don't depend on it, and with 0 the output is unchanged, so Tapajós and Mamirauá keep their trees.
+3. **No fill where survey LiDAR has data:** a crown whose top lies inside the observed footprint (ADR 0145) is never refilled. At Basel, swissSURFACE3D covers the Swiss part, where single crowns are resolved.
+4. **The town setting:** `{radius_per_m: 0.3, spacing_m: 5.0, radius_spread: 0.3}`.
+5. **Filled trees say so:** their `reconstruction_method` starts `rule: crown-fill lattice`, so their evidence (ADR 0150 §3) is an invented position and shape and a modelled height. They were labelled as CHM peaks before, which made their position modelled. Tapajós and Mamirauá change in these two fields only (`CROWN_FILL_ALGORITHM` 5).
+
+**Calibration (Basel tripoint):** the trees of the swissSURFACE3D build, on the 95 ha where it has vegetation points, against the same steps (watershed crowns, then the fill) run on the cached canopy raster of the same area.
+
+| | Trees/ha | Median radius | Radius / height, P25 / P50 / P75 | Crown cover |
+|---|---|---|---|---|
+| LiDAR | 55 | 2.8 m | 0.22 / 0.29 / 0.38 | 0.21 |
+| Canopy raster, no fill (as before) | 12 | 5.5 m | 0.54 / 0.67 / 0.82 | 0.17 |
+| Fill 0.30, 5 m, no spread | 59 | 2.8 m | 0.30 / 0.30 / 0.30 | 0.19 |
+| **Fill 0.30, 5 m, spread 0.3** | **59** | **2.8 m** | **0.25 / 0.30 / 0.34** | **0.20** |
+| Fill 0.30, 4 m, spread 0.3 | 93 | 2.8 m | 0.25 / 0.30 / 0.34 | 0.31 |
+| Fill 0.30, 5.5 m, spread 0.3 | 49 | 2.7 m | 0.25 / 0.30 / 0.34 | 0.16 |
+| Fill 0.25, 5 m (no spread) | 60 | 2.2 m | 0.25 | 0.13 |
+| Fill 0.40, 5 m (no spread) | 56 | 3.9 m | 0.40 | 0.33 |
+
+The 5 m lattice gives the LiDAR density, and 0.3 × height its median radius and crown cover. The radius spread of ±30% gives a quartile range close to the LiDAR's.
+
+**Positions are not observed.** Only about 22% of LiDAR trees of 6 m and over have a filled tree within 3 m (7% before), so filled trees stand where the canopy is, not where single trees stand. From this amendment their position is `invented` (point 5).
+
+**Emmendingen** (the same steps on its canopy raster, 38 ha):
+
+| | Trees/ha | Width / height, median | Over 2 × as wide as tall | Widest |
+|---|---|---|---|---|
+| Before | 8.0 | 1.43 | 10.7% | 44.4 m |
+| After | 44.8 | 0.60 | 0% | 20.6 m |
+
+The widest crown left is a tall watershed crown within 1.5 × its allometric size, which is kept as before.
+

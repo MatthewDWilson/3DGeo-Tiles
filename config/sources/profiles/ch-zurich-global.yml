@@ -1,0 +1,38 @@
+# Central Zurich as if it had no national data: Overture outlines and global sources only
+# (GEDTM30 ground, GLO-30 water, Meta/WRI canopy height, Sentinel-2). For the input-removal
+# experiment (v1.0 plan, V5e; scripts/evaluate/input_removal.py), which scores it against
+# the official buildings and the LiDAR it leaves out. Use ch-zurich for a real product.
+# Region ch: LV95 with LN02 heights; the global heights are converted from EGM2008.
+id: ch-zurich-global
+description: "Experiment (V5e): central Zurich from outlines and global data only, to measure what the national data adds"
+aoi_id: zurich-central
+region: ch
+halo_m: 50
+sources:
+  - model.zurich_g30_dtm
+  - model.zurich_g30_dsm
+  - model.zurich_g30_points
+  - copernicus.sentinel2_tci_32tmt_20250808
+  - overture.buildings
+  - overture.transportation
+  - overture.water
+  - overture.land_use
+  - overture.land_cover
+  - overture.infrastructure
+  - proj.chgeo2004_ln02
+  - proj.egm2008   # EGM2008 to LN02 for the global heights
+  - esa.worldcover_2021   # optional: the context layer's land cover (ADR 0057)
+  - demuzere.lcz_v3   # optional: LCZ check on the context labels (ADR 0058)
+  - copernicus.cgls_lc100_forest_type_2019   # optional: forest type (ADR 0058)
+overrides: {}
+pipeline:
+  prepare:
+    ortho: {res_m: 2.0}   # a 10 m source: no finer ortho
+  buildings:
+    unobserved: {mode: procedural}   # a 30 m surface cannot see buildings (ADR 0115)
+  vegetation:
+    # Trees from the smooth Meta/WRI canopy raster (no LiDAR): one watershed crown spans
+    # several street and garden trees, so a crown wider than allometric is refilled from
+    # a jittered 5 m lattice with crown radius 0.3 x height, +-30% per tree (ADR 0100,
+    # amendment of 1 January 2027; calibrated against swissSURFACE3D trees at Basel).
+    crown_fill: {radius_per_m: 0.3, spacing_m: 5.0, radius_spread: 0.3}

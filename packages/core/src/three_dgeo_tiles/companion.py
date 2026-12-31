@@ -44,6 +44,15 @@ FIELDS: dict[str, tuple[str, str, str]] = {
     "reconstruction_method": ("string", "*", "How the geometry was made, in words."),
     "synthetic_appearance": ("int8", "*", "1 when colour/material is generated, not observed."),
     "style_profile": ("string", "*", "Style profile used, `<id>@<version>` (§5.10)."),
+    # ADR 0150 §3: derived from the fields above by three_dgeo_tiles.evidence
+    "evidence_position": ("string", "*", "observed, modelled or invented: where it is."),
+    "evidence_shape": ("string", "*", "observed, modelled or invented: its outline or form."),
+    "evidence_height": ("string", "*", "observed, modelled or invented: its height."),
+    "evidence_appearance": (
+        "string",
+        "*",
+        "observed, modelled or invented: its colour and material.",
+    ),
     # geometry and placement
     "geometry": (
         "geometry",
@@ -139,6 +148,26 @@ FIELDS: dict[str, tuple[str, str, str]] = {
     # vegetation
     "crown_radius_m": ("float64", "tree", "Crown radius from the watershed region."),
     "crown_area_m2": ("float64", "tree", "Crown area from the watershed region, m²."),
+    # ADR 0150 part 2
+    "species_source": (
+        "string",
+        "tree",
+        "Where the species came from: user, recorded, city, local_land_cover,"
+        " global_land_cover or generic.",
+    ),
+    "model_name": (
+        "string",
+        "tree",
+        "The library model drawn in the detail tiles; null where the tree has none (a"
+        " build without instancing, or an archetype with no detail model).",
+    ),
+    "model_version": ("string", "tree", "The model's version in the pinned 3DGeo-Flora release."),
+    "model_sha256": (
+        "string",
+        "tree",
+        "The model's digest (model_sha256, ADR 0149); empty for a model not yet released."
+        " Not in the tile tables: the manifest's models list maps name and version to it.",
+    ),
 }
 
 
