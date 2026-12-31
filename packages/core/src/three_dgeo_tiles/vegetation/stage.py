@@ -886,6 +886,9 @@ def candidate_models(
     names = [n for n in tree.get("models") or () if n in lib] or list(sets[tree["kind"]])
     if tree.get("deciduous"):
         names = [n for n in names if n not in EVERGREEN] or names
+    town = tree.get("town")  # ADR 0151 amendment: a generic choice prefers local models
+    if town is not None and not tree.get("models"):
+        names = ranges_mod.prefer_for_town(names, town[0], int(town[1]))
     return names
 
 
@@ -1025,6 +1028,7 @@ def ranges_qa(
     routes: Mapping[str, int],
     dropped: Mapping[str, int],
     no_climate: set[str],
+    gap_trees: Mapping[str, int] | None = None,
 ) -> dict[str, Any] | None:
     """QA of the natural-range filter (ADR 0151 amendment): the site's botanical
     countries, trees by route, the share of trees on natural land kept as introduced, the
@@ -1039,6 +1043,7 @@ def ranges_qa(
         "introduced_share": round(routes.get("introduced", 0) / total, 4) if total else 0.0,
         "dropped": dict(sorted(dropped.items())),
         "no_climate": sorted(no_climate),
+        **({"gaps": dict(sorted(gap_trees.items()))} if gap_trees else {}),
         "source": ranges_mod.credit(),
     }
 
@@ -1139,6 +1144,7 @@ def _ranged(
     biome: npt.NDArray[np.int64],
     areas: ranges_mod.SiteAreas,
     i: int,
+    absent: frozenset[str] = frozenset(),
 ) -> ranges_mod.Filtered:
     """Tree ``i``'s mix row filtered by natural range (ADR 0151 amendment of 1 January
     2027), on the land and origin the row was picked for."""
@@ -1146,7 +1152,7 @@ def _ranged(
     return ranges_mod.filter_entries(
         mix.trees, kind="trees", land=LAND_FOR_TREES.get(land, land),
         origin=LAND_PROPERTIES["origin"][int(props["origin"][i])],
-        biome=int(biome[i]) or None, areas=areas,
+        biome=int(biome[i]) or None, areas=areas, absent=absent,
     )  # fmt: skip
 
 
@@ -1563,6 +1569,17 @@ class VegetationStage:
         range_no_climate: set[str] = set()
         stand_ins: set[str] = set()  # trees whose species stands in for a relative
         site_areas = ranges_mod.site_areas(ctx.aoi.crs84) if land_site is not None else None
+        # genera naturally missing where a tree stands (ranges.GAPS_PATH)
+        site_gaps = ranges_mod.gaps(ctx.aoi.halo_crs84(ctx.halo_m)) if land_site else ()
+        tree_absent: list[frozenset[str]] = []
+        if site_gaps:
+            import pyproj
+
+            to84 = pyproj.Transformer.from_crs(
+                crs.region().horizontal_crs, "OGC:CRS84", always_xy=True
+            )
+            tree_absent = ranges_mod.gaps_at(site_gaps, *to84.transform(txs, tys))
+        gap_trees: dict[str, int] = {}
         if land_site is not None:
             tree_props = land_site.properties_at(txs, tys)
             tree_eco, tree_biome = land_site.ecoregion_at(txs, tys)
@@ -1623,7 +1640,11 @@ class VegetationStage:
                         land_site, land_mixes, vctx, tree_props, tree_eco, tree_biome, ti
                     )
                     if mix is not None and site_areas is not None:
-                        rf = _ranged(mix, tree_props, tree_biome, site_areas, ti)
+                        absent = tree_absent[ti] if tree_absent else frozenset()
+                        rf = _ranged(mix, tree_props, tree_biome, site_areas, ti, absent)
+                        if absent:
+                            key = " ".join(sorted(absent))
+                            gap_trees[key] = gap_trees.get(key, 0) + 1
                         for n in rf.dropped:
                             range_dropped[n] = range_dropped.get(n, 0) + 1
                         range_no_climate.update(rf.no_climate)
@@ -1785,7 +1806,9 @@ class VegetationStage:
                          "height": t["top"] - t["base"], "crown_radius": t["crown_radius"],
                          "crown": crown_hex, "leaf_off": leaf_off, "deciduous": deciduous,
                          "phenology": pheno_code,
-                         "models": taxon_models}
+                         "models": taxon_models,
+                         **({"town": (site_areas, int(tree_biome[ti]))}
+                            if site_areas is not None and not taxon_models else {})}
                     )  # fmt: skip
                 archetype_counts[kind] = archetype_counts.get(kind, 0) + 1
                 tree_heights.append(t["height"])
@@ -2046,7 +2069,7 @@ class VegetationStage:
                 mixes_used,
                 no_shape_match,
                 recorded_qa(rec_pts, rec_match, rec_qa),
-                ranges_qa(site_areas, range_routes, range_dropped, range_no_climate),
+                ranges_qa(site_areas, range_routes, range_dropped, range_no_climate, gap_trees),
             ),
             **({"leaf_habit": dict(sorted(leaf_counts.items()))} if leaf_counts else {}),
             **(
