@@ -65,6 +65,7 @@ from three_dgeo_tiles.transport.stage import (
     width_for,
 )
 from three_dgeo_tiles.vegetation import instancing as inst
+from three_dgeo_tiles.vegetation import season as season_mod
 
 log = get_logger(__name__)
 
@@ -82,6 +83,14 @@ def _rows(path: Path) -> list[dict[str, Any]]:
 def enabled(ctx: BuildContext) -> bool:
     """Whether the build's style asks for furniture."""
     return SECTION in style_of(ctx).doc
+
+
+def _seasonal(ctx: BuildContext) -> bool:
+    """Whether the product has the viewer's season slider. Its season shader reads the
+    phenology set on every instanced tile, and fails to compile on a tile without it, so
+    furniture carries the set too, with code 0 (no seasons), as bark does (ADR 0092, update)."""
+    cfg = style_of(ctx).section("tree").get("season")
+    return season_mod.time_slider(cfg, ctx.lock, float(ctx.aoi.crs84.centroid.y))
 
 
 def _method(item: rules.Item) -> str:
@@ -203,6 +212,8 @@ class FurnitureStage:
             }
         if style_of(ctx).section(SECTION).get("wires") is not None:
             fp["wires"] = wires.WIRES_VERSION  # only with the key (ADR 0123)
+        if _seasonal(ctx):
+            fp["seasonal"] = True  # the phenology set, only in season products (ADR 0092)
         return fp
 
     def run(
@@ -213,6 +224,7 @@ class FurnitureStage:
             return {}  # off: nothing is read or written
         spec = style.section(SECTION)
         road = style.section("road")
+        seasonal = _seasonal(ctx)
         prep, feats, terr = upstream["prepare"], upstream["features"], upstream["terrain"]
         grid, aoi = ctx.grid, ctx.aoi.nztm
         halo = aoi.buffer(float(spec.get("margin_m", 30.0)))
@@ -442,7 +454,7 @@ class FurnitureStage:
             box, size = inst.instanced_glb(
                 ws.path / uri, placements, rows, lib,
                 library_uri=up + lib_rel, roughness=roughness, materials=fm.MATERIALS,
-                plain=plain,
+                plain=plain, seasonal=seasonal,
             )  # fmt: skip
             contents[cell] = TileContent(uri, box)
             sizes[uri] = size
