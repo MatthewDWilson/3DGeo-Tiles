@@ -8,7 +8,9 @@ the full model, by one rule for every model:
   order, and each is enlarged about its own centre. The enlargement is found by halving:
   the crown then covers as much of the view as the full one, cut-out included. The leaves
   on a card stay their size: it shows its picture two or three times over, not stretched.
-  Long blades (cabbage trees, yuccas) get wider, never longer: more blades side by side.
+  Long blades (cabbage trees, pandanus) are each drawn as one flat strip, or two where
+  they bend over, so that most of them can stay; those left get a little wider, never
+  longer. A blade fills its picture, so repeating it would make a solid plate.
 - **Branches made of rings** (every EZ-Tree model): each is rebuilt with three sides and
   the fewest segments that follow its line, as wide on average as the round one.
 - **Other branches, and the solid stems of cacti:** simplified (quadric), as far as they go.
@@ -56,6 +58,11 @@ MAX_ENLARGEMENT = 3.5
 ROSETTE_TRIANGLES = 24
 #: Leaves at least this many times longer than wide are blades.
 BLADE_ASPECT = 3.0
+#: Blades get this many times the triangles that other leaves do.
+BLADE_SHARE = 1.8
+#: A blade whose middle is further than this from the line between foot and tip, as a share
+#: of that line, bends over: it gets two strips.
+BLADE_BEND = 0.12
 #: The distance the cover is matched at, and the views it is matched from (yaw, radians): 0,
 #: 80 and 160 degrees, a third of a turn of a three-sided branch's 60-degree repeat apart.
 MATCH_DISTANCE_M = 90.0
@@ -148,11 +155,73 @@ def _leaves(q: Part, tri: I) -> I:
     return np.unique(np.where(apart, c.max() + 1 + one, c), return_inverse=True)[1].ravel()
 
 
+def _sizes(q: Part, c: I, tri: I) -> tuple[I, F, F, F]:
+    """Each vertex's piece, and each piece's least and spanned texture coordinates and its
+    size in metres along both texture axes."""
+    n = int(c.max()) + 1
+    owner = np.zeros(len(q.positions), dtype=np.int64)
+    owner[tri.ravel()] = np.repeat(c, 3)
+    uv = q.uvs.astype(np.float64)
+    low, span = _spans(uv, owner, n)
+    slope = _along_uv(q.positions.astype(np.float64), uv, owner, n)
+    return owner, low, span, vm.norm(slope, axis=2) * span
+
+
+def _flat_blades(q: Part, owner: I, low: F, span: F, along: int) -> tuple[Part, int]:
+    """Each blade as one flat strip from its foot to its tip, or as two that meet at its
+    middle when the part's blades bend over (:data:`BLADE_BEND`), and the number of strips.
+    ``along`` is the texture axis that runs the length of a blade. A blade's vertices follow
+    one another, in pairs across it."""
+    n = len(low)
+    t = (q.uvs - low[owner]) / np.maximum(span[owner], 1e-9)
+
+    def rows(ends: Sequence[float]) -> I:
+        out = np.zeros((n, len(ends), 2), dtype=np.int64)
+        for i, end in enumerate(ends):
+            for side in (0, 1):
+                far = 2 * np.abs(t[:, along] - end) + np.abs(t[:, 1 - along] - side)
+                order = np.lexsort((np.arange(len(far)), far, owner))
+                out[:, i, side] = order[np.searchsorted(owner[order], np.arange(n))]
+        return out
+
+    v = rows((0.0, 0.5, 1.0))
+    line = q.positions[v].astype(np.float64).mean(axis=2)
+    chord = np.maximum(vm.norm(line[:, 2] - line[:, 0], axis=1), 1e-9)
+    bend = vm.norm(line[:, 1] - (line[:, 0] + line[:, 2]) / 2, axis=1) / chord
+    if np.median(bend) <= BLADE_BEND:
+        v = v[:, [0, 2]]
+    strips = v.shape[1] - 1
+    p, normal = q.positions[v].astype(np.float64), q.normals[v].astype(np.float64)
+    quads = []
+    for i in range(strips):
+        a, b, d = p[:, i, 0], p[:, i, 1], p[:, i + 1, 0]
+        # the faces look the way the blade's normals do
+        face = np.cross(b - a, d - a)
+        back = (face * normal[:, i : i + 2].sum(axis=(1, 2))).sum(axis=1) < 0
+        quads.append(
+            np.where(back[:, None], [0, 3, 1, 0, 2, 3], [0, 1, 3, 0, 3, 2])
+            + 2 * i
+            + (2 * strips + 2) * np.arange(n)[:, None]
+        )
+    k = v.reshape(-1)
+    return _part(q, p.reshape(-1, 3), q.normals[k], q.uvs[k], np.concatenate(quads, 1)), strips
+
+
 def thin_cards(q: Part, share: float) -> Callable[[float], Part]:
-    """``share`` of the part's pieces, evenly spread; the result takes the enlargement."""
+    """The part's pieces thinned, evenly, to ``share`` of its triangles; the result takes
+    the enlargement."""
     tri = q.indices.reshape(-1, 3).astype(np.int64)
     c = _leaves(q, tri)
-    n = int(c.max()) + 1
+    owner, low, span, size = _sizes(q, c, tri)
+    long = size.max(axis=1) >= BLADE_ASPECT * np.maximum(size.min(axis=1), 1e-9)
+    blades = bool(np.median(long))
+    n = len(low)
+    if blades:
+        budget = share * BLADE_SHARE * len(tri)
+        q, strips = _flat_blades(q, owner, low, span, int(np.median(np.argmax(size, axis=1))))
+        share = min(1.0, budget / (2 * strips * n))
+        tri = q.indices.reshape(-1, 3).astype(np.int64)
+        c = np.repeat(np.arange(n), 2 * strips)
     mid = q.positions[tri].astype(np.float64).mean(axis=1)
     count = np.bincount(c, minlength=n)
     centre = np.stack([np.bincount(c, mid[:, k], n) / count for k in range(3)], axis=1)
@@ -164,13 +233,8 @@ def thin_cards(q: Part, share: float) -> Callable[[float], Part]:
     owner[inv.ravel()] = np.repeat(c[on], 3)
     base, top = q.positions[verts].astype(np.float64), float(q.positions[:, 1].max())
     uv = q.uvs[verts].astype(np.float64)
-    low, span = _spans(uv, owner, n)
-    slope = _along_uv(base, uv, owner, n)
-    size = vm.norm(slope, axis=2) * span  # metres
-    across = np.argmin(size, axis=1)
-    pieces = np.arange(n)
-    long = size.max(axis=1) >= BLADE_ASPECT * np.maximum(size.min(axis=1), 1e-9)
-    blades = bool(np.median(long[kept]))
+    # the point on a blade's middle line beside each vertex: the mean of its pair
+    middle = (base + q.positions[verts ^ 1]) / 2 if blades else base
 
     def repeats(scale: float) -> F:
         """How often each piece shows its picture, per texture axis: whole pictures only,
@@ -181,16 +245,10 @@ def thin_cards(q: Part, share: float) -> Callable[[float], Part]:
         return np.asarray(out)
 
     def enlarged(scale: float) -> Part:
-        if blades:
-            wide = scale**2  # the same surface as a card enlarged both ways
-            a = across[owner]
-            off = uv[np.arange(len(uv)), a] - (low + span / 2)[owner, a]
-            p = base + (off * (wide - 1))[:, None] * slope[owner, a]
-            times = np.ones((n, 2))
-            times[pieces, across] = repeats(wide)[pieces, across]
+        if blades:  # the same surface as a card enlarged both ways
+            p, times = (base - middle) * scale**2 + middle, np.ones((n, 2))
         else:
-            p = (base - centre[owner]) * scale + centre[owner]
-            times = repeats(scale)
+            p, times = (base - centre[owner]) * scale + centre[owner], repeats(scale)
         p[:, 1] = np.clip(p[:, 1], min(0.0, float(base[:, 1].min())), top)
         return _part(q, p, q.normals[verts], uv * times[owner], inv)
 

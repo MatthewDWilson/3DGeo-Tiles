@@ -237,12 +237,29 @@ def test_leaves_keep_their_size_on_a_larger_card(scale: float) -> None:
 
 
 def test_blades_get_wider_and_never_longer() -> None:
-    q = _whole_cards(8, 0.1, 1.0)
-    out = middle.thin_cards(q, 0.25)(2.0)
+    q = _whole_cards(18, 0.1, 1.0)
+    out = middle.thin_cards(q, 0.25)(1.5)
     size = np.ptp(out.positions[:4], axis=0)
-    assert size[0] == pytest.approx(0.4, abs=0.01) and size[1] == pytest.approx(1.0, abs=0.01)
-    wide, long = _leaf_m(out)
-    assert wide == pytest.approx(0.1, abs=0.01) and long == pytest.approx(1.0, abs=0.01)
+    assert size[0] == pytest.approx(0.225, abs=0.01) and size[1] == pytest.approx(1.0, abs=0.01)
+    # one leaf a blade: side by side they would close up to a plate
+    assert np.ptp(out.uvs[:4], axis=0) == pytest.approx([1.0, 1.0])
+    # more of them stay than of other leaves
+    assert len(out.indices) / len(q.indices) == pytest.approx(0.25 * middle.BLADE_SHARE, abs=0.06)
+
+
+@pytest.mark.parametrize(("middle_y", "strips"), [(5.5, 1), (5.9, 2)])
+def test_a_blade_becomes_one_strip_or_two_where_it_bends_over(middle_y: float, strips: int) -> None:
+    rows = np.array([[0.0, 5.0], [0.4, middle_y], [0.8, 5.8]])  # out and up
+    pos = np.array([[x, y, z] for x, y in rows for z in (-0.05, 0.05)], dtype=np.float32)
+    uv = np.array([[u, 1 - r / 2] for r in range(3) for u in (0.0, 1.0)], dtype=np.float32)
+    tri = np.array([[b, b + 1, b + 3, b, b + 3, b + 2] for b in (0, 2)], dtype=np.uint32)
+    up = np.tile([0.0, 1.0, 0.0], (6, 1)).astype(np.float32)
+    out = middle.thin_cards(inst.Part("leaves_x", pos, up, uv, tri.ravel()), 1.0)(1.0)
+    assert len(out.indices) == 6 * strips
+    want = pos if strips == 2 else pos[[0, 1, 4, 5]]
+    assert {tuple(p) for p in out.positions.round(2)} == {tuple(p) for p in want.round(2)}
+    a, b, c = out.positions[out.indices[:3]]
+    assert np.cross(b - a, c - a)[1] > 0  # still faces the way its normals do
 
 
 def test_a_rosette_is_thinned_leaf_by_leaf() -> None:
@@ -255,7 +272,7 @@ def test_a_rosette_is_thinned_leaf_by_leaf() -> None:
         for r in range(rows):
             t = r / (rows - 1)
             for s in (-0.5, 0.5):
-                pos.append([0.0, 5.0, 0.0] + out * t + side * s * 0.2 * min(1.0, 4 * t))
+                pos.append([0.0, 5.0, 0.0] + out * t + side * s * 0.6 * min(1.0, 4 * t))
                 uv.append([s + 0.5, 1 - t])
         o = 2 * rows * k
         for r in range(rows - 1):
