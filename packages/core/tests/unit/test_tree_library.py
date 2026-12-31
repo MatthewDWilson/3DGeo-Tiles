@@ -6,6 +6,7 @@ from __future__ import annotations
 import dataclasses
 import hashlib
 import json
+from typing import Any
 
 import pytest
 
@@ -61,6 +62,7 @@ def test_catalogue_is_valid() -> None:
     names = {m["name"] for m in stage.TREE_MODELS}
     states = frozenset(m["name"] for m in stage.TREE_MODELS if "state" in m)
     assert inst.check_catalogue(_json("catalogue.json"), names, states) == []
+    assert inst.check_names(_json("catalogue.json")["models"], _json("models.json")["models"]) == []
 
 
 def test_every_entry_has_a_version_and_a_credit() -> None:
@@ -258,3 +260,51 @@ def test_fruit_with_a_photo_ships_the_photo() -> None:
             continue
         stand_in = inst.fruit_texture(colour, seed=inst._kind_seed(kind))
         assert files[name] != hashlib.sha256(stand_in).hexdigest(), name
+
+
+def _named(**changes: Any) -> dict[str, Any]:
+    entry = {
+        "genus": "Phormium",
+        "species": ["Phormium tenax", "Phormium colensoi"],
+        "scientific_name": "Phormium tenax",
+        "common_names": {"en": ["New Zealand flax"], "mi": ["harakeke"]},
+        "name_sources": {"scientific_name": "GBIF", "en": "Wikidata", "mi": "Wikidata"},
+        "wikipedia": "https://en.wikipedia.org/wiki/Phormium_tenax",
+        "wikidata": "Q607380",
+    }
+    return {k: v for k, v in (entry | changes).items() if v is not None}
+
+
+def test_a_well_named_model_has_no_problems() -> None:
+    assert inst.check_names({"a": _named()}, []) == []
+    assert inst.check_names({"a": _named(scientific_name="Phormium spp.")}, []) == []
+    snag = {"no_scientific_name": "a dead tree of any kind"}
+    assert inst.check_names({"snag": snag}, []) == []
+
+
+@pytest.mark.parametrize(
+    ("changes", "problem"),
+    [
+        ({"scientific_name": None}, "needs a scientific_name"),
+        ({"no_scientific_name": "why"}, "needs a scientific_name"),
+        ({"scientific_name": "Phormium"}, "is not 'Genus species'"),
+        ({"scientific_name": "Phormium tenax J.R.Forst."}, "is not 'Genus species'"),
+        ({"scientific_name": "Cordyline australis"}, "is not of the genus"),
+        ({"common_names": {"english": ["flax"]}}, "is not a language tag"),
+        ({"common_names": {"en": [], "mi": ["harakeke"]}}, "empty or repeated"),
+        ({"name_sources": {"scientific_name": "GBIF", "en": "Wikidata"}}, "name_sources"),
+        ({"wikipedia": "Phormium"}, "is not a page address"),
+        ({"wikidata": "607380"}, "is not an item number"),
+    ],
+)
+def test_a_badly_named_model_is_reported(changes: dict[str, Any], problem: str) -> None:
+    assert problem in "\n".join(inst.check_names({"a": _named(**changes)}, []))
+
+
+def test_a_low_version_has_its_models_names() -> None:
+    models = [{"name": "a", "kind": "shrub"}, {"name": "a_low", "kind": "shrub", "low_of": "a"}]
+    other = _named(scientific_name="Phormium colensoi")
+    assert inst.check_names({"a": _named(), "a_low": _named()}, models) == []
+    assert "differs from a's" in "\n".join(
+        inst.check_names({"a": _named(), "a_low": other}, models)
+    )

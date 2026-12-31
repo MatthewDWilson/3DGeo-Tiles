@@ -7,7 +7,7 @@ The instanced tree, palm, shrub and plant models that the vegetation stage place
 | `VERSION` | The library version. Bump it whenever any model, texture or the layout changes. The history is in `CHANGELOG.md`. |
 | `models.json` | Which models exist and how the stage picks them: crown shapes, species, height, evergreen, stretch, and the optional crown colour fields `crown_gain` (a brightness factor, under 1 darker) and `crown_palette` (`[{colour, weight}]`, used instead of the style's palette for a hue the style can't give, such as blue spruce); and `base` (`"lowest"`, the default, puts the lowest vertex on the ground; `"trunk"` keeps the trunk base as the origin and lays anything lower on the ground, for weeping curtains). |
 | `taxa.json` | Taxon to crown form to archetype (ADR 0091): cultivar rules, species and genus forms, spelling fixes. |
-| `catalogue.json` | The description of each model for people, the coverage table and the gallery: genus, family, regions, size, source and recipe, licence, texture credits, references. Measured values are not kept here. |
+| `catalogue.json` | The description of each model for people, the coverage table and the gallery: the plant's names, genus, family, regions, size, source and recipe, licence, texture credits, references. Measured values are not kept here. |
 | `reference_licences.json` | The licence of each source in `catalogue.json`'s `references`, by host or by item, the judgement calls for models with no open source, and the references not yet checked (ADR 0158). Schema: `reference_licences.schema.json`. |
 | `library.lock` | The sha256 of every file of the built library. A rebuild of this `VERSION` must give these bytes. |
 | `flora.lock.json` | The 3DGeo-Flora release that builds fetch (`3dgeo-tiles fetch-library`): a copy of its `library-lock.json`, never edited by hand. A new exported model or photo texture needs a new release and its lock here. |
@@ -16,6 +16,15 @@ The instanced tree, palm, shrub and plant models that the vegetation stage place
 **Built library:** the stage writes it once per version to `$THREEDGEO_DATA_DIR/libraries/trees/<VERSION>/`, as model buffers, textures and `library.json`. `library.json` holds each file's sha256 and each model's triangles, licence and source, plus the texture credits.
 
 **Rebuilding:** generated models come from the `*_models.py` generators and `GENERATED_MODELS` in `instancing.py`. A unit test rebuilds all of them and checks them against `library.lock`. EZ-Tree models and photo textures are made by `scripts/spike_instancing/` (`eztree_export.mjs`, `make_textures.py`) into a models and textures folder outside the repository (`vegetation.instancing.models_dir`, `textures_dir`). **Build and check:** `pixi run python scripts/library_build.py --models-dir DIR --textures-dir DIR` builds the whole library and compares every file with `library.lock`. It also runs the catalogue check and the triangle budgets; models from 1.5.0 on fail when over budget. For a new version, bump `VERSION`, add a CHANGELOG entry and run it with `--update-lock`. `--zip FILE` writes the whole library as one zip.
+
+**Names of a plant** in `catalogue.json`:
+
+- `scientific_name` comes first and is required: the species the model was drawn from, or "Ferocactus spp." for a whole genus. No author. A model of no one plant, such as the stump, says why in `no_scientific_name`.
+- `common_names` lists the other names by language (`en` English, `mi` te reo Māori, `haw` Hawaiian; add a country where names differ, such as `en-AU`), the preferred name first. New Zealand's plants have their Māori names.
+- `name_sources` says where the scientific name and each language's names come from. A name with no open source is a judgement.
+- `wikipedia` is a page to read more, not a source. `wikidata` is the plant's item there, which often lists names in more languages.
+
+The names are in each released model's `LICENCE.txt` and in `library-lock.json`. New names alone make a new download, but no new model version.
 
 **Release files for 3DGeo-Flora** (ADR 0149): `pixi run python scripts/library_release.py --models-dir DIR --textures-dir DIR --out DIR --previous LOCK` writes one zip per new or changed model, the new textures, `library-lock.json` and `ATTRIBUTION.md`. It fails if a model changed but its `version` in `catalogue.json` didn't. `--check LOCK` compares the generated models and textures here with a published lock.
 

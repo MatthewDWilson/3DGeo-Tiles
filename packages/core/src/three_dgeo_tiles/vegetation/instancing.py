@@ -44,6 +44,7 @@ import io
 import json
 import math
 import os
+import re
 import shutil
 from collections.abc import Callable, Mapping, Sequence, Set
 from dataclasses import dataclass
@@ -129,6 +130,64 @@ def check_catalogue(
     return out
 
 
+#: "Genus species", with an optional hybrid sign and lower rank, or "Genus spp." for a model
+#: that stands for a genus. No author.
+_SCIENTIFIC_NAME = re.compile(
+    r"[A-Z][a-z-]+ (spp\.|(× )?[a-z][a-z-]+( (subsp\.|var\.|f\.) [a-z][a-z-]+)?)"
+)
+#: A language tag (BCP 47), with a country where names differ: ``en``, ``mi``, ``en-AU``.
+_LANGUAGE = re.compile(r"[a-z]{2,3}(-[A-Z]{2})?")
+_WIKIPEDIA = re.compile(r"https://[a-z-]+\.wikipedia\.org/wiki/\S+")
+
+
+def check_names(
+    catalogue: Mapping[str, Mapping[str, Any]], models: Sequence[Mapping[str, Any]]
+) -> list[str]:
+    """Problems in the plant names of ``catalogue.json``'s models. Each model has a
+    ``scientific_name``, or says in ``no_scientific_name`` why it has none. Other names are
+    lists by language in ``common_names``, the preferred one first, and ``name_sources``
+    gives the source of the scientific name and of each language. A small plant's low
+    version, or its variant, has the names of its base.
+
+    ``scientific_name`` is the plant that a model was drawn from. It need not be in
+    ``species``, which lists the other plants that the model stands for."""
+    out: list[str] = []
+    for name, e in sorted(catalogue.items()):
+        where = f"catalogue.json {name}"
+        sci = e.get("scientific_name")
+        common = e.get("common_names", {})
+        if bool(sci) == bool(e.get("no_scientific_name")):
+            out.append(f"{where}: needs a scientific_name or a reason in no_scientific_name")
+        if sci:
+            genus = sci.split()[0]
+            if not _SCIENTIFIC_NAME.fullmatch(sci):
+                out.append(f"{where}: scientific_name {sci!r} is not 'Genus species'")
+            if genus != e.get("genus"):
+                out.append(f"{where}: {sci!r} is not of the genus {e.get('genus')}")
+        for lang, names in common.items():
+            if not _LANGUAGE.fullmatch(lang):
+                out.append(f"{where}: {lang!r} is not a language tag")
+            if not names or len(set(names)) != len(names) or any(n != n.strip() for n in names):
+                out.append(f"{where}: common_names {lang}: empty or repeated")
+        wanted = {*common, *(["scientific_name"] if sci else [])}
+        if {k for k, v in e.get("name_sources", {}).items() if v} != wanted:
+            out.append(f"{where}: name_sources must be given for {sorted(wanted)}")
+        if e.get("wikipedia") and not _WIKIPEDIA.fullmatch(e["wikipedia"]):
+            out.append(f"{where}: wikipedia is not a page address")
+        if e.get("wikidata") and not re.fullmatch(r"Q[1-9]\d*", e["wikidata"]):
+            out.append(f"{where}: wikidata is not an item number")
+    for m in models:
+        base = m.get("low_of") or m.get("variant_of")
+        if m.get("kind") not in SMALL_KINDS or not base:
+            continue
+        for key in NAME_FIELDS:
+            if catalogue.get(m["name"], {}).get(key) != catalogue.get(base, {}).get(key):
+                out.append(f"catalogue.json {m['name']}: {key} differs from {base}'s")
+    return out
+
+
+#: The names of a model's plant in ``catalogue.json``; they travel with a released model.
+NAME_FIELDS = ("scientific_name", "common_names", "wikipedia", "wikidata")
 #: Triangles a small plant's low version (``low_of``) may have.
 LOW_MODEL_TRIANGLES = 300
 SMALL_KINDS = frozenset({"shrub", "grass", "groundcover"})

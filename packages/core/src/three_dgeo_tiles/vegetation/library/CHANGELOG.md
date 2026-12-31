@@ -2,6 +2,12 @@
 
 The `trees` library's own versions (see `README.md`). Package versions are in the repository's `CHANGELOG.md`.
 
+## [1.49.0]
+### Added
+- **The names of every plant** in `catalogue.json` (asked for by the owner on hub #65, 30 December 2026): the scientific name, common names by language with their sources, and links to Wikipedia and Wikidata. All 453 models have a scientific name, except seven that say why not: the snag, the stump, the four canopy fillers and the generic many-stemmed tree. 48 models of New Zealand plants have te reo Māori names. Tree names: m12.
+- A released model's `LICENCE.txt` and its record in `library-lock.json` carry the names.
+- `check_names` stops a plant from being added without them.
+
 ## [1.48.0]
 ### Added
 - **Nine plants of the forest floor, generated models of kind `grass`** (`floor_models.py`; ADR 0151 section 5; asked for by the owner on hub #65, 30 December 2026):
