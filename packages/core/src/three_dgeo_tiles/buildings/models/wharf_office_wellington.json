@@ -123,6 +123,7 @@
  ],
  "accuracy": [
   "A median of 0.10 m and an RMSE of 0.34 m from the 27,678 LiDAR points of 2019 on the building, measured in any direction. 90% are within 0.48 m and 99% within 1.43 m. The model was shaped from the same points, so this isn't an independent test.",
+  "That distance runs to the nearest surface of the model, even one hidden inside it. Counting only surfaces that can be seen from outside, the RMSE is 0.48 m. The model covers the light wells and low parts between the roofs.",
   "By part, as RMSE: 0.10 m on the two domes, 0.32 m on the roof and the parapet, 0.41 m on the walls below them.",
   "The largest differences on the roof are railings, plants and furniture on the roof terraces, which are left out.",
   "The heights of the bands, windows and pilasters come from six photographs. In five of them the known points fall within about 2 to 7 pixels (RMS) at a width of 3,840 pixels. In the photograph of the north end, 1,920 pixels wide, most fall within 10 pixels and one is 21 pixels off.",

@@ -46,8 +46,8 @@ Models of well-known buildings that the project has made itself. [ADR 0156](../d
 | St Joseph's Cathedral | Dunedin | 0.11 m in any direction; 0.08 m on the towers | 0.23 m; 0.32 m on the towers | 14,962 | Out of copyright; opt-in and removed on request |
 | Mona Vale homestead | Christchurch | 0.11 m in any direction; 0.12 m on the chimneys | 1.15 m; 1.45 m on the chimneys, most of which it loses | 7,850 | Out of copyright; opt-in and removed on request |
 | Lyttelton Timeball Station, the tower | Lyttelton | 0.13 m in any direction, from the top of the tower | 0.87 m: a plain block without the ball and the mast | 5,066 | The design is out of copyright, but the plain concrete side of 2018 may not be: opt-in, removed on request |
-| Wharf Office Building (Shed 7) | Wellington | 0.34 m in any direction; 0.41 m on the walls | 0.49 m; 0.96 m on the walls | 14,936 | The design is out of copyright, but plain later parts on the roof may not be: opt-in, removed on request |
-| Head Office and Bond Store (Wellington Museum) | Wellington | 0.16 m in any direction; 0.09 m on the roof and its dormers | 0.57 m; 0.57 m on the same roof | 14,770 | The design is out of copyright, but the plain lift tower behind it may not be: opt-in, removed on request |
+| Wharf Office Building (Shed 7) | Wellington | 0.34 m in any direction, or 0.48 m on outer surfaces only; 0.41 m on the walls | 0.49 m; 0.96 m on the walls | 14,936 | The design is out of copyright, but plain later parts on the roof may not be: opt-in, removed on request |
+| Head Office and Bond Store (Wellington Museum) | Wellington | 0.16 m in any direction, or 0.29 m on outer surfaces only; 0.09 m on the roof and its dormers | 0.57 m; 0.57 m on the same roof | 14,770 | The design is out of copyright, but the plain lift tower behind it may not be: opt-in, removed on request |
 | Our City Ōtautahi (former Municipal Chambers) | Christchurch | 0.16 m in any direction, on the main roofs | 0.19 m on the same roofs; no turret, gables or chimneys of the right shape | 11,544 | The design is out of copyright, but two plain boxes on the roof may not be: opt-in, removed on request |
 | Former Government Buildings (Seddon House) | Hokitika | 0.11 m in any direction, on the roofs and parapets | 0.37 m on the same points; no parapet, windows or columns | 14,224 | The design is out of copyright, but the plain parapet of unknown date may not be: opt-in, removed on request |
 | ChristChurch Cathedral, before the 2011 earthquakes (the default) | Christchurch | 0.18 m on the roofs that still stand | 0.21 m on the same roofs; no tower or west front, which are gone | 14,698 | Out of copyright; opt-in and removed on request |
@@ -1054,6 +1054,8 @@ Distance from the 27,678 LiDAR points of 2019 on the building, in any direction,
 | Walls below them | 4,987 | 0.41 | 0.96 |
 | The two domes | 233 | 0.10 | 0.24 |
 
+These distances run to the nearest surface of the model, even one hidden inside it. Counting outer surfaces only, the model's RMSE is 0.48 m over the whole building, about the same as today's shape. The model covers the light wells and low parts between the roofs.
+
 - **What it adds:** the three bands round the building, 23 pilasters, the windows of three storeys, the gables over the long windows, the turret on its carved foot, both domes and the round awning. On the roof it is no closer to the LiDAR than today's shape. There, most of the difference is the railings and furniture of the terraces, which are left out.
 - **Sizes:** the plan and the roof from LiDAR. The heights and places of the bands and windows come from six photographs, from 2012 to 2024, whose cameras were worked out from LiDAR.
 - **Not seen in a photograph:** the northern half of the east side and most of its ground floor. They repeat the bays that are seen.
@@ -1077,6 +1079,8 @@ Distance from the 21,831 LiDAR points of 2019 on the building, in any direction,
 | Walls and cornice | 2,646 | 0.14 | 0.65 |
 | Machinery and other things on the flat roof | 5,032 | 0.26 | 0.58 |
 | Lift tower and bridge | 1,758 | 0.23 | 0.47 |
+
+These distances run to the nearest surface of the model, even one hidden inside it. Counting outer surfaces only, the model's RMSE is 0.29 m over the whole building. The boxes for the machinery on the flat roof cover the gaps between the real machines.
 
 - **What it adds:** 32 dormer windows, the small tower on the west side, seven squares of ironwork with their flagpoles, the cornice and the string course, the pilasters and the windows, and the north door with its fanlight and balcony.
 - **Sizes:** the plan, the roof and the flagpoles from LiDAR. The windows, pilasters and doors come from three photographs whose cameras were worked out from LiDAR.
