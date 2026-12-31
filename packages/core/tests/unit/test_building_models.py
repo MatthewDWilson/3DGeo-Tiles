@@ -40,6 +40,7 @@ DIGESTS = {
     "parliamentary_library_wellington": "7eb16c1086c74ec5",
     "public_trust_wellington": "37b85b5ec9cc8811",
     "st_mary_of_the_angels_wellington": "4ed7b313a0a87d93",
+    "old_government_house_auckland": "40cca29311979194",
     "riccarton_house": "0f28b7d325e43448",
     "rotorua_bath_house": "bd26e648f1781016",
     "sacred_heart_timaru": "13b4e4e599e1af83",
@@ -806,3 +807,24 @@ def test_riccarton_house_matches_its_measurements() -> None:
         assert near[:, 2].max() == pytest.approx(top, abs=1e-3)
     low = brick[np.hypot(brick[:, 0] - 17.3, brick[:, 1] - 18.95) < 0.8]
     assert low[:, 2].max() == pytest.approx(17.7, abs=1e-3)
+
+
+def test_old_government_house_matches_its_measurements() -> None:
+    """The heights and distances that LiDAR gives for the cornice, the roofs and the arch."""
+    m = models.build("old_government_house_auckland")
+    turn = np.radians(125.95)
+    c, s = np.cos(turn), np.sin(turn)
+
+    def points(material: str) -> np.ndarray:
+        v = np.concatenate([q.vertices for q in m.solids if q.material == material])
+        return np.stack([v[:, 0] * c + v[:, 1] * s, v[:, 1] * c - v[:, 0] * s, v[:, 2] + 38.1], 1)
+
+    roof, trim = points("roof"), points("trim")
+    assert roof[:, 2].max() == pytest.approx(50.35, abs=1e-2)  # the arched gable
+    main = roof[np.abs(np.abs(roof[:, 0]) - 11.1) < 0.01]
+    assert main[:, 2].max() == pytest.approx(50.21, abs=1e-3)
+    assert np.abs(roof[:, 0]).max() == pytest.approx(23.6, abs=1e-3)  # both wings
+    cornice = trim[np.abs(trim[:, 2] - 48.25) < 1e-3]
+    assert cornice[:, 0].min() == pytest.approx(-16.41, abs=1e-3)
+    assert cornice[:, 0].max() == pytest.approx(16.41, abs=1e-3)
+    assert cornice[:, 1].min() == pytest.approx(-0.74, abs=1e-3)

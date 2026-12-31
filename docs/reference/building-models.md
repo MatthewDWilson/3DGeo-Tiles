@@ -38,6 +38,7 @@ Models of well-known buildings that the project has made itself. [ADR 0156](../d
 | Basilica of the Sacred Heart | Timaru | 0.23 m in any direction; 0.19 m on the tops of the towers | 0.42 m; 0.52 m on the tops of the towers, which it breaks up | 14,996 | Out of copyright; opt-in and removed on request |
 | Bath House (Rotorua Museum) | Rotorua | 0.22 m in any direction; 0.34 m on the turrets | 0.57 m; 2.21 m on the turrets, most of which it loses | 14,990 | The parts added from 1982 to 2011 may be in copyright: opt-in, removed on request |
 | Riccarton House | Christchurch | 0.08 m in any direction; 0.11 m on the chimneys | 0.63 m; 1.74 m on the chimneys, which it loses | 9,336 | Taken as out of copyright; opt-in and removed on request |
+| Old Government House | Auckland | 0.16 m in any direction; 0.07 m on the cornice and parapets | 0.56 m; 0.49 m on the cornice and parapets, and no porch | 12,292 | Taken as out of copyright; opt-in and removed on request |
 | ChristChurch Cathedral, before the 2011 earthquakes (the default) | Christchurch | 0.18 m on the roofs that still stand | 0.21 m on the same roofs; no tower or west front, which are gone | 14,698 | Out of copyright; opt-in and removed on request |
 | ChristChurch Cathedral, as surveyed in December 2024 | Christchurch | 0.15 m (median, not RMSE) from a 1 m grid | 0.31 m (median) | 7,954 | As above |
 
@@ -803,3 +804,34 @@ Distance from the LiDAR points of January 2021, in any direction, in metres:
 - **Placed roughly:** the openings in the front of the south-west wing, which the garden hides.
 - **The map's outline is simpler than the house:** 170 m² of the model lie outside it, mostly the front gables, the bays and parts of the wings.
 - **Rights:** the England brothers died in 1908 and about 1953, so their design is out of copyright. We didn't find when the designers of the older parts died, and take those parts as out of copyright too.
+
+## Old Government House, Auckland
+
+![Left: plain grey blocks. Right: the model, a long two-storey cream house with a balustrade, an arched gable in the middle over round-headed windows, a small porch, terraces at both ends and two wings under wide eaves](../evidence/building-models/old-government-house-auckland-current-code.jpg)
+
+*Left: what the code makes today from the same LiDAR. Right: the model. Drawn with a simple script, not in the viewer. LiDAR: Ministry for the Environment, Regional Software Holdings Limited and Toitū Te Whenua Land Information New Zealand, CC BY 4.0.*
+
+William Mason designed this house for the governor in 1855. Its front is timber, cut to look like stone. The University of Auckland uses it now.
+
+Distance from the LiDAR points of 2024, in any direction, in metres:
+
+| Part | Points | The model, RMSE | Today's code, RMSE |
+|---|---|---|---|
+| All, above 40 m | 14,101 | 0.16 | 0.56 |
+| Main roof | 1,951 | 0.11 | 0.18 |
+| Cornice and parapets | 412 | 0.07 | 0.49 |
+| Two wings | 2,541 | 0.07 | 0.23 |
+| Wing behind the middle | 358 | 0.07 | 0.16 |
+| Porch | 194 | 0.09 | 3.25 |
+| Long hall at the back | 2,641 | 0.14 | 0.13 |
+| Low rooms of the yard | 2,472 | 0.18 | 0.34 |
+| Low rooms at the left end | 941 | 0.26 | 0.20 |
+| Low part at the right end | 1,151 | 0.23 | 0.21 |
+| Chimneys | 128 | 0.24 | 0.64 |
+
+- **What it adds:** the front with its windows, arched gable and balustrade, the porch, the terraces, the wide eaves of the wings, and the chimneys.
+- **No better than today's code:** the plain roofs at the back and at the two ends, where the model is a little simpler.
+- **Sizes:** the roofs from LiDAR, and the walls from photographs of the 1860s, 1913, 2005 and 2008, whose cameras were worked out from LiDAR.
+- **May have changed since:** the windows in the side of the right wing and the door of its porch, which are as they were in 1913 or before. Trees hide them in the newer photographs.
+- **Not seen:** the side of the left wing, the yard and the back. Their roofs are measured, but their walls are plain.
+- **Rights:** Mason died in 1897. Nobody is named for the later parts, but all those we know the date of are more than 100 years old.
