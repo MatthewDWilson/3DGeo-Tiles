@@ -1,0 +1,150 @@
+{
+ "name": "sacred_heart_timaru",
+ "title": "Basilica of the Sacred Heart, Timaru",
+ "city": "Timaru",
+ "country": "NZL",
+ "completed": 1911,
+ "ids": {
+  "osm": [
+   "w236930982"
+  ],
+  "wikidata": "Q19876414",
+  "overture": [
+   "40877b28-cebe-4bbf-88fc-013e43451a7b"
+  ]
+ },
+ "anchor": {
+  "lon": 171.2474392,
+  "lat": -44.4017081,
+  "region": "nz",
+  "horizontal_crs": "EPSG:2193",
+  "easting": 1460441.0,
+  "northing": 5082015.1,
+  "vertical_crs": "EPSG:7839",
+  "height_m": 20.6,
+  "height_reference": "NZVD2016; the ground at the foot of the towers. The street is about 1 m lower, and the ground at the back about 0.5 m higher",
+  "method": "A point on the middle line of the church, 4 m in front of the middle of the dome. The middle line and the direction come from LiDAR: the two towers, the drum and seven roof planes, whose directions agree within 1 degree"
+ },
+ "height_m": 33.15,
+ "model_licence": "CC-BY-4.0",
+ "model_credit": "3DGeo-Tiles building models",
+ "capture_method": "Measured from LiDAR and modelled in code.",
+ "made_by": "Written as code by the project's docs agent (Claude Opus 5.6) from the inputs listed here, 1 January 2027. No other 3D model was used or opened.",
+ "inputs": [
+  {
+   "kind": "lidar",
+   "title": "Canterbury, New Zealand 2020-2025 LiDAR (NZ20_Cant2), tile CL2_BZ19_2020_1000_5035",
+   "author": "Environment Canterbury Regional Council (copyright), Toitū Te Whenua Land Information New Zealand; collected by Aerial Surveys; distributed by OpenTopography and LINZ",
+   "licence": "CC-BY-4.0",
+   "url": "https://doi.org/10.5069/G9Q23XF8",
+   "date": "2020-11-13 (from the time stamps of the points)",
+   "used_for": "position and direction; every roof, the domes, the drum, the porches, and the low parts at the back; the heights and distances from which the cameras of the photographs were worked out"
+  },
+  {
+   "kind": "photograph",
+   "title": "Sacred Heart Basilica Timaru MRD 01.jpg",
+   "author": "Mike Dickison",
+   "licence": "CC-BY-4.0",
+   "url": "https://commons.wikimedia.org/wiki/File:Sacred_Heart_Basilica_Timaru_MRD_01.jpg",
+   "date": "2026-12-07",
+   "used_for": "measured, with its camera worked out from LiDAR: nearly every size on the front, the towers and the front porch; colours",
+   "sha1": "71aef9ee981dd9ed38d12b12dcb45948d5cfec48"
+  },
+  {
+   "kind": "photograph",
+   "title": "Sacred Heart Basilica, Timaru (north side).jpg",
+   "author": "Ulrich Lange, Bochum, Germany",
+   "licence": "CC-BY-3.0",
+   "url": "https://commons.wikimedia.org/wiki/File:Sacred_Heart_Basilica,_Timaru_(north_side).jpg",
+   "date": "2017-02-06",
+   "used_for": "measured, with its camera worked out from LiDAR: the north side, the end of the transept, the drum and the ribs of the dome",
+   "sha1": "aaffc602c7b4a885c94b536eecad205a490ef3f7"
+  },
+  {
+   "kind": "photograph",
+   "title": "Sacred Heart Basilica, Timaru Aug 2017.jpg",
+   "author": "Vishal Makwana",
+   "licence": "CC-BY-2.0",
+   "url": "https://commons.wikimedia.org/wiki/File:Sacred_Heart_Basilica,_Timaru_Aug_2017.jpg",
+   "date": "2017-08-12",
+   "used_for": "measured, with its camera worked out from LiDAR: the side porch and the big window of the transept; depths of the front",
+   "sha1": "8cfaa61d214149682aa600c02bea2c85a266e22b"
+  },
+  {
+   "kind": "photograph",
+   "title": "Sacred Heart Basilica Timaru MRD 02.jpg",
+   "author": "Mike Dickison",
+   "licence": "CC-BY-4.0",
+   "url": "https://commons.wikimedia.org/wiki/File:Sacred_Heart_Basilica_Timaru_MRD_02.jpg",
+   "date": "2026-12-07",
+   "used_for": "a check that the south transept and its porch are like those on the north; colours",
+   "sha1": "fe032a13e707107165eaf05e4d05a61f3e8a97b2"
+  },
+  {
+   "kind": "photograph",
+   "title": "Sacred Heart Basilica, Timaru - 7343305592.jpg",
+   "author": "itravelNZ® - New Zealand in your pocket™",
+   "licence": "CC-BY-2.0",
+   "url": "https://commons.wikimedia.org/wiki/File:Sacred_Heart_Basilica,_Timaru_-_7343305592.jpg",
+   "date": "2012-05-30",
+   "used_for": "the shapes of the drum's cornice and balusters",
+   "sha1": "0abf8759d22290bf0d490e68391abf907084b01e"
+  },
+  {
+   "kind": "photograph",
+   "title": "Sacred Heart Basilica, Timaru.jpg",
+   "author": "Ulrich Lange, Bochum, Germany",
+   "licence": "CC-BY-3.0",
+   "url": "https://commons.wikimedia.org/wiki/File:Sacred_Heart_Basilica,_Timaru.jpg",
+   "date": "2017-02-06",
+   "used_for": "a check of the front and of the south tower",
+   "sha1": "442df895ea320b373db289be0416b6663fdef8d6"
+  }
+ ],
+ "accuracy": [
+  "A median of 0.10 m from all 9,437 LiDAR points of 2020 above 25 m (4.4 m over the ground), measured in any direction, that the survey marks as building or leaves unmarked, within 0.5 m of the outline; 90% within 0.34 m, and an RMSE of 0.23 m. The model was shaped from the same points, so this isn't an independent test.",
+  "By part, as RMSE: 0.10 m on the dome, 0.14 m on the nave's roof, 0.11 m on the front porch, 0.19 m on the tops of the towers and of the drum, 0.23 m at the back.",
+  "In the three measured photographs the known corners fall within an RMS of 1.0, 3.2 and 3.1 pixels, about 0.03 to 0.1 m on the building. LiDAR edges alone made the towers and the drum about 0.3 to 0.5 m too wide on each side, so their widths come from the photographs.",
+  "The south side is the mirror of the north side. One photograph shows the same transept and porch there, and trees hide the rest.",
+  "The back isn't in any photograph with a licence that we can use. Its shape is LiDAR's, its walls are left plain and their material is a guess.",
+  "Wikipedia gives 35 m to the top of the dome, without saying from where. The model's cross is 33.15 m over the foot of the towers and about 34 m over the street.",
+  "Simplified: the courses of the stone are drawn only on the towers, and there are 12 brackets on each side of the drum and four louvre boards in each belfry opening, fewer than the real ones.",
+  "Colours: judged from the photographs of 2017 and December 2026. The foot of the walls was white in 2017 and is blue-grey now."
+ ],
+ "rights": {
+  "architects": [
+   {
+    "name": "Francis Petre",
+    "died": 1918,
+    "note": "Francis William Petre of Dunedin (1847 to 1918). Heritage New Zealand names him alone as the designer (List No. 325); his dates are from Wikipedia, read for facts only."
+   }
+  ],
+  "design_copyright": "Expired by New Zealand's term (life plus 50 years) and by the policy's test, life plus 70, which ended with 1988. The church opened on 1 October 1911. Bart Moriarty, a surveyor, oversaw the building work (Wikipedia); we found nothing that says he changed the design. The tiles were replaced in 1985, and the church was strengthened against earthquakes and reopened in November 2020. We found no sign that this added a design of its own to the outside: photographs of 2017 and 2026 show the same front.",
+  "panorama_table": "Wikimedia Commons, Freedom of panorama table, New Zealand, Buildings: yes (read 31 December 2026). Not needed, because the design is out of copyright.",
+  "heritage_law": "On the New Zealand Heritage List as No. 325, Category 1. A listing covers work on the building, not models of it.",
+  "trademarks": "Not searched yet. The New Zealand register asks for a captcha, and we don't get round those. The project's owner makes the search by hand (row T30 of issue #361).",
+  "other": "A Catholic church in use. The model shows only what can be seen from the street, and the shapes of the roofs. It has no signs or logos. The crosses are part of the building.",
+  "owner_terms": "We didn't find a page that names the owner. It is a church of the Catholic Diocese of Christchurch, so the letter goes to the parish and the diocese, and asks.",
+  "archived": "Copies of the photographs' licence details, read on 1 January 2027, are kept by the docs agent outside the repository."
+ },
+ "decision": {
+  "outcome": "use with conditions",
+  "design": "expired",
+  "opt_in": true,
+  "remove_on_request": true,
+  "release_alone": "after letters",
+  "conditions": [
+   "A letter goes to the building's owner before the model is released on its own, for example on Zenodo.",
+   "The building's name and shape are not used in the project's branding, product names, logos or thumbnails, and nothing suggests that its owner endorses the project."
+  ],
+  "filled_by": "docs agent, 1 January 2027",
+  "approved_by": null,
+  "second_check": null,
+  "open_points": [
+   "Second check: pending (styles agent).",
+   "The project's owner has not seen this model yet.",
+   "The search of New Zealand's trade mark register, which the project's owner makes (row T30 of issue #361)."
+  ]
+ },
+ "checked": "2027-01-01"
+}

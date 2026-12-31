@@ -35,6 +35,7 @@ Models of well-known buildings that the project has made itself. [ADR 0156](../d
 | Stone Store | Kerikeri | 0.05 m; 0.04 m on the dormers | 0.41 m; 0.77 m on the dormers, which it loses with the chimney | 13,428 | Out of copyright; opt-in and removed on request |
 | National Tobacco Company Building | Napier | 0.10 m; 0.06 m on the parapets | 0.58 m; 1.28 m on the parapets, which it loses | 8,124 | Out of copyright; opt-in and removed on request |
 | Hokitika Clock Tower | Hokitika | 0.15 m in any direction | Nothing: the map has it as a point, so no build draws it | 14,548 | Taken as out of copyright; opt-in and removed on request |
+| Basilica of the Sacred Heart | Timaru | 0.23 m in any direction; 0.19 m on the tops of the towers | 0.42 m; 0.52 m on the tops of the towers, which it breaks up | 14,996 | Out of copyright; opt-in and removed on request |
 | ChristChurch Cathedral, before the 2011 earthquakes (the default) | Christchurch | 0.18 m on the roofs that still stand | 0.21 m on the same roofs; no tower or west front, which are gone | 14,698 | Out of copyright; opt-in and removed on request |
 | ChristChurch Cathedral, as surveyed in December 2024 | Christchurch | 0.15 m (median, not RMSE) from a 1 m grid | 0.31 m (median) | 7,954 | As above |
 
@@ -718,3 +719,29 @@ William Parkinson & Co. of Auckland made this memorial for Hokitika in 1903. It 
 - **Left out:** the words on the plaques, and the paving and plants round the foot.
 - **Rights:** we didn't find when Parkinson died. He founded his firm in 1886, so the design is taken as out of copyright. The belfry was replaced in 1957, and follows the first one.
 - **Still to settle:** how a build adds a model that replaces no building.
+
+## Basilica of the Sacred Heart, Timaru
+
+![Left: grey blocks with broken towers and a rough dome. Right: the model, a church of red brick and cream stone with two towers under green copper domes, a columned porch, and a large ribbed dome on a square drum](../evidence/building-models/sacred-heart-timaru-current-code.jpg)
+
+*Left: what the code makes today from the same LiDAR. Right: the model. Drawn with a simple script, not in the viewer. Contains data sourced from Environment Canterbury Regional Council and Toitū Te Whenua Land Information New Zealand, CC BY 4.0.*
+
+Francis Petre designed this church, which opened in 1911.
+
+Distance from the LiDAR points of 2020, in any direction, in metres:
+
+| Part | Points | The model, RMSE | Today's code, RMSE |
+|---|---|---|---|
+| All, above 25 m | 9,437 | 0.23 | 0.42 |
+| Tops of the towers | 671 | 0.19 | 0.52 |
+| Dome | 566 | 0.10 | 0.17 |
+| Roof and balusters of the drum | 1,891 | 0.19 | 0.44 |
+| Roof of the nave | 1,275 | 0.14 | 0.11 |
+| Front porch | 152 | 0.11 | 0.23 |
+
+- **What it adds:** the towers with their open tops and domes, the round dome on its drum, the porches, every window, and the brick and stone. Today's code does slightly better on the plain roof of the nave.
+- **Sizes:** the roofs from LiDAR, and the walls from three photographs whose cameras were worked out from LiDAR. The photographs also gave the widths of the towers and the drum, which LiDAR makes too wide.
+- **By likeness:** the south side is the mirror of the north side. One photograph shows the same transept and porch there.
+- **Not seen:** the back. Its shape is from LiDAR, and its walls are plain brick, which is a guess.
+- **Simplified:** the courses of the stone are drawn only on the towers, and the drum has fewer brackets than the real one.
+- **Rights:** Petre died in 1918, so the design is out of copyright. The strengthening finished in 2020 added nothing to the outside that we could see.

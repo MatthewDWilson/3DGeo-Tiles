@@ -40,6 +40,7 @@ DIGESTS = {
     "parliamentary_library_wellington": "7eb16c1086c74ec5",
     "public_trust_wellington": "37b85b5ec9cc8811",
     "st_mary_of_the_angels_wellington": "4ed7b313a0a87d93",
+    "sacred_heart_timaru": "13b4e4e599e1af83",
     "sky_tower": "dd53224ae8aba9a2",
     "st_matthews_auckland": "2d104bf534ae923e",
     "st_patricks_auckland": "29d05a2c73f5728b",
@@ -588,6 +589,32 @@ def test_hokitika_clock_tower_matches_its_measurements() -> None:
         for v, reach in ((cornice, 1.055), (arches, 1.29), (olive, 1.717), (wall, 1.85)):
             assert v[:, axis].max() == pytest.approx(reach, abs=0.003)
             assert v[:, axis].min() == pytest.approx(-reach, abs=0.003)
+
+
+def test_sacred_heart_timaru_matches_its_measurements() -> None:
+    """The heights that LiDAR gives, the widths from the photographs, and the like sides."""
+    m = models.build("sacred_heart_timaru")
+    turn = np.radians(90.9)
+    c, s = np.cos(turn), np.sin(turn)
+
+    def points(material: str) -> np.ndarray:
+        v = np.concatenate([q.vertices for q in m.solids if q.material == material])
+        return np.stack([v[:, 0] * c + v[:, 1] * s, v[:, 1] * c - v[:, 0] * s, v[:, 2]], 1)
+
+    stone, copper, tile = (points(k) for k in ("stone", "copper", "tile"))
+    ground = 20.6
+    top = stone[np.abs(stone[:, 2] - (39.38 - ground)) < 1e-3]  # the towers' cornices
+    assert np.abs(top[:, 0]).max() == pytest.approx(9.2 + 3.46, abs=2e-3)
+    assert np.abs(top[:, 0]).min() == pytest.approx(9.2 - 3.46, abs=2e-3)
+    assert (top[:, 1].min() + top[:, 1].max()) / 2 == pytest.approx(-20.83, abs=2e-3)
+    assert tile[:, 2].max() == pytest.approx(38.82 - ground, abs=1e-3)
+    dome = copper[np.hypot(copper[:, 0], copper[:, 1] - 4.0) < 7]
+    assert dome[:, 2].max() == pytest.approx(49.3 - ground, abs=0.05)
+    assert dome[:, 0].max() == pytest.approx(6.3, abs=0.05)
+    front = stone[stone[:, 1] < 10]
+    for z0, z1 in ((0.0, 14.0), (18.0, 27.0)):  # the south side mirrors the north side
+        part = front[(front[:, 2] > z0) & (front[:, 2] < z1)]
+        assert part[:, 0].max() == pytest.approx(-part[:, 0].min(), abs=2e-3)
 
 
 def _groups() -> dict[str, list[models.Record]]:
