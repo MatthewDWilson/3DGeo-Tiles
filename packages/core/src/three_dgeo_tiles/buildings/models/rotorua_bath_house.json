@@ -184,7 +184,7 @@
   "panorama_table": "Wikimedia Commons, Freedom of panorama table, New Zealand, Buildings: yes (read 31 December 2026). By the owner's rule this table decides (hub #24, 02:03 UTC 27 December 2026; confirmed for our own models on hub #65, 16:00 UTC 30 December 2026). It is needed for the parts added from 1982 to 2011, and in case Wrigley or Trigg shaped the design.",
   "heritage_law": "On the New Zealand Heritage List as No. 141, The Bath House (Former), Category 1. A listing covers work on the building, not models of it.",
   "trademarks": "Not searched yet. The New Zealand register asks for a captcha, and we don't get round those. The project's owner makes the search by hand (row T31 of issue #361).",
-  "other": "The land was given by Ngāti Whakaue in 1880, \"for the benefit of the people of the world\" (Heritage New Zealand). The museum's name is Te Whare Taonga o Te Arawa, and it holds taonga of Te Arawa. None of the pages that we read calls the building or its ground wāhi tapu, so section 5.4 of the policy doesn't seem to apply, but the letter mentions Ngāti Whakaue and asks. The model shows only the outside. It has no signs or logos.",
+  "other": "The land was given by Ngāti Whakaue in 1880, \"for the benefit of the people of the world\" (Heritage New Zealand). The museum's name is Te Whare Taonga o Te Arawa, and it holds taonga of Te Arawa. None of the pages that we read calls the building or its ground wāhi tapu, so the rule of section 5.4 of the policy doesn't strictly apply. The letter asks Ngāti Whakaue all the same (see the open points). The model shows only the outside. It has no signs or logos.",
   "owner_terms": "Rotorua Lakes Council runs the building, which it took over from the government in 1963. The council's own page refuses automated reading, so we haven't seen its terms. We didn't find who is registered as the owner.",
   "archived": "Copies of the photographs' licence details, read on 1 January 2027, are kept by the docs agent outside the repository."
  },
@@ -204,6 +204,7 @@
   "open_points": [
    "Second check: pending (styles agent).",
    "The project's owner has not seen this model yet, and decides on the parts added from 1982 to 2011, whose designers we could not find, and on Wrigley and Trigg, whose years we could not find.",
+   "Ngāti Whakaue gave the land and the museum holds taonga of Te Arawa. The place is not recorded as wāhi tapu, but before the model is released on its own, the letter asks Ngāti Whakaue (through the museum) whether they object; the project's owner decides with their answer.",
    "The search of New Zealand's trade mark register, which the project's owner makes (row T31 of issue #361)."
   ]
  },
