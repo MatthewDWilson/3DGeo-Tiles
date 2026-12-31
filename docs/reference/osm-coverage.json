@@ -301,6 +301,14 @@
    "evidence": "sample"
   },
   {
+   "tag": "aeroway=navigationaid",
+   "status": "not_received",
+   "overture": null,
+   "layer": null,
+   "note": null,
+   "evidence": "sample"
+  },
+  {
    "tag": "aeroway=parking_position",
    "status": "not_received",
    "overture": null,
@@ -326,6 +334,17 @@
    "layer": null,
    "evidence": "sample",
    "note": null
+  },
+  {
+   "tag": "aeroway=taxilane",
+   "status": "not_drawn",
+   "overture": {
+    "type": "infrastructure",
+    "class": "taxilane"
+   },
+   "layer": null,
+   "note": null,
+   "evidence": "sample"
   },
   {
    "tag": "aeroway=taxiway",
@@ -1629,6 +1648,14 @@
    "note": null
   },
   {
+   "tag": "area:highway",
+   "status": "not_received",
+   "overture": null,
+   "layer": null,
+   "note": "The outline of a road's surface. Roads are drawn from their centreline and width.",
+   "evidence": "sample"
+  },
+  {
    "tag": "area=yes",
    "status": "not_applicable",
    "overture": null,
@@ -1969,6 +1996,17 @@
    "overture": {
     "type": "infrastructure",
     "class": "sally_port"
+   },
+   "layer": null,
+   "note": null,
+   "evidence": "sample"
+  },
+  {
+   "tag": "barrier=sliding_gate",
+   "status": "not_drawn",
+   "overture": {
+    "type": "infrastructure",
+    "class": "barrier"
    },
    "layer": null,
    "note": null,
@@ -2385,6 +2423,14 @@
    "evidence": "sample"
   },
   {
+   "tag": "emergency=suction_point",
+   "status": "not_received",
+   "overture": null,
+   "layer": null,
+   "note": null,
+   "evidence": "sample"
+  },
+  {
    "tag": "emergency=water_rescue",
    "status": "not_applicable",
    "overture": null,
@@ -2412,12 +2458,52 @@
    "note": null
   },
   {
+   "tag": "entrance=exit",
+   "status": "not_received",
+   "overture": null,
+   "layer": null,
+   "note": "Doors are placed by rule, not where they are mapped.",
+   "evidence": "sample"
+  },
+  {
+   "tag": "entrance=garage",
+   "status": "not_received",
+   "overture": null,
+   "layer": null,
+   "note": "Doors are placed by rule, not where they are mapped.",
+   "evidence": "sample"
+  },
+  {
+   "tag": "entrance=home",
+   "status": "not_received",
+   "overture": null,
+   "layer": null,
+   "note": "Doors are placed by rule, not where they are mapped.",
+   "evidence": "sample"
+  },
+  {
    "tag": "entrance=main",
    "status": "not_applicable",
    "overture": null,
    "layer": null,
    "evidence": "judgement",
    "note": null
+  },
+  {
+   "tag": "entrance=secondary",
+   "status": "not_received",
+   "overture": null,
+   "layer": null,
+   "note": "Doors are placed by rule, not where they are mapped.",
+   "evidence": "sample"
+  },
+  {
+   "tag": "entrance=service",
+   "status": "not_received",
+   "overture": null,
+   "layer": null,
+   "note": "Doors are placed by rule, not where they are mapped.",
+   "evidence": "sample"
   },
   {
    "tag": "entrance=shop",
@@ -2436,6 +2522,80 @@
    "note": null
   },
   {
+   "tag": "entrance=yes",
+   "status": "not_received",
+   "overture": null,
+   "layer": null,
+   "note": "Doors are placed by rule, not where they are mapped.",
+   "evidence": "sample"
+  },
+  {
+   "tag": "footway=access_aisle",
+   "status": "drawn",
+   "overture": {
+    "type": "segment",
+    "class": "footway"
+   },
+   "layer": "transport",
+   "note": "Tunnels are skipped.",
+   "evidence": "overture docs"
+  },
+  {
+   "tag": "footway=alley",
+   "status": "drawn",
+   "overture": {
+    "type": "segment",
+    "class": "footway"
+   },
+   "layer": "transport",
+   "note": "Tunnels are skipped.",
+   "evidence": "overture docs"
+  },
+  {
+   "tag": "footway=crossing",
+   "status": "drawn",
+   "overture": {
+    "type": "segment",
+    "class": "footway"
+   },
+   "layer": "transport",
+   "note": "Tunnels are skipped.",
+   "evidence": "overture docs"
+  },
+  {
+   "tag": "footway=link",
+   "status": "drawn",
+   "overture": {
+    "type": "segment",
+    "class": "footway"
+   },
+   "layer": "transport",
+   "note": "Tunnels are skipped.",
+   "evidence": "overture docs"
+  },
+  {
+   "tag": "footway=path",
+   "status": "drawn",
+   "overture": {
+    "type": "segment",
+    "class": "footway"
+   },
+   "layer": "transport",
+   "note": "Tunnels are skipped.",
+   "evidence": "overture docs"
+  },
+  {
+   "tag": "footway=residential",
+   "status": "drawn",
+   "overture": {
+    "type": "segment",
+    "class": "footway"
+   },
+   "layer": "transport",
+   "note": "Tunnels are skipped.",
+   "evidence": "overture docs"
+  },
+  {
    "tag": "footway=sidewalk",
    "status": "drawn",
    "overture": {
@@ -2445,6 +2605,25 @@
    "layer": "transport",
    "note": "Tunnels are skipped.",
    "evidence": "overture docs"
+  },
+  {
+   "tag": "footway=traffic_island",
+   "status": "drawn",
+   "overture": {
+    "type": "segment",
+    "class": "footway"
+   },
+   "layer": "transport",
+   "note": "Tunnels are skipped.",
+   "evidence": "overture docs"
+  },
+  {
+   "tag": "ford=stepping_stones",
+   "status": "not_received",
+   "overture": null,
+   "layer": null,
+   "note": null,
+   "evidence": "sample"
   },
   {
    "tag": "ford=yes",
@@ -2546,6 +2725,14 @@
    "layer": "transport",
    "note": "Tunnels are skipped.",
    "evidence": "overture docs"
+  },
+  {
+   "tag": "golf=pin",
+   "status": "not_received",
+   "overture": null,
+   "layer": null,
+   "note": null,
+   "evidence": "sample"
   },
   {
    "tag": "golf=rough",
@@ -2840,6 +3027,17 @@
    "evidence": "overture docs"
   },
   {
+   "tag": "highway=platform",
+   "status": "not_drawn",
+   "overture": {
+    "type": "infrastructure",
+    "class": "platform"
+   },
+   "layer": null,
+   "note": null,
+   "evidence": "sample"
+  },
+  {
    "tag": "highway=primary",
    "status": "drawn",
    "overture": {
@@ -2862,12 +3060,20 @@
    "evidence": "overture docs"
   },
   {
+   "tag": "highway=proposed",
+   "status": "not_applicable",
+   "overture": null,
+   "layer": null,
+   "note": "Not built yet.",
+   "evidence": "judgement"
+  },
+  {
    "tag": "highway=raceway",
    "status": "not_received",
    "overture": null,
    "layer": null,
    "evidence": "sample",
-   "note": null
+   "note": "A few arrive as land-use lines, which are skipped."
   },
   {
    "tag": "highway=residential",
@@ -3131,6 +3337,14 @@
    "note": null
   },
   {
+   "tag": "historic=bomb_crater",
+   "status": "other_source",
+   "overture": null,
+   "layer": "terrain",
+   "note": "The terrain shows the shape where the elevation data is fine enough. The mapped feature itself is not read.",
+   "evidence": "judgement"
+  },
+  {
    "tag": "historic=boundary_stone",
    "status": "not_received",
    "overture": null,
@@ -3163,12 +3377,28 @@
    "note": "Drawn as an ordinary building if it is also mapped as one. This tag is not received, so nothing marks it out."
   },
   {
+   "tag": "historic=charcoal_pile",
+   "status": "other_source",
+   "overture": null,
+   "layer": "terrain",
+   "note": "The terrain shows the shape where the elevation data is fine enough. The mapped feature itself is not read.",
+   "evidence": "judgement"
+  },
+  {
    "tag": "historic=city_gate",
    "status": "partial",
    "overture": null,
    "layer": "buildings",
    "evidence": "judgement",
    "note": "Drawn as an ordinary building if it is also mapped as one. This tag is not received, so nothing marks it out."
+  },
+  {
+   "tag": "historic=citywalls",
+   "status": "partial",
+   "overture": null,
+   "layer": "barriers",
+   "note": "Drawn where it is also mapped as a barrier.",
+   "evidence": "sample"
   },
   {
    "tag": "historic=fort",
@@ -3225,6 +3455,14 @@
    "layer": null,
    "evidence": "sample",
    "note": null
+  },
+  {
+   "tag": "historic=shieling",
+   "status": "not_received",
+   "overture": null,
+   "layer": null,
+   "note": null,
+   "evidence": "sample"
   },
   {
    "tag": "historic=tomb",
@@ -3319,12 +3557,36 @@
    "note": null
   },
   {
+   "tag": "junction=circular",
+   "status": "drawn",
+   "overture": null,
+   "layer": "transport",
+   "note": "Drawn as the road it is part of.",
+   "evidence": "overture docs"
+  },
+  {
+   "tag": "junction=roundabout",
+   "status": "drawn",
+   "overture": null,
+   "layer": "transport",
+   "note": "Drawn as the road it is part of.",
+   "evidence": "overture docs"
+  },
+  {
    "tag": "junction=yes",
    "status": "not_applicable",
    "overture": null,
    "layer": null,
    "evidence": "judgement",
    "note": null
+  },
+  {
+   "tag": "landcover",
+   "status": "not_received",
+   "overture": null,
+   "layer": null,
+   "note": "Received only where the area also has a landuse, leisure or natural tag, which is used.",
+   "evidence": "sample"
   },
   {
    "tag": "landuse=allotments",
@@ -3335,6 +3597,17 @@
    },
    "layer": "terrain",
    "note": "Areas are drawn as garden ground. Points and lines are skipped.",
+   "evidence": "sample"
+  },
+  {
+   "tag": "landuse=animal_keeping",
+   "status": "drawn",
+   "overture": {
+    "type": "land_use",
+    "class": "animal_keeping"
+   },
+   "layer": "terrain",
+   "note": "Areas are drawn as pasture ground. Points and lines are skipped.",
    "evidence": "sample"
   },
   {
@@ -3541,6 +3814,14 @@
    "evidence": "sample"
   },
   {
+   "tag": "landuse=logging",
+   "status": "not_received",
+   "overture": null,
+   "layer": null,
+   "note": null,
+   "evidence": "sample"
+  },
+  {
    "tag": "landuse=meadow",
    "status": "drawn",
    "overture": {
@@ -3671,6 +3952,28 @@
    "layer": "water",
    "note": "Areas and lines are drawn as water surfaces. Points are skipped.",
    "evidence": "schema"
+  },
+  {
+   "tag": "landuse=static_caravan",
+   "status": "drawn",
+   "overture": {
+    "type": "land_use",
+    "class": "static_caravan"
+   },
+   "layer": "terrain",
+   "note": "Areas are drawn as garden ground. Points and lines are skipped.",
+   "evidence": "sample"
+  },
+  {
+   "tag": "landuse=village_green",
+   "status": "drawn",
+   "overture": {
+    "type": "land_use",
+    "class": "village_green"
+   },
+   "layer": "terrain",
+   "note": "Areas are drawn as grass ground. Points and lines are skipped.",
+   "evidence": "sample"
   },
   {
    "tag": "landuse=vineyard",
@@ -4111,6 +4414,14 @@
    "note": null
   },
   {
+   "tag": "man_made=advertising",
+   "status": "not_received",
+   "overture": null,
+   "layer": null,
+   "note": null,
+   "evidence": "sample"
+  },
+  {
    "tag": "man_made=antenna",
    "status": "not_drawn",
    "overture": {
@@ -4119,6 +4430,14 @@
    },
    "layer": null,
    "note": null,
+   "evidence": "sample"
+  },
+  {
+   "tag": "man_made=avalanche_protection",
+   "status": "not_received",
+   "overture": null,
+   "layer": null,
+   "note": "Received only where it is also mapped as a barrier or a fence. A fence is drawn.",
    "evidence": "sample"
   },
   {
@@ -4276,6 +4595,14 @@
    "evidence": "sample"
   },
   {
+   "tag": "man_made=dolphin",
+   "status": "not_received",
+   "overture": null,
+   "layer": null,
+   "note": null,
+   "evidence": "sample"
+  },
+  {
    "tag": "man_made=dovecote",
    "status": "partial",
    "overture": null,
@@ -4384,6 +4711,22 @@
    "layer": null,
    "evidence": "sample",
    "note": null
+  },
+  {
+   "tag": "man_made=kiln",
+   "status": "not_received",
+   "overture": null,
+   "layer": null,
+   "note": null,
+   "evidence": "sample"
+  },
+  {
+   "tag": "man_made=lamp",
+   "status": "not_received",
+   "overture": null,
+   "layer": null,
+   "note": null,
+   "evidence": "sample"
   },
   {
    "tag": "man_made=lighthouse",
@@ -4497,6 +4840,14 @@
    "note": null
   },
   {
+   "tag": "man_made=pond",
+   "status": "not_received",
+   "overture": null,
+   "layer": null,
+   "note": null,
+   "evidence": "sample"
+  },
+  {
    "tag": "man_made=pumping_station",
    "status": "partial",
    "overture": null,
@@ -4552,6 +4903,14 @@
    "layer": null,
    "evidence": "sample",
    "note": null
+  },
+  {
+   "tag": "man_made=snow_cannon",
+   "status": "not_received",
+   "overture": null,
+   "layer": null,
+   "note": null,
+   "evidence": "sample"
   },
   {
    "tag": "man_made=storage_tank",
@@ -4815,6 +5174,70 @@
    "note": null
   },
   {
+   "tag": "memorial=bust",
+   "status": "not_received",
+   "overture": null,
+   "layer": null,
+   "note": "Received only where it is also mapped as an artwork, which is not drawn.",
+   "evidence": "sample"
+  },
+  {
+   "tag": "memorial=plaque",
+   "status": "not_received",
+   "overture": null,
+   "layer": null,
+   "note": null,
+   "evidence": "sample"
+  },
+  {
+   "tag": "memorial=sculpture",
+   "status": "not_received",
+   "overture": null,
+   "layer": null,
+   "note": "Received only where it is also mapped as an artwork, which is not drawn.",
+   "evidence": "sample"
+  },
+  {
+   "tag": "memorial=statue",
+   "status": "not_received",
+   "overture": null,
+   "layer": null,
+   "note": "Received only where it is also mapped as an artwork, which is not drawn.",
+   "evidence": "sample"
+  },
+  {
+   "tag": "memorial=stele",
+   "status": "not_received",
+   "overture": null,
+   "layer": null,
+   "note": null,
+   "evidence": "sample"
+  },
+  {
+   "tag": "memorial=stolperstein",
+   "status": "not_received",
+   "overture": null,
+   "layer": null,
+   "note": null,
+   "evidence": "sample"
+  },
+  {
+   "tag": "memorial=stone",
+   "status": "not_received",
+   "overture": null,
+   "layer": null,
+   "note": null,
+   "evidence": "sample"
+  },
+  {
+   "tag": "memorial=war_memorial",
+   "status": "not_received",
+   "overture": null,
+   "layer": null,
+   "note": "Received only where it is also mapped as an artwork, which is not drawn.",
+   "evidence": "sample"
+  },
+  {
    "tag": "military=airfield",
    "status": "not_drawn",
    "overture": {
@@ -5026,6 +5449,22 @@
    "evidence": "sample"
   },
   {
+   "tag": "natural=crevasse",
+   "status": "other_source",
+   "overture": null,
+   "layer": "terrain",
+   "note": "The terrain shows the shape where the elevation data is fine enough. The mapped feature itself is not read.",
+   "evidence": "judgement"
+  },
+  {
+   "tag": "natural=earth_bank",
+   "status": "other_source",
+   "overture": null,
+   "layer": "terrain",
+   "note": "The terrain shows the shape where the elevation data is fine enough. The mapped feature itself is not read.",
+   "evidence": "judgement"
+  },
+  {
    "tag": "natural=fell",
    "status": "drawn",
    "overture": {
@@ -5070,6 +5509,14 @@
    "evidence": "sample"
   },
   {
+   "tag": "natural=gully",
+   "status": "other_source",
+   "overture": null,
+   "layer": "terrain",
+   "note": "The terrain shows the shape where the elevation data is fine enough. The mapped feature itself is not read.",
+   "evidence": "judgement"
+  },
+  {
    "tag": "natural=heath",
    "status": "drawn",
    "overture": {
@@ -5078,6 +5525,17 @@
    },
    "layer": "terrain",
    "note": "Areas are drawn as woodland ground. Points and lines are skipped.",
+   "evidence": "sample"
+  },
+  {
+   "tag": "natural=hill",
+   "status": "other_source",
+   "overture": {
+    "type": "land",
+    "class": "hill"
+   },
+   "layer": "terrain",
+   "note": "The terrain shows the shape. The mapped feature itself is not read.",
    "evidence": "sample"
   },
   {
@@ -5221,6 +5679,17 @@
    "evidence": "sample"
   },
   {
+   "tag": "natural=shrubbery",
+   "status": "drawn",
+   "overture": {
+    "type": "land",
+    "class": "shrubbery"
+   },
+   "layer": "terrain",
+   "note": "Areas are drawn as woodland ground. Points and lines are skipped.",
+   "evidence": "sample"
+  },
+  {
    "tag": "natural=sinkhole",
    "status": "not_received",
    "overture": null,
@@ -5269,7 +5738,15 @@
     "class": "tree"
    },
    "layer": "vegetation",
-   "note": "Trees are drawn from LiDAR, or from a canopy height model where there is no LiDAR. The mapped points are not read yet, so an individual tree’s mapped position, species and height are not used.",
+   "note": "Trees are drawn from LiDAR, or from a canopy height model where there is no LiDAR. Mapped trees add none. With the optional osm.trees source, a mapped tree that names its species or genus gives it to the tree drawn there (ADR 0151).",
+   "evidence": "sample"
+  },
+  {
+   "tag": "natural=tree_group",
+   "status": "not_received",
+   "overture": null,
+   "layer": null,
+   "note": null,
    "evidence": "sample"
   },
   {
@@ -5374,6 +5851,14 @@
    "evidence": "overture docs"
   },
   {
+   "tag": "pipeline=marker",
+   "status": "not_received",
+   "overture": null,
+   "layer": null,
+   "note": null,
+   "evidence": "sample"
+  },
+  {
    "tag": "pipeline=substation",
    "status": "partial",
    "overture": null,
@@ -5447,11 +5932,46 @@
    "evidence": "sample"
   },
   {
+   "tag": "power=catenary_portal",
+   "status": "not_received",
+   "overture": null,
+   "layer": null,
+   "note": null,
+   "evidence": "sample"
+  },
+  {
+   "tag": "power=compensator",
+   "status": "not_received",
+   "overture": null,
+   "layer": null,
+   "note": null,
+   "evidence": "sample"
+  },
+  {
    "tag": "power=generator",
    "status": "not_drawn",
    "overture": {
     "type": "infrastructure",
     "class": "generator"
+   },
+   "layer": null,
+   "note": null,
+   "evidence": "sample"
+  },
+  {
+   "tag": "power=heliostat",
+   "status": "not_received",
+   "overture": null,
+   "layer": null,
+   "note": null,
+   "evidence": "sample"
+  },
+  {
+   "tag": "power=insulator",
+   "status": "not_drawn",
+   "overture": {
+    "type": "infrastructure",
+    "class": "insulator"
    },
    "layer": null,
    "note": null,
@@ -5773,6 +6293,14 @@
    "note": null
   },
   {
+   "tag": "railway=proposed",
+   "status": "not_applicable",
+   "overture": null,
+   "layer": null,
+   "note": "Not built yet.",
+   "evidence": "judgement"
+  },
+  {
    "tag": "railway=rail",
    "status": "drawn",
    "overture": {
@@ -5790,6 +6318,14 @@
    "layer": null,
    "evidence": "judgement",
    "note": null
+  },
+  {
+   "tag": "railway=razed",
+   "status": "not_applicable",
+   "overture": null,
+   "layer": null,
+   "note": "The railway is gone.",
+   "evidence": "judgement"
   },
   {
    "tag": "railway=signal",
@@ -5855,6 +6391,14 @@
    "layer": null,
    "evidence": "sample",
    "note": null
+  },
+  {
+   "tag": "railway=train_station_entrance",
+   "status": "not_received",
+   "overture": null,
+   "layer": null,
+   "note": null,
+   "evidence": "sample"
   },
   {
    "tag": "railway=tram",
@@ -5991,6 +6535,14 @@
    "layer": null,
    "evidence": "judgement",
    "note": "A business, not an object. Overture’s places layer has no OpenStreetMap data. The building is drawn if it is mapped."
+  },
+  {
+   "tag": "telecom=connection_point",
+   "status": "not_received",
+   "overture": null,
+   "layer": null,
+   "note": "Received only where it is also mapped as a street cabinet, which has a model.",
+   "evidence": "sample"
   },
   {
    "tag": "telecom=data_center",
@@ -6259,6 +6811,14 @@
    "note": null
   },
   {
+   "tag": "traffic_calming=median",
+   "status": "not_received",
+   "overture": null,
+   "layer": null,
+   "note": null,
+   "evidence": "sample"
+  },
+  {
    "tag": "traffic_calming=mini_bumps",
    "status": "not_received",
    "overture": null,
@@ -6342,6 +6902,14 @@
    "note": null
   },
   {
+   "tag": "waterway=artificial",
+   "status": "not_received",
+   "overture": null,
+   "layer": null,
+   "note": null,
+   "evidence": "sample"
+  },
+  {
    "tag": "waterway=boatyard",
    "status": "not_applicable",
    "overture": null,
@@ -6405,6 +6973,14 @@
    "evidence": "sample"
   },
   {
+   "tag": "waterway=drystream",
+   "status": "not_received",
+   "overture": null,
+   "layer": null,
+   "note": null,
+   "evidence": "sample"
+  },
+  {
    "tag": "waterway=fish_pass",
    "status": "drawn",
    "overture": {
@@ -6416,12 +6992,28 @@
    "evidence": "sample"
   },
   {
+   "tag": "waterway=flowline",
+   "status": "not_applicable",
+   "overture": null,
+   "layer": null,
+   "note": "A line through a lake or a reservoir, which is drawn itself.",
+   "evidence": "judgement"
+  },
+  {
    "tag": "waterway=fuel",
    "status": "not_received",
    "overture": null,
    "layer": null,
    "evidence": "sample",
    "note": null
+  },
+  {
+   "tag": "waterway=link",
+   "status": "not_received",
+   "overture": null,
+   "layer": null,
+   "note": null,
+   "evidence": "sample"
   },
   {
    "tag": "waterway=lock_gate",
@@ -6441,6 +7033,25 @@
    "layer": null,
    "note": null,
    "evidence": "schema"
+  },
+  {
+   "tag": "waterway=pressurised",
+   "status": "not_drawn",
+   "overture": {
+    "type": "infrastructure",
+    "class": "pipeline"
+   },
+   "layer": null,
+   "note": null,
+   "evidence": "sample"
+  },
+  {
+   "tag": "waterway=rapids",
+   "status": "not_received",
+   "overture": null,
+   "layer": null,
+   "note": "The river itself is drawn, without white water.",
+   "evidence": "sample"
   },
   {
    "tag": "waterway=river",
@@ -7906,7 +8517,7 @@
    "class": "tree",
    "status": "other_source",
    "layer": "vegetation",
-   "note": "Trees are drawn from LiDAR, or from a canopy height model where there is no LiDAR. The mapped points are not read yet, so an individual tree’s mapped position, species and height are not used."
+   "note": "Trees are drawn from LiDAR, or from a canopy height model where there is no LiDAR. Mapped trees add none. With the optional osm.trees source, a mapped tree that names its species or genus gives it to the tree drawn there (ADR 0151)."
   },
   {
    "type": "land",
@@ -9199,19 +9810,14 @@
    "note": "Unpaved surfaces get their own colour."
   },
   {
-   "tags": "lanes, turn:lanes, cycleway",
+   "tags": "lanes, parking:left, parking:right, parking:both",
+   "status": "used",
+   "note": "Used for kerbside parking bays, when the style has them on and the lock has the optional osm.tags source (ADR 0131). Lane markings follow the road width."
+  },
+  {
+   "tags": "turn:lanes, lane_markings, cycleway, cycleway:both, cycleway:left, cycleway:right, sidewalk",
    "status": "not_read",
-   "note": "Lane markings follow the road width."
-  },
-  {
-   "tags": "height (barriers)",
-   "status": "used",
-   "note": "Sets the height of a fence, wall or hedge."
-  },
-  {
-   "tags": "direction (street furniture)",
-   "status": "used",
-   "note": "Turns an object when the furniture option is on."
+   "note": "Lane markings follow the road width. Cycle lanes, turn arrows and footpaths beside the road are not drawn from these tags."
   },
   {
    "tags": "crossing:markings",
@@ -9219,9 +9825,44 @@
    "note": "Picks the marking when the crossings option is on."
   },
   {
-   "tags": "species, genus, leaf_type, leaf_cycle, height (trees)",
+   "tags": "height (barriers)",
+   "status": "used",
+   "note": "Sets the height of a fence, wall or hedge."
+  },
+  {
+   "tags": "fence_type, wall",
    "status": "not_read",
-   "note": "Trees come from LiDAR, and mapped tree points are not read yet."
+   "note": "Every fence, and every wall, has the look that the style gives it."
+  },
+  {
+   "tags": "direction (street furniture)",
+   "status": "used",
+   "note": "Turns an object when the furniture option is on."
+  },
+  {
+   "tags": "species, genus, taxon (trees)",
+   "status": "used",
+   "note": "Give a tree its recorded species, with the optional osm.trees source (ADR 0151)."
+  },
+  {
+   "tags": "leaf_type, leaf_cycle, height, diameter_crown (trees)",
+   "status": "not_read",
+   "note": "A tree's size and form come from LiDAR or the canopy height model."
+  },
+  {
+   "tags": "historic, castle_type, start_date (buildings)",
+   "status": "used",
+   "note": "Pick a landmark's look, when the style has style packs and the lock has the optional osm.tags source (ADR 0133)."
+  },
+  {
+   "tags": "tower:type, bridge:structure",
+   "status": "not_read",
+   "note": "Towers are not drawn, and every bridge is a plain deck."
+  },
+  {
+   "tags": "generator:method, generator:source",
+   "status": "not_read",
+   "note": "Generators, such as wind turbines and solar panels, are not drawn."
   },
   {
    "tags": "wetland=mangrove",
@@ -9293,5 +9934,135 @@
     }
    }
   }
- }
+ },
+ "gaps": [
+  {
+   "title": "Objects that have a model but that the coming `detailed` preset (ADR 0155) leaves out",
+   "tags": [
+    "barrier=gate",
+    "emergency=fire_hydrant",
+    "highway=traffic_signals",
+    "power=minor_line",
+    "power=line"
+   ],
+   "have": "Received, and the models exist.",
+   "needs": "A size and speed test, then settings in the preset."
+  },
+  {
+   "title": "Power pylons, with their wires",
+   "tags": [
+    "power=tower",
+    "power=portal"
+   ],
+   "have": "Received. We already hang wires between poles.",
+   "needs": "A few pylon models, and wires at the right height. They show for kilometres in open country."
+  },
+  {
+   "title": "Airfields: runways, taxiways and aprons",
+   "tags": [
+    "aeroway=runway",
+    "aeroway=taxiway",
+    "aeroway=apron"
+   ],
+   "have": "Received. Today they look like the ground around them.",
+   "needs": "Paving, from the mapped areas and from lines with a width."
+  },
+  {
+   "title": "Tanks, silos, water towers, masts and towers",
+   "tags": [
+    "man_made=storage_tank",
+    "man_made=silo",
+    "man_made=water_tower",
+    "man_made=mast",
+    "man_made=tower"
+   ],
+   "have": "Received.",
+   "needs": "Simple round or lattice shapes, sized from the outline and the height. Those also mapped as buildings must not be drawn twice."
+  },
+  {
+   "title": "Piers, breakwaters and quays",
+   "tags": [
+    "man_made=pier",
+    "man_made=breakwater",
+    "man_made=quay"
+   ],
+   "have": "Received.",
+   "needs": "A deck over the water, like our bridge decks. Coasts, lakes and rivers gain most."
+  },
+  {
+   "title": "Station platforms",
+   "tags": [
+    "railway=platform",
+    "highway=platform"
+   ],
+   "have": "Received.",
+   "needs": "A raised slab from the mapped area or line. Zurich has over 100."
+  },
+  {
+   "title": "Wind turbines",
+   "tags": [
+    "generator:method=wind_turbine"
+   ],
+   "have": "Received, as power generators.",
+   "needs": "One model, sized from the mapped height. Few sites have any, but they stand out there."
+  },
+  {
+   "title": "Mapped trees, where there is no LiDAR",
+   "tags": [
+    "natural=tree",
+    "natural=tree_row"
+   ],
+   "have": "Received. With LiDAR, we already use a named tree's species.",
+   "needs": "A rule for adding a mapped tree where the canopy height model shows none. The largest gain is in cities that map every street tree, such as Paris."
+  },
+  {
+   "title": "Statues, sculptures and fountains",
+   "tags": [
+    "tourism=artwork",
+    "amenity=fountain"
+   ],
+   "have": "Received.",
+   "needs": "A few plain models: a figure on a plinth, and a basin. Not the real artwork's shape, which may be in copyright."
+  },
+  {
+   "title": "Road markings from tags: cycle lanes and turn arrows",
+   "tags": [
+    "turn:lanes",
+    "cycleway:both",
+    "cycleway"
+   ],
+   "have": "Not received. Our own OpenStreetMap request can fetch them.",
+   "needs": "More tags in that request, then new markings."
+  },
+  {
+   "title": "Roof shape and colour, where there is no LiDAR",
+   "tags": [
+    "roof:shape",
+    "roof:colour",
+    "building:colour"
+   ],
+   "have": "Received. The roof shape is stored but not used.",
+   "needs": "Simple roof forms. The gain depends on the city: 22% of buildings in a Berlin sample have a roof shape, but 1.5% around Emmendingen."
+  },
+  {
+   "title": "Doors where entrances are mapped",
+   "tags": [
+    "entrance=yes",
+    "entrance=main"
+   ],
+   "have": "Not received. Doors are placed by rule.",
+   "needs": "Our own OpenStreetMap request, then a rule that puts the door at the mapped point."
+  },
+  {
+   "title": "Speed humps, traffic islands and picnic tables",
+   "tags": [
+    "traffic_calming=bump",
+    "traffic_calming=hump",
+    "traffic_calming=island",
+    "leisure=picnic_table"
+   ],
+   "have": "Not received.",
+   "needs": "Our own OpenStreetMap request, then small models."
+  }
+ ]
 }
