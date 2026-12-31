@@ -3,14 +3,14 @@
 # biome's Australasian rows are for the Australian Alps and New Guinea.
 # Which plants grow here, and how high, comes from records in GBIF (CC0 and CC BY 4.0 only);
 # the weights are estimates, since collections don't measure how common a plant is.
-# Known limit: southern beech is naturally missing from the middle of the West Coast (1 record
-# around Fox Glacier and Franz Josef, 203 at Arthur's Pass), which one list can't show.
+# Southern beech is naturally missing from the middle of the West Coast (1 record around Fox
+# Glacier and Franz Josef, 203 at Arthur's Pass): library/gaps.geojson takes it out there.
 scope: ecoregion
 id: "194"
 name: New Zealand South Island montane grasslands
-author: flora
+author: flora, reviewed by m12
 date: "2027-01-01"
-status: draft
+status: reviewed
 rows:
   - land: forest
     trees: {Nothofagus: 0.35, Podocarpus: 0.12, Phyllocladus: 0.10, Metrosideros: 0.08, Weinmannia: 0.07, Halocarpus: 0.06, Libocedrus: 0.05, Hoheria: 0.05, Griselinia: 0.04, Pseudopanax: 0.04, Olearia: 0.02, Prumnopitys: 0.02}

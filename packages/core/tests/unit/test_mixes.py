@@ -247,8 +247,8 @@ def test_land_qa_says_skipped_when_on_without_a_land_map(tmp_path: Path) -> None
 
 def test_new_zealands_west_has_its_own_forests() -> None:
     """The Southern Alps (RESOLVE 194) and Westland (180) don't take the lists written for
-    other places: no eucalypts or New Guinea trees, and little beech in Westland."""
-    table = mixes.load(drafts=True)
+    other places: no eucalypts or New Guinea trees, and no tawa."""
+    table = mixes.load()
     for eco, biome in ((194, 10), (180, 4)):
         for land in ("forest", "scrub", "grassland", "wetland"):
             m = table.pick(
@@ -258,5 +258,3 @@ def test_new_zealands_west_has_its_own_forests() -> None:
             assert m is not None and m.scope == "ecoregion", (eco, land)
             assert not {"Eucalyptus", "Papuacedrus", "Beilschmiedia"} & set(m.trees), (eco, land)
             assert sum(m.trees.values()) == pytest.approx(1.0), (eco, land)
-            if eco == 180:
-                assert m.trees.get("Nothofagus", 0) <= 0.05
