@@ -132,7 +132,22 @@ class ViewerPage:
         return panel.first.inner_text()[:800] if panel.count() else ""
 
     def wait_tiles(self, timeout_ms: int = LOAD_TIMEOUT_MS) -> bool:
-        return bool(self.page.evaluate(f"window.__test.waitForTiles({timeout_ms})"))
+        # once an error has stopped Cesium drawing there is no next frame, and the viewer's
+        # own wait never ends: give up when its error panel shows, or after the time is up
+        return bool(
+            self.page.evaluate(
+                """(ms) => new Promise((done) => {
+                    const t0 = performance.now();
+                    const look = setInterval(() => {
+                        const stopped = document.querySelector(".cesium-widget-errorPanel");
+                        if (stopped || performance.now() - t0 > ms + 5000) finish(false);
+                    }, 250);
+                    const finish = (ok) => { clearInterval(look); done(ok); };
+                    window.__test.waitForTiles(ms).then(finish);
+                })""",
+                timeout_ms,
+            )
+        )
 
 
 @pytest.fixture(scope="module")
