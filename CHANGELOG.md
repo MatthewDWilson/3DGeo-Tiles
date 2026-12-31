@@ -2,6 +2,9 @@
 
 All notable changes to 3DGeo-Tiles are recorded here. The format loosely follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions follow [Semantic Versioning](https://semver.org); see `VERSIONING.md` for the project's policy and why it starts at 0.1.0.
 
+## [0.308.3] — 2027-01-01
+- **`vegetation.instancing.mid_range.close_split`** (default 1, as before): 0 puts the close level's full models in the middle quarter's own 128 m tile, split only over budget, so there are a quarter as many close tiles. At Kaiapoi the 1,132 close tiles of 64 m held 36.6 MB, 30.6 MB of it their JSON (flora). Without `close_distance_m`, nothing changes.
+
 ## [0.308.2] — 2027-01-01
 
 ### Added
