@@ -73,7 +73,7 @@ buildings:          # plan §6.5, §6.6; roofer pinned in ADR 0016
   # several echoes: a spire or a tower, not leaves. null: off.
   solid_roofs: {tree_classes: [3, 4, 5], neighbours: 16, flat_m: 0.08, link_m: 0.8,
                 min_area_m2: 4.0, reach_m: 0.6, min_multi_share: 0.4,
-                min_ground_share: 0.5, min_leaf_share: 0.45}
+                min_ground_share: 0.5, min_leaf_share: 0.15}
   # Buildings under a mapped bridge (ADR 0016, #381): the points from the deck up are left
   # out when the gap_m below it is empty, and the roof is made again. Null: no check.
   deck_check: {reach_m: 6.0, min_height_m: 5.0, below_m: 2.0, gap_m: 6.0, max_gap_share: 0.02,
