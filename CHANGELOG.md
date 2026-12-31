@@ -2,6 +2,34 @@
 
 All notable changes to 3DGeo-Tiles are recorded here. The format loosely follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions follow [Semantic Versioning](https://semver.org); see `VERSIONING.md` for the project's policy and why it starts at 0.1.0.
 
+## [0.290.4] — 2026-12-31
+
+### Added
+- **Trees scored against a city's tree register** (`scripts/evaluate/score_trees.py`; METHODS section 12). At Christchurch central, 86% of 17,750 registered trees stand under a crown we drew, 51% have a drawn tree of their own within 3 m (12% by chance), and 13% are not drawn, mostly trees up to 5 m tall. Other positions for the trunk were tested and none was better. No product changes.
+
+## [0.290.3] — 2026-12-31
+- **OpenStreetMap areas keep `start_date` and `man_made`** (register row 47, found by docs; and V2b's tank, silo and water-tower looks, which match a building's own `man_made`). Landmark looks with `built_years` (0.288.6) fall back to a building's OSM `start_date` when the register gives no year, but `osm.way_tags` never fetched that tag, so the fallback never applied. New locks fetch it. A lock made before keeps its own keys, and is fetched again exactly as locked, through `overpass.OLDER_AREA_KEYS`. No product changes until a style uses `built_years` (the church split, #422).
+## [0.290.2] — 2026-12-31
+
+### Added
+- **What each input adds to a product** (`scripts/evaluate/input_removal.py`; METHODS section 12): Zurich built with everything, then without one input at a time, then from global data only, and scored against the official buildings and the LiDAR. Without LiDAR the median building is 5.1 m too short; without the national terrain, 5.9 m. The experiment has its own profile, `ch-zurich-global`. No product changes.
+
+## [0.290.1] — 2026-12-31
+
+### Added
+- **The names of every plant in the tree library** (asked for by the owner on hub #65, 30 December 2026): the scientific name, English names, te reo Māori names for New Zealand's plants, the source of each, and links to Wikipedia and Wikidata. They are in the library's `catalogue.json`, in the [vegetation catalogue](docs/catalogue/vegetation.md) and, from the next 3DGeo-Flora release, in each model's `LICENCE.txt`. A check stops a plant from being added without a scientific name. No product changes.
+
+## [0.290.0] — 2026-12-31
+
+### Added
+- **Nine plants of the forest floor** (tree library 1.48.0; asked for and approved by the owner on hub #65, 30 December 2026): woodland sedge, bilberry, cottongrass, sword fern, bramble, prayer plant, vegetable fern, understorey palm and wild coffee, of 88 to 120 triangles each. The low-plant lists of the forest biomes 1, 2, 4, 5, 6 and 12 and the tundra (11) name them.
+### Changed
+- **Sizes of four desert plants and the crown fern**, after a check against open sources: hedgehog cactus, tree euphorbia, ruschia, desert bunchgrass; crown fern fronds 17 cm wide.
+- **The yucca keeps its leaves at 150 m.** Yucca and sotol have more and narrower leaves.
+- **Sources of the 13 desert plants and bracken** are CC BY 4.0, CC0 or public domain works, each with its licence on record.
+### Known limits
+- The ground cover stage doesn't place the nine new plants yet; that follows in a pull request of its own.
+
 ## [0.289.4] — 2026-12-31
 
 ### Added

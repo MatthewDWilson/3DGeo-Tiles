@@ -143,3 +143,19 @@ def test_cacti_with_a_trunk_stay_the_saguaro_and_tamarix_stays_a_round_tree() ->
     for name in ("Stenocereus thurberi", "Pachycereus marginatus"):
         assert drawn(name)[0] == ("organ_pipe_cactus",), name
     assert drawn("Tamarix") == (("tamarisk",), "round_broadleaf")
+
+
+@pytest.mark.parametrize(
+    "card", ["leaf_yucca_soaptree", "leaf_sotol", "leaf_sword_fern", "leaf_understorey_palm"]
+)
+def test_leaf_cards_neither_vanish_nor_clog_at_a_distance(card: str) -> None:
+    """The viewer draws a far card from averaged copies of its texture and drops what is under
+    half opaque. The yucca's heads were gone at 150 m, and the sword fern's leaflets ran
+    together: down to a copy 6 texels wide, about as much stays as there is up close."""
+    png = inst.texture_files(None).files[card + ".png"]
+    a = np.asarray(Image.open(io.BytesIO(png)).convert("RGBA"), dtype=np.float64)[..., 3] / 255
+    near = float((a >= 0.5).mean())
+    while a.shape[1] >= 12:
+        h, w = a.shape[0] // 2, a.shape[1] // 2
+        a = a[: h * 2, : w * 2].reshape(h, 2, w, 2).mean(axis=(1, 3))
+        assert 0.7 < float((a >= 0.5).mean()) / near < 1.45, a.shape

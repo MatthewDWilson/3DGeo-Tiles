@@ -2999,6 +2999,47 @@ Results from version 0.260.2, both sites built without their official buildings 
   - Blocks more than 3 m too low stay at 6 and 2.
 - **Code:** `scripts/evaluate/score_buildings.py`; tests in `packages/core/tests/unit/test_score_buildings.py`.
 
+#### What each input adds: the input-removal experiment (V5e of the v1.0 plan)
+
+`scripts/evaluate/input_removal.py` builds one site with everything, then once per input with that input taken away, then from building outlines and global data only. All builds use one source lock, so only the removed input differs. An input the pipeline can't do without is replaced by its global stand-in.
+
+Zurich, eight builds, none of them using the official 3D buildings (31 December 2026, version 0.285.0; the build without imagery also has the fix released in 0.289.2, without which it stops):
+
+![Six scores for the eight Zurich builds](evidence/input-removal/zurich.png)
+
+| Build | Buildings found | Roof level, median / RMSE (m) | Height above ground, median / RMSE (m) | Ground, median / RMSE (m) | Trees on real canopy | Real canopy drawn | Roof colour from imagery | Same building type |
+|---|---|---|---|---|---|---|---|---|
+| Everything | 96.8% | +0.09 / 1.11 | +0.00 / 0.00 | −0.00 / 0.22 | 99.2% of 14,768 | 85.9% | 98.4% | 100.0% |
+| No LiDAR | 96.8% | −3.33 / 7.19 | −5.14 / 8.92 | −0.00 / 0.22 | 94.6% of 3,108 | 47.5% | 98.3% | 97.9% |
+| No national terrain | 96.4% | +0.10 / 1.41 | −5.91 / 7.25 | +4.20 / 5.71 | 98.5% of 9,987 | 71.2% | 98.5% | 98.7% |
+| No imagery | 96.8% | +0.09 / 1.11 | +0.00 / 0.00 | −0.00 / 0.22 | 99.2% of 14,768 | 85.9% | 0.0% | 100.0% |
+| No building register | 96.8% | +0.09 / 1.11 | +0.00 / 0.00 | −0.00 / 0.22 | 99.2% of 14,768 | 85.9% | 98.4% | 63.9% |
+| No regional style | 96.8% | +0.09 / 1.11 | +0.00 / 0.00 | −0.00 / 0.22 | 99.2% of 14,768 | 85.9% | 98.4% | 100.0% |
+| Outlines and global data, with the style | 96.8% | −1.06 / 5.80 | −8.76 / 10.93 | +4.20 / 5.71 | 95.9% of 2,608 | 45.2% | 47.4% | 35.9% |
+| Outlines and global data only | 96.8% | −3.58 / 6.39 | −11.76 / 13.35 | +4.20 / 5.71 | 95.9% of 2,608 | 45.2% | 47.4% | 35.9% |
+
+- **Reference:** roof levels are scored against swissBUILDINGS3D, and ground and trees against the swisstopo LiDAR. The build with everything uses that LiDAR, so its own tree and ground scores are not independent.
+- **Compared with the full build, not with the truth:** height above ground and building type.
+- **Roof level and height above ground differ:** roof level is in metres above sea level. Without the national terrain, the roofs stay at the right level because the LiDAR places them, but the ground under them is too high. The median building is then 5.9 m too short. The roof level alone doesn't show this.
+- **Roof colour:** counted on the buildings where the full build doesn't reject the photo colour. It rejects the mixed colours of 983 tall buildings (ADR 0031).
+
+What each input adds at this site:
+
+- **LiDAR** adds the building heights and roofs, and most trees. Without it, 3,108 trees are drawn instead of 14,768, and the median building is 5.1 m too short.
+- **The national terrain** adds the ground, and with it the height of buildings and trees above it. The global terrain (GEDTM30) is 4.2 m too high in this dense city.
+- **Imagery** adds the roof colours. No other score changes.
+- **The building register** adds the building type: without it, 36% of the buildings get another one.
+- **The regional style** changes roof colours and construction choices, which none of these scores measure. It adds height only where nothing measures it: with global data only, the median error above ground is −8.8 m with the style and −11.8 m without.
+
+Limits: one dense European city, one build per variant. A site with other buildings, slopes or forest can give another order.
+
+Two changes these results point to, neither made yet:
+
+- **Storeys from the register when there is no LiDAR.** The builds without LiDAR ignore the storeys the register records. Over 4,760 buildings, storeys × 3 m + 2.5 m gives a median error of +2.6 m and an RMSE of 4.9 m, for the 95% that have them. The fixed 6 m default gives −12.0 and 13.7 m.
+- **Ground from the LiDAR when there is no national terrain.** The LiDAR has ground points, but such a build takes its ground from the global model.
+
+**Code:** `scripts/evaluate/input_removal.py` (`build`, `score`, `table`, `figure`); tests in `packages/core/tests/unit/test_input_removal.py`.
+
 #### Trees against a city's tree register (V5(d) of the v1.0 plan)
 
 `scripts/evaluate/score_trees.py <product> --register <points> --aoi <outline> [--height COL] [--crown COL] [--reach 3]` compares the drawn trees with a tree register that the build did not use.
