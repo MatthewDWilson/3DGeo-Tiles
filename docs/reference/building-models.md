@@ -51,6 +51,7 @@ Models of well-known buildings that the project has made itself. [ADR 0156](../d
 | Our City Ōtautahi (former Municipal Chambers) | Christchurch | 0.16 m in any direction, on the main roofs | 0.19 m on the same roofs; no turret, gables or chimneys of the right shape | 11,544 | The design is out of copyright, but two plain boxes on the roof may not be: opt-in, removed on request |
 | Former Government Buildings (Seddon House) | Hokitika | 0.11 m in any direction, on the roofs and parapets | 0.37 m on the same points; no parapet, windows or columns | 14,224 | The design is out of copyright, but the plain parapet of unknown date may not be: opt-in, removed on request |
 | Old Government Building | Christchurch | 0.30 m in any direction; 0.11 m on the parapets and the cornice | 0.51 m; 0.88 m on the parapets and the cornice | 14,968 | The design is out of copyright, but a plain later storey on the roof may not be: opt-in, removed on request |
+| Alberton | Auckland | 0.13 m in any direction, or 0.17 m on outer surfaces only; 0.09 m on the towers | 0.45 m; 1.34 m on the towers | 14,802 | The design is out of copyright, but the plain back parts of 1910 to 1920 may not be: opt-in, removed on request |
 | ChristChurch Cathedral, before the 2011 earthquakes (the default) | Christchurch | 0.18 m on the roofs that still stand | 0.21 m on the same roofs; no tower or west front, which are gone | 14,698 | Out of copyright; opt-in and removed on request |
 | ChristChurch Cathedral, as surveyed in December 2024 | Christchurch | 0.15 m (median, not RMSE) from a 1 m grid | 0.31 m (median) | 7,954 | As above |
 
@@ -1158,3 +1159,29 @@ The first two rows use a sample of 5,000 points each. The walls leave out 305 po
 - **Not seen in a photograph:** the back, most of the east end, and the roofs. The back is a plain wall in the model, and the colour of the roofs is a guess.
 - **Left out:** the words on the front, the hotel's signs and the flagpole.
 - **Rights:** Maddison died in 1923. We don't know who designed the storey set back on the roof, or when. It is a plain block in the model.
+
+## Alberton, Auckland
+
+![Left: a plain grey block with broken roofs and one false corner tower. Right: the model, a white wooden house with green roofs, two floors of arched verandahs with railings, three corner towers with tall curved roofs, pointed gables and brick chimneys](../evidence/building-models/alberton-current-code.jpg)
+
+*Left: what the code makes today from the same LiDAR. Right: the model, from the north. Drawn with a simple script, not in the viewer. LiDAR: Ministry for the Environment, Regional Software Holdings Limited and Toitū Te Whenua Land Information New Zealand, CC BY 4.0.*
+
+A farmhouse of about 1863 below Ōwairaka / Mount Albert, which was enlarged in the 1870s with a ballroom, towers and verandahs. Heritage New Zealand opens it to visitors.
+
+Distance from the LiDAR points of 2024, in any direction, in metres:
+
+| Part | Points | The model, RMSE | Today's code, RMSE |
+|---|---|---|---|
+| All points above 2.2 m | 3,149 | 0.13 | 0.45 |
+| The roofs | 2,391 | 0.07 | 0.45 |
+| The three towers' roofs | 160 | 0.09 | 1.34 |
+| The low parts at the back | 467 | 0.20 | 0.34 |
+
+- **On outer surfaces only**, the model's RMSE is 0.17 m.
+- **On a survey not used for the shape** (a 1 m grid of 2016 to 2018), 93% of 305 roof cells are within 0.5 m of the model, and 83% of today's shape.
+- **What it adds:** the towers with their curved roofs, the verandahs with their arches and railings, the porch, the gables, the chimneys, and the doors and windows.
+- **Sizes:** the roofs, the towers and the chimneys from LiDAR. The front and the right side come from two photographs of 2024, whose cameras were worked out from LiDAR.
+- **Seen only from a distance:** the left side, in a photograph of 1976. Its verandahs have the front's sizes.
+- **Not seen in a photograph:** the back, and the walls behind the left verandahs. They are plain in the model.
+- **Left out:** the front steps with their urns, the chevrons on the towers' posts, and the washhouse.
+- **Rights:** Wikipedia names Matthew Henderson as the architect of the 1870s. A newspaper report puts his death in 1904, but we have read only a search engine's summary of it. We don't know who designed the additions of 1910 to 1920 at the back.

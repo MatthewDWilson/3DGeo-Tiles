@@ -1,0 +1,131 @@
+{
+ "name": "alberton",
+ "title": "Alberton",
+ "city": "Auckland",
+ "country": "NZL",
+ "completed": 1863,
+ "ids": {
+  "osm": [
+   "w291024485"
+  ],
+  "wikidata": "Q76853346",
+  "overture": [
+   "11e47690-f104-4fdb-86d5-509d2627daac"
+  ]
+ },
+ "anchor": {
+  "lon": 174.7246504,
+  "lat": -36.8899596,
+  "region": "nz",
+  "horizontal_crs": "EPSG:2193",
+  "easting": 1753680.0,
+  "northing": 5915946.0,
+  "vertical_crs": "EPSG:7839",
+  "height_m": 57.9,
+  "height_reference": "NZVD2016; the drive at the right side of the house and the lawn in front of the door. The ground at the left tower is up to 1 m lower",
+  "method": "A point inside the house, 11.5 m behind the posts of the front verandah and 0.3 m left of the front gable's ridge. The position and the direction of the walls come from LiDAR: planes fitted to every slope of the roofs"
+ },
+ "height_m": 10.91,
+ "model_licence": "CC-BY-4.0",
+ "model_credit": "3DGeo-Tiles building models",
+ "capture_method": "Measured from LiDAR and modelled in code.",
+ "made_by": "Written as code by the project's docs agent (Claude Opus 5.6) from the inputs listed here, 1 January 2027. No other 3D model was used or opened.",
+ "inputs": [
+  {
+   "kind": "lidar",
+   "title": "Auckland Part 1, New Zealand 2024 LiDAR (NZ24_Auckland), tile CL2_BA31_2024_1000_4246",
+   "author": "Ministry for the Environment, Regional Software Holdings Limited, Toitū Te Whenua Land Information New Zealand (2025); collected by Woolpert, distributed by OpenTopography and LINZ",
+   "licence": "CC-BY-4.0",
+   "url": "https://doi.org/10.5069/G9HH6H8T",
+   "date": "2024",
+   "used_for": "position and direction; every roof, the three towers, the chimneys, the entrance porch and the low parts at the back; the heights and distances from which the cameras of the photographs were worked out"
+  },
+  {
+   "kind": "lidar",
+   "title": "Auckland North LiDAR 1m DSM (2016-2018), tile BA31_10000_0505",
+   "author": "Aerial Surveys, Auckland Council, Toitū Te Whenua Land Information New Zealand",
+   "licence": "CC-BY-4.0",
+   "url": "https://nz-elevation.s3-ap-southeast-2.amazonaws.com/auckland/auckland-north_2016-2018/dsm_1m/2193/collection.json",
+   "date": "2016-08-15 to 2018-08-08",
+   "used_for": "a check of the position and the roofs after the model was made"
+  },
+  {
+   "kind": "photograph",
+   "title": "Alberton exterior.jpg",
+   "author": "Chefcat29",
+   "licence": "CC-BY-4.0",
+   "url": "https://commons.wikimedia.org/wiki/File:Alberton_exterior.jpg",
+   "date": "2024-11-30",
+   "used_for": "measured, with its camera worked out from LiDAR: the front, with its verandahs, two towers, door and windows; colours",
+   "sha1": "8f5cd362ab66887d6f7a76a750a7899531dd2b43"
+  },
+  {
+   "kind": "photograph",
+   "title": "Alberton main entrance.jpg",
+   "author": "Chefcat29",
+   "licence": "CC-BY-4.0",
+   "url": "https://commons.wikimedia.org/wiki/File:Alberton_main_entrance.jpg",
+   "date": "2024-11-30",
+   "used_for": "measured, with its camera worked out from LiDAR: the right side, with its verandahs, the tower over the entrance, the porch, the gable and the windows; colours",
+   "sha1": "e3c4ab81af365edd3b37b4a48ea196f5da8fa471"
+  },
+  {
+   "kind": "photograph",
+   "title": "Housing - Historic Publicity Caption Historic Places Trust Building \"Alberton\", Mt. Albert Road, Auckland Photographer G. Riethmaier.jpg",
+   "author": "G. Riethmaier; Archives New Zealand",
+   "licence": "CC-BY-2.0",
+   "url": "https://commons.wikimedia.org/wiki/File:Housing_-_Historic_Publicity_Caption_Historic_Places_Trust_Building_%22Alberton%22,_Mt._Albert_Road,_Auckland_Photographer_G._Riethmaier.jpg",
+   "date": "1976",
+   "used_for": "compared by eye: the left side, with the number of its bays, its railings and its gables. The house had the same shape in 1976",
+   "sha1": "006ed92e7f9c6794c91054a4a34c300eebf45966"
+  }
+ ],
+ "accuracy": [
+  "All 3,149 LiDAR points of 2024 higher than 60.1 m (2.2 m over the drive) that the survey marks as building or leaves unmarked, over the model or within 0.6 m of the outline: a median of 0.03 m and an RMSE of 0.13 m, measured in any direction; 90% are within 0.17 m. On a slightly larger set (3,268 points) and on the model's outer surfaces only, the RMSE is 0.17 m. The model was shaped from the same points, so this isn't an independent test.",
+  "By part, as RMSE: 0.07 m on the roofs (2,391 points), 0.09 m on the three towers' roofs (160 points) and 0.20 m on the low parts at the back (467 points).",
+  "Against a 1 m surface model of 2016 to 2018, which wasn't used for the shape, 93% of 305 roof cells are within 0.5 m, with a median difference of 0.02 m. Moving the model by 0.5 m in any direction makes the fit worse, so the position is right to well within that.",
+  "In the two measured photographs the known points fall within a median of 3.7 pixels (front, 3,840 pixels wide) and 2.0 pixels (right side, 1,920 pixels wide) of where they should be. The two pictures and the LiDAR agree on the heights of the floors, the handrails and the arches to about 0.05 m.",
+  "The left side is seen only in a small photograph of 1976, from a distance. Its verandahs have the front's sizes here, and only the number of bays is read from the picture.",
+  "Not seen in any open photograph: the back, and the walls behind the left verandahs. They are plain boarded walls here, without windows or doors. LiDAR measures only the roofs there, so the walls stand a little inside the edges of the roofs. The chimney at the left end is taken to stand against the wall down to the ground.",
+  "Simplified: the balusters are plain three-sided bars, the brackets of the lower arches aren't pierced, and the corrugated iron and the boards are plain surfaces. The iron cresting on the towers has a simpler pattern.",
+  "Left out: the chevrons on the towers' posts, the pipes, the plants on the verandahs, the front steps with their urns, and the washhouse, which is a building of its own.",
+  "Colours: judged from the photographs of November 2024."
+ ],
+ "rights": {
+  "architects": [
+   {
+    "name": "Not known for the farmhouse of 1863. Matthew Henderson for the enlargement of the 1870s",
+    "died": 1904,
+    "note": "Heritage New Zealand (List No. 26) names no architect or builder. Wikipedia says: \"The house was rebuilt in the 1870s by architect Matthew Henderson\". We couldn't open a page with Henderson's dates. A search engine's summary of a report in the Auckland Star of 9 January 1904 says that Matthew Henderson, designer of many buildings in Auckland, was missing at the age of 64 after his boat was found drifting, and was thought to have drowned."
+   }
+  ],
+  "design_copyright": "Taken as expired. Heritage New Zealand dates the house to about 1863 and the east wing, the towers and the porch to 1870 to 1880. An architect who worked then can't have lived until 1956, whoever it was, so the design is past New Zealand's term (life plus 50 years) and the policy's test, life plus 70. Heritage New Zealand also lists additions of 1910 to 1920, with rooms over the kitchen, and names no designer. In the model these are plain walls and roofs at the back. If their designer died after 1956, that part may still be in copyright. The New Zealand Herald (17 August and 13 October 2009) reports that rotten wood was replaced and that balustrades, fretwork and verandahs were repaired. The photographs of 1976 and 2024 show the same shape, so the repairs added no new design that we can see. The house stands in the open as a work of architecture, so freedom of panorama is the ground for the part with an unknown designer, as the owner of the project accepted for other buildings.",
+  "panorama_table": "Wikimedia Commons, Freedom of panorama table, New Zealand, Buildings: yes (read 31 December 2026). Needed only if the designer of the additions of 1910 to 1920 died less than 70 years ago.",
+  "heritage_law": "On the New Zealand Heritage List as No. 26, Alberton, Historic Place Category 1, since 7 April 1983. A listing covers work on the building, not models of it.",
+  "trademarks": "Not searched yet. The New Zealand register asks for a captcha, and we don't get round those. The project's owner makes the search by hand (row T46 of issue #361).",
+  "other": "Heritage New Zealand's page has a heading for iwi and hapū, and there is no text under it. The other pages that we read say nothing about the Māori history of the site either, and none calls it a wāhi tapu. The house stands below Ōwairaka / Mount Albert. The model shows only the house, and nothing of the ground. It has no signs or logos.",
+  "owner_terms": "The house was left to the New Zealand Historic Places Trust, now Heritage New Zealand Pouhere Taonga, in 1972, and has been open to visitors since December 1973. It says on its website (read 31 December 2026) that visitors may take pictures 'within and around' its properties for private purposes, and that such images 'may not be sold commercially or displayed publicly' without its permission. We took no photographs there. We used other people's open photographs. Its logo and name are protected and are not used.",
+  "archived": "Copies of the photographs' licence details, read on 1 January 2027, are kept by the docs agent outside the repository."
+ },
+ "decision": {
+  "outcome": "use with conditions",
+  "design": "expired",
+  "opt_in": true,
+  "remove_on_request": true,
+  "release_alone": "after letters",
+  "conditions": [
+   "A letter goes to the building's owner before the model is released on its own, for example on Zenodo.",
+   "The building's name and shape are not used in the project's branding, product names, logos or thumbnails, and nothing suggests that its owner endorses the project."
+  ],
+  "filled_by": "docs agent, 1 January 2027",
+  "approved_by": null,
+  "second_check": null,
+  "open_points": [
+   "The project's owner has not seen this model yet.",
+   "Who designed the additions of 1910 to 1920 at the back isn't known. The letter asks.",
+   "We found nothing about the Māori history of the site. Before the model is released on its own, the letter asks which iwi or hapū hold mana whenua here, and asks them whether they object; the project's owner decides with their answer.",
+   "The search of New Zealand's trade mark register, which the project's owner makes (row T46 of issue #361)."
+  ]
+ },
+ "checked": "2027-01-01"
+}

@@ -61,6 +61,7 @@ DIGESTS = {
     "our_city_christchurch": "2e830df922b52ee8",
     "hokitika_government_buildings": "34f086fe537755f4",
     "old_government_building_christchurch": "152a810e40393293",
+    "alberton": "66834e8d138dc89a",
 }
 
 
@@ -1102,3 +1103,22 @@ def test_old_government_building_christchurch_matches_its_measurements() -> None
     for x in (-34.0, 34.0):
         over = [q for q in m.solids if q.vertices[:, 0].min() < x < q.vertices[:, 0].max() and q.vertices[:, 1].min() < -9.0 < q.vertices[:, 1].max()]  # noqa: E501  # fmt: skip
         assert max(q.vertices[:, 2].max() for q in over) == pytest.approx(23.06, abs=0.03)
+
+
+def test_alberton_matches_its_measurements() -> None:
+    """The roofs, towers and chimneys from LiDAR, and the verandahs from the photographs, in the
+    house's own axes: x along the front, y to the back."""
+    m = models.build("alberton").placed(-131.4, (0, 0), 0).placed(0, (0, 0), -57.9)
+    v = {k: np.concatenate([q.vertices for q in m.solids if q.material == k]) for k in ("roof", "tower roof", "iron", "brick", "ledge")}  # noqa: E501  # fmt: skip
+    assert v["roof"][:, 2].max() == pytest.approx(67.68, abs=0.02), "the main ridge"
+    assert [v["roof"][:, 0].min(), v["roof"][:, 0].max()] == pytest.approx([-12.62, 8.8], abs=0.02)
+    assert v["roof"][:, 1].min() == pytest.approx(-12.0, abs=0.02), "the edge of the front verandah"
+    towers = [q.vertices for q in m.solids if q.material == "tower roof"]
+    middles = sorted((float(t[:, 0].mean()), float(t[:, 1].mean())) for t in towers)
+    want = [(-6.86, -10.62), (7.4, -1.65), (7.44, -10.62)]
+    assert np.array(middles) == pytest.approx(np.array(want), abs=0.02)
+    for t in towers:
+        assert t[:, 2].max() == pytest.approx(67.08, abs=0.02)
+    assert v["iron"][:, 2].max() == pytest.approx(68.24, abs=0.02)
+    assert v["brick"][:, 2].max() == pytest.approx(68.55, abs=0.02)
+    assert v["ledge"][:, 2].max() == pytest.approx(61.43, abs=0.02), "the edge of the upper floor"
