@@ -252,3 +252,17 @@ The review agent's street review (issue #305) found signs in the road, lamps in 
 - **Shelters:** 1 of 5 moves. The other 4 still stand across a path's edge. The next change draws a pad under such a shelter, level with the footpath.
 - **Not treated:** 14 kerbside cars across mapped driveways, generated cars on footpaths (28), and trees in roads.
 
+## Amendment, 31 December 2026: furniture on a bridge
+
+Every item stood on the terrain, so the lamps of Grafton Bridge at Auckland stood on the gully floor below it (register #361, row 50; found by the review agent). It showed only in builds with a `furniture` section, such as the `detailed` preset (ADR 0155).
+
+- **An item that belongs to a street follows that street.** A lamp placed by rule, a sign, a signal, a gate and a car in a kerbside bay each record their street. Their height is the street's own deck at the nearest point of its centreline, so an item at the kerb is as high as the carriageway. Past the deck's end it returns to the terrain under itself over `blend_m`.
+- **A mapped item stands on a deck when the source says so:** a level of 1 or more, or a bridge tag, and its point over a mapped deck within `margin_m` of its edge. Over several decks it takes the one at its level, as a barrier does.
+- **A mapped item without a level stays on the terrain,** and QA lists those over a deck where the surface is more than 2 m above the ground (`on_bridges.left_on_the_ground`). A bin on a bridge and one on the path below it look the same in the data.
+- **One rule with the barriers.** The decks are the transport stage's (`measured_decks`), and the margin and blend are `barriers.bridges` (ADR 0038, amendment of the same day). There is no new setting.
+- **Left out.** Cars in a car park on a roof or a deck stay on the terrain. An item on a sloping deck stands upright.
+
+**Fingerprint.** The furniture stage's fingerprint gains the deck settings, only when the style asks for furniture. Products without furniture are unchanged.
+
+**Evidence.** The review agent counted, in the cached data and for the seven classes the `detailed` preset draws, 69 mapped items with a level of 1 or more over a high deck (Auckland 63, of which 58 lamps; Zurich 5; Luxembourg 1) and 113 without a level.
+

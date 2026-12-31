@@ -1,0 +1,181 @@
+{
+ "name": "st_matthews_auckland",
+ "title": "St Matthew-in-the-City",
+ "city": "Auckland",
+ "country": "NZL",
+ "completed": 1905,
+ "ids": {
+  "osm": [
+   "w260057689"
+  ],
+  "wikidata": "Q7594685",
+  "overture": [
+   "07600f5c-345a-4842-90b8-8c9b9fac535b"
+  ]
+ },
+ "anchor": {
+  "lon": 174.7613375,
+  "lat": -36.8502026,
+  "region": "nz",
+  "horizontal_crs": "EPSG:2193",
+  "easting": 1757030.782,
+  "northing": 5920297.139,
+  "vertical_crs": "EPSG:7839",
+  "height_m": 35.0,
+  "height_reference": "NZVD2016; the lowest ground beside the walls, rounded. The ground falls from about 38 m at the west front to about 35 m at the east end",
+  "method": "The axis of the tower, midway between its four pinnacles in the LiDAR points"
+ },
+ "height_m": 42.95,
+ "model_licence": "CC-BY-4.0",
+ "model_credit": "3DGeo-Tiles building models",
+ "capture_method": "Measured from LiDAR and modelled in code.",
+ "made_by": "Written as code by the project's docs agent (Claude Opus 5.6) from the inputs listed here, 31 December 2026. No other 3D model was used or opened.",
+ "inputs": [
+  {
+   "kind": "lidar",
+   "title": "Auckland Part 1, New Zealand 2024 LiDAR (NZ24_Auckland), tile CL2_BA32_2024_1000_3603",
+   "author": "Ministry for the Environment, Regional Software Holdings Limited, Toitū Te Whenua Land Information New Zealand (2025); collected by Woolpert, distributed by OpenTopography and LINZ",
+   "licence": "CC-BY-4.0",
+   "url": "https://doi.org/10.5069/G9HH6H8T",
+   "date": "2024",
+   "used_for": "position, direction, outline, roofs, tower, pinnacles, turrets, round chapel and west porch"
+  },
+  {
+   "kind": "photograph",
+   "title": "St Matthews, Auckland PA01.jpg",
+   "author": "Paora",
+   "licence": "CC0-1.0",
+   "url": "https://commons.wikimedia.org/wiki/File:St_Matthews,_Auckland_PA01.jpg",
+   "date": "2026-02-15",
+   "used_for": "the north side: tower, windows, buttresses and round chapel",
+   "sha1": "8bbff167ef9c6ce19ad147c8296df133c612f5c1"
+  },
+  {
+   "kind": "photograph",
+   "title": "St Matthew's, Auckland (1).jpg",
+   "author": "Radosław Botev",
+   "licence": "CC-BY-3.0-PL",
+   "url": "https://commons.wikimedia.org/wiki/File:St_Matthew%27s,_Auckland_(1).jpg",
+   "date": "2026-07-28",
+   "used_for": "the whole from the north-west: tower, west transept, west front, colours",
+   "sha1": "805f6c0686e074470dbfd66405f0e320093fecab"
+  },
+  {
+   "kind": "photograph",
+   "title": "St Matthew's, Auckland (6).jpg",
+   "author": "Radosław Botev",
+   "licence": "CC-BY-3.0-PL",
+   "url": "https://commons.wikimedia.org/wiki/File:St_Matthew%27s,_Auckland_(6).jpg",
+   "date": "2026-07-28",
+   "used_for": "the west front: porch, doors, windows, arcade and turrets",
+   "sha1": "97e453750954bb68f735347ca957b628e3a8cdaa"
+  },
+  {
+   "kind": "photograph",
+   "title": "St Matthews, Auckland PA02.jpg",
+   "author": "Paora",
+   "licence": "CC0-1.0",
+   "url": "https://commons.wikimedia.org/wiki/File:St_Matthews,_Auckland_PA02.jpg",
+   "date": "2026-11-02",
+   "used_for": "the east side of the tower, and the round chapel",
+   "sha1": "16eb5d688ab41a42fc6187f23103b90c73a6aa46"
+  },
+  {
+   "kind": "photograph",
+   "title": "St Matthew In The City Auckland.jpg",
+   "author": "Ingolfson at English Wikipedia (Original text: Uploader.)",
+   "licence": "public domain",
+   "url": "https://commons.wikimedia.org/wiki/File:St_Matthew_In_The_City_Auckland.jpg",
+   "date": "2007-03",
+   "used_for": "the west front and the north transept",
+   "sha1": "139b565aa801194fa55178cf7a87084163fd4c0e"
+  },
+  {
+   "kind": "photograph",
+   "title": "View from the Sky Tower, Auckland - panoramio (23).jpg",
+   "author": "Bob Linsdell",
+   "licence": "CC-BY-3.0",
+   "url": "https://commons.wikimedia.org/wiki/File:View_from_the_Sky_Tower,_Auckland_-_panoramio_(23).jpg",
+   "date": "2013-08-02 (upload)",
+   "used_for": "the roofs and the north side from above",
+   "sha1": "8051e313159113c6f9188394ac8552e2de41a8e4"
+  },
+  {
+   "kind": "photograph",
+   "title": "South transept, St Matthew-in-the-City.jpg",
+   "author": "Bjankuloski06",
+   "licence": "CC-BY-4.0",
+   "url": "https://commons.wikimedia.org/wiki/File:South_transept,_St_Matthew-in-the-City.jpg",
+   "date": "2025-05-21",
+   "used_for": "the end window of the south transept, seen from inside",
+   "sha1": "ffa098ee1b7e5a4ddf1128c785de6d71bcae2df3"
+  },
+  {
+   "kind": "photograph",
+   "title": "East Window, chancel, St Matthew-in-the-City.jpg",
+   "author": "Bjankuloski06",
+   "licence": "CC-BY-4.0",
+   "url": "https://commons.wikimedia.org/wiki/File:East_Window,_chancel,_St_Matthew-in-the-City.jpg",
+   "date": "2025-05-21",
+   "used_for": "the three east windows, seen from inside",
+   "sha1": "4a560033c0b6b7dba1a6b7cf65e1c9f4cc4c5979"
+  },
+  {
+   "kind": "photograph",
+   "title": "Peace Chapel, St Matthew-in-the-City.jpg",
+   "author": "Bjankuloski06",
+   "licence": "CC-BY-4.0",
+   "url": "https://commons.wikimedia.org/wiki/File:Peace_Chapel,_St_Matthew-in-the-City.jpg",
+   "date": "2025-05-21",
+   "used_for": "the windows of the round chapel, seen from inside",
+   "sha1": "4b9c7fb8ba9e3e6f37001e31c4781105c3f95dd1"
+  }
+ ],
+ "accuracy": [
+  "Measured parts: a median of 0.05 m from all 21,366 LiDAR points on the building, 90% within 0.16 m, and an RMSE of 0.14 m. The model was shaped from the same points, so this isn't an independent test. Against the 1 m surface grid of an older survey (Auckland North, 2016 to 2018), away from edges, the median difference is 0.06 m.",
+  "Windows, doors, louvres, buttresses and the arcade: read from photographs, about 0.5 m.",
+  "The south and east sides are the least certain. No open photograph shows them from outside, so their windows are placed from inside views, or assumed to match the north side."
+ ],
+ "rights": {
+  "architects": [
+   {
+    "name": "John Loughborough Pearson",
+    "died": 1897,
+    "note": "Engaged for the design, and died before he could complete the plans (Wikipedia, 'St Matthew-in-the-City')."
+   },
+   {
+    "name": "Frank Loughborough Pearson",
+    "died": 1947,
+    "note": "Architect of the church as built, 1902 to 1905 (Heritage New Zealand, List No. 99)."
+   },
+   {
+    "name": "Edward Bartley",
+    "died": 1919,
+    "note": "Also listed as architect by Heritage New Zealand, which doesn't give his part. The year is from Wikipedia. Bartley's part doesn't change the result: any year of death before 1956 gives the same."
+   }
+  ],
+  "design_copyright": "Expired, by New Zealand's term (life plus 50 years) and by the policy's test, life plus 70: the last designer died in 1947. Heritage New Zealand calls the building 'largely original'. A photograph dated about 1910 (National Library of New Zealand, 'No known restrictions') shows the tower, pinnacles, roofs, west front and porch as modelled. The later work found is inside (the St Thomas' Chapel, 2011) or repairs: Salmond Reed Architects list 'extensive stonework repairs, a new slate roof' and reinstated windows, without a date and without naming a change of shape.",
+  "panorama_table": "Not needed, because the design's copyright has expired. New Zealand, Buildings: yes (Wikimedia Commons, Freedom of panorama table, read 31 December 2026).",
+  "heritage_law": "Historic Place Category 1, List No. 99 (Heritage New Zealand). The listing states no limit on images of the building.",
+  "trademarks": "New Zealand register searched on 31 December 2026 (IPONZ), by title ('Matthew', 'Matthew-in-the-City' and the phrase 'St Matthew*') and by owner ('Anglican', 'Diocese', and the phrase 'St Matthew*'). No mark for this building was found. Two marks read 'ST MATTHEW'S': 157780, for clothing, cancelled, and 315472, of the Trinity Schools Trust Board, for education. A picture mark without words can't be found by its look, so none can be ruled out. Other countries' registers were not searched.",
+  "other": "No signs, statues, lamps or stained glass are modelled: windows are plain. It is a place of worship: the model shows the outside only.",
+  "owner_terms": "The church's website (stmatthews.nz; home, wedding photographs, photo gallery, chapel and links pages, read 31 December 2026) has no terms about images or models of the building. It charges couples a fee for wedding photographs taken in the church. Nothing from the website was used.",
+  "archived": "Copies of the photographs' licence details, the trade mark searches and the photograph of about 1910, read on 31 December 2026, are kept by the docs agent outside the repository."
+ },
+ "decision": {
+  "outcome": "use",
+  "design": "expired",
+  "opt_in": true,
+  "remove_on_request": true,
+  "release_alone": "after letters",
+  "conditions": [
+   "A letter goes to the parish before the model is released on its own, for example on Zenodo, as a courtesy.",
+   "The church's name and shape are not used in the project's branding, product names, logos or thumbnails."
+  ],
+  "filled_by": "docs agent, 31 December 2026",
+  "approved_by": "The project's owner, to make the model: 'Yes, please do those as identified' (hub #65, 22:16 UTC 30 December 2026). After seeing it: 'Thanks, these are good to merge' (hub #65, 23:52 UTC 30 December 2026).",
+  "second_check": "Passed. styles agent, 31 December 2026 (12:20 UTC). Rights and sources checked against the landmark policy (section 6.3) at #472 head 52d22c19; the licence, author and sha1 of its 9 Wikimedia Commons inputs confirmed on Commons the same day (all CC BY 2.0 to 4.0, CC0 or public domain; none share-alike).",
+  "open_points": []
+ },
+ "checked": "2026-12-31"
+}

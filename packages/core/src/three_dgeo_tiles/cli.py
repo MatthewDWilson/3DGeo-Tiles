@@ -75,7 +75,11 @@ OutOpt = Annotated[
 
 
 def _context(
-    aoi_path: Path, profile_path: Path, aoi_id: str | None = None, style: str | None = None
+    aoi_path: Path,
+    profile_path: Path,
+    aoi_id: str | None = None,
+    style: str | None = None,
+    detail: bool = False,
 ) -> tuple[Any, Any, Any]:
     from three_dgeo_tiles import crs
     from three_dgeo_tiles.aoi import load_aoi
@@ -85,7 +89,7 @@ def _context(
     from three_dgeo_tiles.sources.http import HttpClient
 
     _read_profile(profile_path)  # a clear usage error before resolving
-    profile, descs = resolve_profile(profile_path, extra=style_sources(style))
+    profile, descs = resolve_profile(profile_path, extra=style_sources(style, detail))
     if aoi_id is not None:
         profile = profile.model_copy(update={"aoi_id": _slug(aoi_id)})
     crs.set_region(profile.region)  # before the AOI is projected (ADR 0039)
@@ -198,6 +202,13 @@ def acquire(
             ),
         ),
     ] = None,
+    detail: Annotated[
+        bool,
+        typer.Option(
+            "--detail",
+            help="The build will use --detail: fetch the sources its building packs need.",
+        ),
+    ] = False,
 ) -> None:
     """Download and verify source data for an AOI into the raw cache.
 
@@ -216,7 +227,7 @@ def acquire(
         write_outputs,
     )
 
-    prof, descs, ctx = _context(aoi, profile, aoi_id, style)
+    prof, descs, ctx = _context(aoi, profile, aoi_id, style, detail)
     by_id = {d.id: d for d in descs}
     if only:
         unknown = sorted(set(only) - set(by_id))
@@ -298,6 +309,17 @@ def build(
             ),
         ),
     ] = None,
+    detail: Annotated[
+        bool,
+        typer.Option(
+            "--detail",
+            help=(
+                "Add the detailed preset's street detail to the chosen style, for example a "
+                "regional one (--style styles/sonoran.json --detail); the style keeps its "
+                "own values where it has them (row 64)."
+            ),
+        ),
+    ] = False,
     vehicles: Annotated[
         bool,
         typer.Option(
@@ -415,6 +437,7 @@ def build(
         aoi_id=_slug(aoi_id) if aoi_id else (prof.aoi_id if prof is not None else None),
         overrides=prof.pipeline if prof is not None else None,
         vehicles=vehicles,
+        detail=detail,
     )
     if aoi_id and ctx.lock.aoi_id != aoi_id:
         raise typer.BadParameter(

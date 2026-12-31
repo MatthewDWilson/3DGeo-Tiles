@@ -4,6 +4,8 @@ The viewer's **Season** panel recolours the detailed trees through the year: lea
 summer, autumn colour and leaf-off (ADR 0092). It needs seasonal data in the product. A
 product without it shows the panel disabled, with a pointer to this page.
 
+[detail.md](detail.md) shows how to combine it with street detail and vehicles.
+
 ## Building a product with the slider
 
 Add `--season time-slider` to the build (ADR 0103):

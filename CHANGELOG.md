@@ -2,8 +2,82 @@
 
 All notable changes to 3DGeo-Tiles are recorded here. The format loosely follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions follow [Semantic Versioning](https://semver.org); see `VERSIONING.md` for the project's policy and why it starts at 0.1.0.
 
-## [Unreleased]
+## [0.307.0] — 2027-01-01
 - **A building height that Microsoft or Google estimated says `model`, so its evidence is modelled** (found by review on row 65). Overture's building `height` often comes from Microsoft ML Buildings: all 1,682 given heights at Ottawa do, none from OpenStreetMap. Where such a height is used (no LiDAR or surface model), `height_source` now says `model` and `evidence_height` says `modelled`, not `overture` and `observed`, by the record's `sources` entry for `/properties/height`. A mapped height (OpenStreetMap, Esri Community Maps) keeps `overture`. Under `unobserved: {mode: procedural}` such a height gives way to the pack's storeys or neighbours, as heights measured on a modelled surface already do (ADR 0108, update); no cached site build uses one today (buildings algorithm 35).
+
+## [0.306.1] — 2027-01-01
+
+### Changed
+- **Natural ranges cover every plant the mixes and `taxa.json` name** (ADR 0151 amendment): 1,173 species and 470 genera, from 1,140 and 274. Each genus also has `climates`, the climates that at least a fifth of its species grow in, for adding whole-genus models from the catalogue. Nothing changes in a product unless `vegetation.species_from_land` is on (off by default).
+- **American mesquite is *Neltuma*** in the catalogue and in three American mix rows, as in the World Checklist of Vascular Plants. The model still answers to *Prosopis*, which tree inventories use.
+
+### Fixed
+- **Genera that the checklist has split or sunk keep their old places.** New Zealand's *Cyathea* tree ferns, for example, are now *Alsophila* and *Sphaeropteris*, so the range filter would have dropped them there. 37 old names take the ranges of the species that once had them, never of the whole new genus.
+
+### Documentation
+- **ADR 0151:** why the USGS World Ecological Land Units 2015 aren't used for height belts (compared on seven mountains), and the forest limit from WorldCover and ground heights as the method to test instead.
+
+## [0.306.0] — 2027-01-01
+
+### Added
+- **Each plant's natural range chooses the species on natural land** (ADR 0151 amendment, step 2; the owner asked for it on hub #65 on 31 December 2026). This only applies with `vegetation.species_from_land` on, which is off by default, so default products don't change. A tree's mix row is filtered by the World Checklist of Vascular Plants (Kew, CC BY 4.0) before the draw:
+  - **Kept:** entries native within 50 km of the AOI; introduced ones, unless the land map says the cell is native; and species whose genus is native here, as stand-ins.
+  - **Added:** library models native where the AOI is, whose climate suits the biome and whose habitats include the land. On grassland and cropland, introduced grasses are added too. Together they take a quarter of the row's weight.
+  - **Fallback:** if nothing fits, the row is used as it was.
+- **New shared module:** `vegetation/ranges.py`, which the ground cover stage will also use.
+- **Records:** `vegetation_qa.json` gains `species_from_land.natural_range`. A stand-in's `reconstruction_method` says so. The product credits WCVP.
+- **Trial:**
+  - **Kaiapoi:** keeps its 8 forest genera and adds 11 natives (kānuka, mānuka, kōwhai, nīkau and others).
+  - **Wellington:** adds kauri and pōhutukawa.
+- **Limits:**
+  - **Basel:** because Kew counts France as one area, Basel also gets Mediterranean shrubs.
+  - **Tucson:** drops `Prosopis` until the American mesquites become *Neltuma* in the mixes (#487).
+
+## [0.305.5] — 2027-01-01
+- **A close level for the instanced trees** (owner, hub #65, 31 December 2026: display speed). With `vegetation.instancing.mid_range.close_distance_m` set (for example 40), each 128 m quarter draws the trees' middle versions, and its own 64 m quarters (split to 32 m over budget) draw the full models from that distance. The library version gains `-middle<MIDDLE_VERSION>`, and a middle version is made only for the models a site uses. `middle_model` is a placeholder until flora's reduction lands (about 2,000 triangles a tree, against 6,300 to 26,500), so for now every model is drawn whole at both levels. Middle versions are kept between builds in `$THREEDGEO_DATA_DIR/cache/middle`, by a digest of the model, the textures and `MIDDLE_VERSION`. Without the setting, nothing changes.
+
+## [0.305.4] — 2027-01-01
+
+### Added
+- **Each plant's natural range, as data** (ADR 0151, amendment; accepted by the owner). `library/ranges.json` holds the botanical areas where each of the library's species is native or introduced, from Kew's World Checklist of Vascular Plants (CC BY 4.0): 1,140 species and 274 genera. `library/areas.geojson` holds the outlines used to find a site's area, made from Natural Earth (public domain). `scripts/plant_ranges.py` rebuilds both.
+- **Habitats on every library model** (`habitats` in `catalogue.json`), such as forest, scrub, grassland, wetland and desert. Garden forms have none.
+- **The rules for using them** are in the amendment: how plants on natural land are chosen by range, zone and habitat, how one site can hold several ecological zones, and what grows on grassland of unknown origin in the grassland biomes. **No build uses them yet**, so no product changes.
+
+### Fixed
+- **Two misspelt names left the catalogue** ("Ginko", "Liriodendron tulipiferia"). Inventories that spell them that way still match.
+
+## [0.305.3] — 2027-01-01
+
+### Added
+- **[docs/detail.md](docs/detail.md):** how to turn on street detail, the seasons and vehicles, what each costs, and how to add street detail to a regional style. The settings table says which options the `detailed` preset leaves out.
+
+## [0.305.2] — 2027-01-01
+- **A build whose style places building packs by OpenStreetMap boundaries stops at once without that source** (`--style auto`, `detailed`, `--detail`). Before, the build ran every stage up to the buildings and stopped there: at Christchurch on 1 January 2027 that lost 8,220 s, after a busy Overpass server had left the optional `osm.boundaries` out of the lock. The error now comes when the build starts and says how to acquire the source. **`acquire --detail`** fetches the sources that `--detail`'s building packs need, so `acquire --style styles/sonoran.json --detail` matches `build --style styles/sonoran.json --detail` (docs, #477). Natural Earth boundaries (`auto-naturalearth`) and plain styles are unaffected.
+
+## [0.305.1] — 2027-01-01
+
+### Added
+- **25 more models of landmark buildings in New Zealand** (ADR 0156), each with a record of its sources, licences, rights and measured accuracy: six in Auckland, eight in Wellington, seven in Dunedin, three in Christchurch (two of them the cathedral, before and after the earthquakes) and one at Lake Tekapo. `docs/reference/building-models.md` lists them with pictures. The owner approved them and styles made the second checks. **No build uses them yet**, so no product changes. They will be opt-in, and a model is removed on request. The Beehive stays out of all builds until the owner has decided about it.
+- **Records can say which state of a building a model shows** (`state`), used for ChristChurch Cathedral before 2011 (the default) and as surveyed in December 2024.
+
+## [0.305.0] — 2027-01-01
+- **`--detail` adds the `detailed` preset's street detail to any style** (register row 64, found by flora at Catalina). `--style detailed` replaced a site's regional style, so the Sonoran desert got 29 km of hedges and picket fences. `--style styles/sonoran.json --detail` keeps the regional style's own barriers, trees and colours and adds the furniture, kerbs, footpaths, ground detail, waves and building packs; its id is `sonoran-detailed`. `--style detailed` is unchanged (ADR 0155, update; the owner approved it).
+- **ADR 0159, accepted:** the rules for V2b, the missing OpenStreetMap items. A new feature type, `structure` (piers, platforms, tanks, towers, masts, pylons, turbines), in an optional stage; statues, fountains and golf pins as furniture; airfield paving and bus stations as `road` classes; pitches by surface in the ground; and never drawing a thing twice. The owner approved the contract change; nothing is drawn yet.
+
+## [0.304.0] — 2026-12-31
+
+### Fixed
+- **Street furniture on a bridge stands on its deck** (ADR 0112, amendment; register #361 row 50). Lamps, signs, signals, gates and kerbside cars follow their street's deck; a mapped item with a bridge level over a deck takes the deck's height. Mapped items without a level over a high deck stay on the ground and are listed in `furniture_qa.json` (`on_bridges`). Only builds with a `furniture` section change, such as `--style detailed`.
+- **Kerbside cars record their street.** A parked car placed by rule now carries its street (`road_id`) in `style_choices`, at every site that draws them and also away from bridges. Their positions and heights do not change; the furniture rows of `features.parquet` do.
+
+## [0.303.0] — 2027-01-01
+- **Terrain says when its look is invented** (found by docs on #460). Each terrain tile now records `synthetic_appearance` 1, so `evidence_appearance` is `invented`, unless it is draped with the ortho. Before, every tile said 0 (`observed`), even where the ground is drawn from the land map (the default) or has no texture. Terrain tiles are rebuilt (terrain algorithm 11).
+
+## [0.302.1] — 2026-12-31
+
+### Changed
+- **PRODUCTS.md:** describes the evidence columns, the species sources, the tree model fields and the state of schema 1.6.0 as the code writes them now. It says that the ground's look counts as invented unless the aerial photograph is laid on it, and that #461 brings the products into line.
+
 ## [0.302.0] — 2026-12-31
 - **Modelled ground no longer rises through large buildings** (#321, register row 59, found again in the full-detail Emmendingen build). Where the ground is modelled (no LiDAR: GEDTM30 or the corrected Copernicus model), the prepare stage replaces it inside each mapped outline of at least 2,000 m², widened by 30 m (one GEDTM30 cell), with a plane fitted to the ground in a 20 m ring around it, lowering only (`prepare/ground.py`). At Emmendingen 5 outlines change, by up to 11.0 m; under the 19,014 m² hall the median ground falls from 210.9 m to 204.8 m, against 205.3 m around it. Sites on observed ground keep their prepare fingerprints and their products; at sites that mix the two, outlines on mostly observed ground are left alone. Counts are in the prepare output (`dem.ground_under_buildings`).
 

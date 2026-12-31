@@ -73,6 +73,7 @@ Each agent keeps its own section: what it is doing, what is parked, and what com
 - **Parked:** #310, shrubs on open ground. It returns as part of V3s.
 - **Done (0.299.0):** #401, forest-floor ferns placed by the land map (ADR 0135 amendment). With `vegetation.species_from_land` on, bracken and crown fern stand under mapped forest where the surface grid shows canopy; a site without a surface grid skips the rule. The owner asked for more ferns in the understorey; that follows with the forest-floor plants.
 - **Done (0.300.0):** #410, landmark buildings draw their look's own windows (ADR 0157; building style library 0.48.0). With a building style on, a church takes the windows its look names (`lancet` or `arched`) and not the office grid; a low wall gets one row. Register #361, row 45.
+- **Done (0.304.0):** #451, street furniture on a bridge stands on its deck (ADR 0112 amendment; register #361 row 50). Grafton Bridge, Auckland: the 18 mapped street lamps stand at 68.8 to 71.9 m and not on the gully floor; 3 mapped lamps with no level over a high deck stay on the ground and are listed in QA `on_bridges`; only furniture files differ; validator 0 errors. Items placed along a street near a bridge end are covered by unit tests only.
 
 ### Workstream I, regional building styles (`styles`)
 - **Leads:** V8. Supports V3s with land cover mappings.
