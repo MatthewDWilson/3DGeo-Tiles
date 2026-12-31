@@ -276,7 +276,7 @@ We have no Wellington site yet. For the comparison, we ran the project's roof re
 
 ![Left, the whole cathedral with its tall tower and copper-tipped spire, rose window and patterned slate roof. Right, the same church without tower, porch or west front, with a plain wall at its west end and a flat cover over the crossing](../evidence/building-models/christchurch-cathedral-states.jpg)
 
-*From the south-west. Left: before the earthquakes of 2011. Right: as surveyed in December 2024. Both are our models, drawn with a simple script, not in the viewer. Contains data sourced from Toitū Te Whenua Land Information New Zealand and partners, CC BY 4.0.*
+*From the south-west. Left: before the earthquakes of 2011. Right: as surveyed in December 2024. Both are our models, drawn with a simple script, not in the viewer. Copyright in the underlying datasets from which this work has been derived is owned by Christchurch City Council and Environment Canterbury Regional Council (LiDAR of 2020 to 2021, CC BY 4.0) and Environment Canterbury Regional Council (2015, CC BY 3.0 New Zealand). Contains data sourced from Toitū Te Whenua Land Information New Zealand (2024 to 2025), CC BY 4.0.*
 
 **The cathedral doesn't look like the left picture today.** The tower and spire fell on 22 February 2011. The west front and its rose window were lost later that year, and the rest of the tower was taken down in 2012. The repair was paused in 2024 for lack of money. Both models stand on the same anchor, so one can take the other's place.
 
@@ -501,7 +501,7 @@ Distance from the LiDAR points of 2021, in metres:
 
 ![Left, a plain grey block with a slanting top. Right, the model: a base of dark stone with pale edges and open arches, and above it an iron tower with coloured windows, clocks, louvres, a railing with gilt flowers and a small spire](../evidence/building-models/victoria-clock-tower-current-code.jpg)
 
-*From the south-west. Left: what today's code makes from the map outline and LiDAR. Right: the model. Drawn with a simple script, not in the viewer. Contains data sourced from Toitū Te Whenua Land Information New Zealand and partners, CC BY 4.0.*
+*From the south-west. Left: what today's code makes from the map outline and LiDAR. Right: the model. Drawn with a simple script, not in the viewer. Copyright in the underlying datasets from which this work has been derived is owned by Christchurch City Council and Environment Canterbury Regional Council, CC BY 4.0.*
 
 Benjamin Mountfort designed the iron tower for the provincial government's buildings in 1859, but it was too heavy for them. In 1897 it was put on a stone base for Queen Victoria's Diamond Jubilee. The tower moved to Victoria Street in 1930, and was restored after the earthquakes of 2010 and 2011. It is 22.5 m high.
 
