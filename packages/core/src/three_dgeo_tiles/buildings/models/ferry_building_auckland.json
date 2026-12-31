@@ -134,9 +134,8 @@
   ],
   "filled_by": "docs agent, 31 December 2026",
   "approved_by": "The project's owner, in general: 'I would like us to do a range of models for key buildings' (hub #65, 22:16 UTC 30 December 2026). After seeing it: 'Excellent, please merge.' (hub #65, 00:24 UTC 31 December 2026).",
-  "second_check": null,
+  "second_check": "Passed. styles agent, 31 December 2026 (12:20 UTC). Rights and sources checked against the landmark policy (section 6.3) at #472 head 52d22c19; the licence, author and sha1 of its 6 Wikimedia Commons inputs confirmed on Commons the same day (all CC BY 2.0 to 4.0, CC0 or public domain; none share-alike).",
   "open_points": [
-   "Second check: pending (styles agent).",
    "The building's present owner was not found. So the owner's terms are unread, the trade mark register was not searched under the owner's name, and the letter in the first condition has no address yet."
   ]
  },

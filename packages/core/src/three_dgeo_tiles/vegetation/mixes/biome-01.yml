@@ -10,6 +10,7 @@ rows:
   - land: forest
     realm: Neotropic
     trees: &r1 {Bertholletia: 0.06, Ceiba: 0.06, Hevea: 0.08, Swietenia: 0.05, Cedrela: 0.08, Inga: 0.16, Cecropia: 0.10, Terminalia: 0.08, Handroanthus: 0.06, Carapa: 0.07, Ficus: 0.06, Euterpe: 0.06, Attalea: 0.04, Mauritia: 0.04}
+    low: {prayer_plant: 0.35, wild_coffee: 0.25, understorey_palm: 0.20, vegetable_fern: 0.20}
     evidence: estimate
     shapes_missing: &nc {conifer: "Conifers are rare in lowland tropical moist forest here; a narrow crown is mostly an emergent broadleaf or an artefact of a modelled canopy, so it keeps the generic draw rather than a conifer species (Tapajós check, 30 Dec 2026)."}
   - land: wetland
@@ -27,6 +28,7 @@ rows:
   - land: forest
     realm: Afrotropic
     trees: &r3 {Ficus: 0.20, Terminalia: 0.20, Albizia: 0.15, Ceiba: 0.10, Syzygium: 0.15, Elaeis: 0.10, Khaya: 0.10}
+    low: {wild_coffee: 0.45, prayer_plant: 0.35, vegetable_fern: 0.20}
     evidence: estimate
     shapes_missing: *nc
   - land: wetland
@@ -38,6 +40,7 @@ rows:
   - land: forest
     realm: Indomalayan
     trees: &r4 {Anisoptera: 0.25, Ficus: 0.20, Syzygium: 0.20, Terminalia: 0.10, Artocarpus: 0.10, Agathis: 0.10, Areca: 0.05}
+    low: {understorey_palm: 0.35, wild_coffee: 0.25, vegetable_fern: 0.25, prayer_plant: 0.15}
     evidence: estimate
     shapes_missing: *nc
   - land: wetland
@@ -49,6 +52,7 @@ rows:
   - land: forest
     realm: Australasia
     trees: &r5 {Syzygium: 0.25, Ficus: 0.20, Agathis: 0.10, Acmena: 0.15, Alstonia: 0.10, Araucaria: 0.10, Archontophoenix: 0.10}
+    low: {wild_coffee: 0.35, vegetable_fern: 0.35, understorey_palm: 0.30}
     evidence: estimate
   - land: wetland
     realm: Australasia
@@ -57,6 +61,7 @@ rows:
     evidence: estimate
   - land: forest
     trees: &r6 {Ficus: 0.30, Terminalia: 0.30, Syzygium: 0.30, Elaeis: 0.10}
+    low: {wild_coffee: 0.40, vegetable_fern: 0.30, understorey_palm: 0.30}
     evidence: estimate
     shapes_missing: *nc
   - land: wetland

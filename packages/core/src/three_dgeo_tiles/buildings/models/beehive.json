@@ -153,9 +153,8 @@
   ],
   "filled_by": "docs agent, 31 December 2026",
   "approved_by": "The project's owner asked for the model on hub #65 (22:16 UTC 30 December 2026): 'do the Beehive- it is the parliament building so I expect wouldn't be restricted, but flag for a check.' After seeing it: 'Thanks, these are good to merge' (hub #65, 23:52 UTC 30 December 2026).",
-  "second_check": null,
+  "second_check": "Passed. styles agent, 31 December 2026 (12:20 UTC). Rights and sources checked against the landmark policy (section 6.3) at #472 head 52d22c19; the licence, author and sha1 of its 6 Wikimedia Commons inputs confirmed on Commons the same day (all CC BY 2.0 to 4.0, CC0 or public domain; none share-alike). Passed for merging only: its open points (the owner's decision on precedence, Crown copyright, policy section 5.5) keep it out of every build until they are settled.",
   "open_points": [
-   "Second check: pending (styles agent).",
    "The project's owner is checking precedence for models of this building and will decide (hub #65, 23:52 UTC 30 December 2026). No build uses the model before that.",
    "Who holds the copyright in the design, and until when: section 26 and Schedule 1 of the Copyright Act 1994 need reading in full. Section 73 was read for the Sky Tower's record: it doesn't mention 3D models.",
    "Whether a government building in use may be modelled in this detail (policy section 5.5): the owner asked for this to be checked. The letter to the Parliamentary Service asks."

@@ -119,10 +119,8 @@
   ],
   "filled_by": "docs agent, 31 December 2026",
   "approved_by": "The project's owner, in general: 'I would like us to do a range of models for key buildings' (hub #65, 22:16 UTC 30 December 2026). After seeing it: 'Yes, good to merge' (hub #65, 00:00 UTC 31 December 2026).",
-  "second_check": null,
-  "open_points": [
-   "Second check: pending (styles agent)."
-  ]
+  "second_check": "Passed. styles agent, 31 December 2026 (12:20 UTC). Rights and sources checked against the landmark policy (section 6.3) at #472 head 52d22c19; the licence, author and sha1 of its 4 Wikimedia Commons inputs confirmed on Commons the same day (all CC BY 2.0 to 4.0, CC0 or public domain; none share-alike). The design is in copyright (Esther Hope, d. 1975); used on the owner's yes.",
+  "open_points": []
  },
  "checked": "2026-12-31"
 }

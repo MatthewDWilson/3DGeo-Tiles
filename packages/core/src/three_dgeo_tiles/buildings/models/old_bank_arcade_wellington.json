@@ -122,12 +122,10 @@
    "The building's name and shape are not used in the project's branding, product names, logos or thumbnails, and nothing suggests that its owner or the Bank of New Zealand endorses the project."
   ],
   "filled_by": "docs agent, 31 December 2026",
-  "approved_by": null,
-  "second_check": null,
+  "approved_by": "The project's owner, in general: 'I would like us to do a range of models for key buildings' (hub #65, 22:16 UTC 30 December 2026). After seeing the batch of ten models that this one is in, and asked about its later parts: 'All look good. Yes to all three under the same principles as the others.' (hub #65, 11:57 UTC 31 December 2026). The question was whether it may merge with its later parts shown as plain shapes: opt-in, and removed on request.",
+  "second_check": "Passed. styles agent, 31 December 2026 (12:20 UTC). Rights and sources checked against the landmark policy (section 6.3) at #472 head 52d22c19; the licence, author and sha1 of its 3 Wikimedia Commons inputs confirmed on Commons the same day (all CC BY 2.0 to 4.0, CC0 or public domain; none share-alike). The 1997 work is shown only as plain LiDAR shapes, on the owner's yes of 31 Dec 11:57 UTC.",
   "open_points": [
-   "Second check: pending (styles agent).",
-   "The project's owner has not seen this model yet.",
-   "Who designed the arcade's work of the 1990s: not found. The styles agent thinks the parts shown are too plain to matter. On two other buildings, the Parliamentary Library and Parliament House, the project's owner said: 'I would assume out of copyright, even with the more recent changes' (hub #65, 04:02 UTC 31 December 2026). They haven't said so of this building.",
+   "Who designed the arcade's work of the 1990s: not found. The styles agent thinks the parts shown are too plain to matter, and the project's owner has said yes to them (hub #65, 11:57 UTC 31 December 2026).",
    "The search of New Zealand's trade mark register, which the project's owner makes (row T15 of issue #361)."
   ]
  },

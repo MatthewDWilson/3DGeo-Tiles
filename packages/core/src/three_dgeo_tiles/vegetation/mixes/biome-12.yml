@@ -14,6 +14,7 @@ rows:
   - land: forest
     realm: Palearctic
     trees: *r1
+    low: {bramble: 0.60, bracken: 0.40}
     evidence: estimate
   - land: wetland
     realm: Palearctic

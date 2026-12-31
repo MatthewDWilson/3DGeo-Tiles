@@ -143,11 +143,10 @@
    "The church's name and shape are not used in the project's branding, product names, logos or thumbnails."
   ],
   "filled_by": "docs agent, 31 December 2026",
-  "approved_by": "The project's owner, in general: 'I would like us to do a range of models for key buildings' (hub #65, 22:16 UTC 30 December 2026). Not yet for this model.",
-  "second_check": null,
+  "approved_by": "The project's owner, in general: 'I would like us to do a range of models for key buildings' (hub #65, 22:16 UTC 30 December 2026). After its pull request was opened: 'Yes, please merge, along with all the other open PRs for the landmark buildings.' (hub #65, 03:22 UTC 31 December 2026).",
+  "second_check": "Passed. styles agent, 31 December 2026 (12:20 UTC). Rights and sources checked against the landmark policy (section 6.3) at #472 head 52d22c19; the licence, author and sha1 of its 6 Wikimedia Commons inputs confirmed on Commons the same day (all CC BY 2.0 to 4.0, CC0 or public domain; none share-alike). Treated as in copyright (Llewellyn Williams, a possible co-designer; his part and the year 1967 remain an open point with a weak source); used on the owner's yes of 31 Dec 03:22 UTC.",
   "open_points": [
-   "The project's owner has not seen this model yet. Its design may be in copyright, so it needs their yes.",
-   "Second check: pending (styles agent), with Llewellyn Williams' part in the design and his year of death.",
+   "Llewellyn Williams' part in the design, and the year he died (1967 comes from a weak source). The model treats the design as in copyright.",
    "The trade mark register still has to be searched for 'St Mary of the Angels'."
   ]
  },

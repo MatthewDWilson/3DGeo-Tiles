@@ -46,3 +46,14 @@
 - **Geometry robustness.** Real data trips GEOS now and then (a self-intersecting Voronoi cell, overlay dimension errors). Invalid cells are repaired, and overlays retry on repaired inputs snapped to a 1 cm grid.
 - **Evidence only adds hedges.** Fences are too thin for the 1 m DSM, and their colours are too varied in the photo, to be detected reliably (the LiDAR spike in the assessment). Rule fences are therefore drawn where there may be none, and real fences in non-residential land are drawn only when mapped.
 - **Mapped barriers are drawn as OSM maps them,** including approximate lines.
+
+## Amendment, 31 December 2026: walls and fences on a bridge
+
+**Problem.** The owner saw two parallel lines on the ground under Grafton Bridge at Auckland. They are the walls along the bridge's edges, 289 and 290 m long: the stage drapes every barrier on the terrain, so they ran along the gully floor.
+
+**Decision.** A mapped barrier stands on the deck when the source gives it a level of 1 or more (Overture's `level`, OpenStreetMap's `layer` or `level`) or a `bridge` tag, it is not a retaining wall, and at least half its length lies over mapped decks. Heights come from the decks as the transport stage draws them, through a shared function. The transport stage does not become an input of this stage, because then every change to the roads would rebuild the barriers.
+
+- **The level is not matched to the deck's.** On the Luxembourg bridge with the two longest walls, the road is at level 2 and the walls at level 1. The level only chooses between several decks.
+- **Barriers without a level stay on the terrain,** and QA lists those over a high deck. A guard rail on a bridge and one beside the road below it look the same from above, and the map does not say which it is.
+
+**Evidence.** 84 barriers (7.0 km) at Auckland, Luxembourg and Zurich, and none at the other sites. Nine were checked in the aerial photos, and all stand on a bridge. The base of 79 is within 1.5 m of the DSM. In four of the other five the DSM shows something else: water, a railway, a tall screen or a construction site beside the line. The fifth is one of the Grafton walls, 2.7 m below the DSM; the shelter roof beside it is the likely reason.

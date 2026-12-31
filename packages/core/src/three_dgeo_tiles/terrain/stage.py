@@ -650,7 +650,8 @@ class TerrainStage:
     # 5: source_provider from the DEM source (was always "linz"; ADR 0040);
     # 6: neutral anchor name in terrain_qa.json (ADR 0041); 9: canopy hillshade on
     # woodland ground (#52)
-    algorithm_version = "10"  # 10: bus and lorry bays unsplit (#43)
+    # 11: the appearance is synthetic unless the tile is draped with the ortho (docs, #460)
+    algorithm_version = "11"  # 10: bus and lorry bays unsplit (#43)
     writes_tileset = True  # tiles.version enters the fingerprint (ADR 0087)
     #: Only this style section reaches the fingerprint: the mesh, which every draped
     #: layer depends on, is not rebuilt for other style changes (``ground.seed``, not
@@ -765,6 +766,9 @@ class TerrainStage:
         burns = water_burns(feats, dem, ctx.aoi.nztm)
         ortho = prep.dir / prep.outputs["ortho"]["file"] if "ortho" in prep.outputs else None
         ground = self._ground(ctx, cfg, feats, prep)
+        # Only a tile draped with the ortho shows what is there; ground drawn from the
+        # land map (even with the imagery as evidence) or no texture is synthetic (ADR 0150)
+        synthetic = 0 if ground is None and ortho is not None else 1
         if ground is not None:
             shapes, mask, tree = ground["shapes"], ground["mask"], ground["tree"]
         anchor = anchor_for(ctx)
@@ -815,7 +819,7 @@ class TerrainStage:
                         "source_record_id": dem_entry.source_id,
                         "lod": "n/a",
                         "reconstruction_method": "pymartini RTIN",
-                        "synthetic_appearance": 0,
+                        "synthetic_appearance": synthetic,
                     },
                 }
         results = ws.parallel_steps(jobs, terrain_cell, ctx.workers)
