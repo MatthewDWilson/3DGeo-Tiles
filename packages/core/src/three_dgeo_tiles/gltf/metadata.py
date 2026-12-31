@@ -21,11 +21,12 @@ import numpy as np
 
 #: Plan §5.4 says `3dgeo_tiles`, but metadata ids must match ^[a-zA-Z_][a-zA-Z0-9_]*$ (ADR 0011).
 SCHEMA_ID = "three_dgeo_tiles"
-SCHEMA_VERSION = "1.4.0"  # 1.1.0: not_observed (ADR 0016); 1.2.0: official, procedural (ADR 0046);
-#   1.4.0: model (P2-23, ADR 0108)
+SCHEMA_VERSION = "1.6.0"  # 1.1.0: not_observed (ADR 0016); 1.2.0: official, procedural (ADR 0046);
+#   1.4.0: model (P2-23, ADR 0108); 1.6.0: the four evidence columns (ADR 0150 §3)
 #: Seasonal vegetation tiles only: the schema plus the ``phenology`` class (ADR 0095);
-#: 1.3.0 was 1.2.0 plus phenology, 1.5.0 is 1.4.0 plus phenology.
-SEASON_SCHEMA_VERSION = "1.5.0"
+#: 1.3.0 was 1.2.0 plus phenology, 1.5.0 was 1.4.0 plus phenology, 1.7.0 is 1.6.0 plus
+#: phenology (so the ADR 0150 schema is 1.6.0, not the 1.5.0 the ADR first named).
+SEASON_SCHEMA_VERSION = "1.7.0"
 CLASS_NAME = "feature"
 
 PropertyType = Literal["STRING", "FLOAT32", "UINT32", "UINT8", "INT8"]
@@ -46,7 +47,23 @@ FEATURE_COLUMNS: dict[str, PropertyType] = {
     "reconstruction_method": "STRING",
     "synthetic_appearance": "UINT8",
     "style_profile": "STRING",
+    # ADR 0150 §3: observed, modelled or invented (three_dgeo_tiles.evidence)
+    "evidence_position": "STRING",
+    "evidence_shape": "STRING",
+    "evidence_height": "STRING",
+    "evidence_appearance": "STRING",
+    # trees (ADR 0150 part 2); "" on other features
+    "species_source": "STRING",
+    "model_name": "STRING",
+    "model_version": "STRING",
 }
+
+EVIDENCE_COLUMNS = (
+    "evidence_position",
+    "evidence_shape",
+    "evidence_height",
+    "evidence_appearance",
+)
 
 HEIGHT_SOURCES = (
     "lidar_roofer",
@@ -71,6 +88,15 @@ _DESCRIPTIONS = {
     "lod": "|".join(LODS),
     "synthetic_appearance": "1 if colours/appearance are style-inferred, not observed",
     "style_profile": "<profile id>@<version>",
+    "evidence_position": "observed|modelled|invented: where the feature is (ADR 0150)",
+    "evidence_shape": "observed|modelled|invented: its outline or form (ADR 0150)",
+    "evidence_height": "observed|modelled|invented: its height (ADR 0150)",
+    "evidence_appearance": "observed|modelled|invented: its colour and material (ADR 0150)",
+    "species_source": (
+        "trees: user | recorded | city | local_land_cover | global_land_cover | generic"
+    ),
+    "model_name": "trees: the library model drawn in the detail tiles (empty without one)",
+    "model_version": "trees: the model's version in the pinned 3DGeo-Flora release",
 }
 
 #: Little-endian dtype strings for the integer property types.
@@ -158,6 +184,10 @@ def build_property_table(
     """
     if not rows:
         raise PropertyTableError("a property table needs at least one row")
+    if all(c in columns for c in EVIDENCE_COLUMNS):  # ADR 0150 §3: derived, not passed
+        from three_dgeo_tiles.evidence import evidence_of
+
+        rows = [{**evidence_of(r), **r} for r in rows]
     allowed = set(columns)
     for i, row in enumerate(rows):
         extra = set(row) - allowed

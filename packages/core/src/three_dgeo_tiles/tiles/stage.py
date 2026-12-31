@@ -117,6 +117,22 @@ def _link_tree(src: Path, dest: Path) -> None:
             shutil.copyfile(path, target)
 
 
+def with_evidence(table: pa.Table) -> pa.Table:
+    """The companion table with the four evidence columns (ADR 0150 §3), derived from
+    each row's fields by :func:`evidence.evidence_of`; existing values are kept."""
+    from three_dgeo_tiles.evidence import COLUMNS, evidence_of
+
+    need = ("feature_type", "source_provider", "height_source", "reconstruction_method",
+            "synthetic_appearance", "roof_colour_observed")  # fmt: skip
+    have = {c: table.column(c).to_pylist() for c in need if c in table.column_names}
+    rows = [{c: have[c][i] for c in have} for i in range(table.num_rows)]
+    ev = [evidence_of(r) for r in rows]
+    for col in COLUMNS:
+        if col not in table.column_names:
+            table = table.append_column(col, pa.array([e[col] for e in ev], pa.string()))
+    return table
+
+
 def write_companion(parts: list[Path], dest: Path) -> None:
     """Concatenate the layers' companion GeoParquet files (plan §5.6), one row per
     ``feature_id``, sorted."""
@@ -131,6 +147,7 @@ def write_companion(parts: list[Path], dest: Path) -> None:
     if len(set(ids)) != len(ids):
         raise ValueError("companion layer: duplicate feature_id")
     table = table.take(pa.array(sorted(range(len(ids)), key=ids.__getitem__)))
+    table = with_evidence(table)
     dest.parent.mkdir(parents=True, exist_ok=True)
     pq.write_table(table.replace_schema_metadata(meta), dest, compression="zstd")
 
@@ -326,6 +343,11 @@ class TilesStage:
             ),
             key=lambda d: (d["id"], d["version"]),
         )
+        # ADR 0150 part 2: the library models the trees use, from the vegetation layer
+        used = {
+            m["name"]: m for layer in layers for m in upstream[layer].outputs.get("tree_models", ())
+        }
+        tree_models = [used[n] for n in sorted(used)]
         files = {
             str(p.relative_to(ws.path)): _sha256(p)
             for p in sorted(ws.path.rglob("*"))
@@ -363,6 +385,7 @@ class TilesStage:
             # Shared model libraries the tiles reference, published beside the product
             # (``<output>/libraries/<id>/<version>/``, ADR 0086); only when used.
             **({"libraries": libraries} if libraries else {}),
+            **({"models": tree_models} if tree_models else {}),
             # ADR 0105: the restricted licence the user accepted; only when there is one.
             **({"output_licence": attr["output_licence"]} if "output_licence" in attr else {}),
             # ADR 0150 part 1
