@@ -288,4 +288,7 @@ def test_season_beside_street_furniture(season_furniture_page: ViewerPage) -> No
     vp.page.evaluate("window.__test.setSeasonDay(200)")
     assert vp.wait_tiles(60_000), "tiles never loaded"
     assert not vp.stopped()
-    assert not vp.console_errors
+    # as in the other season tests: the test product has no attribution.json or
+    # manifest.json, so the 404s for them are expected; a shader or render error is not
+    bad = [e for e in vp.console_errors if "404" not in e]
+    assert not bad
