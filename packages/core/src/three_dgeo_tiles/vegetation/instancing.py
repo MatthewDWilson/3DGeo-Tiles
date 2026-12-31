@@ -948,19 +948,25 @@ MID_VERSION = "7"
 MIDDLE_SUFFIX = "_middle"
 #: Bump whenever ``middle_model`` changes: a library with middle versions is version
 #: ``...-middle<MIDDLE_VERSION>``.
-MIDDLE_VERSION = "0"
+MIDDLE_VERSION = "1"
 #: A model at or under this many triangles is drawn whole at the middle level too.
 MIDDLE_MAX_TRIANGLES = 2500
 
 
 def middle_model(m: Model, textures: TextureSet | None = None) -> Model | None:
     """A model's middle version, about 2,000 triangles, for views from about 40 to 150 m,
-    with the full model's materials and textures (flora). None: the full model is drawn
-    at the middle level too (already small, or a shape not handled yet).
+    with the full model's materials and textures (ADR 0101, :mod:`.middle`). None: the full
+    model is drawn at the middle level too (already small, or it would hardly get lighter)."""
+    from three_dgeo_tiles.vegetation import middle
 
-    Placeholder until flora's reduction lands: every model is drawn whole."""
-    del m, textures
-    return None
+    if m.triangles <= MIDDLE_MAX_TRIANGLES:
+        return None
+    files = (textures if textures is not None else texture_files()).files
+    parts = middle.middle_parts(m.parts, middle.cutouts(files, MATERIALS), SEASONAL_PREFIXES)
+    if parts is None:
+        return None
+    return Model(m.name + MIDDLE_SUFFIX, parts, licence=m.licence,
+                 source=f"middle version of {m.name}")  # fmt: skip
 
 
 def _model_digest(m: Model, textures: TextureSet | None) -> str:
@@ -1058,26 +1064,6 @@ def mid_model(m: Model) -> Model:
     r0 = max(0.02 * REF_HEIGHT_M, 0.08)
     b.tube(bark, np.array([[0.0, 0.0, 0.0], [0.0, top, 0.0]]), np.array([r0, r0 * 0.7]), 5)
     return _mid(m, b)
-
-
-MIDDLE_SUFFIX = "_middle"
-#: Bumped whenever the middle versions change; joins the library version of the sites that
-#: use them, as :data:`MID_VERSION` does.
-MIDDLE_VERSION = "1"
-
-
-def middle_model(m: Model, textures: TextureSet) -> Model | None:
-    """A model's middle version (about 2,000 triangles), drawn between its full form and its
-    mid-range twin; None when the full form is light enough to serve (ADR 0101)."""
-    from three_dgeo_tiles.vegetation import middle
-
-    parts = middle.middle_parts(
-        m.parts, middle.cutouts(textures.files, MATERIALS), SEASONAL_PREFIXES
-    )
-    if parts is None:
-        return None
-    return Model(m.name + MIDDLE_SUFFIX, parts, licence=m.licence,
-                 source=f"middle version of {m.name}")  # fmt: skip
 
 
 def _own_twins() -> dict[str, Any]:

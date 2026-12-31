@@ -138,7 +138,7 @@ def test_it_is_the_same_every_time(
 
 def test_a_light_model_is_its_own(textures: inst.TextureSet) -> None:
     m = inst.Model("small", (_bark(3), _cards(500, "leaves_oak")), licence="CC0", source="test")
-    assert m.triangles <= middle.KEEP_UNDER
+    assert m.triangles <= inst.MIDDLE_MAX_TRIANGLES
     assert inst.middle_model(m, textures) is None
 
 

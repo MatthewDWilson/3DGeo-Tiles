@@ -136,12 +136,6 @@ def test_the_close_level_nests_the_full_models_under_the_middle_versions() -> No
     ]
 
 
-def test_middle_model_is_a_placeholder_until_flora_lands_it() -> None:
-    from three_dgeo_tiles.vegetation import instancing as inst
-
-    assert inst.middle_model(inst.GENERATED_MODELS["canopy_filler_0"]()) is None
-
-
 def test_middle_versions_are_cached_by_what_they_depend_on(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:

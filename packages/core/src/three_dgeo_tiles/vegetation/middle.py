@@ -34,8 +34,6 @@ I = npt.NDArray[np.int64]  # noqa: E741
 #: A part's leaf cut-out: the texture's alpha (rows from the top), or None when opaque.
 Cutout = Callable[[str], "npt.NDArray[np.uint8] | None"]
 
-#: A model at or under this many triangles is its own middle version.
-KEEP_UNDER = 2500
 #: A middle version with more of the full model's triangles than this isn't worth a file.
 MOST_KEPT = 0.75
 CARD_TRIANGLES = 1000
@@ -328,13 +326,11 @@ def cover(parts: Sequence[Part], cutout: Cutout, distance_m: float = MATCH_DISTA
 def middle_parts(
     parts: Sequence[Part], cutout: Cutout, seasonal: tuple[str, ...]
 ) -> tuple[Part, ...] | None:
-    """The parts of the middle version, in the model's order, or None when the model is
-    small enough to be its own, or hardly gets lighter.
+    """The parts of the middle version, in the model's order, or None when the model
+    would hardly get lighter.
 
     Parts whose names start with ``seasonal`` (flowers, fruit) are thinned and enlarged as
     the leaves are, but don't count towards the crown."""
-    if sum(len(q.indices) // 3 for q in parts) <= KEEP_UNDER:
-        return None
     is_bark = [q.name.startswith("bark") for q in parts]
     crown = [q for q, b in zip(parts, is_bark, strict=True) if not b]
     crown = [q for q in crown if not q.name.startswith(seasonal)]
