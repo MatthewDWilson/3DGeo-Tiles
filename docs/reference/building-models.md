@@ -43,6 +43,7 @@ Models of well-known buildings that the project has made itself. [ADR 0156](../d
 | Highwic | Auckland | 0.09 m in any direction; 0.07 m on the slate roofs | 0.36 m; 0.16 m on the slate roofs, and 1.78 m on the chimneys, which it loses | 11,612 | Taken as out of copyright; opt-in and removed on request |
 | St Mary's Church, Parnell | Auckland | 0.09 m in any direction | 0.18 m | 14,694 | Out of copyright; opt-in and removed on request |
 | St Patrick's Basilica | Oamaru | 0.08 m in any direction | 1.29 m | 14,938 | Out of copyright; opt-in and removed on request |
+| St Joseph's Cathedral | Dunedin | 0.11 m in any direction; 0.08 m on the towers | 0.23 m; 0.32 m on the towers | 14,962 | Out of copyright; opt-in and removed on request |
 | ChristChurch Cathedral, before the 2011 earthquakes (the default) | Christchurch | 0.18 m on the roofs that still stand | 0.21 m on the same roofs; no tower or west front, which are gone | 14,698 | Out of copyright; opt-in and removed on request |
 | ChristChurch Cathedral, as surveyed in December 2024 | Christchurch | 0.15 m (median, not RMSE) from a 1 m grid | 0.31 m (median) | 7,954 | As above |
 
@@ -955,3 +956,29 @@ Distance from the LiDAR points of 2021, in any direction, in metres:
 - **Not seen in a photograph:** the south side, which mirrors the north side, and the walls at the back, which are plain.
 - **The two statues are plain shapes,** not copies of the sculptures.
 - **Rights:** Petre died in 1918. We don't know who designed the later small changes.
+
+## St Joseph's Cathedral, Dunedin
+
+![Left: plain grey blocks, with two flat-topped towers and a ragged roof. Right: the model, a dark stone church with cream dressings, two towers with pinnacles, a rose window, three porch arches and a long flight of steps](../evidence/building-models/st-josephs-dunedin-current-code.jpg)
+
+*Left: what the code makes today from the same LiDAR. Right: the model, from the south-east. Drawn with a simple script, not in the viewer. LiDAR: Otago Regional Council and Toitū Te Whenua Land Information New Zealand, CC BY 4.0.*
+
+Francis Petre designed this cathedral of dark volcanic stone and cream Oamaru stone. It was opened in 1886. The spire that he planned was never built.
+
+Distance from the LiDAR points of 2021, in any direction, in metres:
+
+| Part | Points | The model, RMSE | Today's code, RMSE |
+|---|---|---|---|
+| All, above 53.8 m | 5,084 | 0.11 | 0.23 |
+| Nave | 2,055 | 0.12 | 0.20 |
+| Aisles | 1,053 | 0.07 | 0.20 |
+| Low arms at the back | 810 | 0.12 | 0.34 |
+| Back | 375 | 0.07 | 0.06 |
+| Front between the towers | 293 | 0.11 | 0.16 |
+| Towers | 281 | 0.08 | 0.32 |
+
+- **What it adds:** the pinnacles, battlements and belfries of the towers, the stepped buttresses, the flying buttresses, the parapets, the windows, the porch and the steps.
+- **Where today's code does well:** on the plain roofs. Its median distance is 0.03 m, against 0.07 m for the model.
+- **Sizes:** the roofs, parapets and pinnacles from LiDAR, and the rest from four photographs of 1912, 2007 and 2023, whose cameras were worked out from LiDAR.
+- **Not seen in a photograph:** the walls at the back and the ends of the two low arms. They are plain.
+- **Rights:** Petre died in 1918. We don't know who designed the later renewals: the concrete pinnacles and flying buttresses, and the aisle roofs.
