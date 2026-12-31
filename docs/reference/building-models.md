@@ -38,7 +38,7 @@ Models of well-known buildings that the project has made itself. [ADR 0156](../d
 | Basilica of the Sacred Heart | Timaru | 0.23 m in any direction; 0.19 m on the tops of the towers | 0.42 m; 0.52 m on the tops of the towers, which it breaks up | 14,996 | Out of copyright; opt-in and removed on request |
 | Bath House (Rotorua Museum) | Rotorua | 0.22 m in any direction; 0.34 m on the turrets | 0.57 m; 2.21 m on the turrets, most of which it loses | 14,990 | The parts added from 1982 to 2011 may be in copyright: opt-in, removed on request |
 | Riccarton House | Christchurch | 0.08 m in any direction; 0.11 m on the chimneys | 0.63 m; 1.74 m on the chimneys, which it loses | 9,336 | Taken as out of copyright; opt-in and removed on request |
-| Old Government House | Auckland | 0.16 m in any direction; 0.07 m on the cornice and parapets | 0.56 m; 0.49 m on the cornice and parapets, and no porch | 12,292 | Taken as out of copyright; opt-in and removed on request |
+| Old Government House | Auckland | 0.16 m in any direction; 0.07 m on the cornice and parapets | 0.56 m; 0.49 m on the cornice and parapets, and no porch | 12,292 | Taken as out of copyright, but the small porch may not be: opt-in, removed on request |
 | ChristChurch Cathedral, before the 2011 earthquakes (the default) | Christchurch | 0.18 m on the roofs that still stand | 0.21 m on the same roofs; no tower or west front, which are gone | 14,698 | Out of copyright; opt-in and removed on request |
 | ChristChurch Cathedral, as surveyed in December 2024 | Christchurch | 0.15 m (median, not RMSE) from a 1 m grid | 0.31 m (median) | 7,954 | As above |
 
@@ -834,4 +834,5 @@ Distance from the LiDAR points of 2024, in any direction, in metres:
 - **Sizes:** the roofs from LiDAR, and the walls from photographs of the 1860s, 1913, 2005 and 2008, whose cameras were worked out from LiDAR.
 - **May have changed since:** the windows in the side of the right wing and the door of its porch, which are as they were in 1913 or before. Trees hide them in the newer photographs.
 - **Not seen:** the side of the left wing, the yard and the back. Their roofs are measured, but their walls are plain.
-- **Rights:** Mason died in 1897. Nobody is named for the later parts, but all those we know the date of are more than 100 years old.
+- **Rights:** Mason died in 1897. Nobody is named for the later parts. Those listed from 1868 to 1916 are more than 100 years old. The small porch in front is later than 1913, and may still be in copyright.
+- **The site:** the house stands on or close to the site of a pā, Te Reuroa (Heritage New Zealand). Before the model is released on its own, we ask the iwi or hapū concerned.
