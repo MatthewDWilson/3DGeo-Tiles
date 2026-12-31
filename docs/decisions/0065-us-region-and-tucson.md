@@ -84,3 +84,25 @@ The human asked for it on the Tucson review (#29): "a second AOI with a golf cou
     - The desert trees use the temperate archetypes.
 
   The first gap is the dry-channel work (ADR 0066); the others are for step 4.
+
+## Amendment, 1 January 2027: tops of tall buildings in the noise class
+**What was wrong** (register row 68, found in the full-detail build of Tucson). The survey puts nearly every point above about 75 m into class 18 (high noise), and `prepare` gives only classes 1 and 6 to the buildings. So the tallest towers lost their tops: Bank of America Plaza was drawn 19.9 m high (its roof was measured at about 82 m), One South Church 73.4 m (97 m) and the Pima County Legal Services Building 74.4 m (79 m).
+
+**Why not simply use class 18.** Real noise is in it too: 100 points at 1,625 m over a house, and a few at 160 m over the centre.
+
+**Rule** (`prepare.reclass.noise_tops`, `three_dgeo_tiles/prepare/tall.py`). After the class-6 overlay, a point of class 7 or 18 becomes a building point when all of these hold:
+- It is inside a building's outline (with the 0.5 m buffer) and more than `hag_min_m` above the ground.
+- It is joined to the building's ordinary points. The points are put into cubes of `cell_m` = 1.5 m; cubes that touch are joined, so a gap of 3 m or more always separates them.
+- The outline gains at least `min_points` = 50 points more than `over_m` = 3 m above the 99th percentile of its ordinary points. A building measured to its top is left as it was.
+
+Where a site has its own DSM, the check that already drops building points more than 3 m above it applies to these points as well.
+
+**Checked on the prepared tiles of the sites:**
+
+| Site | Tiles | Noise points in the tiles | Outlines changed |
+|---|---|---|---|
+| Tucson | 12 | 252,825 | 10 in 2 tiles (115,432 points) |
+| Burlington, Catalina Foothills, Franz Josef, Kaiapoi, Northland rural, Ottawa | 512 | 536,219 | 0 |
+| Basel, Emmendingen | 20 | 0 | 0 |
+
+The 10 are the three towers (One South Church lies in both tiles), a 62 m building (Qwest), and five outlines that share a wall with a tower. A tile in which nothing changes is not written again. In a tile that is, only `Classification` differs.

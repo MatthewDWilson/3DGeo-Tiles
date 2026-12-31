@@ -323,7 +323,7 @@ The table describes the first eight profiles. For the others, see the comments i
 - a buffered building-footprint layer;
 - a cropped and reclassified LiDAR point cloud with height above ground.
 
-It has no upstream stage. Its fingerprint covers the lock entries of roles `dem`, `dsm`, `imagery`, `lidar` and `buildings`, the `prepare` section of `config/pipeline.yml`, the AOI and halo, the tile grid and the algorithm version, currently `"4"` ([ADR 0014](decisions/0014-m4-stage-runner-prepare-features.md)).
+It has no upstream stage. Its fingerprint covers the lock entries of roles `dem`, `dsm`, `imagery`, `lidar` and `buildings`, the `prepare` section of `config/pipeline.yml`, the AOI and halo, the tile grid and the algorithm version, currently `"5"` ([ADR 0014](decisions/0014-m4-stage-runner-prepare-features.md)).
 
 Each product is a named, resumable step of the stage workspace: `dem`, `dsm`, `ortho`, `footprints`, and one `lidar/<tile>` step per tile. If a build is killed, the rerun repeats only the unfinished steps.
 
@@ -342,6 +342,7 @@ Each product is a named, resumable step of the stage workspace: `dem`, `dsm`, `o
 | `reclass.hag_min_m` | 2.0 | minimum height above ground for reclassification |
 | `reclass.from_classes` | [1, 6] | ASPRS classes eligible for reclassification (unclassified, building) |
 | `reclass.to_class` | 6 | target class (building) |
+| `reclass.noise_tops` | classes 7 and 18, `cell_m` 1.5, `over_m` 3.0, `min_points` 50 | takes back the tops of tall buildings that a survey marks as noise; `{}` turns it off ([ADR 0065](decisions/0065-us-region-and-tucson.md), amendment) |
 | `runtime.workers` | 8 | LiDAR tiles processed in parallel, capped at the CPU count. Not fingerprinted |
 
 #### Source paths
@@ -455,6 +456,7 @@ The reclassification rule comes from the M3 evidence report. In the Kaiapoi surv
 - `three_dgeo_tiles/prepare/lidar.py:laz_name`: names the output tile.
 - `three_dgeo_tiles/prepare/lidar.py:pipeline_stages`, `where_clause`: build the PDAL stage list and the overlay condition.
 - `three_dgeo_tiles/prepare/lidar.py:tile_footprints`: writes the footprint subset for a tile's bounds.
+- `three_dgeo_tiles/prepare/tall.py:restore_tops`: takes back the tops of tall buildings from the noise classes, after the overlay. `building_tops` decides for one outline.
 - `three_dgeo_tiles/prepare/lidar.py:reclassify_tile`: the worker. Unzips if needed, runs the pipeline (streaming in 1 M-point chunks where possible) and returns counts and histograms.
 - `three_dgeo_tiles/pipeline/runner.py:Workspace.step`, `Workspace.parallel_steps`, `atomic_output`: resumable steps, the spawned worker pool, and atomic file output.
 

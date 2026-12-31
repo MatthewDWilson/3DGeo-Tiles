@@ -136,7 +136,7 @@ class PrepareStage:
     # 3: LiDAR tiles as named zip members and windowed JPEG 2000 ortho (ADR 0042);
     # 4: a DEM or DSM from several tiles is mosaicked before the warp (0.233.0 kept only
     #    the first tile; a prepare from that version is not reused)
-    algorithm_version = "4"
+    algorithm_version = "5"
     upstream: tuple[str, ...] = ()
     lock_roles: tuple[str, ...] = ("dem", "dsm", "imagery", "lidar", "buildings")
     config_key = "prepare"
@@ -374,6 +374,11 @@ class PrepareStage:
             "points": sum(t.get("points", 0) for t in tiles),
             "points_in_aoi": sum(t.get("points_in_aoi", 0) for t in tiles),
             "tiles": len(tiles),
+            # Noise points taken back as building points: tops of tall buildings (row 68).
+            "noise_tops": {
+                k: sum(t["noise_tops"][k] for t in tiles if "noise_tops" in t)
+                for k in ("points", "outlines")
+            },
             "rule": {
                 "from_classes": rc["from_classes"],
                 "to_class": rc["to_class"],

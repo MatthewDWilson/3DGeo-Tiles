@@ -298,6 +298,10 @@ prepare:            # plan §6.2
     hag_min_m: 2.0
     from_classes: [1, 6]
     to_class: 6
+    # Tops of tall buildings that the survey marks as noise: taken back where they join
+    # the building's other points (touching cubes of cell_m) and at least min_points of
+    # them are more than over_m above those. {} turns it off.
+    noise_tops: {from_classes: [7, 18], cell_m: 1.5, over_m: 3.0, min_points: 50}
 
 features:           # plan §6.3
   min_building_area_m2: 4.0
