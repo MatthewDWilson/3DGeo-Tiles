@@ -18,7 +18,7 @@
     {"name": "palo_verde", "source": "exported", "leaf": "fine", "bark": "paloverde",
      "shapes": ["desert_broadleaf"], "species": ["Parkinsonia"], "evergreen": true},
     {"name": "mesquite", "source": "exported", "leaf": "fine", "bark": "mesquite",
-     "shapes": ["desert_broadleaf"], "species": ["Prosopis"], "evergreen": true},
+     "shapes": ["desert_broadleaf"], "species": ["Neltuma", "Prosopis"], "evergreen": true},
     {"name": "creosote", "source": "exported", "leaf": "fine", "bark": "mesquite",
      "shapes": ["desert_shrub"], "species": ["Larrea tridentata"], "evergreen": true},
     {"name": "prickly_pear", "source": "generated", "leaf": "pad", "bark": "mesquite",

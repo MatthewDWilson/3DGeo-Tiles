@@ -30,7 +30,7 @@ rows:
     evidence: estimate
   - land: [forest, scrub, grassland]
     realm: Neotropic
-    trees: &r3 {Handroanthus: 0.35, Inga: 0.15, Terminalia: 0.15, Prosopis: 0.10, Mauritia: 0.15, Attalea: 0.10}
+    trees: &r3 {Handroanthus: 0.35, Inga: 0.15, Terminalia: 0.15, Neltuma: 0.10, Mauritia: 0.15, Attalea: 0.10}
     low: {alang_alang: 0.60, paspalum: 0.40}
     evidence: estimate
     shapes_missing: &nc {conifer: "no conifers in the cerrado and llanos; Podocarpus is montane"}
