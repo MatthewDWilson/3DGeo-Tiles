@@ -27,15 +27,22 @@ Three steps, each re-runnable::
 publishes to ``DIR/products/<variant>``. ``score`` writes ``DIR/scores.json``; ``table``
 prints it as Markdown.
 
+The official models score where a roof stands, in metres above sea level. That says
+nothing about a building's height above its own ground: ground that is too high hides a
+building that is too low. So each build is also compared with the full one.
+
 What is scored besides the buildings (``score_buildings.py``):
 
+- **Height above ground:** each building's ``height_m`` minus the full build's.
 - **Terrain:** the build's ground raster minus the LiDAR ground (the withheld class 2
   points, median per 1 m cell), inside the area of interest.
 - **Trees:** the share of drawn trees that stand within 2 m of LiDAR canopy (at least 3 m
   above ground, off the outlines), and the share of that canopy under a drawn crown.
-- **Appearance:** the share of buildings whose roof colour was observed in imagery, and
-  how many buildings keep the full build's archetype. The second is agreement with the
-  full build, not with the truth.
+- **Appearance:** how many buildings have a roof colour from imagery, and how many keep
+  the full build's archetype (agreement with the full build, not with the truth).
+  Colours are counted only on buildings where the full build doesn't reject them. It
+  rejects the mixed colours of tall buildings (ADR 0031); a build that makes them too
+  low keeps those colours, which is no gain.
 
 Not run in CI.
 """
@@ -50,10 +57,13 @@ import sys
 from collections.abc import Mapping
 from dataclasses import dataclass
 from pathlib import Path
-from typing import Any
+from typing import TYPE_CHECKING, Any
 
 import numpy as np
 import yaml
+
+if TYPE_CHECKING:
+    import pandas as pd
 
 LIDAR = ("swisstopo.swisssurface3d", "swisstopo.swisssurface3d_raster")
 TERRAIN = ("swisstopo.swissalti3d",)
@@ -167,7 +177,8 @@ def prepared(product: Path) -> Path:
 
     fp = json.loads((product / "qa" / "stages.json").read_text())["prepare"]["fingerprint"]
     aoi = json.loads((product / "manifest.json").read_text())["aoi_id"]
-    return data_dir() / "work" / aoi / "prepare" / str(fp)[:16]
+    folder: Path = data_dir() / "work" / aoi / "prepare" / str(fp)[:16]
+    return folder
 
 
 def stats(e: np.ndarray[Any, Any]) -> dict[str, float]:
@@ -183,6 +194,31 @@ def stats(e: np.ndarray[Any, Any]) -> dict[str, float]:
     }
 
 
+def against_full(own: pd.DataFrame, full: pd.DataFrame) -> dict[str, Any]:
+    """One build's buildings compared with the full build's, by feature id."""
+
+    def choices(s: Any) -> dict[str, Any]:
+        doc: dict[str, Any] = json.loads(s) if isinstance(s, str) and s else {}
+        return doc
+
+    a, b = own.set_index("feature_id"), full.set_index("feature_id")
+    ids = a.index.intersection(b.index)
+    a, b = a.loc[ids], b.loc[ids]
+    dh = a["height_m"].to_numpy(float) - b["height_m"].to_numpy(float)
+    trusted = np.array(["roof_colour_rejected" not in choices(s) for s in b["style_choices"]])
+    seen = a["roof_colour_observed"].astype(str).to_numpy() == "True"
+    same = [
+        choices(s).get("archetype") == choices(f).get("archetype")
+        for s, f in zip(a["style_choices"], b["style_choices"], strict=True)
+    ]
+    return {
+        "compared": len(ids),
+        "height_above_ground_m": stats(dh),
+        "roof_colour_share": round(float(seen[trusted].mean()), 4) if trusted.any() else None,
+        "same_archetype_share": round(float(np.mean(same)), 4) if same else None,
+    }
+
+
 def lidar_ground(folder: Path, shape: tuple[int, int], bounds: Any) -> np.ndarray[Any, Any]:
     """Median height of the class 2 points in each 1 m cell; NaN where there are none."""
     import pandas as pd
@@ -190,8 +226,10 @@ def lidar_ground(folder: Path, shape: tuple[int, int], bounds: Any) -> np.ndarra
 
     rows, cols, zs = [], [], []
     for f in sorted((folder / "lidar").glob("*.laz")):
-        p = pdal.Pipeline(json.dumps([str(f), {"type": "filters.expression",
-                                               "expression": "Classification == 2"}]))  # fmt: skip
+        # the prepared tiles are plain LAZ, whatever their names suggest to PDAL
+        p = pdal.Pipeline(json.dumps([{"type": "readers.las", "filename": str(f)},
+                                      {"type": "filters.expression",
+                                       "expression": "Classification == 2"}]))  # fmt: skip
         p.execute()
         x, y, z = (p.arrays[0][k] for k in ("X", "Y", "Z"))
         r, c = np.floor(bounds.top - y).astype(int), np.floor(x - bounds.left).astype(int)
@@ -209,7 +247,7 @@ def lidar_ground(folder: Path, shape: tuple[int, int], bounds: Any) -> np.ndarra
 def score(args: argparse.Namespace) -> None:
     import os
 
-    import pandas as pd
+    import geopandas as gpd
     import rasterio
     import shapely
     from rasterio.features import geometry_mask
@@ -242,16 +280,16 @@ def score(args: argparse.Namespace) -> None:
     )  # fmt: skip
     inside = ~geometry_mask([aoi], shape, tf)
 
-    def companion(product: Path) -> pd.DataFrame:
-        return pd.read_parquet(product / "metadata" / "features.parquet")
+    def companion(product: Path) -> gpd.GeoDataFrame:
+        # some sites publish it in longitude and latitude, others in their own metres
+        d = gpd.read_parquet(product / "metadata" / "features.parquet")
+        d = d.to_crs(crs.horizontal_crs())
+        if not np.isfinite(d.total_bounds).all():
+            raise SystemExit(f"{product.name}: features without usable coordinates")
+        return d
 
-    def projected(d: pd.DataFrame) -> np.ndarray[Any, Any]:
-        return np.asarray(
-            shapely.transform(
-                shapely.from_wkb(d["geometry"].to_numpy()),
-                lambda xy: np.column_stack(crs.to_projected().transform(*xy.T)),
-            )
-        )
+    def projected(d: gpd.GeoDataFrame) -> np.ndarray[Any, Any]:
+        return np.asarray(d.geometry.to_numpy())
 
     ground = lidar_ground(base, shape, bounds)
     first = companion(full)
@@ -260,8 +298,6 @@ def score(args: argparse.Namespace) -> None:
     dem = raster(base / "dem_1m.tif")
     canopy = (raster(base / "dsm_1m.tif") - dem >= CANOPY_MIN_M) & ~outlines & inside
     near = distance_transform_edt(~canopy) <= CANOPY_NEAR_M
-    look = {f: json.loads(s or "{}").get("archetype")
-            for f, s in zip(fb.feature_id, fb.style_choices, strict=True)}  # fmt: skip
     env = {**os.environ, "THREEDGEO_DATA_DIR": str(args.reference_data.expanduser())}
     result: dict[str, Any] = {}
     for name in names:
@@ -273,7 +309,9 @@ def score(args: argparse.Namespace) -> None:
             "--surface", str(base / "dsm_1m.tif"), "--json", str(report),
             "--per-building", str(report.with_suffix(".csv")), "--workers", str(args.workers),
         ]  # fmt: skip
-        subprocess.run(cmd, env=env, stdout=subprocess.DEVNULL, check=True)
+        made = (product / "manifest.json").stat().st_mtime
+        if not (args.keep_buildings and report.is_file() and report.stat().st_mtime > made):
+            subprocess.run(cmd, env=env, stdout=subprocess.DEVNULL, check=True)
         b = json.loads(report.read_text())
         err = raster(prepared(product) / "dem_1m.tif") - ground
         d = companion(product)
@@ -284,11 +322,6 @@ def score(args: argparse.Namespace) -> None:
         crowns = shapely.buffer(shapely.points(xy), tree.crown_radius_m.to_numpy(float))
         drawn = [*crowns, *projected(d[d.feature_type == "canopy"])]
         covered = geometry_mask(drawn, shape, tf, invert=True) if drawn else np.zeros(shape, bool)
-        same = [
-            json.loads(s or "{}").get("archetype") == look[f]
-            for f, s in zip(own.feature_id, own.style_choices, strict=True)
-            if f in look
-        ]
         result[name] = {
             "title": VARIANTS[name].title,
             "product": product.name,
@@ -309,11 +342,7 @@ def score(args: argparse.Namespace) -> None:
                 "on_canopy_share": round(float(near[r, c].mean()), 4) if len(tree) else None,
                 "canopy_drawn_share": round(float((covered & canopy).sum() / canopy.sum()), 4),
             },
-            "appearance": {
-                "roof_colour_observed_share": round(
-                    float((own.roof_colour_observed.astype(str) == "True").mean()), 4),
-                "same_archetype_share": round(float(np.mean(same)), 4) if same else None,
-            },
+            "against_full": against_full(own, fb),
         }  # fmt: skip
     text = json.dumps(result, indent=1, sort_keys=False) + "\n"
     (args.out / "scores.json").write_text(text, encoding="utf-8")
@@ -329,19 +358,21 @@ def table(doc: Mapping[str, Any]) -> str:
         return f"{v:+.2f}".replace("-", "−")
 
     out = [
-        "| Build | Buildings found | Height, median / RMSE (m) | Roof error, median (m) | "
-        "Ground, median / RMSE (m) | Trees on real canopy | Real canopy drawn | "
-        "Roof colour observed | Same building type |",
+        "| Build | Buildings found | Roof level, median / RMSE (m) | "
+        "Height above ground, median / RMSE (m) | Ground, median / RMSE (m) | "
+        "Trees on real canopy | Real canopy drawn | Roof colour from imagery | "
+        "Same building type |",
         "|---|---|---|---|---|---|---|---|---|",
     ]
     for r in doc.values():
-        b, t, a, g = r["buildings"], r["trees"], r["appearance"], r["terrain_m"]
+        b, t, a, g = r["buildings"], r["trees"], r["against_full"], r["terrain_m"]
         out.append(
             f"| {r['title']} | {pct(b['found_share'])} | {signed(b['height_m']['median'])} / "
-            f"{b['height_m']['rmse']:.2f} | {b['roof_rmse_m']['median']:.2f} | "
+            f"{b['height_m']['rmse']:.2f} | {signed(a['height_above_ground_m']['median'])} / "
+            f"{a['height_above_ground_m']['rmse']:.2f} | "
             f"{signed(g['median'])} / {g['rmse']:.2f} | {pct(t['on_canopy_share'])} of "
             f"{t['count']:,} | {pct(t['canopy_drawn_share'])} | "
-            f"{pct(a['roof_colour_observed_share'])} | {pct(a['same_archetype_share'])} |"
+            f"{pct(a['roof_colour_share'])} | {pct(a['same_archetype_share'])} |"
         )
     return "\n".join(out) + "\n"
 
@@ -358,6 +389,8 @@ def main() -> int:
     q.add_argument("--reference-data", type=Path, required=True,
                    help="the data directory that holds the reference lock's files")  # fmt: skip
     q.add_argument("--workers", type=int, default=4)
+    q.add_argument("--keep-buildings", action="store_true",
+                   help="don't score a build's buildings again if its report is newer")  # fmt: skip
     t = sub.add_parser("table")
     for s in (p, q, t):
         s.add_argument("--out", type=Path, required=True)

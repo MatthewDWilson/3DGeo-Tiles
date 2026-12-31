@@ -4,10 +4,12 @@
 from __future__ import annotations
 
 import importlib.util
+import json
 import sys
 from pathlib import Path
 from typing import Any
 
+import pandas as pd
 import pytest
 import yaml
 
@@ -78,14 +80,46 @@ def test_a_lock_without_the_stand_ins_is_refused() -> None:
 def test_the_table_has_a_row_per_build() -> None:
     row = {
         "title": "Everything",
-        "buildings": {"found_share": 0.968, "height_m": {"median": -0.1, "rmse": 1.3},
-                      "roof_rmse_m": {"median": 0.5}},
+        "buildings": {"found_share": 0.968, "height_m": {"median": -0.1, "rmse": 1.3}},
         "terrain_m": {"median": 0.0, "rmse": 0.1},
         "trees": {"count": 14768, "on_canopy_share": 0.9, "canopy_drawn_share": 0.8},
-        "appearance": {"roof_colour_observed_share": 0.79, "same_archetype_share": None},
+        "against_full": {"height_above_ground_m": {"median": -5.91, "rmse": 6.8},
+                         "roof_colour_share": 0.79, "same_archetype_share": None},
     }  # fmt: skip
     text = ir.table({"full": row})
     assert text.splitlines()[2] == (
-        "| Everything | 96.8% | −0.10 / 1.30 | 0.50 | +0.00 / 0.10 | 90.0% of 14,768 | 80.0% "
-        "| 79.0% | – |"
+        "| Everything | 96.8% | −0.10 / 1.30 | −5.91 / 6.80 | +0.00 / 0.10 | "
+        "90.0% of 14,768 | 80.0% | 79.0% | – |"
     )
+
+
+def _buildings(rows: list[tuple[str, float, bool, dict[str, Any]]]) -> pd.DataFrame:
+    return pd.DataFrame(
+        [
+            {"feature_id": f, "height_m": h, "roof_colour_observed": o,
+             "style_choices": json.dumps(c)}
+            for f, h, o, c in rows
+        ]
+    )  # fmt: skip
+
+
+def test_against_full_sees_what_the_roof_level_hides() -> None:
+    """Zurich without the national terrain: roofs at the right level, buildings 6 m short.
+    Zurich without LiDAR: a tall building made low keeps a colour the full build rejects."""
+    rejected = {"archetype": "office", "roof_colour_rejected": "tall building"}
+    full = _buildings(
+        [("a", 18.0, True, {"archetype": "villa"}), ("b", 24.0, False, rejected),
+         ("c", 10.0, True, {"archetype": "villa"}), ("gone", 9.0, True, {})]
+    )  # fmt: skip
+    own = _buildings(
+        [("new", 5.0, True, {}), ("c", 4.0, False, {"archetype": "shed"}),
+         ("b", 12.0, True, {"archetype": "office"}), ("a", 12.0, True, {"archetype": "villa"})]
+    )  # fmt: skip
+    out = ir.against_full(own, full)
+    assert out["compared"] == 3
+    assert out["height_above_ground_m"]["median"] == pytest.approx(-6.0)
+    assert out["roof_colour_share"] == 0.5  # "a" and "c" count; "b" doesn't
+    assert out["same_archetype_share"] == pytest.approx(0.6667)
+    itself = ir.against_full(full, full)
+    assert itself["roof_colour_share"] == itself["same_archetype_share"] == 1.0
+    assert itself["height_above_ground_m"]["rmse"] == 0.0
