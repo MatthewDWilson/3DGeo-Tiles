@@ -2,6 +2,11 @@
 
 All notable changes to 3DGeo-Tiles are recorded here. The format loosely follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions follow [Semantic Versioning](https://semver.org); see `VERSIONING.md` for the project's policy and why it starts at 0.1.0.
 
+## [0.299.0] — 2026-12-31
+
+### Added
+- **Forest-floor ferns placed by the land map (ADR 0135 amendment; follows #368 and #382).** With `vegetation.species_from_land` on, the ground cover stage now places the two ferns that the plant mixes name for temperate forest: bracken in drifts and crown fern in loose groups, on a fifth of the lattice. A forest plant stands only under or beside trees, where the surface model is at least 3 m above the ground or within 2 m of such a place, because the land map's forest cells also take in clearings and paddock edges; a site without a surface model keeps them all. QA counts the plants left out (`from_land.forest_off_canopy`). With the switch off nothing changes. Living streets and service roads are kept clear at their drawn width, for plants named by a style too. Kaiapoi with the switch on: 4,094 ferns, 2,392 left out as off the canopy, validator 0 errors and 0 warnings.
+
 ## [0.298.0] — 2026-12-31
 
 ### Added

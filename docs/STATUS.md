@@ -71,6 +71,7 @@ Each agent keeps its own section: what it is doing, what is parked, and what com
 - **Done (0.279.0):** #368, low plants chosen by the land map (ADR 0151 step 6; v1.0 plan item 7). With `vegetation.species_from_land` on, the ground cover stage plants the site's mix on scrub, wetland and the water edge. Kaiapoi: 19,290 low plants, validator 0 errors and 0 warnings. Grassland from global land cover is not planted (register #361, row 23); the forest-floor ferns follow in their own PR.
 - **Done (0.279.1):** #386, the OpenStreetMap coverage list checked again (V2 c): 15 classes with a furniture model or wires move to optional, Christchurch and Zurich are recounted, and the check fails when a furniture model's class is not in the list. No product changes.
 - **Parked:** #310, shrubs on open ground. It returns as part of V3s.
+- **Done (0.299.0):** #401, forest-floor ferns placed by the land map (ADR 0135 amendment). With `vegetation.species_from_land` on, bracken and crown fern stand under mapped forest where the surface grid shows canopy; a site without a surface grid skips the rule. The owner asked for more ferns in the understorey; that follows with the forest-floor plants.
 
 ### Workstream I, regional building styles (`styles`)
 - **Leads:** V8. Supports V3s with land cover mappings.
