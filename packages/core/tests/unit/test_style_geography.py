@@ -245,3 +245,14 @@ def test_vehicles_are_a_separate_switch() -> None:
     assert "parked_cars" not in load_style(Path("detailed")).doc["furniture"]
     with pytest.raises(StyleError, match="street furniture"):
         load_style(vehicles=True)  # the default style has no furniture
+
+
+def test_vehicles_keep_a_styles_own_cars_and_do_not_share_the_block() -> None:
+    from three_dgeo_tiles.style import VEHICLES, with_vehicles
+
+    own = {"id": "x", "furniture": {"parked_cars": {"occupancy": 0.1}}}
+    assert with_vehicles(own) is own
+    out = with_vehicles({"id": "y", "furniture": {}})
+    assert out["id"] == "y-vehicles"
+    out["furniture"]["parked_cars"]["occupancy"] = 0.0
+    assert VEHICLES["occupancy"] != 0.0

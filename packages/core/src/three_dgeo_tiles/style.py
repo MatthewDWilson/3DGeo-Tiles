@@ -630,7 +630,9 @@ def with_vehicles(doc: dict[str, Any]) -> dict[str, Any]:
             f"{doc['id']}: --vehicles needs a style with street furniture "
             "(for example --style detailed)"
         )
-    out = {**doc, "furniture": {"parked_cars": VEHICLES, **doc["furniture"]}}
+    if "parked_cars" in doc["furniture"]:
+        return doc  # its own cars: nothing to add, and the id stays
+    out = {**doc, "furniture": {"parked_cars": copy.deepcopy(VEHICLES), **doc["furniture"]}}
     out["id"] = f"{doc['id']}{VEHICLES_SUFFIX}"
     return out
 
