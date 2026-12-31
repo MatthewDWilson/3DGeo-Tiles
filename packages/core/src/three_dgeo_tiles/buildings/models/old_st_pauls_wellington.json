@@ -155,10 +155,9 @@
    "The church's name and shape are not used in the project's branding, product names, logos or thumbnails."
   ],
   "filled_by": "docs agent, 31 December 2026",
-  "approved_by": "The project's owner, in general: 'I would like us to do a range of models for key buildings' (hub #65, 22:16 UTC 30 December 2026). Not yet for this model.",
+  "approved_by": "The project's owner, in general: 'I would like us to do a range of models for key buildings' (hub #65, 22:16 UTC 30 December 2026). After its pull request was opened: 'Yes, please merge, along with all the other open PRs for the landmark buildings.' (hub #65, 03:22 UTC 31 December 2026).",
   "second_check": null,
   "open_points": [
-   "The project's owner has not seen this model yet. Its name is a registered mark, so it needs their yes.",
    "Second check: pending (styles agent).",
    "The trade mark register still has to be searched by title. The project's owner has offered to do it (hub #65, 01:02 UTC 31 December 2026)."
   ]

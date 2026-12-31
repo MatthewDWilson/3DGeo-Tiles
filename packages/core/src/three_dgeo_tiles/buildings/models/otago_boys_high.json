@@ -123,7 +123,7 @@
     "note": "Architect of the redevelopment completed in 1983 (Wikipedia, on the school). He may have designed the wide roof over the middle."
    }
   ],
-  "design_copyright": "Lawson's design: expired by New Zealand's term (life plus 50 years) and by the policy's test, life plus 70, which ended with 1972. One roof is later: the wide one with a flat top over the old hall isn't in the view of 1890 or a photograph of 1968. The school got a new theatre there in a redevelopment by Ted McCoy, who died in 2018, so that roof may be his and still in copyright. It is a plain shape with four slopes, a flat top and a small vent, with heights from LiDAR. We kept it because the model would have a hole over the old hall without it. If the project's owner says no, that part gets the plain roof that a normal build makes from the same LiDAR.",
+  "design_copyright": "Lawson's design: expired by New Zealand's term (life plus 50 years) and by the policy's test, life plus 70, which ended with 1972. One roof is later: the wide one with a flat top over the old hall isn't in the view of 1890 or a photograph of 1968. The school got a new theatre there in a redevelopment by Ted McCoy, who died in 2018, so that roof may be his and still in copyright. It is a plain shape with four slopes, a flat top and a small vent, with heights from LiDAR. We kept it because the model would have a hole over the old hall without it. The project's owner has said yes to it. If someone objects later, that part gets the plain roof that a normal build makes from the same LiDAR.",
   "panorama_table": "Wikimedia Commons, Freedom of panorama table, New Zealand, Buildings: yes (read 31 December 2026). Not needed, because the design is out of copyright.",
   "heritage_law": "On the New Zealand Heritage List as No. 375, Category 1. A listing covers work on the building, not models of it.",
   "trademarks": "Not searched yet. The New Zealand register asks for a captcha, and we don't get round those. The project's owner makes the search by hand (row T22 of issue #361).",
@@ -142,11 +142,10 @@
    "The building's name and shape are not used in the project's branding, product names, logos or thumbnails, and nothing suggests that its owner endorses the project."
   ],
   "filled_by": "docs agent, 31 December 2026",
-  "approved_by": null,
+  "approved_by": "The project's owner, in general: 'I would like us to do a range of models for key buildings' (hub #65, 22:16 UTC 30 December 2026). After seeing the batch of ten models that this one is in, and asked about its later parts: 'All look good. Yes to all three under the same principles as the others.' (hub #65, 11:57 UTC 31 December 2026). The question was whether it may merge with its later parts shown as plain shapes: opt-in, and removed on request.",
   "second_check": null,
   "open_points": [
    "Second check: pending (styles agent).",
-   "The project's owner has not seen this model yet. Because of the later roof, it needs the owner's own yes.",
    "The search of New Zealand's trade mark register, which the project's owner makes (row T22 of issue #361)."
   ]
  },

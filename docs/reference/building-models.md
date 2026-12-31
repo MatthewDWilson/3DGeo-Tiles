@@ -21,15 +21,15 @@ Models of well-known buildings that the project has made itself. [ADR 0156](../d
 | Parliamentary Library | Wellington | 0.30 m; 0.16 m without the rooflights, which are left out | 0.55 m | 14,936 | Mostly out of copyright; the rear, rebuilt in the 1990s, may not be. A government building in use: opt-in, removed on request |
 | Parliament House | Wellington | 0.25 m; 0.22 m (median) on a survey not used for the shape | 0.29 m | 13,612 | Mostly out of copyright; the low storey of the 1990s behind the parapets may not be. A government building in use: opt-in, removed on request |
 | Public Trust Building | Wellington | 0.30 m; 0.15 m on the fronts and the tower | 0.43 m | 14,896 | Out of copyright; opt-in and removed on request |
-| Old Bank Arcade | Wellington | 0.24 m; 0.13 m on the fronts of No. 1 | 0.53 m | 14,884 | Out of copyright, with one open question; opt-in and removed on request |
+| Old Bank Arcade | Wellington | 0.24 m; 0.13 m on the fronts of No. 1 | 0.53 m | 14,884 | Out of copyright; the plain parts of the 1990s arcade may not be: opt-in, removed on request |
 | Auckland Town Hall | Auckland | 0.26 m; 0.17 m on the tower | 0.61 m | 14,908 | Out of copyright; opt-in and removed on request |
 | Clock tower building, University of Otago | Dunedin | 0.14 m; 0.10 m on the tower | 0.28 m; 2.58 m on the tower, which it loses | 14,976 | Out of copyright; opt-in and removed on request |
 | Knox Church | Dunedin | 0.14 m; 0.07 m on the spire | 0.92 m; the tower is missing | 14,020 | Out of copyright; opt-in and removed on request |
 | Victoria Clock Tower | Christchurch | 0.05 m; 0.15 m on a survey not used for the shape | 1.59 m; 1.36 m on the same second survey | 14,904 | Out of copyright; opt-in and removed on request |
 | Dunedin Law Courts | Dunedin | 0.21 m; 0.06 m on the tower | 0.22 m; 1.47 m on the tower, which becomes a wedge | 14,996 | Out of copyright; opt-in and removed on request |
-| Otago Boys' High School, main building | Dunedin | 0.13 m; 0.12 m on the front tower, 0.19 m on the back tower | 0.51 m; 2.40 m and 1.82 m on the towers, which lose their turrets | 14,988 | The design is out of copyright, but one later roof may not be: waits for the owner's yes; opt-in and removed on request |
+| Otago Boys' High School, main building | Dunedin | 0.13 m; 0.12 m on the front tower, 0.19 m on the back tower | 0.51 m; 2.40 m and 1.82 m on the towers, which lose their turrets | 14,988 | The design is out of copyright, but one later roof may not be: opt-in and removed on request |
 | Customhouse | Auckland | 0.18 m; 0.14 m on the tower, 0.34 m on the steep roofs | 0.35 m; 0.82 m on the tower and 2.40 m on the steep roofs, most of which it loses | 14,996 | Out of copyright; opt-in and removed on request |
-| Chief Post Office | Auckland | 0.21 m; 0.11 m on the front, 0.12 m on the towers | 0.51 m; 1.07 m on the front and 0.46 m on the towers | 14,992 | The design is out of copyright, but the later roofs and canopies may not be: waits for the owner's yes; opt-in, removed on request |
+| Chief Post Office | Auckland | 0.21 m; 0.11 m on the front, 0.12 m on the towers | 0.51 m; 1.07 m on the front and 0.46 m on the towers | 14,992 | The design is out of copyright, but the later roofs and canopies may not be: opt-in, removed on request |
 | ChristChurch Cathedral, before the 2011 earthquakes (the default) | Christchurch | 0.18 m on the roofs that still stand | 0.21 m on the same roofs; no tower or west front, which are gone | 14,698 | Out of copyright; opt-in and removed on request |
 | ChristChurch Cathedral, as surveyed in December 2024 | Christchurch | 0.15 m (median, not RMSE) from a 1 m grid | 0.31 m (median) | 7,954 | As above |
 
