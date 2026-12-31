@@ -1,0 +1,166 @@
+{
+ "name": "pah_homestead",
+ "title": "Pah Homestead",
+ "city": "Auckland",
+ "country": "NZL",
+ "completed": 1879,
+ "ids": {
+  "osm": [
+   "w130018784",
+   "w1387402356",
+   "w1387402354"
+  ],
+  "wikidata": "Q16896320",
+  "overture": [
+   "7f4594f9-b50e-489b-9d7c-bc594954a0f6",
+   "19814e05-adaf-4a4d-9ddd-b531aec44b68",
+   "b611e0e5-9c7f-4262-9196-7e7cd519887f"
+  ]
+ },
+ "anchor": {
+  "lon": 174.7630767,
+  "lat": -36.9145338,
+  "region": "nz",
+  "horizontal_crs": "EPSG:2193",
+  "easting": 1757054.0,
+  "northing": 5913157.0,
+  "vertical_crs": "EPSG:7839",
+  "height_m": 85.75,
+  "height_reference": "NZVD2016; the paving in front of the entrance porch. The ground at the far north end is about 1.2 m lower",
+  "method": "A point in the entrance porch, 1.7 m in front of the house's wall. The position and the direction of the walls come from LiDAR: planes fitted to every slope of the slate roofs, and the edges of the eaves"
+ },
+ "height_m": 21.1,
+ "model_licence": "CC-BY-4.0",
+ "model_credit": "3DGeo-Tiles building models",
+ "capture_method": "Measured from LiDAR and modelled in code.",
+ "made_by": "Written as code by the project's docs agent (Claude Opus 5.6) from the inputs listed here, 1 January 2027. No other 3D model was used or opened.",
+ "inputs": [
+  {
+   "kind": "lidar",
+   "title": "Auckland Part 1, New Zealand 2024 LiDAR (NZ24_Auckland), tile CL2_BA32_2024_1000_4603",
+   "author": "Ministry for the Environment, Regional Software Holdings Limited, Toitū Te Whenua Land Information New Zealand (2025); collected by Woolpert, distributed by OpenTopography and LINZ",
+   "licence": "CC-BY-4.0",
+   "url": "https://doi.org/10.5069/G9HH6H8T",
+   "date": "2024",
+   "used_for": "position and direction; every roof, the verandah and its two bows, the tower, the chimneys, the porch and the low buildings at the north end; the heights and distances from which the cameras of the photographs were worked out"
+  },
+  {
+   "kind": "photograph",
+   "title": "Pah Homestead from WSW (aerial).jpg",
+   "author": "Bjankuloski06",
+   "licence": "CC-BY-4.0",
+   "url": "https://commons.wikimedia.org/wiki/File:Pah_Homestead_from_WSW_(aerial).jpg",
+   "date": "2026-06-07",
+   "used_for": "measured, with its camera worked out from LiDAR: the entrance front, the wing, the kitchen, the porch, the tower and the chimneys; colours",
+   "sha1": "37be0a73f99902d1213ef99b7b8fd9264ba6b90a"
+  },
+  {
+   "kind": "photograph",
+   "title": "Pah Homestead from ENE (aerial).jpg",
+   "author": "Bjankuloski06",
+   "licence": "CC-BY-4.0",
+   "url": "https://commons.wikimedia.org/wiki/File:Pah_Homestead_from_ENE_(aerial).jpg",
+   "date": "2026-06-07",
+   "used_for": "measured, with its camera worked out from LiDAR: the garden front with the verandah, the bow, the tower and the balcony; colours",
+   "sha1": "a15d0b54af5c4f7f763dc0450360f004a42b2d2f"
+  },
+  {
+   "kind": "photograph",
+   "title": "Pah Homestead from above.jpg",
+   "author": "Bjankuloski06",
+   "licence": "CC-BY-4.0",
+   "url": "https://commons.wikimedia.org/wiki/File:Pah_Homestead_from_above.jpg",
+   "date": "2026-06-07",
+   "used_for": "measured, with its camera worked out from LiDAR: the skylight, the roof windows, the chimneys and the low buildings at the north end",
+   "sha1": "63e83b305668536342701b0c95a66a2d15e01203"
+  },
+  {
+   "kind": "photograph",
+   "title": "20221112 171109 Pah Homestead.jpg",
+   "author": "Prosperosity",
+   "licence": "CC-BY-4.0",
+   "url": "https://commons.wikimedia.org/wiki/File:20221112_171109_Pah_Homestead.jpg",
+   "date": "2022-11-12",
+   "used_for": "measured, with its camera worked out from LiDAR: the porch, the entrance and the glazed end of the verandah; colours",
+   "sha1": "61a82bec977e857918ac1eebc612f93f9fe1d13e"
+  },
+  {
+   "kind": "photograph",
+   "title": "Circa 1877 Monte Cecilia Homestead (12215250653).jpg",
+   "author": "GPS 56 from New Zealand",
+   "licence": "CC-BY-2.0",
+   "url": "https://commons.wikimedia.org/wiki/File:Circa_1877_Monte_Cecilia_Homestead_(12215250653).jpg",
+   "date": "2014-01-30",
+   "used_for": "measured, with its camera worked out from LiDAR: the entrance front and the north side of the wing",
+   "sha1": "e4a8b8ccda90f75ef7e9ab07174cfa5d732a36f8"
+  },
+  {
+   "kind": "photograph",
+   "title": "Auckland - Buildings - Historic Publicity Caption Exterior of 'The Pah' House, Auckland. Photographer T. Hann.jpg",
+   "author": "T. Hann; Archives New Zealand",
+   "licence": "CC-BY-2.0",
+   "url": "https://commons.wikimedia.org/wiki/File:Auckland_-_Buildings_-_Historic_Publicity_Caption_Exterior_of_'The_Pah'_House,_Auckland._Photographer_T._Hann.jpg",
+   "date": "1978",
+   "used_for": "measured, with its camera worked out from LiDAR: the north side, with its large arched window",
+   "sha1": "af4ea6342a8d5e33c16f9405d260f507395114fa"
+  },
+  {
+   "kind": "photograph",
+   "title": "Photos 152320 full.jpg",
+   "author": "Not named; published in the New Zealand Graphic",
+   "licence": "public domain",
+   "url": "https://commons.wikimedia.org/wiki/File:Photos_152320_full.jpg",
+   "date": "1913-06-18",
+   "used_for": "measured, with its camera worked out from LiDAR: the south end, the north side and the tower, from two of the pictures on the page",
+   "sha1": "ce4dbc125b693b2974b67219c400b424f25af81b"
+  }
+ ],
+ "accuracy": [
+  "A median of 0.06 m from 12,131 LiDAR points of 2024 higher than 86.5 m (0.75 m over the paving), measured in any direction, that the survey marks as building or leaves unmarked, over the model or within 0.5 m of the outline. 90% are within 0.16 m, and the RMSE is 0.19 m. Points of the trees that hang over the low buildings at the north end (411 of 12,542) were left out by hand, and some low plants are still in. The model was shaped from the same points, so this isn't an independent test.",
+  "By part, as RMSE: 0.07 m on the slate roofs of the main house, the wing, the link and the kitchen, 0.09 m on the verandah, 0.12 m on the tower, 0.19 m on the porch, 0.21 to 0.22 m on the low buildings at the north end, 0.34 m on the chimneys and their pots.",
+  "In six of the measured photographs the known corners fall within an RMS of 1.1 to 3.8 pixels, in pictures of 837 to 3,840 pixels. In the second picture of the 1913 page they fall within 6.8 pixels of the 883 that it is wide.",
+  "The upper windows of the south end are as they were in 1913, and the openings of the north side as they were in 1913 and 1978. Newer photographs show only parts of these sides, so later changes would be missed.",
+  "The windows under the verandah are partly hidden by posts, blinds and people. The sizes of the ones in the two bows are approximate.",
+  "The backs of the kitchen and of the stores, and the walls of the yards, aren't in any photograph with a licence that we can use. Their roofs are measured, and their walls are plain.",
+  "The heights of the floor and of the ground under the verandah are from photographs, and the ground is modelled only as a plain base.",
+  "Simplified: the holes of the verandah's boards are painted-on triangles, and the capitals, the brackets, the balusters and the corner stones are plain shapes. The blinds, gates, pipes, lamps, awnings and the machines in the yards are left out.",
+  "Colours: judged from the photographs of 2022 and 2026."
+ ],
+ "rights": {
+  "architects": [
+   {
+    "name": "Edward Mahoney",
+    "died": 1895,
+    "note": "Architect of the house of 1877 to 1879 (1824 to 28 April 1895). The builders were Keane and Jenkinson (Heritage New Zealand, List No. 89)."
+   }
+  ],
+  "design_copyright": "Expired for Mahoney by New Zealand's term (life plus 50 years) and by the policy's test, life plus 70, which ended with 1965. The parts that the model shows of the old house belong to his design: Heritage New Zealand says that it \"included a formal entry portico, wide verandahs and large semi-circular bay windows\", and the pictures of 1902 and 1913 show the tower, the garden front, the verandah and its glazed end with the shapes that they have now. We found no old picture of the entrance front. The house was restored in 1985 and again before it opened as a gallery in 2010, and no designer of a new outside part is named. The one part we know to be new is a store for works of art, built in 2010 against the north wall of the yard. Nobody is named as its designer, so it is probably still in copyright. The model shows the low buildings there only as plain shapes from LiDAR. That part rests on New Zealand's freedom of panorama under the project owner's general rule, and it can be left out if someone objects.",
+  "panorama_table": "Wikimedia Commons, Freedom of panorama table, New Zealand, Buildings: yes (read 31 December 2026). Needed only for the store of 2010. The rest of the design is taken as out of copyright.",
+  "heritage_law": "On the New Zealand Heritage List as No. 89, The Pah (Former), Category 1. A listing covers work on the building, not models of it.",
+  "trademarks": "Not searched yet. The New Zealand register asks for a captcha, and we don't get round those. The project's owner makes the search by hand (row T34 of issue #361).",
+  "other": "Heritage New Zealand says that the house stands on the site of Whataroa Pā, of which \"no surface evidence remains\". None of the text that we read calls the house or its ground wāhi tapu, so the rule of section 5.4 of the policy doesn't seem to apply. The letter asks all the same (see the open points). We read about 80,000 of the page's 220,000 characters word for word, and the rest as a summary. The model shows only the buildings, and nothing of the ground. It has no signs or logos.",
+  "owner_terms": "Auckland Council owns the house, and The Arts House Trust runs the gallery in it. The trust's page of terms says nothing about pictures or models of the building, or about its name.",
+  "archived": "Copies of the photographs' licence details, read on 1 January 2027, are kept by the docs agent outside the repository."
+ },
+ "decision": {
+  "outcome": "use with conditions",
+  "design": "expired",
+  "opt_in": true,
+  "remove_on_request": true,
+  "release_alone": "after letters",
+  "conditions": [
+   "A letter goes to the building's owner before the model is released on its own, for example on Zenodo.",
+   "The building's name and shape are not used in the project's branding, product names, logos or thumbnails, and nothing suggests that its owner endorses the project."
+  ],
+  "filled_by": "docs agent, 1 January 2027",
+  "approved_by": null,
+  "second_check": null,
+  "open_points": [
+   "Second check: pending (styles agent).",
+   "The project's owner has not seen this model yet, and decides on the store of 2010, whose designer we could not find.",
+   "The house stands on or close to the site of the pā Whataroa (Heritage New Zealand). It is not recorded as wāhi tapu, but before the model is released on its own, the letter asks which iwi or hapū hold mana whenua here, and asks them whether they object; the project's owner decides with their answer.",
+   "The search of New Zealand's trade mark register, which the project's owner makes (row T34 of issue #361)."
+  ]
+ },
+ "checked": "2027-01-01"
+}

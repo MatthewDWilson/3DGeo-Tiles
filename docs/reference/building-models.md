@@ -39,6 +39,7 @@ Models of well-known buildings that the project has made itself. [ADR 0156](../d
 | Bath House (Rotorua Museum) | Rotorua | 0.22 m in any direction; 0.34 m on the turrets | 0.57 m; 2.21 m on the turrets, most of which it loses | 14,990 | The parts added from 1982 to 2011 may be in copyright: opt-in, removed on request |
 | Riccarton House | Christchurch | 0.08 m in any direction; 0.11 m on the chimneys | 0.63 m; 1.74 m on the chimneys, which it loses | 9,336 | Taken as out of copyright; opt-in and removed on request |
 | Old Government House | Auckland | 0.16 m in any direction; 0.07 m on the cornice and parapets | 0.56 m; 0.49 m on the cornice and parapets, and no porch | 12,292 | Taken as out of copyright, but the small porch may not be: opt-in, removed on request |
+| Pah Homestead | Auckland | 0.19 m in any direction; 0.07 m on the slate roofs | 0.72 m, without the verandah and the porch; 0.61 m on the roofs of the main house | 14,958 | Taken as out of copyright, except a store of 2010; opt-in and removed on request |
 | ChristChurch Cathedral, before the 2011 earthquakes (the default) | Christchurch | 0.18 m on the roofs that still stand | 0.21 m on the same roofs; no tower or west front, which are gone | 14,698 | Out of copyright; opt-in and removed on request |
 | ChristChurch Cathedral, as surveyed in December 2024 | Christchurch | 0.15 m (median, not RMSE) from a 1 m grid | 0.31 m (median) | 7,954 | As above |
 
@@ -836,3 +837,35 @@ Distance from the LiDAR points of 2024, in any direction, in metres:
 - **Not seen:** the side of the left wing, the yard and the back. Their roofs are measured, but their walls are plain.
 - **Rights:** Mason died in 1897. Nobody is named for the later parts. Those listed from 1868 to 1916 are more than 100 years old. The small porch in front is later than 1913, and may still be in copyright.
 - **The site:** the house stands on or close to the site of a pā, Te Reuroa (Heritage New Zealand). Before the model is released on its own, we ask the iwi or hapū concerned.
+
+## Pah Homestead, Auckland
+
+![Left: plain grey blocks. Right: the model, a cream two-storey house with slate roofs, a tower with arched windows, tall chimneys and a verandah that swells into two round bows with small balconies on top](../evidence/building-models/pah-homestead-current-code.jpg)
+
+*Left: what the code makes today from the same LiDAR and the main outline. The verandah has an outline of its own on the map, which isn't drawn here. Right: the model, from the garden side. Drawn with a simple script, not in the viewer. LiDAR: Ministry for the Environment, Regional Software Holdings Limited and Toitū Te Whenua Land Information New Zealand, CC BY 4.0.*
+
+Edward Mahoney designed this house in Hillsborough for James Williamson. It was built from 1877 to 1879, and is an arts centre now.
+
+Distance from the LiDAR points of 2024, in any direction, in metres:
+
+| Part | Points | The model, RMSE | Today's code, RMSE |
+|---|---|---|---|
+| All, above 86.5 m, without the verandah and the porch | 9,786 | 0.21 | 0.72 |
+| Roofs of the main house | 3,069 | 0.07 | 0.61 |
+| Wing | 1,058 | 0.07 | 0.55 |
+| Link between them | 260 | 0.07 | 0.58 |
+| Kitchen | 468 | 0.07 | 0.14 |
+| Tower | 464 | 0.12 | 1.36 |
+| Chimneys | 154 | 0.34 | 1.39 |
+| Long low range | 1,020 | 0.22 | 0.24 |
+| Stores at the north end | 2,723 | 0.21 | 0.53 |
+| Verandah | 2,028 | 0.09 | not compared |
+| Entrance porch | 304 | 0.19 | not compared |
+
+- **What it adds:** the tower, the verandah with its bows and balconies, the porch, the windows, the wide eaves with their brackets, and the chimneys.
+- **No better than today's code:** the roof of the long low range.
+- **Sizes:** the roofs and the verandah from LiDAR, and the walls from photographs of 1913, 1978, 2014, 2022 and 2026, whose cameras were worked out from LiDAR.
+- **May have changed since:** the upper windows of the south end (1913) and the openings of the north side (1913 and 1978).
+- **Not seen:** the backs of the kitchen and of the stores. Their roofs are measured, but their walls are plain.
+- **Three outlines:** the map has the verandah and the porch as separate roofs. A build must leave out all three outlines for this model.
+- **Rights:** Mahoney died in 1895. A store of 2010 at the north end has no named designer, and the model has it only as a plain shape.

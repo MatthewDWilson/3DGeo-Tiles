@@ -41,6 +41,7 @@ DIGESTS = {
     "public_trust_wellington": "37b85b5ec9cc8811",
     "st_mary_of_the_angels_wellington": "4ed7b313a0a87d93",
     "old_government_house_auckland": "40cca29311979194",
+    "pah_homestead": "d567fcc4abb8ea61",
     "riccarton_house": "0f28b7d325e43448",
     "rotorua_bath_house": "bd26e648f1781016",
     "sacred_heart_timaru": "13b4e4e599e1af83",
@@ -828,3 +829,25 @@ def test_old_government_house_matches_its_measurements() -> None:
     assert cornice[:, 0].min() == pytest.approx(-16.41, abs=1e-3)
     assert cornice[:, 0].max() == pytest.approx(16.41, abs=1e-3)
     assert cornice[:, 1].min() == pytest.approx(-0.74, abs=1e-3)
+
+
+def test_pah_homestead_matches_its_measurements() -> None:
+    """The heights and distances that LiDAR gives for the roofs, the tower and the verandah."""
+    m = models.build("pah_homestead")
+    turn = np.radians(-73.1)
+    c, s = np.cos(turn), np.sin(turn)
+
+    def points(material: str) -> np.ndarray:
+        v = np.concatenate([q.vertices for q in m.solids if q.material == material])
+        return np.stack([v[:, 0] * c + v[:, 1] * s, v[:, 1] * c - v[:, 0] * s, v[:, 2] + 85.75], 1)
+
+    slate, iron = points("slate"), points("iron")
+    assert slate[:, 2].max() == pytest.approx(104.34, abs=1e-3)  # under the tower's lantern
+    house = slate[(np.abs(slate[:, 2] - 95.10) < 1e-3) & (slate[:, 0] > -12)]
+    assert house[:, 0].min() == pytest.approx(-10.77, abs=1e-3)
+    assert house[:, 0].max() == pytest.approx(11.6, abs=1e-3)
+    assert house[:, 1].min() == pytest.approx(0.55, abs=1e-3)
+    verandah = iron[(iron[:, 0] > -14) & (iron[:, 2] < 92)]
+    assert verandah[:, 0].max() == pytest.approx(9.9 + 6.28, abs=0.05)  # the bow of the south end
+    assert verandah[:, 1].max() == pytest.approx(22.26 + 6.28, abs=0.05)  # the bow of the garden
+    assert verandah[:, 2].min() == pytest.approx(89.82, abs=0.03)
