@@ -240,6 +240,19 @@ needs_node = pytest.mark.skipif(validator_main() is None, reason="run `pixi run 
 
 
 @needs_node
+def test_no_photo_gives_no_evidence() -> None:
+    """A site without imagery: the job carries no photo, and no file is opened."""
+    line = shapely.LineString([(0, 0), (40, 0)])
+    job = {
+        "lines": [("a", shapely.to_wkb(line, hex=True))],
+        "dem": "no-such-dem.tif",
+        "dsm": "no-such-dsm.tif",
+        "ortho": None,
+        "evidence": {},
+    }
+    assert barrier_evidence(job) == {"lines": {}}
+
+
 def test_barriers_tile_validates(tmp_path: Path) -> None:
     """One GLB with a primitive per material kind (fence, wall, hedge, rail), textured
     where the style has a texture, the hedge's leaf cards cut out (ADR 0102), and one

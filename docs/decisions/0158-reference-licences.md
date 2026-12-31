@@ -24,7 +24,7 @@ Citing a page for a fact copies none of its text, so no licence is broken. But t
 
 1. `references` stays a list of strings, so `catalogue.json` does not change shape.
 2. `vegetation/library/reference_licences.json` (schema beside it, with a `version`) records:
-   - `allowed`: `CC-BY-4.0`, `CC0-1.0` and `public-domain`;
+   - `allowed`: `CC-BY-4.0`, `CC0-1.0` and `public-domain`, and from 31 December the older CC BY versions (see the note below);
    - `hosts`: one licence for every page of a host, with `evidence` (where the host states it);
    - `urls`: one licence for one reference, for hosts that license item by item (Commons, iNaturalist, papers by `doi:`). It wins over the host's;
    - `judgements`: for a model with no open source, the reason for the judgement call;
@@ -45,3 +45,7 @@ Citing a page for a fact copies none of its text, so no licence is broken. But t
 - The `unchecked` list counts the work left: 1,530 references in 444 models at the start (17 of them flora's desert plants, merged in 0.288.0) (92 models have only repository references, and each needs an open source or a judgement).
 - One file serves trees and flora's plants.
 - The licence of a source is recorded once, with its evidence, and the V7 record can be built from it.
+
+## Note, 31 December 2026: older CC BY versions
+
+The owner asked on hub #65 whether photographs and sources under CC BY 2.0, 2.5 and 3.0 may be used, and answered: "yes, any appropriate licence is fine, which those are". Like 4.0, these versions allow any use with credit and have no share-alike or non-commercial term. `allowed` now lists `CC-BY-2.0`, `CC-BY-2.5`, `CC-BY-3.0` and `CC-BY-3.0-NZ` (the New Zealand port, used by Flora of New Zealand and nzflora.info), and the file's version is 1.1.0. A further ported version is added to `allowed` when a source first needs it. Licences with a share-alike or non-commercial term (CC BY-SA, CC BY-NC) stay outside `allowed`.

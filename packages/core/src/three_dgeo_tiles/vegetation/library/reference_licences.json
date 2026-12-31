@@ -1,6 +1,10 @@
 {
- "version": "1.0.0",
+ "version": "1.1.0",
  "allowed": [
+  "CC-BY-2.0",
+  "CC-BY-2.5",
+  "CC-BY-3.0",
+  "CC-BY-3.0-NZ",
   "CC-BY-4.0",
   "CC0-1.0",
   "public-domain"
@@ -13,8 +17,7 @@
   },
   "www.nzflora.info": {
    "licence": "CC-BY-3.0-NZ",
-   "evidence": "https://www.nzflora.info/about.html",
-   "alongside_only": true
+   "evidence": "https://www.nzflora.info/about.html"
   }
  },
  "urls": {
@@ -747,9 +750,6 @@
    "https://en.wikipedia.org/wiki/Crataegus_laevigata"
   ],
   "creosote": [],
-  "crown_fern": [
-   "https://www.nzflora.info/factsheet/taxon/Blechnum-discolor.html"
-  ],
   "crownshaft_palm": [],
   "cryptomeria_medium": [
    "https://data.rbge.org.uk/herb/E00913213",
