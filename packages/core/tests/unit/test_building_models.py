@@ -60,6 +60,7 @@ DIGESTS = {
     "bond_store_wellington": "a2af573704b9a284",
     "our_city_christchurch": "2e830df922b52ee8",
     "hokitika_government_buildings": "34f086fe537755f4",
+    "old_government_building_christchurch": "152a810e40393293",
 }
 
 
@@ -1079,3 +1080,25 @@ def test_hokitika_government_buildings_match_their_measurements() -> None:
     assert [door[:, 0].min(), door[:, 0].max()] == pytest.approx([-2.05, -0.45], abs=0.02)
     assert door[:, 2].max() == pytest.approx(4.7, abs=0.03)
     assert v["sash"][:, 2].max() == pytest.approx(18.5, abs=0.01), "the flagpole"
+
+
+def test_old_government_building_christchurch_matches_its_measurements() -> None:
+    """The roofs, the parapets and the back walls from LiDAR, and the windows and the brick from
+    the photographs, in the building's own axes: x along the front, y to the back."""
+    m = models.build("old_government_building_christchurch").placed(-180.40, (0, 0), 0)
+    m = m.placed(0, (0, 0), -5.35)
+    v = {k: np.concatenate([q.vertices for q in m.solids if q.material == k]) for k in ("cream", "roof", "brick", "glass", "render")}  # noqa: E501  # fmt: skip
+    cream, roof, brick = v["cream"], v["roof"], v["brick"]
+    assert cream[:, 2].max() == pytest.approx(27.78, abs=0.03), "the block behind the pediment"
+    ends = cream[np.abs(cream[:, 0]) > 30]
+    assert ends[:, 2].max() == pytest.approx(26.33, abs=0.02), "the parapets of the ends"
+    assert [ends[:, 0].min(), ends[:, 0].max()] == pytest.approx([-40.05, 40.05], abs=0.02)
+    assert roof[:, 2].max() == pytest.approx(27.23, abs=0.02), "the storey on the roof"
+    assert [brick[:, 0].min(), brick[:, 0].max()] == pytest.approx([-39.25, 39.25], abs=0.02)
+    assert [brick[:, 1].min(), brick[:, 1].max()] == pytest.approx([-12.76, 12.15], abs=0.02)
+    assert brick[:, 2].max() == pytest.approx(21.65, abs=0.02)
+    assert v["render"][:, 2].max() == pytest.approx(30.12, abs=0.02), "the chimneys"
+    # the end roofs lie open behind their parapets, 0.5 m below the top of the cornice
+    for x in (-34.0, 34.0):
+        over = [q for q in m.solids if q.vertices[:, 0].min() < x < q.vertices[:, 0].max() and q.vertices[:, 1].min() < -9.0 < q.vertices[:, 1].max()]  # noqa: E501  # fmt: skip
+        assert max(q.vertices[:, 2].max() for q in over) == pytest.approx(23.06, abs=0.03)

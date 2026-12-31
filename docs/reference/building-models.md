@@ -50,6 +50,7 @@ Models of well-known buildings that the project has made itself. [ADR 0156](../d
 | Head Office and Bond Store (Wellington Museum) | Wellington | 0.16 m in any direction; 0.09 m on the roof and its dormers | 0.57 m; 0.57 m on the same roof | 14,770 | The design is out of copyright, but the plain lift tower behind it may not be: opt-in, removed on request |
 | Our City Ōtautahi (former Municipal Chambers) | Christchurch | 0.16 m in any direction, on the main roofs | 0.19 m on the same roofs; no turret, gables or chimneys of the right shape | 11,544 | The design is out of copyright, but two plain boxes on the roof may not be: opt-in, removed on request |
 | Former Government Buildings (Seddon House) | Hokitika | 0.11 m in any direction, on the roofs and parapets | 0.37 m on the same points; no parapet, windows or columns | 14,224 | The design is out of copyright, but the plain parapet of unknown date may not be: opt-in, removed on request |
+| Old Government Building | Christchurch | 0.30 m in any direction; 0.11 m on the parapets and the cornice | 0.51 m; 0.88 m on the parapets and the cornice | 14,968 | The design is out of copyright, but a plain later storey on the roof may not be: opt-in, removed on request |
 | ChristChurch Cathedral, before the 2011 earthquakes (the default) | Christchurch | 0.18 m on the roofs that still stand | 0.21 m on the same roofs; no tower or west front, which are gone | 14,698 | Out of copyright; opt-in and removed on request |
 | ChristChurch Cathedral, as surveyed in December 2024 | Christchurch | 0.15 m (median, not RMSE) from a 1 m grid | 0.31 m (median) | 7,954 | As above |
 
@@ -1129,3 +1130,27 @@ Distance from the LiDAR points of May 2020, in any direction, in metres:
 - **Not seen in a photograph:** the back, the right end and most of the left end. They are plain brick walls with white bands in the model.
 - **Left out:** the statue of Richard Seddon in front, and an annexe at the right end that was gone by August 2021.
 - **Rights:** Campbell died in 1942. We don't know who designed the plain parapet that replaced the first cornice and pediments, or when.
+
+## Old Government Building, Christchurch
+
+![Left: a plain grey block with a few ragged steps on the roof. Right: the model, a long three-storey building with a pale stone ground storey, red brick above, windows under curved and pointed hoods, a pediment on four columns in the middle, a balustrade, a white cornice, and three arches under columns at the right end](../evidence/building-models/old-government-christchurch-current-code.jpg)
+
+*Left: what the code makes today from the same LiDAR. Right: the model, from the north-west. Drawn with a simple script, not in the viewer. LiDAR: Christchurch City Council, Environment Canterbury and Toitū Te Whenua Land Information New Zealand, CC BY 4.0.*
+
+Government offices on Cathedral Square, designed by Joseph Clarkson Maddison in 1909 and opened in 1913. The building is now part of a hotel.
+
+Distance from the LiDAR points of January 2021, in any direction, in metres:
+
+| Part | Points | The model, RMSE | Today's code, RMSE |
+|---|---|---|---|
+| All points above 8 m | 60,396 | 0.30 | 0.51 |
+| The parapets and the cornice | 7,164 | 0.11 | 0.88 |
+| The walls | 1,111 | 0.34 | 0.96 |
+
+The first two rows use a sample of 5,000 points each. The walls leave out 305 points of a low roof or awning at the west end, which isn't in the model.
+
+- **What it adds:** the parapets and the balustrade, the cornice, the pediment and its columns, the open storeys at the west end, and the windows and doors.
+- **Sizes:** the roofs, the parapets, the back walls and the ground from LiDAR. The front and the west end come from five photographs, from 2006 to 2025, whose cameras were worked out from LiDAR.
+- **Not seen in a photograph:** the back, most of the east end, and the roofs. The back is a plain wall in the model, and the colour of the roofs is a guess.
+- **Left out:** the words on the front, the hotel's signs and the flagpole.
+- **Rights:** Maddison died in 1923. We don't know who designed the storey set back on the roof, or when. It is a plain block in the model.

@@ -1,0 +1,161 @@
+{
+ "name": "old_government_building_christchurch",
+ "title": "Old Government Building, Cathedral Square, Christchurch",
+ "city": "Christchurch",
+ "country": "NZL",
+ "completed": 1913,
+ "ids": {
+  "osm": [
+   "w101166213"
+  ],
+  "wikidata": "Q28792688",
+  "overture": [
+   "a3afc35e-e97e-4570-8b90-aa7f8143b775"
+  ]
+ },
+ "anchor": {
+  "lon": 172.6385011,
+  "lat": -43.5311471,
+  "region": "nz",
+  "horizontal_crs": "EPSG:2193",
+  "easting": 1570789.88,
+  "northing": 5180136.006,
+  "vertical_crs": "EPSG:7839",
+  "height_m": 5.35,
+  "height_reference": "NZVD2016; the pavement of Worcester Street in front of the door",
+  "method": "Inside the building, about 13 m behind the middle of the front. The direction, the roofs, the parapets and the back walls come from LiDAR points. The front and the end to Cathedral Square come from five photographs whose cameras were worked out from the parapets, the cornice and the ground of the same survey. The outline in OpenStreetMap reaches about 1.8 m too far at the back"
+ },
+ "height_m": 24.77,
+ "model_licence": "CC-BY-4.0",
+ "model_credit": "3DGeo-Tiles building models",
+ "capture_method": "Measured from LiDAR and modelled in code.",
+ "made_by": "Written as code by the project's docs agent (Claude Opus 5.6) from the inputs listed here, 1 January 2027. No other 3D model was used or opened.",
+ "inputs": [
+  {
+   "kind": "lidar",
+   "title": "Christchurch, Canterbury, New Zealand 2020-2021 LiDAR (NZ20_Canterbury), tile CL2_BX24_2020_1000_1415",
+   "author": "Christchurch City Council and Environment Canterbury Regional Council (copyright), Toitū Te Whenua Land Information New Zealand; collected by Landpro; distributed by OpenTopography and LINZ",
+   "licence": "CC-BY-4.0",
+   "url": "https://doi.org/10.5069/G9KD1W3T",
+   "date": "2021-01-22 to 2021-01-25 UTC (from the time stamps of the points)",
+   "used_for": "position and direction; the roofs, the parapets, the main cornice, the storey set back on the roof and the back walls; the ground; the heights and distances from which the cameras of the photographs were worked out"
+  },
+  {
+   "kind": "lidar",
+   "title": "Canterbury - Christchurch LiDAR 1m DSM (2024-2025), tile BX24_10000_0202",
+   "author": "Toitū Te Whenua Land Information New Zealand, Aerial Surveys, Environment Canterbury",
+   "licence": "CC-BY-4.0",
+   "url": "https://nz-elevation.s3-ap-southeast-2.amazonaws.com/canterbury/christchurch_2024-2025/dsm_1m/2193/collection.json",
+   "date": "2024-12-09 to 2025-01-19",
+   "used_for": "a check of the roofs after the model was made"
+  },
+  {
+   "kind": "photograph",
+   "title": "Chch Wikicon 2025 Friday Photowalk PA21.jpg",
+   "author": "Paora",
+   "licence": "CC0-1.0",
+   "url": "https://commons.wikimedia.org/wiki/File:Chch_Wikicon_2025_Friday_Photowalk_PA21.jpg",
+   "date": "2025-05-16",
+   "used_for": "measured, with its camera worked out together with the four others: the right half of the front, nearly square on",
+   "sha1": "f992ab6b8a7040e6558566a37d2132201cedf91d"
+  },
+  {
+   "kind": "photograph",
+   "title": "Old Government Building in Christchurch, New Zealand 2006 01.jpg",
+   "author": "Tina Ivano",
+   "licence": "CC-BY-2.0",
+   "url": "https://commons.wikimedia.org/wiki/File:Old_Government_Building_in_Christchurch,_New_Zealand_2006_01.jpg",
+   "date": "2006-03-12",
+   "used_for": "measured, with its camera worked out together with the four others: the corner of the front and the end to Cathedral Square; colours",
+   "sha1": "e7da2ae1babaac50431347a61d8e8c7d2813473b"
+  },
+  {
+   "kind": "photograph",
+   "title": "Old Government Building in Christchurch, New Zealand 2006 03.jpg",
+   "author": "Tina Ivano",
+   "licence": "CC-BY-2.0",
+   "url": "https://commons.wikimedia.org/wiki/File:Old_Government_Building_in_Christchurch,_New_Zealand_2006_03.jpg",
+   "date": "2006-03-12",
+   "used_for": "measured, with its camera worked out together with the four others: the middle of the front and its door; colours",
+   "sha1": "d967940d59146576f4b94794192f93de6bd78300"
+  },
+  {
+   "kind": "photograph",
+   "title": "The Old Government Building, Christchurch, NZ.jpg",
+   "author": "Robert Cutts",
+   "licence": "CC-BY-2.0",
+   "url": "https://commons.wikimedia.org/wiki/File:The_Old_Government_Building,_Christchurch,_NZ.jpg",
+   "date": "2007-01-17",
+   "used_for": "measured, with its camera worked out together with the four others: the front from the left, the first windows of the left end; colours",
+   "sha1": "bbf8cc58502cf3b48d558bf1deb81a109f2e9d2a"
+  },
+  {
+   "kind": "photograph",
+   "title": "The Old Government Building Christchurch..jpg",
+   "author": "Bernard Spragg",
+   "licence": "CC0-1.0",
+   "url": "https://commons.wikimedia.org/wiki/File:The_Old_Government_Building_Christchurch..jpg",
+   "date": "2015-06-21",
+   "used_for": "measured, with its camera worked out together with the four others: the end to Cathedral Square",
+   "sha1": "1fa5fe7038ade99ecbaaf9869eefa1c8c07a938f"
+  },
+  {
+   "kind": "photograph",
+   "title": "The former Government Building, Christchurch, NZ.jpg",
+   "author": "Robert Cutts",
+   "licence": "CC-BY-2.0",
+   "url": "https://commons.wikimedia.org/wiki/File:The_former_Government_Building,_Christchurch,_NZ.jpg",
+   "date": "2007-01-17",
+   "used_for": "looked at, not measured: the end to Cathedral Square; colours",
+   "sha1": "7bd9ad75684107226b0f62ac53872eb62793933c"
+  }
+ ],
+ "accuracy": [
+  "All points above 8 m, without trees over the edge: a median of 0.04 m and an RMSE of 0.30 m from a sample of 5,000 of 60,396 LiDAR points of January 2021, measured in any direction; 85% are within 0.3 m. The parapets and the cornice have an RMSE of 0.11 m. The model was shaped from the same points, so this isn't an independent test.",
+  "The walls have an RMSE of 0.34 m (1,111 points). That leaves out 305 points of a low roof or awning in front of the arches, 4 m above the pavement, which stood there in January 2021 and isn't in the model; with them it is 0.69 m.",
+  "Against the 1 m surface model of December 2024 to January 2025, the flat roofs and the storey on the roof are within about 0.1 m. That survey wasn't used to make the model, but most of the building was the same in both.",
+  "The front and the end to Cathedral Square come from five photographs. The known points fall within 0.7 to 6 pixels (median) of where they should be. The front is taken as symmetrical: its left half is seen only at a slant.",
+  "Not seen in any open photograph: the back, which is a plain wall here; most of the left end behind its first windows; and the roofs, whose colour and material are a guess. The storey on the roof is a plain block without its windows. The dark box in front of it stands for something that LiDAR shows and no photograph explains.",
+  "Left out: the lettering on the front, the hotel's signs, the flagpole, machines on the low roof at the right, and the awning.",
+  "Simplified: the capitals are plain, the row of small blocks under the cornice is one band, and the rough stone of the ground storey has only its courses. Judged by eye: how deep the mouldings are.",
+  "Colours: judged from the photographs of 2006 and 2007. The brick is one even colour here."
+ ],
+ "rights": {
+  "architects": [
+   {
+    "name": "Joseph Clarkson Maddison",
+    "died": 1923,
+    "note": "Named as the architect by Heritage New Zealand (List No. 301). He had a private office in Christchurch."
+   }
+  ],
+  "design_copyright": "Expired for the design of 1909. Maddison died in 1923, which is past New Zealand's term (life plus 50 years) and the policy's test, life plus 70. The government had the building made, so it may have been Crown copyright. The Intellectual Property Office says that this lasts 100 years from the end of the year in which a work was made, which ended by 2013 (we couldn't open the Act itself). Heritage New Zealand says that the balustrade was taken off in 1960 and replaced by a plain parapet, and that a replica of the first parapet was put back later; the photographs of March 2006 show it. A copy of Maddison's parapet adds no new design. The storey set back on the roof is later than the building. None of the pages that we read mentions it, so we don't know its designer or date. If that designer died after 1956, this part may still be in copyright. It is a plain block here. It rests on New Zealand's freedom of panorama, under the project owner's general rule, and can be left out if someone objects.",
+  "panorama_table": "Wikimedia Commons, Freedom of panorama table, New Zealand, Buildings: yes (read 31 December 2026). Needed only if the designer of the storey on the roof has rights in it.",
+  "heritage_law": "On the New Zealand Heritage List as No. 301, Historic Place Category 1, since 5 April 1984. A listing covers work on the building, not models of it.",
+  "trademarks": "Not searched yet. The New Zealand register asks for a captcha, and we don't get round those. The project's owner makes the search by hand (row T45 of issue #361).",
+  "other": "The words on the front and the hotel's signs are not in the model. Heritage New Zealand's page has a heading for iwi and hapū, and we saw no text under it. The other pages that we read say nothing about the Māori history of the site, and none calls it a wāhi tapu. Puāri Pā stood on the river in what is now the central city.",
+  "owner_terms": "Part of a hotel, the Heritage Christchurch, says Heritage New Zealand's page. Wikipedia says that the city council bought the building in 1991 and sold it to the Symphony Group in 1995. We don't know who owns it now. We found no terms about pictures of its outside.",
+  "archived": "Copies of the photographs' licence details, read on 1 January 2027, are kept by the docs agent outside the repository."
+ },
+ "decision": {
+  "outcome": "use with conditions",
+  "design": "expired",
+  "opt_in": true,
+  "remove_on_request": true,
+  "release_alone": "after letters",
+  "conditions": [
+   "A letter goes to the building's owner before the model is released on its own, for example on Zenodo.",
+   "The building's name and shape are not used in the project's branding, product names, logos or thumbnails, and nothing suggests that its owner endorses the project."
+  ],
+  "filled_by": "docs agent, 1 January 2027",
+  "approved_by": null,
+  "second_check": null,
+  "open_points": [
+   "Second check: pending (styles agent).",
+   "The project's owner has not seen this model yet.",
+   "Who designed the storey set back on the roof, and when, isn't known. The letter asks.",
+   "We found nothing about the Māori history of the site. Before the model is released on its own, the letter goes to Ngāi Tahu too. It asks which hapū holds mana whenua here, and we ask them whether they object; the project's owner decides with their answer.",
+   "The search of New Zealand's trade mark register, which the project's owner makes (row T45 of issue #361)."
+  ]
+ },
+ "checked": "2027-01-01"
+}
