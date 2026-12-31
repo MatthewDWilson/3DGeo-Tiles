@@ -17,24 +17,22 @@ The shrubs and the bunchgrass of the set are in ``shrub_models`` and ``grass_mod
 **Built** as solid bodies whose ribs and spines are drawn on the skin (a modelled rib costs
 two sides), and as bent strips of drawn leaves, front and back, as the ferns' fronds.
 
-**From the sources** (read 31 December 2026, named in ``catalogue.json``; mostly English
-Wikipedia, since the floras' sites refuse automated reading):
+**From the sources**, all CC BY, CC0 or in the public domain (the owner's rule of 30 December
+2026), read 31 December 2026 and named in ``catalogue.json``:
 
-- barrel (*F. wislizeni*): 0.91-1.83 m tall, about 0.69 m across, 15-28 ribs, flowers yellow
-  to red-orange on top;
-- hedgehog (*E. engelmannii*): 20 stems or more, 3.8-8.9 cm by up to 64 cm, about 10 ribs,
-  spines that hide the stem, magenta flowers near the top;
-- organ pipe (*S. thurberi*): stems about 15 cm thick to 5 m, 12-19 ribs, up to 3.5 m wide;
-- *E. ingens*: 6-8 m, branches 3.5-7.5 cm thick with five ridges (drawn thicker, see below);
-- *E. resinifera*: to 0.61 m tall and 2 m wide;
-- sotol (*D. wheeleri*): leaves 35-100 cm in a sphere, stalk to 5 m and 3 cm thick;
-- *Y. elata*: 1.2-4.5 m, leaves 25-95 cm by 0.2-1.3 cm in dense spirals at the stem tips.
+- barrel (*F. wislizeni*): to 2 m or more, often 25 ribs;
+- hedgehog (*E. engelmannii*): large clumps, stems 10-30 cm by 5-6 cm, 11-14 ribs;
+- organ pipe (*S. thurberi*): 5-20 stems or more from the base, 3-7 m, 15-20 cm thick, 12-17
+  ribs;
+- *E. candelabrum*: 7.6 m, a short trunk, a dome of crowded branches 6.1-7.6 m across;
+  *E. cooperi*: branches 8-12 cm thick or more;
+- *E. resinifera*: 30-50 cm in cultivation, to 2 m in the wild;
+- sotol (*D. wheeleri*): leaves to 1 m, inflorescence 3-5 m;
+- *Y. elata*: 0.9-4.6 m, sometimes 7 m; leaves 51-76 cm by 3-10 mm; flowers May to July.
 
-**Judgements:** the size drawn within each range, the number of stems, branches and leaves,
-the tree euphorbia's crown width and trunk, and all colours.
-The tree euphorbia stands for five species, so its limbs are 16 cm thick and its branches
-12 cm. That is a judgement too (the M12 agent's review): a web search's summary gave 10-15 cm
-for the main branches of *E. abyssinica*, but the floras' pages could not be read to check.
+**Judgements** (no open source gave a figure): the size drawn within each range, the number of
+stems, branches and leaves, the tree euphorbia's trunk and the thickness of its limbs, the
+width of the cushion euphorbia and of the sotol's ball of leaves, and all colours.
 """
 
 from __future__ import annotations
@@ -51,6 +49,7 @@ from three_dgeo_tiles.vegetation.fern_models import _frond
 from three_dgeo_tiles.vegetation.grass_models import F, _cross, _horizontal, _rgb, _stroke, _unit
 from three_dgeo_tiles.vegetation.shrub_models import _finish, _funnel, _petal, _shade
 from three_dgeo_tiles.vegetation.wetland_models import Img
+from three_dgeo_tiles.vegetation.wetland_models import _finish as _fringed
 
 if TYPE_CHECKING:
     from three_dgeo_tiles.vegetation.instancing import Model
@@ -69,7 +68,7 @@ SEEDS: dict[str, int] = {
 #: Height as built, without the flower stalks (m).
 HEIGHT_M: dict[str, float] = {
     "barrel_cactus": 1.1,
-    "hedgehog_cactus": 0.4,
+    "hedgehog_cactus": 0.3,
     "organ_pipe_cactus": 4.2,
     "candelabra_euphorbia": 7.0,
     "cushion_euphorbia": 0.5,
@@ -78,9 +77,9 @@ HEIGHT_M: dict[str, float] = {
 }
 
 
-#: The candelabra euphorbia's crown radius (m): a judgement, from grown specimens in Arizona
-#: 11-15 ft across; no source gives it for wild trees.
-CROWN_M = 2.6
+#: The candelabra euphorbia's crown radius (m): *E. candelabrum* is given as 7.6 m tall
+#: with a crown 6.1-7.6 m across.
+CROWN_M = 3.0
 
 
 # -- solid bodies --------------------------------------------------------------------------
@@ -156,7 +155,7 @@ def hedgehog_cactus() -> Model:
     for k in range(n):
         q = math.sqrt((k + 0.3) / n)
         out = _horizontal(k * _GOLDEN)
-        length = 0.43 * (1.0 - 0.38 * q) * rng.uniform(0.88, 1.0)
+        length = 0.32 * (1.0 - 0.38 * q) * rng.uniform(0.88, 1.0)
         lean = math.radians(24.0) * q
         axis = UP * math.cos(lean) + out * math.sin(lean)
         r = rng.uniform(0.038, 0.044)
@@ -170,11 +169,12 @@ def hedgehog_cactus() -> Model:
     return b.model(name, "generated (arid_models)")
 
 
-def organ_pipe_cactus() -> Model:
-    """Sixteen columns that leave a short common foot outwards and turn upright."""
+def _pipes() -> list[tuple[list[F], float, float]]:
+    """The organ pipe cactus's sixteen columns, which leave a short common foot outwards and
+    turn upright: each one's path, its radius and the turn of its skin."""
     name = "organ_pipe_cactus"
     rng = np.random.default_rng([SEEDS[name], 31])
-    b = Builder()
+    pipes = []
     n = 16
     for k in range(n):
         q = math.sqrt((k + 0.2) / n)
@@ -193,9 +193,28 @@ def organ_pipe_cactus() -> Model:
         low = path[-1]
         for t in (0.5, 1.0):
             path.append(low + (UP + lean) * (top - r - low[1]) * t)
+        pipes.append((path, r, rng.uniform(0, 1)))
+    return pipes
+
+
+def organ_pipe_cactus() -> Model:
+    """Sixteen round-tipped columns from one foot (:func:`_pipes`)."""
+    name = "organ_pipe_cactus"
+    b = Builder()
+    for path, r, turn in _pipes():
         pts, rad = _domed(path, r, 3, 1.3)
-        _body(b, f"leaves_{name}", pts, rad, 8, 16, 0.34, rng.uniform(0, 1))
+        _body(b, f"leaves_{name}", pts, rad, 8, 16, 0.34, turn)
     return b.model(name, "generated (arid_models)")
+
+
+def _organ_pipe_twin() -> Builder:
+    """Every second column, nearly twice as thick, so that they still show from a few hundred
+    metres; the default twin is one ball."""
+    b = Builder()
+    for path, r, _ in _pipes()[::2]:
+        pts = np.array([path[0], path[2], path[-1] + UP * r * 1.3])
+        b.tube("leaves_mid", pts, np.array([r * 1.6, r * 1.8, r * 1.5]), 4)
+    return b
 
 
 def candelabra_euphorbia() -> Model:
@@ -340,18 +359,22 @@ def sotol() -> Model:
     return b.model(name, "generated (arid_models)")
 
 
+#: The soaptree yucca's three stems: foot, bend and top (outwards and up, m), the radius, and
+#: whether it flowers.
+YUCCA_HEADS = (
+    ((0.0, 0.0), (0.05, 1.1), (0.02, 2.3), 0.10, True),
+    ((0.03, 0.12), (0.36, 0.5), (0.42, 1.45), 0.09, True),
+    ((0.02, 0.75), (-0.30, 1.05), (-0.36, 1.85), 0.08, False),
+)
+
+
 def yucca_soaptree() -> Model:
     """A trunk that forks once near its foot and once higher, three heads of stiff leaves,
     a skirt of dead ones under each, and a flower stalk on two of them."""
     name = "yucca_soaptree"
     rng = np.random.default_rng([SEEDS[name], 31])
     b = Builder()
-    heads = (
-        ((0.0, 0.0), (0.05, 1.1), (0.02, 2.3), 0.10, True),
-        ((0.03, 0.12), (0.36, 0.5), (0.42, 1.45), 0.09, True),
-        ((0.02, 0.75), (-0.30, 1.05), (-0.36, 1.85), 0.08, False),
-    )
-    for k, (p0, p1, p2, r, blooms) in enumerate(heads):
+    for k, (p0, p1, p2, r, blooms) in enumerate(YUCCA_HEADS):
         az = _horizontal(0.7 if k < 2 else 1.9)  # the heads are not all in one plane
         path = np.array([az * x + UP * y for x, y in (p0, p1, p2)])
         b.tube("skirt_cabbage", path, np.array([r * 1.15, r, r * 1.25]), 7, v_scale=1.5)
@@ -367,6 +390,19 @@ def yucca_soaptree() -> Model:
         if blooms:
             _plume(b, name, top, 1.35, 0.34)
     return b.model(name, "generated (arid_models)")
+
+
+def _yucca_twin() -> Builder:
+    """The three stems, each with a round head; the default twin is one ball on a trunk."""
+    from three_dgeo_tiles.vegetation.amazon_models import lobe
+
+    b = Builder()
+    for k, (p0, p1, p2, r, _) in enumerate(YUCCA_HEADS):
+        az = _horizontal(0.7 if k < 2 else 1.9)
+        path = np.array([az * x + UP * y for x, y in (p0, p1, p2)])
+        b.tube("bark", path, np.array([r * 1.15, r, r * 1.6]), 4)
+        lobe(b, path[-1] + UP * 0.06, (0.46, 0.50, 0.46), nu=6, nv=3, mat="leaves_mid")
+    return b
 
 
 # -- drawn skins ---------------------------------------------------------------------------
@@ -518,7 +554,11 @@ def _cushion_stems() -> bytes:
 def _blades(seed: int, size: tuple[int, int], blades: int, foot: float, width: float,
             colours: tuple[str, ...], edge: str) -> bytes:  # fmt: skip
     """Narrow stiff leaves side by side, fanning a little from the foot of the card to
-    points at uneven heights; ``edge``: the colour of the toothed or thready margin."""
+    points at uneven heights; ``edge``: the colour of the toothed or thready margin.
+
+    About half of the card is leaf, and the texels beside a leaf keep some alpha: with 37%
+    leaf and none, the whole head fell below the alpha cut-off at about 150 m, where a card
+    is a pixel or two wide, and only the yucca's stems were left."""
     w, h = size
     rng = np.random.default_rng([seed, 11])
     img = np.zeros((h, w, 4), dtype=np.uint8)
@@ -532,24 +572,24 @@ def _blades(seed: int, size: tuple[int, int], blades: int, foot: float, width: f
         line = ((x0, h - 1.0), (x1, h * 0.5), (x2, y2))
         _stroke(img, line, width * 1.35, 4.0, _rgb(edge), 0.6 * g, 1.0 * g)
         _stroke(img, line, width, 2.0, rgb, 0.62 * g, 1.08 * g)
-    return _cut(img)
+    return _fringed(img, 1.0, 1)
 
 
 @cache
 def _sotol_leaves() -> bytes:
     greens = ("#8fa085", "#9dac92", "#82957c")
-    return _blades(955, (256, 512), 9, 0.30, 17.0, greens, "#b9a878")
+    return _blades(955, (256, 512), 14, 0.34, 18.0, greens, "#b9a878")
 
 
 @cache
 def _yucca_leaves() -> bytes:
     greens = ("#8a9c70", "#99a97c", "#7b9068")
-    return neutral(_blades(956, (192, 512), 8, 0.35, 13.0, greens, "#d6d2b4"))
+    return neutral(_blades(956, (192, 512), 14, 0.45, 10.5, greens, "#d6d2b4"))
 
 
 @cache
 def _yucca_skirt() -> bytes:
-    return _blades(957, (192, 384), 8, 0.6, 14.0, ("#b09c78", "#9c8a6a", "#c2b08c"), "#8a795c")
+    return _blades(957, (192, 384), 10, 0.6, 14.0, ("#b09c78", "#9c8a6a", "#c2b08c"), "#8a795c")
 
 
 @cache
@@ -651,6 +691,14 @@ TEXTURES: dict[str, Callable[[], bytes]] = {
     "flower_sotol.png": _sotol_plume,
     "flower_yucca_soaptree.png": _yucca_flowers,
 }
+#: Mid-range twins drawn here instead of by ``instancing.mid_model``'s general rule.
+MID_TWINS: dict[str, Callable[[], Builder]] = {
+    "organ_pipe_cactus": _organ_pipe_twin,
+    "yucca_soaptree": _yucca_twin,
+}
+#: Half the crowns' lift: at 150 m the columns were 7% brighter than the full model with all of
+#: it, and 28% darker with none.
+MID_LIFTS: dict[str, float] = {"organ_pipe_cactus": 0.5}
 MODELS: dict[str, Callable[[], Model]] = {
     "barrel_cactus": barrel_cactus,
     "candelabra_euphorbia": candelabra_euphorbia,
