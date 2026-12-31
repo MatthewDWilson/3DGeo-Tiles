@@ -329,8 +329,10 @@ def middle_parts(
     parts: Sequence[Part], cutout: Cutout, seasonal: tuple[str, ...]
 ) -> tuple[Part, ...] | None:
     """The parts of the middle version, in the model's order, or None when the model is
-    small enough to be its own, or hardly gets lighter. Parts whose names start with ``seasonal`` (flowers, fruit)
-    are thinned and enlarged as the leaves are, but don't count towards the crown."""
+    small enough to be its own, or hardly gets lighter.
+
+    Parts whose names start with ``seasonal`` (flowers, fruit) are thinned and enlarged as
+    the leaves are, but don't count towards the crown."""
     if sum(len(q.indices) // 3 for q in parts) <= KEEP_UNDER:
         return None
     is_bark = [q.name.startswith("bark") for q in parts]
