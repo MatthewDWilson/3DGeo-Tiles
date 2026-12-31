@@ -339,7 +339,8 @@ def vegetation_mode(histogram: dict[str, int], cfg: dict[str, Any]) -> str:
 #: The closed-canopy code's version (ADR 0099), in the stage fingerprint when it is on.
 CLOSED_CANOPY_ALGORITHM = "3"
 #: The crown-fill code's version (ADR 0100), in the stage fingerprint when it is on.
-CROWN_FILL_ALGORITHM = "4"  # 4: full-cell, decorrelated lattice jitter
+CROWN_FILL_ALGORITHM = "5"  # 4: full-cell, decorrelated lattice jitter; 5: radius
+#   spread, none under survey LiDAR, filled trees labelled "rule:" (amendment, 2027-01-01)
 #: ADR 0106: smoothed patch outlines (``vegetation.patch_smooth_m``); in the fingerprint
 #: only where the setting is on.
 PATCH_SMOOTH_ALGORITHM = "1"
@@ -423,7 +424,16 @@ def vegetation_cell(job: dict[str, Any]) -> dict[str, Any]:
     if job.get("crown_fill"):  # ADR 0100: closed forest from a smooth canopy raster
         cf = job["crown_fill"]
         trees = fill_crowns(
-            trees, labels, raw, sm, float(cf["radius_per_m"]), float(cf.get("spacing_m", 8.0))
+            trees,
+            labels,
+            raw,
+            sm,
+            float(cf["radius_per_m"]),
+            float(cf.get("spacing_m", 8.0)),
+            radius_spread=float(cf.get("radius_spread", 0.0)),
+            observed=shapely.from_wkb(bytes.fromhex(job["observed"]))
+            if job.get("observed")
+            else None,
         )
     hollow = _hollow_crowns(trees, tops, labels, hag, wx0, wy1, res, job.get("min_relative_fill"))
 
@@ -478,6 +488,7 @@ def vegetation_cell(job: dict[str, Any]) -> dict[str, Any]:
                 "height": round(t.height, 3),
                 "crown_area": round(t.crown_area, 3),
                 "crown_radius": round(t.crown_radius, 3),
+                **({"filled": True} if t.filled else {}),
                 "ground": round(ground, 3),
                 "base": round(base, 3),
                 "top": round(ground + t.height, 3),
@@ -1374,6 +1385,12 @@ class VegetationStage:
                     else {}
                 ),
                 **({"crown_fill": dict(cfg["crown_fill"])} if cfg.get("crown_fill") else {}),
+                # ADR 0100 amendment: no crown fill where survey LiDAR has data (ADR 0145)
+                **(
+                    {"observed": shapely.to_wkb(shapely.intersection(observed_fp, cbm), hex=True)}
+                    if cfg.get("crown_fill") and observed_fp is not None
+                    else {}
+                ),
                 "mid_block_m": float(mid_cfg["block_res_m"]) if mid_on else 0.0,
                 "mid_min_height_m": float(mid_cfg.get("min_height_m", 2.0)),
                 **(
@@ -1649,7 +1666,10 @@ class VegetationStage:
                     "height_source": veg_hs(t["x"], t["y"]),
                     "lod": "n/a",
                     "reconstruction_method": (
-                        f"CHM peak + watershed crown; archetype {kind} ({detail})"
+                        f"rule: crown-fill lattice in a merged crown (ADR 0100); "
+                        f"archetype {kind} ({detail})"
+                        if t.get("filled")
+                        else f"CHM peak + watershed crown; archetype {kind} ({detail})"
                     ),
                     "synthetic_appearance": 1,
                     "style_profile": style.ref,
