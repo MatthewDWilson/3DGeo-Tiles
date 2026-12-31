@@ -2,6 +2,11 @@
 
 All notable changes to 3DGeo-Tiles are recorded here. The format loosely follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions follow [Semantic Versioning](https://semver.org); see `VERSIONING.md` for the project's policy and why it starts at 0.1.0.
 
+## [0.294.0] — 2026-12-31
+
+### Fixed
+- **Footpaths under a shelter on a bridge lie on the deck** (register row 48; approved by the owner on hub #65, 31 December 2026). Their height came from the LiDAR surface, which is the shelter's roof there, so they hung above Grafton Bridge as wavy ribbons. They now take the height of the deck beside them. QA counts them (`bridges.under_roof`).
+
 ## [0.293.0] — 2026-12-31
 
 ### Changed

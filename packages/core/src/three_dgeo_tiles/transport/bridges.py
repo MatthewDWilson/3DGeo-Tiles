@@ -22,12 +22,17 @@ Last, the profile is limited to ``max_grade``: it becomes its lower envelope wit
 slope, which removes anything the DSM sees *above* the deck (an overpass, trees) while
 keeping real ramps. Stations more than ``OCCLUDED_M`` above that envelope are treated
 as occluded and re-interpolated from the others before the envelope is taken again.
+
+**Under an open roof** (a shelter over a footpath on the bridge) the DSM is the roof, not
+the deck: the footpaths of Grafton Bridge at Auckland were drawn up to 3 m above the road
+beside them. :class:`DeckHeights` takes the height there from a deck beside it, or fills
+it in from the stations without a roof.
 """
 
 from __future__ import annotations
 
 import json
-from collections.abc import Callable, Mapping
+from collections.abc import Callable, Iterable, Mapping, Sequence
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
@@ -49,6 +54,12 @@ GROUND, DECK, TUNNEL = "ground", "deck", "tunnel"
 #: A profile station this far above the grade-limited envelope is occluded (overpass,
 #: trees) and is re-interpolated from its neighbours.
 OCCLUDED_M = 0.5
+#: Overture building classes that are a roof on posts, without walls.
+OPEN_ROOFS = frozenset({"roof", "shelter", "carport"})
+#: A DSM cell this close to an open roof's outline may still show the roof.
+ROOF_EDGE_M = 0.5
+#: Decks whose mapped edges are this close touch: mapped widths are often narrower.
+TOUCH_M = 2.0
 
 
 def range_kind(level: int, flags: list[str] | tuple[str, ...]) -> str:
@@ -108,6 +119,72 @@ def split_parts(rec: Mapping[str, Any], min_length_m: float = 0.5) -> list[Part]
         piece = substring(geom, a, b, normalized=True)
         if piece.geom_type == "LineString" and piece.length >= min_length_m:
             out.append(Part(kind, piece, a, b, lv))
+    return out
+
+
+@dataclass(frozen=True)
+class DeckLine:
+    """The centreline of one mapped bridge part, its mapped width and level."""
+
+    line: BaseGeometry
+    width_m: float
+    level: int = 1
+
+
+def mapped_level(source_properties: str | None) -> int:
+    """The ``level`` Overture gives a building; 0, the ground, when it gives none."""
+    return int(json.loads(source_properties or "{}").get("level") or 0)
+
+
+def deck_lines(
+    recs: Iterable[Mapping[str, Any]], width_by_class: Mapping[str, float], default_m: float
+) -> list[DeckLine]:
+    """The bridge parts of ``transport`` records, in the records' order."""
+    out = []
+    for r in recs:
+        if r.get("geometry") is None:
+            continue
+        w = r.get("width_m")
+        width = (
+            float(w)
+            if w is not None and not pd.isna(w) and float(w) > 0
+            else float(width_by_class.get(str(r.get("class")), default_m))
+        )
+        # a part mapped as a bridge without a level is above the ground all the same
+        out += [DeckLine(p.line, width, max(p.level, 1)) for p in split_parts(r) if p.kind == DECK]
+    return out
+
+
+def open_roofs_on_decks(
+    footprints: Iterable[tuple[str, str | None, int, BaseGeometry]],
+    lines: Sequence[DeckLine],
+    min_share: float,
+    margin_m: float,
+) -> dict[str, list[int]]:
+    """The open roofs that lie on mapped bridges, by plan position alone: feature id, and
+    the indices in ``lines`` of the bridge parts that carry it.
+
+    ``footprints`` are ``(feature id, class, mapped level, outline)``. One counts when its
+    class is an open roof (:data:`OPEN_ROOFS`) and at least ``min_share`` of it lies on
+    bridges mapped at its own level or lower, within ``margin_m`` of their edges. A roof
+    mapped below the bridge is under it. The buildings stage (roofs left out) and the
+    transport stage (deck heights) share this one definition.
+    """
+    if not lines:
+        return {}
+    areas = [d.line.buffer(d.width_m / 2 + margin_m) for d in lines]
+    tree = shapely.STRtree(areas)
+    out: dict[str, list[int]] = {}
+    for fid, cls, level, geom in footprints:
+        if cls not in OPEN_ROOFS or level < 1 or geom.area <= 0:
+            continue
+        near = [int(i) for i in np.sort(tree.query(geom, predicate="intersects"))]
+        carry = [i for i in near if lines[i].level <= level]
+        if not carry:
+            continue
+        on = geom.intersection(shapely.union_all([areas[i] for i in carry])).area
+        if on >= min_share * geom.area:
+            out[fid] = carry
     return out
 
 
@@ -220,6 +297,101 @@ def deck_profile(
     z = np.maximum(limited, ground)
     steps = (round(float(z[0] - ground[0]), 2), round(float(z[-1] - ground[-1]), 2))
     return DeckProfile(st, z, ground, source, round(share, 4), round(clipped, 4), steps)
+
+
+#: How :class:`DeckHeights` came to a profile: from the DSM as anywhere; beside a deck
+#: whose height the roofed stations took; filled in from the stations without a roof;
+#: or roofed with nothing to go by, so the DSM's height stays.
+MEASURED, BESIDE, FILLED, ROOFED = "measured", "beside", "filled", "roofed"
+
+
+class DeckHeights:
+    """Deck profiles that do not take an open roof on the bridge for the deck.
+
+    ``decks`` are the site's bridge parts, ``roofs`` the outlines of the open roofs on
+    them (:func:`open_roofs_on_decks`). For DSM samples under a roof:
+
+    1. the height of a deck at the same level that touches this one (within ``touch_m``)
+       and has no roof over its middle;
+    2. without one, no value, so that the profile is filled in from the other stations;
+    3. where nothing is left to measure, the profile stays as the DSM gives it.
+
+    A deck that no roof reaches gets exactly :func:`deck_profile`.
+    """
+
+    def __init__(
+        self,
+        decks: Sequence[DeckLine],
+        roofs: Sequence[BaseGeometry],
+        dsm: Callable[[Any, Any], FloatArray],
+        dem: Callable[[Any, Any], FloatArray],
+        cfg: Mapping[str, Any],
+        touch_m: float,
+    ) -> None:
+        self.dsm, self.dem, self.cfg, self.touch_m = dsm, dem, cfg, touch_m
+        self.roofs = shapely.buffer(shapely.union_all(list(roofs)), ROOF_EDGE_M) if roofs else None
+        self.decks = list(decks) if roofs else []
+        self._tree = shapely.STRtree([d.line for d in self.decks])
+        self._beside: dict[int, DeckProfile] = {}
+        if self.roofs is not None:
+            shapely.prepare(self.roofs)
+
+    def profile(self, deck: DeckLine) -> tuple[DeckProfile, str]:
+        """The deck's profile, and how it was found."""
+        plain = deck_profile(deck.line, deck.width_m, self.dsm, self.dem, self.cfg)
+        if self.roofs is None or not self.roofs.intersects(
+            deck.line.buffer(max(deck.width_m / 4, 0.1))
+        ):
+            return plain, MEASURED
+        beside = self._neighbours(deck)
+        used = {"roof": False, "beside": False}
+
+        def dsm(x: FloatArray, y: FloatArray) -> FloatArray:
+            v = np.array(self.dsm(x, y), dtype=np.float64)
+            under = shapely.contains_xy(self.roofs, x, y)
+            if not under.any():
+                return v
+            used["roof"] = True
+            at = shapely.points(np.asarray(x)[under], np.asarray(y)[under])
+            z, best = np.full(len(at), np.nan), np.full(len(at), np.inf)
+            for other, prof in beside:
+                far = shapely.distance(other.line, at)
+                near = (far < best) & (far <= other.width_m / 2 + deck.width_m + self.touch_m)
+                s = shapely.line_locate_point(other.line, at)
+                z[near] = np.interp(s, prof.stations, prof.z)[near]
+                best[near] = far[near]
+            used["beside"] |= bool(np.isfinite(z).any())
+            v[under] = z
+            return v
+
+        prof = deck_profile(deck.line, deck.width_m, dsm, self.dem, self.cfg)
+        if not used["roof"]:
+            return plain, MEASURED
+        if prof.source == "fallback":
+            return plain, ROOFED
+        return prof, BESIDE if used["beside"] else FILLED
+
+    def _neighbours(self, deck: DeckLine) -> list[tuple[DeckLine, DeckProfile]]:
+        """Decks at the same level that touch ``deck`` along at least half its length and
+        have no roof over their middle, with their profiles."""
+        assert self.roofs is not None
+        out = []
+        widest = max(d.width_m for d in self.decks)
+        reach = (deck.width_m + widest) / 2 + self.touch_m
+        for i in np.sort(self._tree.query(deck.line, predicate="dwithin", distance=reach)):
+            other = self.decks[int(i)]
+            if other.level != deck.level or other.line.equals(deck.line):
+                continue
+            touch = (deck.width_m + other.width_m) / 2 + self.touch_m
+            along = deck.line.intersection(other.line.buffer(touch, cap_style="flat")).length
+            if along < deck.line.length / 2 or self.roofs.intersects(other.line):
+                continue
+            if int(i) not in self._beside:
+                self._beside[int(i)] = deck_profile(
+                    other.line, other.width_m, self.dsm, self.dem, self.cfg
+                )
+            out.append((other, self._beside[int(i)]))
+        return out
 
 
 def grade_envelope(st: FloatArray, z: FloatArray, grade: float) -> FloatArray:
