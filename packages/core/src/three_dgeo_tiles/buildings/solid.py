@@ -23,6 +23,13 @@ kept only if it lies on, or just beside, a **solid surface**:
    several echoes. A spire, a tower or a plant room on the roof has few, and then the
    building keeps all its points.
 
+**In a survey with tree classes** some branches are left unclassified, and ``prepare``
+gives them the building class as well. There, only a model that stands well above its
+building's solid roof is looked at again (:func:`roofs_under_leaves`). What stands over
+the roof must look like leaves (``min_over_leaf_share``) and be next to points the survey
+does mark as a tree: a chimney or a plant room can have several echoes too, but no tree
+beside it.
+
 The plane is fitted as z = ax + by + c, in closed form: no linear-algebra library is
 involved, so the result doesn't depend on the processor.
 """
@@ -62,6 +69,8 @@ AREA_CELL_M = 0.5
 GROUND_CELL_M = 1.0
 #: Points this far above the solid roof stand over it (m).
 OVER_ROOF_M = 1.0
+#: Points this far around an outline are read with it, so that its roof is whole (m).
+ROOF_REACH_M = 5.0
 #: With a smaller share of its points on a solid surface, a roof may just be rough.
 MIN_SOLID_SHARE = 0.5
 
@@ -247,4 +256,64 @@ def clean(
     for axis in "xyz":
         writer[f"scale_{axis}"], writer[f"offset_{axis}"] = 0.001, "auto"
     pdal.Pipeline(json.dumps([writer]), arrays=[merged]).execute()
+    return out
+
+
+def roofs_under_leaves(
+    laz: Sequence[str],
+    polys: Mapping[str, BaseGeometry],
+    tops: Mapping[str, float],
+    cfg: Mapping[str, Any],
+) -> dict[str, float]:
+    """Of the buildings whose model's highest point is ``tops``, those that stand more than
+    ``over_m`` above their solid roof because of leaves: the height up to which their points
+    are roof (``OVER_ROOF_M`` above the solid one). At least ``min_near_tree_share`` of the
+    points over the roof must be within ``near_tree_m`` of a point of ``tree_classes`` that
+    stands over it too."""
+    fids = sorted(f for f in tops if f in polys)
+    if not fids or not laz:
+        return {}
+    near = shapely.union_all([shapely.box(*polys[f].buffer(ROOF_REACH_M).bounds) for f in fids])
+    wanted = ",".join(f"Classification[{c}:{c}]" for c in (6, *cfg["tree_classes"]))
+    parts = []
+    for f in laz:
+        stages: list[dict[str, Any]] = [
+            {"type": "readers.las", "filename": f},
+            {"type": "filters.range", "limits": wanted},
+            {"type": "filters.crop", "polygon": near.wkt},
+        ]
+        pipe = pdal.Pipeline(json.dumps(stages))
+        if pipe.execute():
+            a = pipe.arrays[0]
+            pts = np.column_stack([a[c].astype(np.float64) for c in ("X", "Y", "Z")])
+            parts.append((pts, a["NumberOfReturns"] <= 1, a["Classification"] == 6))
+    if not parts:
+        return {}
+    every, ones, six = (np.concatenate([p[k] for p in parts]) for k in range(3))
+    xyz, one, marked = every[six], ones[six], every[~six]
+    if not len(xyz) or not len(marked):
+        return {}
+    solid = solid_points(xyz, one, cfg)
+    pi, fi = shapely.STRtree([polys[f] for f in fids]).query(
+        shapely.points(xyz[:, :2]), predicate="within"
+    )
+    out: dict[str, float] = {}
+    for k, fid in enumerate(fids):
+        mine = pi[fi == k]
+        z, roof = xyz[mine, 2], solid[mine]
+        if roof.sum() < MIN_ROOF_POINTS:
+            continue
+        top = float(np.percentile(z[roof], 99.5))
+        if tops[fid] <= top + float(cfg["over_m"]):
+            continue
+        over = z > top + OVER_ROOF_M
+        several = float(cfg["min_over_leaf_share"])
+        if over.sum() < MIN_ROOF_POINTS or np.mean(~one[mine][over]) < several:
+            continue
+        tree = marked[marked[:, 2] > top]
+        if not len(tree):
+            continue
+        dist, _ = cKDTree(tree).query(xyz[mine][over])
+        if np.mean(dist < float(cfg["near_tree_m"])) >= float(cfg["min_near_tree_share"]):
+            out[fid] = top + OVER_ROOF_M
     return out

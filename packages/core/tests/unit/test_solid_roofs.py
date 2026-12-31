@@ -215,3 +215,25 @@ def test_only_where_the_survey_has_no_tree_classes() -> None:
     assert not survey_has_classes({"1": 900, "2": 500, "6": 80}, trees)  # Tucson
     assert not survey_has_classes({"1": 900, "5": 0}, trees)
     assert survey_has_classes({"1": 900, "2": 500, "5": 1}, trees)
+
+
+def test_with_tree_classes_only_leaves_beside_a_marked_tree_go(tmp_path: Path) -> None:
+    """The same several-echo points stand over three roofs. Only over the first does the
+    survey mark a tree there too; the second is a chimney, far from its tree. The third
+    model isn't above its solid roof."""
+    polys = {f: _outline(x, 0, 10) for f, x in (("house", 0), ("chimney", 40), ("low", 80))}
+    parts: list[tuple[Any, int, Any]] = []
+    for x in (0, 40, 80):
+        parts += [
+            (_roof(x, 0, 10, 0.5), 6, True),
+            (_tree(x + 4, 4, 2, 9, 14, n=150), 6, _tree_echoes(150)),
+        ]
+    parts.append((_tree(4, 4, 2.5, 9, 15, n=400), 5, _tree_echoes(400)))
+    parts.append((_tree(54, 4, 2, 9, 15, n=400), 5, _tree_echoes(400)))
+    parts.append((_tree(84, 4, 2.5, 9, 15, n=400), 5, _tree_echoes(400)))
+    laz = [_write(tmp_path / "in.laz", parts)]
+    out = solid.roofs_under_leaves(laz, polys, {"house": 14.0, "chimney": 14.0, "low": 7.0}, CFG)
+    assert list(out) == ["house"]
+    assert out["house"] < 9
+    assert solid.roofs_under_leaves(laz, polys, {}, CFG) == {}
+    assert solid.roofs_under_leaves([], polys, {"house": 14.0}, CFG) == {}

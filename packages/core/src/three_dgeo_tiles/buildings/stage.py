@@ -23,7 +23,7 @@ from __future__ import annotations
 import hashlib
 import json
 import math
-from collections.abc import Mapping
+from collections.abc import Collection, Mapping
 from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any
@@ -1027,6 +1027,33 @@ def check_surface(
     return out
 
 
+def check_leaves(
+    job: Mapping[str, Any],
+    batch_dir: Path,
+    features: dict[str, Feature],
+    polys: Mapping[str, BaseGeometry],
+    class6: dict[str, FloatArray],
+    skip: Collection[str] = (),
+) -> dict[str, int]:
+    """Look again at the models that stand above their solid roof because of leaves, in a
+    survey with tree classes (``solid_roofs``, ADR 0016). Replaces them in ``features`` and
+    their points in ``class6``; returns how many points were left out of each. ``skip``:
+    buildings left alone, as those under a bridge, whose points above are the deck."""
+    tops = {
+        fid: float(f.vertices[:, 2].max())
+        for fid, f in features.items()
+        if fid in polys and fid not in skip and _has_model(f)
+    }
+    limits = solid.roofs_under_leaves(job["laz"], polys, tops, job["leaves"])
+    removed: dict[str, int] = {}
+    for fid, limit in sorted(limits.items()):
+        high = class6[fid][:, 2] > limit
+        removed[fid] = int(high.sum())
+        class6[fid] = class6[fid][~high]
+    roofer_again(job, batch_dir / "leaves", features, {f: polys[f] for f in removed}, limits)
+    return removed
+
+
 def process_batch(job: dict[str, Any]) -> dict[str, Any]:
     """One L2-cell batch (runs in a worker process). See the module docstring."""
     base_style = Style(job["style"], "")
@@ -1063,9 +1090,14 @@ def process_batch(job: dict[str, Any]) -> dict[str, Any]:
     checked = SurfaceChecked()
     if dsm is not None and job.get("surface_check"):
         checked = check_surface(job, batch_dir, features, polys, class6, dsm)
+    under_leaves = (
+        check_leaves(job, batch_dir, features, polys, class6, under_deck)
+        if job.get("leaves")
+        else {}
+    )
     left_out = {
-        fid: under_deck.get(fid, 0) + checked.removed.get(fid, 0)
-        for fid in under_deck.keys() | checked.removed.keys()
+        fid: under_deck.get(fid, 0) + checked.removed.get(fid, 0) + under_leaves.get(fid, 0)
+        for fid in under_deck.keys() | checked.removed.keys() | under_leaves.keys()
     }
     ortho = rasterio.open(job["ortho"]) if job["ortho"] else None
     terrain_at = TerrainAt(job["terrain_meshes"], job["l3_size"])
@@ -1261,6 +1293,7 @@ def process_batch(job: dict[str, Any]) -> dict[str, Any]:
         },
         "under_deck": sorted(under_deck),
         "solid_roofs": None if trees is None else trees.summary(),
+        "under_leaves": sorted(under_leaves),
     }
 
 
@@ -2554,7 +2587,8 @@ class BuildingsStage:
     # 33: a bridge deck's points are left out of the buildings below it (ADR 0016, #381)
     # 34: open roofs that stand on a bridge are left out (ADR 0016)
     # 35: trees over a roof are left out where the survey has no tree classes (ADR 0016)
-    algorithm_version = "35"
+    # 36: also over single roofs where it has them (ADR 0016)
+    algorithm_version = "36"
     writes_tileset = True  # tiles.version enters the fingerprint (ADR 0087)
     # context (ADR 0072): each building's context label selects its style rule
     upstream: tuple[str, ...] = ("prepare", "features", "terrain", "context")
@@ -2923,9 +2957,11 @@ class BuildingsStage:
         door_terrain = TerrainAt(terrain_meshes, grid.cell_size(leaf))
         # Trees over a roof, only at a survey that doesn't tell trees apart (ADR 0016).
         solid_cfg = cfg.get("solid_roofs")
+        leaves_cfg = None  # at one that does: only models above their solid roof
         if solid_cfg:
             hist = json.loads((prep.dir / lidar["histogram"]).read_text(encoding="utf-8"))
             if survey_has_classes(hist["before_aoi"], solid_cfg["tree_classes"]):
+                leaves_cfg = solid_cfg if solid_cfg.get("over_m") is not None else None
                 solid_cfg = None
         jobs: dict[str, dict[str, Any]] = {}
         for l2 in sorted(owned):
@@ -2938,6 +2974,7 @@ class BuildingsStage:
                 "roofer": str(roofer),
                 "surface_check": cfg.get("surface_check"),
                 "solid_roofs": solid_cfg,
+                "leaves": leaves_cfg,
                 "decks": [
                     (shapely.to_wkb(d.line, hex=True), d.width_m, d.level)
                     for d in decks.lines_near(
@@ -3466,6 +3503,8 @@ class BuildingsStage:
                     for k in ("no_roof", "only_trees", "structure")
                 },
             }
+        if leaves_cfg and results:
+            qa["under_leaves"] = sorted(f for r in results.values() for f in r["under_leaves"])
         if bridge_lines and results:
             qa["under_deck"] = sorted(fid for r in results.values() for fid in r["under_deck"])
         write_json(ws.path / "buildings_qa.json", qa)
