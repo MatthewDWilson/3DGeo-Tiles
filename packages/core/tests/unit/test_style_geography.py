@@ -223,8 +223,25 @@ def test_the_detailed_preset_is_default_plus_street_detail_and_a_pack_by_region(
     kept({k: v for k, v in base.items() if k not in ("id", "description")}, pre, "")
     assert pre["building"]["pack"] == {"id": "auto", "boundaries": "osm"}
     assert "furniture" in pre and "rule_lamps" not in pre["furniture"]
+    # vehicles are transitory: left out, added with --vehicles (owner, 31 December 2026)
+    assert "parked_cars" not in pre["furniture"]
     assert "groundcover" not in pre and "season" not in pre["tree"]
     s = load_style(Path("detailed"))
     assert s.id == "detailed" and s.pack_auto
     assert style_sources("detailed") == ["osm.boundaries", "osm.way_tags"]
     assert style_sources(str(styles / "detailed.json")) == ["osm.boundaries", "osm.way_tags"]
+
+
+def test_vehicles_are_a_separate_switch() -> None:
+    """ADR 0155: --vehicles adds parked cars to a style with street furniture, says so in
+    the style's id, and is an error on a style without furniture."""
+    import pytest
+
+    from three_dgeo_tiles.style import VEHICLES, StyleError, load_style
+
+    s = load_style(Path("detailed"), vehicles=True)
+    assert s.id == "detailed-vehicles"
+    assert s.doc["furniture"]["parked_cars"] == VEHICLES
+    assert "parked_cars" not in load_style(Path("detailed")).doc["furniture"]
+    with pytest.raises(StyleError, match="street furniture"):
+        load_style(vehicles=True)  # the default style has no furniture

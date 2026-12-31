@@ -601,11 +601,47 @@ def auto_style_doc(name: str) -> dict[str, Any]:
     return dict(doc)
 
 
-def load_style(path: Path | None = None, *, country: str | None = None) -> Style:
+#: The parked cars that ``--vehicles`` adds to a style with street furniture (ADR 0155):
+#: vehicles are transitory, so the ``detailed`` preset leaves them out and a build adds
+#: them on request (owner, hub #65, 31 December 2026). The values the preset first had.
+VEHICLES: dict[str, Any] = {
+    "occupancy": 0.55,
+    "bays": "mapped_and_generated",
+    "shapes": {"hatch": 0.3, "sedan": 0.15, "suv": 0.3, "ute": 0.17, "van": 0.08},
+    "colours": {
+        "white": 0.27,
+        "silver": 0.17,
+        "grey": 0.2,
+        "black": 0.15,
+        "blue": 0.12,
+        "red": 0.09,
+    },
+}
+#: Appended to the style's id when ``--vehicles`` adds them, so ``style_profile`` says so.
+VEHICLES_SUFFIX = "-vehicles"
+
+
+def with_vehicles(doc: dict[str, Any]) -> dict[str, Any]:
+    """``doc`` with parked cars (:data:`VEHICLES`) in its ``furniture`` section, unless it
+    has its own; its id gains :data:`VEHICLES_SUFFIX`. A style without street furniture
+    cannot place them, so that is an error, not a silent no-op."""
+    if "furniture" not in doc:
+        raise StyleError(
+            f"{doc['id']}: --vehicles needs a style with street furniture "
+            "(for example --style detailed)"
+        )
+    out = {**doc, "furniture": {"parked_cars": VEHICLES, **doc["furniture"]}}
+    out["id"] = f"{doc['id']}{VEHICLES_SUFFIX}"
+    return out
+
+
+def load_style(
+    path: Path | None = None, *, country: str | None = None, vehicles: bool = False
+) -> Style:
     """Load and validate a style profile (default: ``styles/default.json``). ``auto`` and
     ``auto-naturalearth``, when no such file exists, are the default profile with a pack
     per building (:func:`auto_style_doc`); a preset name (:data:`PRESETS`) is its file in
-    ``styles/``."""
+    ``styles/``. ``vehicles``: add parked cars (:func:`with_vehicles`)."""
     path = path or default_style_path()
     if str(path) in PRESETS and not Path(path).exists():  # ADR 0155: --style detailed
         path = default_style_path().with_name(f"{path}.json")
@@ -617,6 +653,8 @@ def load_style(path: Path | None = None, *, country: str | None = None) -> Style
             doc = json.loads(Path(path).read_text(encoding="utf-8"))
         except (OSError, json.JSONDecodeError) as e:
             raise StyleError(f"{path}: {e}") from None
+    if vehicles:  # ADR 0155: --vehicles
+        doc = with_vehicles(doc)
     schema = json.loads(_schema_path(Path(path)).read_text(encoding="utf-8"))
     validate_style(doc, schema)
     scope = doc["scope"]
