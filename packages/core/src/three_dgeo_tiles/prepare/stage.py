@@ -176,6 +176,8 @@ class PrepareStage:
             return got
 
         got = ws.step("noise_tops", restore)
+        for folder in {Path(j["dest"]).parent for j in jobs.values()}:
+            tall.forget_swap(folder)
         return got if got["outlines"] else {}
 
     @staticmethod
