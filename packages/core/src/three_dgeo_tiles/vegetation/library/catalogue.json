@@ -23375,6 +23375,835 @@
    "seed": 1025,
    "height_m": 2.1,
    "version": "1.0.0"
+  },
+  "agapanthus": {
+   "scientific_name": "Agapanthus praecox",
+   "name_basis": "the most typical of its species",
+   "common_names": {
+    "en": [
+     "agapanthus",
+     "African lily"
+    ]
+   },
+   "name_sources": {
+    "scientific_name": "GBIF Backbone (CC BY 4.0)",
+    "en": "GBIF Backbone (CC BY 4.0)"
+   },
+   "wikipedia": "https://en.wikipedia.org/wiki/Agapanthus_praecox",
+   "wikidata": "Q161246",
+   "genus": "Agapanthus",
+   "species": [
+    "Agapanthus praecox"
+   ],
+   "family": "Amaryllidaceae",
+   "form": "grass_star",
+   "size": "shrub",
+   "regions": [
+    "Africa",
+    "Oceania",
+    "Europe",
+    "North America"
+   ],
+   "season": [
+    "leaf_on"
+   ],
+   "source": "generator",
+   "recipe": "three_dgeo_tiles.vegetation.town_models.clump('agapanthus')",
+   "licence": "CC-BY-4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+   "credit": "3DGeo-Flora contributors",
+   "textures": [
+    "flower_agapanthus.png",
+    "leaf_agapanthus.png"
+   ],
+   "references": [
+    "docs/decisions/0132-grass-tufts.md",
+    "https://archive.org/details/standardcycloped01bailrich",
+    "https://archive.org/details/inhonolulugarden0000unse"
+   ],
+   "added_in": "1.49.0",
+   "status": "own",
+   "seed": 964,
+   "height_m": 0.38,
+   "version": "1.0.0"
+  },
+  "azalea": {
+   "scientific_name": "Rhododendron indicum",
+   "name_basis": "the most typical of its species",
+   "common_names": {
+    "en": [
+     "southern Indian azalea"
+    ]
+   },
+   "name_sources": {
+    "scientific_name": "GBIF Backbone (CC BY 4.0)",
+    "en": "GBIF Backbone (CC BY 4.0)"
+   },
+   "wikipedia": "https://en.wikipedia.org/wiki/Rhododendron_indicum",
+   "wikidata": "Q5366359",
+   "genus": "Rhododendron",
+   "species": [
+    "Rhododendron indicum"
+   ],
+   "family": "Ericaceae",
+   "form": "upright_shrub",
+   "size": "shrub",
+   "regions": [
+    "Asia",
+    "North America",
+    "Europe",
+    "Oceania"
+   ],
+   "season": [
+    "leaf_on"
+   ],
+   "source": "generator",
+   "recipe": "three_dgeo_tiles.vegetation.shrub_models.shrub('azalea')",
+   "licence": "CC-BY-4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+   "credit": "3DGeo-Flora contributors",
+   "textures": [
+    "bark.png",
+    "flower_azalea.png",
+    "leaf_shrub_azalea.png",
+    "leaf_shrub_core_azalea.png"
+   ],
+   "references": [
+    "docs/decisions/0132-grass-tufts.md",
+    "https://archive.org/details/standardcycloped05bailrich",
+    "https://archive.org/details/monographofazale00wilsrich"
+   ],
+   "added_in": "1.49.0",
+   "status": "own",
+   "seed": 1031,
+   "height_m": 1.0,
+   "version": "1.0.0"
+  },
+  "azalea_low": {
+   "scientific_name": "Rhododendron indicum",
+   "name_basis": "the most typical of its species",
+   "common_names": {
+    "en": [
+     "southern Indian azalea"
+    ]
+   },
+   "name_sources": {
+    "scientific_name": "GBIF Backbone (CC BY 4.0)",
+    "en": "GBIF Backbone (CC BY 4.0)"
+   },
+   "wikipedia": "https://en.wikipedia.org/wiki/Rhododendron_indicum",
+   "wikidata": "Q5366359",
+   "genus": "Rhododendron",
+   "species": [
+    "Rhododendron indicum"
+   ],
+   "family": "Ericaceae",
+   "form": "upright_shrub",
+   "size": "shrub",
+   "regions": [
+    "Asia",
+    "North America",
+    "Europe",
+    "Oceania"
+   ],
+   "season": [
+    "leaf_on"
+   ],
+   "source": "generator",
+   "recipe": "three_dgeo_tiles.vegetation.shrub_models.shrub('azalea', low=True)",
+   "licence": "CC-BY-4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+   "credit": "3DGeo-Flora contributors",
+   "textures": [
+    "bark.png",
+    "flower_azalea.png",
+    "leaf_shrub_azalea.png",
+    "leaf_shrub_core_azalea.png"
+   ],
+   "references": [
+    "docs/decisions/0132-grass-tufts.md",
+    "https://archive.org/details/standardcycloped05bailrich",
+    "https://archive.org/details/monographofazale00wilsrich"
+   ],
+   "added_in": "1.49.0",
+   "status": "own",
+   "seed": 1031,
+   "height_m": 1.0,
+   "version": "1.0.0"
+  },
+  "bird_of_paradise": {
+   "scientific_name": "Strelitzia reginae",
+   "name_basis": "only species",
+   "common_names": {
+    "en": [
+     "bird of paradise",
+     "crane flower"
+    ]
+   },
+   "name_sources": {
+    "scientific_name": "GBIF Backbone (CC BY 4.0)",
+    "en": "GBIF Backbone (CC BY 4.0)"
+   },
+   "wikipedia": "https://en.wikipedia.org/wiki/Strelitzia_reginae",
+   "wikidata": "Q148904",
+   "genus": "Strelitzia",
+   "species": [
+    "Strelitzia reginae"
+   ],
+   "family": "Strelitziaceae",
+   "form": "grass_star",
+   "size": "shrub",
+   "regions": [
+    "Africa",
+    "North America",
+    "Oceania",
+    "Europe"
+   ],
+   "season": [
+    "leaf_on"
+   ],
+   "source": "generator",
+   "recipe": "three_dgeo_tiles.vegetation.town_models.clump('bird_of_paradise')",
+   "licence": "CC-BY-4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+   "credit": "3DGeo-Flora contributors",
+   "textures": [
+    "flower_bird_of_paradise.png",
+    "leaf_bird_of_paradise.png"
+   ],
+   "references": [
+    "docs/decisions/0132-grass-tufts.md",
+    "https://archive.org/details/manualofcultiva00bail",
+    "https://archive.org/details/standardcycloped06bailrich",
+    "https://doi.org/10.1080/19420889.2024.2406754"
+   ],
+   "added_in": "1.49.0",
+   "status": "own",
+   "seed": 963,
+   "height_m": 1.11,
+   "version": "1.0.0"
+  },
+  "camellia": {
+   "scientific_name": "Camellia japonica",
+   "name_basis": "only species",
+   "common_names": {
+    "en": [
+     "camellia",
+     "Japanese camellia"
+    ]
+   },
+   "name_sources": {
+    "scientific_name": "GBIF Backbone (CC BY 4.0)",
+    "en": "GBIF Backbone (CC BY 4.0)"
+   },
+   "wikipedia": "https://en.wikipedia.org/wiki/Camellia_japonica",
+   "wikidata": "Q160121",
+   "genus": "Camellia",
+   "species": [
+    "Camellia japonica"
+   ],
+   "family": "Theaceae",
+   "form": "upright_shrub",
+   "size": "shrub",
+   "regions": [
+    "Asia",
+    "North America",
+    "Europe",
+    "Oceania"
+   ],
+   "season": [
+    "leaf_on"
+   ],
+   "source": "generator",
+   "recipe": "three_dgeo_tiles.vegetation.shrub_models.shrub('camellia')",
+   "licence": "CC-BY-4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+   "credit": "3DGeo-Flora contributors",
+   "textures": [
+    "bark.png",
+    "flower_camellia.png",
+    "leaf_shrub_camellia.png",
+    "leaf_shrub_core_camellia.png"
+   ],
+   "references": [
+    "docs/decisions/0132-grass-tufts.md",
+    "https://archive.org/details/standardcycloped02bailrich",
+    "https://archive.org/details/growingcamellias00unit"
+   ],
+   "added_in": "1.49.0",
+   "status": "own",
+   "seed": 1032,
+   "height_m": 2.4,
+   "version": "1.0.0"
+  },
+  "camellia_low": {
+   "scientific_name": "Camellia japonica",
+   "name_basis": "only species",
+   "common_names": {
+    "en": [
+     "camellia",
+     "Japanese camellia"
+    ]
+   },
+   "name_sources": {
+    "scientific_name": "GBIF Backbone (CC BY 4.0)",
+    "en": "GBIF Backbone (CC BY 4.0)"
+   },
+   "wikipedia": "https://en.wikipedia.org/wiki/Camellia_japonica",
+   "wikidata": "Q160121",
+   "genus": "Camellia",
+   "species": [
+    "Camellia japonica"
+   ],
+   "family": "Theaceae",
+   "form": "upright_shrub",
+   "size": "shrub",
+   "regions": [
+    "Asia",
+    "North America",
+    "Europe",
+    "Oceania"
+   ],
+   "season": [
+    "leaf_on"
+   ],
+   "source": "generator",
+   "recipe": "three_dgeo_tiles.vegetation.shrub_models.shrub('camellia', low=True)",
+   "licence": "CC-BY-4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+   "credit": "3DGeo-Flora contributors",
+   "textures": [
+    "bark.png",
+    "flower_camellia.png",
+    "leaf_shrub_camellia.png",
+    "leaf_shrub_core_camellia.png"
+   ],
+   "references": [
+    "docs/decisions/0132-grass-tufts.md",
+    "https://archive.org/details/standardcycloped02bailrich",
+    "https://archive.org/details/growingcamellias00unit"
+   ],
+   "added_in": "1.49.0",
+   "status": "own",
+   "seed": 1032,
+   "height_m": 2.4,
+   "version": "1.0.0"
+  },
+  "croton": {
+   "scientific_name": "Codiaeum variegatum",
+   "name_basis": "only species",
+   "common_names": {
+    "en": [
+     "garden croton"
+    ]
+   },
+   "name_sources": {
+    "scientific_name": "GBIF Backbone (CC BY 4.0)",
+    "en": "GBIF Backbone (CC BY 4.0)"
+   },
+   "wikipedia": "https://en.wikipedia.org/wiki/Codiaeum_variegatum",
+   "wikidata": "Q1345646",
+   "genus": "Codiaeum",
+   "species": [
+    "Codiaeum variegatum"
+   ],
+   "family": "Euphorbiaceae",
+   "form": "upright_shrub",
+   "size": "shrub",
+   "regions": [
+    "Asia",
+    "Oceania",
+    "North America",
+    "South America"
+   ],
+   "season": [
+    "leaf_on"
+   ],
+   "source": "generator",
+   "recipe": "three_dgeo_tiles.vegetation.shrub_models.shrub('croton')",
+   "licence": "CC-BY-4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+   "credit": "3DGeo-Flora contributors",
+   "textures": [
+    "bark.png",
+    "leaf_shrub_core_croton.png",
+    "leaf_shrub_croton.png"
+   ],
+   "references": [
+    "docs/decisions/0132-grass-tufts.md",
+    "https://archive.org/details/floraofmanila1912merr",
+    "https://archive.org/details/standardcycloped02bailrich"
+   ],
+   "added_in": "1.49.0",
+   "status": "own",
+   "seed": 1027,
+   "height_m": 1.4,
+   "version": "1.0.0"
+  },
+  "croton_low": {
+   "scientific_name": "Codiaeum variegatum",
+   "name_basis": "only species",
+   "common_names": {
+    "en": [
+     "garden croton"
+    ]
+   },
+   "name_sources": {
+    "scientific_name": "GBIF Backbone (CC BY 4.0)",
+    "en": "GBIF Backbone (CC BY 4.0)"
+   },
+   "wikipedia": "https://en.wikipedia.org/wiki/Codiaeum_variegatum",
+   "wikidata": "Q1345646",
+   "genus": "Codiaeum",
+   "species": [
+    "Codiaeum variegatum"
+   ],
+   "family": "Euphorbiaceae",
+   "form": "upright_shrub",
+   "size": "shrub",
+   "regions": [
+    "Asia",
+    "Oceania",
+    "North America",
+    "South America"
+   ],
+   "season": [
+    "leaf_on"
+   ],
+   "source": "generator",
+   "recipe": "three_dgeo_tiles.vegetation.shrub_models.shrub('croton', low=True)",
+   "licence": "CC-BY-4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+   "credit": "3DGeo-Flora contributors",
+   "textures": [
+    "bark.png",
+    "leaf_shrub_core_croton.png",
+    "leaf_shrub_croton.png"
+   ],
+   "references": [
+    "docs/decisions/0132-grass-tufts.md",
+    "https://archive.org/details/floraofmanila1912merr",
+    "https://archive.org/details/standardcycloped02bailrich"
+   ],
+   "added_in": "1.49.0",
+   "status": "own",
+   "seed": 1027,
+   "height_m": 1.4,
+   "version": "1.0.0"
+  },
+  "ixora": {
+   "scientific_name": "Ixora coccinea",
+   "name_basis": "only species",
+   "common_names": {
+    "en": [
+     "scarlet jungleflame"
+    ]
+   },
+   "name_sources": {
+    "scientific_name": "GBIF Backbone (CC BY 4.0)",
+    "en": "Wikidata (CC0)"
+   },
+   "wikipedia": "https://en.wikipedia.org/wiki/Ixora_coccinea",
+   "wikidata": "Q1856114",
+   "genus": "Ixora",
+   "species": [
+    "Ixora coccinea"
+   ],
+   "family": "Rubiaceae",
+   "form": "upright_shrub",
+   "size": "shrub",
+   "regions": [
+    "Asia",
+    "North America",
+    "Oceania"
+   ],
+   "season": [
+    "leaf_on"
+   ],
+   "source": "generator",
+   "recipe": "three_dgeo_tiles.vegetation.shrub_models.shrub('ixora')",
+   "licence": "CC-BY-4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+   "credit": "3DGeo-Flora contributors",
+   "textures": [
+    "bark.png",
+    "flower_ixora.png",
+    "leaf_shrub_core_ixora.png",
+    "leaf_shrub_ixora.png"
+   ],
+   "references": [
+    "docs/decisions/0132-grass-tufts.md",
+    "https://archive.org/details/floraofmanila1912merr",
+    "https://archive.org/details/newyorkacademyof0000unse"
+   ],
+   "added_in": "1.49.0",
+   "status": "own",
+   "seed": 1028,
+   "height_m": 1.2,
+   "version": "1.0.0"
+  },
+  "ixora_low": {
+   "scientific_name": "Ixora coccinea",
+   "name_basis": "only species",
+   "common_names": {
+    "en": [
+     "scarlet jungleflame"
+    ]
+   },
+   "name_sources": {
+    "scientific_name": "GBIF Backbone (CC BY 4.0)",
+    "en": "Wikidata (CC0)"
+   },
+   "wikipedia": "https://en.wikipedia.org/wiki/Ixora_coccinea",
+   "wikidata": "Q1856114",
+   "genus": "Ixora",
+   "species": [
+    "Ixora coccinea"
+   ],
+   "family": "Rubiaceae",
+   "form": "upright_shrub",
+   "size": "shrub",
+   "regions": [
+    "Asia",
+    "North America",
+    "Oceania"
+   ],
+   "season": [
+    "leaf_on"
+   ],
+   "source": "generator",
+   "recipe": "three_dgeo_tiles.vegetation.shrub_models.shrub('ixora', low=True)",
+   "licence": "CC-BY-4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+   "credit": "3DGeo-Flora contributors",
+   "textures": [
+    "bark.png",
+    "flower_ixora.png",
+    "leaf_shrub_core_ixora.png",
+    "leaf_shrub_ixora.png"
+   ],
+   "references": [
+    "docs/decisions/0132-grass-tufts.md",
+    "https://archive.org/details/floraofmanila1912merr",
+    "https://archive.org/details/newyorkacademyof0000unse"
+   ],
+   "added_in": "1.49.0",
+   "status": "own",
+   "seed": 1028,
+   "height_m": 1.2,
+   "version": "1.0.0"
+  },
+  "lantana": {
+   "scientific_name": "Lantana camara",
+   "name_basis": "only species",
+   "common_names": {
+    "en": [
+     "lantana",
+     "common lantana"
+    ]
+   },
+   "name_sources": {
+    "scientific_name": "GBIF Backbone (CC BY 4.0)",
+    "en": "GBIF Backbone (CC BY 4.0)"
+   },
+   "wikipedia": "https://en.wikipedia.org/wiki/Lantana_camara",
+   "wikidata": "Q332469",
+   "genus": "Lantana",
+   "species": [
+    "Lantana camara"
+   ],
+   "family": "Verbenaceae",
+   "form": "upright_shrub",
+   "size": "shrub",
+   "regions": [
+    "North America",
+    "South America",
+    "Asia",
+    "Africa",
+    "Oceania"
+   ],
+   "season": [
+    "leaf_on"
+   ],
+   "source": "generator",
+   "recipe": "three_dgeo_tiles.vegetation.shrub_models.shrub('lantana')",
+   "licence": "CC-BY-4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+   "credit": "3DGeo-Flora contributors",
+   "textures": [
+    "bark.png",
+    "flower_lantana.png",
+    "leaf_shrub_core_lantana.png",
+    "leaf_shrub_lantana.png"
+   ],
+   "references": [
+    "docs/decisions/0132-grass-tufts.md",
+    "https://archive.org/details/floraofmanila1912merr",
+    "https://archive.org/details/manualofcultiva00bail"
+   ],
+   "added_in": "1.49.0",
+   "status": "own",
+   "seed": 1030,
+   "height_m": 1.0,
+   "version": "1.0.0"
+  },
+  "lantana_low": {
+   "scientific_name": "Lantana camara",
+   "name_basis": "only species",
+   "common_names": {
+    "en": [
+     "lantana",
+     "common lantana"
+    ]
+   },
+   "name_sources": {
+    "scientific_name": "GBIF Backbone (CC BY 4.0)",
+    "en": "GBIF Backbone (CC BY 4.0)"
+   },
+   "wikipedia": "https://en.wikipedia.org/wiki/Lantana_camara",
+   "wikidata": "Q332469",
+   "genus": "Lantana",
+   "species": [
+    "Lantana camara"
+   ],
+   "family": "Verbenaceae",
+   "form": "upright_shrub",
+   "size": "shrub",
+   "regions": [
+    "North America",
+    "South America",
+    "Asia",
+    "Africa",
+    "Oceania"
+   ],
+   "season": [
+    "leaf_on"
+   ],
+   "source": "generator",
+   "recipe": "three_dgeo_tiles.vegetation.shrub_models.shrub('lantana', low=True)",
+   "licence": "CC-BY-4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+   "credit": "3DGeo-Flora contributors",
+   "textures": [
+    "bark.png",
+    "flower_lantana.png",
+    "leaf_shrub_core_lantana.png",
+    "leaf_shrub_lantana.png"
+   ],
+   "references": [
+    "docs/decisions/0132-grass-tufts.md",
+    "https://archive.org/details/floraofmanila1912merr",
+    "https://archive.org/details/manualofcultiva00bail"
+   ],
+   "added_in": "1.49.0",
+   "status": "own",
+   "seed": 1030,
+   "height_m": 1.0,
+   "version": "1.0.0"
+  },
+  "rosemary": {
+   "scientific_name": "Salvia rosmarinus",
+   "name_basis": "the most typical of its species",
+   "common_names": {
+    "en": [
+     "rosemary"
+    ]
+   },
+   "name_sources": {
+    "scientific_name": "GBIF Backbone (CC BY 4.0)",
+    "en": "GBIF Backbone (CC BY 4.0)"
+   },
+   "wikipedia": "https://en.wikipedia.org/wiki/Rosemary",
+   "wikidata": "Q102240169",
+   "genus": "Salvia",
+   "species": [
+    "Salvia rosmarinus"
+   ],
+   "family": "Lamiaceae",
+   "form": "upright_shrub",
+   "size": "shrub",
+   "regions": [
+    "Europe",
+    "North America",
+    "Oceania"
+   ],
+   "season": [
+    "leaf_on"
+   ],
+   "source": "generator",
+   "recipe": "three_dgeo_tiles.vegetation.shrub_models.shrub('rosemary')",
+   "licence": "CC-BY-4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+   "credit": "3DGeo-Flora contributors",
+   "textures": [
+    "bark.png",
+    "flower_rosemary.png",
+    "leaf_shrub_core_rosemary.png",
+    "leaf_shrub_rosemary.png"
+   ],
+   "references": [
+    "docs/decisions/0132-grass-tufts.md",
+    "https://www.gbif.org/species/224054653",
+    "https://archive.org/details/manualofcultiva00bail"
+   ],
+   "added_in": "1.49.0",
+   "status": "own",
+   "seed": 1029,
+   "height_m": 1.0,
+   "version": "1.0.0"
+  },
+  "rosemary_low": {
+   "scientific_name": "Salvia rosmarinus",
+   "name_basis": "the most typical of its species",
+   "common_names": {
+    "en": [
+     "rosemary"
+    ]
+   },
+   "name_sources": {
+    "scientific_name": "GBIF Backbone (CC BY 4.0)",
+    "en": "GBIF Backbone (CC BY 4.0)"
+   },
+   "wikipedia": "https://en.wikipedia.org/wiki/Rosemary",
+   "wikidata": "Q102240169",
+   "genus": "Salvia",
+   "species": [
+    "Salvia rosmarinus"
+   ],
+   "family": "Lamiaceae",
+   "form": "upright_shrub",
+   "size": "shrub",
+   "regions": [
+    "Europe",
+    "North America",
+    "Oceania"
+   ],
+   "season": [
+    "leaf_on"
+   ],
+   "source": "generator",
+   "recipe": "three_dgeo_tiles.vegetation.shrub_models.shrub('rosemary', low=True)",
+   "licence": "CC-BY-4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+   "credit": "3DGeo-Flora contributors",
+   "textures": [
+    "bark.png",
+    "flower_rosemary.png",
+    "leaf_shrub_core_rosemary.png",
+    "leaf_shrub_rosemary.png"
+   ],
+   "references": [
+    "docs/decisions/0132-grass-tufts.md",
+    "https://www.gbif.org/species/224054653",
+    "https://archive.org/details/manualofcultiva00bail"
+   ],
+   "added_in": "1.49.0",
+   "status": "own",
+   "seed": 1029,
+   "height_m": 1.0,
+   "version": "1.0.0"
+  },
+  "sago_cycad": {
+   "scientific_name": "Cycas revoluta",
+   "name_basis": "only species",
+   "common_names": {
+    "en": [
+     "sago palm",
+     "sago cycad"
+    ]
+   },
+   "name_sources": {
+    "scientific_name": "GBIF Backbone (CC BY 4.0)",
+    "en": "GBIF Backbone (CC BY 4.0)"
+   },
+   "wikipedia": "https://en.wikipedia.org/wiki/Cycas_revoluta",
+   "wikidata": "Q161517",
+   "genus": "Cycas",
+   "species": [
+    "Cycas revoluta"
+   ],
+   "family": "Cycadaceae",
+   "form": "desert_shrub",
+   "size": "shrub",
+   "regions": [
+    "Asia",
+    "North America",
+    "Europe",
+    "Oceania"
+   ],
+   "season": [
+    "leaf_on"
+   ],
+   "source": "generator",
+   "recipe": "three_dgeo_tiles.vegetation.town_models.sago_cycad()",
+   "licence": "CC-BY-4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+   "credit": "3DGeo-Flora contributors",
+   "textures": [
+    "leaf_sago_cycad.png",
+    "stem_sago_cycad.png"
+   ],
+   "references": [
+    "docs/decisions/0132-grass-tufts.md",
+    "https://archive.org/details/newyorkacademyof0000unse",
+    "https://archive.org/details/floraofmanila1912merr",
+    "https://doi.org/10.3389/fpls.2022.824158"
+   ],
+   "added_in": "1.49.0",
+   "status": "own",
+   "seed": 966,
+   "height_m": 1.19,
+   "version": "1.0.0"
+  },
+  "snake_plant": {
+   "scientific_name": "Dracaena trifasciata",
+   "name_basis": "the most typical of its species",
+   "common_names": {
+    "en": [
+     "snake plant",
+     "mother-in-law's tongue"
+    ]
+   },
+   "name_sources": {
+    "scientific_name": "GBIF Backbone (CC BY 4.0)",
+    "en": "GBIF Backbone (CC BY 4.0)"
+   },
+   "wikipedia": "https://en.wikipedia.org/wiki/Dracaena_trifasciata",
+   "wikidata": "Q65936984",
+   "genus": "Dracaena",
+   "species": [
+    "Dracaena trifasciata"
+   ],
+   "family": "Asparagaceae",
+   "form": "grass_star",
+   "size": "shrub",
+   "regions": [
+    "Africa",
+    "Asia",
+    "North America",
+    "Oceania"
+   ],
+   "season": [
+    "leaf_on"
+   ],
+   "source": "generator",
+   "recipe": "three_dgeo_tiles.vegetation.town_models.snake_plant()",
+   "licence": "CC-BY-4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+   "credit": "3DGeo-Flora contributors",
+   "textures": [
+    "leaf_snake_plant.png"
+   ],
+   "references": [
+    "docs/decisions/0132-grass-tufts.md",
+    "https://doi.org/10.1007/s11356-024-35366-4",
+    "https://archive.org/details/floraofmanila1912merr"
+   ],
+   "added_in": "1.49.0",
+   "status": "own",
+   "seed": 965,
+   "height_m": 0.8,
+   "version": "1.0.0"
   }
  }
 }

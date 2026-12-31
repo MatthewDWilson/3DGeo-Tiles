@@ -2,6 +2,27 @@
 
 The `trees` library's own versions (see `README.md`). Package versions are in the repository's `CHANGELOG.md`.
 
+## [1.49.0]
+### Added
+- **Ten plants of gardens and streets, generated models** (`shrub_models.py`, `town_models.py`; asked for by the owner on hub #65, 30 December 2026):
+
+| Model | Plant | Height | Triangles | Low version |
+|---|---|---:|---:|---:|
+| croton | *Codiaeum variegatum* | 1.4 m | 482 | 188 |
+| ixora | *Ixora coccinea* | 1.2 m | 772 | 284 |
+| rosemary | *Salvia rosmarinus* | 1.0 m | 882 | 288 |
+| lantana | *Lantana camara* | 1.0 m | 842 | 272 |
+| azalea | *Rhododendron indicum* | 1.0 m | 978 | 298 |
+| camellia | *Camellia japonica* | 2.4 m | 1066 | 298 |
+| bird_of_paradise | *Strelitzia reginae* | 1.11 m | 210 | - |
+| sago_cycad | *Cycas revoluta* | 1.19 m | 456 | - |
+| snake_plant | *Dracaena trifasciata* | 0.8 m | 220 | - |
+| agapanthus | *Agapanthus praecox* | 0.38 m (flowers to 0.9 m) | 240 | - |
+
+- Drawn in code, within the sizes given by the sources each catalogue entry names, all CC BY 4.0, CC0 or in the public domain. Where none gave a figure (the number of leaves, some leaf widths, a garden camellia's height, all colours) it is a judgement.
+- Seven of them flower, as a seasonal part. The small or rare flowers of the croton, the sago cycad and the snake plant are not drawn.
+- A record of one of these plants in an inventory is drawn as its model, except camellias and azaleas, which keep the tree model of their genus, and *Strelitzia nicolai*, which is a tree.
+
 ## [1.48.0]
 ### Added
 - **Nine plants of the forest floor, generated models of kind `grass`** (`floor_models.py`; ADR 0151 section 5; asked for by the owner on hub #65, 30 December 2026):
