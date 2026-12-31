@@ -2,6 +2,28 @@
 
 All notable changes to 3DGeo-Tiles are recorded here. The format loosely follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions follow [Semantic Versioning](https://semver.org); see `VERSIONING.md` for the project's policy and why it starts at 0.1.0.
 
+## [0.288.8] — 2026-12-31
+
+### Fixed
+- **Bracken keeps its stalks from a few metres away** (tree library 1.47.1). The thin stalks faded out of the leaf texture with distance, so the fronds seemed to float. They are now solid geometry (98 triangles, was 72). No current site plants bracken yet.
+
+## [0.288.7] — 2026-12-31
+
+### Changed
+- **No unit test is skipped in CI for a missing height grid any more.** The unit-test job also fetches the US, Canadian and Norwegian grids (109 MB for all five, cached). One shared check, `need_grid` in the tests' `conftest.py`, replaces the separate ones in six test files: without the grid a test skips on a workstation and fails in CI. No build output changes.
+
+## [0.288.6] — 2026-12-31
+- **Landmark looks can be limited by the year a building was built** (register row 47). A landmark entry may carry `built_years: [from, to]`. A footprint whose built year is known, from the building register or OSM `start_date`, then skips an entry whose range excludes it and tries the next. Without a known year, or without the field, matching is as before. No shipped entry uses it yet: the styles agent splits the church look next (old to 1945, modern from 1946), so that a 1959 parish hall or a 1980 church in Zurich stops taking tall arched windows. A building chosen this way records `landmark_built_year` in its style choices.
+## [0.288.5] — 2026-12-31
+
+### Fixed
+- **The vertical-datum tests (ADR 0145) no longer fail now and then.** GDAL keeps a coordinate conversion from its first use, so two of the tests failed when another test in the same process had already made theirs without the height grids. Each now runs its check in a process of its own.
+### Changed
+- **CI runs these tests, with the real grids.** They were skipped there. The unit-test job now fetches the Swiss LN02 and EGM2008 grids (81 MB, cached), and a missing grid fails the job. Tests for other regions that use the same grids run too: 13 more in all. No build output changes.
+
+## [0.288.4] — 2026-12-31
+- **The desert biome's mix has plants for bare ground** (biome 13; for the ground cover stage's desert rule, owner hub #65, 30 December 2026). The rows have no trees. Their low plants are cacti, bunchgrass, brittlebush, sagebrush and sotol in North America; ruschia, cushion euphorbia, bunchgrass and calotropis in Africa; spinifex in Australia; and bunchgrass, sagebrush and calotropis elsewhere. Only the grasses are placed until shrubs on open ground come in (#310). **No current product changes:** none of the sites is a desert coast. Desert coasts gain plants on bare ground within 500 m of the sea.
+
 ## [0.288.3] — 2026-12-31
 
 ### Changed

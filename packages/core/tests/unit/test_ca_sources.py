@@ -168,10 +168,9 @@ def test_image_chunks_are_on_a_fixed_grid() -> None:
 
 
 @pytest.mark.usefixtures("ca")
-def test_ottawa_heights_use_cgg2013() -> None:
+def test_ottawa_heights_use_cgg2013(need_grid) -> None:
     reg = crs.region()
-    if not (crs.proj_grid_dir() / reg.geoid_grid).is_file():
-        pytest.skip("CGG2013 grid not fetched (pixi run fetch-geoid --region ca-utm18)")
+    need_grid()
     t = crs.vertical_transformer()
     assert "vgridshift" in t.definition and reg.geoid_grid in t.definition
     lon, lat, h = t.transform(*reg.check_point, 0.0)
