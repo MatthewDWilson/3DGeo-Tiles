@@ -800,6 +800,21 @@ def _head_fallback(sp: str) -> Callable[[], bytes]:
     return lambda: _plume(HEAD_RGB[sp], SEEDS[sp])
 
 
+#: Grasses whose blade tips are one or two texels wide. The smaller mip levels average such
+#: a tip below the usual cut-off of 0.5, so from a few metres away the tips vanished and a
+#: tussock stood as a square stump (Kaiapoi, 1 January 2027). At :data:`THIN_CUTOFF` they
+#: keep their cover at every level. The other cards have wider blades and don't need it.
+THIN_TIPS = frozenset(
+    {"alang_alang", "bluestem_little", "grass_rough", "harakeke", "marram", "pampas", "toetoe",
+     "triodia_hummock", "tussock_red", "tussock_silver"}
+)  # fmt: skip
+THIN_CUTOFF = 0.35
+
+
+def _cutoff(sp: str) -> dict[str, float]:
+    return {"cutoff": THIN_CUTOFF} if sp in THIN_TIPS else {}
+
+
 MATERIALS: dict[str, dict[str, Any]] = {
     # single-sided: each leaf card draws its own back (:func:`_add_quad`)
     f"leaves_grass_{sp}": {
@@ -807,11 +822,17 @@ MATERIALS: dict[str, dict[str, Any]] = {
         "alpha": True,
         "color": [1, 1, 1, 1],
         "double_sided": False,
+        **_cutoff(sp),
     }
     for sp in sorted(set(SPECIES.values()))
 }
 MATERIALS |= {
-    f"heads_grass_{sp}": {"texture": f"heads_grass_{sp}.png", "alpha": True, "color": [1, 1, 1, 1]}
+    f"heads_grass_{sp}": {
+        "texture": f"heads_grass_{sp}.png",
+        "alpha": True,
+        "color": [1, 1, 1, 1],
+        **_cutoff(sp),
+    }
     for sp in sorted(HEAD_RGB)
 }
 TEXTURES: dict[str, Callable[[], bytes]] = {

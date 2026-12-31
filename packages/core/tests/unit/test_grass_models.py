@@ -2,8 +2,11 @@
 
 from __future__ import annotations
 
+import io
+
 import numpy as np
 import pytest
+from PIL import Image
 
 from three_dgeo_tiles.vegetation import grass_models as gm
 from three_dgeo_tiles.vegetation import phenology as ph
@@ -242,3 +245,30 @@ def test_every_tuft_stops_short_of_the_card_tip() -> None:
     for name in NAMES:
         for p in gm.tuft(name).parts:
             assert float(p.uvs[:, 1].min()) == pytest.approx(gm.TIP_INSET), (name, p.name)
+
+
+def _tip_cover(png: bytes, cutoff: float, levels: int) -> list[float]:
+    """The share of the card's upper half that is drawn, near and at each mip level."""
+    a = np.asarray(Image.open(io.BytesIO(png)).convert("RGBA"))[..., 3] / 255.0
+    out = []
+    for _ in range(levels + 1):
+        out.append(float((a[: a.shape[0] // 2] > cutoff).mean()))
+        a = a.reshape(a.shape[0] // 2, 2, a.shape[1] // 2, 2).mean(axis=(1, 3))
+    return out
+
+
+@pytest.mark.parametrize("sp", sorted(set(gm.SPECIES.values())))
+def test_blade_tips_keep_their_cover_at_a_distance(sp: str) -> None:
+    """With thin tips and a cut-off of 0.5, a tuft lost half its tips one mip level down
+    and stood as a stump."""
+    spec = gm.MATERIALS[f"leaves_grass_{sp}"]
+    near, *far = _tip_cover(gm.TEXTURES[spec["texture"]](), spec.get("cutoff", 0.5), 3)
+    assert min(far) > 0.75 * near, sp
+
+
+def test_only_thin_grasses_have_a_cut_off_of_their_own() -> None:
+    from three_dgeo_tiles.vegetation import instancing as inst
+
+    own = {part for part, spec in inst.MATERIALS.items() if "cutoff" in spec}
+    assert own <= {f"{k}_grass_{sp}" for k in ("leaves", "heads") for sp in gm.THIN_TIPS}
+    assert "leaves_grass_tussock_silver" in {p for p, s in gm.MATERIALS.items() if "cutoff" in s}
