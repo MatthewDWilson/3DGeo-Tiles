@@ -2,6 +2,26 @@
 
 All notable changes to 3DGeo-Tiles are recorded here. The format loosely follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions follow [Semantic Versioning](https://semver.org); see `VERSIONING.md` for the project's policy and why it starts at 0.1.0.
 
+## [0.289.2] — 2026-12-31
+
+### Fixed
+- **A site without aerial imagery can be built when it has fences or hedges to place.** The barriers stage stopped with `KeyError: 'ortho'`. Without a photo it now finds no evidence of hedges, and the lines keep the type the rules give them. Found by the input-removal experiment at Zurich, whose build without imagery now finishes and passes QA. Products with imagery don't change.
+
+## [0.289.1] — 2026-12-31
+
+### Changed
+- **Plant sources may be under any version of CC BY** (ADR 0158 note; the owner, hub #65, 31 December: CC BY 2.0, 2.5 and 3.0 are fine). `reference_licences.json` `allowed` gains `CC-BY-2.0`, `CC-BY-2.5`, `CC-BY-3.0` and `CC-BY-3.0-NZ` (version 1.1.0). Share-alike and non-commercial licences stay outside. No product changes.
+
+## [0.289.0] — 2026-12-31
+
+### Changed
+- **The organ pipe cactus, soaptree yucca and cholla keep their shape at a distance.** From 150 m to about 1 km they were drawn as a round crown or a plain block. Each now has a distant shape of its own (120 to 364 triangles), with its own light. A model's module can supply one in `MID_TWINS` (ADR 0101 amended). All other models and their distant shapes are unchanged. Sites with individual trees rebuild their vegetation once.
+
+## [0.288.8] — 2026-12-31
+
+### Fixed
+- **Bracken keeps its stalks from a few metres away** (tree library 1.47.1). The thin stalks faded out of the leaf texture with distance, so the fronds seemed to float. They are now solid geometry (98 triangles, was 72). No current site plants bracken yet.
+
 ## [0.288.7] — 2026-12-31
 
 ### Changed

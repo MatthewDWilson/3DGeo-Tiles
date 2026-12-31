@@ -871,7 +871,7 @@ def with_mid_texture(textures: TextureSet) -> TextureSet:
 MID_SUFFIX = "_mid"
 #: Bump whenever ``mid_model`` changes: a library with the twins is version
 #: ``<LIBRARY_VERSION>-mid<MID_VERSION>``, so a stored library never mismatches.
-MID_VERSION = "6"
+MID_VERSION = "7"
 
 
 def mid_model(m: Model) -> Model:
@@ -881,10 +881,17 @@ def mid_model(m: Model) -> Model:
     - needle leaves (conifers): an opaque cone fitted to the leaves (16 triangles);
     - succulent (columnar cacti): an opaque column (16 triangles), no trunk;
     - no leaves (snags, stumps, dead trees): the model itself, already low-poly;
-    - otherwise: an opaque crown ellipsoid fitted to the leaves (48 triangles)."""
+    - otherwise: an opaque crown ellipsoid fitted to the leaves (48 triangles).
+
+    A model whose crown none of these fits (many columns, several heads) has its own twin in
+    its module's ``MID_TWINS``, in metres; it is scaled here to the model's full height, so
+    nothing jumps at the switch."""
     from three_dgeo_tiles.vegetation.amazon_models import lobe
     from three_dgeo_tiles.vegetation.desert_models import Builder
 
+    own = _own_twins().get(m.name)
+    if own is not None:
+        return _mid(m, _to_height_of(m, own()), _own_lifts().get(m.name, MID_NORMAL_LIFT))
     leaves = [q for q in m.parts if q.name.startswith("leaves")]
     if not leaves:  # a twin never carries fruit or flowers (near tiles only)
         kept = tuple(q for q in m.parts if not q.name.startswith(SEASONAL_PREFIXES))
@@ -917,17 +924,50 @@ def mid_model(m: Model) -> Model:
     return _mid(m, b)
 
 
+def _own_twins() -> dict[str, Any]:
+    """The twins that the generated models' modules draw themselves, by model name."""
+    out: dict[str, Any] = {}
+    for mod in _form_modules():
+        out |= getattr(mod, "MID_TWINS", {})
+    return out
+
+
+def _own_lifts() -> dict[str, float]:
+    """The normals' lift (:data:`MID_NORMAL_LIFT`) of twins that are not crowns, from the
+    modules' ``MID_LIFTS``, by model name: upright columns catch too much light with it."""
+    out: dict[str, float] = {}
+    for mod in _form_modules():
+        out |= getattr(mod, "MID_LIFTS", {})
+    return out
+
+
+def _to_height_of(m: Model, b: Any) -> Any:
+    """``b`` moved and scaled to stand from the model's lowest point to its highest, flowers
+    and fruit apart (:func:`_normalised`)."""
+    p = np.concatenate([q.positions for q in m.parts if not q.name.startswith(SEASONAL_PREFIXES)])
+    lo, hi = float(p[:, 1].min()), float(p[:, 1].max())
+    ys = np.concatenate([a[:, 1] for q in b.parts.values() for a in q[0]])
+    y0, y1 = float(ys.min()), float(ys.max())
+    if y1 <= y0:
+        raise ValueError(f"the mid-range twin of {m.name} has no height")
+    k = (hi - lo) / (y1 - y0)
+    shift = np.array([0.0, lo - k * y0, 0.0])
+    for q in b.parts.values():
+        q[0][:] = [a * k + shift for a in q[0]]
+    return b
+
+
 #: The twins' crown normals are bent towards up by this much (ADR 0101): an opaque
 #: ellipsoid's shaded sides took the blue sky light and read blue-grey against the far
 #: form, whose merged crowns face up.
 MID_NORMAL_LIFT = 1.0
 
 
-def _mid(m: Model, b: Any) -> Model:
+def _mid(m: Model, b: Any, lift: float = MID_NORMAL_LIFT) -> Model:
     for mat, q in b.parts.items():
         if mat == "leaves_mid":
             n = np.concatenate(q[1]).astype(np.float64)
-            n[:, 1] += MID_NORMAL_LIFT
+            n[:, 1] += lift
             norm = vm.norm(n, axis=1, keepdims=True)
             n = np.where(norm > 1e-6, n / np.maximum(norm, 1e-9), [0.0, 1.0, 0.0])  # the pole
             q[1][:] = [n]
