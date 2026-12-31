@@ -169,9 +169,11 @@ class PrepareStage:
         if not wanted:
             return {}
 
+        own = shapely.buffer(outlines, -float(rc["buffer_m"]))
+
         def restore() -> dict[str, Any]:
             tiles = [Path(jobs[s]["dest"]) for s, r in results.items() if r["points"]]
-            got = tall.restore_tops(tiles, outlines[wanted], rc, ctx.aoi.nztm)
+            got = tall.restore_tops(tiles, outlines[wanted], rc, ctx.aoi.nztm, own)
             got["outlines"] = [wanted[k] for k in got["outlines"]]
             return got
 

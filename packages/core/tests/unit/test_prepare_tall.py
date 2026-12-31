@@ -28,7 +28,8 @@ from three_dgeo_tiles.prepare.tall import (
 
 RULE = {"from_classes": [7, 18], "cell_m": 1.5, "over_m": 3.0, "min_points": 50,
         "min_share": 0.15, "min_cover": 0.1}  # fmt: skip
-RC = {"from_classes": [1, 6], "to_class": 6, "hag_min_m": 2.0, "noise_tops": RULE}
+RC = {"from_classes": [1, 6], "to_class": 6, "hag_min_m": 2.0, "buffer_m": 0.5,
+      "noise_tops": RULE}  # fmt: skip
 AOI = shapely.box(0, 0, 110, 1000)
 
 
@@ -114,6 +115,9 @@ def _points() -> np.ndarray:
 OUTLINES = np.array([shapely.box(99.5, -0.5, 120.5, 20.5), shapely.box(199.5, -0.5, 209.5, 9.5)])
 
 
+HOMES = shapely.buffer(OUTLINES, -0.5)
+
+
 def _laz(path: Path, pts: np.ndarray) -> Path:
     writer = {"type": "writers.las", "filename": str(path), "minor_version": 4,
               "dataformat_id": 6, "extra_dims": "HeightAboveGround=float32",
@@ -144,7 +148,7 @@ def test_restore_tops_decides_over_all_tiles(tmp_path: Path) -> None:
     west = pts["X"] < 115.0
     tiles = [_laz(tmp_path / "a.laz", pts[west]), _laz(tmp_path / "b.laz", pts[~west])]
     before = [_read(t) for t in tiles]
-    got = restore_tops(tiles, OUTLINES, RC, AOI)
+    got = restore_tops(tiles, OUTLINES, RC, AOI, HOMES)
     n = int(((pts["Classification"] == 18) & (pts["X"] < 125)).sum())
     assert got["outlines"] == [0] and got["points"] == {"18": n}
     assert got["tiles"] == ["a.laz", "b.laz"] and 0 < got["points_in_aoi"]["18"] < n
@@ -161,6 +165,31 @@ def test_restore_tops_decides_over_all_tiles(tmp_path: Path) -> None:
     assert sorted(p.name for p in tmp_path.iterdir()) == ["a.laz", "b.laz"]
 
 
+def test_a_low_building_beside_a_tower_gets_no_fin(tmp_path: Path) -> None:
+    """251f6444 at Tucson, 10 m high: the margin of the tower beside it reached over its
+    edge, and the wall's points there made a fin of 79 m."""
+    tile = _laz(tmp_path / "a.laz", _points())
+    shop = shapely.box(100.0, -20.0, 120.0, 0.6)  # the tower's south wall is at y = 0.5
+    tower = shapely.box(100.0, 0.8, 120.0, 20.0)
+    outline = np.array([tower.buffer(0.5)])
+    assert outline[0].intersects(shapely.Point(110.0, 0.5)) and not shop.intersects(tower)
+    got = restore_tops([tile], outline, RC, AOI, np.array([tower, shop]))
+    a = _read(tile)
+    roof = a["Classification"][(a["Y"] > 0.8) & (a["X"] < 121) & (a["Z"] > 75)]
+    edge = a["Classification"][(a["Y"] < 0.8) & (a["X"] < 121) & (a["Z"] > 75)]
+    assert got["outlines"] == [0] and (roof == 6).all() and (edge == 18).all()
+    assert len(edge) > 100
+
+
+def test_a_tower_inside_a_larger_footprint_keeps_its_top(tmp_path: Path) -> None:
+    tile = _laz(tmp_path / "a.laz", _points())
+    podium = shapely.box(80.0, -30.0, 140.0, 50.0)
+    got = restore_tops([tile], OUTLINES[:1], RC, AOI, np.array([HOMES[0], podium]))
+    a = _read(tile)
+    inside = shapely.intersects_xy(HOMES[0], a["X"], a["Y"]) & (a["Z"] > 75)
+    assert got["outlines"] == [0] and (a["Classification"][inside] == 6).all()
+
+
 @pytest.mark.parametrize("done", [0, 1])
 def test_a_killed_swap_is_finished(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch, done: int
@@ -172,7 +201,7 @@ def test_a_killed_swap_is_finished(
     whole = tmp_path / "whole"
     whole.mkdir()
     parts = {"a.laz": pts[west], "b.laz": pts[~west]}
-    want = restore_tops([_laz(whole / n, p) for n, p in parts.items()], OUTLINES, RC, AOI)
+    want = restore_tops([_laz(whole / n, p) for n, p in parts.items()], OUTLINES, RC, AOI, HOMES)
     tiles = [_laz(tmp_path / n, p) for n, p in parts.items()]
     real, count = Path.replace, []
 
@@ -186,8 +215,8 @@ def test_a_killed_swap_is_finished(
     with monkeypatch.context() as m:
         m.setattr(Path, "replace", replace)
         with pytest.raises(KeyboardInterrupt):
-            restore_tops(tiles, OUTLINES, RC, AOI)
-    assert restore_tops(tiles, OUTLINES, RC, AOI) == want
+            restore_tops(tiles, OUTLINES, RC, AOI, HOMES)
+    assert restore_tops(tiles, OUTLINES, RC, AOI, HOMES) == want
     for t in tiles:
         assert np.array_equal(_read(t), _read(whole / t.name))
     assert sorted(p.name for p in tmp_path.glob("*.*")) == ["a.laz", "b.laz", SWAP]
@@ -203,7 +232,7 @@ def test_a_failed_write_leaves_the_tiles(tmp_path: Path, monkeypatch: pytest.Mon
 
     monkeypatch.setattr("three_dgeo_tiles.prepare.tall._write", fail)
     with pytest.raises(OSError, match="disk full"):
-        restore_tops([tile], OUTLINES, RC, AOI)
+        restore_tops([tile], OUTLINES, RC, AOI, HOMES)
     assert [p.name for p in tmp_path.iterdir()] == ["a.laz"] and tile.read_bytes() == data
 
 
@@ -221,7 +250,7 @@ def test_a_surface_model_from_the_points_holds_the_top(tmp_path: Path) -> None:
         lidar_dsm([tile], dem, tmp_path / name)
         with rasterio.open(tmp_path / name) as ds:
             top.append(surface_tops(ds, {"t": OUTLINES[0]})["t"])
-        restore_tops([tile], OUTLINES, RC, AOI)
+        restore_tops([tile], OUTLINES, RC, AOI, HOMES)
     assert top[0] <= 75.0 and top[1] == pytest.approx(97.0)
     run = inspect.getsource(PrepareStage.run)
     assert 0 < run.index("self.noise_tops(") < run.index("make_lidar_dsm")
@@ -230,7 +259,7 @@ def test_a_surface_model_from_the_points_holds_the_top(tmp_path: Path) -> None:
 def test_restore_tops_leaves_other_files_alone(tmp_path: Path) -> None:
     tile = _laz(tmp_path / "a.laz", _points())
     data = tile.read_bytes()
-    got = restore_tops([tile], OUTLINES[1:], RC, AOI)
+    got = restore_tops([tile], OUTLINES[1:], RC, AOI, HOMES)
     assert got == {"outlines": [], "points": {}, "points_in_aoi": {}, "tiles": []}
     assert tile.read_bytes() == data
 
