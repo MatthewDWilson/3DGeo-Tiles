@@ -20,7 +20,7 @@ The `trees` library's own versions (see `README.md`). Package versions are in th
 | agapanthus | *Agapanthus praecox* | 0.38 m (flowers to 0.9 m) | 240 | - |
 
 - Drawn in code, within the sizes given by the sources each catalogue entry names, all CC BY 4.0, CC0 or in the public domain. Where none gave a figure (the number of leaves, some leaf widths, a garden camellia's height, all colours) it is a judgement.
-- Flowers are a seasonal part of seven of them; those of the croton and the sago cycad are small or rare, and the snake plant's are not drawn either.
+- Seven of them flower, as a seasonal part. The small or rare flowers of the croton, the sago cycad and the snake plant are not drawn.
 - A record of one of these plants in an inventory is drawn as its model, except camellias and azaleas, which keep the tree model of their genus, and *Strelitzia nicolai*, which is a tree.
 
 ## [1.48.0]
