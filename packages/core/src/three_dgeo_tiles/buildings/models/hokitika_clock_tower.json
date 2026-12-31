@@ -1,0 +1,147 @@
+{
+ "name": "hokitika_clock_tower",
+ "title": "Hokitika Clock Tower",
+ "city": "Hokitika",
+ "country": "NZL",
+ "completed": 1903,
+ "ids": {
+  "osm": [
+   "n2135671138"
+  ],
+  "wikidata": "Q79309596",
+  "overture": []
+ },
+ "anchor": {
+  "lon": 170.9637498,
+  "lat": -42.7181751,
+  "region": "nz",
+  "horizontal_crs": "EPSG:2193",
+  "easting": 1433269.22,
+  "northing": 5268470.26,
+  "vertical_crs": "EPSG:7839",
+  "height_m": 2.48,
+  "height_reference": "NZVD2016; the road round the tower",
+  "method": "The model's place that fits the 47 LiDAR points on the tower best. The direction is that of Weld Street on the map (34.2 degrees clockwise from east). The LiDAR points alone give 35.5 degrees. OpenStreetMap has the tower as a point, 0.9 m from here, and no map we use has an outline of it"
+ },
+ "height_m": 11.44,
+ "model_licence": "CC-BY-4.0",
+ "model_credit": "3DGeo-Tiles building models",
+ "capture_method": "Measured from LiDAR and modelled in code.",
+ "made_by": "Written as code by the project's docs agent (Claude Opus 5.6) from the inputs listed here, 1 January 2027. No other 3D model was used or opened.",
+ "inputs": [
+  {
+   "kind": "lidar",
+   "title": "West Coast, New Zealand 2020-2025 LiDAR (NZ20_Westport), tiles CL2_BU18_2020_1000_4128 and _4228",
+   "author": "West Coast Regional Council (copyright), Toitū Te Whenua Land Information New Zealand; collected by Aerial Surveys; distributed by OpenTopography and LINZ",
+   "licence": "CC-BY-4.0",
+   "url": "https://doi.org/10.5069/G9Z31WV0",
+   "date": "2020-05-16 (from the time stamps of the points)",
+   "used_for": "position; the heights of the capitals, the big arches, the cornice and the belfry's roof, which set the scale of the photographs; a check of the direction"
+  },
+  {
+   "kind": "photograph",
+   "title": "Hokitika Clock Tower MRD 02.jpg",
+   "author": "Mike Dickison",
+   "licence": "CC-BY-4.0",
+   "url": "https://commons.wikimedia.org/wiki/File:Hokitika_Clock_Tower_MRD_02.jpg",
+   "date": "2020-09-30",
+   "used_for": "measured, taken square to one side, with its camera worked out: nearly every size on that side; colours",
+   "sha1": "f60f09cc57a7f1b5895179fddfe39018a07b63dd"
+  },
+  {
+   "kind": "photograph",
+   "title": "Hokitika Clock Tower 123.jpg",
+   "author": "Michael Button",
+   "licence": "CC-BY-2.0",
+   "url": "https://commons.wikimedia.org/wiki/File:Hokitika_Clock_Tower_123.jpg",
+   "date": "2011-11-22",
+   "used_for": "measured, with its camera worked out: the corners of two sides, which give the depths",
+   "sha1": "cd1d76cbca985d985da03fe4aec4f48406c0ad7e"
+  },
+  {
+   "kind": "photograph",
+   "title": "Hokitika - hodiny - panoramio.jpg",
+   "author": "Pavel Špindler",
+   "licence": "CC-BY-3.0",
+   "url": "https://commons.wikimedia.org/wiki/File:Hokitika_-_hodiny_-_panoramio.jpg",
+   "date": "2007-02-02",
+   "used_for": "measured, with its camera worked out: the corners of two sides; the slab and the steps",
+   "sha1": "f4b229b3c63e30a9996f00a67f32b9724af46a67"
+  },
+  {
+   "kind": "photograph",
+   "title": "Emerald Hours in New Zealand (1906) · Lowth · 144.jpg",
+   "author": "unknown; from a book by Alys Lowth",
+   "licence": "public domain",
+   "url": "https://commons.wikimedia.org/wiki/File:Emerald_Hours_in_New_Zealand_(1906)_%C2%B7_Lowth_%C2%B7_144.jpg",
+   "date": "1906",
+   "used_for": "a check that the belfry of 1957 has the shape of the first one",
+   "sha1": "c4df0e1014aba16e109a954b28524745368ebec4"
+  },
+  {
+   "kind": "photograph",
+   "title": "Otago Witness, 8 October 1902.jpg",
+   "author": "Otago Witness",
+   "licence": "public domain",
+   "url": "https://commons.wikimedia.org/wiki/File:Otago_Witness,_8_October_1902.jpg",
+   "date": "1902-10-08",
+   "used_for": "a check of the design before it was built: the belfry, the cornice, the columns and the steps",
+   "sha1": "36903927ec8e48f2040042c7ffbceea4cb12cecf"
+  },
+  {
+   "kind": "dimension",
+   "title": "Heritage New Zealand, Memorial Clock Tower, List No. 5054",
+   "author": "Heritage New Zealand Pouhere Taonga",
+   "licence": "public domain (a single fact; no text was copied)",
+   "url": "https://www.heritage.org.nz/list-details/5054/Listing",
+   "date": "2027-01-01",
+   "used_for": "a check of the base, 3.35 m square: the model's plinths are 3.43 m across"
+  }
+ ],
+ "accuracy": [
+  "A median of 0.07 m from the 47 LiDAR points of 2020 on the tower, measured in any direction; 90% within 0.25 m, and an RMSE of 0.15 m. The model was placed and scaled by the same points, so this isn't an independent test. They spread about 0.3 m sideways, more than the sizes from the photographs.",
+  "In the photographs, the corners of the model fall a few pixels from those of the tower, typically 0.01 to 0.04 m and at most about 0.1 m.",
+  "Two published sizes weren't used and agree: 11.4 m to the top of the finial (Wikipedia) against 11.44 m, and a base 3.35 m square (Heritage New Zealand) against 3.43 m.",
+  "Three sides copy the fourth, whose sizes come from the photograph taken square to it. Two other sides were checked at their corners.",
+  "Simplified: the numerals are bars, the posts of the belfry are straight, and the loops of its railing are pointed. The hands show ten past ten.",
+  "Colours: judged from the photograph of September 2020. The columns were bare bluestone at first."
+ ],
+ "rights": {
+  "architects": [
+   {
+    "name": "William Parkinson",
+    "died": null,
+    "note": "Stonemason in Auckland, who founded William Parkinson & Co. there in 1886 (Public Art Heritage Aotearoa New Zealand). His firm won the contract to design and build the tower (Wikipedia); Heritage New Zealand names the firm as the builder and nobody else. We didn't find when he died."
+   }
+  ],
+  "design_copyright": "Taken as expired. The tower was unveiled on 3 June 1903. By the policy's test, life plus 70, the design would still be protected only if Parkinson had died after 1956, 70 years after he founded his firm. The belfry was replaced in 1957 because it had rusted (Heritage New Zealand). The new one follows the first, which a newspaper drew in 1902 and a book of 1906 shows in a photograph, so it adds no design of its own that we could see. Its maker isn't named.",
+  "panorama_table": "Wikimedia Commons, Freedom of panorama table, New Zealand, Buildings: yes (read 31 December 2026). Not needed, because the design is out of copyright.",
+  "heritage_law": "On the New Zealand Heritage List as No. 5054, Category 2. A listing covers work on the building, not models of it.",
+  "trademarks": "Not searched yet. The New Zealand register asks for a captcha, and we don't get round those. The project's owner makes the search by hand (row T29 of issue #361).",
+  "other": "A war memorial, for the men of Westland who served and died in the South African War, and for the coronation of Edward VII. The model has the town's name on its arches but not the names and words on the plaques, which are left blank.",
+  "owner_terms": "We didn't find a page that names the owner. The tower stands in a public road, and Wikipedia gives Westland District Council as its governing body, so the letter goes to the council and asks.",
+  "archived": "Copies of the photographs' licence details, read on 1 January 2027, are kept by the docs agent outside the repository."
+ },
+ "decision": {
+  "outcome": "use with conditions",
+  "design": "expired",
+  "opt_in": true,
+  "remove_on_request": true,
+  "release_alone": "after letters",
+  "conditions": [
+   "A letter goes to the building's owner before the model is released on its own, for example on Zenodo.",
+   "The building's name and shape are not used in the project's branding, product names, logos or thumbnails, and nothing suggests that its owner endorses the project."
+  ],
+  "filled_by": "docs agent, 1 January 2027",
+  "approved_by": null,
+  "second_check": null,
+  "open_points": [
+   "Second check: pending (styles agent).",
+   "The project's owner has not seen this model yet.",
+   "When William Parkinson died: not found.",
+   "No map we use has an outline of the tower, so a build must add the model at its anchor instead of replacing a building. The placement step needs a rule for that.",
+   "The search of New Zealand's trade mark register, which the project's owner makes (row T29 of issue #361)."
+  ]
+ },
+ "checked": "2027-01-01"
+}

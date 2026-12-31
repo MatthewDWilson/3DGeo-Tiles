@@ -26,6 +26,7 @@ DIGESTS = {
     "first_church_otago": "3eab375a58bb2599",
     "good_shepherd_tekapo": "91c5eef6d5968ac2",
     "invercargill_water_tower": "d2cf5c06a84797d1",
+    "hokitika_clock_tower": "9124decc38808683",
     "knox_church_dunedin": "4fb06b225aa50125",
     "larnach_castle": "68e3e99d33470830",
     "national_tobacco_napier": "fb2d23fbcd5cbf1a",
@@ -565,6 +566,28 @@ def test_national_tobacco_napier_matches_its_measurements() -> None:
         assert np.hypot(top[:, 0] - x, top[:, 1] - y).min() < 0.01
     assert white[:, 2].max() == pytest.approx(15.32, abs=0.01)
     assert (flower[:, 0].min() + flower[:, 0].max()) / 2 == pytest.approx(-0.1, abs=0.02)
+
+
+def test_hokitika_clock_tower_matches_its_measurements() -> None:
+    """The four like sides, the heights that LiDAR gives, and the sizes from the photographs."""
+    m = models.build("hokitika_clock_tower")
+    turn = np.radians(-34.2)
+    c, s = np.cos(turn), np.sin(turn)
+
+    def points(material: str) -> np.ndarray:
+        v = np.concatenate([q.vertices for q in m.solids if q.material == material])
+        return np.stack([v[:, 0] * c + v[:, 1] * s, v[:, 1] * c - v[:, 0] * s, v[:, 2]], 1)
+
+    red, olive, wall, copper = (points(k) for k in ("red", "olive", "wall", "copper"))
+    cornice = red[red[:, 2] > 6.9]
+    assert cornice[:, 2].max() == pytest.approx(7.46, abs=2e-3)
+    arches = red[(red[:, 2] > 4.3) & (red[:, 2] < 5.2)]
+    assert arches[:, 2].max() == pytest.approx(5.10, abs=0.01)
+    assert copper[:, 2].min() == pytest.approx(9.19, abs=2e-3)
+    for axis in (0, 1):  # like sides: the same reach each way
+        for v, reach in ((cornice, 1.055), (arches, 1.29), (olive, 1.717), (wall, 1.85)):
+            assert v[:, axis].max() == pytest.approx(reach, abs=0.003)
+            assert v[:, axis].min() == pytest.approx(-reach, abs=0.003)
 
 
 def _groups() -> dict[str, list[models.Record]]:

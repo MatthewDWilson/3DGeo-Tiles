@@ -34,6 +34,7 @@ Models of well-known buildings that the project has made itself. [ADR 0156](../d
 | Water Tower | Invercargill | 0.12 m; 0.16 m on the lower cornice | 1.06 m; 1.73 m on the lower cornice, where the square foot is missing | 14,888 | Taken as out of copyright (1889), but we didn't find when the engineer died; opt-in and removed on request |
 | Stone Store | Kerikeri | 0.05 m; 0.04 m on the dormers | 0.41 m; 0.77 m on the dormers, which it loses with the chimney | 13,428 | Out of copyright; opt-in and removed on request |
 | National Tobacco Company Building | Napier | 0.10 m; 0.06 m on the parapets | 0.58 m; 1.28 m on the parapets, which it loses | 8,124 | Out of copyright; opt-in and removed on request |
+| Hokitika Clock Tower | Hokitika | 0.15 m in any direction | Nothing: the map has it as a point, so no build draws it | 14,548 | Taken as out of copyright; opt-in and removed on request |
 | ChristChurch Cathedral, before the 2011 earthquakes (the default) | Christchurch | 0.18 m on the roofs that still stand | 0.21 m on the same roofs; no tower or west front, which are gone | 14,698 | Out of copyright; opt-in and removed on request |
 | ChristChurch Cathedral, as surveyed in December 2024 | Christchurch | 0.15 m (median, not RMSE) from a 1 m grid | 0.31 m (median) | 7,954 | As above |
 
@@ -701,3 +702,19 @@ Distance from the LiDAR points of 2023, in metres:
 - **Not seen:** the left side and the back, which have plain walls. A lamp post hides half of the second step on the right, where the model has one window by symmetry. The roof's colour is a guess.
 - **Left out:** the company's name over the door, the carving of the doors, the coloured glass and the leaves of the flowers and vines. The factory behind is another building.
 - **Rights:** Louis Hay died in 1948, so the design is out of copyright.
+
+## Hokitika Clock Tower
+
+![The model, from a corner and square to one side: a cream clock tower with red arches on four corner columns, plinths with black plaques, barred openings, the word Hokitika over each arch, and an open belfry with a copper roof](../evidence/building-models/hokitika-clock-tower-current-code.jpg)
+
+*Two views of the model. Drawn with a simple script, not in the viewer. Contains data sourced from West Coast Regional Council and Toitū Te Whenua Land Information New Zealand, CC BY 4.0.*
+
+William Parkinson & Co. of Auckland made this memorial for Hokitika in 1903. It stands in the middle of a roundabout in Weld Street.
+
+- **What it adds:** the whole tower. OpenStreetMap has it as a point with no outline, so today's code draws nothing here.
+- **Sizes:** from three photographs. The tower has four like sides, so its sizes and the three cameras were worked out together. Its corners fall within a few pixels in all three, typically 0.01 to 0.04 m and at most about 0.1 m.
+- **Position and scale:** from the 47 LiDAR points of 2020 on the tower. The model is a median of 0.07 m from them, with an RMSE of 0.15 m.
+- **Checks:** two published sizes that weren't used agree within 0.1 m. The LiDAR points alone put the tower within 1.3 degrees of the direction of the street.
+- **Left out:** the words on the plaques, and the paving and plants round the foot.
+- **Rights:** we didn't find when Parkinson died. He founded his firm in 1886, so the design is taken as out of copyright. The belfry was replaced in 1957, and follows the first one.
+- **Still to settle:** how a build adds a model that replaces no building.
