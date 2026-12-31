@@ -57,3 +57,13 @@
 - **Barriers without a level stay on the terrain,** and QA lists those over a high deck. A guard rail on a bridge and one beside the road below it look the same from above, and the map does not say which it is.
 
 **Evidence.** 84 barriers (7.0 km) at Auckland, Luxembourg and Zurich, and none at the other sites. Nine were checked in the aerial photos, and all stand on a bridge. The base of 79 is within 1.5 m of the DSM. In four of the other five the DSM shows something else: water, a railway, a tall screen or a construction site beside the line. The fifth is one of the Grafton walls, 2.7 m below the DSM; the shelter roof beside it is the likely reason.
+
+## Amendment, 1 January 2027: no hedges from evidence in dry country
+
+**Problem** (register row 64, issue #361). At Catalina Foothills, 910 rule lines (19.8 km) became hedges because the photo shows green on them at hedge height. Of 24 taken at random and compared with the aerial photo, one or two are planted strips. The others are desert scrub, gaps between houses, or garden walls. The Sonoran style would have drawn them too: the evidence overrides the style's own weights.
+
+**Decision.** A new optional style key, `barrier.hedge_evidence`, default true. Where it is false, no rule line becomes a hedge, and each keeps the type the style's rules give it. Mapped barriers are not affected: the evidence is never asked about them.
+
+`sonoran.json` (0.3.0) sets it to false. It is the only one of our styles for dry country.
+
+**What this doesn't settle.** All 910 lines come from our plot rule, none from OpenStreetMap. 260 of them (5.3 km) lie 15 m or more from the nearest building, some in open desert where the photo shows nothing at all. They now get the style's walls and fences.

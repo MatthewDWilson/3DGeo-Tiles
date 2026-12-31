@@ -19,7 +19,7 @@ from three_dgeo_tiles.barriers.mesh import SINK_M, hedge_cards, wall_mesh
 from three_dgeo_tiles.barriers.stage import KINDS, _texture, _write_tile, barrier_evidence
 from three_dgeo_tiles.crs import Anchor, geodetic_to_ecef, vertical_transformer
 from three_dgeo_tiles.gltf.writer import MaterialSpec, TextureSpec
-from three_dgeo_tiles.style import load_style
+from three_dgeo_tiles.style import default_style_path, load_style
 from three_dgeo_tiles.textures import masonry, paling
 from three_dgeo_tiles.validator import run_validator, validator_main
 from three_dgeo_tiles.vegetation.instancing import leaf_texture
@@ -155,6 +155,36 @@ def test_choose_type() -> None:
     assert rules.choose_type(front, rng, SPEC, True) == "hedge"
     assert rules.choose_type(side, rng, SPEC, True) == "hedge"
     assert rules.choose_type(side, rng, SPEC, False) in SPEC["rules"]["side_weights"]
+
+
+def test_a_dry_style_makes_no_hedge_from_green_along_a_plot_line() -> None:
+    """Register row 64: desert scrub beside a rule line at Catalina."""
+    line = shapely.LineString([(0, 0), (5, 0)])
+    side = rules.Boundary("barrier:rule:b", "", "side", line)
+    front = rules.Boundary("barrier:rule:a", "low_wall", "front", line)
+    mapped = rules.Boundary("barrier:overture:x", "hedge", "mapped", line)
+    sonoran = load_style(default_style_path().with_name("sonoran.json")).section("barrier")
+    assert sonoran["hedge_evidence"] is False
+    assert rules.hedge_seen(side, SPEC, 0.9, 0.6) and not rules.hedge_seen(side, SPEC, 0.5, 0.6)
+    assert not rules.hedge_seen(mapped, SPEC, 0.9, 0.6)
+    for seed in range(20):
+        rng = np.random.Generator(np.random.PCG64(seed))
+        seen = rules.hedge_seen(side, sonoran, 0.9, 0.6)
+        assert not seen
+        assert rules.choose_type(side, rng, sonoran, seen) in ("wall", "paling_fence")
+        assert rules.choose_type(front, rng, sonoran, seen) == "low_wall"
+        assert rules.choose_type(mapped, rng, sonoran, seen) == "hedge"
+
+
+def test_only_the_dry_style_sets_hedge_evidence() -> None:
+    """The other styles are as they were, so their products keep their fingerprints."""
+    styles = default_style_path().parent
+    found = [
+        p.stem
+        for p in sorted(styles.glob("*.json"))
+        if p.name != "schema.json" and "hedge_evidence" in json.loads(p.read_text())["barrier"]
+    ]
+    assert found == ["sonoran"]
 
 
 def test_wall_mesh_box_on_the_ground() -> None:
