@@ -927,8 +927,9 @@ PINNED_TREES = {
     # do not carry it, so only library.json changed. From 0.82.0 the test uses only the
     # built-in leaf and bark kinds, so library batches no longer move this pin
     "assets/library.json": "9dd3b2634b015f2e3aa260434feef8ef8eeea29fa7f1a44868d8bfd0508eacc1",
-    "t.glb": "b02fac5a6b1b706c046c2f609046d10a39ba6f0358818210d1ca7fa596fa9d04",
-    "s.glb": "4eaa994f9dc186d89eb13ba1731d14d810a7856d810607743df30c9fbe59c6d1",
+    # 0.286.0: metadata schema 1.6.0, the evidence columns (ADR 0150 §3)
+    "t.glb": "5b768e43b67410e56346575a2d2c081df5191579c3ed5956d2c1a77f55338d5f",
+    "s.glb": "6a510f92c87cbf6a450d54b231f0bacf24ec8771c6157bc5eff464eadbe3264b",
 }
 
 

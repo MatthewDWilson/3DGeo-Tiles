@@ -99,7 +99,7 @@ New companion columns on buildings, trees and canopy, beside the existing height
 
 ### Versions and compatibility
 
-- **Feature metadata schema:** 1.4.0 becomes 1.5.0. Every change is an addition. A reader of 1.4.0 still works, and readers treat a missing column as unknown.
+- **Feature metadata schema:** 1.4.0 becomes **1.6.0** (first written as 1.5.0, a number the seasonal schema already used for 1.4.0 plus phenology; the seasonal schema becomes 1.7.0; renumbered 31 December 2026, no field changed). Every change is an addition. A reader of 1.4.0 still works, and readers treat a missing column as unknown.
 - **Companion schema:** gains these columns, all nullable.
 - **Old products** stay valid and are not rewritten. They are rebuilt once, after the v1.0 work items that fill these fields have merged ("rebuild once, then validate").
 - **Size:** one extra string per feature for `recipe_id` and four short strings for evidence. The overhead is measured on Christchurch before merge and reported, against the plan's 25% budget for optional detail.

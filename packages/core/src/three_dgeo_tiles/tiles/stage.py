@@ -117,6 +117,22 @@ def _link_tree(src: Path, dest: Path) -> None:
             shutil.copyfile(path, target)
 
 
+def with_evidence(table: pa.Table) -> pa.Table:
+    """The companion table with the four evidence columns (ADR 0150 §3), derived from
+    each row's fields by :func:`evidence.evidence_of`; existing values are kept."""
+    from three_dgeo_tiles.evidence import COLUMNS, evidence_of
+
+    need = ("feature_type", "source_provider", "height_source", "reconstruction_method",
+            "synthetic_appearance", "roof_colour_observed")  # fmt: skip
+    have = {c: table.column(c).to_pylist() for c in need if c in table.column_names}
+    rows = [{c: have[c][i] for c in have} for i in range(table.num_rows)]
+    ev = [evidence_of(r) for r in rows]
+    for col in COLUMNS:
+        if col not in table.column_names:
+            table = table.append_column(col, pa.array([e[col] for e in ev], pa.string()))
+    return table
+
+
 def write_companion(parts: list[Path], dest: Path) -> None:
     """Concatenate the layers' companion GeoParquet files (plan §5.6), one row per
     ``feature_id``, sorted."""
@@ -131,6 +147,7 @@ def write_companion(parts: list[Path], dest: Path) -> None:
     if len(set(ids)) != len(ids):
         raise ValueError("companion layer: duplicate feature_id")
     table = table.take(pa.array(sorted(range(len(ids)), key=ids.__getitem__)))
+    table = with_evidence(table)
     dest.parent.mkdir(parents=True, exist_ok=True)
     pq.write_table(table.replace_schema_metadata(meta), dest, compression="zstd")
 
