@@ -42,9 +42,11 @@ from shapely.geometry.base import BaseGeometry
 LIBRARY_DIR = Path(__file__).parent / "library"
 RANGES_PATH = LIBRARY_DIR / "ranges.json"
 AREAS_PATH = LIBRARY_DIR / "areas.geojson"
+#: Areas where a genus the ranges allow is naturally missing (the Westland beech gap).
+GAPS_PATH = LIBRARY_DIR / "gaps.geojson"
 CATALOGUE_PATH = LIBRARY_DIR / "catalogue.json"
 #: The rule's version, for the fingerprint (with the two files' digests).
-RULE_VERSION = "1"
+RULE_VERSION = "2"
 #: How far beyond the AOI the site's botanical countries are taken.
 MARGIN_M = 50_000.0
 #: The added models' share of the row's weight, when some entries were kept.
@@ -128,8 +130,54 @@ def load() -> Ranges:
 
 
 def digests() -> dict[str, str]:
-    """The sha256 of the two data files, for the fingerprint."""
-    return {p.name: hashlib.sha256(p.read_bytes()).hexdigest() for p in (RANGES_PATH, AREAS_PATH)}
+    """The sha256 of the data files, for the fingerprint."""
+    return {
+        p.name: hashlib.sha256(p.read_bytes()).hexdigest()
+        for p in (RANGES_PATH, AREAS_PATH, GAPS_PATH)
+        if p.exists()
+    }
+
+
+@dataclass(frozen=True)
+class Gap:
+    """An area where ``genera`` are naturally missing, in CRS84."""
+
+    id: str
+    genera: frozenset[str]
+    geometry: BaseGeometry
+    source: str
+
+
+def gaps(aoi_crs84: BaseGeometry, path: Path | None = None) -> tuple[Gap, ...]:
+    """The gaps meeting the AOI (none when the library has no gaps file)."""
+    p = path or GAPS_PATH
+    if not p.exists():
+        return ()
+    doc = json.loads(p.read_text(encoding="utf-8"))
+    out = []
+    for f in doc.get("features") or ():
+        g = shapely.make_valid(shapely.geometry.shape(f["geometry"]))
+        if not g.intersects(aoi_crs84):
+            continue
+        pr = f.get("properties") or {}
+        raw = pr.get("genera") or pr.get("genus") or ()
+        genera = [raw] if isinstance(raw, str) else list(raw)
+        out.append(
+            Gap(str(pr.get("id", "")), frozenset(map(str, genera)), g, str(pr.get("source", "")))
+        )
+    return tuple(out)
+
+
+def gaps_at(site_gaps: tuple[Gap, ...], lon: object, lat: object) -> list[frozenset[str]]:
+    """For points in CRS84, the genera missing at each (an empty set where none)."""
+    import numpy as np
+
+    xs, ys = np.asarray(lon, dtype=float), np.asarray(lat, dtype=float)
+    out: list[set[str]] = [set() for _ in range(xs.size)]
+    for gp in site_gaps:
+        for i in np.flatnonzero(shapely.contains_xy(gp.geometry, xs, ys)):
+            out[int(i)] |= gp.genera
+    return [frozenset(o) for o in out]
 
 
 def credit() -> dict[str, str]:
@@ -266,9 +314,34 @@ def candidates(kind: Kind) -> tuple[Candidate, ...]:
 
 
 @lru_cache(maxsize=1)
-def _low_scientific() -> dict[str, str]:
+def _scientific() -> dict[str, str]:
     doc = json.loads(CATALOGUE_PATH.read_text(encoding="utf-8"))
     return {k: str(e.get("scientific_name") or "") for k, e in doc["models"].items()}
+
+
+def town_rank(model: str, areas: SiteAreas, biome: int) -> int:
+    """How well a library model suits a town tree with no species here (ADR 0151
+    amendment, "Where it doesn't apply"): 2 if it or its genus grows in the region
+    (native or introduced within the margin), 1 if its climate suits the biome or nothing
+    is known of it, 0 if neither. The generic choice keeps the best-ranked of its models."""
+    sci = _scientific().get(model, "")
+    rg, genus = load().of(sci), load().genus_of(sci)
+    if rg is None and genus is None:
+        return 1
+    near = frozenset(areas.near)
+    # the genus too: the checklist misses many planted trees (radiata pine in New Zealand)
+    if any(g is not None and (g.native | g.introduced) & near for g in (rg, genus)):
+        return 2
+    return 0 if biome and rg is not None and rg.suits(biome) is False else 1
+
+
+def prefer_for_town(names: list[str], areas: SiteAreas, biome: int) -> list[str]:
+    """The best-ranked of ``names`` by :func:`town_rank` (all of them on a tie)."""
+    if not names:
+        return names
+    ranks = {n: town_rank(n, areas, biome) for n in names}
+    best = max(ranks.values())
+    return [n for n in names if ranks[n] == best]
 
 
 @dataclass(frozen=True)
@@ -292,10 +365,15 @@ def filter_entries(
     origin: str,
     biome: int | None,
     areas: SiteAreas,
+    absent: frozenset[str] = frozenset(),
 ) -> Filtered:
     """A mix row's ``entries`` (taxon names for trees, model names for low plants)
-    filtered by natural range, with catalogue models added (module docstring)."""
-    return _filter(tuple(sorted(entries.items())), kind, land, origin, int(biome or 0), areas)
+    filtered by natural range, with catalogue models added (module docstring).
+    ``absent``: genera naturally missing where the plant stands (:func:`gaps_at`); their
+    entries are dropped and none of their models added."""
+    return _filter(
+        tuple(sorted(entries.items())), kind, land, origin, int(biome or 0), areas, absent
+    )
 
 
 @lru_cache(maxsize=4096)
@@ -306,17 +384,24 @@ def _filter(
     origin: str,
     biome: int,
     areas: SiteAreas,
+    absent: frozenset[str] = frozenset(),
 ) -> Filtered:
     r = load()
     here, home = frozenset(areas.near), frozenset(areas.home)
     strict = origin == "native"
-    sci = _low_scientific() if kind == "low" else {}
+    sci = _scientific() if kind == "low" else {}
     weights: dict[str, float] = {}
     routes: dict[str, str] = {}
     dropped: list[str] = []
+
+    def genus(name: str) -> str:
+        return (sci.get(name, "") if kind == "low" else name).split(" ")[0]
+
     for name, w in entries:
         rg = r.of(sci.get(name, "") if kind == "low" else name)
-        if rg is None:
+        if genus(name) in absent:
+            dropped.append(name)
+        elif rg is None:
             weights[name], routes[name] = w, "no_range"
         elif rg.native & here:
             weights[name], routes[name] = w, "in_range"
@@ -333,8 +418,10 @@ def _filter(
     no_climate: list[str] = []
     named = {n for n, _ in entries} | {sci.get(n, "") for n, _ in entries}
     for c in candidates(kind):
-        genus = c.scientific_name.split(" ")[0]
-        if c.name in named or c.scientific_name in named or genus in named:
+        c_genus = c.scientific_name.split(" ")[0]
+        if c.name in named or c.scientific_name in named or c_genus in named:
+            continue
+        if c_genus in absent:
             continue
         if land not in c.habitats:
             continue
@@ -359,6 +446,6 @@ def _filter(
             weights[n], routes[n] = share, "added"
     if weights:
         return Filtered(weights, routes, tuple(dropped), "filtered", tuple(no_climate))
-    # nothing fits: the row as it was
-    full = dict(entries)
+    # nothing fits: the row as it was, but for genera missing here (unless that is all)
+    full = {n: w for n, w in entries if genus(n) not in absent} or dict(entries)
     return Filtered(full, dict.fromkeys(full, "unfiltered"), (), "unfiltered", tuple(no_climate))

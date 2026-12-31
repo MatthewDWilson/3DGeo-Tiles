@@ -64,7 +64,13 @@ from three_dgeo_tiles.buildings.cityjson import (
     mesh_lod,
     read_cityjsonseq,
 )
-from three_dgeo_tiles.buildings.lod1 import Heights, extrude, lod1_heights, raster_cells
+from three_dgeo_tiles.buildings.lod1 import (
+    Heights,
+    extrude,
+    lod1_heights,
+    raster_cells,
+    record_height_modelled,
+)
 from three_dgeo_tiles.buildings.official import (
     OfficialBuilding,
     covered_share,
@@ -488,7 +494,9 @@ def modelled_unobserved(rec: Mapping[str, Any], unobs: Mapping[str, Any]) -> boo
     can't show a building: what they measure is terrain noise or trees, which made most
     buildings at a no-LiDAR site under 2.5 m tall (docs, 29 December 2026). Only with
     ``mode: procedural``, where the pack's storeys or real neighbours give a better
-    height; under ``drop`` the measured value is kept rather than losing the building."""
+    height; under ``drop`` the measured value is kept rather than losing the building.
+    A record height that a model estimated (Microsoft, Google) also says "model", and
+    gives way the same way: such estimates miss by metres (review on #467)."""
     return unobs["mode"] == "procedural" and rec.get("height_source") == "model"
 
 
@@ -1079,8 +1087,9 @@ def process_batch(job: dict[str, Any]) -> dict[str, Any]:
         # Under a bridge the DSM shows the deck, not this building.
         own_dsm = None if fid in under_deck else dsm
         h: Heights = lod1_heights(
-            fp, dem, own_dsm, c6[:, 2], b["height_m"], b["num_floors"], lidar_xy=c6[:, :2]
-        )
+            fp, dem, own_dsm, c6[:, 2], b["height_m"], b["num_floors"], lidar_xy=c6[:, :2],
+            record_height_modelled=bool(b.get("height_modelled")),
+        )  # fmt: skip
         rgba, n_px, spread = (
             colour.roof_evidence(ortho, fp) if ortho else (colour.ROOF_FALLBACK_RGBA, 0, 0.0)
         )
@@ -2592,6 +2601,7 @@ class BuildingsStage:
     # 32: roofer 1.1.0-beta.2, and the surface check against cranes (ADR 0016)
     # 33: a bridge deck's points are left out of the buildings below it (ADR 0016, #381)
     # 34: open roofs that stand on a bridge are left out (ADR 0016)
+    # 35: estimated record heights say "model"
     # 36: stairs on a bridge keep their slope, and the deck height with it (ADR 0020)
     # 37: decks that the survey marks are measured on their own points (ADR 0020)
     algorithm_version = "37"
@@ -2914,6 +2924,10 @@ class BuildingsStage:
                     "wkb": shapely.to_wkb(row.geometry, hex=True),
                     "height_m": None if pd.isna(hm) else float(hm),
                     "num_floors": None if pd.isna(nf) else int(nf),
+                    # a height that Microsoft or Google estimated says "model" (row 65 review)
+                    "height_modelled": record_height_modelled(
+                        _str_or_none(row.get("source_properties"))
+                    ),
                     "l3": [cell.ix, cell.iy],
                     "group": facade_group(
                         _str_or_none(row.get("subtype")), _str_or_none(row["class"])
