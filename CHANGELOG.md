@@ -2,6 +2,66 @@
 
 All notable changes to 3DGeo-Tiles are recorded here. The format loosely follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions follow [Semantic Versioning](https://semver.org); see `VERSIONING.md` for the project's policy and why it starts at 0.1.0.
 
+## [0.288.8] — 2026-12-31
+
+### Fixed
+- **Bracken keeps its stalks from a few metres away** (tree library 1.47.1). The thin stalks faded out of the leaf texture with distance, so the fronds seemed to float. They are now solid geometry (98 triangles, was 72). No current site plants bracken yet.
+
+## [0.288.7] — 2026-12-31
+
+### Changed
+- **No unit test is skipped in CI for a missing height grid any more.** The unit-test job also fetches the US, Canadian and Norwegian grids (109 MB for all five, cached). One shared check, `need_grid` in the tests' `conftest.py`, replaces the separate ones in six test files: without the grid a test skips on a workstation and fails in CI. No build output changes.
+
+## [0.288.6] — 2026-12-31
+- **Landmark looks can be limited by the year a building was built** (register row 47). A landmark entry may carry `built_years: [from, to]`. A footprint whose built year is known, from the building register or OSM `start_date`, then skips an entry whose range excludes it and tries the next. Without a known year, or without the field, matching is as before. No shipped entry uses it yet: the styles agent splits the church look next (old to 1945, modern from 1946), so that a 1959 parish hall or a 1980 church in Zurich stops taking tall arched windows. A building chosen this way records `landmark_built_year` in its style choices.
+## [0.288.5] — 2026-12-31
+
+### Fixed
+- **The vertical-datum tests (ADR 0145) no longer fail now and then.** GDAL keeps a coordinate conversion from its first use, so two of the tests failed when another test in the same process had already made theirs without the height grids. Each now runs its check in a process of its own.
+### Changed
+- **CI runs these tests, with the real grids.** They were skipped there. The unit-test job now fetches the Swiss LN02 and EGM2008 grids (81 MB, cached), and a missing grid fails the job. Tests for other regions that use the same grids run too: 13 more in all. No build output changes.
+
+## [0.288.4] — 2026-12-31
+- **The desert biome's mix has plants for bare ground** (biome 13; for the ground cover stage's desert rule, owner hub #65, 30 December 2026). The rows have no trees. Their low plants are cacti, bunchgrass, brittlebush, sagebrush and sotol in North America; ruschia, cushion euphorbia, bunchgrass and calotropis in Africa; spinifex in Australia; and bunchgrass, sagebrush and calotropis elsewhere. Only the grasses are placed until shrubs on open ground come in (#310). **No current product changes:** none of the sites is a desert coast. Desert coasts gain plants on bare ground within 500 m of the sea.
+
+## [0.288.3] — 2026-12-31
+
+### Changed
+- **Adding a site without LiDAR:** the guide describes GEDTM30 as the ground, with its accuracy, the check when data is fetched, the credits, and how to keep the earlier ground model. It warns to pick an area inside one tile of each dataset. The picture of the example town is new.
+
+## [0.288.2] — 2026-12-31
+
+### Changed
+- **The landmark policy follows ADR 0156 and the owner's decisions:** only CC BY, CC0 and public domain models, none that is share-alike or non-commercial, and none made from share-alike photographs. A building qualifies if it matters for recognising its place. New sections cover models we make ourselves and where to search for open ones first.
+
+## [0.288.1] — 2026-12-31
+- **The plant library records the licence of each source** (ADR 0158; the owner, hub #65: sources only under CC BY 4.0, CC0 or in the public domain). `vegetation/library/reference_licences.json`, with a schema, gives a licence per host or per item, the judgement calls for models with no open source, and the references from before the rule as `unchecked` (1,530 in 444 models). A Wikipedia page may be cited only beside an open source. `test_reference_licences.py` makes new models and references follow the rule. No product changes.
+
+## [0.288.0] — 2026-12-31
+
+### Added
+- **Desert plants: 13 generated models** (tree library 1.47.0; asked for and approved by the owner on hub #65, 30 December 2026): barrel, hedgehog and organ pipe cactus, tree and cushion euphorbia, yucca, sotol, tamarisk, sagebrush, brittlebush, ruschia, calotropis and a desert bunchgrass. Four shrubs have low versions. The desert's plant mix (biome 13) names the low ones.
+### Changed
+- Records of *Stenocereus*, *Tamarix*, *Yucca*, *Atriplex*, *Encelia* and five tree *Euphorbia* species are drawn with the new models.
+### Known limits
+- Desert ground planted from the land map gets only the bunchgrass until shrubs can be placed (#310). From a few hundred metres the organ pipe cactus is drawn as a round crown.
+
+## [0.287.0] — 2026-12-31
+
+### Fixed
+- **Buildings under a high bridge no longer become towers** (#381, ADR 0016). LiDAR points on a bridge deck were taken for the roof of a building below it: 72 m tall under the Grande-Duchesse Charlotte bridge at Luxembourg. When the source maps a building below a bridge and its points jump across an empty gap to the deck, the points at the deck are left out and the roof is made again (`buildings.deck_check`). Of 574 buildings near a bridge at five sites it changes three, all at Luxembourg. The buildings stage goes to version 33, so buildings are rebuilt at every site.
+
+## [0.286.0] — 2026-12-31
+
+### Added
+- **A model of the Sky Tower, made by the project** (ADR 0156): the first in `three_dgeo_tiles.buildings.models`, built in code from the open 2024 Auckland LiDAR, with CC0 and public domain photographs for the colours and bands. Its record gives every source and the rights checks. **No build uses it yet.**
+- **Rules for models of single buildings** (ADR 0156): what they may be made from, what the record must hold, and no share-alike models.
+
+## [0.285.0] — 2026-12-31
+- **GEDTM30 is the ground of sites without LiDAR** (ADR 0153 §2 and its amendment, V3b). New builds of Tapajós, Mamirauá and Emmendingen take their terrain from GEDTM30 v1.2. The modelled surface and point cloud are built on it, so each product has one ground. New sources `model.<site>_g30_{dtm,dsm,points}` (adapter `modelled_terrain` with `ground_url`) are named by the three profiles. The old corrected-model sources stay, so **products built from existing locks don't change**. A profile that names no ground source takes `opengeohub.gedtm30_v1_2`.
+- **At the modelled sites the ground is checked against GLO-30 before the surface is built on it** (ADR 0153 §1): the same two-sided limits, so GEDTM30 read with its scale tag stops the acquire (review agent, #403).
+- **A product says how far its ground may be off** (ADR 0153 §5). The QA report gains `expected_ground_error` for a GEDTM30 ground: median and RMSE by land class, against LiDAR on 30 m blocks, from `terrain/expected_error.yml`. METHODS has the same table.
+
 ## [0.284.0] — 2026-12-31
 - **Landmark looks are found again when walls are drawn** (ADR 0133, 0136; the owner on hub #65, 30 December: the Grossmünster drew office windows). `buildings.stage._look_of` found only a pack's class looks, so a church, castle or mosque with a landmark look lost its look's eaves and could never use its windows. It now finds the pack's own and the library's generic landmark looks by their recorded source and index, and a new `look_windows` gives the look's `windows` block for the facade code (procgen's half draws them). Only styled builds with a pack change: landmark buildings take their look's eaves. The buildings fingerprint carries `look_of` with a pack, so default products don't change.
 ## [0.283.0] — 2026-12-31
