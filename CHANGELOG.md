@@ -2,6 +2,17 @@
 
 All notable changes to 3DGeo-Tiles are recorded here. The format loosely follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions follow [Semantic Versioning](https://semver.org); see `VERSIONING.md` for the project's policy and why it starts at 0.1.0.
 
+## [0.308.0] — 2027-01-01
+
+### Changed
+- **A tree with no species takes a model that grows in its region** (ADR 0151 natural range, rule 2). This applies only with `vegetation.species_from_land` on, which is off by default, so default products don't change. Among its shape's models, such a tree now keeps those whose species or genus grows within 50 km (native or introduced). Failing that, it keeps those whose climate suits the biome. Failing that, it takes any. Kaiapoi's round broadleaf street trees are then oak, ash and tī kōuka, no longer jacaranda.
+
+### Added
+- **Genus gaps:** an optional `library/gaps.geojson` lists areas where a genus is naturally missing, such as the beech gap of central Westland. A natural-land tree inside one loses that genus from its species mix. The file is in the fingerprint. None ships yet: flora adds the first with the New Zealand ecoregion lists (#494).
+
+## [0.307.0] — 2027-01-01
+- **A building height that Microsoft or Google estimated says `model`, so its evidence is modelled** (found by review on row 65). Overture's building `height` often comes from Microsoft ML Buildings: all 1,682 given heights at Ottawa do, none from OpenStreetMap. Where such a height is used (no LiDAR or surface model), `height_source` now says `model` and `evidence_height` says `modelled`, not `overture` and `observed`, by the record's `sources` entry for `/properties/height`. A mapped height (OpenStreetMap, Esri Community Maps) keeps `overture`. Under `unobserved: {mode: procedural}` such a height gives way to the pack's storeys or neighbours, as heights measured on a modelled surface already do (ADR 0108, update); no cached site build uses one today (buildings algorithm 35).
+
 ## [0.306.1] — 2027-01-01
 
 ### Changed
