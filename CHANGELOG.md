@@ -2,6 +2,9 @@
 
 All notable changes to 3DGeo-Tiles are recorded here. The format loosely follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions follow [Semantic Versioning](https://semver.org); see `VERSIONING.md` for the project's policy and why it starts at 0.1.0.
 
+## [Unreleased]
+- **Terrain says when its look is invented** (found by docs on #460). Each terrain tile now records `synthetic_appearance` 1, so `evidence_appearance` is `invented`, unless it is draped with the ortho. Before, every tile said 0 (`observed`), even where the ground is drawn from the land map (the default) or has no texture. Terrain tiles are rebuilt (terrain algorithm 11).
+
 ## [0.297.4] — 2026-12-31
 
 ### Added
