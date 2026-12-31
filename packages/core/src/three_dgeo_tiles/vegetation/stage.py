@@ -686,6 +686,28 @@ def detail_l3_error(inst_cfg: Mapping[str, Any]) -> float:
     return distance_to_error(float(d)) if d else float(inst_cfg.get("l3_error", 2.0))
 
 
+def _nested(entries: Sequence[Mapping[str, Any]]) -> list[Mapping[str, Any]]:
+    """Detail entries and their children (the close level), depth first."""
+    out: list[Mapping[str, Any]] = []
+    for k in entries:
+        out.append(k)
+        out += _nested(k.get("children") or ())
+    return out
+
+
+def _detail_node(k: Mapping[str, Any]) -> dict[str, Any]:
+    """A detail entry as a tileset node: geometric error 0, or with the close level its
+    ``error`` and its children."""
+    node: dict[str, Any] = {
+        "boundingVolume": {"box": k["box"].to_3dtiles()},
+        "geometricError": float(k.get("error", 0.0)),
+        "contents": [{"uri": u} for u in k["uris"]],
+    }
+    if k.get("children"):
+        node["children"] = [_detail_node(c) for c in k["children"]]
+    return node
+
+
 def _attach_detail(
     doc: dict[str, Any],
     detail: Mapping[str, list[dict[str, Any]]],
@@ -703,14 +725,7 @@ def _attach_detail(
             node["geometricError"] = l3_error
             kids = [k for k in detail[uri] if not k.get("mid")]
             mids = [k for k in detail[uri] if k.get("mid")]
-            nodes = [
-                {
-                    "boundingVolume": {"box": k["box"].to_3dtiles()},
-                    "geometricError": 0.0,
-                    "contents": [{"uri": u} for u in k["uris"]],
-                }
-                for k in kids
-            ]
+            nodes = [_detail_node(k) for k in kids]
             if mids:
                 m = mids[0]
                 nodes = [
@@ -1872,7 +1887,7 @@ class VegetationStage:
                     c.update(model_record(chosen[c["feature_id"]]))
             extra: dict[str, list[str]] = {}
             for kids in detail_tiles.values():
-                for k in kids:
+                for k in _nested(kids):
                     for fid in k["features"]:
                         extra.setdefault(fid, []).append(k["tile_id"])
             for c in companion:  # the detail tile holds the feature too
@@ -2228,7 +2243,20 @@ class VegetationStage:
         version = str(lib_cfg.get("version") or inst.LIBRARY_VERSION)
         if mid_range:  # a different library: the plain one stays as it was
             version += f"-mid{inst.MID_VERSION}"
+        # The close level (owner, hub #65, 31 December 2026: display speed): middle
+        # versions in the quarters, the full models in smaller tiles from close_m
+        close_m = float(mr_cfg.get("close_distance_m") or 0.0) if mid_range else 0.0
+        if close_m:
+            version += f"-middle{inst.MIDDLE_VERSION}"
         shared = lib_cfg.get("mode", "bundle") == "shared"
+        middle_of: dict[str, str] = {}  # full model name: the name drawn at the middle level
+        if close_m and shared:  # a stored library is whole: every middle version up front
+            for m in [m for m in models if not m.name.endswith(inst.MID_SUFFIX)]:
+                mm = inst.middle_model(m, textures)
+                middle_of[m.name] = m.name
+                if mm is not None:
+                    models.append(dataclasses.replace(mm, name=m.name + inst.MIDDLE_SUFFIX))
+                    middle_of[m.name] = m.name + inst.MIDDLE_SUFFIX
         if shared:  # one copy per data dir, published beside the products (ADR 0086)
             store = _library_store(ctx) / version
             lib, digest = inst.store_library(models, store, version, textures)
@@ -2238,6 +2266,20 @@ class VegetationStage:
             lib = {m.name: inst.library_model(m) for m in models}
             digest = ""
             lib_dir_uri = f"assets/{inst.LIBRARY_ID}/{version}/"
+
+        def middle_name(name: str) -> str:
+            """The model drawn for ``name`` at the middle level, made on first use (the
+            reduction takes seconds per model): its middle version, or itself."""
+            if name not in middle_of:
+                mm = inst.middle_model(lib[name].model, textures)
+                if mm is None:
+                    middle_of[name] = name
+                else:
+                    mm = dataclasses.replace(mm, name=name + inst.MIDDLE_SUFFIX)
+                    lib[mm.name] = inst.library_model(mm)
+                    middle_of[name] = mm.name
+            return middle_of[name]
+
         used: set[str] = set()
         only = cfg.get("only")
         embed = bool(cfg.get("embed", False))
@@ -2386,8 +2428,15 @@ class VegetationStage:
         qa["kept_archetype"] = len(kept)
 
         def detail(
-            cell: Cell, q: Cell, bounds: tuple[float, float, float, float], depth: int
+            cell: Cell,
+            q: Cell,
+            bounds: tuple[float, float, float, float],
+            depth: int,
+            level: str = "full",
         ) -> list[dict[str, Any]]:
+            """The detail tiles of ``bounds``. ``level`` "middle": the quarter with the
+            middle versions, never split, and its own quarters at the full level as
+            children, from ``close_m``; "full": the full models, split over budget."""
             x0, y0, x1, y1 = bounds
             inside = [
                 t for t in trees[cell]
@@ -2395,13 +2444,18 @@ class VegetationStage:
             ]  # fmt: skip
             inside.sort(key=lambda t: str(t["row"]["feature_id"]))
             placements = placements_of(inside) if inside else []
+            middle = level == "middle"
+            if middle:
+                placements = [
+                    dataclasses.replace(p, model=middle_name(p.model)) for p in placements
+                ]
             shrub_fms = sorted(
                 (fm for fm in by_l3.get(cell, ()) if shrub_patch(fm)),
                 key=lambda fm: str(fm.row["feature_id"]),
             )
             shrubs, shrub_rows = shrubs_of(shrub_fms, bounds, len(inside))
             tris = inst.tile_triangles(placements + shrubs, lib)
-            if tris > budget and depth < max_depth:
+            if not middle and tris > budget and depth < max_depth:
                 hx, hy = (x1 - x0) / 2, (y1 - y0) / 2
                 kids = []
                 for c in q.children():
@@ -2420,8 +2474,9 @@ class VegetationStage:
                 and y0 <= float(fm.xyz[:, 1].mean()) < y1
             ]  # fmt: skip
             uris, boxes, sizes = [], [], {}
+            tag = ".middle" if middle else ""
             if patches:
-                uri = f"tiles/{q.path}.patches.glb"
+                uri = f"tiles/{q.path}{tag}.patches.glb"
                 box, size = surface_glb(
                     ws.path / uri, patches, anchor, transformer, material,
                     "vegetation", PROPERTY_KEYS, encoding=encoding,
@@ -2435,7 +2490,7 @@ class VegetationStage:
                     {key: r[key] for key in PROPERTY_KEYS if r.get(key) is not None}
                     for r in [t["row"] for t in inside] + list(shrub_rows)
                 ]
-                uri = f"tiles/{q.path}.trees.glb"
+                uri = f"tiles/{q.path}{tag}.trees.glb"
                 depth_up = "../" * (len(Path(uri).parts) - 1)
                 box, size = inst.instanced_glb(
                     ws.path / uri, placements + shrubs, rows, lib,
@@ -2450,7 +2505,9 @@ class VegetationStage:
                 boxes.append(box)
                 sizes[uri] = size
                 qa["tiles"][uri] = {"trees": len(inside), "bytes": size, "triangles": tris}
-                if shrubs:
+                if middle:
+                    qa["tiles"][uri]["middle"] = True
+                if shrubs and not middle:
                     qa["tiles"][uri]["shrubs"] = len(shrubs)
                     qa["patch_shrubs"]["shrubs"] += len(shrubs)
             if not uris:
@@ -2458,8 +2515,25 @@ class VegetationStage:
             fids = {str(t["row"]["feature_id"]) for t in inside}
             fids |= {str(fm.row["feature_id"]) for fm in patches}
             fids |= {str(r["feature_id"]) for r in shrub_rows}
-            return [{"uris": uris, "box": Box.union(boxes), "sizes": sizes,
-                     "tile_id": grid.tile_id(q), "features": sorted(fids)}]  # fmt: skip
+            entry: dict[str, Any] = {
+                "uris": uris,
+                "box": Box.union(boxes),
+                "sizes": sizes,
+                "tile_id": grid.tile_id(q),
+                "features": sorted(fids),
+            }
+            if middle:  # the full models below, from close_m
+                kids = []
+                hx, hy = (x1 - x0) / 2, (y1 - y0) / 2
+                for c in q.children():
+                    cx = x0 + (c.ix - 2 * q.ix) * hx
+                    cy = y0 + (c.iy - 2 * q.iy) * hy
+                    kids += detail(cell, c, (cx, cy, cx + hx, cy + hy), depth + 1)
+                if kids:
+                    entry["children"] = kids
+                    entry["error"] = distance_to_error(close_m)
+                    entry["box"] = Box.union([entry["box"], *(k["box"] for k in kids)])
+            return [entry]  # fmt: skip
 
         def mid_content(cell: Cell) -> dict[str, Any]:
             """The mid-range level of an L3 cell (ADR 0101): all its trees as low-poly
@@ -2533,7 +2607,9 @@ class VegetationStage:
             for q in cell.children():
                 x0 = px0 + (q.ix - 2 * cell.ix) * half
                 y0 = py0 + (q.iy - 2 * cell.iy) * half
-                kids += detail(cell, q, (x0, y0, x0 + half, y0 + half), 0)
+                kids += detail(
+                    cell, q, (x0, y0, x0 + half, y0 + half), 0, "middle" if close_m else "full"
+                )
             if mid_range and kids:
                 kids.append(mid_content(cell))
             out[cell] = kids
@@ -2544,7 +2620,8 @@ class VegetationStage:
         tiles = qa["tiles"].values()
         qa["summary"] = {
             "detail_tiles": len(qa["tiles"]),
-            "trees": sum(t["trees"] for t in tiles if not t.get("mid")),
+            "trees": sum(t["trees"] for t in tiles if not t.get("mid") and not t.get("middle")),
+            "middle_tiles": sum(1 for t in tiles if t.get("middle")),
             "mid_tiles": sum(1 for t in tiles if t.get("mid")),
             "max_triangles_per_tile": max((t["triangles"] for t in tiles), default=0),
             "max_bytes_per_tile": max((t["bytes"] for t in tiles), default=0),

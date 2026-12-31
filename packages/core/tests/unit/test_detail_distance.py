@@ -99,3 +99,43 @@ def test_every_twin_normal_is_unit_length() -> None:
         for q in inst.mid_model(make()).parts:
             n = np.linalg.norm(q.normals.astype(np.float64), axis=1)
             assert np.allclose(n, 1.0, atol=1e-4), (name, q.name, float(n.min()))
+
+
+def test_the_close_level_nests_the_full_models_under_the_middle_versions() -> None:
+    """Display speed (owner, hub #65, 31 December 2026): a quarter with the middle versions
+    refines at the close distance to its own quarters with the full models."""
+    from three_dgeo_tiles.tiles.bounds import Box
+    from three_dgeo_tiles.vegetation.stage import _attach_detail, _nested
+
+    doc = {"root": {"geometricError": 40.0, "children": [
+        {"geometricError": 0.0, "content": {"uri": "tiles/3/1/1.glb"}}]}}  # fmt: skip
+    full = [
+        {"uris": ["tiles/5/4/4.trees.glb"], "box": Box((0, 0, 0), (5, 5, 6)), "features": ["a"]},
+        {"uris": ["tiles/5/5/4.trees.glb"], "box": Box((5, 0, 0), (10, 5, 4)), "features": ["b"]},
+    ]
+    middle = {
+        "uris": ["tiles/4/2/2.middle.trees.glb"], "box": Box((0, 0, 0), (10, 10, 6)),
+        "features": ["a", "b"], "children": full, "error": distance_to_error(40.0),
+    }  # fmt: skip
+    mid = {"uris": ["tiles/3/1/1.mid.trees.glb"], "box": Box((0, 0, 0), (20, 10, 6)), "mid": True}
+    _attach_detail(doc, {"tiles/3/1/1.glb": [middle, mid]}, 17.1, distance_to_error(150.0))
+    m = doc["root"]["children"][0]["children"][0]
+    assert m["contents"] == [{"uri": "tiles/3/1/1.mid.trees.glb"}]
+    q = m["children"][0]
+    assert q["contents"] == [{"uri": "tiles/4/2/2.middle.trees.glb"}]
+    assert q["geometricError"] == pytest.approx(0.684, abs=0.001)  # 40 m
+    assert [c["geometricError"] for c in q["children"]] == [0.0, 0.0]
+    assert [c["contents"][0]["uri"] for c in q["children"]] == [
+        "tiles/5/4/4.trees.glb", "tiles/5/5/4.trees.glb"]  # fmt: skip
+    # every entry, nested ones too, so each feature lists the tiles that hold it
+    assert [k["uris"][0] for k in _nested([middle])] == [
+        "tiles/4/2/2.middle.trees.glb",
+        "tiles/5/4/4.trees.glb",
+        "tiles/5/5/4.trees.glb",
+    ]
+
+
+def test_middle_model_is_a_placeholder_until_flora_lands_it() -> None:
+    from three_dgeo_tiles.vegetation import instancing as inst
+
+    assert inst.middle_model(inst.GENERATED_MODELS["canopy_filler_0"]()) is None

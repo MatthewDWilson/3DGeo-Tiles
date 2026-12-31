@@ -943,6 +943,26 @@ MID_SUFFIX = "_mid"
 MID_VERSION = "7"
 
 
+#: Suffix of a model's middle version, drawn between the mid-range twin and the full
+#: model (owner, hub #65, 31 December 2026: display speed; flora's interface).
+MIDDLE_SUFFIX = "_middle"
+#: Bump whenever ``middle_model`` changes: a library with middle versions is version
+#: ``...-middle<MIDDLE_VERSION>``.
+MIDDLE_VERSION = "0"
+#: A model at or under this many triangles is drawn whole at the middle level too.
+MIDDLE_MAX_TRIANGLES = 2500
+
+
+def middle_model(m: Model, textures: TextureSet | None = None) -> Model | None:
+    """A model's middle version, about 2,000 triangles, for views from about 40 to 150 m,
+    with the full model's materials and textures (flora). None: the full model is drawn
+    at the middle level too (already small, or a shape not handled yet).
+
+    Placeholder until flora's reduction lands: every model is drawn whole."""
+    del m, textures
+    return None
+
+
 def mid_model(m: Model) -> Model:
     """A model's low-poly mid-range twin (ADR 0101), at the model's own scale, so it stands
     in the same place at the same size, on a five-sided trunk (10 triangles):
