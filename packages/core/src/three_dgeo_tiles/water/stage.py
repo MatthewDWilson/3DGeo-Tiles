@@ -281,19 +281,24 @@ def water_level(
     return float(np.percentile(vals, 5)), "dem_p5", n
 
 
-def shore_distance(shore: BaseGeometry, xy: FloatArray) -> FloatArray:
-    """Distance (m) from each point to a polygon's boundary (banks and islands), or to the
-    bank lines themselves (``observed.banks``); infinite without any."""
-    lines_of = shapely.get_parts(shapely.boundary(shore) if shore.area > 0 else shore)
+def shore_tree(shore: BaseGeometry) -> shapely.STRtree | None:
+    """The segments of a polygon's boundary (banks and islands), or of the bank lines
+    themselves (``observed.banks``), for ``shore_distance``; None without any."""
+    lines_of = shapely.boundary(shore) if shore.area > 0 else shore
     segs = []
-    for line in lines_of:
+    for line in shapely.get_parts(shapely.get_parts(lines_of)):  # also in a collection
         c = np.asarray(line.coords)[:, :2]
         if len(c) > 1:
             segs.append(np.stack([c[:-1], c[1:]], axis=1))
-    if not segs:
+    return shapely.STRtree(shapely.linestrings(np.concatenate(segs))) if segs else None
+
+
+def shore_distance(shore: BaseGeometry | shapely.STRtree | None, xy: FloatArray) -> FloatArray:
+    """Distance (m) from each point to ``shore``, a geometry or its ``shore_tree``; infinite
+    without one."""
+    tree = shore_tree(shore) if isinstance(shore, BaseGeometry) else shore
+    if tree is None:
         return np.full(len(xy), np.inf)
-    lines = shapely.linestrings(np.concatenate(segs))
-    tree = shapely.STRtree(lines)
     pts = shapely.points(xy[:, 0], xy[:, 1])
     _, dist = tree.query_nearest(pts, return_distance=True, all_matches=False)
     return np.asarray(dist, dtype=np.float64)
@@ -522,7 +527,7 @@ class WaterStage:
         )
 
         def shade(
-            shoreline: BaseGeometry,
+            shoreline: shapely.STRtree | None,
             xyz: FloatArray,
             channel: bool,
             mouths: FloatArray,
@@ -582,6 +587,8 @@ class WaterStage:
             if fid not in is_channel and (states.get(fid) or {}).get("state") != DRY
         ]
         shorelines = banks(open_water, aoi)
+        # Connected bodies share their bank lines, and a body has many pieces: one tree.
+        shore_trees = {id(g): shore_tree(g) for g in shorelines.values()}
         observed: dict[str, Observed] = {}
         hidden_by = "none"
         if obs_cfg and obs_img is not None:
@@ -654,6 +661,10 @@ class WaterStage:
                     by = float(obs_cfg["strength"]) * (target - np.asarray(rgba[:3], float))
                     f_rgba = shifted(rgba, by) or rgba
                     f_shore, f_far = shifted(shore, by), shifted(far, by)
+                shoreline = None
+                if shore is not None and not channel:
+                    bank = shorelines.get(fid)
+                    shoreline = shore_tree(geom) if bank is None else shore_trees[id(bank)]
                 zs = []
                 draped_v = total_v = 0
                 for cell, piece in pieces.items():
@@ -673,9 +684,7 @@ class WaterStage:
                         continue
                     if not channel:
                         draped_v += int((xyz[:, 2] > level + off + 1e-3).sum())
-                    vrgba, uv = shade(
-                        shorelines.get(fid, geom), xyz, channel, mouths, f_rgba, f_shore, f_far
-                    )
+                    vrgba, uv = shade(shoreline, xyz, channel, mouths, f_rgba, f_shore, f_far)
                     by_cell.setdefault(cell, []).append(
                         FeatureMesh(row, xyz, tris, f_rgba, vertex_rgba=vrgba, uv=uv)
                     )
@@ -866,7 +875,6 @@ class WaterStage:
             transform,
             prep.dir / out["dem"]["file"],
             prep.dir / out["dsm"]["file"] if measured else None,
-            prep.dir / out["ndvi"]["file"] if "ndvi" in out else None,
         )
 
     def _states(

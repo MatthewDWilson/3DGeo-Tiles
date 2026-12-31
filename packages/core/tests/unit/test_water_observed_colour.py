@@ -1,7 +1,6 @@
 """Hub #24 item 3: water bodies tinted towards their colour in the imagery."""
 
 from pathlib import Path
-from typing import Any
 
 import numpy as np
 import pytest
@@ -105,6 +104,8 @@ def test_unnamed_parts_stay_apart() -> None:
     bodies = [("a", shapely.box(0, 0, 9, 9)), ("b", shapely.box(9, 0, 20, 9))]
     assert len(same_river(bodies, {"a": None, "b": None})) == 2
     assert len(same_river(bodies, {"a": float("nan"), "b": float("nan")})) == 2
+    assert len(same_river(bodies, {"a": "", "b": ""})) == 2
+    assert len(same_river(bodies, {"a": " ", "b": " "})) == 2
 
 
 def test_no_bank_where_two_bodies_meet_or_the_area_ends() -> None:
@@ -148,16 +149,10 @@ def test_hidden_pixels(tmp_path: Path) -> None:
     top = np.zeros((100, 100))
     top[:, :50] = 8.0
     surface = _raster(tmp_path / "dsm.tif", top, 2.0)
-    index = np.zeros((200, 200))
-    index[:100] = 0.6
-    ndvi: Any = _raster(tmp_path / "ndvi.tif", index, 1.0)
-    by_surface, how = hidden_pixels((200, 200), TF, ground, surface, ndvi)
+    by_surface, how = hidden_pixels((200, 200), TF, ground, surface)
     assert how == "surface" and by_surface is not None
     assert by_surface[:, :99].all() and not by_surface[:, 101:].any()
-    by_index, how = hidden_pixels((200, 200), TF, ground, None, ndvi)
-    assert how == "ndvi" and by_index is not None
-    assert by_index[:99].all() and not by_index[101:].any()
-    assert hidden_pixels((200, 200), TF, ground, None, None) == (None, "none")
+    assert hidden_pixels((200, 200), TF, ground, None) == (None, "none")
 
 
 def test_shifted_keeps_alpha_and_clips() -> None:
