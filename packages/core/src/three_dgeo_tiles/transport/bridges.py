@@ -371,6 +371,16 @@ class DeckHeights:
             return plain, ROOFED
         return prof, BESIDE if used["beside"] else FILLED
 
+    def extended(self, line: BaseGeometry, parts: list[Part], width_m: float) -> list[Part]:
+        """The parts of a segment with its deck ends moved to the abutments
+        (:func:`extend_decks`)."""
+
+        def ends(p: Part) -> tuple[float, float, float, float]:
+            pr, _ = self.profile(DeckLine(p.line, width_m, max(p.level, 1)))
+            return float(pr.z[0]), float(pr.z[-1]), *pr.end_step_m
+
+        return extend_decks(line, parts, ends, self.dem, self.cfg, dsm=self.dsm)
+
     def _neighbours(self, deck: DeckLine) -> list[tuple[DeckLine, DeckProfile]]:
         """Decks at the same level that touch ``deck`` along at least half its length and
         have no roof over their middle, with their profiles."""
@@ -583,3 +593,34 @@ def extend_decks(
         cursor = b
     add(GROUND, cursor, length, 0, (0.0, 0.0))
     return out
+
+
+def measured_decks(
+    recs: Sequence[Mapping[str, Any]],
+    width_of: Callable[[Mapping[str, Any]], float],
+    roofs: Sequence[BaseGeometry],
+    dsm: Callable[[Any, Any], FloatArray],
+    dem: Callable[[Any, Any], FloatArray],
+    cfg: Mapping[str, Any],
+) -> list[tuple[DeckLine, DeckProfile]]:
+    """The decks of ``transport`` records as the transport stage draws them, with their
+    heights, for a stage that puts something on them. Rail decks are measured like road
+    decks, not from the rail profile."""
+
+    def lines(split: Iterable[tuple[Mapping[str, Any], list[Part]]]) -> list[DeckLine]:
+        return [
+            DeckLine(p.line, width_of(r), max(p.level, 1))
+            for r, parts in split
+            for p in parts
+            if p.kind == DECK
+        ]
+
+    split = [(r, split_parts(r)) for r in recs]
+    first = DeckHeights(lines(split) if roofs else [], roofs, dsm, dem, cfg, TOUCH_M)
+    moved = [
+        (r, p if r.get("subtype") == "rail" else first.extended(r["geometry"], p, width_of(r)))
+        for r, p in split
+    ]
+    decks = lines(moved)
+    heights = DeckHeights(decks, roofs, dsm, dem, cfg, TOUCH_M)
+    return [(d, heights.profile(d)[0]) for d in decks]

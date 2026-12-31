@@ -148,6 +148,7 @@ it as `false` when it is absent. Every other switch above is in the file or the 
 | `barriers.evidence.share_min` | `0.6` | share of samples that must agree |
 | `barriers.evidence.hedge_height_m` | `[0.8, 3.0]` | — |
 | `barriers.hedge_cards` | `{enabled: true, per_m2: 8.0, size_m: 0.4, push_m: 0.25}` | ADR 0102: leaf cards over each hedge (cut-out fine-leaved cards from the tree library, per_m2 per square metre of hedge surface, size_m across, up to push_m out) around an inset box core, so up close a hedge reads as foliage rather than a green wall. |
+| `barriers.bridges` | `{min_share: 0.5, margin_m: 2.0, blend_m: 6.0}` | Mapped walls and fences on a bridge stand on its deck (ADR 0038, amendment of 31 December 2026): min_share of the length over decks, within margin_m of their edges; past the deck's end they return to the terrain over blend_m. |
 | `vegetation` | *(section)* | plan §6.8; archetypes, colours and seeds come from the style profile |
 | `vegetation.classes` | `[3, 4, 5]` | — |
 | `vegetation.fallback` | *(section)* | Plan §6.8 step 1: without classes 3-5 in the AOI (3DEP Tucson; ADR 0065), class 1 points above hag_min_m and outside the footprints buffered by footprint_buffer_m. ndvi_min applies where prepare has an NDVI raster (prepare.ortho.nir_band set). |

@@ -2123,6 +2123,18 @@ Records of the `infrastructure` source with subtype `barrier` and a class listed
 - An OSM `height` of 0.2–6 m is used. Otherwise the type's default height applies.
 - ID: `barrier:overture:<GERS id>`.
 
+**On a bridge** (`barriers/on_decks.py`; [ADR 0038](decisions/0038-m10-fences-hedges-walls.md), amendment of 31 December 2026). A mapped barrier stands on the deck, not on the terrain, when all three hold:
+
+1. **The source puts it there:** Overture's `level`, or the OpenStreetMap `layer` or `level` tag, is 1 or more, or it has a `bridge` tag.
+2. **It is not a retaining wall.**
+3. **It lies on a deck:** at least `min_share` (0.5) of its length is over mapped decks, within `margin_m` (2 m) of their edges.
+
+Its base follows the deck as the transport stage draws it: the same parts, moved ends and heights, also under an open roof (`measured_decks`, section 6). Over several decks it takes the highest one that is not above its own level, else the lowest. Past a deck's edge or end it returns to the terrain over `blend_m` (6 m), and it is never below the terrain.
+
+A mapped barrier over a deck without such a level, or a retaining wall, stays on the terrain. Where the DSM there is more than 2 m above the DEM, QA lists it (`on_bridges.left_on_the_ground`), because it may stand on the bridge.
+
+Measured on cached data: 76 barriers at Auckland (6.4 km), 5 at Luxembourg (0.6 km) and 3 at Zurich (73 m) stand on a bridge. The base of 79 of the 84 is within 1.5 m of the DSM (median per barrier), which also shows the barrier itself. QA lists 28, 6 and 6 more that stay on the terrain.
+
 #### 9.2 Houses, blocks and plots
 
 1. **Residential zone:** the union of land-use polygons whose class is in `residential_classes`, clipped to the AOI plus the margin.
@@ -2266,6 +2278,7 @@ Outputs, in `work/barriers/<fp16>/`:
   - counts and lengths by role and type;
   - numbers of houses, blocks and plots;
   - the parcels source and the plots taken from it;
+  - the mapped barriers on bridges, and those over a high deck that stay on the terrain;
   - tile count and GLB sizes.
 
 For scale (`docs/history/status-log.md`, M10): Kaiapoi has 9,407 lines over 156 km (313 mapped; 1,885 front, 6,603 side, 606 edge), of which 1,268 are hedges from evidence. Auckland has 102,513 lines over 1,702 km, and its barriers stage takes 430 s.
@@ -2277,6 +2290,7 @@ For scale (`docs/history/status-log.md`, M10): Kaiapoi has 9,407 lines over 156 
 - **Fences may be drawn where there are none.** Evidence can only turn a line into a hedge, never remove one. Fence and wall types are random draws by weight, not detections.
 - **Evidence is approximate.** A tree crown over the line, or green vegetation of hedge height beside it, can make a false hedge. A trimmed or brown hedge, or one under a tree, can be missed. The photo and the LiDAR (DSM) may differ in date.
 - **Mapped barriers are drawn as OSM maps them,** including approximate lines and lines through buildings (obstacles are applied to rule lines only).
+- **On bridges, the source decides.** A wall on a bridge that has no level in OpenStreetMap is drawn on the terrain below it. A wall on a rail bridge gets the height the DSM gives, which can differ from the drawn track bed.
 - **Simple geometry.** A barrier is a thin flat-shaded box with a constant height above the ground. There are no posts, rails or coping. Gaps for gates are an option (`barrier.gate_gap_m`, ADR 0126). Guard rails are untextured boxes.
 - **Geometry robustness.** Real data sometimes trips GEOS (self-intersecting Voronoi cells, overlay dimension errors, duplicate sites). Invalid cells are repaired and overlays retried on a 1 cm grid. This can shift coordinates slightly.
 
@@ -2287,6 +2301,7 @@ For scale (`docs/history/status-log.md`, M10): Kaiapoi has 9,407 lines over 156 
 - `three_dgeo_tiles/barriers/stage.py:barrier_evidence`: worker; samples the photo and the nDSM along rule lines and returns the share and the median height.
 - `three_dgeo_tiles/barriers/stage.py:_write_tile`: one GLB per L3 cell, with a primitive per material kind and a property table.
 - `three_dgeo_tiles/barriers/rules.py:mapped_barriers`: OSM barriers to typed lines.
+- `three_dgeo_tiles/barriers/on_decks.py:source_level`, `DeckIndex`, `DeckGround`: which mapped barriers stand on a bridge, and the heights below them.
 - `three_dgeo_tiles/barriers/rules.py:residential_zone`: the union of residential land use.
 - `three_dgeo_tiles/barriers/rules.py:houses`: house footprints by area and zone.
 - `three_dgeo_tiles/barriers/rules.py:blocks`: residential blocks between streets.
