@@ -2,6 +2,9 @@
 
 All notable changes to 3DGeo-Tiles are recorded here. The format loosely follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions follow [Semantic Versioning](https://semver.org); see `VERSIONING.md` for the project's policy and why it starts at 0.1.0.
 
+## [Unreleased]
+- **`--detail` adds the `detailed` preset's street detail to any style** (register row 64, found by flora at Catalina). `--style detailed` replaced a site's regional style, so the Sonoran desert got 29 km of hedges and picket fences. `--style styles/sonoran.json --detail` keeps the regional style's own barriers, trees and colours and adds the furniture, kerbs, footpaths, ground detail, waves and building packs; its id is `sonoran-detailed`. `--style detailed` is unchanged (ADR 0155, update).
+
 ## [0.298.0] — 2026-12-31
 
 ### Added

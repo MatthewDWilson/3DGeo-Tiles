@@ -67,3 +67,7 @@ Kaiapoi, built from the same code and the same source lock, with the default sty
 - **Vehicles are a switch of their own,** `--vehicles`. An API request has no such field yet; V6 settles that with the rest of the contract.
 - **The street detail is shipped before workstream H's review is finished.** It is opt-in, behind `--style detailed`, and its keys are those already reviewed in their own PRs.
 - A new street-detail key reaches preset users only when it is added to `styles/detailed.json`, with a measured build.
+
+## Update, 31 December 2026: the street detail on a regional style (register row 64, proposed)
+
+A build takes one style, so `--style detailed` replaced a site's regional style: at Catalina it drew 1,370 hedges (29 km) and 305 picket fences in the Sonoran desert, where `styles/sonoran.json` has walls and desert trees (found by flora, checked by review). **`--detail`** adds the preset's street detail to any style: what `styles/detailed.json` adds to `styles/default.json` is added where the chosen style has none of its own, so a regional style keeps its own barriers, trees and colours. `--style styles/sonoran.json --detail` gives the style `sonoran-detailed`. `--style detailed` is unchanged, and is the same as `--style default --detail`. Whether the full-detail site builds use their regional styles this way waits for the owner (hub #65).
