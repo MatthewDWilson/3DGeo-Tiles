@@ -24,6 +24,7 @@ DIGESTS = {
     "larnach_castle": "68e3e99d33470830",
     "old_government_buildings": "2c7f3bf70f81729b",
     "old_st_pauls_wellington": "c8a09c53da9d2d02",
+    "parliament_house_wellington": "81b5c41da69fb8f8",
     "parliamentary_library_wellington": "3a4619e52b00797f",
     "st_mary_of_the_angels_wellington": "289ef8ab9fada779",
     "sky_tower": "dd53224ae8aba9a2",
@@ -268,6 +269,27 @@ def test_parliamentary_library_matches_its_measurements() -> None:
     assert (north @ x).mean() - (south @ x).mean() == pytest.approx(11.4, abs=0.01)
     dark = np.concatenate([s.vertices for s in m.solids if s.material == "dark"])
     assert (dark @ x).max() == pytest.approx(26.8, abs=0.01)
+
+
+def test_parliament_house_matches_its_measurements() -> None:
+    """The main cornice's outline and height, the eight columns north of the porch, and the
+    four in the porch, evenly about the door."""
+    m = models.build("parliament_house_wellington")
+    a = np.radians(-3.0)
+    x, y = [np.cos(a), np.sin(a), 0.0], [-np.sin(a), np.cos(a), 0.0]
+    marble = np.concatenate([s.vertices for s in m.solids if s.material == "marble"])
+    cornice = marble[np.isclose(marble[:, 2], 27.32 - 12.1, atol=0.001)]
+    assert (cornice @ x).min() == pytest.approx(-38.2, abs=0.05)
+    assert (cornice @ x).max() == pytest.approx(39.5, abs=0.05)
+    assert (cornice @ y).max() == pytest.approx(37.2, abs=0.05)
+    shafts = [s.vertices for s in m.solids if s.material == "column" and len(s.vertices) == 50]
+    middles = np.array([v.mean(axis=0) for v in shafts])
+    front = middles[middles @ x > 36]
+    row = np.sort(front[(front @ y > -8) & (front @ y < 22)] @ y)
+    assert len(row) == 8
+    assert np.diff(row) == pytest.approx([4.07] * 7, abs=0.001)
+    porch = np.sort(front[front @ y < -8] @ y)
+    assert porch == pytest.approx([-26.9, -22.92, -17.92, -13.94], abs=0.001)
 
 
 def _groups() -> dict[str, list[models.Record]]:

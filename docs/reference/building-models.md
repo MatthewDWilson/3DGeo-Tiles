@@ -19,6 +19,7 @@ Models of well-known buildings that the project has made itself. [ADR 0156](../d
 | Old St Paul's | Wellington | 0.24 m | 0.85 m | 7,974 | Out of copyright, without the vestry of 1944; opt-in and removed on request |
 | St Mary of the Angels | Wellington | 0.20 m; 0.11 m (median) on a survey not used for the shape | 0.46 m | 14,596 | Perhaps in copyright, through one of its two architects: opt-in, removed on request |
 | Parliamentary Library | Wellington | 0.31 m; 0.18 m without the rooflights, which are left out | 2.11 m | 14,936 | Mostly out of copyright; the rear, rebuilt in the 1990s, may not be. A government building in use: opt-in, removed on request |
+| Parliament House | Wellington | 0.25 m; 0.22 m (median) on a survey not used for the shape | 3.08 m | 13,612 | Mostly out of copyright; the low storey of the 1990s behind the parapets may not be. A government building in use: opt-in, removed on request |
 | ChristChurch Cathedral, before the 2011 earthquakes (the default) | Christchurch | 0.18 m on the roofs that still stand | 0.21 m on the same roofs; no tower or west front, which are gone | 14,698 | Out of copyright; opt-in and removed on request |
 | ChristChurch Cathedral, as surveyed in December 2024 | Christchurch | 0.15 m (median, not RMSE) from a 1 m grid | 0.31 m (median) | 7,954 | As above |
 
@@ -332,3 +333,25 @@ Distance from the LiDAR points of 2019 to 2020, in metres:
 - **Left out:** the bridge to Parliament House of the 1990s, four rooflights in the light well, and a low flat-roofed part at the back. We don't know who designed them.
 - **Simplified:** the patterns of the gold bands and of the iron railings on the roofs. The lion over the porch is a plain shape.
 - **Rights:** Thomas Turnbull died in 1907 and John Campbell in 1942, so their design is out of copyright. The rear was rebuilt from 1992 to 1995 by designers we haven't found named, so that part may still be in copyright.
+
+## Parliament House, Wellington
+
+![Left, a plain grey block with a flat top. Right, a grey marble building with a porch of four columns over wide steps, a row of eight more columns, a corner pavilion with a tall arch, and glass roofs behind its parapets](../evidence/building-models/parliament-house-current-code.jpg)
+
+*From the east. Left: what today's code makes from the map outline and LiDAR. Right: the model. Drawn with a simple script, not in the viewer. Contains data sourced from Toitū Te Whenua Land Information New Zealand and partners, CC BY 4.0.*
+
+Distance from the LiDAR points of 2019 to 2020, in metres:
+
+| Part | Points | Model: median | 90% within | RMSE | Today: median | 90% within | RMSE |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Whole building | 95,269 | 0.05 | 0.34 | **0.25** | 2.00 | 5.03 | **3.08** |
+| Entrance side | 6,547 | 0.05 | 0.29 | **0.16** | 0.05 | 0.63 | **0.33** |
+
+- **Why today's shape is a plain block:** the reconstruction puts one flat roof, 2 to 5 m too high, over the glass roofs and lower parts in the middle.
+- **Another survey agrees:** the median difference from the 1 m grid of 2025, which we didn't use for the shape, is 0.08 m, and the median size of the difference is 0.22 m.
+- **The entrance porch and the row of columns** are measured from three photographs whose cameras were worked out together. Depths there may be up to 0.5 m out.
+- **The west front** is measured from an aerial view of August 1992, before the building was strengthened. We assume that its windows haven't changed.
+- **Guesses:** all windows of the north and south sides. No open photograph shows them.
+- **Simplified:** the carving, the brackets under the cornice, and the low storey behind the parapets, which is a plain shape without windows. The coat of arms over the door is a plain block.
+- **Left out:** the bridges to the Library and the Beehive, flagpoles, and the carved posts of Te Kāhui Mōuri in front of the building.
+- **Rights:** the designers John Campbell, Claude Paton and Charles Lawrence died in 1942, 1953 and 1933, so their design is out of copyright. The low storey behind the parapets was added in the 1990s by designers we haven't found named, so it may still be in copyright.
