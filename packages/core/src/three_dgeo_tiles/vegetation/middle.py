@@ -16,6 +16,7 @@ It depends on nothing but the model and its leaf textures, so it is the same eve
 from __future__ import annotations
 
 import heapq
+import itertools
 import math
 from collections.abc import Callable, Mapping, Sequence
 from typing import TYPE_CHECKING, Any
@@ -40,9 +41,10 @@ BRANCH_TRIANGLES = 1000
 #: Branches that aren't rings lose too much of a bare tree below this.
 LOOSE_BRANCH_TRIANGLES = 2800
 MAX_ENLARGEMENT = 3.5
-#: The distance the cover is matched at, and the views it is matched from (yaw, radians).
+#: The distance the cover is matched at, and the views it is matched from (yaw, radians): 0,
+#: 80 and 160 degrees, a third of a turn of a three-sided branch's 60-degree repeat apart.
 MATCH_DISTANCE_M = 90.0
-MATCH_YAWS = (0.0, 1.0, 2.1)
+MATCH_YAWS = (0.0, math.radians(80), math.radians(160))
 #: Metres a pixel covers at 1 m (1080 px viewport, 60 degrees), and samples across a pixel.
 _PIXEL = 2 * math.tan(math.radians(30)) / 1080
 _SUB = 4
@@ -154,7 +156,7 @@ def _tubes(q: Part) -> list[tuple[F, F, F]] | None:
 def _strays(c: F, w: F, rings: Sequence[int]) -> tuple[float, int]:
     """How far the branch strays from its present segments, and the ring where it does."""
     best = (0.0, -1)
-    for i, j in zip(rings, rings[1:], strict=False):
+    for i, j in itertools.pairwise(rings):
         if j - i < 2:
             continue
         m = np.arange(i + 1, j)

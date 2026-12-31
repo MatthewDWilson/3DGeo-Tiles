@@ -1,0 +1,157 @@
+"""The middle version of a tree model (ADR 0101, amendment)."""
+
+from __future__ import annotations
+
+import numpy as np
+import pytest
+
+from three_dgeo_tiles.vegetation import instancing as inst
+from three_dgeo_tiles.vegetation import middle
+
+
+def _tube(path: np.ndarray, radius: np.ndarray, sides: int) -> tuple[np.ndarray, ...]:
+    """A tube as EZ-Tree writes it: rings one after another, each closed by its first vertex."""
+    a = np.arange(sides + 1) / sides * 2 * np.pi
+    along = np.gradient(path, axis=0)
+    along /= np.linalg.norm(along, axis=1, keepdims=True)
+    x = np.cross(along, [0.6, 0.0, 0.8])
+    x /= np.linalg.norm(x, axis=1, keepdims=True)
+    ring = (
+        np.cos(a)[None, :, None] * x[:, None]
+        + np.sin(a)[None, :, None] * np.cross(x, along)[:, None]
+    )
+    p = (path[:, None] + ring * radius[:, None, None]).reshape(-1, 3)
+    uv = np.stack(
+        [np.tile(a / (2 * np.pi), len(path)), np.repeat(np.arange(len(path)), sides + 1)], axis=1
+    )
+    k = sides + 1
+    tri = [
+        t
+        for i in range(len(path) - 1)
+        for s in range(sides)
+        for t in (
+            [i * k + s, (i + 1) * k + s, i * k + s + 1],
+            [i * k + s + 1, (i + 1) * k + s, (i + 1) * k + s + 1],
+        )
+    ]
+    return p, ring.reshape(-1, 3), uv, np.array(tri)
+
+
+def _part(name: str, p, n, uv, tri) -> inst.Part:
+    return inst.Part(
+        name,
+        np.asarray(p, dtype=np.float32),
+        np.asarray(n, dtype=np.float32),
+        np.asarray(uv, dtype=np.float32),
+        np.asarray(tri, dtype=np.uint32).ravel(),
+    )
+
+
+def _bark(branches: int = 12, name: str = "bark") -> inst.Part:
+    ps, ns, uvs, tris, o = [], [], [], [], 0
+    rng = np.random.default_rng(3)
+    for k in range(branches):
+        t = np.linspace(0, 1, 13)[:, None]
+        start = np.array([0.0, 0.0, 0.0]) if k == 0 else np.array([0.0, 2.0 + 0.4 * k, 0.0])
+        end = (
+            np.array([0.0, 9.0, 0.0])
+            if k == 0
+            else start + np.array([rng.uniform(-3, 3), 1.5, 2.0])
+        )
+        path = start + (end - start) * t + np.array([0.3, 0, 0]) * np.sin(3 * t)
+        p, n, uv, tri = _tube(path, np.linspace(0.25 if k == 0 else 0.08, 0.02, 13), 8)
+        ps.append(p), ns.append(n), uvs.append(uv), tris.append(tri + o)
+        o += len(p)
+    return _part(name, *(np.concatenate(a) for a in (ps, ns, uvs, tris)))
+
+
+def _cards(count: int, name: str, seed: int = 5) -> inst.Part:
+    rng = np.random.default_rng(seed)
+    c = rng.normal(0, 1.2, (count, 3)) + np.array([0, 7.0, 0])
+    c[:, 1] = np.clip(c[:, 1], 3, 9.7)
+    a, b = rng.normal(size=(2, count, 3))
+    a /= np.linalg.norm(a, axis=1, keepdims=True)
+    b = np.cross(a, b)
+    b /= np.linalg.norm(b, axis=1, keepdims=True)
+    q = np.stack([-a - b, a - b, a + b, -a + b], axis=1) * 0.12 + c[:, None]
+    i = np.arange(count)[:, None] * 4
+    return _part(
+        name,
+        q.reshape(-1, 3),
+        np.repeat(np.cross(a, b), 4, axis=0),
+        np.tile([[0, 0], [1, 0], [1, 1], [0, 1]], (count, 1)),
+        np.concatenate([i + np.array([0, 1, 2]), i + np.array([0, 2, 3])], axis=1),
+    )
+
+
+@pytest.fixture(scope="module")
+def textures() -> inst.TextureSet:
+    return inst.texture_files()
+
+
+@pytest.fixture(scope="module")
+def tree() -> inst.Model:
+    parts = (_bark(), _cards(4000, "leaves_oak"), _cards(400, "flower_x", 6))
+    return inst.Model("oakish", parts, licence="CC0", source="test")
+
+
+@pytest.fixture(scope="module")
+def made(tree: inst.Model, textures: inst.TextureSet) -> inst.Model:
+    inst.MATERIALS.setdefault(
+        "flower_x", {"texture": "leaf_oak.png", "alpha": True, "color": [1, 1, 1, 1]}
+    )
+    out = inst.middle_model(tree, textures)
+    assert out is not None
+    return out
+
+
+def test_it_is_light_and_keeps_the_materials(tree: inst.Model, made: inst.Model) -> None:
+    assert made.name == "oakish_middle"
+    assert [q.name for q in made.parts] == [q.name for q in tree.parts]
+    count = {q.name: len(q.indices) // 3 for q in made.parts}
+    assert count["leaves_oak"] == middle.CARD_TRIANGLES
+    assert count["bark"] <= middle.BRANCH_TRIANGLES
+    assert count["flower_x"] == 100  # the leaves' share, an eighth of 800
+    for q in made.parts:
+        assert np.isfinite(q.positions).all()
+        assert q.indices.max() < len(q.positions) == len(q.normals) == len(q.uvs)
+        assert np.linalg.norm(q.normals, axis=1) == pytest.approx(1, abs=1e-3)
+
+
+def test_the_crown_and_the_bare_tree_cover_what_they_did(
+    tree: inst.Model, made: inst.Model, textures: inst.TextureSet
+) -> None:
+    cut = middle.cutouts(textures.files, inst.MATERIALS)
+    for first in (0, 1):
+        full, light = (middle.cover([m.parts[first]], cut).sum() for m in (tree, made))
+        assert light / full == pytest.approx(1, abs=0.05)
+    assert made.bounds[1][1] <= tree.bounds[1][1] + 1e-3  # no taller
+
+
+def test_it_is_the_same_every_time(
+    tree: inst.Model, made: inst.Model, textures: inst.TextureSet
+) -> None:
+    again = inst.middle_model(tree, textures)
+    assert again is not None
+    assert inst.library_model(again).blob == inst.library_model(made).blob
+
+
+def test_a_light_model_is_its_own(textures: inst.TextureSet) -> None:
+    m = inst.Model("small", (_bark(3), _cards(500, "leaves_oak")), licence="CC0", source="test")
+    assert m.triangles <= middle.KEEP_UNDER
+    assert inst.middle_model(m, textures) is None
+
+
+def test_branches_that_are_not_rings_are_simplified(textures: inst.TextureSet) -> None:
+    bark = _bark(24)
+    order = np.random.default_rng(1).permutation(len(bark.positions))
+    where = np.argsort(order)
+    loose = _part(
+        "bark", bark.positions[order], bark.normals[order], bark.uvs[order], where[bark.indices]
+    )
+    assert middle._tubes(bark) is not None
+    assert middle._tubes(loose) is None
+    m = inst.Model("loose", (loose, _cards(3000, "leaves_oak")), licence="CC0", source="test")
+    out = inst.middle_model(m, textures)
+    assert out is not None
+    assert 0 < len(out.parts[0].indices) < len(loose.indices)
