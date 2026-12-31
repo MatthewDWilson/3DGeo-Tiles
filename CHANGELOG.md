@@ -7,6 +7,14 @@ All notable changes to 3DGeo-Tiles are recorded here. The format loosely follows
 
 ## [Unreleased]
 - **Modelled ground no longer rises through large buildings** (#321, register row 59, found again in the full-detail Emmendingen build). Where the ground is modelled (no LiDAR: GEDTM30 or the corrected Copernicus model), the prepare stage fills it again inside each mapped outline of at least 2,000 m², and up to 30 m round it, from the ground around, lowering it only (`prepare/ground.py`). At Emmendingen, 5 outlines change; under the 19,014 m² hall the median ground falls from 210.9 m to 205.0 m, against 205.3 m around it. Sites on observed ground keep their prepare fingerprints and their products; at sites that mix the two, outlines on mostly observed ground are left alone. The counts are in the prepare stage's output (`dem.ground_under_buildings`).
+## [0.297.1] — 2026-12-31
+
+### Added
+- **A test that no merge conflict marker is tracked.** Neither lint nor the tests read Markdown, so markers left in a file could reach main: it happened once, in `docs/STATUS.md`. `test_repo_hygiene.py` now fails on a tracked text file with such a line.
+
+## [0.297.0] — 2026-12-31
+- **Trees record their species source and library model** (ADR 0150 §2, V5a part 2). Every tree has `species_source` (`user`, `recorded`, `city`, `local_land_cover`, `global_land_cover` or `generic`); a tree drawn with a library model in the detail tiles also has `model_name`, `model_version` and `model_sha256`, from the 3DGeo-Flora release pinned in `flora.lock.json` (a model not yet released takes its version from `catalogue.json` and no digest). The companion carries all four; the tile property tables carry the first three but not the digest. The manifest's `models` lists each model used once, with its scientific name, version, digest, licence and credit, and a test checks that every (name, version) pair in the tiles is there exactly once.
+- **Feature metadata schema 1.6.0 gains the three tree columns** (seasonal tiles 1.7.0); additions only, "" on other features. **Products with vegetation change**; the binary chunks of the pinned test files are unchanged.
 
 ## [0.296.0] — 2026-12-31
 - **Evidence types on every feature** (ADR 0150 §3, V5a part 3). Four new properties, `evidence_position`, `evidence_shape`, `evidence_height` and `evidence_appearance`, each `observed`, `modelled` or `invented`, are in every tile's property table (so the viewer can filter by them) and in the companion layer. They are derived from fields every layer already writes, by one table in `three_dgeo_tiles/evidence.py`. Examples: a LiDAR roof is observed, a template roof invented, a building on a modelled point cloud modelled, a plot fence invented, a mapped bench observed in position with an invented shape. The QA report gives the share of each value per layer.

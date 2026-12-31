@@ -52,6 +52,10 @@ FEATURE_COLUMNS: dict[str, PropertyType] = {
     "evidence_shape": "STRING",
     "evidence_height": "STRING",
     "evidence_appearance": "STRING",
+    # trees (ADR 0150 part 2); "" on other features
+    "species_source": "STRING",
+    "model_name": "STRING",
+    "model_version": "STRING",
 }
 
 EVIDENCE_COLUMNS = (
@@ -88,6 +92,11 @@ _DESCRIPTIONS = {
     "evidence_shape": "observed|modelled|invented: its outline or form (ADR 0150)",
     "evidence_height": "observed|modelled|invented: its height (ADR 0150)",
     "evidence_appearance": "observed|modelled|invented: its colour and material (ADR 0150)",
+    "species_source": (
+        "trees: user | recorded | city | local_land_cover | global_land_cover | generic"
+    ),
+    "model_name": "trees: the library model drawn in the detail tiles (empty without one)",
+    "model_version": "trees: the model's version in the pinned 3DGeo-Flora release",
 }
 
 #: Little-endian dtype strings for the integer property types.

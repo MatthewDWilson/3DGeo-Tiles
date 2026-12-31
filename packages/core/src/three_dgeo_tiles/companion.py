@@ -148,6 +148,26 @@ FIELDS: dict[str, tuple[str, str, str]] = {
     # vegetation
     "crown_radius_m": ("float64", "tree", "Crown radius from the watershed region."),
     "crown_area_m2": ("float64", "tree", "Crown area from the watershed region, m²."),
+    # ADR 0150 part 2
+    "species_source": (
+        "string",
+        "tree",
+        "Where the species came from: user, recorded, city, local_land_cover,"
+        " global_land_cover or generic.",
+    ),
+    "model_name": (
+        "string",
+        "tree",
+        "The library model drawn in the detail tiles; null where the tree has none (a"
+        " build without instancing, or an archetype with no detail model).",
+    ),
+    "model_version": ("string", "tree", "The model's version in the pinned 3DGeo-Flora release."),
+    "model_sha256": (
+        "string",
+        "tree",
+        "The model's digest (model_sha256, ADR 0149); empty for a model not yet released."
+        " Not in the tile tables: the manifest's models list maps name and version to it.",
+    ),
 }
 
 
