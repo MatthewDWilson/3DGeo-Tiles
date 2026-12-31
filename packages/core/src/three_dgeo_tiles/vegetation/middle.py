@@ -275,8 +275,10 @@ def simplified(q: Part, target: int) -> Part:
     n = np.stack(
         [np.bincount(f.ravel(), np.repeat(face[:, k], 3), len(p)) for k in range(3)], axis=1
     )
-    n /= np.maximum(vm.norm(n, axis=1, keepdims=True), 1e-12)
+    size = vm.norm(n, axis=1, keepdims=True)
     near = cKDTree(q.positions.astype(np.float64)).query(p.astype(np.float64))[1]
+    # faces that cancel out, or are flat to nothing, leave no direction: take the model's
+    n = np.where(size > 1e-12, n / np.maximum(size, 1e-12), q.normals[near])
     return _part(q, p.astype(np.float64), n, q.uvs[near], f)
 
 

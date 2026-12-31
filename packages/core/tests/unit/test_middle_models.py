@@ -181,3 +181,18 @@ def test_a_version_that_saves_little_is_not_made(
 ) -> None:
     monkeypatch.setattr(middle, "MOST_KEPT", 0.01)
     assert inst.middle_model(tree, textures) is None
+
+
+def test_normals_stay_unit_length_where_faces_cancel_out() -> None:
+    """Two faces back to back leave a vertex no direction of its own: glTF wants unit
+    normals, so it takes the model's (jacaranda's bark had six at zero)."""
+    pos = np.array(
+        [[0, 0, 0], [1, 0, 0], [0, 1, 0]] + [[k, 5, j] for k in range(6) for j in (0, 1)],
+        np.float32,
+    )
+    strip = [(k, k + 1, k + 2) for k in range(3, 13)]
+    tri = np.array([(0, 1, 2), (0, 2, 1), *strip], np.uint32)
+    nrm = np.tile(np.array([[0.0, 1.0, 0.0]], np.float32), (len(pos), 1))
+    q = inst.Part("bark", pos, nrm, np.zeros((len(pos), 2), np.float32), tri.ravel())
+    out = middle.simplified(q, len(tri) - 2)
+    assert np.allclose(np.linalg.norm(out.normals, axis=1), 1.0, atol=1e-3)
