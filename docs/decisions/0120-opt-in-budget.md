@@ -76,4 +76,5 @@ The owner (hub #65, 13:05Z, 31 December 2026): "I think 25% is a target rather t
 | plus the season slider | 215.6 MB | +50% |
 
   The builds used slightly different code versions, which moves the totals by well under 1%. With library trees, `detailed` is just inside 40%. With ground cover as well it is about 2% over, and the PR that adds ground cover says so.
+- **Frame time at Kaiapoi** (flora, 1 January 2027; median ms a frame over five views, two rounds in alternating order, on the RTX 5070 through WSL): `detailed` as it was 53, with library trees 72 (+35%), with ground cover as well 73. These compare versions only: WSL's graphics layer is in every figure, so they are not frame rates, and the 45 fps check needs an ordinary Windows browser. A 40 m level of lighter "middle" trees gave no measurable gain (67.5 against 66.8 and 67.1 ms), so it stays off. Draw calls are the suspect, and batching is the next lever.
 - Point 3 (frame time) follows the same 40%.
