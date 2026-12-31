@@ -2508,7 +2508,11 @@ PROPERTY_KEYS = (
 
 
 def _property_row(r: Mapping[str, Any]) -> dict[str, Any]:
-    return {k: r[k] for k in PROPERTY_KEYS if r.get(k) is not None}
+    from three_dgeo_tiles.evidence import evidence_of
+
+    # the evidence is derived from the whole record, which also knows whether the roof
+    # colour was observed (ADR 0150 §3); the table itself carries only PROPERTY_KEYS
+    return {**evidence_of(r), **{k: r[k] for k in PROPERTY_KEYS if r.get(k) is not None}}
 
 
 # ---------------------------------------------------------------- stage

@@ -90,3 +90,36 @@ def test_no_secrets_or_data_tracked() -> None:
         and not t.startswith("packages/core/tests/fixtures/")
     ]
     assert not big, f"large files tracked outside fixtures: {big}"
+
+
+def _conflict_markers(repo: Path) -> list[str]:
+    """``path:line`` of each merge conflict marker in the tracked text files."""
+    got = subprocess.run(
+        ["git", "grep", "-nIE", r"^(<{7} .*|={7}|>{7} .*)$"],
+        cwd=repo, capture_output=True, text=True, check=False,
+    )  # fmt: skip
+    if got.returncode not in (0, 1):  # 1: nothing found; anything else is no answer
+        raise RuntimeError(got.stderr)
+    return [":".join(line.split(":", 2)[:2]) for line in got.stdout.splitlines()]
+
+
+@pytest.mark.skipif(not (REPO / ".git").exists(), reason="not a git checkout")
+def test_no_conflict_markers_tracked() -> None:
+    """``git add -A`` after a merge stages a file with its markers; STATUS.md reached main
+    like that (#436)."""
+    assert _conflict_markers(REPO) == []
+
+
+def test_conflict_markers_are_seen(tmp_path: Path) -> None:
+    def git(*args: str) -> None:
+        subprocess.run(["git", *args], cwd=tmp_path, capture_output=True, check=True)
+
+    git("init", "-q")
+    with pytest.raises(RuntimeError):
+        _conflict_markers(tmp_path / ".git")  # an error is not "nothing found"
+    text = "a\n" + "<" * 7 + " HEAD\nb\n" + "=" * 7 + "\nc\n" + ">" * 7 + " origin/main\n"
+    (tmp_path / "bad.md").write_text(text)
+    (tmp_path / "good.md").write_text("Title\n" + "=" * 9 + "\n    " + "<" * 7 + " quoted\n")
+    assert _conflict_markers(tmp_path) == []  # not tracked yet
+    git("add", "-A")
+    assert _conflict_markers(tmp_path) == ["bad.md:2", "bad.md:4", "bad.md:6"]

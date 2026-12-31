@@ -4155,13 +4155,13 @@
   },
   {
    "tag": "leisure=golf_course",
-   "status": "drawn",
+   "status": "partial",
    "overture": {
     "type": "land_use",
     "class": "golf_course"
    },
    "layer": "terrain",
-   "note": "Areas are drawn as grass ground. Points and lines are skipped.",
+   "note": "Only a ground colour: grass. Points and lines are skipped.",
    "evidence": "sample"
   },
   {
@@ -4206,13 +4206,13 @@
   },
   {
    "tag": "leisure=marina",
-   "status": "drawn",
+   "status": "partial",
    "overture": {
     "type": "land_use",
     "class": "marina"
    },
    "layer": "terrain",
-   "note": "Areas are drawn as grass ground. Points and lines are skipped.",
+   "note": "Only a ground colour: grass. No pontoons. Points and lines are skipped.",
    "evidence": "sample"
   },
   {
@@ -4263,13 +4263,13 @@
   },
   {
    "tag": "leisure=pitch",
-   "status": "drawn",
+   "status": "partial",
    "overture": {
     "type": "land_use",
     "class": "pitch"
    },
    "layer": "terrain",
-   "note": "Areas are drawn as grass ground. Points and lines are skipped.",
+   "note": "Only a ground colour: grass, whatever the real surface. No lines. Points and lines are skipped.",
    "evidence": "sample"
   },
   {
@@ -4530,7 +4530,7 @@
    "overture": null,
    "layer": "buildings",
    "evidence": "judgement",
-   "note": "Drawn as an ordinary building if it is also mapped as one. This tag is not received, so nothing marks it out."
+   "note": "Drawn as an ordinary building if it is also mapped as one. The optional osm.way_tags source fetches this tag (locks made from 0.290.3 on), but no look uses it yet."
   },
   {
    "tag": "man_made=clarifier",
@@ -4608,7 +4608,7 @@
    "overture": null,
    "layer": "buildings",
    "evidence": "judgement",
-   "note": "Drawn as an ordinary building if it is also mapped as one. This tag is not received, so nothing marks it out."
+   "note": "Drawn as an ordinary building if it is also mapped as one. The optional osm.way_tags source fetches this tag (locks made from 0.290.3 on), but no look uses it yet."
   },
   {
    "tag": "man_made=dyke",
@@ -4734,7 +4734,7 @@
    "overture": null,
    "layer": "buildings",
    "evidence": "judgement",
-   "note": "Drawn as an ordinary building if it is also mapped as one. This tag is not received, so nothing marks it out."
+   "note": "Drawn as an ordinary building if it is also mapped as one. The optional osm.way_tags source fetches this tag (locks made from 0.290.3 on), but no look uses it yet."
   },
   {
    "tag": "man_made=manhole",
@@ -4799,7 +4799,7 @@
    "overture": null,
    "layer": "buildings",
    "evidence": "judgement",
-   "note": "Drawn as an ordinary building if it is also mapped as one. This tag is not received, so nothing marks it out."
+   "note": "Drawn as an ordinary building if it is also mapped as one. The optional osm.way_tags source fetches this tag (locks made from 0.290.3 on), but no look uses it yet."
   },
   {
    "tag": "man_made=petroleum_well",
@@ -4853,7 +4853,7 @@
    "overture": null,
    "layer": "buildings",
    "evidence": "judgement",
-   "note": "Drawn as an ordinary building if it is also mapped as one. This tag is not received, so nothing marks it out."
+   "note": "Drawn as an ordinary building if it is also mapped as one. The optional osm.way_tags source fetches this tag (locks made from 0.290.3 on), but no look uses it yet."
   },
   {
    "tag": "man_made=quay",
@@ -5013,7 +5013,7 @@
    "overture": null,
    "layer": "buildings",
    "evidence": "judgement",
-   "note": "Drawn as an ordinary building if it is also mapped as one. This tag is not received, so nothing marks it out."
+   "note": "Drawn as an ordinary building if it is also mapped as one. The optional osm.way_tags source fetches this tag (locks made from 0.290.3 on), but no look uses it yet."
   },
   {
    "tag": "man_made=water_tap",
@@ -5054,7 +5054,7 @@
    "overture": null,
    "layer": "buildings",
    "evidence": "judgement",
-   "note": "Drawn as an ordinary building if it is also mapped as one. This tag is not received, so nothing marks it out."
+   "note": "Drawn as an ordinary building if it is also mapped as one. The optional osm.way_tags source fetches this tag (locks made from 0.290.3 on), but no look uses it yet."
   },
   {
    "tag": "man_made=watermill",
@@ -5062,7 +5062,7 @@
    "overture": null,
    "layer": "buildings",
    "evidence": "judgement",
-   "note": "Drawn as an ordinary building if it is also mapped as one. This tag is not received, so nothing marks it out."
+   "note": "Drawn as an ordinary building if it is also mapped as one. The optional osm.way_tags source fetches this tag (locks made from 0.290.3 on), but no look uses it yet."
   },
   {
    "tag": "man_made=windmill",
@@ -5070,7 +5070,7 @@
    "overture": null,
    "layer": "buildings",
    "evidence": "judgement",
-   "note": "Drawn as an ordinary building if it is also mapped as one. This tag is not received, so nothing marks it out."
+   "note": "Drawn as an ordinary building if it is also mapped as one. The optional osm.way_tags source fetches this tag (locks made from 0.290.3 on), but no look uses it yet."
   },
   {
    "tag": "man_made=windpump",
@@ -8802,9 +8802,9 @@
   {
    "type": "land_use",
    "class": "golf_course",
-   "status": "drawn",
+   "status": "partial",
    "layer": "terrain",
-   "note": "Areas are drawn as grass ground. Points and lines are skipped."
+   "note": "Only a ground colour: grass. Points and lines are skipped."
   },
   {
    "type": "land_use",
@@ -8914,9 +8914,9 @@
   {
    "type": "land_use",
    "class": "marina",
-   "status": "drawn",
+   "status": "partial",
    "layer": "terrain",
-   "note": "Areas are drawn as grass ground. Points and lines are skipped."
+   "note": "Only a ground colour: grass. No pontoons. Points and lines are skipped."
   },
   {
    "type": "land_use",
@@ -9033,9 +9033,9 @@
   {
    "type": "land_use",
    "class": "pitch",
-   "status": "drawn",
+   "status": "partial",
    "layer": "terrain",
-   "note": "Areas are drawn as grass ground. Points and lines are skipped."
+   "note": "Only a ground colour: grass, whatever the real surface. No lines. Points and lines are skipped."
   },
   {
    "type": "land_use",
@@ -9856,8 +9856,8 @@
   },
   {
    "tags": "start_date (buildings)",
-   "status": "not_read",
-   "note": "The landmark looks can use a building's year, but the optional osm.way_tags source does not fetch this tag."
+   "status": "used",
+   "note": "Gives a building's year to the landmark looks when the register has none, with a style pack and the optional osm.way_tags source (locks made from 0.290.3 on)."
   },
   {
    "tags": "tower:type, bridge:structure",
@@ -9953,6 +9953,14 @@
    "needs": "A size and speed test, then settings in the preset."
   },
   {
+   "title": "Sports pitches with their real surface, and court lines",
+   "tags": [
+    "leisure=pitch"
+   ],
+   "have": "Received, with the sport and often the surface. Every pitch is drawn as grass, even a paved tennis court.",
+   "needs": "Ground colours by surface first, then lines for the common sports."
+  },
+  {
    "title": "Power pylons, with their wires",
    "tags": [
     "power=tower",
@@ -9982,7 +9990,7 @@
     "man_made=tower"
    ],
    "have": "Received.",
-   "needs": "Simple round or lattice shapes, sized from the outline and the height. Those also mapped as buildings must not be drawn twice."
+   "needs": "Simple round or lattice shapes, sized from the outline and the height. Those also mapped as buildings must not be drawn twice. Many are mapped as buildings too, and so already drawn: 55 of the 59 tanks in Wellington."
   },
   {
    "title": "Piers, breakwaters and quays",
@@ -10068,6 +10076,24 @@
    ],
    "have": "Not received.",
    "needs": "Our own OpenStreetMap request, then small models. Humps can reuse our raised crossing table."
+  },
+  {
+   "title": "Building parts, where there is no LiDAR",
+   "tags": [
+    "building:part=*"
+   ],
+   "have": "Received, but not read. The whole footprint becomes one shape.",
+   "needs": "Parts drawn as the geometry of their building, which keeps its ID (ADR 0154). The gain depends on the city: 98% of the parts in a Manhattan sample have a height, but few in Wellington do."
+  },
+  {
+   "title": "Golf courses, marinas and bus stations in more detail",
+   "tags": [
+    "golf=pin",
+    "leisure=marina",
+    "amenity=bus_station"
+   ],
+   "have": "A golf course and a marina are only a ground colour. Bus stations are received, but not drawn.",
+   "needs": "Raised greens, sunken bunkers and flags; pontoons in marinas; paving for bus stations."
   }
  ]
 }
