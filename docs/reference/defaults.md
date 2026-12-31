@@ -19,6 +19,8 @@ option.
 | Detailed trees up close (ADR 0082, 0086, 0101) | off | `vegetation.instancing.enabled: true` | Needs the tree library (about 240 MB to fetch), and products link to its models. |
 | Seasons (ADR 0104) | off | a style with a season block; `build --season` | About 50% larger products at Kaiapoi. |
 | Building styles by region (ADR 0144) | off | `build --style auto` | Styles are opt-in, never a region's default (owner). |
+| The `detailed` preset (ADR 0155) | off | `build --style detailed` | The default style plus street detail (pavements, kerbs, furniture, facade detail, water surface) and building styles by region. About 11% larger and 16% slower at Kaiapoi. No seasons, no vehicles. |
+| Vehicles (ADR 0155) | off | `build --vehicles` | Parked cars in mapped spaces, car parks and at the kerb, for a style with street furniture (for example `--style detailed`). Left out of the preset as transitory. |
 | Street furniture (ADR 0112) | off | a style with a `furniture` section | Mostly modelled, not observed. |
 | Ground cover tufts (ADR 0135) | off | a style with a ground cover section, or `vegetation.species_from_land: true` | Modelled detail. |
 | Species from land cover (ADR 0151) | off | `vegetation.species_from_land: true` | Changes the trees drawn and adds low plants. It needs land cover sources, a list of named trees, or both. |

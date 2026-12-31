@@ -43,6 +43,9 @@ CATALOGUE: Json = {
         "licence": "CC-BY-4.0",
         "licence_url": "https://creativecommons.org/licenses/by/4.0/",
         "credit": f"{n} by the tests",
+        "scientific_name": "Phormium tenax",
+        "common_names": {"en": ["New Zealand flax"], "mi": ["harakeke"]},
+        "wikipedia": "https://en.wikipedia.org/wiki/Phormium_tenax",
         "source": source,
     }
     for n, source in (("made", "generator"), ("grown", "ez-tree"))
@@ -223,3 +226,25 @@ def test_an_exported_model_needs_its_folder(tmp_path: Path) -> None:
         rel.model_dir(ENTRIES[1], None, tmp_path)
     with pytest.raises(ValueError, match="GitHub would rename"):
         rel.Assets(tmp_path, "v1").add("a b.zip", b"")
+
+
+def test_a_model_carries_the_names_of_its_plant() -> None:
+    lines = rel.notice("made", CATALOGUE["made"]).splitlines()
+    assert lines[1:5] == [
+        "Scientific name: Phormium tenax",
+        "English: New Zealand flax",
+        "Te reo Māori: harakeke",
+        "Read more: https://en.wikipedia.org/wiki/Phormium_tenax",
+    ]
+    assert rel.plant_names({"no_scientific_name": "a dead tree"}) == (
+        "Scientific name: none: a dead tree\n"
+    )
+
+
+def test_new_names_make_a_new_download(models_dir: Path, tmp_path: Path) -> None:
+    first = _release(tmp_path / "a", models_dir)
+    renamed = CATALOGUE | {"made": CATALOGUE["made"] | {"common_names": {"en": ["flax"]}}}
+    second = _release(tmp_path / "b", models_dir, "v2", first, catalogue=renamed)
+    assert second["models"]["made"]["url"] != first["models"]["made"]["url"]
+    assert second["models"]["made"]["model_sha256"] == first["models"]["made"]["model_sha256"]
+    assert second["models"]["grown"]["url"] == first["models"]["grown"]["url"]

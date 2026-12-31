@@ -56,6 +56,29 @@ jobs:
         if: steps.geoid-cache.outputs.cache-hit != 'true'
         run: pixi run fetch-geoid --region nz
 
+      # The height grids of the other regions (110 MB; EGM2008 is 81 of them), for the
+      # unit tests that need them: real grids, not cut ones (ADR 0145). A grid added here
+      # gets a new key.
+      - name: Cache height grids
+        if: matrix.part == 'unit'
+        id: height-grids-cache
+        uses: actions/cache@v6
+        with:
+          path: |
+            ${{ env.THREEDGEO_DATA_DIR }}/proj/ch_swisstopo_chgeo2004_ETRS89_LN02.tif
+            ${{ env.THREEDGEO_DATA_DIR }}/proj/us_nga_egm08_25.tif
+            ${{ env.THREEDGEO_DATA_DIR }}/proj/us_noaa_g2018u0.tif
+            ${{ env.THREEDGEO_DATA_DIR }}/proj/ca_nrc_CGG2013n83.tif
+            ${{ env.THREEDGEO_DATA_DIR }}/proj/no_kv_HREF2018B_NN2000_EUREF89.tif
+          key: proj-ch_LN02-us_egm08_25-us_g2018u0-ca_CGG2013n83-no_HREF2018B-v1
+
+      - name: Fetch height grids (cache miss only)
+        if: matrix.part == 'unit' && steps.height-grids-cache.outputs.cache-hit != 'true'
+        run: |
+          for region in ch ch-utm32 us-utm10 ca-utm18 no-utm32; do
+            pixi run fetch-geoid --region "$region"
+          done
+
       - name: Cache npm downloads
         uses: actions/cache@v6
         with:
@@ -81,6 +104,10 @@ jobs:
 
       - name: Unit tests
         if: matrix.part == 'unit'
+        env:
+          # A missing height grid fails the tests that need it (conftest.need_grid): they
+          # must not skip here.
+          THREEDGEO_REQUIRE_GRIDS: "1"
         run: pixi run test
 
       - name: Integration tests (validator smoke)
