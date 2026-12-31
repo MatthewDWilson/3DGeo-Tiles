@@ -40,6 +40,7 @@ DIGESTS = {
     "parliamentary_library_wellington": "7eb16c1086c74ec5",
     "public_trust_wellington": "37b85b5ec9cc8811",
     "st_mary_of_the_angels_wellington": "4ed7b313a0a87d93",
+    "st_marys_parnell": "e0a113db87419eb9",
     "old_government_house_auckland": "40cca29311979194",
     "highwic": "dd457281116e5ee2",
     "pah_homestead": "d567fcc4abb8ea61",
@@ -874,3 +875,24 @@ def test_highwic_matches_its_measurements() -> None:
     assert ridge[:, 1].mean() == pytest.approx(20.45, abs=1e-3)
     brick = points("brick")
     assert brick[:, 0].max() == pytest.approx(17.66, abs=1e-3)  # the chimney on the west wall
+
+
+def test_st_marys_parnell_matches_its_measurements() -> None:
+    """The heights and distances that LiDAR gives for the roofs and the walls."""
+    m = models.build("st_marys_parnell")
+    turn = np.radians(181.96)
+    c, s = np.cos(turn), np.sin(turn)
+
+    def points(material: str) -> np.ndarray:
+        v = np.concatenate([q.vertices for q in m.solids if q.material == material])
+        return np.stack([v[:, 0] * c + v[:, 1] * s, v[:, 1] * c - v[:, 0] * s, v[:, 2] + 67.15], 1)
+
+    slate, wall = points("slate"), points("wall")
+    ridge = slate[slate[:, 2] > 81.97]
+    assert ridge[:, 2].max() == pytest.approx(81.98, abs=1e-3)  # the ridge of the nave
+    assert np.unique(ridge[:, 0].round(3)).tolist() == [0.53]
+    assert ridge[:, 1].max() == pytest.approx(39.9, abs=1e-3)  # where the chancel's end begins
+    assert wall[:, 1].max() == pytest.approx(43.73, abs=0.05)  # the south wall
+    assert wall[:, 1].min() == pytest.approx(-4.75, abs=1e-3)  # the porch
+    assert wall[:, 0].min() == pytest.approx(-8.42, abs=1e-3)  # the east aisle
+    assert wall[:, 0].max() == pytest.approx(12.95, abs=1e-3)  # the north-west wing

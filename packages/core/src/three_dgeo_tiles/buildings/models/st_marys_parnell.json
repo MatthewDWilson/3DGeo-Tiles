@@ -1,0 +1,162 @@
+{
+ "name": "st_marys_parnell",
+ "title": "St Mary's Church, Parnell",
+ "city": "Auckland",
+ "country": "NZL",
+ "completed": 1898,
+ "ids": {
+  "osm": [
+   "w23907446"
+  ],
+  "wikidata": "Q7594248",
+  "overture": [
+   "65433373-3a4e-48df-be9a-9bbf94021a92"
+  ]
+ },
+ "anchor": {
+  "lon": 174.7833175,
+  "lat": -36.8598936,
+  "region": "nz",
+  "horizontal_crs": "EPSG:2193",
+  "easting": 1758970.5,
+  "northing": 5919185.6,
+  "vertical_crs": "EPSG:7839",
+  "height_m": 67.15,
+  "height_reference": "NZVD2016; the paving in front of the entrance. The ground on the south side is 0.4 m lower",
+  "method": "A point under the edge of the roof over the entrance front, 0.5 m east of the ridge. The position and the direction of the walls come from LiDAR: planes fitted to every slope of the roofs, and the points on the walls"
+ },
+ "height_m": 16.5,
+ "model_licence": "CC-BY-4.0",
+ "model_credit": "3DGeo-Tiles building models",
+ "capture_method": "Measured from LiDAR and modelled in code.",
+ "made_by": "Written as code by the project's docs agent (Claude Opus 5.6) from the inputs listed here, 1 January 2027. No other 3D model was used or opened.",
+ "inputs": [
+  {
+   "kind": "lidar",
+   "title": "Auckland Part 1, New Zealand 2024 LiDAR (NZ24_Auckland), tile CL2_BA32_2024_1000_3807",
+   "author": "Ministry for the Environment, Regional Software Holdings Limited, Toitū Te Whenua Land Information New Zealand (2025); collected by Woolpert, distributed by OpenTopography and LINZ",
+   "licence": "CC-BY-4.0",
+   "url": "https://doi.org/10.5069/G9HH6H8T",
+   "date": "2024",
+   "used_for": "position and direction; every roof and gable, and most walls; the heights and distances from which the cameras of the photographs were worked out"
+  },
+  {
+   "kind": "photograph",
+   "title": "St Mary's-in-Holy Trinity, Parnell.jpg",
+   "author": "Bjankuloski06",
+   "licence": "CC-BY-4.0",
+   "url": "https://commons.wikimedia.org/wiki/File:St_Mary's-in-Holy_Trinity,_Parnell.jpg",
+   "date": "2025-05-05",
+   "used_for": "measured, with its camera worked out from LiDAR: the entrance front, its windows, brackets and porch; colours",
+   "sha1": "20cde033d635d1aa379fbfc3ec5c06c7625c21d9"
+  },
+  {
+   "kind": "photograph",
+   "title": "St Mary's Cathedral Church, Parnell 20240117 121443.jpg",
+   "author": "Prosperosity",
+   "licence": "CC-BY-4.0",
+   "url": "https://commons.wikimedia.org/wiki/File:St_Mary's_Cathedral_Church,_Parnell_20240117_121443.jpg",
+   "date": "2024-01-17",
+   "used_for": "measured, with its camera worked out from LiDAR: the entrance front, together with the two other pictures of it",
+   "sha1": "1a12333720cf653ee08d1799ca58d2fce73977b7"
+  },
+  {
+   "kind": "photograph",
+   "title": "Tāmaki Makaurau Auckland, Part IV - Auckland9601.jpg",
+   "author": "lumoplank",
+   "licence": "CC0-1.0",
+   "url": "https://commons.wikimedia.org/wiki/File:T%C4%81maki_Makaurau_Auckland,_Part_IV_-_Auckland9601.jpg",
+   "date": "before 12 September 2026",
+   "used_for": "measured, with its camera worked out from LiDAR: the entrance front, the north side of the north-west wing and the slates of its roof",
+   "sha1": "4d00aff667762aacd756999167ed22d819a10ecf"
+  },
+  {
+   "kind": "photograph",
+   "title": "St Mary's in Parnell from W.jpg",
+   "author": "Gadfium (assumed by Wikimedia Commons from the uploader's claim)",
+   "licence": "public domain",
+   "url": "https://commons.wikimedia.org/wiki/File:St_Mary's_in_Parnell_from_W.jpg",
+   "date": "2006-01-17",
+   "used_for": "measured, with its camera worked out from LiDAR: the west side: the gables, the wings, the windows and the pattern of the slates",
+   "sha1": "2df2565e4c5731252cab730161d9d0b24e12a702"
+  },
+  {
+   "kind": "photograph",
+   "title": "St Mary's in Parnell from S.jpg",
+   "author": "Gadfium (assumed by Wikimedia Commons from the uploader's claim)",
+   "licence": "public domain",
+   "url": "https://commons.wikimedia.org/wiki/File:St_Mary's_in_Parnell_from_S.jpg",
+   "date": "2006-01-17",
+   "used_for": "measured, with its camera worked out from LiDAR: the chancel and its three faces, and the south side of the south-west wing",
+   "sha1": "4ab3e208da1ab57556d217d509b97fa2ca1c78ae"
+  },
+  {
+   "kind": "photograph",
+   "title": "St Mary's in Parnell from E.jpg",
+   "author": "Gadfium (assumed by Wikimedia Commons from the uploader's claim)",
+   "licence": "public domain",
+   "url": "https://commons.wikimedia.org/wiki/File:St_Mary's_in_Parnell_from_E.jpg",
+   "date": "2006-01-17",
+   "used_for": "measured, with its camera worked out from LiDAR: the east side: its windows, its door, the bands and the pattern of the slates",
+   "sha1": "0beb6c2d8817ac712c9dd582ea6932c31160107a"
+  },
+  {
+   "kind": "photograph",
+   "title": "St Mary's in Parnell from N.jpg",
+   "author": "Gadfium (assumed by Wikimedia Commons from the uploader's claim)",
+   "licence": "public domain",
+   "url": "https://commons.wikimedia.org/wiki/File:St_Mary's_in_Parnell_from_N.jpg",
+   "date": "2006-01-17",
+   "used_for": "compared: the entrance front in 2006",
+   "sha1": "e87069003195ecd8b62f0d160876be0b598dcdb0"
+  }
+ ],
+ "accuracy": [
+  "A median of 0.05 m from 6,855 LiDAR points of 2024 higher than 69.2 m (2 m over the paving), measured in any direction, that the survey marks as building or leaves unmarked, over the model or within 0.5 m of the outline. 90% are within 0.13 m, and the RMSE is 0.09 m. The shape that today's code makes from the same points has an RMSE of 0.18 m. The model was shaped from the same points, so this isn't an independent test.",
+  "By part, as RMSE: 0.06 m on the nave, 0.07 m on the south-west wing, 0.10 to 0.11 m on the west aisle and the north-west wing, 0.12 to 0.13 m on the porch, the chancel's end and the east aisle.",
+  "In the three photographs of the entrance front the known corners fall within about 12 pixels, in pictures 3,840 pixels wide, which is 5 to 10 cm on the wall. In those of the west, south and east sides most fall within 11 pixels, in pictures 1,920 pixels wide, which is up to 0.3 m.",
+  "Trees and bushes hide the lower half of both long sides, the foot of the south-west wing and part of the chancel's east side. The windows there follow the ones that can be seen. The double window of the chancel's east side shows only in part, so its size is approximate.",
+  "The small door under the hood between the south-west wing and the chancel can't be seen. It is a plain door in the model.",
+  "The east slope of the nave has the pattern of slates only over its south part in a photograph of 2006. No later open photograph shows that side.",
+  "The gable roofs of the wings flatten slightly at their eaves. The model has straight slopes.",
+  "Simplified: the heads of the lights are plain points and not trefoils, the slates of the pattern are larger than the real ones, the boards have fewer battens, and the arches are straight pieces. The leading, the pipes, the notice board and a small box on the south-west gable are left out.",
+  "Colours: judged from the photographs."
+ ],
+ "rights": {
+  "architects": [
+   {
+    "name": "Benjamin Woolfield Mountfort",
+    "died": 1898,
+    "note": "The cathedral's own page says that he \"was commissioned to design a new church to seat 800 people\". His first design, in brick and stone, cost too much, and he designed it again in wood."
+   }
+  ],
+  "design_copyright": "Expired. Work began in 1886, the chancel and part of the nave were in use from 1888, and the church was finished and consecrated in 1898 (Holy Trinity Cathedral's page; one line in Wikipedia says 1897). Mountfort died in 1898, which is past New Zealand's term (life plus 50 years) and the policy's test, life plus 70. In 1982 the whole church was moved across Parnell Road and turned by 90 degrees. We found no name for the designer of that work, and no page that we read describes a change to the outside. What it may have added, such as the brick base, is plain in the model.",
+  "panorama_table": "Wikimedia Commons, Freedom of panorama table, New Zealand, Buildings: yes (read 31 December 2026). Needed only if an unnamed designer of the work of 1982 added something of their own that the model shows.",
+  "heritage_law": "On the New Zealand Heritage List as No. 21, Church of St Mary, Category 1. A listing covers work on the building, not models of it.",
+  "trademarks": "Not searched yet. The New Zealand register asks for a captcha, and we don't get round those. The project's owner makes the search by hand (row T36 of issue #361).",
+  "other": "The windows over the entrance hold modern stained glass, the Women's Windows by Claudia Pond Eyley (Holy Trinity Cathedral's page), which is a work of its own and in copyright. The model shows plain dark glass and nothing of any window's picture. The modern Holy Trinity Cathedral and the Bishop Selwyn Chapel next to the church have outlines of their own and aren't part of the model. None of the pages that we read names a pā, a burial ground or wāhi tapu here, and Heritage New Zealand's page names no iwi. The model has no signs or logos.",
+  "owner_terms": "The church belongs to the Anglican cathedral next to it: Holy Trinity Cathedral's website, of the Anglican Diocese of Auckland, presents it as its own. The page that we read (1 January 2027) has no terms about pictures or models of the building, or about its name. We didn't read the rest of the site.",
+  "archived": "Copies of the photographs' licence details, read on 1 January 2027, are kept by the docs agent outside the repository."
+ },
+ "decision": {
+  "outcome": "use with conditions",
+  "design": "expired",
+  "opt_in": true,
+  "remove_on_request": true,
+  "release_alone": "after letters",
+  "conditions": [
+   "A letter goes to the building's owner before the model is released on its own, for example on Zenodo.",
+   "The building's name and shape are not used in the project's branding, product names, logos or thumbnails, and nothing suggests that its owner endorses the project."
+  ],
+  "filled_by": "docs agent, 1 January 2027",
+  "approved_by": null,
+  "second_check": null,
+  "open_points": [
+   "Second check: pending (styles agent).",
+   "The project's owner has not seen this model yet.",
+   "Who designed the move of 1982, and whether it changed the outside, isn't known. The letter asks.",
+   "The search of New Zealand's trade mark register, which the project's owner makes (row T36 of issue #361)."
+  ]
+ },
+ "checked": "2027-01-01"
+}

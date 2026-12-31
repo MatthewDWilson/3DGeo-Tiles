@@ -41,6 +41,7 @@ Models of well-known buildings that the project has made itself. [ADR 0156](../d
 | Old Government House | Auckland | 0.16 m in any direction; 0.07 m on the cornice and parapets | 0.56 m; 0.49 m on the cornice and parapets, and no porch | 12,292 | Taken as out of copyright, but the small porch may not be: opt-in, removed on request |
 | Pah Homestead | Auckland | 0.19 m in any direction; 0.07 m on the slate roofs | 0.72 m, without the verandah and the porch; 0.61 m on the roofs of the main house | 14,958 | Taken as out of copyright, except a store of 2010; opt-in and removed on request |
 | Highwic | Auckland | 0.09 m in any direction; 0.07 m on the slate roofs | 0.36 m; 0.16 m on the slate roofs, and 1.78 m on the chimneys, which it loses | 11,612 | Taken as out of copyright; opt-in and removed on request |
+| St Mary's Church, Parnell | Auckland | 0.09 m in any direction | 0.18 m | 14,694 | Out of copyright; opt-in and removed on request |
 | ChristChurch Cathedral, before the 2011 earthquakes (the default) | Christchurch | 0.18 m on the roofs that still stand | 0.21 m on the same roofs; no tower or west front, which are gone | 14,698 | Out of copyright; opt-in and removed on request |
 | ChristChurch Cathedral, as surveyed in December 2024 | Christchurch | 0.15 m (median, not RMSE) from a 1 m grid | 0.31 m (median) | 7,954 | As above |
 
@@ -899,3 +900,30 @@ Distance from the LiDAR points of 2024, in any direction, in metres:
 - **Left out:** a lean-to west of the brick wing. The LiDAR of 2024 and the map have it, but a photograph of September 2025 shows a building site there instead.
 - **Not seen:** the south side, the west side and the back of the brick wing. Their roofs are measured, but their walls are plain. A tree hides the west slope of the wing's lower south end, so that slope copies the east one.
 - **Rights:** Downing died in 1852. No architect or builder is named for the house or its later parts.
+
+## St Mary's Church, Parnell, Auckland
+
+![Left: plain grey blocks with ragged gables. Right: the model, a long pale wooden church with a dark slate roof patterned in cream bands and zigzags, rows of small gables along its sides, two larger gables, iron crosses and a low porch with a red door](../evidence/building-models/st-marys-parnell-current-code.jpg)
+
+*Left: what the code makes today from the same LiDAR. Right: the model, from the north-west. Drawn with a simple script, not in the viewer. LiDAR: Ministry for the Environment, Regional Software Holdings Limited and Toitū Te Whenua Land Information New Zealand, CC BY 4.0.*
+
+Benjamin Mountfort designed this wooden church, now called St Mary's-in-Holy Trinity. Work began in 1886 and ended in 1898. In 1982 the whole church was moved across Parnell Road.
+
+Distance from the LiDAR points of 2024, in any direction, in metres:
+
+| Part | Points | The model, RMSE | Today's code, RMSE |
+|---|---|---|---|
+| All, above 69.2 m | 6,855 | 0.09 | 0.18 |
+| Nave | 3,030 | 0.06 | 0.12 |
+| East aisle | 1,438 | 0.13 | 0.20 |
+| West aisle | 566 | 0.10 | 0.13 |
+| North-west wing | 607 | 0.11 | 0.18 |
+| South-west wing | 340 | 0.07 | 0.14 |
+| End of the chancel | 429 | 0.13 | 0.32 |
+| Porch | 264 | 0.12 | 0.31 |
+
+- **What it adds:** the patterned slates, the gables with their boards, shingles and brackets, the windows and doors, the three-sided end of the chancel, the porch, and the crosses.
+- **Sizes:** the roofs and most walls from LiDAR, and the rest from photographs of 2006, 2024 and 2025, whose cameras were worked out from LiDAR.
+- **Partly hidden:** trees cover the lower half of both long sides, so some windows there follow the ones that can be seen.
+- **The windows' pictures aren't shown.** The glass over the entrance is a modern artist's work, so the model has plain dark glass.
+- **Rights:** Mountfort died in 1898. We don't know who designed the move of 1982.

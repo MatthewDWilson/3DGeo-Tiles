@@ -25,7 +25,7 @@ import math
 from itertools import pairwise
 
 from three_dgeo_tiles.buildings.models.mesh import Model, Point
-from three_dgeo_tiles.buildings.models.walls import Front, Section, rect, span
+from three_dgeo_tiles.buildings.models.walls import Boarded, rect, span
 
 #: The gravel in front of the entrance, which is height 0 in the finished model. The ground on
 #: the south side is up to 0.7 m lower.
@@ -71,26 +71,8 @@ FRONT, RECESS, SIDE, BACK, GABLE, DOORWALL = 0.0, 0.2, -9.61, 12.85, -4.90, -11.
 SKIRT, CORNICE, PARAPET = (74.44, 74.76), 78.0, 78.86
 
 
-class _House(Front):
+class _House(Boarded):
     """Adds the parts of this house. Every piece of a wall stands on its line y = 0."""
-
-    def flat(self, material: str, section: Section, at: float, out: float, deep: float = 0.3) -> None:  # noqa: E501  # fmt: skip
-        """A thin board or pane on a wall, ``out`` in front of it. Only its face is seen, so its
-        edges run back to one point inside the wall. ``section`` is convex and anticlockwise."""
-        n = len(section)
-        u, z = sum(p[0] for p in section) / n, sum(p[1] for p in section) / n
-        v: list[Point] = [(at + a, -out, b) for a, b in section] + [(at + u, deep, z)]
-        tris = [(0, k, k + 1) for k in range(1, n - 1)]
-        self.m.add(material, v, [*tris, *(((k + 1) % n, k, n) for k in range(n))])
-
-    def strip(self, material: str, x0: float, x1: float, z0: float, z1: float, out: float, deep: float = 0.3) -> None:  # noqa: E501  # fmt: skip
-        self.flat(material, rect((x1 - x0) / 2, z0, z1), (x0 + x1) / 2, out, deep)
-
-    def bar(self, material: str, a: tuple[float, float], b: tuple[float, float], half: float, out: float, deep: float = 0.1) -> None:  # noqa: E501  # fmt: skip
-        """A slanting strip from ``a`` to ``b`` on the wall."""
-        d = math.hypot(b[0] - a[0], b[1] - a[1])
-        x, z = -(b[1] - a[1]) / d * half, (b[0] - a[0]) / d * half
-        self.flat(material, [(a[0] - x, a[1] - z), (b[0] - x, b[1] - z), (b[0] + x, b[1] + z), (a[0] + x, a[1] + z)], 0.0, out, deep)  # noqa: E501  # fmt: skip
 
     def boards(self, x0: float, x1: float, z0: float, z1: float, roof: Roof | None = None) -> None:
         """The upright battens over the joints of the wall's boards, up to ``z1`` or a gable."""
