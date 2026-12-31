@@ -23389,6 +23389,8 @@
     "scientific_name": "GBIF Backbone (CC BY 4.0)",
     "en": "GBIF Backbone (CC BY 4.0)"
    },
+   "wikipedia": "https://en.wikipedia.org/wiki/Agapanthus_praecox",
+   "wikidata": "Q161246",
    "genus": "Agapanthus",
    "species": [
     "Agapanthus praecox"
@@ -23430,14 +23432,15 @@
    "name_basis": "the most typical of its species",
    "common_names": {
     "en": [
-     "azalea",
-     "Indian azalea"
+     "southern Indian azalea"
     ]
    },
    "name_sources": {
     "scientific_name": "GBIF Backbone (CC BY 4.0)",
     "en": "GBIF Backbone (CC BY 4.0)"
    },
+   "wikipedia": "https://en.wikipedia.org/wiki/Rhododendron_indicum",
+   "wikidata": "Q5366359",
    "genus": "Rhododendron",
    "species": [
     "Rhododendron indicum"
@@ -23481,14 +23484,15 @@
    "name_basis": "the most typical of its species",
    "common_names": {
     "en": [
-     "azalea",
-     "Indian azalea"
+     "southern Indian azalea"
     ]
    },
    "name_sources": {
     "scientific_name": "GBIF Backbone (CC BY 4.0)",
     "en": "GBIF Backbone (CC BY 4.0)"
    },
+   "wikipedia": "https://en.wikipedia.org/wiki/Rhododendron_indicum",
+   "wikidata": "Q5366359",
    "genus": "Rhododendron",
    "species": [
     "Rhododendron indicum"
@@ -23540,6 +23544,8 @@
     "scientific_name": "GBIF Backbone (CC BY 4.0)",
     "en": "GBIF Backbone (CC BY 4.0)"
    },
+   "wikipedia": "https://en.wikipedia.org/wiki/Strelitzia_reginae",
+   "wikidata": "Q148904",
    "genus": "Strelitzia",
    "species": [
     "Strelitzia reginae"
@@ -23590,6 +23596,8 @@
     "scientific_name": "GBIF Backbone (CC BY 4.0)",
     "en": "GBIF Backbone (CC BY 4.0)"
    },
+   "wikipedia": "https://en.wikipedia.org/wiki/Camellia_japonica",
+   "wikidata": "Q160121",
    "genus": "Camellia",
    "species": [
     "Camellia japonica"
@@ -23641,6 +23649,8 @@
     "scientific_name": "GBIF Backbone (CC BY 4.0)",
     "en": "GBIF Backbone (CC BY 4.0)"
    },
+   "wikipedia": "https://en.wikipedia.org/wiki/Camellia_japonica",
+   "wikidata": "Q160121",
    "genus": "Camellia",
    "species": [
     "Camellia japonica"
@@ -23684,7 +23694,6 @@
    "name_basis": "only species",
    "common_names": {
     "en": [
-     "croton",
      "garden croton"
     ]
    },
@@ -23692,6 +23701,8 @@
     "scientific_name": "GBIF Backbone (CC BY 4.0)",
     "en": "GBIF Backbone (CC BY 4.0)"
    },
+   "wikipedia": "https://en.wikipedia.org/wiki/Codiaeum_variegatum",
+   "wikidata": "Q1345646",
    "genus": "Codiaeum",
    "species": [
     "Codiaeum variegatum"
@@ -23734,7 +23745,6 @@
    "name_basis": "only species",
    "common_names": {
     "en": [
-     "croton",
      "garden croton"
     ]
    },
@@ -23742,6 +23752,8 @@
     "scientific_name": "GBIF Backbone (CC BY 4.0)",
     "en": "GBIF Backbone (CC BY 4.0)"
    },
+   "wikipedia": "https://en.wikipedia.org/wiki/Codiaeum_variegatum",
+   "wikidata": "Q1345646",
    "genus": "Codiaeum",
    "species": [
     "Codiaeum variegatum"
@@ -23784,14 +23796,15 @@
    "name_basis": "only species",
    "common_names": {
     "en": [
-     "jungle geranium",
-     "scarlet ixora"
+     "scarlet jungleflame"
     ]
    },
    "name_sources": {
     "scientific_name": "GBIF Backbone (CC BY 4.0)",
-    "en": "GBIF Backbone (CC BY 4.0)"
+    "en": "Wikidata (CC0)"
    },
+   "wikipedia": "https://en.wikipedia.org/wiki/Ixora_coccinea",
+   "wikidata": "Q1856114",
    "genus": "Ixora",
    "species": [
     "Ixora coccinea"
@@ -23834,14 +23847,15 @@
    "name_basis": "only species",
    "common_names": {
     "en": [
-     "jungle geranium",
-     "scarlet ixora"
+     "scarlet jungleflame"
     ]
    },
    "name_sources": {
     "scientific_name": "GBIF Backbone (CC BY 4.0)",
-    "en": "GBIF Backbone (CC BY 4.0)"
+    "en": "Wikidata (CC0)"
    },
+   "wikipedia": "https://en.wikipedia.org/wiki/Ixora_coccinea",
+   "wikidata": "Q1856114",
    "genus": "Ixora",
    "species": [
     "Ixora coccinea"
@@ -23892,6 +23906,8 @@
     "scientific_name": "GBIF Backbone (CC BY 4.0)",
     "en": "GBIF Backbone (CC BY 4.0)"
    },
+   "wikipedia": "https://en.wikipedia.org/wiki/Lantana_camara",
+   "wikidata": "Q332469",
    "genus": "Lantana",
    "species": [
     "Lantana camara"
@@ -23944,6 +23960,8 @@
     "scientific_name": "GBIF Backbone (CC BY 4.0)",
     "en": "GBIF Backbone (CC BY 4.0)"
    },
+   "wikipedia": "https://en.wikipedia.org/wiki/Lantana_camara",
+   "wikidata": "Q332469",
    "genus": "Lantana",
    "species": [
     "Lantana camara"
@@ -23995,6 +24013,8 @@
     "scientific_name": "GBIF Backbone (CC BY 4.0)",
     "en": "GBIF Backbone (CC BY 4.0)"
    },
+   "wikipedia": "https://en.wikipedia.org/wiki/Rosemary",
+   "wikidata": "Q102240169",
    "genus": "Salvia",
    "species": [
     "Salvia rosmarinus"
@@ -24044,6 +24064,8 @@
     "scientific_name": "GBIF Backbone (CC BY 4.0)",
     "en": "GBIF Backbone (CC BY 4.0)"
    },
+   "wikipedia": "https://en.wikipedia.org/wiki/Rosemary",
+   "wikidata": "Q102240169",
    "genus": "Salvia",
    "species": [
     "Salvia rosmarinus"
@@ -24094,6 +24116,8 @@
     "scientific_name": "GBIF Backbone (CC BY 4.0)",
     "en": "GBIF Backbone (CC BY 4.0)"
    },
+   "wikipedia": "https://en.wikipedia.org/wiki/Cycas_revoluta",
+   "wikidata": "Q161517",
    "genus": "Cycas",
    "species": [
     "Cycas revoluta"
@@ -24144,6 +24168,8 @@
     "scientific_name": "GBIF Backbone (CC BY 4.0)",
     "en": "GBIF Backbone (CC BY 4.0)"
    },
+   "wikipedia": "https://en.wikipedia.org/wiki/Dracaena_trifasciata",
+   "wikidata": "Q65936984",
    "genus": "Dracaena",
    "species": [
     "Dracaena trifasciata"
