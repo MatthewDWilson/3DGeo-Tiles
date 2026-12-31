@@ -2,6 +2,16 @@
 
 All notable changes to 3DGeo-Tiles are recorded here. The format loosely follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions follow [Semantic Versioning](https://semver.org); see `VERSIONING.md` for the project's policy and why it starts at 0.1.0.
 
+## [0.305.4] — 2027-01-01
+
+### Added
+- **Each plant's natural range, as data** (ADR 0151, amendment; accepted by the owner). `library/ranges.json` holds the botanical areas where each of the library's species is native or introduced, from Kew's World Checklist of Vascular Plants (CC BY 4.0): 1,140 species and 274 genera. `library/areas.geojson` holds the outlines used to find a site's area, made from Natural Earth (public domain). `scripts/plant_ranges.py` rebuilds both.
+- **Habitats on every library model** (`habitats` in `catalogue.json`), such as forest, scrub, grassland, wetland and desert. Garden forms have none.
+- **The rules for using them** are in the amendment: how plants on natural land are chosen by range, zone and habitat, how one site can hold several ecological zones, and what grows on grassland of unknown origin in the grassland biomes. **No build uses them yet**, so no product changes.
+
+### Fixed
+- **Two misspelt names left the catalogue** ("Ginko", "Liriodendron tulipiferia"). Inventories that spell them that way still match.
+
 ## [0.305.3] — 2027-01-01
 
 ### Added
