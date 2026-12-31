@@ -3,6 +3,8 @@
 
 from __future__ import annotations
 
+import itertools
+
 import numpy as np
 import pytest
 
@@ -13,6 +15,8 @@ OPEN = ("CC0-1.0", "CC-BY-4.0", "CC-BY-3.0", "CC-BY-2.5", "CC-BY-2.0", "public d
 #: A changed shape must be a decision: update this with the model.
 DIGESTS = {
     "beehive": "d1600c600a60801e",
+    "christchurch_cathedral_2024": "6f52d5f90d3a8258",
+    "christchurch_cathedral_before_2011": "3b4f5840d8843084",
     "dunedin_station": "807a1ef02f83cd0c",
     "ferry_building_auckland": "4c0eee1c9b58366c",
     "first_church_otago": "3eab375a58bb2599",
@@ -202,6 +206,63 @@ def test_the_old_government_buildings_match_their_measurements() -> None:
     assert np.ptp(roof @ x) == pytest.approx(80.34, abs=0.01)
     top = np.concatenate([s.vertices for s in m.solids if s.material == "trim"])
     assert np.abs(top[top[:, 2] > 26.5] @ x).max() < 0.06
+
+
+def _groups() -> dict[str, list[models.Record]]:
+    out: dict[str, list[models.Record]] = {}
+    for r in map(models.record, models.names()):
+        if r.state:
+            out.setdefault(r.state.group, []).append(r)
+    return out
+
+
+def test_the_states_of_a_building_can_take_each_others_place() -> None:
+    """One default, one anchor and one set of ids for a building, and no two at one time."""
+    groups = _groups()
+    assert "christchurch-cathedral" in groups
+    for name, records in groups.items():
+        assert len(records) > 1, name
+        states = [r.state for r in records if r.state]
+        assert sum(s.default for s in states) == 1, name
+        assert len({s.label for s in states}) == len(states), name
+        first = records[0]
+        for r in records[1:]:
+            a, b = r.anchor, first.anchor
+            for key in ("easting", "northing", "horizontal_crs", "vertical_crs", "height_m",
+                        "height_reference"):  # fmt: skip
+                assert getattr(a, key) == getattr(b, key), (name, key)
+            assert r.ids == first.ids, name
+        order = sorted(states, key=lambda s: s.from_)
+        for old, new in itertools.pairwise(order):
+            assert old.to is not None and old.to <= new.from_, name
+
+
+@pytest.mark.parametrize(
+    "change", [{"from": "1904-2"}, {"from": "2012", "to": "2011"}, {"to": "today"}, {"era": "x"}]
+)
+def test_a_state_needs_real_dates(change: dict[str, str]) -> None:
+    good = {"group": "g", "label": "l", "from": "1904", "to": "2011-02-22", "default": True}
+    assert models.State.model_validate(good).from_ == "1904"
+    assert models.State.model_validate({**good, "to": None}).to is None
+    with pytest.raises(ValueError, match=r"for State|before it begins"):
+        models.State.model_validate({**good, **change})
+
+
+def test_the_cathedral_matches_its_measurements() -> None:
+    """The nave's ridge is 22.38 m up and runs over the anchor. The spire is 63 m high, 37.6 m
+    west and 15.4 m north of it. The model of 2024 has the same roofs, but no spire."""
+    whole = models.build("christchurch_cathedral_before_2011")
+    now = models.build("christchurch_cathedral_2024")
+    v = np.concatenate([s.vertices for s in whole.solids])
+    assert v[v[:, 2] > 62.9][:, :2].mean(axis=0) == pytest.approx((-37.65, 15.42), abs=0.02)
+    north = np.array([-np.sin(np.radians(0.2)), np.cos(np.radians(0.2)), 0])
+    for m in (whole, now):
+        slate = np.concatenate([s.vertices for s in m.solids if s.material == "slate"])
+        ridge = slate[np.isclose(slate[:, 2], 22.38, atol=0.001)]
+        assert np.abs(ridge @ north).min() == pytest.approx(0, abs=0.001)
+        assert np.hypot(ridge[:, 0], ridge[:, 1]).max() == pytest.approx(38.7, abs=0.5)
+    assert now.bounds[1][2] == pytest.approx(25.25, abs=0.001)
+    assert now.bounds[0][0] > whole.bounds[0][0] + 6, "the tower and west porch are gone"
 
 
 def test_a_prism_faces_outwards_either_way_round() -> None:

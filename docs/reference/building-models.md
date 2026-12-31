@@ -16,8 +16,31 @@ Models of well-known buildings that the project has made itself. [ADR 0156](../d
 | First Church of Otago | Dunedin | 0.14 m | at least 2.50 m; the spire is missing | 14,182 | Out of copyright |
 | Ferry Building | Auckland | 0.16 m | 0.30 m | 14,976 | Mostly out of copyright; the fifth storey of 1988 may not be: opt-in, removed on request |
 | Old Government Buildings | Wellington | 0.23 m | 0.44 m | 14,908 | Out of copyright; opt-in and removed on request |
+| ChristChurch Cathedral, before the 2011 earthquakes (the default) | Christchurch | 0.18 m on the roofs that still stand | 0.21 m on the same roofs; no tower or west front, which are gone | 14,698 | Out of copyright; opt-in and removed on request |
+| ChristChurch Cathedral, as surveyed in December 2024 | Christchurch | 0.15 m (median, not RMSE) from a 1 m grid | 0.31 m (median) | 7,954 | As above |
 
 "What we draw today" is the shape the current code makes from the same LiDAR. Every model has a record beside its code, in `packages/core/src/three_dgeo_tiles/buildings/models/`, with its position, sources, credits, accuracy and rights.
+
+## Several models of one building
+
+A building can have more than one model, for example before and after an earthquake. The records of such models have a `state`:
+
+```json
+"state": {
+ "group": "christchurch-cathedral",
+ "label": "before the 2011 earthquakes",
+ "from": "1904",
+ "to": "2011-02-22",
+ "default": true
+}
+```
+
+- **`group`** is the same for every model of the building, and **`label`** says which one this is.
+- **`from` and `to`** are a year or a date. `to` is `null` while the state lasts.
+- **`default`** is true for exactly one model of the group: the one that a build uses unless it is told otherwise.
+- **The anchor is the same** for the whole group (position, height and what the height is measured from), so that a viewer can swap one model for another without moving it. Tests check this.
+
+Each state is a module with its own record, sources, rights and approval. Buildings with one model have no `state`.
 
 ## St Patrick's Cathedral, Auckland
 
@@ -226,3 +249,28 @@ We have no Wellington site yet. For the comparison, we ran the project's roof re
 - **Measured from photographs:** walls, windows and porches, in a view of 1916, and the long side's windows also in one of 2011. The restoration of 1994 to 1996 went back to the appearance of 1907, so the old view still fits. The north-east half is the mirror image of the other.
 - **Not seen:** the walls to the rear court and the rear ends, which have plain, evenly spaced windows in the model.
 - **Left out:** weatherboards, corner blocks, brackets, the coat of arms, urns and railings.
+
+## ChristChurch Cathedral, Christchurch
+
+![Left, the whole cathedral with its tall tower and copper-tipped spire, rose window and patterned slate roof. Right, the same church without tower, porch or west front, with a plain wall at its west end and a flat cover over the crossing](../evidence/building-models/christchurch-cathedral-states.jpg)
+
+*From the south-west. Left: before the earthquakes of 2011. Right: as surveyed in December 2024. Both are our models, drawn with a simple script, not in the viewer. Contains data sourced from Toitū Te Whenua Land Information New Zealand and partners, CC BY 4.0.*
+
+**The cathedral doesn't look like the left picture today.** The tower and spire fell on 22 February 2011. The west front and its rose window were lost later that year, and the rest of the tower was taken down in 2012. The repair was paused in 2024 for lack of money. Both models stand on the same anchor, so one can take the other's place.
+
+### Before the earthquakes
+
+- **The roofs that still stand** are measured. From a random 2,500 of the 80,741 LiDAR points of 2020 to 2021 on them, the median distance is 0.04 m, 90% are within 0.13 m, and the RMSE is 0.18 m. The shape that today's code makes has 0.04, 0.14 and 0.21 m. This isn't an independent test, because the model was shaped from the same survey.
+- **The tower, spire, west front and west porch** are measured from seven photographs of 2004 to 2011. Their cameras were worked out together, from points that LiDAR also measured and points that several photographs share. The points fit within about 0.1 to 0.4 m on the building.
+- **Nothing else checks that part.** No open survey from before 2011 covers the cathedral. In OpenStreetMap's outline, the tower's centre is about 1.2 m further north-east.
+- **The spire's height** is the published 63 m. A guide book of 1950 gives 210 feet (64.0 m). The photographs alone give about 61.6 m, but fit any height from 60 to 65 m equally well.
+- **A guess:** the windows of the apse, the chancel and the lower transepts, which no open photograph shows.
+- **Left out for their rights:** the vestries of 1962, two low, flat-roofed blocks at the east end, and the visitors' centre of 1994. Their designs may still be in copyright.
+
+### December 2024
+
+- **What stood** comes from the 2024 to 2025 survey, a 1 m grid. Over 1,305 cells, the median difference is 0.15 m. The shape that today's code makes from the 2020 to 2021 LiDAR differs by 0.31 m, partly because the building changed in between.
+- **Gone:** the tower, the west front and porch, the vestries, the turrets, and the roof of the north porch.
+- **Added:** a flat cover over the crossing, a low cover on the north porch, and the wall that closes the west end.
+- **A guess:** the look of that wall, the covers' colours and depth, and that windows look as before. We found no open photograph of the outside after 2022.
+- **Left out:** steel frames, scaffolding, fences and cranes.
