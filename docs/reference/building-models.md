@@ -33,6 +33,7 @@ Models of well-known buildings that the project has made itself. [ADR 0156](../d
 | Olveston | Dunedin | 0.10 m; 0.12 m on the tower | 0.41 m; 0.82 m on the tower, and 1.42 m on the chimneys | 13,608 | Out of copyright; opt-in and removed on request |
 | Water Tower | Invercargill | 0.12 m; 0.16 m on the lower cornice | 1.06 m; 1.73 m on the lower cornice, where the square foot is missing | 14,888 | Taken as out of copyright (1889), but we didn't find when the engineer died; opt-in and removed on request |
 | Stone Store | Kerikeri | 0.05 m; 0.04 m on the dormers | 0.41 m; 0.77 m on the dormers, which it loses with the chimney | 13,428 | Out of copyright; opt-in and removed on request |
+| National Tobacco Company Building | Napier | 0.10 m; 0.06 m on the parapets | 0.58 m; 1.28 m on the parapets, which it loses | 8,124 | Out of copyright; opt-in and removed on request |
 | ChristChurch Cathedral, before the 2011 earthquakes (the default) | Christchurch | 0.18 m on the roofs that still stand | 0.21 m on the same roofs; no tower or west front, which are gone | 14,698 | Out of copyright; opt-in and removed on request |
 | ChristChurch Cathedral, as surveyed in December 2024 | Christchurch | 0.15 m (median, not RMSE) from a 1 m grid | 0.31 m (median) | 7,954 | As above |
 
@@ -678,3 +679,25 @@ Distance from the LiDAR points of 2019, in metres:
 - **Not seen:** the south side, which copies the north side, and most of the back, where trees leave only three windows visible. The model shows those three.
 - **Left out:** the signs, the bars behind the windows, the drain pipes and the barrels.
 - **Rights:** John Hobbs died in 1883, so the design is out of copyright. The dormers and the chimney were rebuilt in restorations after 1978, as copies of the old ones.
+
+## National Tobacco Company Building, Napier
+
+![Left, a grey block with uneven roof planes and stepped sides. Right, the model: a low cream building with a rose-coloured base, a large round arch with pink panels and red flowers over wooden doors, tiled steps, windows with friezes above them, and three flagpoles](../evidence/building-models/national-tobacco-napier-current-code.jpg)
+
+*From the north-east. Left: what today's code makes from the map outline and LiDAR. Right: the model. Drawn with a simple script, not in the viewer. Contains data sourced from NIWA and Toitū Te Whenua Land Information New Zealand, CC BY 4.0.*
+
+Louis Hay designed these offices in Ahuriri in 1925, and the front that replaced the one lost in the earthquake of 1931. They are among the best-known Art Deco buildings in Napier.
+
+Distance from the LiDAR points of 2023, in metres:
+
+| Part | Points | Model: median | 90% within | RMSE | Today: median | 90% within | RMSE |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| The whole building | 11,379 | 0.06 | 0.15 | **0.10** | 0.12 | 1.13 | **0.58** |
+| The parapets | 980 | 0.04 | 0.10 | **0.06** | 1.28 | 1.45 | **1.28** |
+| The roofs behind them | 10,364 | 0.07 | 0.15 | **0.10** | 0.10 | 0.42 | **0.34** |
+
+- **What it adds:** the parapets, the arch and doors, the windows, friezes and mouldings, the steps and the flagpoles.
+- **Measured in photographs** whose cameras were worked out from LiDAR: the entrance front, the left wing and the stepped side to the right.
+- **Not seen:** the left side and the back, which have plain walls. A lamp post hides half of the second step on the right, where the model has one window by symmetry. The roof's colour is a guess.
+- **Left out:** the company's name over the door, the carving of the doors, the coloured glass and the leaves of the flowers and vines. The factory behind is another building.
+- **Rights:** Louis Hay died in 1948, so the design is out of copyright.

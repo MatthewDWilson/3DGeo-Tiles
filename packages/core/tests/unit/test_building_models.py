@@ -28,6 +28,7 @@ DIGESTS = {
     "invercargill_water_tower": "d2cf5c06a84797d1",
     "knox_church_dunedin": "4fb06b225aa50125",
     "larnach_castle": "68e3e99d33470830",
+    "national_tobacco_napier": "fb2d23fbcd5cbf1a",
     "old_bank_arcade_wellington": "3cbc65825f48a391",
     "old_government_buildings": "2c7f3bf70f81729b",
     "old_st_pauls_wellington": "f9edbf99f5b2ada4",
@@ -544,6 +545,26 @@ def test_stone_store_kerikeri_matches_its_measurements() -> None:
     assert (shingle[:, 1].min(), shingle[:, 1].max()) == pytest.approx((-5.02, 5.7), abs=0.01)
     assert brick[:, 0].min() > 5.7 and brick[:, 2].max() == pytest.approx(14.34, abs=0.01)
     assert board[:, 1].max() < -1.0  # nothing of a dormer on the back slope
+
+
+def test_national_tobacco_napier_matches_its_measurements() -> None:
+    """The parapets that LiDAR gives, the three steps of the right side, the flagpoles, and
+    the arch in the middle of the entrance front."""
+    m = models.build("national_tobacco_napier")
+    turn = np.radians(145.5)
+    c, s = np.cos(turn), np.sin(turn)
+
+    def points(material: str) -> np.ndarray:
+        v = np.concatenate([q.vertices for q in m.solids if q.material == material])
+        return np.stack([v[:, 0] * c + v[:, 1] * s, v[:, 1] * c - v[:, 0] * s, v[:, 2] + 3.3], 1)
+
+    cream, white, flower = points("cream"), points("white"), points("flower")
+    top = cream[np.isclose(cream[:, 2], 9.48, atol=2e-3)]
+    corners = ((-3.9, -0.18), (3.7, -0.18), (4.68, 1.66), (6.6, 6.7), (9.28, 10.02), (-8.72, 1.66))
+    for x, y in corners:
+        assert np.hypot(top[:, 0] - x, top[:, 1] - y).min() < 0.01
+    assert white[:, 2].max() == pytest.approx(15.32, abs=0.01)
+    assert (flower[:, 0].min() + flower[:, 0].max()) / 2 == pytest.approx(-0.1, abs=0.02)
 
 
 def _groups() -> dict[str, list[models.Record]]:
