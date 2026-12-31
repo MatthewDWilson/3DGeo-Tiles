@@ -27,6 +27,7 @@ Models of well-known buildings that the project has made itself. [ADR 0156](../d
 | Knox Church | Dunedin | 0.14 m; 0.07 m on the spire | 0.92 m; the tower is missing | 14,020 | Out of copyright; opt-in and removed on request |
 | Victoria Clock Tower | Christchurch | 0.05 m; 0.15 m on a survey not used for the shape | 1.59 m; 1.36 m on the same second survey | 14,904 | Out of copyright; opt-in and removed on request |
 | Dunedin Law Courts | Dunedin | 0.21 m; 0.06 m on the tower | 0.22 m; 1.47 m on the tower, which becomes a wedge | 14,996 | Out of copyright; opt-in and removed on request |
+| Otago Boys' High School, main building | Dunedin | 0.13 m; 0.12 m on the front tower, 0.19 m on the back tower | 0.51 m; 2.40 m and 1.82 m on the towers, which lose their turrets | 14,988 | The design is out of copyright, but one later roof may not be: waits for the owner's yes; opt-in and removed on request |
 | ChristChurch Cathedral, before the 2011 earthquakes (the default) | Christchurch | 0.18 m on the roofs that still stand | 0.21 m on the same roofs; no tower or west front, which are gone | 14,698 | Out of copyright; opt-in and removed on request |
 | ChristChurch Cathedral, as surveyed in December 2024 | Christchurch | 0.15 m (median, not RMSE) from a 1 m grid | 0.31 m (median) | 7,954 | As above |
 
@@ -533,3 +534,26 @@ Distance from the LiDAR points of 2021, in metres:
 - **The block at the back is later.** We didn't find who designed it, so it is a plain box with heights from LiDAR.
 - **Left out:** the carving, the coats of arms, the drain pipes and the fire escape. The figure of Justice on the tower is a plain upright shape.
 - **Rights:** Campbell died in 1942, so the design is out of copyright.
+
+## Otago Boys' High School, main building
+
+![Left, plain grey blocks: two stumps for towers and roofs with sharp fins. Right, the model: dark stone with pale corners and window frames, bays with battlements, a front tower with four pointed turrets, a porch between two small round towers, slate roofs and a second, thinner tower at the back](../evidence/building-models/otago-boys-high-current-code.jpg)
+
+*From the north-east. Left: what today's code makes from the map outline and LiDAR. Right: the model. Drawn with a simple script, not in the viewer. Contains data sourced from Otago Regional Council and Toitū Te Whenua Land Information New Zealand, CC BY 4.0.*
+
+Robert Lawson designed this school on the hill above the city centre. Building began in 1882, and the school moved in in 1885. The walls are dark basalt and Port Chalmers stone with pale Oamaru stone. The front tower's turrets end 25.8 m above the door.
+
+Distance from the LiDAR points of 2021, in metres:
+
+| Part | Points | Model: median | 90% within | RMSE | Today: median | 90% within | RMSE |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Everything but the towers (a random sample) | 5,000 | 0.06 | 0.19 | **0.13** | 0.05 | 0.93 | **0.51** |
+| Front tower, above the roofs | 660 | 0.04 | 0.20 | **0.12** | 0.75 | 4.73 | **2.40** |
+| Back tower, above the roofs | 542 | 0.07 | 0.37 | **0.19** | 0.66 | 3.75 | **1.82** |
+
+- **What it adds:** both towers with their turrets, the gables, the bays, the porch and the windows.
+- **Measured in photographs:** the front in one of 2023, and the south side of the front part in one of 2007.
+- **Measured in a printed view of about 1890:** the windows and doors of the rest of the south side and of the back. We worked out where it was taken from in the same way as for the photographs. The walls still stand where it shows them, but we found no recent open photograph of those windows.
+- **The north side is a mirror image of the south side.** LiDAR shows that its walls and roofs are.
+- **Left out:** the carving, the arms on the tower, the drain pipes and the flag.
+- **Rights:** Lawson died in 1902, so his design is out of copyright. The wide roof over the middle is later than 1968. It may belong to the redevelopment by Ted McCoy (completed in 1983), who died in 2018. The model shows it as a plain shape from LiDAR.

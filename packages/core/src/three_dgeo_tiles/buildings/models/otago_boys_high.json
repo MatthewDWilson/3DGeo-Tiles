@@ -1,0 +1,154 @@
+{
+ "name": "otago_boys_high",
+ "title": "Otago Boys' High School, main building",
+ "city": "Dunedin",
+ "country": "NZL",
+ "completed": 1885,
+ "ids": {
+  "osm": [
+   "w236976988"
+  ],
+  "wikidata": "Q79303071",
+  "overture": [
+   "20d7c67c-2255-4394-b13b-8155a078e0b4"
+  ]
+ },
+ "anchor": {
+  "lon": 170.4954737,
+  "lat": -45.871286,
+  "region": "nz",
+  "horizontal_crs": "EPSG:2193",
+  "easting": 1405621.347,
+  "northing": 4917203.012,
+  "vertical_crs": "EPSG:7839",
+  "height_m": 87.3,
+  "height_reference": "NZVD2016; the ground at the front door. It falls to about 86.8 m at the south-east corner",
+  "method": "A point on the building's own middle line, near its centre. The lines of the walls in LiDAR give the line and the direction. The map outline is turned about 0.75 degrees from them"
+ },
+ "height_m": 27.75,
+ "model_licence": "CC-BY-4.0",
+ "model_credit": "3DGeo-Tiles building models",
+ "capture_method": "Measured from LiDAR and modelled in code.",
+ "made_by": "Written as code by the project's docs agent (Claude Opus 5.6) from the inputs listed here, 31 December 2026. No other 3D model was used or opened.",
+ "inputs": [
+  {
+   "kind": "lidar",
+   "title": "Otago Coastal Catchments, New Zealand 2021 LiDAR (NZ21_OtagoCC), tiles CL2_CE17_2021_1000_2920 and CL2_CE17_2021_1000_2921",
+   "author": "Otago Regional Council, Toitū Te Whenua Land Information New Zealand; distributed by OpenTopography and LINZ",
+   "licence": "CC-BY-4.0",
+   "url": "https://doi.org/10.5069/G9Q52MT4",
+   "date": "2021",
+   "used_for": "position, direction and outline; every roof; the tips of the gables; the chimneys; both towers and their turrets; the cameras of three photographs and views"
+  },
+  {
+   "kind": "photograph",
+   "title": "Muška srednja škola Otaga, Dunedin.jpg",
+   "author": "August Dominus",
+   "licence": "CC0-1.0",
+   "url": "https://commons.wikimedia.org/wiki/File:Mu%C5%A1ka_srednja_%C5%A1kola_Otaga,_Dunedin.jpg",
+   "date": "2023-12-02",
+   "used_for": "measured, with its camera worked out from LiDAR: the front, its bays, the porch and the tower; colours",
+   "sha1": "8e22a5c6355b4fd17fab7dd6cb52eb90d31ade25"
+  },
+  {
+   "kind": "photograph",
+   "title": "Otago Boys School, Dunedin.jpg",
+   "author": "Robert Cutts",
+   "licence": "CC-BY-2.0",
+   "url": "https://commons.wikimedia.org/wiki/File:Otago_Boys_School,_Dunedin.jpg",
+   "date": "2007-01-12",
+   "used_for": "measured, with its camera worked out from LiDAR: the south side of the end pavilion and of the front tower",
+   "sha1": "7ef17b0534b9f8c562d51df9cedf27bbb733ee0c"
+  },
+  {
+   "kind": "photograph",
+   "title": "Picturesque Dunedin p183.jpg",
+   "author": "Alexander Bathgate (editor)",
+   "licence": "public domain",
+   "url": "https://commons.wikimedia.org/wiki/File:Picturesque_Dunedin_p183.jpg",
+   "date": "1890",
+   "used_for": "measured, with its camera worked out from LiDAR: the windows and doors of the south side and the back",
+   "sha1": "d098ef60d1532a16f9d6e1884ee2a33bc9fdcd66"
+  },
+  {
+   "kind": "photograph",
+   "title": "Muška srednja škola Otaga, Dunedin, na Novom Zelandu.jpg",
+   "author": "August Dominus",
+   "licence": "CC0-1.0",
+   "url": "https://commons.wikimedia.org/wiki/File:Mu%C5%A1ka_srednja_%C5%A1kola_Otaga,_Dunedin,_na_Novom_Zelandu.jpg",
+   "date": "2023-12-02",
+   "used_for": "the front tower and porch from close by (read by eye)",
+   "sha1": "9494f1f7b2243f3d46f1c43e28ed268f5811f461"
+  },
+  {
+   "kind": "photograph",
+   "title": "The boys' high school, dunedin-page 170.jpg",
+   "author": "Muir & Moodie",
+   "licence": "public domain",
+   "url": "https://commons.wikimedia.org/wiki/File:The_boys'_high_school,_dunedin-page_170.jpg",
+   "date": "1913",
+   "used_for": "the north side of the end pavilion, to check that it mirrors the south side (read by eye)",
+   "sha1": "43c4472e28816da5e2af3b23db7fe344f11b1e3f"
+  },
+  {
+   "kind": "photograph",
+   "title": "Otago Boys High School, Dunedin, Otago (38024049652).jpg",
+   "author": "Archives New Zealand",
+   "licence": "CC-BY-2.0",
+   "url": "https://commons.wikimedia.org/wiki/File:Otago_Boys_High_School,_Dunedin,_Otago_(38024049652).jpg",
+   "date": "1968-03",
+   "used_for": "the older roofs over the middle, which show that the wide roof is later (read by eye)",
+   "sha1": "4998da4279cbaedcb67360a2a6d9d6de3ef651b5"
+  }
+ ],
+ "accuracy": [
+  "Measured parts: a median of 0.06 m from 5,000 LiDAR points of 2021, picked at random from the points above 89 m within 1.5 m of the building's outline and away from the two towers; 90% within 0.19 m, and an RMSE of 0.13 m. The model was shaped from the same points, so this isn't an independent test.",
+  "On all 660 points of the front tower above the roofs the RMSE is 0.12 m, and on all 542 points of the back tower above 99 m it is 0.19 m.",
+  "Windows, bands, bays and porch of the front: measured in a photograph of 2023, and the south side of the end pavilion in one of 2007. Their cameras were worked out from points that LiDAR also measured. The model lies within about 0.1 to 0.2 m of both.",
+  "The windows and doors of the south side and the back come from a printed view of about 1890, measured in the same way and good to about 0.3 m. We found no recent open photograph of them, so any later change to them is missing here.",
+  "The north side is the mirror image of the south side. LiDAR shows that its walls and roofs are, and a photograph of 1913 shows the same windows on its end pavilion. We haven't seen the windows further back.",
+  "The height counts the flagpole, whose top comes from the photograph of 2023. The turrets of the front tower end 25.8 m above the front door.",
+  "Colours: judged from photographs."
+ ],
+ "rights": {
+  "architects": [
+   {
+    "name": "Robert Arthur Lawson",
+    "died": 1902,
+    "note": "Architect of the building (Heritage New Zealand, List No. 375, which gives his years as 1833 to 1902)."
+   },
+   {
+    "name": "Edward John (Ted) McCoy",
+    "died": 2018,
+    "note": "Architect of the redevelopment completed in 1983 (Wikipedia, on the school). He may have designed the wide roof over the middle."
+   }
+  ],
+  "design_copyright": "Lawson's design: expired by New Zealand's term (life plus 50 years) and by the policy's test, life plus 70, which ended with 1972. One roof is later: the wide one with a flat top over the old hall isn't in the view of 1890 or a photograph of 1968. The school got a new theatre there in a redevelopment by Ted McCoy, who died in 2018, so that roof may be his and still in copyright. It is a plain shape with four slopes, a flat top and a small vent, with heights from LiDAR.",
+  "panorama_table": "Wikimedia Commons, Freedom of panorama table, New Zealand, Buildings: yes (read 31 December 2026). Not needed, because the design is out of copyright.",
+  "heritage_law": "On the New Zealand Heritage List as No. 375, Category 1. A listing covers work on the building, not models of it.",
+  "trademarks": "Not searched yet. The New Zealand register asks for a captcha, and we don't get round those. The project's owner makes the search by hand (row T22 of issue #361).",
+  "other": "A school in use. The model shows only what can be seen from the street or in published views, and the shapes of the roofs. It has no school crest: the arms on the tower are plain panels.",
+  "owner_terms": "We didn't find who owns the building, or any terms about pictures or models of the outside. The school's own site wasn't read.",
+  "archived": "Copies of the photographs' licence details, read on 31 December 2026, are kept by the docs agent outside the repository."
+ },
+ "decision": {
+  "outcome": "use with conditions",
+  "design": "expired",
+  "opt_in": true,
+  "remove_on_request": true,
+  "release_alone": "after letters",
+  "conditions": [
+   "A letter goes to the building's owner before the model is released on its own, for example on Zenodo.",
+   "The building's name and shape are not used in the project's branding, product names, logos or thumbnails, and nothing suggests that its owner endorses the project."
+  ],
+  "filled_by": "docs agent, 31 December 2026",
+  "approved_by": null,
+  "second_check": null,
+  "open_points": [
+   "Second check: pending (styles agent).",
+   "The project's owner has not seen this model yet. Because of the later roof, it needs the owner's own yes.",
+   "The search of New Zealand's trade mark register, which the project's owner makes (row T22 of issue #361)."
+  ]
+ },
+ "checked": "2026-12-31"
+}

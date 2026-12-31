@@ -28,6 +28,7 @@ DIGESTS = {
     "old_bank_arcade_wellington": "3cbc65825f48a391",
     "old_government_buildings": "2c7f3bf70f81729b",
     "old_st_pauls_wellington": "f9edbf99f5b2ada4",
+    "otago_boys_high": "fc2833ce63a41cd6",
     "otago_clocktower": "e28429a273804df6",
     "parliament_house_wellington": "05ed0b9bc24c4205",
     "parliamentary_library_wellington": "7eb16c1086c74ec5",
@@ -411,6 +412,27 @@ def test_dunedin_law_courts_matches_its_measurements() -> None:
     assert sum(z == pytest.approx(17.8 - 2.8, abs=0.001) for z in slate) == 3
     stone = [s.vertices[:, 2].max() for s in m.solids if s.material == "stone"]
     assert sum(z == pytest.approx(19.05 - 2.8, abs=0.001) for z in stone) == 5
+
+
+def test_otago_boys_high_matches_its_measurements() -> None:
+    """The turrets of both towers, the ridges and the later roof at the heights that LiDAR gives,
+    the pole in the middle of the front tower, and two sides that mirror each other."""
+    m = models.build("otago_boys_high")
+    turn = np.radians(71.07)
+    pole = np.concatenate([s.vertices for s in m.solids if s.material == "white"])
+    assert pole[:, 2].max() == pytest.approx(115.05 - 87.3, abs=0.001)
+    x, y = pole[:, :2].mean(axis=0)
+    assert x * np.cos(turn) + y * np.sin(turn) == pytest.approx(0.0, abs=0.01)
+    assert -x * np.sin(turn) + y * np.cos(turn) == pytest.approx(-20.585, abs=0.01)
+    tips = [s.vertices[:, 2].max() for s in m.solids if s.material == "ledge"]
+    assert sum(z == pytest.approx(113.1 - 87.3, abs=0.001) for z in tips) == 4
+    assert sum(z == pytest.approx(108.5 - 87.3, abs=0.001) for z in tips) == 4
+    slate = [s.vertices[:, 2].max() for s in m.solids if s.material == "slate"]
+    assert sum(z == pytest.approx(100.7 - 87.3, abs=0.001) for z in slate) == 2
+    assert sum(z == pytest.approx(99.7 - 87.3, abs=0.001) for z in slate) == 1
+    v = np.concatenate([s.vertices for s in m.solids if s.material == "wall"])
+    across = v[:, 0] * np.cos(turn) + v[:, 1] * np.sin(turn)
+    assert across.max() == pytest.approx(-across.min(), abs=0.001)
 
 
 def _groups() -> dict[str, list[models.Record]]:
