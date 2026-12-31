@@ -3,18 +3,25 @@
 
 from __future__ import annotations
 
+import inspect
 import json
 from pathlib import Path
 
 import numpy as np
 import pdal
+import pytest
+import rasterio
 import shapely
 
-from three_dgeo_tiles.prepare.stage import _moved
+from three_dgeo_tiles.buildings.surface_check import surface_tops
+from three_dgeo_tiles.prepare.dsm import lidar_dsm
+from three_dgeo_tiles.prepare.stage import PrepareStage, _moved
 from three_dgeo_tiles.prepare.tall import (
+    SWAP,
     TopFinder,
     building_top,
     candidates,
+    forget_swap,
     joined,
     restore_tops,
 )
@@ -126,6 +133,7 @@ def test_top_finder_names_the_tower_and_the_house_below_noise() -> None:
     pts = _points()
     for part in np.array_split(pts, 3):
         f.add(part)
+    assert max(n[:, 0].max() for n in f.noise if len(n)) < 212  # those outside are not kept
     found = f.found()
     assert set(found) == {"4", "9"} and found["4"][1] == 400 and found["9"] == [100, 100]
 
@@ -149,7 +157,74 @@ def test_restore_tops_decides_over_all_tiles(tmp_path: Path) -> None:
         for dim in old.dtype.names or ():
             assert dim == "Classification" or np.array_equal(old[dim], new[dim]), dim
     assert changed == n
+    forget_swap(tmp_path)
     assert sorted(p.name for p in tmp_path.iterdir()) == ["a.laz", "b.laz"]
+
+
+@pytest.mark.parametrize("done", [0, 1])
+def test_a_killed_swap_is_finished(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, done: int
+) -> None:
+    """Killed before or after the first of two tiles: a new decision would see only the
+    points in the other one, and leave the tower half restored."""
+    pts = _points()
+    west = pts["X"] < 115.0
+    whole = tmp_path / "whole"
+    whole.mkdir()
+    parts = {"a.laz": pts[west], "b.laz": pts[~west]}
+    want = restore_tops([_laz(whole / n, p) for n, p in parts.items()], OUTLINES, RC, AOI)
+    tiles = [_laz(tmp_path / n, p) for n, p in parts.items()]
+    real, count = Path.replace, []
+
+    def replace(self: Path, target: Path) -> Path:
+        if target.suffix == ".laz":
+            if len(count) == done:
+                raise KeyboardInterrupt
+            count.append(target)
+        return real(self, target)
+
+    with monkeypatch.context() as m:
+        m.setattr(Path, "replace", replace)
+        with pytest.raises(KeyboardInterrupt):
+            restore_tops(tiles, OUTLINES, RC, AOI)
+    assert restore_tops(tiles, OUTLINES, RC, AOI) == want
+    for t in tiles:
+        assert np.array_equal(_read(t), _read(whole / t.name))
+    assert sorted(p.name for p in tmp_path.glob("*.*")) == ["a.laz", "b.laz", SWAP]
+
+
+def test_a_failed_write_leaves_the_tiles(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    tile = _laz(tmp_path / "a.laz", _points())
+    data = tile.read_bytes()
+
+    def fail(dest: Path, *_: object) -> None:
+        dest.write_bytes(b"part")
+        raise OSError("disk full")
+
+    monkeypatch.setattr("three_dgeo_tiles.prepare.tall._write", fail)
+    with pytest.raises(OSError, match="disk full"):
+        restore_tops([tile], OUTLINES, RC, AOI)
+    assert [p.name for p in tmp_path.iterdir()] == ["a.laz"] and tile.read_bytes() == data
+
+
+def test_a_surface_model_from_the_points_holds_the_top(tmp_path: Path) -> None:
+    """Made before the tops come back, it would end at 75 m, and the surface check of the
+    buildings stage (3 m) would take the new top for a crane."""
+    tile = _laz(tmp_path / "a.laz", _points())
+    dem = tmp_path / "dem.tif"
+    kind = {"driver": "GTiff", "dtype": "float32", "crs": "EPSG:32612", "nodata": -9999.0}
+    t = rasterio.transform.from_origin(90.0, 30.0, 1.0, 1.0)
+    with rasterio.open(dem, "w", height=40, width=40, count=1, transform=t, **kind) as ds:
+        ds.write(np.zeros((40, 40), dtype=np.float32), 1)
+    top = []
+    for name in ("before.tif", "after.tif"):
+        lidar_dsm([tile], dem, tmp_path / name)
+        with rasterio.open(tmp_path / name) as ds:
+            top.append(surface_tops(ds, {"t": OUTLINES[0]})["t"])
+        restore_tops([tile], OUTLINES, RC, AOI)
+    assert top[0] <= 75.0 and top[1] == pytest.approx(97.0)
+    run = inspect.getsource(PrepareStage.run)
+    assert 0 < run.index("self.noise_tops(") < run.index("make_lidar_dsm")
 
 
 def test_restore_tops_leaves_other_files_alone(tmp_path: Path) -> None:

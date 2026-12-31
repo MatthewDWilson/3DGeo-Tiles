@@ -95,7 +95,7 @@ The human asked for it on the Tucson review (#29): "a second AOI with a golf cou
 - **Enough of them:** those more than `over_m` = 3 m above the ordinary points (their 99th percentile) number at least `min_points` = 50 and `min_share` = 15% of the ordinary points.
 - **Over enough of the building:** they lie over at least `min_cover` = 10% of the outline. A wall that a low building shares with a tower does not.
 
-The decision is made once per building over all its tiles: One South Church lies in two. Where a site has its own DSM, the check that already drops building points more than 3 m above it applies to these points as well.
+The decision is made once per building over all its tiles: One South Church lies in two. The buildings stage reads the tiles after this, so its surface check (ADR 0016) applies to these points too: where a site has its own DSM, a top that stands far above it is looked at again like a crane. Where the DSM is made from the LiDAR, as at Tucson, it is made after this step, or that check would cut the tops off again.
 
 **Why joined is not enough.** A first version asked only for the join and 50 points. It also took crane jibs at Auckland and Luxembourg, overhead lines, and reflections from glass roofs at Christchurch and Luxembourg:
 
