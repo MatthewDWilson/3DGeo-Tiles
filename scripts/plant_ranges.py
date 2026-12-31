@@ -25,7 +25,7 @@ import json
 import re
 import sys
 import zipfile
-from collections import defaultdict
+from collections import Counter, defaultdict
 from collections.abc import Iterator
 from pathlib import Path
 
@@ -44,6 +44,27 @@ MKD YUG|MLT SIC|MNE YUG|MNP MRN|MSR LEE|NFK NFK|PAN PAN|PCN PIT|PGA SCS|PLW CRL|
 PSX PAL|QAT GST|SDN SUD|SDS SUD|SGP MLY|SGS SGE SSA|SMR ITA|SOL SOM|SPM NFL|SRB YUG
 STP GGI|SVK CZE|SVN YUG|SWZ SWZ|SXM LEE|SYR LBS|TCA TCI|TJK TZK|TLS LSI|TTO TRT|TUR TUR
 TZA TAN|USG CUB|VAT ITA|VCT WIN|VGB LEE|VIR LEE|WLF WAL|WSB CYP|SHN STH
+"""
+#: Genera we name that the checklist has split or sunk, and where their species are now. A
+#: genus then also takes the range of each species that once had its name: a ``Cyathea``
+#: belongs in New Zealand, where they are all ``Alsophila`` and ``Sphaeropteris`` today.
+#: The author's list; old misplacements (an ``Abies`` that was a ``Picea``) are not in it.
+#: ``Prosopis`` isn't either: the mixes name ``Neltuma`` for America's mesquites.
+MOVED = """
+Acmena: Syzygium|Ammophila: Calamagrostis|Callistemon: Melaleuca
+Casuarina: Allocasuarina Gymnostoma|Cinnamomum: Camphora|Cupressus: Hesperocyparis
+Cyathea: Alsophila Gymnosphaera Sphaeropteris
+Dypsis: Chrysalidocarpus|Dysoxylum: Didymocheton Epicharis Goniocheton Prasoxylon Pseudocarapa
+Eschweilera: Chytroma Imbiriba Scottmoria|Fuscospora: Nothofagus|Gordonia: Polyspora
+Lecythis: Chytroma Guaiania Pachylecythis|Leptospermum: Aggreflorum Apectospermum Gaudium
+Licania: Hymenopus Leptobalanus Moquilea|Livistona: Saribus|Lomaria: Blechnum
+Lophozonia: Nothofagus|Maytenus: Denhamia Gymnosporia|Michelia: Magnolia
+Neopanax: Raukaua|Nestegis: Notelaea|Olea: Tetrapilus|Olearia: Macrolearia Shawia
+Paraserianthes: Falcataria|Photinia: Pourthiaea Stranvaesia|Pouteria: Lucuma Planchonella
+Prumnopitys: Pectinopitys Sundacarpus|Pseudopanax: Neopanax Raukaua|Rhus: Searsia
+Shorea: Anthoshorea Doona Richetia Rubroshorea|Sorbus: Aria Hedlundia Micromeles
+Tetragastris: Protium|Thevetia: Cascabela|Waterhousea: Syzygium|Weinmannia: Pterophylla
+Ziziphus: Sarcomphalus
 """
 #: States and provinces, by ISO 3166-2 code, of the countries the scheme splits. A state
 #: that two areas share, or that the table's author could not place for sure, names both.
@@ -132,8 +153,11 @@ def _rows(z: zipfile.ZipFile, name: str) -> Iterator[dict[str, str]]:
     )
 
 
-def catalogue_names(library: Path) -> tuple[list[str], list[str]]:
-    """The species and the genera the catalogue names, sorted."""
+def named_taxa(library: Path) -> tuple[list[str], list[str]]:
+    """The species and the genera named by the catalogue, by the mixes of trees
+    (``mixes/*.yml``) and by ``taxa.json``, sorted."""
+    import yaml
+
     models = json.loads((library / "catalogue.json").read_text(encoding="utf-8"))["models"]
     species: set[str] = set()
     genera: set[str] = set()
@@ -142,27 +166,61 @@ def catalogue_names(library: Path) -> tuple[list[str], list[str]]:
         genera |= {s.split()[0] for s in m.get("species", [])}
         if m.get("genus"):
             genera.add(m["genus"])
+    taxa = json.loads((library / "taxa.json").read_text(encoding="utf-8"))
+    named = set(taxa["species"]) | set(taxa["genera"])
+    for f in sorted((library.parent / "mixes").glob("*.yml")):
+        for row in yaml.safe_load(f.read_text(encoding="utf-8"))["rows"]:
+            named |= set(row.get("trees") or {})
+    species |= {s for s in named if " " in s}
+    genera |= {s.split()[0] for s in named}
     return sorted(species), sorted(genera)
+
+
+def common_climates(species: Counter[str]) -> list[str]:
+    """The climates of a genus, the commonest first: each that at least a fifth of its
+    species grow in. The checklist gives a genus none of its own."""
+    least = sum(species.values()) / 5
+    ranked = sorted(species.items(), key=lambda kv: (-kv[1], kv[0]))
+    return [c for c, n in ranked if n >= least] or [ranked[0][0]]
 
 
 def ranges(wcvp: Path, library: Path) -> dict[str, object]:
     """``ranges.json``: a doubtful record or an extinct one is left out."""
-    species, genera = catalogue_names(library)
+    species, genera = named_taxa(library)
     spelt = {re.sub(r" [x×] ", " × ", s): s for s in species}
     of: dict[str, set[tuple[str, str]]] = defaultdict(set)
     accepted: dict[str, tuple[int, str]] = {}
     climate: dict[str, str] = {}
+    moved = {
+        g.strip(): set(to.split())
+        for g, to in (p.split(":") for p in re.split(r"[|\n]", MOVED) if p.strip())
+    }
+    once: dict[str, set[str]] = defaultdict(set)
+    now: dict[str, tuple[str, str]] = {}
+    in_genus: dict[str, Counter[str]] = defaultdict(Counter)
     z = zipfile.ZipFile(wcvp)
     for r in _rows(z, "wcvp_names.csv"):
         ident = r["accepted_plant_name_id"]
         if r["taxon_status"] == "Accepted":
             climate[r["plant_name_id"]] = r["climate_description"]
+            now[r["plant_name_id"]] = (r["genus"], r["taxon_rank"])
             if r["genus"] in genera:
+                if r["taxon_rank"] == "Species" and r["climate_description"]:
+                    in_genus[r["genus"]][r["climate_description"]] += 1
                 of[r["plant_name_id"]].add(("genera", r["genus"]))
+        elif ident and " " in r["taxon_name"] and r["genus"] in moved and r["genus"] in genera:
+            once[ident].add(r["genus"])
         name = spelt.get(r["taxon_name"])
         if name and ident:
             rank = 0 if r["taxon_status"] == "Accepted" else 1
             accepted[name] = min(accepted.get(name, (9, "")), (rank, ident))
+    for ident, old in once.items():
+        genus, rank = now.get(ident, ("", ""))
+        for g in sorted(old):
+            if genus in moved[g] and rank != "Genus":
+                of[ident].add(("genera", g))
+                if rank == "Species" and climate.get(ident):
+                    in_genus[g][climate[ident]] += 1
     for name, (_, ident) in accepted.items():
         of[ident].add(("species", name))
     found: dict[str, dict[str, tuple[set[str], set[str]]]] = {"species": {}, "genera": {}}
@@ -181,6 +239,8 @@ def ranges(wcvp: Path, library: Path) -> dict[str, object]:
                 row["introduced"] = " ".join(sorted(introduced - native))
             if kind == "species" and climate.get(accepted[name][1]):
                 row["climate"] = climate[accepted[name][1]]
+            if kind == "genera" and in_genus[name]:
+                row["climates"] = common_climates(in_genus[name])
             table[name] = row
         out[kind] = table
     out["not_found"] = sorted(set(species) - set(found["species"]))

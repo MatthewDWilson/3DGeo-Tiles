@@ -976,7 +976,7 @@
    "version": "1.0.0"
   },
   "mesquite": {
-   "scientific_name": "Prosopis spp.",
+   "scientific_name": "Neltuma spp.",
    "name_basis": "checked by hand",
    "common_names": {
     "en": [
@@ -985,12 +985,13 @@
    },
    "name_sources": {
     "en": "Wikidata (CC0)",
-    "scientific_name": "GBIF Backbone (CC BY 4.0)"
+    "scientific_name": "World Checklist of Vascular Plants (CC BY 4.0)"
    },
-   "wikipedia": "https://en.wikipedia.org/wiki/Prosopis",
-   "wikidata": "Q133422",
-   "genus": "Prosopis",
+   "wikipedia": "https://en.wikipedia.org/wiki/Neltuma",
+   "wikidata": "Q119142105",
+   "genus": "Neltuma",
    "species": [
+    "Neltuma",
     "Prosopis"
    ],
    "family": "Fabaceae",
