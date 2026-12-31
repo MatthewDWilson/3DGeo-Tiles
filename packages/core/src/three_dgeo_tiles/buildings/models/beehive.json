@@ -152,7 +152,7 @@
    "Only the outside is modelled. No detail of entrances, security or services is added later."
   ],
   "filled_by": "docs agent, 31 December 2026",
-  "approved_by": "The project's owner asked for the model on hub #65 (22:16 UTC 30 December 2026): 'do the Beehive- it is the parliament building so I expect wouldn't be restricted, but flag for a check.' The finished model has not been shown to the owner yet.",
+  "approved_by": "The project's owner asked for the model on hub #65 (22:16 UTC 30 December 2026): 'do the Beehive- it is the parliament building so I expect wouldn't be restricted, but flag for a check.' After seeing it: 'Thanks, these are good to merge' (hub #65, 23:52 UTC 30 December 2026).",
   "second_check": null,
   "open_points": [
    "Second check: pending (styles agent).",
