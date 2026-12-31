@@ -14,6 +14,7 @@ from three_dgeo_tiles.buildings.models import mesh
 OPEN = ("CC0-1.0", "CC-BY-4.0", "CC-BY-3.0", "CC-BY-2.5", "CC-BY-2.0", "public domain")
 #: A changed shape must be a decision: update this with the model.
 DIGESTS = {
+    "auckland_customhouse": "5868be3ad004a411",
     "auckland_town_hall": "0f95c8337c8dff10",
     "beehive": "d1600c600a60801e",
     "christchurch_cathedral_2024": "9c01a4d69b2e90fe",
@@ -433,6 +434,27 @@ def test_otago_boys_high_matches_its_measurements() -> None:
     v = np.concatenate([s.vertices for s in m.solids if s.material == "wall"])
     across = v[:, 0] * np.cos(turn) + v[:, 1] * np.sin(turn)
     assert across.max() == pytest.approx(-across.min(), abs=0.001)
+
+
+def test_auckland_customhouse_matches_its_measurements() -> None:
+    """The dome, the three steep roofs and the main cornice at the heights that LiDAR gives,
+    the pole in the middle of the tower, and the width between the ends of the front's cornice."""
+    m = models.build("auckland_customhouse")
+    assert m.bounds[1][2] == pytest.approx(41.75 - 6.5, abs=0.001)
+    turn = np.radians(160.34)
+    pole = next(s.vertices for s in m.solids if s.vertices[:, 2].max() == m.bounds[1][2])
+    x, y = pole[:, :2].mean(axis=0)
+    assert x * np.cos(turn) + y * np.sin(turn) == pytest.approx(0.0, abs=0.01)
+    assert -x * np.sin(turn) + y * np.cos(turn) == pytest.approx(3.5 - 13.0, abs=0.01)
+    slate = [s.vertices[:, 2].max() for s in m.solids if s.material == "slate"]
+    assert sorted(slate) == pytest.approx([30.1 - 6.5] * 3 + [35.05 - 6.5], abs=0.001)
+    cornice = [s.vertices for s in m.solids if s.material == "stone"
+               and s.vertices[:, 2].max() == pytest.approx(23.1 - 6.5, abs=0.001)
+               and s.vertices[:, 2].min() == pytest.approx(22.9 - 6.5, abs=0.001)]  # fmt: skip
+    v = np.concatenate(cornice)
+    along = v[:, 0] * np.cos(turn) + v[:, 1] * np.sin(turn)
+    assert along.max() == pytest.approx(23.3, abs=0.05)
+    assert along.min() == pytest.approx(-23.3, abs=0.05)
 
 
 def _groups() -> dict[str, list[models.Record]]:

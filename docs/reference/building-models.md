@@ -28,6 +28,7 @@ Models of well-known buildings that the project has made itself. [ADR 0156](../d
 | Victoria Clock Tower | Christchurch | 0.05 m; 0.15 m on a survey not used for the shape | 1.59 m; 1.36 m on the same second survey | 14,904 | Out of copyright; opt-in and removed on request |
 | Dunedin Law Courts | Dunedin | 0.21 m; 0.06 m on the tower | 0.22 m; 1.47 m on the tower, which becomes a wedge | 14,996 | Out of copyright; opt-in and removed on request |
 | Otago Boys' High School, main building | Dunedin | 0.13 m; 0.12 m on the front tower, 0.19 m on the back tower | 0.51 m; 2.40 m and 1.82 m on the towers, which lose their turrets | 14,988 | The design is out of copyright, but one later roof may not be: waits for the owner's yes; opt-in and removed on request |
+| Customhouse | Auckland | 0.18 m; 0.14 m on the tower, 0.34 m on the steep roofs | 0.35 m; 0.82 m on the tower and 2.40 m on the steep roofs, most of which it loses | 14,996 | Out of copyright; opt-in and removed on request |
 | ChristChurch Cathedral, before the 2011 earthquakes (the default) | Christchurch | 0.18 m on the roofs that still stand | 0.21 m on the same roofs; no tower or west front, which are gone | 14,698 | Out of copyright; opt-in and removed on request |
 | ChristChurch Cathedral, as surveyed in December 2024 | Christchurch | 0.15 m (median, not RMSE) from a 1 m grid | 0.31 m (median) | 7,954 | As above |
 
@@ -557,3 +558,25 @@ Distance from the LiDAR points of 2021, in metres:
 - **The north side is a mirror image of the south side.** LiDAR shows that its walls and roofs are.
 - **Left out:** the carving, the arms on the tower, the drain pipes and the flag.
 - **Rights:** Lawson died in 1902, so his design is out of copyright. The wide roof over the middle is later than 1968. It may belong to the redevelopment by Ted McCoy (completed in 1983), who died in 2018. The model shows it as a plain shape from LiDAR.
+
+## Customhouse, Auckland
+
+![Left, plain grey blocks with a stump for the tower and slanting wedges for roofs. Right, the model: a white building of three floors with rows of columns, three cornices and arched windows, black awnings, a tower with a round window and a dome in the middle, and three steep slate roofs with railings on top](../evidence/building-models/auckland-customhouse-current-code.jpg)
+
+*From the north-west, across the corner of Customs Street West and Albert Street. Left: what today's code makes from the map outline and LiDAR. Right: the model. Drawn with a simple script, not in the viewer. Contains data sourced from the Ministry for the Environment, Regional Software Holdings Limited and Toitū Te Whenua Land Information New Zealand, CC BY 4.0.*
+
+The firm of Edward Mahoney and Son designed this customs house, which was finished in 1889 on what was then Auckland's waterfront. It has shops now. The top of the dome's railing is about 29.6 m above the front door.
+
+Distance from the LiDAR points of 2024, in metres:
+
+| Part | Points | Model: median | 90% within | RMSE | Today: median | 90% within | RMSE |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Everything but the tower and steep roofs (a random sample) | 5,000 | 0.07 | 0.25 | **0.18** | 0.08 | 0.49 | **0.35** |
+| Tower, above the main cornice | 428 | 0.06 | 0.21 | **0.14** | 0.25 | 1.13 | **0.82** |
+| The three steep roofs, above 26.4 m | 148 | 0.05 | 0.24 | **0.34** | 1.01 | 4.37 | **2.40** |
+
+- **What it adds:** the dome, the steep roofs, the cornices, the columns and the windows.
+- **Measured in photographs:** the front and the side on Albert Street, in two of 2026. We worked out where their cameras stood from points that LiDAR shows.
+- **Not seen:** no open photograph that we found shows the back, which stands against a hotel, or the side on the lane. They are plain walls.
+- **Left out:** the leaves on the columns, the shells over the windows, the pattern of the railings, the lamps and the words on the plaques.
+- **Rights:** Edward Mahoney died in 1895 and Thomas Mahoney in 1923, so the design is out of copyright.

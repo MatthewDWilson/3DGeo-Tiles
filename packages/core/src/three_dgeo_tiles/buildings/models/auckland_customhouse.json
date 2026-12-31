@@ -1,0 +1,135 @@
+{
+ "name": "auckland_customhouse",
+ "title": "Customhouse, Auckland",
+ "city": "Auckland",
+ "country": "NZL",
+ "completed": 1889,
+ "ids": {
+  "osm": [
+   "w293127446"
+  ],
+  "wikidata": "Q79301559",
+  "overture": [
+   "8875d875-a58f-4662-8247-d3fc5512637b"
+  ]
+ },
+ "anchor": {
+  "lon": 174.7656351,
+  "lat": -36.8446722,
+  "region": "nz",
+  "horizontal_crs": "EPSG:2193",
+  "easting": 1757425.311,
+  "northing": 5920903.64,
+  "vertical_crs": "EPSG:7839",
+  "height_m": 6.5,
+  "height_reference": "NZVD2016; the pavement at the front door. It falls to about 5.3 m at the lane in the east, and rises to about 7.5 m at the corner of Albert Street and 9.6 m at the back of the building there",
+  "method": "A point behind the tower's middle, 13 m back from the edge of the front's cornice. The cornices' edges in LiDAR agree with the map outline's direction within a few tenths of a degree"
+ },
+ "height_m": 35.25,
+ "model_licence": "CC-BY-4.0",
+ "model_credit": "3DGeo-Tiles building models",
+ "capture_method": "Measured from LiDAR and modelled in code.",
+ "made_by": "Written as code by the project's docs agent (Claude Opus 5.6) from the inputs listed here, 1 January 2027. No other 3D model was used or opened.",
+ "inputs": [
+  {
+   "kind": "lidar",
+   "title": "Auckland Part 1, New Zealand 2024 LiDAR (NZ24_Auckland), tiles CL2_BA32_2024_1000_3503 and CL2_BA32_2024_1000_3504",
+   "author": "Ministry for the Environment, Regional Software Holdings Limited, Toitū Te Whenua Land Information New Zealand (2025); collected by Woolpert, distributed by OpenTopography and LINZ",
+   "licence": "CC-BY-4.0",
+   "url": "https://doi.org/10.5069/G9HH6H8T",
+   "date": "2024",
+   "used_for": "position and outline; the cornices; the walls; every roof; the tower, its dome and the steep roofs; the parapets; the cameras of two photographs"
+  },
+  {
+   "kind": "photograph",
+   "title": "Customhouse, Auckland PA01.jpg",
+   "author": "Paora",
+   "licence": "CC0-1.0",
+   "url": "https://commons.wikimedia.org/wiki/File:Customhouse,_Auckland_PA01.jpg",
+   "date": "2026-02-01",
+   "used_for": "measured, with its camera worked out from LiDAR: the whole front on Customs Street West; colours",
+   "sha1": "ae61b14fc955928e6d4598726b1f376187db031a"
+  },
+  {
+   "kind": "photograph",
+   "title": "Former Customhouse, Auckland.jpg",
+   "author": "Radosław Botev",
+   "licence": "CC-BY-3.0",
+   "url": "https://commons.wikimedia.org/wiki/File:Former_Customhouse,_Auckland.jpg",
+   "date": "2026-07-28",
+   "used_for": "measured, with its camera worked out from LiDAR: the side on Albert Street, the flagpole and the railings",
+   "sha1": "c989cb07d083d3df62d3da5e0ed0cd9ae1f85343"
+  },
+  {
+   "kind": "photograph",
+   "title": "Heritage Building In Auckland CBD.jpg",
+   "author": "Ingolfson",
+   "licence": "public domain",
+   "url": "https://commons.wikimedia.org/wiki/File:Heritage_Building_In_Auckland_CBD.jpg",
+   "date": "2008-03-22",
+   "used_for": "the side on Albert Street: the order of its pilasters and windows (read by eye)",
+   "sha1": "38e1ea9f756fb98c29c12cfcc182fcedead77438"
+  },
+  {
+   "kind": "photograph",
+   "title": "Custom House (31958564792).jpg",
+   "author": "Tony Hisgett",
+   "licence": "CC-BY-2.0",
+   "url": "https://commons.wikimedia.org/wiki/File:Custom_House_(31958564792).jpg",
+   "date": "2016-12-09",
+   "used_for": "the tower from close by (read by eye)",
+   "sha1": "27ce22004caa081bde3915b6bd5655f80e327a7d"
+  }
+ ],
+ "accuracy": [
+  "Measured parts: a median of 0.07 m from 5,000 LiDAR points of 2024, picked at random from the points that the survey marks as building or leaves unmarked, above 9.8 m and within 0.6 m of the building's outline, away from the tower and the steep roofs; 90% within 0.25 m, and an RMSE of 0.18 m. The model was shaped from the same points, so this isn't an independent test.",
+  "On all 428 points of the tower above the main cornice the RMSE is 0.14 m, and on all 148 points of the three steep roofs it is 0.34 m. The dark slates sent few points back.",
+  "The largest misfits, of up to 2.3 m, are at a sloping patch about 8 m under the roof by the corner of Albert Street, which we can't explain. The model leaves it out.",
+  "Windows, pilasters, bands and door of the front: measured in a photograph of 2026, whose camera was worked out from points that LiDAR also measured, to about 3 pixels or 0.08 m. Towards the two ends of the front the photograph and LiDAR differ by up to 0.3 m, and there LiDAR sets the walls.",
+  "Windows and pilasters of the side on Albert Street: measured in a photograph of 2026 taken at a sharp angle, then set evenly about the middle. Good to about 0.3 m.",
+  "The height counts the flagpole, whose top comes from the photographs. The dome's railing ends about 29.6 m above the front door.",
+  "The back, against the hotel, and the side on the lane aren't in any open photograph that we found. They are plain walls.",
+  "Colours: judged from the photographs of 2026. In 2008 and 2016 the walls were cream."
+ ],
+ "rights": {
+  "architects": [
+   {
+    "name": "Edward Mahoney",
+    "died": 1895,
+    "note": "Founder of the practice, retired in 1885 (Heritage New Zealand, List No. 104, which names Edward as the architect and gives 1824 to 1895)."
+   },
+   {
+    "name": "Thomas Mahoney",
+    "died": 1923,
+    "note": "Edward's son, who ran the practice when the plans were approved in 1887. The same page says that Thomas designed the building, and gives 1855 (with a question mark) to 1923."
+   }
+  ],
+  "design_copyright": "Expired by New Zealand's term (life plus 50 years) and by the policy's test, life plus 70, which ended with 1993. The building was restored in the early 1980s and refitted inside in the late 1990s and up to 2013. We found no source that says the outside was given a new design. The blocks at the back and on the lane are plain boxes with heights from LiDAR, and we didn't find who designed them.",
+  "panorama_table": "Wikimedia Commons, Freedom of panorama table, New Zealand, Buildings: yes (read 31 December 2026). Not needed, because the design is out of copyright.",
+  "heritage_law": "On the New Zealand Heritage List as No. 104, Category 1. A listing covers work on the building, not models of it.",
+  "trademarks": "Not searched yet. The New Zealand register asks for a captcha, and we don't get round those. The project's owner makes the search by hand (row T23 of issue #361).",
+  "other": "Shops and offices. The model shows only what can be seen from the street, and the shapes of the roofs. It has no shop names, and the plaques by the doors are blank.",
+  "owner_terms": "We didn't find who owns the building now. We found no terms about pictures or models of the outside.",
+  "archived": "Copies of the photographs' licence details, read on 31 December 2026, are kept by the docs agent outside the repository."
+ },
+ "decision": {
+  "outcome": "use with conditions",
+  "design": "expired",
+  "opt_in": true,
+  "remove_on_request": true,
+  "release_alone": "after letters",
+  "conditions": [
+   "A letter goes to the building's owner before the model is released on its own, for example on Zenodo.",
+   "The building's name and shape are not used in the project's branding, product names, logos or thumbnails, and nothing suggests that its owner endorses the project."
+  ],
+  "filled_by": "docs agent, 1 January 2027",
+  "approved_by": null,
+  "second_check": null,
+  "open_points": [
+   "Second check: pending (styles agent).",
+   "The project's owner has not seen this model yet.",
+   "The search of New Zealand's trade mark register, which the project's owner makes (row T23 of issue #361)."
+  ]
+ },
+ "checked": "2026-12-31"
+}
