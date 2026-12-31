@@ -133,7 +133,7 @@ def test_every_gap_is_counted_and_not_drawn_yet(doc: Any, usage: Any) -> None:
     status = {t["tag"]: t["status"] for t in doc["tags"]}
     for g in doc["gaps"]:
         for tag in g["tags"]:
-            assert tag in usage["counts"], tag
+            assert tag.removesuffix("=*") in usage["counts"], tag
             assert status.get(tag) != "drawn", f"{tag} is drawn: take it off the list of gaps"
 
 

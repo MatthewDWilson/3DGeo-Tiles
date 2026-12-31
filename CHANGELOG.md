@@ -2,6 +2,44 @@
 
 All notable changes to 3DGeo-Tiles are recorded here. The format loosely follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions follow [Semantic Versioning](https://semver.org); see `VERSIONING.md` for the project's policy and why it starts at 0.1.0.
 
+## [0.300.0] — 2026-12-31
+
+### Changed
+- **Landmark buildings draw their look's own windows (ADR 0157).** With a building style pack, a church, castle, mosque, temple or other landmark look now gets a facade texture made from its own `windows` block (bay, storey, width, height, sill, panes, shutters), so a church has tall, narrow windows on 8 m storeys and not the office windows of its facade group. Class looks keep their group's texture, and default products do not change. Building style library 0.48.0 adds two window shapes, `lancet` (pointed head) and `arched` (round head); no look uses them yet. Zurich (the styles agent's build): the Grossmünster's office grid is replaced by tall round-headed windows; ordinary buildings are unchanged.
+
+## [0.299.0] — 2026-12-31
+
+### Added
+- **Forest-floor ferns placed by the land map (ADR 0135 amendment; follows #368 and #382).** With `vegetation.species_from_land` on, the ground cover stage now places the two ferns that the plant mixes name for temperate forest: bracken in drifts and crown fern in loose groups, on a fifth of the lattice. A forest plant stands only under or beside trees, where the surface model is at least 3 m above the ground or within 2 m of such a place, because the land map's forest cells also take in clearings and paddock edges; a site without a surface model keeps them all. QA counts the plants left out (`from_land.forest_off_canopy`). With the switch off nothing changes. Living streets and service roads are kept clear at their drawn width, for plants named by a style too. Kaiapoi with the switch on: 4,094 ferns, 2,392 left out as off the canopy, validator 0 errors and 0 warnings.
+
+## [0.298.0] — 2026-12-31
+
+### Added
+- **Churches by the year they were built** (issues register row 47; building-styles library 0.47.0). The generic `church` look now covers churches built up to 1945, and a new `church-modern` look ("Post-war church or parish hall": smooth light render, standing-seam or concrete-tile roofs, plain portrait windows) covers those built from 1946, using the landmark `built_years` match (#417). A church with no known year keeps the `church` look. In Zurich central, 4 of 24 churches and chapels take the new look. Opt-in, as all styles (`--style`).
+
+## [0.297.4] — 2026-12-31
+
+### Added
+- **A script for the validation results table** (v1.0 plan, V5f). `scripts/evaluate/results_table.py` collects each site's QA figures and each accuracy check from finished products, and writes `docs/reference/validation.{json,md}`. It refuses a product that failed QA, and a terrain score for a site that was not built from that terrain. The page itself is filled once, from the rebuild for v1.0.
+
+## [0.297.3] — 2026-12-31
+- **`fetch-library` gets tree library 1.49.0** ([3DGeo-Flora v1.49.0](https://github.com/MatthewDWilson/3DGeo-Flora/releases/tag/v1.49.0), lock sha256 `3943f8ac…6038a`: 469 models, 517 textures, 3 catalogue files). The checked-in `flora.lock.json` was still the 1.45.0 lock (#373), so a fetched library now matches main, with every plant's scientific, English and te reo Māori names and the town plants. No build output changes: a build uses the library version its code names.
+
+## [0.297.2] — 2026-12-31
+
+### Added
+- OpenStreetMap tags by worldwide use: sports pitches, building parts, and golf courses, marinas and bus stations join the list of what to add. Pitches, golf courses and marinas now count as partly drawn, because they are only a ground colour.
+- The coverage table says that `start_date` is used and that `man_made` is fetched for new locks (0.290.3).
+
+## [0.297.1] — 2026-12-31
+
+### Added
+- **A test that no merge conflict marker is tracked.** Neither lint nor the tests read Markdown, so markers left in a file could reach main: it happened once, in `docs/STATUS.md`. `test_repo_hygiene.py` now fails on a tracked text file with such a line.
+
+## [0.297.0] — 2026-12-31
+- **Trees record their species source and library model** (ADR 0150 §2, V5a part 2). Every tree has `species_source` (`user`, `recorded`, `city`, `local_land_cover`, `global_land_cover` or `generic`); a tree drawn with a library model in the detail tiles also has `model_name`, `model_version` and `model_sha256`, from the 3DGeo-Flora release pinned in `flora.lock.json` (a model not yet released takes its version from `catalogue.json` and no digest). The companion carries all four; the tile property tables carry the first three but not the digest. The manifest's `models` lists each model used once, with its scientific name, version, digest, licence and credit, and a test checks that every (name, version) pair in the tiles is there exactly once.
+- **Feature metadata schema 1.6.0 gains the three tree columns** (seasonal tiles 1.7.0); additions only, "" on other features. **Products with vegetation change**; the binary chunks of the pinned test files are unchanged.
+
 ## [0.296.0] — 2026-12-31
 - **Evidence types on every feature** (ADR 0150 §3, V5a part 3). Four new properties, `evidence_position`, `evidence_shape`, `evidence_height` and `evidence_appearance`, each `observed`, `modelled` or `invented`, are in every tile's property table (so the viewer can filter by them) and in the companion layer. They are derived from fields every layer already writes, by one table in `three_dgeo_tiles/evidence.py`. Examples: a LiDAR roof is observed, a template roof invented, a building on a modelled point cloud modelled, a plot fence invented, a mapped bench observed in position with an invented shape. The QA report gives the share of each value per layer.
 - **Feature metadata schema 1.6.0** (seasonal tiles 1.7.0). ADR 0150 named 1.5.0, which the seasonal schema already used, so it is renumbered. Every change is an addition. **All products change** (each GLB's property table), so every layer rebuilds once. Geometry doesn't change.

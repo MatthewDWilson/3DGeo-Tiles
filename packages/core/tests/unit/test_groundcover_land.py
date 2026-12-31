@@ -283,7 +283,9 @@ def test_a_grass_only_style_keeps_its_fingerprint_inputs(monkeypatch: pytest.Mon
         assert sorted(wet) == sorted([*old, "generators_more"]) and wet["generator"] == own
         land_route = keys(on, {})
         assert sorted(land_route) == sorted([*old, "generators_more", "land", "mixes"])
-        assert land_route["generators_more"] == wet["generators_more"]
+        # a style's own modules only; the land route can use every tuft module
+        assert wet["generators_more"] == models.other_generators_digest(["raupo"])
+        assert land_route["generators_more"] == models.other_generators_digest(None)
     forms = models.tuft_forms()
     assert set(forms) == set(models.tuft_entries())
     assert all(f.height_m > 0 for f in forms.values())
@@ -373,3 +375,48 @@ def test_pools_and_the_sea_have_no_planted_edge() -> None:
         assert not planted({"class": cls, "subtype": "human_made"}), cls
     assert not planted({"class": "bay", "subtype": "ocean"})  # a salt bay
     assert not planted({"class": "lagoon", "subtype": "lake", "is_salt": True})
+
+
+def test_ferns_are_tufts_with_their_own_spacing() -> None:
+    """The forest floor's two ferns: a bracken patch stands wider apart than a tuft."""
+    from three_dgeo_tiles.groundcover import models
+
+    assert {"bracken", "crown_fern"} <= set(models.tuft_entries())
+    assert models.tuft_forms()["bracken"].height_m > models.tuft_forms()["crown_fern"].height_m
+    sizes = {"bracken": "", "crown_fern": ""}
+    es, unknown = land.entries({"bracken": 0.6, "crown_fern": 0.4}, sizes, land.COVER["forest"])
+    assert unknown == []
+    by = {e["model"]: (e["clump"], e["spacing_m"]) for e in es}
+    assert by == {"bracken": ("drift", 2.0), "crown_fern": ("group", 1.0)}
+
+
+def test_an_understorey_stands_only_under_or_beside_a_crown(tmp_path: Path) -> None:
+    """The land map's forest cells take in open ground; the surface model says where
+    the trees are."""
+    import rasterio
+    from rasterio.transform import from_origin
+
+    def grid(name: str, values: np.ndarray) -> Path:
+        path = tmp_path / name
+        with rasterio.open(
+            path, "w", driver="GTiff", width=40, height=40, count=1, dtype="float32",
+            crs="EPSG:2193", transform=from_origin(1000.0, 2040.0, 1.0, 1.0), nodata=-9999.0,
+        ) as dst:  # fmt: skip
+            dst.write(values.astype("float32"), 1)
+        return path
+
+    ground = np.full((40, 40), 5.0)
+    surface = ground.copy()
+    surface[10:20, 10:20] = 15.0  # a crown: x 1010 to 1020, y 2020 to 2030
+    surface[30, 30] = 6.5  # a bush, lower than a tree
+    dsm, dem = grid("dsm.tif", surface), grid("dem.tif", ground)
+    x = np.array([1015.0, 1021.5, 1024.5, 1030.5, 990.0])
+    y = np.array([2025.0, 2025.0, 2025.0, 2009.5, 2025.0])
+    got = land.under_canopy(x, y, dsm, dem)
+    # Under the crown; 1.5 m from its edge; 4.5 m from it; at the bush; off the grid
+    # (nothing known there, so it stays).
+    assert got.tolist() == [True, True, False, False, True]
+    surface[25:30, 5:10] = -9999.0  # a hole in the surface model: nothing known
+    holed = grid("dsm_hole.tif", surface)
+    assert land.under_canopy(np.array([1007.5]), np.array([2012.5]), holed, dem).tolist() == [True]
+    assert land.under_canopy(np.zeros(0), np.zeros(0), dsm, dem).tolist() == []

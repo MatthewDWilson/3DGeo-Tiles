@@ -199,14 +199,26 @@ A mix's `low` list gives only the plants and their shares. Two things are set in
 - Water margin (1.7 ha): raupō 9,804, of which 3,954 with spikes (40%), and kuawa 3,344.
 - Water edge (1.2 ha): wīwī 3,252, pūrei 916, oioi 785, harakeke 97, toetoe 52.
 - Wetland (0.19 ha): 670. Scrub (0.11 ha): 370.
-- Grassland: none, because the global map gives no native origin. Forest: none, because the mix names no low plant for it. Bare: none, because no sea is mapped at this site.
+- Grassland: none, because the global map gives no native origin. Forest: none in this build (the ferns came after; see below). Bare: none, because no sea is mapped at this site.
 - Before the pool rule the count was 19,327, equal to the earlier trial's, which took the mixes and the wetland models from their branches. The 37 plants that are gone stood around the site's one swimming pool. The flora agent checked the plants in two rounds of that trial's pictures. A first trial without these rules put 39,766 tufts on paddocks and 8,576 unseen under trees.
 - The build's profile lists the ecoregion source (`resolve.ecoregions_2017`), and its lock has no parcels.
 - Picture: `docs/evidence/street-realism/groundcover/land-map.jpg`.
 
+### Forest-floor ferns (31 December 2026)
+
+The owner welcomed a few understorey plants (hub #65, 30 December 2026: "Just a few though, as it won't often be seen"). The flora agent made two ferns, and the mixes name them for forest in biomes 4, 5, 8 and 12.
+
+- **The fern module joins the stage's tuft models,** with the grasses and the wetland plants.
+- **Their arrangement** (the flora agent's sizes): bracken, 1.1 m tall in patches about 2 m across, stands as a drift 2.0 m apart; crown fern, 0.6 m, in loose groups 1.0 m apart. Forest keeps its share of 0.2.
+- **Only under or beside trees.** The land map's forest cells are 10 m to 100 m wide and take in clearings, verges and paddock edges. In the first Kaiapoi build 35% of the ferns stood under a tree's crown and some stood in open paddock. So a forest plant stands only where the surface model is at least 3 m above the ground, or within 2 m of such a place (`under_canopy` in `groundcover/land.py`; the 3 m and 2 m are estimates). Buildings are kept clear already. The QA file counts the plants left out (`from_land.forest_off_canopy`).
+- **A site without a surface model** (no LiDAR) keeps every forest plant: the map is all there is. The same holds where the surface model has a hole.
+- **Drawn minor roads are kept clear at their width** (the review agent's finding on #401): living streets and service roads were cleared only as paths, 1.2 m each side of the centre line, so plants stood on their tarmac. This holds for plants named by a style too (`PLACEMENT_VERSION` 2).
+- **Kaiapoi with the switch on (main 0.284.0 with this change and the bracken of #402, which is on main since 0.288.8):** 4,094 ferns (bracken 1,600, crown fern 2,494) on 17 ha of mapped forest; 2,392 left out as off the canopy. Of the ferns, 86% stand under a tree crown or a mapped canopy area (56% before the rule), and 0.6% are more than 12 m from any tree (16% before). 23,306 low plants in all; 268 dropped by the tile budget of 12,000 triangles (111 before the ferns), which thins every plant of a tile alike, so a few dozen fewer water-edge plants stand where forest meets water. Validator 0 errors and 0 warnings. The ground cover stage took 16 s.
+- The review agent measured 97.8% of the ferns under or within 2 m of a drawn tree or mapped canopy in the build before the road fix, and found the 36 plants on minor roads that the fix removes.
+- Picture: `docs/evidence/street-realism/groundcover/forest-ferns.jpg`.
+
 ### Not done yet
 
-- **Forest understorey:** forest stays a planted class with a low share, but the mixes name no plant for it yet. The owner would welcome a few (hub #65, 30 December 2026: "Just a few though, as it won't often be seen"); the flora agent makes them.
 - Shrubs (kānuka, mānuka) are not tuft models: they come with the shrub placement of #310, by the same rule.
 - Hard ground that nothing maps (a yard or a quay beside water) can get a few edge plants.
 - One mix for a site: a site that spans two ecoregions takes its centre's.
