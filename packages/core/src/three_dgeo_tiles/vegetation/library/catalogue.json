@@ -468,7 +468,9 @@
    "size": "small",
    "habitats": [
     "forest",
-    "wetland"
+    "wetland",
+    "scrub",
+    "grassland"
    ],
    "regions": [
     "Oceania"
@@ -847,7 +849,6 @@
    "size": "palm",
    "habitats": [
     "scrub",
-    "grassland",
     "wetland"
    ],
    "regions": [
@@ -1371,7 +1372,9 @@
    "form": "umbrella_spreading",
    "size": "large",
    "habitats": [
-    "forest"
+    "forest",
+    "scrub",
+    "bare"
    ],
    "regions": [
     "Oceania"
@@ -1470,7 +1473,8 @@
    "form": "rain_tree",
    "size": "large",
    "habitats": [
-    "forest"
+    "forest",
+    "grassland"
    ],
    "regions": [
     "South America"
@@ -5137,7 +5141,8 @@
    "form": "broad_round",
    "size": "medium",
    "habitats": [
-    "forest"
+    "forest",
+    "wetland"
    ],
    "regions": [
     "South America"
@@ -5191,7 +5196,8 @@
    "form": "broad_round",
    "size": "small",
    "habitats": [
-    "forest"
+    "forest",
+    "wetland"
    ],
    "regions": [
     "South America"
@@ -5904,7 +5910,8 @@
    "family": "Simaroubaceae",
    "form": "broad_round",
    "habitats": [
-    "forest"
+    "forest",
+    "scrub"
    ],
    "regions": [
     "Europe",
@@ -5959,7 +5966,8 @@
    "family": "Simaroubaceae",
    "form": "broad_round",
    "habitats": [
-    "forest"
+    "forest",
+    "scrub"
    ],
    "regions": [
     "Europe",
@@ -7122,7 +7130,8 @@
    "form": "conical_conifer",
    "habitats": [
     "forest",
-    "scrub"
+    "scrub",
+    "grassland"
    ],
    "regions": [
     "North America",
@@ -11276,7 +11285,8 @@
    "form": "broad_round",
    "size": "medium",
    "habitats": [
-    "forest"
+    "forest",
+    "wetland"
    ],
    "regions": [
     "Europe",
@@ -12588,7 +12598,8 @@
    "form": "tall_emergent",
    "size": "large",
    "habitats": [
-    "forest"
+    "forest",
+    "grassland"
    ],
    "regions": [
     "South America",
@@ -14125,7 +14136,8 @@
    "_form_note": "Cassia is in taxa genera as small_multistem ('shrubby small tree with several stems from low down'), which is wrong for C. fistula: a single straight trunk, clear 2.5 ± 1 m, under an open, irregular, spreading crown about as wide as tall (form.md). broad_round fits best; vase_upright would also be defensible for young trees. The model is reached by species, so the form matters only as the archetype fallback.",
    "size": "medium",
    "habitats": [
-    "forest"
+    "forest",
+    "scrub"
    ],
    "regions": [
     "Asia",
@@ -14679,7 +14691,8 @@
    "credit": "3DGeo-Flora contributors; geometry generated with EZ-Tree (MIT); notice kept",
    "status": "own",
    "habitats": [
-    "forest"
+    "forest",
+    "scrub"
    ],
    "season": [
     "leaf_on"
@@ -14737,7 +14750,8 @@
    "credit": "3DGeo-Flora contributors; geometry generated with EZ-Tree (MIT); notice kept",
    "status": "own",
    "habitats": [
-    "forest"
+    "forest",
+    "scrub"
    ],
    "season": [
     "leaf_on"
@@ -14788,7 +14802,8 @@
    "credit": "3DGeo-Flora contributors; geometry generated with EZ-Tree (MIT); notice kept",
    "status": "own",
    "habitats": [
-    "forest"
+    "forest",
+    "scrub"
    ],
    "season": [
     "leaf_on"
@@ -14841,7 +14856,8 @@
    "credit": "3DGeo-Flora contributors; geometry generated with EZ-Tree (MIT); notice kept",
    "status": "own",
    "habitats": [
-    "forest"
+    "forest",
+    "scrub"
    ],
    "season": [
     "leaf_on"
@@ -15550,9 +15566,9 @@
    "form": "conical_conifer",
    "size": "small",
    "habitats": [
+    "forest",
     "scrub",
-    "grassland",
-    "forest"
+    "bare"
    ],
    "regions": [
     "North America"
@@ -15606,9 +15622,9 @@
    "form": "conical_conifer",
    "size": "small",
    "habitats": [
+    "forest",
     "scrub",
-    "grassland",
-    "forest"
+    "bare"
    ],
    "regions": [
     "North America"
@@ -16962,7 +16978,8 @@
    "genus": "Metasequoia",
    "family": "Cupressaceae",
    "habitats": [
-    "forest"
+    "forest",
+    "wetland"
    ],
    "regions": [
     "Europe",
@@ -17018,7 +17035,8 @@
    "genus": "Metasequoia",
    "family": "Cupressaceae",
    "habitats": [
-    "forest"
+    "forest",
+    "wetland"
    ],
    "regions": [
     "Europe",
@@ -17299,7 +17317,8 @@
    "family": "Meliaceae",
    "form": "broad_round",
    "habitats": [
-    "forest"
+    "forest",
+    "scrub"
    ],
    "regions": [],
    "season": [
@@ -17352,7 +17371,8 @@
    "family": "Meliaceae",
    "form": "broad_round",
    "habitats": [
-    "forest"
+    "forest",
+    "scrub"
    ],
    "regions": [],
    "season": [
@@ -22520,7 +22540,8 @@
    "size": "small",
    "habitats": [
     "forest",
-    "scrub"
+    "scrub",
+    "wetland"
    ],
    "regions": [
     "Oceania"
