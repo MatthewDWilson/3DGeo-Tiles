@@ -30,6 +30,11 @@ the roof must look like leaves (``min_over_leaf_share``) and be next to points t
 does mark as a tree: a chimney or a plant room can have several echoes too, but no tree
 beside it.
 
+**Small buildings under trees** (:func:`under_trees`) are the other half, in a survey
+*with* tree classes: a shed under a tree has no point of the building class, because its
+roof was sorted as vegetation too, and the surface model shows the tree. The same solid
+surfaces find its roof among the tree points.
+
 The plane is fitted as z = ax + by + c, in closed form: no linear-algebra library is
 involved, so the result doesn't depend on the processor.
 """
@@ -73,6 +78,15 @@ OVER_ROOF_M = 1.0
 ROOF_REACH_M = 5.0
 #: With a smaller share of its points on a solid surface, a roof may just be rough.
 MIN_SOLID_SHARE = 0.5
+#: Points of these classes are no surface to stand under: ground, noise, water.
+NOT_ABOVE = (2, 7, 9, 18)
+#: Lower than this above the ground is grass or a shrub, not a tree or a roof (m).
+MIN_ABOVE_M = 1.5
+#: How far around an outline the points are read, so that a small roof has neighbours (m).
+ROOF_MARGIN_M = 1.0
+#: The points this far above the lowest of a surface still belong to the roof: a higher
+#: flat patch is in the tree (m).
+ROOF_DEPTH_M = 2.5
 
 
 def plane_fit(q: FloatArray) -> tuple[FloatArray, FloatArray]:
@@ -316,4 +330,81 @@ def roofs_under_leaves(
         dist, _ = cKDTree(tree).query(xyz[mine][over])
         if np.mean(dist < float(cfg["near_tree_m"])) >= float(cfg["min_near_tree_share"]):
             out[fid] = top + OVER_ROOF_M
+    return out
+
+
+@dataclass(frozen=True)
+class UnderTrees:
+    """What the LiDAR shows over an outline without building points."""
+
+    #: The share of the outline's cells (1 m) with a tree point over them.
+    tree_share: float
+    #: The height of the roof found among the tree points (P70, absolute), or None.
+    roof: float | None
+    n_points: int
+
+
+def _cells(xy: FloatArray) -> int:
+    return len(np.unique(np.floor(xy / GROUND_CELL_M), axis=0))
+
+
+def under_trees(
+    laz: Sequence[str],
+    polys: Mapping[str, BaseGeometry],
+    ground: Mapping[str, float],
+    cfg: Mapping[str, Any],
+    solid_cfg: Mapping[str, Any],
+) -> dict[str, UnderTrees]:
+    """The outlines of ``polys`` that lie mostly under trees (``min_tree_share``), and the
+    roof below the trees where one can be seen: the lowest solid surface, over at least
+    ``min_roof_share`` of the outline. ``ground``: the ground height at each."""
+    if not polys or not laz:
+        return {}
+    ids = sorted(polys)
+    wide = [polys[i].buffer(ROOF_MARGIN_M) for i in ids]
+    near = shapely.union_all([shapely.box(*g.bounds) for g in wide])
+    parts = []
+    for f in laz:
+        stages: list[dict[str, Any]] = [
+            {"type": "readers.las", "filename": f},
+            {"type": "filters.crop", "polygon": near.wkt},
+        ]
+        pipe = pdal.Pipeline(json.dumps(stages))
+        if pipe.execute():
+            a = pipe.arrays[0]
+            xyz = np.column_stack([a[c].astype(np.float64) for c in ("X", "Y", "Z")])
+            parts.append((xyz, np.asarray(a["Classification"]), a["NumberOfReturns"] <= 1))
+    if not parts:
+        return {}
+    xyz = np.concatenate([p[0] for p in parts])
+    cls = np.concatenate([p[1] for p in parts])
+    one = np.concatenate([p[2] for p in parts])
+    order = np.lexsort((xyz[:, 2], xyz[:, 1], xyz[:, 0]))  # whatever the tiles' order
+    xyz, cls, one = xyz[order], cls[order], one[order]
+    pi, fi = shapely.STRtree(wide).query(shapely.points(xyz[:, :2]), predicate="within")
+    own = {**solid_cfg, "min_area_m2": float(cfg["min_area_m2"])}
+    out: dict[str, UnderTrees] = {}
+    for k, fid in enumerate(ids):
+        mine = np.sort(pi[fi == k])
+        p, c = xyz[mine], cls[mine]
+        inside = shapely.contains_xy(polys[fid], p[:, 0], p[:, 1])
+        cells = _cells(p[inside, :2])
+        if not cells:
+            continue
+        above = p[:, 2] - ground[fid] > MIN_ABOVE_M
+        trees = above & np.isin(c, solid_cfg["tree_classes"])
+        share = _cells(p[trees & inside, :2]) / cells
+        if share < float(cfg["min_tree_share"]):
+            continue
+        up = above & ~np.isin(c, NOT_ABOVE)
+        roof = p[up][solid_points(p[up], one[mine][up], own) & inside[up]]
+        if len(roof):
+            roof = roof[roof[:, 2] < np.percentile(roof[:, 2], 10) + ROOF_DEPTH_M]
+        seen = (
+            len(roof) >= MIN_ROOF_POINTS
+            and _cells(roof[:, :2]) >= float(cfg["min_roof_share"]) * cells
+        )
+        out[fid] = UnderTrees(
+            round(share, 3), float(np.percentile(roof[:, 2], 70)) if seen else None, len(roof)
+        )
     return out

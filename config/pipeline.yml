@@ -79,6 +79,12 @@ buildings:          # plan §6.5, §6.6; roofer pinned in ADR 0016
                 min_area_m2: 4.0, reach_m: 0.6, min_multi_share: 0.4,
                 min_ground_share: 0.5, min_leaf_share: 0.15, over_m: 2.0,
                 min_over_leaf_share: 0.45, near_tree_m: 2.0, min_near_tree_share: 0.2}
+  # Small buildings under trees (ADR 0016): only where the survey has tree_classes. With no
+  # roof points and trees over at least min_tree_share of the outline, the surface model shows
+  # the trees. The height is then the lowest solid surface (as above, but from min_area_m2)
+  # among the tree points, over at least min_roof_share of the outline; else the mapped or
+  # the default height, never above the trees. null: the surface model's height.
+  under_trees: {min_tree_share: 0.5, min_area_m2: 2.0, min_roof_share: 0.2}
   # Buildings under a mapped bridge (ADR 0016, #381): the points from the deck up are left
   # out when the gap_m below it is empty, and the roof is made again. Null: no check.
   deck_check: {reach_m: 6.0, min_height_m: 5.0, below_m: 2.0, gap_m: 6.0, max_gap_share: 0.02,

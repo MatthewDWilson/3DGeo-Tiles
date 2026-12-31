@@ -5,6 +5,7 @@ from __future__ import annotations
 
 import json
 from pathlib import Path
+from types import SimpleNamespace
 from typing import Any
 
 import numpy as np
@@ -13,13 +14,16 @@ import pytest
 import shapely
 import yaml
 
-from three_dgeo_tiles.buildings import solid
+from three_dgeo_tiles.buildings import solid, stage
 from three_dgeo_tiles.prepare.lidar import survey_has_classes
 
 X, Y = 1_570_000.0, 5_180_000.0
 CFG: dict[str, Any] = yaml.safe_load(
     (Path(__file__).parents[4] / "config" / "pipeline.yml").read_text(encoding="utf-8")
 )["buildings"]["solid_roofs"]
+UNDER: dict[str, Any] = yaml.safe_load(
+    (Path(__file__).parents[4] / "config" / "pipeline.yml").read_text(encoding="utf-8")
+)["buildings"]["under_trees"]
 
 
 def _roof(x: float, y: float, size: float, pitch: float = 0.0, density: float = 6.0) -> Any:
@@ -237,3 +241,108 @@ def test_with_tree_classes_only_leaves_beside_a_marked_tree_go(tmp_path: Path) -
     assert out["house"] < 9
     assert solid.roofs_under_leaves(laz, polys, {}, CFG) == {}
     assert solid.roofs_under_leaves([], polys, {"house": 14.0}, CFG) == {}
+
+
+# ---- a small building under trees, in a survey with tree classes
+
+
+@pytest.fixture
+def woods(tmp_path: Path) -> tuple[str, dict[str, Any]]:
+    """Four outlines whose points are all vegetation (class 5) or ground."""
+    polys = {
+        "shed": _outline(0, 0, 4),  # a flat roof 5 m up, sorted as vegetation, and a tree
+        "no_roof": _outline(30, 0, 4),  # a tree only
+        "beside": _outline(60, 0, 10),  # a tree over a corner of it
+        "small": _outline(90, 0, 2),  # a shed smaller than any roof of `solid_roofs`
+    }
+    parts: list[tuple[Any, int, Any]] = [(_roof(0, 0, 4), 5, True), (_roof(90, 0, 2), 5, True)]
+    for x, size in ((0, 4.0), (30, 4.0), (60, 4.0), (90, 2.0)):
+        t = _tree(x, 0, size, 9, 17, n=600)
+        parts.append((t, 5, _tree_echoes(len(t))))
+    parts.append((_tree(60, 0, 10, 0.0, 0.05, n=900), 2, True))
+    return _write(tmp_path / "woods.laz", parts), polys
+
+
+def test_the_roof_under_a_tree_is_found(woods: tuple[str, dict[str, Any]]) -> None:
+    laz, polys = woods
+    got = solid.under_trees([laz], polys, dict.fromkeys(polys, 0.0), UNDER, CFG)
+    assert sorted(got) == ["no_roof", "shed", "small"]  # "beside" is not under trees
+    assert got["shed"].roof == pytest.approx(5.0, abs=0.1)
+    assert got["small"].roof == pytest.approx(5.0, abs=0.1)
+    assert got["no_roof"].roof is None
+    assert all(g.tree_share >= 0.5 for g in got.values())
+    assert solid.under_trees([], polys, dict.fromkeys(polys, 0.0), UNDER, CFG) == {}
+
+
+class _Raster:
+    """What ``lod1_heights`` reads of a raster: one value everywhere."""
+
+    def __init__(self, path: Path, z: float) -> None:
+        import rasterio
+        from rasterio.transform import from_origin
+
+        with rasterio.open(
+            path, "w", driver="GTiff", width=140, height=40, count=1, dtype="float32",
+            transform=from_origin(X - 20, Y + 20, 1, 1), crs="EPSG:2193",
+        ) as d:  # fmt: skip
+            d.write(np.full((1, 40, 140), z, dtype="float32"))
+        self.ds = rasterio.open(path)
+
+
+def test_the_height_never_comes_from_the_trees(
+    woods: tuple[str, dict[str, Any]], tmp_path: Path
+) -> None:
+    """The roof below the trees, else the mapped height or the default; never above the
+    surface model. Buildings with roof points or a roofer model are left alone."""
+    laz, polys = woods
+    dem, dsm = _Raster(tmp_path / "dem.tif", 0.0).ds, _Raster(tmp_path / "dsm.tif", 17.0).ds
+
+    def heights(mapped: float | None, **kw: Any) -> Any:
+        job = {
+            "laz": [laz],
+            "under_trees": {**UNDER, "solid": CFG},
+            "buildings": [
+                {"feature_id": f, "height_m": mapped, "num_floors": None} for f in sorted(polys)
+            ],
+        }
+        args: dict[str, Any] = {"features": {}, "class6": {}, "under_deck": {}, **kw}
+        return stage.hidden_heights(
+            job, args["features"], polys, args["class6"], dem, kw.get("dsm", dsm),
+            args["under_deck"],
+        )  # fmt: skip
+
+    got = heights(None)
+    assert {f: h.source for f, h in got.items()} == {
+        "no_roof": "default", "shed": "lidar_percentile", "small": "lidar_percentile",
+    }  # fmt: skip
+    assert got["shed"].roof == pytest.approx(5.0, abs=0.1)
+    assert got["no_roof"].roof - got["no_roof"].ground == pytest.approx(6.0)
+    mapped = heights(4.0)["no_roof"]
+    assert (mapped.source, mapped.roof - mapped.ground) == ("overture", pytest.approx(4.0))
+    # a mapped height above the trees can't be right
+    assert heights(40.0)["no_roof"].roof == pytest.approx(17.0)
+    low = _Raster(tmp_path / "low.tif", 3.0).ds
+    assert heights(None, dsm=low)["no_roof"].roof == pytest.approx(3.0)
+    assert heights(None, dsm=low)["no_roof"].source == "default"
+    # enough building points, or under a bridge's deck: not this rule's
+    assert "shed" not in heights(None, class6={"shed": np.zeros((10, 3))})
+    assert "shed" not in heights(None, under_deck={"shed": 1})
+
+
+def test_a_roofer_model_is_left_alone(woods: tuple[str, dict[str, Any]], tmp_path: Path) -> None:
+    laz, polys = woods
+    ds = _Raster(tmp_path / "d.tif", 17.0).ds
+    dem = _Raster(tmp_path / "e.tif", 0.0).ds
+    job = {
+        "laz": [laz],
+        "under_trees": {**UNDER, "solid": CFG},
+        "buildings": [{"feature_id": "shed", "height_m": None, "num_floors": None}],
+    }
+    for attrs, touched in (
+        ({"rf_success": True, "rf_extrusion_mode": "standard"}, False),
+        ({"rf_success": True, "rf_extrusion_mode": "skip"}, True),
+        ({"rf_success": False}, True),
+    ):
+        feat = SimpleNamespace(attributes=attrs)
+        got = stage.hidden_heights(job, {"shed": feat}, polys, {}, dem, ds, {})  # type: ignore[dict-item]
+        assert ("shed" in got) is touched
