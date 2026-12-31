@@ -113,3 +113,64 @@ Screenshots: `docs/evidence/m10/bridges/before-after.jpg` (motorway river bridge
 **Evidence.** At Auckland, Christchurch, Luxembourg and Zurich, 62 decks of class `steps` are at least 4 m long. On a surface without trees, 28 of them lie more than 1 m too low at some point. With the new limit 20 change. Checked against the survey points and, where these were unclear, the aerial photo: 16 are right, one is unclear (`26e73660`, Luxembourg) and three follow a building beside or above them and are still wrong (`877f1256` and `dad553e2` at Auckland, `c0f2af87` at Zurich).
 
 **Limits.** Eight are left as they were: `6484bc79`, `5500dd1f`, `a37c8c15` and `e40b40ff` under a roof, where the old height is no better known, and `7064c61e`, `803cc9fc`, `873a7ad3` and `3b56b6d1`, which are real stairs without the flag.
+
+## Amendment, 1 January 2027: decks that the survey marks are measured on their own points
+
+**Problem** (register row 69, issue #361). A deck's height came from the surface model (DSM), which holds the highest thing the survey saw. Over a bridge that can be a tree, a wire or a sun sail. At Tucson, two footways of the Cushing Street bridge were drawn on the sails 6 m above them. The grade limit (step 5 of the profile) doesn't help where trees or sails cover the whole deck.
+
+**Decision.** `prepare` writes one more raster, `deck_surface_1m.tif`, on the ground model's grid (`three_dgeo_tiles/prepare/deck_surface.py`), with two bands:
+1. **marked:** the median height of the bridge points in each 1 m cell. The highest one is often a railing. A cell more than 0.5 m below the median of the bridge cells within 2 cells of it is the side of the bridge or its arch, and is left empty;
+2. **surface:** the first band; nothing in the cells beside it, where a railing, a sail or the ground below stands; elsewhere the highest point that is no vegetation, wire, pylon or noise, and never more than the DSM.
+
+**A deck uses the second band only where the first covers at least half of its stations** (`transport/bridges.py:deck_source`). Every other deck is measured on the DSM exactly as before. The transport, buildings, barriers and furniture stages all choose the same way.
+
+**Such a deck may be 12% steep** (`transport.bridges.max_grade_marked`); every other deck and road keeps 8%, and stairs on a bridge keep their own limit. The 8% is there to remove trees, and there are none among the bridge points, so on these decks it only flattened real ramps.
+
+**The bridge class is set per survey** (`prepare.deck_classes`, by source id). It is 17 in the ASPRS list, but Luxembourg's survey uses 13, which is wires in that list. A wrong or missing class leaves a deck as it was.
+
+**Evidence.** Every road and path deck at 13 sites, measured from the cached points as before and with this rule:
+
+| Site | Decks | Moved by more than 0.3 m | Ends more than 1.5 m above the ground, before | After |
+|---|---|---|---|---|
+| Auckland | 632 | 107 | 440 | 423 |
+| Zurich | 274 | 47 | 150 | 142 |
+| Christchurch | 174 | 36 | 82 | 78 |
+| Luxembourg | 153 | 28 | 52 | 52 |
+| Tucson | 58 | 7 | 23 | 22 |
+| Emmendingen | 25 | 0 | 8 | 8 |
+| Basel | 33 | 8 | 16 | 16 |
+| Ottawa | 10 | 0 | 5 | 5 |
+| Kaiapoi | 32 | 0 | 8 | 8 |
+| Northland | 4 | 1 | 1 | 2 |
+| Burlington | 1 | 0 | 0 | 0 |
+| Catalina Foothills | 4 | 0 | 0 | 0 |
+| Franz Josef | 27 | 0 | 6 | 6 |
+
+**The slope limit.** 618 marked decks at six sites that are not stairs, against the survey's bridge points along their centre line:
+
+| Rule | Mean error, m | More than 0.5 m worse than before | Decks with a stretch steeper than 15% |
+|---|---|---|---|
+| Before | 0.48 | – | – |
+| Marked surface, 8% | 0.16 | 5 | 28 |
+| **Marked surface, 12%** | **0.11** | **2** | **18** |
+| Marked surface, 20% | 0.09 | 2 | 205 |
+
+Of the 234 decks that move at all sites, 232 have bridge points on their centre line: 156 are now closer to them, 65 the same within 0.1 m and 11 further away, 3 of these by more than 0.5 m (the third is stairs, see the limits).
+
+**These errors are measured against the same points that the rule uses.** They show that the profile follows the points, not that the points are the deck. So the ends of some decks were also compared with the ground model beyond them, which holds only ground points:
+
+| Deck | Before, m | Bridge points at the two ends, m | Ground beyond the ends, m |
+|---|---|---|---|
+| Harakeke Street, Christchurch (`f67afe82`) | 19.4 | 9.5 and 9.5 | 9.3 to 9.5 and 9.5 |
+| Helmore's Lane Bridge, Christchurch (`363dce15`) | 22.4 to 22.6 | 8.1 and 7.8 | 7.4 to 7.7 (from 10 m) and 7.8 to 7.9 |
+| Footway, Auckland (`aa43e19a`) | 50.8 | 47.1 and 47.4 | 46.6 to 46.9 and 47.3 to 47.5 |
+| Footway, Zurich (`6f16cbac`) | 420.8 | 408.5 and 408.5 | 408.6 to 408.7 and 408.3 to 408.5 |
+| Cushing Street, two footways, Tucson (`3cd47436`, `9cdf25ea`) | 724.6 to 726.7 | 719.9 and 719.7; 720.0 and 719.6 | 719.3 and 719.3; 719.5 and 719.2 (at 20 m, past the bank) |
+
+Heights here are above the vertical datum. Over all moved decks, 131 ends moved by more than 0.3 m and have level ground within 10 m beyond them: their median distance from it falls from 1.72 to 0.47 m, 105 come closer and 24 move away. Many of the rest end in mid-span, over a river or a street, where that ground says nothing.
+
+**Tried and dropped: decks that the survey does not mark.** Three rules were tried to find a deck among points of other classes: flat patches of vegetation points, a smooth line of the DSM along the deck, and flat cells on one straight line. In random samples with those rules, decks with marked points along half of their length came out 17 right and 1 worse; the others 18 right and 4 worse. So unmarked decks stay as they were (register row 71).
+
+**Left as they were.** Where the survey does not mark the deck, nothing changes. **That includes the first report of this fault, at Emmendingen**: Bismarckstraße (`c559a9bf`) is still drawn 7.3 m up in the trees, because the survey has only ground and vegetation points there. The tried rules would have moved this many more decks, not all of them rightly: Auckland 115, Zurich 27, Christchurch 26, Luxembourg 11, Tucson 6, Emmendingen 8, Ottawa 2, Franz Josef 1. They are register row 71.
+
+**Limits.** Three decks end up more than 0.5 m further from their points: `cf5cd9a6` (Jacobs Ladder Bridge, 4 m long, from 1.4 to 2.7 m) and `dbebfc4f` (7 m long, from 1.7 to 2.4 m), both at Auckland with points at two levels, and the stairs `803cc9fc` (Auckland), which have no bridge flag and so keep the 8% limit. The deck surface follows a mapped line, so where that line runs beside its bridge the height is that of the nearest bridge points.
