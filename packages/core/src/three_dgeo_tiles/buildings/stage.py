@@ -494,7 +494,9 @@ def modelled_unobserved(rec: Mapping[str, Any], unobs: Mapping[str, Any]) -> boo
     can't show a building: what they measure is terrain noise or trees, which made most
     buildings at a no-LiDAR site under 2.5 m tall (docs, 29 December 2026). Only with
     ``mode: procedural``, where the pack's storeys or real neighbours give a better
-    height; under ``drop`` the measured value is kept rather than losing the building."""
+    height; under ``drop`` the measured value is kept rather than losing the building.
+    A record height that a model estimated (Microsoft, Google) also says "model", and
+    gives way the same way: such estimates miss by metres (review on #467)."""
     return unobs["mode"] == "procedural" and rec.get("height_source") == "model"
 
 

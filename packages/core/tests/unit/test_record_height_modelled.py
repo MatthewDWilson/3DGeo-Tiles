@@ -28,3 +28,13 @@ def test_the_evidence_follows_the_height_source() -> None:
     row = {"feature_type": "building", "source_provider": "overture"}
     assert evidence_of({**row, "height_source": "model"})["evidence_height"] == "modelled"
     assert evidence_of({**row, "height_source": "overture"})["evidence_height"] == "observed"
+
+
+def test_under_procedural_an_estimated_height_gives_way() -> None:
+    """Review on #467: an estimated record height says ``model``, so under
+    ``unobserved: {mode: procedural}`` the pack's storeys or neighbours replace it."""
+    from three_dgeo_tiles.buildings.stage import modelled_unobserved
+
+    rec = {"height_source": "model", "reconstruction_method": "record height (Microsoft)"}
+    assert modelled_unobserved(rec, {"mode": "procedural"})
+    assert not modelled_unobserved(rec, {"mode": "drop"})
