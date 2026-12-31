@@ -87,6 +87,7 @@ Each agent keeps its own section: what it is doing, what is parked, and what com
 - **Done:** two forest-floor ferns and the forest plant lists (#382, 0.278.0, tree library 1.46.0), approved by the owner on hub #65, 30 December.
 - **Done:** products hold only the plant models they use (V3f d, #389, 0.281.0). The Kaiapoi seasons sample went from 409.1 MB to 12.5 MB, with byte-identical tiles.
 - **Done:** desert plants (#396, 0.288.0), their distant shapes (#408, 0.289.0) and nine more plants of the forest floor (#413, 0.290.0, tree library 1.48.0), approved by the owner on hub #65, 30 December.
+- **Done:** the scientific, English and te reo Māori names of every plant in the library's catalogue (0.290.1; asked for by the owner on hub #65, 30 December). Names in other local languages follow.
 - **Next:** checking the low plants in the pictures of each full-detail site. Shrubs join the scrub lists after #310.
 
 ### Documentation (`docs`)

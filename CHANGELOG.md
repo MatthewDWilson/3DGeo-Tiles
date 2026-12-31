@@ -2,6 +2,11 @@
 
 All notable changes to 3DGeo-Tiles are recorded here. The format loosely follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions follow [Semantic Versioning](https://semver.org); see `VERSIONING.md` for the project's policy and why it starts at 0.1.0.
 
+## [0.290.1] — 2026-12-31
+
+### Added
+- **The names of every plant in the tree library** (asked for by the owner on hub #65, 30 December 2026): the scientific name, English names, te reo Māori names for New Zealand's plants, the source of each, and links to Wikipedia and Wikidata. They are in the library's `catalogue.json`, in the [vegetation catalogue](docs/catalogue/vegetation.md) and, from the next 3DGeo-Flora release, in each model's `LICENCE.txt`. A check stops a plant from being added without a scientific name. No product changes.
+
 ## [0.290.0] — 2026-12-31
 
 ### Added
