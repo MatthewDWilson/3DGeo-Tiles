@@ -44,6 +44,7 @@ Models of well-known buildings that the project has made itself. [ADR 0156](../d
 | St Mary's Church, Parnell | Auckland | 0.09 m in any direction | 0.18 m | 14,694 | Out of copyright; opt-in and removed on request |
 | St Patrick's Basilica | Oamaru | 0.08 m in any direction | 1.29 m | 14,938 | Out of copyright; opt-in and removed on request |
 | St Joseph's Cathedral | Dunedin | 0.11 m in any direction; 0.08 m on the towers | 0.23 m; 0.32 m on the towers | 14,962 | Out of copyright; opt-in and removed on request |
+| Mona Vale homestead | Christchurch | 0.11 m in any direction; 0.12 m on the chimneys | 1.15 m; 1.45 m on the chimneys, most of which it loses | 7,850 | Out of copyright; opt-in and removed on request |
 | ChristChurch Cathedral, before the 2011 earthquakes (the default) | Christchurch | 0.18 m on the roofs that still stand | 0.21 m on the same roofs; no tower or west front, which are gone | 14,698 | Out of copyright; opt-in and removed on request |
 | ChristChurch Cathedral, as surveyed in December 2024 | Christchurch | 0.15 m (median, not RMSE) from a 1 m grid | 0.31 m (median) | 7,954 | As above |
 
@@ -982,3 +983,28 @@ Distance from the LiDAR points of 2021, in any direction, in metres:
 - **Sizes:** the roofs, parapets and pinnacles from LiDAR, and the rest from four photographs of 1912, 2007 and 2023, whose cameras were worked out from LiDAR.
 - **Not seen in a photograph:** the walls at the back and the ends of the two low arms. They are plain.
 - **Rights:** Petre died in 1918. We don't know who designed the later renewals: the concrete pinnacles and flying buttresses, and the aisle roofs.
+
+## Mona Vale homestead, Christchurch
+
+![Left: grey blocks with half of the roofs, and a cluster of tall towers at the back that are really trees. Right: the model, a brick and half-timbered house with orange tiled gables, a balcony over three arches, a carriage porch and four chimneys](../evidence/building-models/mona-vale-current-code.jpg)
+
+*Left: what the code makes today from the same LiDAR. Right: the model, from the north. Drawn with a simple script, not in the viewer. LiDAR: Christchurch City Council, Environment Canterbury and Toitū Te Whenua Land Information New Zealand, CC BY 4.0.*
+
+Joseph Clarkson Maddison designed this house, first called Karewa. It was built in 1899 and 1900, damaged in the earthquakes of 2010 and 2011, and opened again in 2016. The LiDAR was flown after the repairs.
+
+Distance from the LiDAR points of 2021 that the survey marks as building, in any direction, in metres:
+
+| Part | Points | The model, RMSE | Today's code, RMSE |
+|---|---|---|---|
+| All, above 11.8 m | 12,404 | 0.11 | 1.15 |
+| Main house | 8,492 | 0.09 | 1.20 |
+| South wing | 1,926 | 0.11 | 0.47 |
+| Low parts on the east | 1,701 | 0.20 | 1.51 |
+| Carriage porch | 264 | 0.06 | 0.36 |
+| Chimneys (some points are also in the rows above) | 205 | 0.12 | 1.45 |
+
+- **Why today's shape is so far off:** OpenStreetMap's outline of the house lies about 5 m too far west. The code cuts off the eastern edge of the house, and it builds the trees at the south end as towers. The model takes its position from LiDAR.
+- **What it adds:** the timbers, the balcony, the arches, the windows, the carriage porch with its railing, and the chimneys.
+- **Sizes:** the roofs, chimneys and porch from LiDAR, and the walls from six photographs, from the 1900s to 2020, whose cameras were worked out from LiDAR.
+- **Not seen in a photograph:** the east side and the low parts there, which are plain. The south wing is about 5 m longer than in the photograph of the 1900s, so its end wall has the old wall's timbers, moved.
+- **Rights:** Maddison died in 1923. We don't know who designed the carriage porch and the other later parts.

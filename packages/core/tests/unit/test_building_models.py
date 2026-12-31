@@ -29,6 +29,7 @@ DIGESTS = {
     "hokitika_clock_tower": "9124decc38808683",
     "knox_church_dunedin": "4fb06b225aa50125",
     "larnach_castle": "68e3e99d33470830",
+    "mona_vale": "c32cdde530ffba97",
     "national_tobacco_napier": "fb2d23fbcd5cbf1a",
     "old_bank_arcade_wellington": "3cbc65825f48a391",
     "old_government_buildings": "2c7f3bf70f81729b",
@@ -947,3 +948,29 @@ def test_st_josephs_dunedin_matches_its_measurements() -> None:
     assert front[:, 2].max() == pytest.approx(74.05, abs=1e-3)
     assert back[:, 2].max() == pytest.approx(73.42, abs=1e-3)
     assert m.bounds[1][2] + 51.8 == pytest.approx(76.58, abs=0.02)
+
+
+def test_mona_vale_matches_its_measurements() -> None:
+    """The heights and places that LiDAR gives for the ridges, the porch and the chimneys."""
+    m = models.build("mona_vale")
+    turn = np.radians(155.0)
+    c, s = np.cos(turn), np.sin(turn)
+
+    def points(material: str) -> np.ndarray:
+        v = np.concatenate([q.vertices for q in m.solids if q.material == material])
+        return np.stack([v[:, 0] * c + v[:, 1] * s, v[:, 1] * c - v[:, 0] * s, v[:, 2] + 9.8], 1)
+
+    tile, brick, roofing = points("tile"), points("brick"), points("roofing")
+    assert tile[:, 2].max() == pytest.approx(20.66, abs=1e-3)  # the cross ridge
+    for x, z in ((-5.65, 19.62), (5.45, 19.64), (0.0, 17.84)):  # the three garden gables
+        front = tile[(abs(tile[:, 0] - x) < 0.01) & (tile[:, 1] < 0)]
+        assert front[:, 2].max() == pytest.approx(z, abs=1e-3)
+    assert tile[:, 1].min() == pytest.approx(-0.62, abs=1e-3)
+    wing = tile[abs(tile[:, 0] + 5.8) < 0.01]
+    assert wing[:, 1].max() == pytest.approx(23.68, abs=1e-3)  # the end of the south wing
+    assert brick[:, 2].max() == pytest.approx(23.15, abs=1e-3)  # the middle chimney
+    west = brick[(brick[:, 0] > 8.5) & (brick[:, 2] > 20)]
+    assert west[:, 2].max() == pytest.approx(21.6, abs=1e-3)
+    porch = roofing[roofing[:, 0] > 9]
+    assert porch[:, 2].max() == pytest.approx(13.92, abs=1e-3)
+    assert m.bounds[1][2] + 9.8 == pytest.approx(23.15, abs=0.02)
