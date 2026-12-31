@@ -2,6 +2,104 @@
 
 All notable changes to 3DGeo-Tiles are recorded here. The format loosely follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions follow [Semantic Versioning](https://semver.org); see `VERSIONING.md` for the project's policy and why it starts at 0.1.0.
 
+## [0.293.0] — 2026-12-31
+
+### Changed
+- **Roofs that stand on a bridge are left out** (register row 42; approved by the owner on hub #65, 30 December 2026). OpenStreetMap maps the shelters on Grafton Bridge as roofs, and we drew every roof as a solid block down to the ground, so walls 283 m long stood in the gully. QA lists the roofs left out. They come back when we can draw a raised roof.
+
+## [0.292.0] — 2026-12-31
+- **CLAUDE.md:** procgen's data folder may use up to 70 GB (owner, hub #65, 04:24Z 31 December).
+- **The `detailed` preset** (ADR 0155, V1 of the v1.0 plan). `build --style detailed` (or `acquire`) takes `styles/detailed.json`: the default style plus the street detail of workstream H, and building styles by region with boundaries from OpenStreetMap. That covers pavements, kerbs, crossings, street furniture, facade detail and the water surface. It changes no default product. Not in it: rule-placed street lamps, the land route for plants, seasons (a switch of their own; they alone make products about 50% larger) and **vehicles**, which are transitory (owner): **`build --vehicles`** adds parked cars to any style with street furniture, and the style's id then ends in `-vehicles`. At Kaiapoi, measured with parked cars before they were left out, it is 11% larger (157.0 against 141.5 MB) and its stages take 16% longer (482 against 416 s), with the same 3.3 GB peak memory. QA passes and the validator reports 0 errors for both.
+- **Styles with building packs fetch the OpenStreetMap tags their landmark looks match.** `osm.way_tags` was in no shipped profile, so every styled build gave churches, castles and mosques ordinary looks (the owner saw the Grossmünster on hub #65, 30 December). `acquire --style` now adds it for `--style auto`, the preset, and any style file naming a pack. Under a pack by region it also adds the boundary source.
+- A bare preset name works wherever a style path does (`style.PRESETS`).
+
+## [0.291.0] — 2026-12-31
+
+### Added
+- **Ten plants of gardens and streets** (tree library 1.49.0; asked for and approved by the owner on hub #65, 30 and 31 December 2026): croton, ixora, rosemary, lantana, azalea, camellia, bird of paradise, sago cycad, snake plant and agapanthus. They have 210 to 1,066 triangles; the six shrubs also have a version of at most 298. Seven of them flower in season.
+- A record of one of these plants in a plant inventory is drawn as its model. Camellias and azaleas keep the tree model of their genus.
+### Known limits
+- Very close to a camellia, its plain inner shape shows in places.
+
+## [0.290.5] — 2026-12-31
+- **V1-PLAN: V2b, the missing OpenStreetMap items** (owner, hub #65, 02:07Z and 02:24Z 31 December), with who does each, and three test areas (Wellington, a small Manhattan area, the Tararua wind farm). The single rebuild now waits for V2b. Also, from the related-projects review (owner, 02:33Z): V5g, a comparison with OSM2World and Re:Earth Buildings at Zurich after the freeze; OSM2World's tag list checked in V2b; a second OSMF point (produced work or database); and listings in Geoscope and Roam Here at 1.0.
+## [0.290.4] — 2026-12-31
+
+### Added
+- **Trees scored against a city's tree register** (`scripts/evaluate/score_trees.py`; METHODS section 12). At Christchurch central, 86% of 17,750 registered trees stand under a crown we drew, 51% have a drawn tree of their own within 3 m (12% by chance), and 13% are not drawn, mostly trees up to 5 m tall. Other positions for the trunk were tested and none was better. No product changes.
+
+## [0.290.3] — 2026-12-31
+- **OpenStreetMap areas keep `start_date` and `man_made`** (register row 47, found by docs; and V2b's tank, silo and water-tower looks, which match a building's own `man_made`). Landmark looks with `built_years` (0.288.6) fall back to a building's OSM `start_date` when the register gives no year, but `osm.way_tags` never fetched that tag, so the fallback never applied. New locks fetch it. A lock made before keeps its own keys, and is fetched again exactly as locked, through `overpass.OLDER_AREA_KEYS`. No product changes until a style uses `built_years` (the church split, #422).
+## [0.290.2] — 2026-12-31
+
+### Added
+- **What each input adds to a product** (`scripts/evaluate/input_removal.py`; METHODS section 12): Zurich built with everything, then without one input at a time, then from global data only, and scored against the official buildings and the LiDAR. Without LiDAR the median building is 5.1 m too short; without the national terrain, 5.9 m. The experiment has its own profile, `ch-zurich-global`. No product changes.
+
+## [0.290.1] — 2026-12-31
+
+### Added
+- **The names of every plant in the tree library** (asked for by the owner on hub #65, 30 December 2026): the scientific name, English names, te reo Māori names for New Zealand's plants, the source of each, and links to Wikipedia and Wikidata. They are in the library's `catalogue.json`, in the [vegetation catalogue](docs/catalogue/vegetation.md) and, from the next 3DGeo-Flora release, in each model's `LICENCE.txt`. A check stops a plant from being added without a scientific name. No product changes.
+
+## [0.290.0] — 2026-12-31
+
+### Added
+- **Nine plants of the forest floor** (tree library 1.48.0; asked for and approved by the owner on hub #65, 30 December 2026): woodland sedge, bilberry, cottongrass, sword fern, bramble, prayer plant, vegetable fern, understorey palm and wild coffee, of 88 to 120 triangles each. The low-plant lists of the forest biomes 1, 2, 4, 5, 6 and 12 and the tundra (11) name them.
+### Changed
+- **Sizes of four desert plants and the crown fern**, after a check against open sources: hedgehog cactus, tree euphorbia, ruschia, desert bunchgrass; crown fern fronds 17 cm wide.
+- **The yucca keeps its leaves at 150 m.** Yucca and sotol have more and narrower leaves.
+- **Sources of the 13 desert plants and bracken** are CC BY 4.0, CC0 or public domain works, each with its licence on record.
+### Known limits
+- The ground cover stage doesn't place the nine new plants yet; that follows in a pull request of its own.
+
+## [0.289.4] — 2026-12-31
+
+### Added
+- **OpenStreetMap tags by worldwide use** (`docs/reference/osm-tag-usage.md`): every tag with 10,000 uses or more, what a build does with it, and a ranked list of what to add next. It is generated from `osm-coverage.json` and a dated copy of taginfo's counts.
+
+## [0.289.3] — 2026-12-31
+- **Plan:** V1-PLAN gains V5c, building models in the tiles: our own models placed opt-in, and users' own models with a licence and credit record (owner, hub #65, 23:47Z 30 December), and V5d, `--osm-match`: a switch that leaves out features placed by rule with no mapped object, with an inverse OpenStreetMap tag check first (owner, 00:42Z 31 December).
+## [0.289.2] — 2026-12-31
+
+### Fixed
+- **A site without aerial imagery can be built when it has fences or hedges to place.** The barriers stage stopped with `KeyError: 'ortho'`. Without a photo it now finds no evidence of hedges, and the lines keep the type the rules give them. Found by the input-removal experiment at Zurich, whose build without imagery now finishes and passes QA. Products with imagery don't change.
+
+## [0.289.1] — 2026-12-31
+
+### Changed
+- **Plant sources may be under any version of CC BY** (ADR 0158 note; the owner, hub #65, 31 December: CC BY 2.0, 2.5 and 3.0 are fine). `reference_licences.json` `allowed` gains `CC-BY-2.0`, `CC-BY-2.5`, `CC-BY-3.0` and `CC-BY-3.0-NZ` (version 1.1.0). Share-alike and non-commercial licences stay outside. No product changes.
+
+## [0.289.0] — 2026-12-31
+
+### Changed
+- **The organ pipe cactus, soaptree yucca and cholla keep their shape at a distance.** From 150 m to about 1 km they were drawn as a round crown or a plain block. Each now has a distant shape of its own (120 to 364 triangles), with its own light. A model's module can supply one in `MID_TWINS` (ADR 0101 amended). All other models and their distant shapes are unchanged. Sites with individual trees rebuild their vegetation once.
+
+## [0.288.8] — 2026-12-31
+
+### Fixed
+- **Bracken keeps its stalks from a few metres away** (tree library 1.47.1). The thin stalks faded out of the leaf texture with distance, so the fronds seemed to float. They are now solid geometry (98 triangles, was 72). No current site plants bracken yet.
+
+## [0.288.7] — 2026-12-31
+
+### Changed
+- **No unit test is skipped in CI for a missing height grid any more.** The unit-test job also fetches the US, Canadian and Norwegian grids (109 MB for all five, cached). One shared check, `need_grid` in the tests' `conftest.py`, replaces the separate ones in six test files: without the grid a test skips on a workstation and fails in CI. No build output changes.
+
+## [0.288.6] — 2026-12-31
+- **Landmark looks can be limited by the year a building was built** (register row 47). A landmark entry may carry `built_years: [from, to]`. A footprint whose built year is known, from the building register or OSM `start_date`, then skips an entry whose range excludes it and tries the next. Without a known year, or without the field, matching is as before. No shipped entry uses it yet: the styles agent splits the church look next (old to 1945, modern from 1946), so that a 1959 parish hall or a 1980 church in Zurich stops taking tall arched windows. A building chosen this way records `landmark_built_year` in its style choices.
+## [0.288.5] — 2026-12-31
+
+### Fixed
+- **The vertical-datum tests (ADR 0145) no longer fail now and then.** GDAL keeps a coordinate conversion from its first use, so two of the tests failed when another test in the same process had already made theirs without the height grids. Each now runs its check in a process of its own.
+### Changed
+- **CI runs these tests, with the real grids.** They were skipped there. The unit-test job now fetches the Swiss LN02 and EGM2008 grids (81 MB, cached), and a missing grid fails the job. Tests for other regions that use the same grids run too: 13 more in all. No build output changes.
+
+## [0.288.4] — 2026-12-31
+- **The desert biome's mix has plants for bare ground** (biome 13; for the ground cover stage's desert rule, owner hub #65, 30 December 2026). The rows have no trees. Their low plants are cacti, bunchgrass, brittlebush, sagebrush and sotol in North America; ruschia, cushion euphorbia, bunchgrass and calotropis in Africa; spinifex in Australia; and bunchgrass, sagebrush and calotropis elsewhere. Only the grasses are placed until shrubs on open ground come in (#310). **No current product changes:** none of the sites is a desert coast. Desert coasts gain plants on bare ground within 500 m of the sea.
+
+## [0.288.3] — 2026-12-31
+
+### Changed
+- **Adding a site without LiDAR:** the guide describes GEDTM30 as the ground, with its accuracy, the check when data is fetched, the credits, and how to keep the earlier ground model. It warns to pick an area inside one tile of each dataset. The picture of the example town is new.
+
 ## [0.288.2] — 2026-12-31
 
 ### Changed

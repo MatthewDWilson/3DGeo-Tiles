@@ -12,6 +12,7 @@ import shapely
 from shapely.geometry import LineString, Point, Polygon, box
 
 from three_dgeo_tiles.furniture import rules
+from three_dgeo_tiles.style import PRESETS
 
 SPEC = {
     "classes": {
@@ -228,7 +229,8 @@ def test_style_schema_checks_signs_and_no_style_sets_them() -> None:
 
     styles = default_style_path().parent
     schema = json.loads((styles / "schema.json").read_text())
-    for path in sorted(styles.glob("*.json")):
+    # ADR 0155: the detailed preset turns the street detail on, so it is left out
+    for path in sorted(p for p in styles.glob("*.json") if p.stem not in PRESETS):
         if path.name != "schema.json":
             furn = json.loads(path.read_text()).get("furniture", {})
             assert "signs" not in furn, path.name

@@ -117,3 +117,40 @@ def test_an_areas_box_is_read_from_its_aoi_file(cov: Any) -> None:
         xmin, ymin, xmax, ymax = cov.aoi_bbox(ROOT / f"aois/{area}.geojson")
         assert -180 <= xmin < xmax <= 180 and -90 <= ymin < ymax <= 90
         assert xmax - xmin < 0.2 and ymax - ymin < 0.2
+
+
+@pytest.fixture(scope="module")
+def usage() -> Any:
+    return json.loads((ROOT / "docs/reference/osm-usage.json").read_text(encoding="utf-8"))
+
+
+def test_usage_page_is_current(cov: Any, doc: Any, usage: Any) -> None:
+    page = (ROOT / "docs/reference/osm-tag-usage.md").read_text(encoding="utf-8")
+    assert page == cov.render_usage(doc, usage), "run scripts/catalogue/osm_coverage.py"
+
+
+def test_every_gap_is_counted_and_not_drawn_yet(doc: Any, usage: Any) -> None:
+    status = {t["tag"]: t["status"] for t in doc["tags"]}
+    for g in doc["gaps"]:
+        for tag in g["tags"]:
+            assert tag in usage["counts"], tag
+            assert status.get(tag) != "drawn", f"{tag} is drawn: take it off the list of gaps"
+
+
+def test_use_is_counted_by_key_and_by_value(cov: Any) -> None:
+    asked = []
+
+    def ask(path: str, **q: Any) -> Any:
+        asked.append((path, q["key"], q.get("value")))
+        if path == "key/values":
+            return {"data_until": "2026-01-02T00:00:00Z", "data": [{"value": "a", "count": 7}]}
+        return {"data": [{"type": "nodes", "count": 1}, {"type": "all", "count": 3}]}
+
+    got, until = cov.count_usage(["k", "k=a", "k=rare"], ask)
+    assert got == {"k": 3, "k=a": 7, "k=rare": 3}
+    assert until == "2026-01-02T00:00:00Z"
+    assert asked == [
+        ("key/stats", "k", None),
+        ("key/values", "k", None),
+        ("tag/stats", "k", "rare"),
+    ]

@@ -75,6 +75,7 @@ def build_context(
     style_path: Path | None = None,
     aoi_id: str | None = None,
     overrides: dict[str, Any] | None = None,
+    vehicles: bool = False,
 ) -> BuildContext:
     """``aoi_id`` (``--aoi-id``, or the source profile's) selects the default lock,
     ``work/<aoi_id>/resolve/source_lock.json``; give it or ``lock_path`` (ADR 0079)."""
@@ -109,5 +110,5 @@ def build_context(
         work_root=work_root or data_dir() / "work" / lock.aoi_id,
         config=config,
         grid=Grid.load(_repo_path(region.grid)),
-        style=load_style(style_path, country=region.country),
+        style=load_style(style_path, country=region.country, vehicles=vehicles),
     )

@@ -181,13 +181,12 @@ def test_b3dm_buildings_keep_orthometric_heights() -> None:
 
 @pytest.mark.parametrize("region", ["nz", "ch", "lu"])
 def test_b3dm_ellipsoidal_heights_become_the_regions_heights(
-    monkeypatch: pytest.MonkeyPatch, region: str
+    monkeypatch: pytest.MonkeyPatch, region: str, need_grid
 ) -> None:
     """Ordinary 3D Tiles: the content's height is ellipsoidal, and the geoid gives H."""
     monkeypatch.setenv(crs.REGION_ENV, region)
     reg = crs.region()
-    if not (crs.proj_grid_dir() / reg.geoid_grid).is_file():
-        pytest.skip(f"geoid grid not fetched (pixi run fetch-geoid --region {region})")
+    need_grid()
     vertical = crs.vertical_transformer()
     x, y = reg.check_point
     xyh = np.array([[x, y, 40.0], [x + 10, y, 40.0], [x + 10, y + 10, 46.5]])
@@ -243,10 +242,9 @@ def test_lidar_inputs_pick_named_members(tmp_path: Path) -> None:
 
 
 @pytest.mark.usefixtures("lu")
-def test_luxembourg_heights_use_egm2008_with_proj_horizontal() -> None:
+def test_luxembourg_heights_use_egm2008_with_proj_horizontal(need_grid) -> None:
     reg = crs.region()
-    if not (crs.proj_grid_dir() / reg.geoid_grid).is_file():
-        pytest.skip("EGM2008 grid not fetched (pixi run fetch-geoid --region lu)")
+    need_grid()
     t = crs.vertical_transformer()
     assert "vgridshift" in t.definition and reg.geoid_grid in t.definition
     lon, lat, h = t.transform(*reg.check_point, 0.0)
