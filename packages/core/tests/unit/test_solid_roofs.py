@@ -172,6 +172,26 @@ def test_summary(cleaned: tuple[solid.Cleaned, Any]) -> None:
     assert s["buildings"] == len(out.left_out)
 
 
+def test_what_a_laser_passes_through_is_not_only_trees(tmp_path: Path) -> None:
+    """A greenhouse and the open frame of a large hall look like leaves over ground (Tucson)."""
+    polys = {
+        "shed": _outline(0, 0, 10),
+        "greenhouse": _outline(30, 0, 10),
+        "hall": _outline(60, 0, 15),
+    }
+    parts: list[tuple[Any, int, Any]] = []
+    for x, size in ((0, 10), (30, 10), (60, 15)):
+        t = _tree(x, 0, size, 2, 9)
+        parts += [(t, 6, _tree_echoes(len(t))), (_tree(x, 0, size, 0.0, 0.05, n=2500), 2, True)]
+    kinds = {"shed": "shed", "greenhouse": "greenhouse", "hall": None}
+    laz = _write(tmp_path / "in.laz", parts)
+    out = solid.clean([laz], polys, CFG, tmp_path / "out.laz", kinds)
+    assert out.no_roof == {"shed": True}
+    assert out.structure == ["greenhouse", "hall"]
+    assert list(out.left_out) == ["shed"]
+    assert solid.clean([laz], polys, CFG, tmp_path / "o2.laz").no_roof["greenhouse"]
+
+
 def test_a_spire_stays_and_a_tree_goes(tmp_path: Path) -> None:
     """Both stand over a roof and neither has a solid surface. The spire's points are
     mostly single echoes, the tree's are not."""

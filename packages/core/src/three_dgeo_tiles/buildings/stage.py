@@ -1049,7 +1049,8 @@ def process_batch(job: dict[str, Any]) -> dict[str, Any]:
     trees: solid.Cleaned | None = None
     if job.get("solid_roofs") and job["laz"]:
         # A survey without tree classes: everything below sees only the solid points.
-        trees = solid.clean(job["laz"], polys, job["solid_roofs"], batch_dir / "solid.laz")
+        kinds = {b["feature_id"]: b["mapped_class"] for b in job["buildings"]}
+        trees = solid.clean(job["laz"], polys, job["solid_roofs"], batch_dir / "solid.laz", kinds)
         job = {**job, "laz": [str(trees.path)]}
     roofer_out = run_batch(
         {
@@ -2947,6 +2948,7 @@ class BuildingsStage:
                     "wkb": shapely.to_wkb(row.geometry, hex=True),
                     "height_m": None if pd.isna(hm) else float(hm),
                     "num_floors": None if pd.isna(nf) else int(nf),
+                    "mapped_class": _str_or_none(row["class"]),
                     # a height that Microsoft or Google estimated says "model" (row 65 review)
                     "height_modelled": record_height_modelled(
                         _str_or_none(row.get("source_properties"))

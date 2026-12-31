@@ -17,7 +17,11 @@ kept only if it lies on, or just beside, a **solid surface**:
    small parts of the roof stay.
 4. An outline left with fewer than ``MIN_ROOF_POINTS`` has no roof that can be seen, if at
    least ``min_multi_share`` of its points come from pulses with several echoes, as leaves
-   give. With fewer, it is a small or rough roof, and keeps all its points.
+   give. With fewer, it is a small or rough roof, and keeps all its points. Where the
+   ground is seen as well, only trees stand there, unless the outline is larger than
+   ``only_trees_max_m2`` or mapped as something a laser passes through
+   (``see_through``: a greenhouse). Those keep all their points: at Tucson, nine
+   greenhouses and the open steel frame of a hall.
 5. What would be left out must look like leaves (:func:`leaves`): at least
    ``min_leaf_share`` of the points that stand over the solid roof come from pulses with
    several echoes. A spire, a tower or a plant room on the roof has few, and then the
@@ -178,9 +182,15 @@ def ground_share(g: BaseGeometry, ground_xy: FloatArray) -> float:
 
 
 def clean(
-    laz: Sequence[str], polys: Mapping[str, BaseGeometry], cfg: Mapping[str, Any], path: Path
+    laz: Sequence[str],
+    polys: Mapping[str, BaseGeometry],
+    cfg: Mapping[str, Any],
+    path: Path,
+    kinds: Mapping[str, str | None] | None = None,
 ) -> Cleaned:
-    """Write the ground points and the solid building points around ``polys`` to ``path``."""
+    """Write the ground points and the solid building points around ``polys`` to ``path``.
+    ``kinds`` gives the mapped class of each building."""
+    kinds = kinds or {}
     near = shapely.union_all([shapely.box(*g.buffer(LAZ_MARGIN_M).bounds) for g in polys.values()])
     parts = []
     for f in laz:
@@ -217,7 +227,15 @@ def clean(
             solid[mine[roof[mine]]] = True
             continue
         seen = ground_share(polys[ids[k]], xyz[mine[~roof[mine]], :2])
-        out.no_roof[ids[k]] = seen >= float(cfg["min_ground_share"])
+        gone = seen >= float(cfg["min_ground_share"])
+        if gone and (
+            polys[ids[k]].area > float(cfg["only_trees_max_m2"])
+            or kinds.get(ids[k]) in cfg["see_through"]
+        ):
+            solid[mine[roof[mine]]] = True
+            out.structure.append(ids[k])
+            continue
+        out.no_roof[ids[k]] = gone
     order = np.argsort(fi, kind="stable")
     starts = np.searchsorted(fi[order], np.arange(m + 1))
     for k in np.flatnonzero((kept >= MIN_ROOF_POINTS) & (kept < total)):
