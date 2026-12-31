@@ -64,7 +64,13 @@ from three_dgeo_tiles.buildings.cityjson import (
     mesh_lod,
     read_cityjsonseq,
 )
-from three_dgeo_tiles.buildings.lod1 import Heights, extrude, lod1_heights, raster_cells
+from three_dgeo_tiles.buildings.lod1 import (
+    Heights,
+    extrude,
+    lod1_heights,
+    raster_cells,
+    record_height_modelled,
+)
 from three_dgeo_tiles.buildings.official import (
     OfficialBuilding,
     covered_share,
@@ -1079,8 +1085,9 @@ def process_batch(job: dict[str, Any]) -> dict[str, Any]:
         # Under a bridge the DSM shows the deck, not this building.
         own_dsm = None if fid in under_deck else dsm
         h: Heights = lod1_heights(
-            fp, dem, own_dsm, c6[:, 2], b["height_m"], b["num_floors"], lidar_xy=c6[:, :2]
-        )
+            fp, dem, own_dsm, c6[:, 2], b["height_m"], b["num_floors"], lidar_xy=c6[:, :2],
+            record_height_modelled=bool(b.get("height_modelled")),
+        )  # fmt: skip
         rgba, n_px, spread = (
             colour.roof_evidence(ortho, fp) if ortho else (colour.ROOF_FALLBACK_RGBA, 0, 0.0)
         )
@@ -2592,7 +2599,7 @@ class BuildingsStage:
     # 32: roofer 1.1.0-beta.2, and the surface check against cranes (ADR 0016)
     # 33: a bridge deck's points are left out of the buildings below it (ADR 0016, #381)
     # 34: open roofs that stand on a bridge are left out (ADR 0016)
-    algorithm_version = "34"
+    algorithm_version = "35"  # 35: estimated record heights say "model"
     writes_tileset = True  # tiles.version enters the fingerprint (ADR 0087)
     # context (ADR 0072): each building's context label selects its style rule
     upstream: tuple[str, ...] = ("prepare", "features", "terrain", "context")
@@ -2911,6 +2918,10 @@ class BuildingsStage:
                     "wkb": shapely.to_wkb(row.geometry, hex=True),
                     "height_m": None if pd.isna(hm) else float(hm),
                     "num_floors": None if pd.isna(nf) else int(nf),
+                    # a height that Microsoft or Google estimated says "model" (row 65 review)
+                    "height_modelled": record_height_modelled(
+                        _str_or_none(row.get("source_properties"))
+                    ),
                     "l3": [cell.ix, cell.iy],
                     "group": facade_group(
                         _str_or_none(row.get("subtype")), _str_or_none(row["class"])
