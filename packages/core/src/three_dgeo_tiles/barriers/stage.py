@@ -115,7 +115,10 @@ def _sample_points(line: BaseGeometry, step: float) -> npt.NDArray[np.float64]:
 
 def barrier_evidence(job: Mapping[str, Any]) -> dict[str, Any]:
     """Worker: per line, the share of samples where the photo is green and the nDSM is
-    in the hedge band, and the median nDSM there."""
+    in the hedge band, and the median nDSM there. Nothing without a photo (``ortho``
+    None): the lines then keep the type that the rules give them."""
+    if not job["ortho"]:
+        return {"lines": {}}
     ev = job["evidence"]
     lines = [(fid, shapely.from_wkb(bytes.fromhex(w))) for fid, w in job["lines"]]
     if not lines:
@@ -342,7 +345,9 @@ class BarriersStage:
                 "lines": items,
                 "dem": str(prep.dir / prep.outputs["dem"]["file"]),
                 "dsm": str(prep.dir / prep.outputs["dsm"]["file"]),
-                "ortho": str(prep.dir / prep.outputs["ortho"]["file"]),
+                "ortho": str(prep.dir / prep.outputs["ortho"]["file"])
+                if "ortho" in prep.outputs
+                else None,
                 "evidence": dict(cfg["evidence"]),
             }
             for c, items in sorted(groups.items())

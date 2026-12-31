@@ -45,6 +45,8 @@ from three_dgeo_tiles.vegetation.stage import TREE_MODELS
 
 FORMAT = 1
 DOWNLOADS = "https://github.com/MatthewDWilson/3DGeo-Flora/releases/download"
+#: Names of the languages in ``common_names``, for ``LICENCE.txt``.
+LANGUAGES = {"en": "English", "mi": "Te reo Māori", "haw": "Hawaiian"}
 CATALOGUE = ("models.json", "taxa.json", "catalogue.json")
 SOURCES = Path(__file__).parent / "spike_instancing" / "texture_sources.json"
 CREDIT = "3DGeo-Flora contributors"
@@ -83,6 +85,7 @@ def notice(name: str, entry: Mapping[str, Any]) -> str:
     for a model that it generated."""
     text = (
         f"{name} {entry['version']}, from the 3DGeo-Flora plant library\n"
+        f"{plant_names(entry)}"
         f"Licence: {entry['licence']} ({entry['licence_url']})\n"
         f"Credit: {entry['credit']}\n"
     )
@@ -91,6 +94,17 @@ def notice(name: str, entry: Mapping[str, Any]) -> str:
         made = f"EZ-Tree {EZ_TREE.rpartition('@')[2]} ({EZ_TREE_URL})"
         text += f"\nThe geometry was generated with {made}, whose notice follows.\n\n{ez}"
     return text
+
+
+def plant_names(entry: Mapping[str, Any]) -> str:
+    """The lines of ``LICENCE.txt`` that name the plant, the scientific name first."""
+    sci = entry.get("scientific_name")
+    lines = [f"Scientific name: {sci or 'none: ' + entry['no_scientific_name']}"]
+    for lang, names in sorted(entry.get("common_names", {}).items()):
+        lines.append(f"{LANGUAGES.get(lang, lang)}: {', '.join(names)}")
+    if entry.get("wikipedia"):
+        lines.append(f"Read more: {entry['wikipedia']}")
+    return "\n".join(lines) + "\n"
 
 
 class Assets:
@@ -171,13 +185,14 @@ def build_release(
                 "licence": cat["licence"],
                 "credit": cat["credit"],
                 "source": entry["source"],
+                **{k: cat[k] for k in inst.NAME_FIELDS if k in cat},
                 "files": ld.model_files(src, name),
                 "textures": ld.model_textures(src, entry),
                 "drawing_fields": ld.drawing_fields(entry),
             }
             was = old["models"].get(name, {})
-            same = ("version", "model_sha256", "licence", "credit")
-            if all(was.get(k) == rec[k] for k in same):
+            same = ("version", "model_sha256", "licence", "credit", *inst.NAME_FIELDS)
+            if all(was.get(k) == rec.get(k) for k in same):
                 return name, rec | {k: was[k] for k in _ASSET}
             files = {f: (src / f).read_bytes() for f in rec["files"]}
         made = json.loads(files[f"{name}.json"])["generator"]

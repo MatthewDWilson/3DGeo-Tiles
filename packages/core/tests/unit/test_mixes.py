@@ -58,16 +58,26 @@ def test_wetlands_have_wetland_plants() -> None:
                 assert r.low and not r.trees, (name, r.realm)
 
 
-def test_temperate_forest_has_ferns_and_other_forest_does_not() -> None:
-    """The two ferns are the library's only forest-floor plants, and suit temperate forest."""
+def test_forest_has_forest_floor_plants_of_its_climate() -> None:
+    """Temperate forest keeps its ferns; tropical plants stay in tropical forest and the
+    northern ones out of it; New Zealand's own list is unchanged."""
     ferns = {"crown_fern", "bracken"}
+    tropical = {"prayer_plant", "wild_coffee", "understorey_palm", "vegetable_fern"}
+    northern = {"bilberry", "bramble", "cottongrass", "sword_fern", "woodland_sedge"}
     for name, rs in mixes.all_rows().items():
         for r in rs:
+            low = set(r.low)
+            if name not in ("biome-01.yml", "biome-02.yml"):
+                assert not low & tropical, (name, r.land, r.realm)
+            else:
+                assert not low & northern, (name, r.land, r.realm)
             if r.land == ["forest"]:
                 if name in ("biome-04.yml", "biome-05.yml"):
-                    assert set(r.low) == ferns, (name, r.realm, r.leaf_type)
+                    assert low & ferns, (name, r.realm, r.leaf_type)
+                    if r.realm == "Australasia":
+                        assert low == ferns, name
                 elif name in ("biome-01.yml", "biome-06.yml"):
-                    assert not r.low, (name, r.realm)
+                    assert low, (name, r.realm)
 
 
 def _file(tmp: Path, name: str, text: str) -> Path:

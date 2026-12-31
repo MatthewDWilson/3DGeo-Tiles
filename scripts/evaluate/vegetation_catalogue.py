@@ -116,6 +116,18 @@ def _json(path: Path) -> Any:
     return json.loads(path.read_text(encoding="utf-8"))
 
 
+def _names(rec: dict[str, Any], genus: str) -> str:
+    """A plant's names for the table: the scientific one, with its Wikipedia page, then the
+    first English and the first Māori name."""
+    sci = f"*{rec.get('scientific_name') or genus}*" if genus else ""
+    if rec.get("wikipedia"):
+        page = rec["wikipedia"].replace("(", "%28").replace(")", "%29")
+        sci = f"[{sci}]({page})"
+    common = rec.get("common_names", {})
+    others = list(dict.fromkeys(common[k][0] for k in ("en", "mi", "haw") if common.get(k)))
+    return "<br>".join([sci, ", ".join(others)] if others else [sci])
+
+
 def model_rows() -> list[dict[str, str]]:
     """One row for every model of ``models.json``, sorted by family, genus and name.
 
@@ -137,6 +149,7 @@ def model_rows() -> list[dict[str, str]]:
             {
                 "family": rec.get("family") or family_of.get(genus) or "",
                 "genus": genus,
+                "names": _names(rec, genus),
                 "name": name,
                 "kind": str(m.get("kind", "tree")),
                 "form": str(rec.get("form") or "").replace("_", " "),
@@ -215,6 +228,9 @@ def page() -> str:
         f"{count('kind', 'tree')} trees, {count('kind', 'shrub')} shrubs and "
         f"{count('kind', 'grass')} grasses and other tufts.",
         "",
+        "- **Plant:** the scientific name of the plant the model was drawn from, linked to "
+        "Wikipedia, then its English name and, for New Zealand plants, its Māori name. "
+        "`catalogue.json` has more names, and the source of each.",
         "- **Kind:** `tree`, `shrub` or `grass`, as in `models.json`.",
         "- **Made:** *exported* models are made with EZ-Tree, apart from the jacaranda, which "
         "is from Poly Haven. *Generated* models come from this project's own code.",
@@ -236,12 +252,11 @@ def page() -> str:
         )
     md += [
         "",
-        "| Family | Genus | Model | Kind | Crown form | Size | Regions | Made | Licence | Since |",
+        "| Family | Plant | Model | Kind | Crown form | Size | Regions | Made | Licence | Since |",
         "|---|---|---|---|---|---|---|---|---|---|",
     ]
     for r in rows:
-        genus = f"*{r['genus']}*" if r["genus"] else ""
-        cells = [r["family"], genus, f"`{r['name']}`", r["kind"], r["form"], r["size"],
+        cells = [r["family"], r["names"], f"`{r['name']}`", r["kind"], r["form"], r["size"],
                  r["regions"], r["source"], r["licence"], r["added_in"]]  # fmt: skip
         md.append("| " + " | ".join(c or "–" for c in cells) + " |")
     md += [

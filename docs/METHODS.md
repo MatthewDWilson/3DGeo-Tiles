@@ -162,7 +162,7 @@ These adapters are not in the table yet:
 | `ept` | USGS point clouds in Entwine format |
 | `tnm` | USGS 1 m ground-model tiles |
 | `arcgis_image` | Orthophotos from an ArcGIS ImageServer |
-| `modelled_terrain` | Ground, surface and points modelled from global rasters, for sites without LiDAR (ADR 0097) |
+| `modelled_terrain` | Ground, surface and points modelled from global rasters, for sites without LiDAR (ADR 0097). With `ground_url`, the ground is that model (GEDTM30, ADR 0153) and the rest is built on it |
 | `overpass` | OpenStreetMap tags and boundaries at a fixed date (ADR 0131, ADR 0142) |
 
 Notes on specific adapters:
@@ -2194,7 +2194,7 @@ Each rule line is tested against the aerial photo and the nDSM. The lines are gr
 4. The evidence share is the fraction of stations that agree. The line is a hedge if the share is at least 0.6 (`share_min`).
 5. The hedge's height is the median height of the agreeing stations, clamped to 0.8–3.0 m.
 
-Evidence only adds hedges. Fences are too thin for the 1 m DSM, and their colours too varied in the photo, to be detected reliably ([ADR 0038](decisions/0038-m10-fences-hedges-walls.md)).
+Without imagery there is no evidence, and the rule lines keep the types the rules give them. Evidence only adds hedges. Fences are too thin for the 1 m DSM, and their colours too varied in the photo, to be detected reliably ([ADR 0038](decisions/0038-m10-fences-hedges-walls.md)).
 
 #### 9.6 Types, heights and colours
 
@@ -3028,6 +3028,81 @@ Results from version 0.260.2, both sites built without their official buildings 
   - Luxembourg: 2.01 to 1.11 m, and 12 to 5.
   - Blocks more than 3 m too low stay at 6 and 2.
 - **Code:** `scripts/evaluate/score_buildings.py`; tests in `packages/core/tests/unit/test_score_buildings.py`.
+
+#### What each input adds: the input-removal experiment (V5e of the v1.0 plan)
+
+`scripts/evaluate/input_removal.py` builds one site with everything, then once per input with that input taken away, then from building outlines and global data only. All builds use one source lock, so only the removed input differs. An input the pipeline can't do without is replaced by its global stand-in.
+
+Zurich, eight builds, none of them using the official 3D buildings (31 December 2026, version 0.285.0; the build without imagery also has the fix released in 0.289.2, without which it stops):
+
+![Six scores for the eight Zurich builds](evidence/input-removal/zurich.png)
+
+| Build | Buildings found | Roof level, median / RMSE (m) | Height above ground, median / RMSE (m) | Ground, median / RMSE (m) | Trees on real canopy | Real canopy drawn | Roof colour from imagery | Same building type |
+|---|---|---|---|---|---|---|---|---|
+| Everything | 96.8% | +0.09 / 1.11 | +0.00 / 0.00 | −0.00 / 0.22 | 99.2% of 14,768 | 85.9% | 98.4% | 100.0% |
+| No LiDAR | 96.8% | −3.33 / 7.19 | −5.14 / 8.92 | −0.00 / 0.22 | 94.6% of 3,108 | 47.5% | 98.3% | 97.9% |
+| No national terrain | 96.4% | +0.10 / 1.41 | −5.91 / 7.25 | +4.20 / 5.71 | 98.5% of 9,987 | 71.2% | 98.5% | 98.7% |
+| No imagery | 96.8% | +0.09 / 1.11 | +0.00 / 0.00 | −0.00 / 0.22 | 99.2% of 14,768 | 85.9% | 0.0% | 100.0% |
+| No building register | 96.8% | +0.09 / 1.11 | +0.00 / 0.00 | −0.00 / 0.22 | 99.2% of 14,768 | 85.9% | 98.4% | 63.9% |
+| No regional style | 96.8% | +0.09 / 1.11 | +0.00 / 0.00 | −0.00 / 0.22 | 99.2% of 14,768 | 85.9% | 98.4% | 100.0% |
+| Outlines and global data, with the style | 96.8% | −1.06 / 5.80 | −8.76 / 10.93 | +4.20 / 5.71 | 95.9% of 2,608 | 45.2% | 47.4% | 35.9% |
+| Outlines and global data only | 96.8% | −3.58 / 6.39 | −11.76 / 13.35 | +4.20 / 5.71 | 95.9% of 2,608 | 45.2% | 47.4% | 35.9% |
+
+- **Reference:** roof levels are scored against swissBUILDINGS3D, and ground and trees against the swisstopo LiDAR. The build with everything uses that LiDAR, so its own tree and ground scores are not independent.
+- **Compared with the full build, not with the truth:** height above ground and building type.
+- **Roof level and height above ground differ:** roof level is in metres above sea level. Without the national terrain, the roofs stay at the right level because the LiDAR places them, but the ground under them is too high. The median building is then 5.9 m too short. The roof level alone doesn't show this.
+- **Roof colour:** counted on the buildings where the full build doesn't reject the photo colour. It rejects the mixed colours of 983 tall buildings (ADR 0031).
+
+What each input adds at this site:
+
+- **LiDAR** adds the building heights and roofs, and most trees. Without it, 3,108 trees are drawn instead of 14,768, and the median building is 5.1 m too short.
+- **The national terrain** adds the ground, and with it the height of buildings and trees above it. The global terrain (GEDTM30) is 4.2 m too high in this dense city.
+- **Imagery** adds the roof colours. No other score changes.
+- **The building register** adds the building type: without it, 36% of the buildings get another one.
+- **The regional style** changes roof colours and construction choices, which none of these scores measure. It adds height only where nothing measures it: with global data only, the median error above ground is −8.8 m with the style and −11.8 m without.
+
+Limits: one dense European city, one build per variant. A site with other buildings, slopes or forest can give another order.
+
+Two changes these results point to, neither made yet:
+
+- **Storeys from the register when there is no LiDAR.** The builds without LiDAR ignore the storeys the register records. Over 4,760 buildings, storeys × 3 m + 2.5 m gives a median error of +2.6 m and an RMSE of 4.9 m, for the 95% that have them. The fixed 6 m default gives −12.0 and 13.7 m.
+- **Ground from the LiDAR when there is no national terrain.** The LiDAR has ground points, but such a build takes its ground from the global model.
+
+**Code:** `scripts/evaluate/input_removal.py` (`build`, `score`, `table`, `figure`); tests in `packages/core/tests/unit/test_input_removal.py`.
+
+#### Trees against a city's tree register (V5(d) of the v1.0 plan)
+
+`scripts/evaluate/score_trees.py <product> --register <points> --aoi <outline> [--height COL] [--crown COL] [--reach 3]` compares the drawn trees with a tree register that the build did not use.
+
+- **Found:** the registered tree has a drawn tree of its own within 3 m. One drawn tree answers for one registered tree at most.
+- **By chance:** the same share after moving the register 15 to 40 m in eight directions. Dense trees match anything, so read each share against this.
+- **No false trees counted:** a register lists a city's own trees, not private ones, so a drawn tree missing from it is not an error.
+
+Christchurch central, against the City Council's Tree (OpenData) layer (CC BY 4.0, downloaded 31 December 2026). The trees are from the vegetation stage of version 0.289.4, run on the site's cached inputs (LiDAR of 2020–2021). Counted: standing trees with no planting date from June 2020 on.
+
+| | All standing trees | Last inspected 2018 to 2023 |
+|---|---|---|
+| Registered trees | 17,750 | 4,666 |
+| Under a drawn crown or canopy patch (by chance) | 85.8% (45%) | 79.7% (32%) |
+| Found within 3 m (by chance) | 50.7% (12%) | 56.7% (11%) |
+| Height, drawn minus registered: median / RMSE | +0.65 / 3.86 m | +0.58 / 2.49 m |
+| Crown diameter, drawn minus registered: median / RMSE | +1.5 / 4.3 m | +1.5 / 3.5 m |
+
+What became of all 17,750 registered trees, by their registered height:
+
+| Height | Found | Drawn, but its middle is over 3 m away | In the crown of another registered tree | In a canopy patch only | Not drawn |
+|---|---|---|---|---|---|
+| All | 51% | 15% | 11% | 10% | 13% |
+| Up to 5 m | 36% | 7% | 11% | 13% | 32% |
+| 5 to 10 m | 58% | 10% | 14% | 12% | 6% |
+| 10 to 20 m | 61% | 21% | 9% | 7% | 2% |
+| Over 20 m | 47% | 41% | 6% | 5% | 1% |
+
+- **Trees over 5 m are nearly all there.** Of the trees that are not drawn, 81% are up to 5 m tall: we draw no tree under 3 m, and a young street tree gives few LiDAR points.
+- **Tall trees are often a few metres from the registered position.** A tree is put under the highest point of its crown. We tested five other points, such as the crown's middle with and without weighting by height, on 8,902 crowns that hold exactly one registered tree. The best was about 0.3 m nearer at the median. The same test with the register moved gives about the same gain, so it says nothing about the trunk. The highest point stays.
+- **Neighbours merge.** Where crowns touch, two trees are often drawn as one, which also makes the drawn crowns wider.
+- **Limits of the register:** 97% of its positions are marked approximate, so part of every distance is its own. 16% of the trees were last inspected before 2010, and heights agree better for the recently inspected ones.
+- **Code:** `scripts/evaluate/score_trees.py`; tests in `packages/core/tests/unit/test_score_trees.py`.
 
 #### Terrain scored against LiDAR ground
 
