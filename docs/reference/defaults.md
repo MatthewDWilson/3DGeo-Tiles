@@ -109,6 +109,7 @@ it as `false` when it is absent. Every other switch above is in the file or the 
 | `transport.bridges.end_pin_m` | `1.0` | a deck end this close to the DEM is joined to the ground |
 | `transport.bridges.max_extend_m` | `15.0` | a higher end is moved up to this far to the abutment |
 | `transport.bridges.max_grade` | `0.08` | deck slope limit: removes what the DSM sees above the deck |
+| `transport.bridges.max_grade_marked` | `0.12` | the same for decks that the survey marks as a bridge |
 | `transport.bridges.max_grade_stairs` | `0.8` | the same for stairs mapped as a bridge |
 | `transport.bridges.thickness_m` | `1.0` | skirt and underside depth below the deck top |
 | `transport.bridges.ground_cut_below_m` | `2.0` | ground roads are cut under deck parts lower than this |

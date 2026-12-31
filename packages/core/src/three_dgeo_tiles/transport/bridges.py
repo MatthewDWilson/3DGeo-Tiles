@@ -22,8 +22,9 @@ meets the draped road; an end higher than that (the Overture range starts or sto
 mid-span) keeps its measured height, and the step is recorded (``end_step_m``).
 Last, the profile is limited to ``max_grade``: it becomes its lower envelope with that
 slope, which removes anything the DSM sees *above* the deck (an overpass, trees) while
-keeping real ramps. Stations more than ``OCCLUDED_M`` above that envelope are treated
-as occluded and re-interpolated from the others before the envelope is taken again.
+keeping real ramps. Decks that the survey marks may be steeper (:func:`deck_source`).
+Stations more than ``OCCLUDED_M`` above that envelope are treated as occluded and
+re-interpolated from the others before the envelope is taken again.
 
 **Under an open roof** (a shelter over a footpath on the bridge) the DSM is the roof, not
 the deck: the footpaths of Grafton Bridge at Auckland were drawn up to 3 m above the road
@@ -311,14 +312,22 @@ def deck_source(
     width_m: float,
     dsm: Callable[[Any, Any], FloatArray],
     cfg: Mapping[str, Any],
-) -> Callable[[Any, Any], FloatArray]:
-    """The surface to measure a deck on: that of marked decks where the survey marks at
-    least ``MARKED_SHARE`` of its stations as a bridge, and the surface model otherwise."""
+    stairs: bool = False,
+) -> tuple[Callable[[Any, Any], FloatArray], float]:
+    """The surface to measure a deck on, and how steep the deck may be.
+
+    Where the survey marks at least ``MARKED_SHARE`` of the stations as a bridge, that is
+    the surface of marked decks and ``max_grade_marked``: no tree is taken for the deck
+    there, so a real ramp is not flattened. Otherwise it is the surface model and
+    ``max_grade``. ``stairs`` may be as steep as ``max_grade_stairs`` on either."""
+    steep = float(cfg["max_grade_stairs"] if stairs else cfg["max_grade"])
     if not isinstance(dsm, DeckProbe) or dsm.marked is None or dsm.surface is None:
-        return dsm
+        return dsm, steep
     *_, xs, ys = _stations(line, width_m, cfg)
     marked = np.isfinite(dsm.marked(xs.ravel(), ys.ravel())).reshape(xs.shape).any(axis=1)
-    return dsm.surface if marked.mean() >= MARKED_SHARE else dsm
+    if marked.mean() < MARKED_SHARE:
+        return dsm, steep
+    return dsm.surface, steep if stairs else float(cfg["max_grade_marked"])
 
 
 def deck_profile(
@@ -329,10 +338,10 @@ def deck_profile(
     cfg: Mapping[str, Any],
     stairs: bool = False,
 ) -> DeckProfile:
-    """Measure the deck profile of one bridge part (module docstring). ``stairs`` may be as
-    steep as ``max_grade_stairs``."""
+    """Measure the deck profile of one bridge part (module docstring). Its surface and its
+    steepest slope come from :func:`deck_source`."""
     st, cx, cy, xs, ys = _stations(line, width_m, cfg)
-    dsm = deck_source(line, width_m, dsm, cfg)
+    dsm, grade = deck_source(line, width_m, dsm, cfg, stairs)
     length = float(line.length)
     vals = dsm(xs.ravel(), ys.ravel()).reshape(xs.shape)
     with np.errstate(all="ignore"):
@@ -355,7 +364,6 @@ def deck_profile(
         if z[k] - ground[k] <= pin:
             z[k] = ground[k]
             pinned[k] = True
-    grade = float(cfg["max_grade_stairs"] if stairs else cfg["max_grade"])
     limited = grade_envelope(st, z, grade)
     occluded = (z - limited > OCCLUDED_M) & ~pinned
     if occluded.any():
@@ -414,7 +422,7 @@ class DeckHeights:
         ):
             return plain, MEASURED
         beside = self._neighbours(deck)
-        source = deck_source(deck.line, deck.width_m, self.dsm, self.cfg)
+        source, grade = deck_source(deck.line, deck.width_m, self.dsm, self.cfg, deck.stairs)
         used = {"roof": False, "beside": False}
 
         def dsm(x: FloatArray, y: FloatArray) -> FloatArray:
@@ -435,7 +443,8 @@ class DeckHeights:
             v[under] = z
             return v
 
-        prof = deck_profile(deck.line, deck.width_m, dsm, self.dem, self.cfg, deck.stairs)
+        cfg = {**self.cfg, "max_grade": grade}
+        prof = deck_profile(deck.line, deck.width_m, dsm, self.dem, cfg)
         if not used["roof"]:
             return plain, MEASURED
         if prof.source == "fallback":

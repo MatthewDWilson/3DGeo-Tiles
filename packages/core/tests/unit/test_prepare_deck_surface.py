@@ -165,6 +165,42 @@ def test_a_marked_deck_under_an_open_roof(tmp_path: Path) -> None:
     assert heights.profile(deck)[0].z == pytest.approx(np.full(20, 6.0))
 
 
+def _ramp(tmp_path: Path, marked: bool, grade: float) -> tuple[DeckProbe, dict[str, float]]:
+    """A deck that climbs from 2 m at ``grade`` along 40 m, the same in both rasters."""
+    ramp = np.tile(2.0 + grade * (np.arange(40) + 0.5), (10, 1))
+    files = [str(_raster(tmp_path / "dsm.tif", ramp)), str(tmp_path / "d.tif")]
+    t = rasterio.transform.from_origin(1000.0, 2010.0, 1.0, 1.0)
+    kind = {"driver": "GTiff", "dtype": "float32", "crs": "EPSG:32612", "nodata": NODATA}
+    with rasterio.open(files[1], "w", height=10, width=40, count=2, transform=t, **kind) as ds:
+        ds.write((ramp if marked else np.full_like(ramp, NODATA)).astype(np.float32), 1)
+        ds.write(ramp.astype(np.float32), 2)
+    cfg = yaml.safe_load((Path(__file__).parents[4] / "config" / "pipeline.yml").read_text())
+    return DeckProbe(files, (1000.0, 2000.0, 1040.0, 2010.0)), cfg["transport"]["bridges"]
+
+
+@pytest.mark.parametrize(
+    ("marked", "stairs", "grade", "steepest"),
+    [
+        (True, False, 0.11, 0.11),  # a real ramp is kept
+        (True, False, 0.30, 0.12),
+        (False, False, 0.11, 0.08),  # it may be a tree
+        (True, True, 0.50, 0.50),  # stairs keep their own limit on either surface
+        (False, True, 0.50, 0.50),
+    ],
+)
+@pytest.mark.parametrize("roof", [False, True])
+def test_only_marked_decks_may_be_steeper_than_a_road(
+    tmp_path: Path, marked: bool, stairs: bool, grade: float, steepest: float, roof: bool
+) -> None:
+    probe, cfg = _ramp(tmp_path, marked, grade)
+    deck = DeckLine(shapely.LineString([(1001, 2005), (1039, 2005)]), 2.0, stairs=stairs)
+    roofs = [shapely.box(1018, 2000, 1021, 2010)] if roof else []
+    ground = lambda x, y: np.zeros(len(x))  # noqa: E731
+    got = DeckHeights([deck], roofs, probe, ground, cfg, 2.0).profile(deck)[0]
+    slopes = np.diff(got.z) / np.diff(got.stations)
+    assert slopes.max() == pytest.approx(steepest, abs=0.02 * steepest + 0.002)
+
+
 def test_surface_files(tmp_path: Path) -> None:
     prep = SimpleNamespace(dir=tmp_path, outputs={"dsm": {"file": "dsm_1m.tif"}})
     assert surface_files(prep) == (str(tmp_path / "dsm_1m.tif"), "")  # type: ignore[arg-type]
