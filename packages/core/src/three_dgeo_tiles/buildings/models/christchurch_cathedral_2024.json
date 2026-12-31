@@ -1,0 +1,156 @@
+{
+ "name": "christchurch_cathedral_2024",
+ "title": "ChristChurch Cathedral",
+ "city": "Christchurch",
+ "country": "NZL",
+ "completed": 1904,
+ "ids": {
+  "osm": [
+   "w30366472"
+  ],
+  "wikidata": "Q1077977",
+  "overture": [
+   "e6124c0d-ad5f-45cf-92a3-5ce09722ee3d"
+  ]
+ },
+ "state": {
+  "group": "christchurch-cathedral",
+  "label": "after the earthquakes, repair paused",
+  "from": "2024-12-09",
+  "to": null,
+  "default": false
+ },
+ "anchor": {
+  "lon": 172.637224,
+  "lat": -43.5309426,
+  "region": "nz",
+  "horizontal_crs": "EPSG:2193",
+  "easting": 1570686.59,
+  "northing": 5180158.27,
+  "vertical_crs": "EPSG:7839",
+  "height_m": 5.25,
+  "height_reference": "NZVD2016; the ground round the church, which is nearly level (half of the ground points of 2020 within 30 m lie between 5.23 and 5.37 m)",
+  "method": "Where the ridges of the nave and the transepts cross, from LiDAR points on the four roofs"
+ },
+ "height_m": 25.25,
+ "model_licence": "CC-BY-4.0",
+ "model_credit": "3DGeo-Tiles building models",
+ "capture_method": "Measured from LiDAR and modelled in code.",
+ "made_by": "Written as code by the project's docs agent (Claude Opus 5.6) from the inputs listed here, 31 December 2026. No other 3D model was used or opened.",
+ "inputs": [
+  {
+   "kind": "lidar",
+   "title": "Canterbury - Christchurch LiDAR 1m DSM (2024-2025), tile BX24_10000_0202",
+   "author": "Toitū Te Whenua Land Information New Zealand, Aerial Surveys, Environment Canterbury",
+   "licence": "CC-BY-4.0",
+   "url": "https://nz-elevation.s3-ap-southeast-2.amazonaws.com/canterbury/christchurch_2024-2025/dsm_1m/2193/collection.json",
+   "date": "2024-12-09 to 2025-01-19",
+   "used_for": "which parts stood in December 2024, the nave's end and the covers"
+  },
+  {
+   "kind": "lidar",
+   "title": "Christchurch, Canterbury, New Zealand 2020-2021 LiDAR",
+   "author": "Christchurch City Council and Environment Canterbury Regional Council (copyright), Toitū Te Whenua Land Information New Zealand; collected by Landpro; distributed by OpenTopography and LINZ",
+   "licence": "CC-BY-4.0",
+   "url": "https://doi.org/10.5069/G9KD1W3T",
+   "date": "2020-12-18 to 2021-02-17",
+   "used_for": "position, direction and all roofs that still stood"
+  },
+  {
+   "kind": "lidar",
+   "title": "Christchurch and Selwyn, Canterbury, New Zealand 2015 LiDAR",
+   "author": "Environment Canterbury Regional Council (copyright); collected by AAM New Zealand Limited; distributed by OpenTopography and LINZ",
+   "licence": "CC-BY-3.0",
+   "url": "https://doi.org/10.5069/G9JQ0XZV",
+   "date": "2015-10-05 to 2015-11-07",
+   "used_for": "checking the direction, the ridges and which parts still stood (licence: Creative Commons Attribution 3.0 New Zealand)"
+  },
+  {
+   "kind": "photograph",
+   "title": "Christ Church Cathedral, 2013.jpg",
+   "author": "karlnorling, Brooklyn, USA",
+   "licence": "CC-BY-2.0",
+   "url": "https://commons.wikimedia.org/wiki/File:Christ_Church_Cathedral,_2013.jpg",
+   "date": "2013-12-30",
+   "used_for": "measured: windows of the north side",
+   "sha1": "0682a4e1d2b8bde4ed4dbf1463c1cebfbeda2885"
+  },
+  {
+   "kind": "photograph",
+   "title": "Old Christchurch Cathedral 1 (31285838496).jpg",
+   "author": "Tony Hisgett, Birmingham, UK",
+   "licence": "CC-BY-2.0",
+   "url": "https://commons.wikimedia.org/wiki/File:Old_Christchurch_Cathedral_1_(31285838496).jpg",
+   "date": "2016-11-15",
+   "used_for": "windows of the south side",
+   "sha1": "4a9832ca54cbf06d51c1eae9509bdc838c9a5c17"
+  },
+  {
+   "kind": "photograph",
+   "title": "Christ Church Cathedral from the side, 24 February 2011.jpg",
+   "author": "Gabriel",
+   "licence": "CC-BY-2.0",
+   "url": "https://commons.wikimedia.org/wiki/File:Christ_Church_Cathedral_from_the_side,_24_February_2011.jpg",
+   "date": "2011-02-24",
+   "used_for": "the north porch",
+   "sha1": "547e44db5249b804eb5c181d0cd1fae30918413c"
+  }
+ ],
+ "accuracy": [
+  "A median of 0.15 m from the 1,305 one-metre cells of the 2024 to 2025 survey that lie on the model, and 0.10 m from the 584 of them that aren't at an edge (90% within 0.45 m). The survey was used to decide what stands and to place the covers, but not to shape the other roofs.",
+  "A guess, because no open photograph of the outside after 2022 was found: the wall that closes the west end, the colours of the covers, how deep the crossing's cover is, and that windows look as they did before.",
+  "Left out: steel frames, scaffolding, fences and cranes.",
+  "The state may have begun earlier than its date, which is the first day of the survey. In the survey of December 2020 to February 2021 the vestries still stood. What has changed since January 2025 isn't known.",
+  "On 31 December 2026 a fix in the shared code changed how some end faces are cut into triangles, so the model's checksum went from 6f52d5f90d3a8258 to 9c01a4d69b2e90fe. The second check was made on the first of these. The points, the materials and the number of triangles are the same."
+ ],
+ "rights": {
+  "architects": [
+   {
+    "name": "Sir George Gilbert Scott",
+    "died": 1878,
+    "note": "Drew the first design, 1859 to 1864 (Heritage New Zealand, List No. 46, which gives all the years here)."
+   },
+   {
+    "name": "Robert Speechly",
+    "died": 1884,
+    "note": "Resident architect from 1864, supervised the foundations."
+   },
+   {
+    "name": "Benjamin Woolfield Mountfort",
+    "died": 1898,
+    "note": "Supervising architect from 1873. Changed the design: the stone spire, the tower's balconies and pinnacles, the turret by the south porch, the patterned slates."
+   },
+   {
+    "name": "Cyril Mountfort",
+    "died": 1920,
+    "note": "Supervised the chancel, transepts and apse, finished in 1904."
+   }
+  ],
+  "design_copyright": "Expired for everything modelled, by New Zealand's term (life plus 50 years) and by the policy's test, life plus 70. William Fitzjohn Crisp was Speechly's partner until 1868; no source read gives him a part in this design, and his year of death wasn't found. The covers and the closing wall are plain temporary works. The reinstatement's new designs are not modelled.",
+  "panorama_table": "Not needed, because the design's copyright has expired. New Zealand, Buildings: yes (Wikimedia Commons, Freedom of panorama table, read 31 December 2026).",
+  "heritage_law": "Historic Place Category 1, List No. 46 (Heritage New Zealand). The listing states no limit on images of the building.",
+  "trademarks": "Not searched yet. New Zealand's register asks for a captcha before a search by words, so the project's owner makes the search, for 'ChristChurch Cathedral' and 'Christ Church Cathedral'. Other countries' registers were not searched.",
+  "owner_terms": "Owned by the Church Property Trustees for the Anglican Diocese of Christchurch. The reinstatement project's website (christchurchcathedral.org.nz, home and privacy pages) and the diocese's page on the trustees, read on 31 December 2026, have no rule about photographs, images or the name. Nothing from these websites was used.",
+  "other": "People, vehicles, signs, statues, the bells, and everything inside the building are not modelled.",
+  "archived": "Copies of the photographs' licence details and of the pages read on 31 December 2026 are kept by the docs agent outside the repository."
+ },
+ "decision": {
+  "outcome": "use",
+  "design": "expired",
+  "opt_in": true,
+  "remove_on_request": true,
+  "release_alone": "after letters",
+  "conditions": [
+   "For looking at the building's history. It isn't the default.",
+   "A letter goes to the Church Property Trustees before the model is released on its own, for example on Zenodo, as a courtesy.",
+   "The cathedral's name and shape are not used in the project's branding, product names, logos or thumbnails."
+  ],
+  "filled_by": "docs agent, 31 December 2026",
+  "approved_by": "The project's owner, in general, before seeing it: 'Great, yes, let's do both' (hub #65, 00:45 UTC 31 December 2026). After seeing both models: 'Both look good. Please merge' (hub #65, 02:10 UTC 31 December 2026).",
+  "second_check": "Passed. styles agent, 31 December 2026 (12:20 UTC). Rights and sources checked against the landmark policy (section 6.3) at #472 head 52d22c19; the licence, author and sha1 of its 3 Wikimedia Commons inputs confirmed on Commons the same day (all CC BY 2.0 to 4.0, CC0 or public domain; none share-alike).",
+  "open_points": [
+   "The search of New Zealand's trade mark register, which the project's owner makes."
+  ]
+ },
+ "checked": "2026-12-31"
+}

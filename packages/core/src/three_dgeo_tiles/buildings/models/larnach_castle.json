@@ -1,0 +1,117 @@
+{
+ "name": "larnach_castle",
+ "title": "Larnach Castle",
+ "city": "Dunedin",
+ "country": "NZL",
+ "completed": 1887,
+ "ids": {
+  "osm": [
+   "w288613442"
+  ],
+  "wikidata": "Q1759455",
+  "overture": []
+ },
+ "anchor": {
+  "lon": 170.6271963,
+  "lat": -45.8616644,
+  "region": "nz",
+  "horizontal_crs": "EPSG:2193",
+  "easting": 1415812.494,
+  "northing": 4918584.489,
+  "vertical_crs": "EPSG:7839",
+  "height_m": 299.5,
+  "height_reference": "NZVD2016; the ground in front of the stairs. The ground behind the castle is about 3 m lower",
+  "method": "The axis of the round turret on the tower, from its walls and flagpole in the LiDAR points"
+ },
+ "height_m": 24.2,
+ "model_licence": "CC-BY-4.0",
+ "model_credit": "3DGeo-Tiles building models",
+ "capture_method": "Measured from LiDAR and modelled in code.",
+ "made_by": "Written as code by the project's docs agent (Claude Opus 5.6) from the inputs listed here, 31 December 2026. No other 3D model was used or opened.",
+ "inputs": [
+  {
+   "kind": "lidar",
+   "title": "Otago Coastal Catchments, New Zealand 2021 LiDAR (NZ21_OtagoCC), tiles CL2_CE17_2021_1000_2742 and _2842",
+   "author": "Otago Regional Council, Toitū Te Whenua Land Information New Zealand; distributed by OpenTopography and LINZ",
+   "licence": "CC-BY-4.0",
+   "url": "https://doi.org/10.5069/G9Q52MT4",
+   "date": "2021",
+   "used_for": "position, direction, outline, all roofs, tower, turret, battlements, chimneys and the slope of the stairs"
+  },
+  {
+   "kind": "photograph",
+   "title": "Larnach Castle and fountain.jpg",
+   "author": "Pseudopanax at English Wikipedia",
+   "licence": "public domain",
+   "url": "https://commons.wikimedia.org/wiki/File:Larnach_Castle_and_fountain.jpg",
+   "date": "2013-10-01",
+   "used_for": "the whole front: windows, verandah posts, chimneys",
+   "sha1": "30bf70b4625c2d44f2ced8892b19380a58e68fac"
+  },
+  {
+   "kind": "photograph",
+   "title": "Larnach Castle.Dunedin. (14332550591).jpg",
+   "author": "Bernard Spragg. NZ from Christchurch, New Zealand",
+   "licence": "CC0-1.0",
+   "url": "https://commons.wikimedia.org/wiki/File:Larnach_Castle.Dunedin._(14332550591).jpg",
+   "date": "2008-09-24",
+   "used_for": "the front and the tower's north side, colours",
+   "sha1": "dd605c4995eea6278a225eaccd4a3c51845baf19"
+  },
+  {
+   "kind": "photograph",
+   "title": "Larnach Castle entrance.jpg",
+   "author": "Pseudopanax at English Wikipedia",
+   "licence": "public domain",
+   "url": "https://commons.wikimedia.org/wiki/File:Larnach_Castle_entrance.jpg",
+   "date": "2013-10-01",
+   "used_for": "the tower's front, the door and the stairs",
+   "sha1": "c02a086603d965e27ce418a754045a55932cbd2f"
+  }
+ ],
+ "accuracy": [
+  "Measured parts: a median of 0.07 m from the 13,385 LiDAR points inside the castle's OpenStreetMap outline, 90% within 0.26 m, and an RMSE of 0.22 m. 406 points were left out as trees by their height and place. The model was shaped from the same points, so this isn't an independent test. No older open survey was found to test it against.",
+  "Windows, door, verandah, battlement spacing and colours of the front: read from photographs, about 0.3 m.",
+  "The sides, the back and the low wings are plain walls, because no open photograph was found that shows them. The verandahs along the sides are glazed or walled there in a way the model does not show.",
+  "The top 4 m are the flagpole. The turret ends 20.25 m above the anchor."
+ ],
+ "rights": {
+  "architects": [
+   {
+    "name": "Robert Arthur Lawson",
+    "died": 1902,
+    "note": "Architect (Heritage New Zealand, List No. 2190, which gives his years as 1833 to 1902)."
+   },
+   {
+    "name": "Nathaniel Young Armstrong Wales",
+    "died": 1903,
+    "note": "Of Mason and Wales; the ballroom wing, 1887 (Heritage New Zealand names 'Wales of Mason and Wales'; the firm's website gives his years as 1832 to 1903)."
+   }
+  ],
+  "design_copyright": "Expired, by New Zealand's term (life plus 50 years) and by the policy's test, life plus 70. Heritage New Zealand calls the outside of the main building 'relatively unmodified'. No designer is named for the glazing of the verandahs (1875). The dates of the low blocks at the south end and behind the castle were not found; the model shows them only as plain blocks with roofs. If any of these blocks is later, the model takes only its measured mass. The carvings by the Godfrey family are not modelled.",
+  "panorama_table": "Not needed, because the design's copyright has expired. New Zealand, Buildings: yes (Wikimedia Commons, Freedom of panorama table, read 31 December 2026).",
+  "heritage_law": "Historic Place Category 1, List No. 2190 (Heritage New Zealand). The listing states no limit on images of the building.",
+  "trademarks": "New Zealand register searched on 31 December 2026 (IPONZ), by title ('larnach castle' as a phrase, and 'larnach*') and by owner ('larnach*'). LARNACH CASTLE is a registered word mark of Larnach Castle Limited (727360, class 35: shops, giftware, advertising). An older mark, 88734, is cancelled. Both case pages were opened and neither shows a picture. The other cases found by title are expired or abandoned. The model uses the name only to say which building it is. Other countries' registers were not searched.",
+  "other": "The stone lions and eagles, coats of arms, lace ironwork, lamps, garden and fountain are not modelled.",
+  "owner_terms": "Privately owned (the Barker family). The castle's website (larnachcastle.co.nz, read 31 December 2026) has no rule about photographs, images or models: its disclaimer page is empty and its booking conditions are silent. Its privacy policy was not read. Nothing from the website was used, and the project took no photographs there.",
+  "archived": "Copies of the photographs' licence details and the trade mark searches, read on 31 December 2026, are kept by the docs agent outside the repository."
+ },
+ "decision": {
+  "outcome": "use",
+  "design": "expired",
+  "opt_in": true,
+  "remove_on_request": true,
+  "release_alone": "after letters",
+  "conditions": [
+   "A letter goes to Larnach Castle Limited before the model is released on its own, for example on Zenodo, as a courtesy.",
+   "The castle's name and shape are not used in the project's branding, product names, logos or thumbnails. The name is a registered trade mark."
+  ],
+  "filled_by": "docs agent, 31 December 2026",
+  "approved_by": "The project's owner, in general: 'I would like us to do a range of models for key buildings' (hub #65, 22:16 UTC 30 December 2026). After seeing it: 'Thanks, these are good to merge' (hub #65, 23:52 UTC 30 December 2026).",
+  "second_check": "Passed. styles agent, 31 December 2026 (12:20 UTC). Rights and sources checked against the landmark policy (section 6.3) at #472 head 52d22c19; the licence, author and sha1 of its 3 Wikimedia Commons inputs confirmed on Commons the same day (all CC BY 2.0 to 4.0, CC0 or public domain; none share-alike).",
+  "open_points": [
+   "No early open photograph was found to compare the outside with. DigitalNZ, the National Library and Te Papa could not be searched by our tools."
+  ]
+ },
+ "checked": "2026-12-31"
+}

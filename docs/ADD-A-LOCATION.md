@@ -327,6 +327,7 @@ Data gives the shapes. A style gives the look: wall and roof colours, windows, r
 | `--style styles/canterbury.json` | A regional style. The folder also has `switzerland`, `luxembourg`, `sonoran`, `eastern-ontario` and `amazon`. |
 | `--style auto` | Each building takes the building style pack for the place it stands in, found from OpenStreetMap boundaries ([ADR 0144](decisions/0144-style-auto.md)). Everything else is as in the default style. |
 | `--style auto-naturalearth` | The same, with Natural Earth boundaries |
+| `--style detailed` | The default style with street detail and `--style auto`. [detail.md](detail.md) explains it, and how to add the same detail to a regional style, the seasons and vehicles. |
 
 **Give `--style auto` to `acquire` as well as `build`,** because it needs the boundary data:
 

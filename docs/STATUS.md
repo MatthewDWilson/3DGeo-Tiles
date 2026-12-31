@@ -71,6 +71,9 @@ Each agent keeps its own section: what it is doing, what is parked, and what com
 - **Done (0.279.0):** #368, low plants chosen by the land map (ADR 0151 step 6; v1.0 plan item 7). With `vegetation.species_from_land` on, the ground cover stage plants the site's mix on scrub, wetland and the water edge. Kaiapoi: 19,290 low plants, validator 0 errors and 0 warnings. Grassland from global land cover is not planted (register #361, row 23); the forest-floor ferns follow in their own PR.
 - **Done (0.279.1):** #386, the OpenStreetMap coverage list checked again (V2 c): 15 classes with a furniture model or wires move to optional, Christchurch and Zurich are recounted, and the check fails when a furniture model's class is not in the list. No product changes.
 - **Parked:** #310, shrubs on open ground. It returns as part of V3s.
+- **Done (0.299.0):** #401, forest-floor ferns placed by the land map (ADR 0135 amendment). With `vegetation.species_from_land` on, bracken and crown fern stand under mapped forest where the surface grid shows canopy; a site without a surface grid skips the rule. The owner asked for more ferns in the understorey; that follows with the forest-floor plants.
+- **Done (0.300.0):** #410, landmark buildings draw their look's own windows (ADR 0157; building style library 0.48.0). With a building style on, a church takes the windows its look names (`lancet` or `arched`) and not the office grid; a low wall gets one row. Register #361, row 45.
+- **Done (0.304.0):** #451, street furniture on a bridge stands on its deck (ADR 0112 amendment; register #361 row 50). Grafton Bridge, Auckland: the 18 mapped street lamps stand at 68.8 to 71.9 m and not on the gully floor; 3 mapped lamps with no level over a high deck stay on the ground and are listed in QA `on_bridges`; only furniture files differ; validator 0 errors. Items placed along a street near a bridge end are covered by unit tests only.
 
 ### Workstream I, regional building styles (`styles`)
 - **Leads:** V8. Supports V3s with land cover mappings.
@@ -88,7 +91,7 @@ Each agent keeps its own section: what it is doing, what is parked, and what com
 - **Done:** kānuka and mānuka models (#333, 0.263.0, tree library 1.43.0).
 - **Done:** the script that packs the library for 3DGeo-Flora (#354, 0.264.3); m12 publishes with it.
 - **Done:** wetland plants (#356, 0.269.0, tree library 1.45.0), approved by the owner on hub #65, 29 December.
-- **Library fetch (V3f b, PR #373):** `pixi run fetch-library` downloads and checks the library release pinned in `flora.lock.json` (3DGeo-Flora v1.45.0; 624 files, 46 s here). A Kaiapoi sample with the season slider, built from it and from named folders, has identical tiles, models and textures.
+- **Library fetch (V3f b, PR #373):** `pixi run fetch-library` downloads and checks the library release pinned in `flora.lock.json` (3DGeo-Flora v1.45.0; 624 files, 46 s here; v1.49.0, published 31 December with the plant names, 989 files, is pinned by #450). A Kaiapoi sample with the season slider, built from it and from named folders, has identical tiles, models and textures.
 - **Done:** two forest-floor ferns and the forest plant lists (#382, 0.278.0, tree library 1.46.0), approved by the owner on hub #65, 30 December.
 - **Done:** products hold only the plant models they use (V3f d, #389, 0.281.0). The Kaiapoi seasons sample went from 409.1 MB to 12.5 MB, with byte-identical tiles.
 - **Done:** desert plants (#396, 0.288.0), their distant shapes (#408, 0.289.0) and nine more plants of the forest floor (#413, 0.290.0, tree library 1.48.0), approved by the owner on hub #65, 30 December.

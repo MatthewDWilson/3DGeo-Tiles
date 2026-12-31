@@ -151,7 +151,7 @@ The shipped mixes cover all 14 of the world's biomes, and all of them are estima
    ```
    In the vegetation stage's `vegetation_qa.json`, `species_from_land` shows which mixes were used and for how many trees. `no_shape_match` counts the trees that a mix had no matching shape for. If it is high, add species of the missing shape.
 
-   In the ground cover stage's `groundcover_qa.json`, `from_land` shows the mix used for each kind of land. `unknown_models` lists the low plants that the stage couldn't place. Today that includes the two ferns that the shipped mixes name for temperate forest, so forest gets no low plants yet.
+   In the ground cover stage's `groundcover_qa.json`, `from_land` shows the mix used for each kind of land. `unknown_models` lists the low plants that the stage couldn't place: names that are not tuft models in the library (shrubs, for example, which the stage doesn't place yet). `forest_off_canopy` counts the forest plants left out because no tree stands near them.
 
 The stage files are under `$THREEDGEO_DATA_DIR/work/<aoi_id>/`, in `landcover/`, `vegetation/` and `groundcover/`.
 

@@ -278,8 +278,8 @@ def test_generic_landmarks_enter_the_pack_hash_only_when_present(tmp_path: Any) 
 # ---------------------------------------- the shipped generic landmark looks (ADR 0136)
 
 SHIPPED_GENERIC = [
-    "castle", "japanese-castle", "country-house", "church", "mosque", "temple", "stadium",
-    "glasshouse", "silo", "hangar",
+    "castle", "japanese-castle", "country-house", "church", "church-modern", "mosque", "temple",
+    "stadium", "glasshouse", "silo", "hangar",
 ]  # fmt: skip
 
 
