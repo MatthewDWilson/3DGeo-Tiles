@@ -4,6 +4,10 @@ All notable changes to 3DGeo-Tiles are recorded here. The format loosely follows
 
 ## [Unreleased]
 - **V1-PLAN: V2b, the missing OpenStreetMap items** (owner, hub #65, 02:07Z and 02:24Z 31 December), with who does each, and three test areas (Wellington, a small Manhattan area, the Tararua wind farm). The single rebuild now waits for V2b. Also, from the related-projects review (owner, 02:33Z): V5g, a comparison with OSM2World and Re:Earth Buildings at Zurich after the freeze; OSM2World's tag list checked in V2b; a second OSMF point (produced work or database); and listings in Geoscope and Roam Here at 1.0.
+## [0.290.1] — 2026-12-31
+
+### Added
+- **The names of every plant in the tree library** (asked for by the owner on hub #65, 30 December 2026): the scientific name, English names, te reo Māori names for New Zealand's plants, the source of each, and links to Wikipedia and Wikidata. They are in the library's `catalogue.json`, in the [vegetation catalogue](docs/catalogue/vegetation.md) and, from the next 3DGeo-Flora release, in each model's `LICENCE.txt`. A check stops a plant from being added without a scientific name. No product changes.
 
 ## [0.290.0] — 2026-12-31
 
