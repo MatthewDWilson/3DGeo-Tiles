@@ -1,0 +1,135 @@
+{
+ "name": "criterion_hotel_oamaru",
+ "title": "Criterion Hotel",
+ "city": "Oamaru",
+ "country": "NZL",
+ "completed": 1877,
+ "ids": {
+  "osm": [
+   "w322999488"
+  ],
+  "wikidata": "Q1140506",
+  "overture": [
+   "0edc378f-6118-460f-9662-9d89baa3a9bd"
+  ]
+ },
+ "anchor": {
+  "lon": 170.9701822,
+  "lat": -45.1029034,
+  "region": "nz",
+  "horizontal_crs": "EPSG:2193",
+  "easting": 1440306.0,
+  "northing": 5003614.0,
+  "vertical_crs": "EPSG:7839",
+  "height_m": 6.1,
+  "height_reference": "NZVD2016; the footpath on Tyne Street. Harbour Street falls to about 0.3 m below it",
+  "method": "A whole-metre point near the middle of the building. The directions of the fronts come from the edges of the parapet and the cornice in LiDAR"
+ },
+ "height_m": 12.26,
+ "model_licence": "CC-BY-4.0",
+ "model_credit": "3DGeo-Tiles building models",
+ "capture_method": "Measured from LiDAR and modelled in code.",
+ "made_by": "Written as code by the project's docs agent (Claude Opus 5.6) from the inputs listed here, 1 January 2027. No other 3D model was used or opened.",
+ "inputs": [
+  {
+   "kind": "lidar",
+   "title": "Coastal Catchments, Otago, New Zealand 2021 (NZ21_OtagoCC), tile CL2_CC18_2021_1000_0943",
+   "author": "Otago Regional Council, Toitū Te Whenua Land Information New Zealand (2022); collected by AAM, distributed by OpenTopography and LINZ",
+   "licence": "CC-BY-4.0",
+   "url": "https://doi.org/10.5069/G9Q52MT4",
+   "date": "2021-09-28 UTC (from the time stamps of the points)",
+   "used_for": "position and direction; every roof, the parapet, the cornice, the gable and the ground; the heights and distances from which the cameras of the photographs were worked out"
+  },
+  {
+   "kind": "lidar",
+   "title": "Otago LiDAR 1m DSM (2016), tile CC18_10000_0105",
+   "author": "Aerial Surveys, Otago Regional Council, Toitū Te Whenua Land Information New Zealand",
+   "licence": "CC-BY-4.0",
+   "url": "https://nz-elevation.s3-ap-southeast-2.amazonaws.com/otago/otago_2016/dsm_1m/2193/collection.json",
+   "date": "2016-03-01 to 2016-04-09",
+   "used_for": "a check of the roofs after the model was made"
+  },
+  {
+   "kind": "photograph",
+   "title": "Criterion Hotel, Oamaru, New Zealand.jpg",
+   "author": "Karora",
+   "licence": "public domain",
+   "url": "https://commons.wikimedia.org/wiki/File:Criterion_Hotel,_Oamaru,_New_Zealand.jpg",
+   "date": "2008-04-22",
+   "used_for": "measured, with its camera worked out from LiDAR: the front on Tyne Street; colours. Its author released it into the public domain",
+   "sha1": "4388d6d475274d518146ea13997dc5097ea08609"
+  },
+  {
+   "kind": "photograph",
+   "title": "Criterion Hotel in Oamaru.jpg",
+   "author": "Pseudopanax at English Wikipedia",
+   "licence": "public domain",
+   "url": "https://commons.wikimedia.org/wiki/File:Criterion_Hotel_in_Oamaru.jpg",
+   "date": "2013-10-11",
+   "used_for": "measured, with its camera worked out from LiDAR: the corner, and how far the parts of the fronts stand out; colours. Its author released it into the public domain",
+   "sha1": "218f2f2dd60e9454725430d97fc8ba9c31dd5e4a"
+  },
+  {
+   "kind": "photograph",
+   "title": "Criterion Hotel, Oamaru Nov 23, 2019.jpg",
+   "author": "mk_is_here",
+   "licence": "CC-BY-2.0",
+   "url": "https://commons.wikimedia.org/wiki/File:Criterion_Hotel,_Oamaru_Nov_23,_2019.jpg",
+   "date": "2019-11-23",
+   "used_for": "measured, with its camera worked out from LiDAR: the corner and the front on Harbour Street",
+   "sha1": "b919bc2969e68cbebdd6d03541403e3c5e44d8ce"
+  }
+ ],
+ "accuracy": [
+  "All 1,712 LiDAR points of September 2021 within 0.6 m of the outline that the survey marks as building: a median of 0.02 m and an RMSE of 0.10 m, measured in any direction; 90% are within 0.08 m. The points that are far off are on the next building's side of the shared wall. The model was shaped from the same points, so this isn't an independent test.",
+  "By part, as RMSE: 0.07 m on the two main roofs (558 points), 0.05 m on the parapet and the gable on Tyne Street (76 points) and 0.07 m on the low roofs at the back (556 points).",
+  "A check with a survey that wasn't used for the shape (a 1 m grid of March and April 2016), on 277 cells of the roofs: the grid is 0.04 m higher than the model at the median; 83% of the cells are within 0.25 m and 91% within 0.5 m.",
+  "The fronts: the tips of 14 urns fall within 3.5 pixels of where they should be in the three photographs (3,840 pixels wide), which is about 0.03 m. Parts measured in two photographs agree to between 0.01 and 0.08 m, and in one case to 0.12 m.",
+  "The tops of the urns (17.3 m, and 17.5 m beside the gable) come from the photographs. The LiDAR beam misses their thin tips.",
+  "The last pillar on Tyne Street belongs to this building and the next one. The model shows half of it, and its whole urn.",
+  "The photographs are of 2008, 2013 and 2019, and the laser survey is of 2021. We saw no change to the fronts between the photographs, apart from signs.",
+  "Not seen in an open photograph: the walls to the yard, the back of the low part and the colour of the roofs. The walls are plain and the roofs are grey.",
+  "A block that stands 1.8 m above the roof edge at the back is a plain box from a few LiDAR points. It may be a chimney.",
+  "Left out: the lettering and the signs, the leaves of the capitals, the small teeth of the lower cornice, the scrolls of the small gable, the joints between the stones and the furniture on the street.",
+  "Colours: judged from the photographs of 2008 and 2013."
+ ],
+ "rights": {
+  "architects": [
+   {
+    "name": "Thomas Forrester",
+    "died": 1907,
+    "note": "Forrester and Lemon are named as the designers by Heritage New Zealand Pouhere Taonga (List No. 4689), which gives 1838 to 1907. Wikipedia gives 25 March 1907."
+   },
+   {
+    "name": "John Lemon",
+    "died": 1890,
+    "note": "1828 to 1890 in the same entry. The practice then passed to Forrester's son, John Megget Forrester (1865 to 1965). The hotel was opened when he was 12, so he had no part in its design."
+   }
+  ],
+  "design_copyright": "Expired. Both designers died more than 110 years ago, which is past New Zealand's term (life plus 50 years) and the policy's test, life plus 70. Heritage New Zealand lists one later change to the outside: in 1998 the details of the parapet, which had been taken off, were put back. It says that this returned \"the parapet detailing to its original form\". It names no designer for that work, and we take it as a copy of the design of 1877. It also lists new bedrooms of 2011 upstairs in the building next door, which isn't in this model.",
+  "panorama_table": "Wikimedia Commons, Freedom of panorama table, New Zealand, Buildings: yes (read 31 December 2026). Not needed for the design of 1877.",
+  "heritage_law": "On the New Zealand Heritage List as No. 4689, Criterion Hotel, Historic Place Category 1, entered 2 July 1987. A listing covers work on the building, not models of it.",
+  "trademarks": "Not searched yet. The New Zealand register asks for a captcha, and we don't get round those. The project's owner makes the search by hand (row T50 of issue #361).",
+  "other": "The building is a working hotel and bar. The model leaves out its name on the gable, its signs and the beer brands on the windows. Heritage New Zealand's entry has a heading for associated iwi, hapū and whānau, with nothing under it. Wikipedia names Ngāi Tahu as the local iwi. Neither page calls this site a pā, a burial ground or a wāhi tapu.",
+  "owner_terms": "Heritage New Zealand says that the Whitestone Civic Trust took over the building and restored it, but doesn't say who owns it now. We found no terms about pictures of its outside.",
+  "archived": "Copies of the photographs' licence details, read on 1 January 2027, are kept by the docs agent outside the repository."
+ },
+ "decision": {
+  "outcome": "use with conditions",
+  "design": "expired",
+  "opt_in": true,
+  "remove_on_request": true,
+  "release_alone": "after letters",
+  "conditions": [
+   "A letter goes to the building's owner before the model is released on its own, for example on Zenodo.",
+   "The building's name and shape are not used in the project's branding, product names, logos or thumbnails, and nothing suggests that its owner endorses the project."
+  ],
+  "filled_by": "docs agent, 1 January 2027",
+  "approved_by": "The project's owner, in general: 'I would like us to do a range of models for key buildings' (hub #65, 22:16 UTC 30 December 2026). After seeing the batch of ten models that this one is in: 'Yes to all. They look good.' (hub #65, 07:05 UTC 1 January 2027).",
+  "second_check": "Passed. styles agent, 1 January 2027 (02:30 UTC). Rights and sources checked against the landmark policy (section 6.3); the licence, author and sha1 of its 3 Wikimedia Commons inputs confirmed on Commons the same day (public domain by their photographers' own release twice, CC BY 2.0 once; none share-alike); both elevation inputs CC BY 4.0. Forrester's (d. 1907) and Lemon's (d. 1890) design of 1877 has expired. The parapet details put back in 1998 \"to its original form\" are a copy of that design and add none. The hotel's name, signs and the beer brands on its windows are not in the model.",
+  "open_points": [
+   "The search of New Zealand's trade mark register, which the project's owner makes (row T50 of issue #361)."
+  ]
+ },
+ "checked": "2027-01-01"
+}
