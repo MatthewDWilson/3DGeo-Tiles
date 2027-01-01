@@ -2,6 +2,12 @@
 
 All notable changes to 3DGeo-Tiles are recorded here. The format loosely follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions follow [Semantic Versioning](https://semver.org); see `VERSIONING.md` for the project's policy and why it starts at 0.1.0.
 
+## [0.313.0] — 2027-01-01
+
+### Fixed
+- **A water body with hardly any LiDAR water points takes the level of the water it touches** (register row 63, #361). It must touch at least two bodies with enough points, whose levels agree within 0.2 m; otherwise it keeps its own level and QA lists it. At Basel, the basin at the harbour mouth goes from 245.04 to 244.14 m, level with the Rhine. In the cached builds of all our sites, nothing else changes.
+- **Setting:** `water.connected_level`, with `min_points_m2` and `agree_m`; null turns it off (ADR 0017, amendment).
+
 ## [0.312.0] — 2027-01-01
 
 ### Fixed
