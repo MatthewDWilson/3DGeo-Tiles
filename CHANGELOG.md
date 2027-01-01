@@ -2,6 +2,11 @@
 
 All notable changes to 3DGeo-Tiles are recorded here. The format loosely follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions follow [Semantic Versioning](https://semver.org); see `VERSIONING.md` for the project's policy and why it starts at 0.1.0.
 
+## [0.314.3] — 2027-01-01
+
+### Fixed
+- **The frame-time bench (`?bench=1`) timed the Kaiapoi views on any site without viewpoints of its own,** where they look at empty ground, and said nothing. It now shows a warning in its status line and results (`warning`), naming the site. Found by the docs agent.
+
 ## [0.314.1] — 2027-01-01
 
 ### Added
