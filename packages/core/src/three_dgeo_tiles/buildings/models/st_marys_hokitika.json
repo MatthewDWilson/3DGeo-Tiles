@@ -1,0 +1,207 @@
+{
+ "name": "st_marys_hokitika",
+ "title": "St Mary's Catholic Church",
+ "city": "Hokitika",
+ "country": "NZL",
+ "completed": 1921,
+ "ids": {
+  "osm": [
+   "w216763607"
+  ],
+  "wikidata": "Q7594251",
+  "overture": [
+   "6628803f-35a4-42e6-98d7-33eb80f90956"
+  ]
+ },
+ "anchor": {
+  "lon": 170.9649864,
+  "lat": -42.7161282,
+  "region": "nz",
+  "horizontal_crs": "EPSG:2193",
+  "easting": 1433365.0,
+  "northing": 5268700.0,
+  "vertical_crs": "EPSG:7839",
+  "height_m": 2.0,
+  "height_reference": "NZVD2016; about 0.35 m below the ground beside the church, by the LiDAR of 2020",
+  "method": "A whole-metre point inside the building. The directions come from the map outline, checked against the walls in LiDAR"
+ },
+ "height_m": 26.68,
+ "model_licence": "CC-BY-4.0",
+ "model_credit": "3DGeo-Tiles building models",
+ "capture_method": "Measured from LiDAR and modelled in code.",
+ "made_by": "Written as code by the project's docs agent (Claude Opus 5.6) from the inputs listed here, 2 January 2027. No other 3D model was used or opened.",
+ "inputs": [
+  {
+   "kind": "lidar",
+   "title": "West Coast, New Zealand 2020-2025 LiDAR (NZ20_Westport), tile CL2_BU18_2020_1000_4128",
+   "author": "West Coast Regional Council (copyright), Toitū Te Whenua Land Information New Zealand; collected by Aerial Surveys; distributed by OpenTopography and LINZ",
+   "licence": "CC-BY-4.0",
+   "url": "https://doi.org/10.5069/G9Z31WV0",
+   "date": "2020-05-16 UTC (from the time stamps of the points)",
+   "used_for": "the plan, the walls' directions, the roofs, the tower and the heights; the points from which the cameras of the photographs were worked out"
+  },
+  {
+   "kind": "photograph",
+   "title": "St Marys Hokitika MRD 03.jpg",
+   "author": "Mike Dickison",
+   "licence": "CC-BY-4.0",
+   "url": "https://commons.wikimedia.org/wiki/File:St_Marys_Hokitika_MRD_03.jpg",
+   "date": "2020-09-30",
+   "used_for": "measured, with its camera worked out from LiDAR together with the other four: the front and the tower",
+   "sha1": "66dbcef21a72051dd0d1d861e543d39e158f1824"
+  },
+  {
+   "kind": "photograph",
+   "title": "St Marys Hokitika MRD 01.jpg",
+   "author": "Mike Dickison",
+   "licence": "CC-BY-4.0",
+   "url": "https://commons.wikimedia.org/wiki/File:St_Marys_Hokitika_MRD_01.jpg",
+   "date": "2020-09-30",
+   "used_for": "measured, with its camera worked out from LiDAR together with the other four: the front, the left side and the tower",
+   "sha1": "106e98369db9720c77c8e680ab5de4584ee82e85"
+  },
+  {
+   "kind": "photograph",
+   "title": "St Marys Hokitika MRD 04.jpg",
+   "author": "Mike Dickison",
+   "licence": "CC-BY-4.0",
+   "url": "https://commons.wikimedia.org/wiki/File:St_Marys_Hokitika_MRD_04.jpg",
+   "date": "2020-11-29",
+   "used_for": "measured, with its camera worked out from LiDAR together with the other four: the front, the left side and the back gable's cross",
+   "sha1": "bef1359893f07ed63f63810e9459a51f298b81ed"
+  },
+  {
+   "kind": "photograph",
+   "title": "St Marys Hokitika MRD 05.jpg",
+   "author": "Mike Dickison",
+   "licence": "CC-BY-4.0",
+   "url": "https://commons.wikimedia.org/wiki/File:St_Marys_Hokitika_MRD_05.jpg",
+   "date": "2020-11-24",
+   "used_for": "measured, with its camera worked out from LiDAR together with the other four: the portico and the front",
+   "sha1": "3a1741d3e0f0de8c68ebaa9f2fd3a3e58a474222"
+  },
+  {
+   "kind": "photograph",
+   "title": "St Mary's Catholic Church, Hokitika (2).jpg",
+   "author": "Helene Brasseur",
+   "licence": "CC-BY-2.0",
+   "url": "https://commons.wikimedia.org/wiki/File:St_Mary%27s_Catholic_Church,_Hokitika_(2).jpg",
+   "date": "2012-03-14",
+   "used_for": "measured, with its camera worked out from LiDAR together with the other four: the back, a long side and the tower",
+   "sha1": "951f300e28f0f0b4f778da4c4b10aa0a121b56cf"
+  },
+  {
+   "kind": "photograph",
+   "title": "St Marys Hokitika MRD 02.jpg",
+   "author": "Mike Dickison",
+   "licence": "CC-BY-4.0",
+   "url": "https://commons.wikimedia.org/wiki/File:St_Marys_Hokitika_MRD_02.jpg",
+   "date": "2020-09-30",
+   "used_for": "looked at, not measured: the front and the left side",
+   "sha1": "bc5ae3942817f11aa99051de2dbd09371e6972a3"
+  },
+  {
+   "kind": "photograph",
+   "title": "St Marys Hokitika Cloudy MRD 01.jpg",
+   "author": "Mike Dickison",
+   "licence": "CC-BY-4.0",
+   "url": "https://commons.wikimedia.org/wiki/File:St_Marys_Hokitika_Cloudy_MRD_01.jpg",
+   "date": "2023-01-22",
+   "used_for": "looked at, not measured: the front and the left side, with the back gable's parapet and cross still in place",
+   "sha1": "fae8c0e8310cc9c50148e606273a286447530bf7"
+  },
+  {
+   "kind": "photograph",
+   "title": "St Marys Hokitika Cloudy MRD 02.jpg",
+   "author": "Mike Dickison",
+   "licence": "CC-BY-4.0",
+   "url": "https://commons.wikimedia.org/wiki/File:St_Marys_Hokitika_Cloudy_MRD_02.jpg",
+   "date": "2023-01-22",
+   "used_for": "looked at, not measured: the front and the left side",
+   "sha1": "dcc05587691ab304e09739e5dd4d9344461e7641"
+  },
+  {
+   "kind": "photograph",
+   "title": "Hokitika Lockdown 3 MRD 09.jpg",
+   "author": "Mike Dickison",
+   "licence": "CC-BY-4.0",
+   "url": "https://commons.wikimedia.org/wiki/File:Hokitika_Lockdown_3_MRD_09.jpg",
+   "date": "2021-08-27",
+   "used_for": "looked at, not measured: the back, with the gable's parapet and cross still in place",
+   "sha1": "6a0c57329c93f695b5320f1ed429301ffd430c62"
+  },
+  {
+   "kind": "photograph",
+   "title": "Hokitika Lockdown 3 MRD 10.jpg",
+   "author": "Mike Dickison",
+   "licence": "CC-BY-4.0",
+   "url": "https://commons.wikimedia.org/wiki/File:Hokitika_Lockdown_3_MRD_10.jpg",
+   "date": "2021-08-27",
+   "used_for": "looked at, not measured: the right side from a distance",
+   "sha1": "db1c8a66b4f2a6d59ffacd1a146ef57f20d4c6ad"
+  },
+  {
+   "kind": "photograph",
+   "title": "St Mary's Catholic Church, Hokitika 04.jpg",
+   "author": "LeeAnn Heringer",
+   "licence": "CC-BY-2.0",
+   "url": "https://commons.wikimedia.org/wiki/File:St_Mary%27s_Catholic_Church,_Hokitika_04.jpg",
+   "date": "2007-12-22",
+   "used_for": "looked at, not measured: the front from the other side",
+   "sha1": "0adf98b76241caedc1c1a9d9e7366a747bf7535c"
+  }
+ ],
+ "accuracy": [
+  "2,367 LiDAR points of 2020 on the roofs, the parapets and the tower: a median of 0.06 m and an RMSE of 0.15 m, measured in any direction; 90% are within 0.24 m. The model was shaped from the same points, so this isn't an independent test. Inside the model's own plan, where points past the edges don't count, the RMSE is 0.14 m.",
+  "The walls, the openings and the mouldings: about 0.05 m on the front and about 0.1 m on the sides, from five photographs solved together.",
+  "Above the tower's cornice the sources differ. The photographs put the dome, its ring and the column heads about 0.2 m higher than LiDAR does. The model keeps the LiDAR heights, because some 70 points on the ring and the caps agree with each other within about 0.1 m. The cross isn't in LiDAR: its height comes from the photographs, lowered by the same 0.2 m.",
+  "The roof's north-east side has almost no LiDAR points, because dark slate facing away from the aircraft returns little. It has the slope of the other side.",
+  "The right side is seen only from a distance in an open photograph. It is copied from the left side, without the small door. Bushes hide the foot of the walls in places.",
+  "The ornament is simplified: capitals, balusters, shutters and the small blocks under the cornices are plain shapes, and there are fewer shutter slats and blocks than in reality.",
+  "Left out: the inscription and the monogram over the entrance, the small crosses on the portico's piers, the notices, the lamps, the handrails and the downpipes. The windows are plain glass.",
+  "The height is that of the cross on the dome. The dome itself reaches 24.1 m and the nave's ridge 13.2 m. All heights count from the anchor."
+ ],
+ "rights": {
+  "architects": [
+   {
+    "name": "Alfred Edgar Luttrell",
+    "died": 1924,
+    "note": "Named as the successful architect by Heritage New Zealand (List No. 1705), of the Christchurch firm Luttrell brothers. It gives 1865 to 1924."
+   },
+   {
+    "name": "Edward Sidney Luttrell",
+    "died": 1932,
+    "note": "The other brother of the firm. Heritage New Zealand gives 1872 to 1932."
+   }
+  ],
+  "design_copyright": "Expired. The brothers died in 1924 and 1932, which is past New Zealand's term (life plus 50 years) and the policy's test, life plus 70. A Greymouth architect, T. Watson, prepared a preliminary drawing before they were chosen; the entry doesn't say that it was used, and we don't know when he died. The nave dates from 1914, the portico and the tower from 1920 to 1921, and the cement render from 1927 to 1928. Heritage New Zealand lists only inside work after that, in 1978 and 1989; a report of 2012 in the consent application adds a refurbishment of the outside in 2011, and names no designer for it. If any later part were in copyright, the building stands in the open as a work of architecture, and freedom of panorama is the ground for that, as the owner of the project accepted for other buildings.",
+  "panorama_table": "Wikimedia Commons, Freedom of panorama table, New Zealand, Buildings: yes (read 31 December 2026). Needed only for later parts.",
+  "heritage_law": "On the New Zealand Heritage List as No. 1705, St Mary's Catholic Church, Historic Place Category 1, entered 2 April 2004. A listing covers work on the building, not models of it.",
+  "trademarks": "Not searched yet. The New Zealand register asks for a captcha, and we don't get round those. The project's owner makes the search by hand (row T70 of issue #361).",
+  "other": "A Catholic church, closed to the public since June 2012 because it is at risk in an earthquake. The diocese applied in 2016 to strengthen it in stages; the first stage would take down the back gable's parapet and its cross for a time. Both still stand in photographs of August 2021 and January 2023. We found no later news of the work. The model shows the church as it was then. One photograph, of 2012, carries a copyright mark in the picture; Wikimedia Commons and its source on Flickr give it as CC BY 2.0. Heritage New Zealand's entry describes the long history of Māori on the West Coast and names Ngāi Tahu for the region. It says nothing of that kind about this site.",
+  "owner_terms": "Owned by the Roman Catholic Bishop of the Diocese of Christchurch, as the consent application says. We found no rules about photographs. We took no photographs there; we used other people's open photographs of the outside.",
+  "archived": "Copies of the photographs' licence details, read on 2 January 2027, are kept by the docs agent outside the repository."
+ },
+ "decision": {
+  "outcome": "use with conditions",
+  "design": "expired",
+  "opt_in": true,
+  "remove_on_request": true,
+  "release_alone": "after letters",
+  "conditions": [
+   "A letter goes to the building's owner before the model is released on its own, for example on Zenodo.",
+   "The building's name and shape are not used in the project's branding, product names, logos or thumbnails, and nothing suggests that its owner endorses the project."
+  ],
+  "filled_by": "docs agent, 2 January 2027",
+  "approved_by": null,
+  "second_check": null,
+  "open_points": [
+   "The project's owner has not seen this model yet.",
+   "The second check of rights and sources.",
+   "Whether the back gable or anything else outside has changed since January 2023 isn't known. The letter asks.",
+   "Before the model is released on its own, the letter asks which iwi or hapū hold mana whenua here, and asks them whether they object; the project's owner decides with their answer.",
+   "The search of New Zealand's trade mark register, which the project's owner makes (row T70 of issue #361)."
+  ]
+ },
+ "checked": "2027-01-02"
+}

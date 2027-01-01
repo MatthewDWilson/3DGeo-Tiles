@@ -85,6 +85,7 @@ DIGESTS = {
     "st_john_parnell": "cd454a4276dcdd8f",
     "minniesdale_chapel": "2b1fc69127af34a4",
     "ponsonby_post_office": "b2fef33ee6688004",
+    "st_marys_hokitika": "b4c6c3b6793ea996",
 }
 
 
@@ -1654,6 +1655,34 @@ def test_ponsonby_post_office_matches_its_measurements() -> None:
     walls = np.concatenate([s.vertices for s in m.solids if s.material in ("wall", "recess")])
     far = (walls[:, 0] - 2.54) * np.cos(a) + (walls[:, 1] + 12.69) * np.sin(a)
     assert far.max() == pytest.approx(24.0, abs=0.01)
+
+
+def test_st_marys_hokitika_matches_its_measurements() -> None:
+    """The roofs and the tower from LiDAR and the openings from photographs, in the church's own
+    axes: x to the right as seen from the street with 0 in the middle, y to the back."""
+    m = models.build("st_marys_hokitika").placed(-55.7, (0, 0)).placed(0, (1.15, 0))
+
+    def parts(material: str) -> list[np.ndarray]:
+        return [s.vertices for s in m.solids if s.material == material]
+
+    dome = np.concatenate(parts("dome"))
+    low = dome[dome[:, 2] < 24.5]
+    assert (low.min(0) + low.max(0))[:2] / 2 == pytest.approx([0, -15.15], abs=0.02)
+    assert low[:, 2].max() == pytest.approx(24.1, abs=0.01)
+    slate = np.concatenate(parts("slate"))
+    assert slate[:, 2].max() == pytest.approx(13.18, abs=0.01)
+    assert slate[:, 1].max() - slate[:, 1].min() == pytest.approx(30.24, abs=0.01)
+    # eight tall windows on each side of the nave, with the same spacing
+    tall = [v for v in parts("glass") if v[:, 1].min() > -11]
+    assert len(tall) == 16
+    for side in (-1, 1):
+        y = sorted(
+            float(v[:, 1].min() + v[:, 1].max()) / 2 for v in tall if side * v[:, 0].mean() > 0
+        )
+        assert y == pytest.approx([-7.64, -4.5, -1.33, 1.84, 4.99, 8.16, 11.17, 13.99], abs=0.02)
+    # only the left side has a door, under a window that starts higher
+    sills = {s: {round(float(v[:, 2].min()), 2) for v in tall if s * v[:, 0].mean() > 0} for s in (-1, 1)}  # noqa: E501  # fmt: skip
+    assert sills == {-1: {3.19, 3.84}, 1: {3.19}}
 
 
 def test_a_moulding_keeps_its_width_round_a_corner() -> None:
