@@ -298,7 +298,12 @@ def _pack_look(
         choices["door_colour"] = pick_colour(door_rng, look["door"]["palette"])
         if doors is not None:  # the palette the door came from, for the caller
             doors[:] = look["door"]["palette"]
-    if not roof_observed and not style.roof_palette_measured(b):
+    glass = look_roof_pattern(look) is not None
+    if glass:
+        # A glass roof is seen through from above, so the colour observed there is what
+        # stands under it: the look's own colour is used instead.
+        choices["roof_material"] = look_roof_pattern(look)
+    if glass or (not roof_observed and not style.roof_palette_measured(b)):
         fallback = pick_colour(
             style.rng(f"{feature_id}/pack-roof"), look["roof"]["fallback_palette"]
         )
@@ -326,6 +331,18 @@ def _pack_look(
     choices["look"] = str(look["id"])
     choices["wall_material"] = str(look["wall"]["material"])
     return facade, roof
+
+
+def look_roof_pattern(look: Mapping[str, Any]) -> str | None:
+    """The roof pattern a look gives by itself: the material with the largest share of
+    its ``roof.materials`` when that is one of :data:`textures.LOOK_ROOF_PATTERNS`
+    (``glass``, for a glasshouse); None for every other look, whose roof pattern comes
+    from the style's ``roof_patterns`` as before."""
+    table = (look.get("roof") or {}).get("materials") or {}
+    if not table:
+        return None
+    top = min(table, key=lambda m: (-float(table[m]), m))
+    return str(top) if top in textures.LOOK_ROOF_PATTERNS else None
 
 
 def base_choice(base: Mapping[str, Any], facade: str, rng: Any) -> dict[str, Any]:
@@ -1195,6 +1212,8 @@ def process_batch(job: dict[str, Any]) -> dict[str, Any]:
             slope = roofs_mod.roof_slope_deg(chosen.xyz, chosen.tris, chosen.kind == ROOF)
             rng = np.random.Generator(np.random.PCG64([style.seed(fid), 31]))
             choices["roof_pattern"] = roofs_mod.roof_pattern(rng, rt, slope, group, rgba)
+            if choices.get("roof_material") in textures.LOOK_ROOF_PATTERNS:
+                choices["roof_pattern"] = choices["roof_material"]  # after the draw
         # Measured on the geometry written, not on ``base``: > 0 means it floats.
         gap = float(chosen.xyz[:, 2].min()) - terr
         gap_max = float(np.nanmax(gap)) if np.isfinite(gap).any() else None
@@ -1347,6 +1366,10 @@ class Texturing:
 ROOF_NORMAL_PX: Mapping[str, int] = {"corrugated": 128, "tile": 128, "membrane": 128, "gravel": 64}
 
 
+#: Roughness of a glass roof: smoother than any other roof, so it catches the sun.
+GLASS_ROOF_ROUGHNESS = 0.2
+
+
 def roof_normal_px(pattern: str, rt: Mapping[str, Any]) -> int:
     """Pixels a side of a pattern's normal map: the style's ``relief_px`` (gravel at
     half of it), or the default of :data:`ROOF_NORMAL_PX`."""
@@ -1383,6 +1406,19 @@ def roof_textures(rt: Mapping[str, Any] | None, roughness: float) -> dict[str, R
             textures.roof_mean(p, seed),
         )
         for p in roofs_mod.ROOF_PATTERNS
+    } | {
+        # A look's own roof (a glasshouse): used only by a building whose look gives
+        # it, so a tile without one is written as before.
+        p: RoofTexture(
+            MaterialSpec(
+                f"buildings-roofs-{p}",
+                roughness=GLASS_ROOF_ROUGHNESS,
+                texture=TextureSpec(textures.roof(p, seed), repeat=True),
+            ),
+            textures.GLASS_ROOF_TILE_M,
+            textures.roof_mean(p, seed),
+        )
+        for p in textures.LOOK_ROOF_PATTERNS
     }
 
 

@@ -49,6 +49,9 @@
   "gravel": {
    "status": "parameters set by judgement from common product sizes; no generator yet"
   },
+  "glass": {
+   "status": "drawn by the roof texture code (textures.roof, pattern glass): pane and bar sizes set by judgement from common glasshouse glazing"
+  },
   "green_roof": {
    "status": "parameters set by judgement from common product sizes; no generator yet"
   },

@@ -289,6 +289,11 @@ def water_mean(seed: int = 0, size: int = 256, contrast: float = 0.25) -> float:
 
 #: Roof patterns (ADR 0031): procedural, never cut from the ortho.
 ROOF_PATTERNS = ("corrugated", "tile", "membrane", "gravel")
+#: Roof patterns that only a style pack's look can give (its roof material), never the
+#: style's ``roof_patterns`` weights: ``glass``, a glazed roof on a light frame.
+LOOK_ROOF_PATTERNS = ("glass",)
+#: Metres a repeat of the glass roof: four panes along the eave, two down the slope.
+GLASS_ROOF_TILE_M = 2.4
 
 
 def _roof_rgb(pattern: str, seed: int, size: int) -> npt.NDArray[np.float64]:
@@ -323,6 +328,17 @@ def _roof_rgb(pattern: str, seed: int, size: int) -> npt.NDArray[np.float64]:
         stones = _field(rng, size, 0.8)
         grain = _field(rng, size, 2.5)
         lum = 0.86 + 0.12 * (stones - 0.5) + 0.06 * (grain - 0.5) - 0.06 * weather
+    elif pattern == "glass":
+        # Four panes along the eave between glazing bars that run down the slope, and
+        # two laps down it; each pane a little brighter towards its top, as a sheen.
+        pu, pv = (u * 4) % 1.0, (v * 2) % 1.0
+        bar = np.abs(pu - 0.5) > 0.46
+        lap = pv > 0.965
+        tones = rng.random((2, 4))  # one tone per pane; the wrap stays seamless
+        tone = tones[np.floor(v * 2).astype(int) % 2, np.floor(u * 4).astype(int) % 4]
+        lum = 0.93 + 0.05 * (0.5 - pv) - 0.04 * tone - 0.02 * weather
+        lum = np.where(lap, lum - 0.18, lum)
+        lum = np.where(bar, 0.58, lum)
     else:
         raise ValueError(f"unknown roof pattern {pattern!r}")
     lum = np.clip(lum, 0.0, 1.0)

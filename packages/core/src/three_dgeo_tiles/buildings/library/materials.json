@@ -806,6 +806,28 @@
    "licence": "CC-BY-4.0",
    "credit": "3DGeo-Tiles"
   },
+  "glass": {
+   "kind": "roof",
+   "label": "Glass roof on a light frame",
+   "generator": "glazing",
+   "params": {
+    "pane_m": [
+     0.6,
+     1.2
+    ],
+    "bar_m": 0.05
+   },
+   "repeat_m": [
+    2.4,
+    2.4
+   ],
+   "tintable": true,
+   "roughness": 0.2,
+   "legacy_pattern": "glass",
+   "licence": "CC-BY-4.0",
+   "credit": "3DGeo-Tiles",
+   "note": "Pale panes between thin glazing bars; smoother than other roofs; no reflection or transparency. A look whose largest roof share is this material takes its roof colour from its own palette, never from the aerial photo."
+  },
   "timber_log": {
    "kind": "wall",
    "label": "Squared or round log wall",

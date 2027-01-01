@@ -101,7 +101,8 @@
        "corrugated",
        "tile",
        "membrane",
-       "gravel"
+       "gravel",
+       "glass"
       ],
       "description": "Today's generated texture that stands in for this material until the renderer exists (the gallery's fallback, and how existing styles map onto materials)."
      },

@@ -172,3 +172,14 @@ def test_facade_variants_and_jitter() -> None:
         for i in range(300)
     ]
     assert 0.8 < picks.count(0) / 300 < 0.97
+
+
+def test_glass_roof_is_a_look_only_pattern() -> None:
+    """The glass roof is drawn like the other roof patterns but is never one of the
+    style's weighted patterns: only a look's roof material gives it."""
+    assert textures.LOOK_ROOF_PATTERNS == ("glass",)
+    assert "glass" not in textures.ROOF_PATTERNS
+    jpeg = textures.roof("glass")
+    assert jpeg == textures.roof("glass") and jpeg[:2] == b"\xff\xd8"
+    assert jpeg not in {textures.roof(p) for p in textures.ROOF_PATTERNS}
+    assert 0.75 < textures.roof_mean("glass") < 0.95

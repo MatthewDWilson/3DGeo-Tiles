@@ -19,6 +19,7 @@ from three_dgeo_tiles import style as style_mod
 from three_dgeo_tiles.buildings import balcony as balcony_mod
 from three_dgeo_tiles.buildings import door as door_mod
 from three_dgeo_tiles.buildings import packs
+from three_dgeo_tiles.buildings import stage as stage_mod
 from three_dgeo_tiles.buildings.door import DOOR_VERSION
 from three_dgeo_tiles.buildings.parapet import MAX_TRIANGLES as PARAPET_MAX_TRIANGLES
 from three_dgeo_tiles.buildings.parapet import PARAPET_VERSION
@@ -638,6 +639,39 @@ CASTLE = {
     "look": _look("keep", 1.0, ["#8a3b2e"], "#5a5a5a",
                   parapet={"form": "crenellated", "height_m": 1.2, "thickness_m": 0.6}),
 }  # fmt: skip
+
+
+def test_glass_roof_look_keeps_its_own_colour(
+    synth: SimpleNamespace, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """A look whose largest roof share is ``glass`` records that roof material and takes
+    its roof colour from its own palette even where the photo gave one; any other look
+    keeps the observed colour and records no roof material."""
+    house = {
+        "id": "glasshouse",
+        "match": {"building": ["greenhouse"]},
+        "look": _look("glass", 1.0, ["#cfdcd8"], "#dfe6e4"),
+    }
+    house["look"]["roof"]["materials"] = {"glass": 0.8, "slate": 0.2}
+    monkeypatch.setitem(
+        style_mod._PACKS, (PACK_ID, SYNTH_SHA), {**SYNTH_PACK, "landmark_looks": [house, CASTLE]}
+    )
+    s = synth.pack
+    seen = (9, 9, 9, 255)
+    _, r, ch = appearance(
+        s, "bldg:g:1", "industrial", seen, True, None, None, {"building": "greenhouse"}
+    )
+    assert ch["roof_material"] == "glass" and ch["roof_fallback_colour"] == "#dfe6e4"
+    assert r == (0xDF, 0xE6, 0xE4, 255)
+    _, r, ch = appearance(
+        s, "bldg:c:1", "industrial", seen, True, None, None, {"historic": "castle"}
+    )
+    assert "roof_material" not in ch and "roof_fallback_colour" not in ch
+    assert (
+        stage_mod.look_roof_pattern({"roof": {"materials": {"glass": 0.4, "slate": 0.6}}}) is None
+    )
+    assert stage_mod.look_roof_pattern({"roof": {"materials": {"glass": 1.0}}}) == "glass"
+    assert stage_mod.look_roof_pattern({}) is None
 
 
 def test_landmark_look_by_tags_before_the_class_draw(

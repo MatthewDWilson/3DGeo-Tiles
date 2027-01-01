@@ -1023,7 +1023,7 @@
     "label": "Glasshouse",
     "weight": 1.0,
     "eras": "1900-now",
-    "note": "Glass walls on light frames; the library has no glass roof material, so the roof takes pale metal colours. Generic look given by OSM tag (ADR 0136), never a model of one building; colours: judgement blended at half share with a Commons photo check (27 Dec 2026, refs lm-glasshouse).",
+    "note": "Glass walls and a glass roof on light frames; the roof's colour is the look's own, never the aerial photo's, which sees what stands under the glass. Generic look given by OSM tag (ADR 0136), never a model of one building; colours: judgement blended at half share with a Commons photo check (27 Dec 2026, refs lm-glasshouse).",
     "wall": {
      "material": "glass_curtain",
      "palette": [
@@ -1095,7 +1095,7 @@
     },
     "roof": {
      "materials": {
-      "standing_seam": 1.0
+      "glass": 1.0
      },
      "fallback_palette": [
       {

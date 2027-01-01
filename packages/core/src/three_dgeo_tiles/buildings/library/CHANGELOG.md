@@ -1,5 +1,9 @@
 # Building style library: changelog
 
+## 0.50.0 — 2027-01-01
+
+- **A glass roof material, `glass`, and the glasshouse look takes it** (`materials.json`, `materials.schema.json`, `landmarks.json`; the owner's request on hub #65, 1 January 2027). `glass` is a roof material of pale panes 0.6 m wide between thin glazing bars that run down the slope, with a lap every 1.2 m, smoother than the other roofs (roughness 0.2); it is not transparent and shows no reflection. `legacy_pattern` gains the value `glass`. A look whose largest share of `roof.materials` is `glass` is drawn with it on every roof face, and takes its roof colour from its own `fallback_palette` even where the aerial photo gave a colour, because the photo sees what stands under the glass. The `glasshouse` look (greenhouses, glasshouses and conservatories) changes from `standing_seam` to `glass`; its palette is unchanged. No other look changes.
+
 ## 0.49.0 — 2026-12-31
 
 - **Tanks, silos and water towers matched by `man_made`, and conservatories as glasshouses** (building kinds, V2b items 1 and 1b). The `silo` look now also matches a building outline tagged `man_made=silo` or `man_made=storage_tank`. Worldwide, 285k of the 422k tank buildings are `building=yes` with `man_made=storage_tank` (taginfo, 30 Dec 2026), so matching on the building tag alone missed about three in four. A new `water-tower` look (concrete, some brick and render, small shaft windows, flat roof) matches `building=water_tower` or `man_made=water_tower`, ahead of `silo`, so a tower is not drawn as a tank. The `glasshouse` look also matches `building=conservatory`. A building's own `man_made` tag reaches the stage from 0.290.3 (#436); older locks need `osm.way_tags` locked again. The water tower's colours are judgement, not yet checked against photographs.

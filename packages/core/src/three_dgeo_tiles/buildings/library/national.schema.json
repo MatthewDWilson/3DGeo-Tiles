@@ -490,6 +490,10 @@
         "green_roof": {
          "type": "number",
          "exclusiveMinimum": 0
+        },
+        "glass": {
+         "type": "number",
+         "exclusiveMinimum": 0
         }
        }
       },
@@ -567,6 +571,10 @@
            "exclusiveMinimum": 0
           },
           "green_roof": {
+           "type": "number",
+           "exclusiveMinimum": 0
+          },
+          "glass": {
            "type": "number",
            "exclusiveMinimum": 0
           }
