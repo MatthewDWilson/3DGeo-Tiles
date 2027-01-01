@@ -1,0 +1,162 @@
+{
+ "name": "st_pauls_auckland",
+ "title": "St Paul's Church, Symonds Street",
+ "city": "Auckland",
+ "country": "NZL",
+ "completed": 1895,
+ "ids": {
+  "osm": [
+   "w153705703"
+  ],
+  "wikidata": "Q7591037",
+  "overture": [
+   "2af38e47-9462-4cf9-8e5c-0892a9319736"
+  ]
+ },
+ "anchor": {
+  "lon": 174.7683209,
+  "lat": -36.8544548,
+  "region": "nz",
+  "horizontal_crs": "EPSG:2193",
+  "easting": 1757644.71,
+  "northing": 5919813.87,
+  "vertical_crs": "EPSG:7839",
+  "height_m": 47.4,
+  "height_reference": "NZVD2016; the step of the front doors. The ground falls to about 39 m at the back",
+  "method": "A point on the line of the nave's ridge, 18.4 m behind the wall of the front. The position and the direction of the walls come from LiDAR: planes fitted to both slopes of the nave's roof and to its gables"
+ },
+ "height_m": 21.32,
+ "model_licence": "CC-BY-4.0",
+ "model_credit": "3DGeo-Tiles building models",
+ "capture_method": "Measured from LiDAR and modelled in code.",
+ "made_by": "Written as code by the project's docs agent (Claude Opus 5.6) from the inputs listed here, 1 January 2027. No other 3D model was used or opened.",
+ "inputs": [
+  {
+   "kind": "lidar",
+   "title": "Auckland Part 1, New Zealand 2024 LiDAR (NZ24_Auckland), tile CL2_BA32_2024_1000_3704",
+   "author": "Ministry for the Environment, Regional Software Holdings Limited, Toitū Te Whenua Land Information New Zealand (2025); collected by Woolpert, distributed by OpenTopography and LINZ",
+   "licence": "CC-BY-4.0",
+   "url": "https://doi.org/10.5069/G9HH6H8T",
+   "date": "2024",
+   "used_for": "position and direction; every roof, parapet, gable, cross and pinnacle; the heights and distances from which the cameras of the photographs were worked out"
+  },
+  {
+   "kind": "lidar",
+   "title": "Auckland North LiDAR 1m DSM (2016-2018), tile BA32_10000_0401",
+   "author": "Aerial Surveys, Auckland Council, Toitū Te Whenua Land Information New Zealand",
+   "licence": "CC-BY-4.0",
+   "url": "https://nz-elevation.s3-ap-southeast-2.amazonaws.com/auckland/auckland-north_2016-2018/dsm_1m/2193/collection.json",
+   "date": "2016-08-15 to 2018-08-08",
+   "used_for": "a check of the position and the roofs after the model was made"
+  },
+  {
+   "kind": "photograph",
+   "title": "St Paul's, Auckland, from NW.jpg",
+   "author": "Bjankuloski06",
+   "licence": "CC-BY-4.0",
+   "url": "https://commons.wikimedia.org/wiki/File:St_Paul%27s,_Auckland,_from_NW.jpg",
+   "date": "2025-07-27",
+   "used_for": "measured, with its camera worked out from LiDAR: the front; colours",
+   "sha1": "190c8ea4ff186d977489a4c65ecdd7f66efa3bd8"
+  },
+  {
+   "kind": "photograph",
+   "title": "St Paul's, Auckland, from W.jpg",
+   "author": "Bjankuloski06",
+   "licence": "CC-BY-4.0",
+   "url": "https://commons.wikimedia.org/wiki/File:St_Paul%27s,_Auckland,_from_W.jpg",
+   "date": "2025-07-27",
+   "used_for": "measured, with its camera worked out from LiDAR: the front, the right side with its two porches, and the crosses; colours",
+   "sha1": "5d39655a49a25750f5d8e811d13ed2004cbbfd3e"
+  },
+  {
+   "kind": "photograph",
+   "title": "SW side of St Paul's, Auckland.jpg",
+   "author": "Bjankuloski06",
+   "licence": "CC-BY-4.0",
+   "url": "https://commons.wikimedia.org/wiki/File:SW_side_of_St_Paul%27s,_Auckland.jpg",
+   "date": "2025-07-27",
+   "used_for": "measured, with its camera worked out from LiDAR: the windows and buttresses of the right side; colours",
+   "sha1": "447362dce95356cce5c92ad94f5a613a45a4b6a2"
+  },
+  {
+   "kind": "photograph",
+   "title": "St Paul's Church, Auckland, 1909 (4572423451).jpg",
+   "author": "Not named; National Library of New Zealand on The Commons (no known copyright restrictions)",
+   "licence": "public domain",
+   "url": "https://commons.wikimedia.org/wiki/File:St_Paul%27s_Church,_Auckland,_1909_(4572423451).jpg",
+   "date": "1909",
+   "used_for": "measured, with its camera worked out from LiDAR: the left side, and the unfinished tower with its stair turret",
+   "sha1": "0c5b4a6947815c819351c4bd1373b4824217761a"
+  },
+  {
+   "kind": "photograph",
+   "title": "Rose window (exterior), St Paul's, Auckland.jpg",
+   "author": "Bjankuloski06",
+   "licence": "CC-BY-4.0",
+   "url": "https://commons.wikimedia.org/wiki/File:Rose_window_(exterior),_St_Paul%27s,_Auckland.jpg",
+   "date": "2025-07-27",
+   "used_for": "compared by eye: the pattern of the rose window",
+   "sha1": "af3eaa3e8b11f99f4faf4f50e4eea1d0b9d1d4bb"
+  },
+  {
+   "kind": "photograph",
+   "title": "Gable tympanum, St Paul's, Auckland.jpg",
+   "author": "Bjankuloski06",
+   "licence": "CC-BY-4.0",
+   "url": "https://commons.wikimedia.org/wiki/File:Gable_tympanum,_St_Paul%27s,_Auckland.jpg",
+   "date": "2025-07-27",
+   "used_for": "compared by eye: the carved triangle over the rose window",
+   "sha1": "39877eac8ee568db5acb6e925c97688c0506dac2"
+  }
+ ],
+ "accuracy": [
+  "All 7,432 LiDAR points of 2024 higher than 50.0 m (2.6 m over the doors) that the survey marks as building or leaves unmarked, over the model or within 0.6 m of the outline: a median of 0.03 m and an RMSE of 0.09 m, measured in any direction; 90% are within 0.13 m. On a slightly larger set (7,787 points) and on the model's outer surfaces only, the RMSE is 0.12 m. The model was shaped from the same points, so this isn't an independent test.",
+  "By part, as RMSE: 0.04 m on the roofs of the nave and the chancel (3,624 points), 0.13 m on the tower and its turret (431 points) and 0.13 m on the aisles, the side rooms and the right front corner (1,516 points).",
+  "On a survey that wasn't used for the shape (a 1 m grid of 2016 to 2018), 88% of 711 roof cells are within 0.5 m of the model, and 86% of today's shape. The grid seems to lie about 0.2 m to the south-west of the survey of 2024: with that shift the median distance falls from 0.26 m to 0.05 m. We didn't shift the model.",
+  "In the photographs of the front and the right front corner (6,000 pixels wide) the known points fall within a median of about 2.5 to 2.8 pixels of where they should be, and in the photograph of 1909 (6,412 pixels wide) within about 8 pixels. So the left side and the stair turret are less exact than the front: about 0.1 to 0.2 m.",
+  "The left side is seen only in the photograph of 1909. Its windows and buttresses stand at the same places as on the right side, and they have the right side's sizes here.",
+  "Not seen in any open photograph of today: the left transept, the low rooms on both sides of the chancel, the chancel's back and its left side. They are plain rendered walls here. LiDAR measures only their roofs. The chancel's left windows mirror its right ones.",
+  "Simplified: the arches have few steps, the openings of the parapets and the lights of the rose window have six sides, and the pinnacles have no carved leaves. The joints of the stone and the lead of the glass aren't drawn.",
+  "Left out: the carved heads and capitals, the pipes of the gutters, the door hinges, the signs, the garden wall and the fence.",
+  "Colours: judged from the photographs of July 2025."
+ ],
+ "rights": {
+  "architects": [
+   {
+    "name": "William Henry Skinner",
+    "died": 1915,
+    "note": "Named as the architect by Heritage New Zealand Pouhere Taonga's list entry No. 650 and by Wikipedia, which also gives his dates, 1838 to 1915. The chancel of 1936 has no named architect in either source."
+   }
+  ],
+  "design_copyright": "Taken as expired. Skinner designed the church, which was built in 1894 and 1895. He died in 1915, which is past New Zealand's term (life plus 50 years) and the policy's test, life plus 70. His tower, spire and south transept were never built, and the model doesn't show them. The stone carving of 1910 and 1911 is by William Henry Feldon, who died in 1945. That is past both terms too, and the model leaves the carving out. The chancel was finished in concrete in 1936, and neither source names its architect. In the model it is plain walls, a roof and two kinds of small window. If its designer died after 1956, that part may still be in copyright. The roof got tiles in place of slate in 1967, the stone was repaired from 1956 to 1973, and the building was strengthened from 2019 to 2022 under Salmond Reed Architects. We see no new design from those works on the outside. The church stands in the open as a work of architecture, so freedom of panorama is the ground for the part with an unknown designer, as the owner of the project accepted for other buildings.",
+  "panorama_table": "Wikimedia Commons, Freedom of panorama table, New Zealand, Buildings: yes (read 31 December 2026). Needed only if the designer of the chancel of 1936 died less than 70 years ago.",
+  "heritage_law": "On the New Zealand Heritage List as No. 650, St Paul's Church (Anglican), Historic Place Category 1, since 16 November 1989. A listing covers work on the building, not models of it.",
+  "trademarks": "Not searched yet. The New Zealand register asks for a captcha, and we don't get round those. The project's owner makes the search by hand (row T47 of issue #361).",
+  "other": "A window by Lawrence Lee, from the 1960s, is in the church. It isn't in the model: all the glass is plain and dark. The land is part of the area that Apihai Te Kawau and Ngāti Whātua gave for the town of Auckland. Ngāti Whātua Ōrākei led a blessing at the church on 5 March 2020. The pages that we read don't call the site a pā, a burial ground or a wāhi tapu. The model has no signs or logos.",
+  "owner_terms": "An Anglican parish church. We found no terms about pictures of its outside.",
+  "archived": "Copies of the photographs' licence details, read on 1 January 2027, are kept by the docs agent outside the repository."
+ },
+ "decision": {
+  "outcome": "use with conditions",
+  "design": "expired",
+  "opt_in": true,
+  "remove_on_request": true,
+  "release_alone": "after letters",
+  "conditions": [
+   "A letter goes to the building's owner before the model is released on its own, for example on Zenodo.",
+   "The building's name and shape are not used in the project's branding, product names, logos or thumbnails, and nothing suggests that its owner endorses the project."
+  ],
+  "filled_by": "docs agent, 1 January 2027",
+  "approved_by": null,
+  "second_check": null,
+  "open_points": [
+   "The project's owner has not seen this model yet.",
+   "No second check yet. The styles agent makes it.",
+   "Who designed the chancel of 1936 isn't known. The letter asks.",
+   "Before the model is released on its own, the letter asks Ngāti Whātua Ōrākei whether they object; the project's owner decides with their answer.",
+   "The search of New Zealand's trade mark register, which the project's owner makes (row T47 of issue #361)."
+  ]
+ },
+ "checked": "2027-01-01"
+}
