@@ -2,7 +2,7 @@
 
 All notable changes to 3DGeo-Tiles are recorded here. The format loosely follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions follow [Semantic Versioning](https://semver.org); see `VERSIONING.md` for the project's policy and why it starts at 0.1.0.
 
-## [0.317.0] — 2027-01-01
+## [0.318.0] — 2027-01-01
 
 ### Fixed
 - **Short bridges under trees are no longer drawn up in the treetops** (register row 71, #361). Where the survey doesn't mark a bridge, its height comes from the highest thing above it. A bridge of at most 20 m that meets a road on the ground at both ends now starts and ends on the ground, and rises by at most 8% in between. Bridges that end at a building, stairs and railways are left out.
@@ -10,14 +10,14 @@ All notable changes to 3DGeo-Tiles are recorded here. The format loosely follows
   - **Not fixed:** longer bridges under trees.
 - **Setting:** `transport.bridges.crossing`. The transport QA lists every bridge that it lowered (`bridges.crossings`) (ADR 0020 amendment).
 
-## [0.316.0] — 2027-01-01
+## [0.317.0] — 2027-01-01
 
 ### Fixed
 - **Fences, walls and hedges made by the plot rule stop at streams** (register row 72, #361). Where the map gives a stream only as a line, the water stage draws it with a width, but the fence rule still used the bare line, which cut nothing. The rule now uses the same channel (`water.channel_width_m`), from the same function.
   - **Effect:** 48 such lines crossed a stream by more than 1 m (Catalina 24, Tucson 10, Emmendingen 9, Kaiapoi 5), and none does now. Basel, Burlington and Ottawa don't change.
   - **Not changed:** fences that the map itself draws over water.
 
-## [0.315.0] — 2027-01-01
+## [0.316.0] — 2027-01-01
 
 ### Fixed
 - **Bridge decks stay below the trees, wires and sails over them** (register row 69, #361). Where the survey marks the bridge points and they cover at least half of a deck, the deck's height now comes from those points, not from the highest thing above. Such a deck may be as steep as 12% (`transport.bridges.max_grade_marked`), because the points show the deck itself. Everywhere else the rule is as before.
@@ -25,11 +25,21 @@ All notable changes to 3DGeo-Tiles are recorded here. The format loosely follows
   - **Not fixed:** decks that the survey doesn't mark, such as those at Emmendingen (register row 71).
 - **Setting:** `prepare.deck_classes` gives the survey's bridge classes for each source: 17, and 13 at Luxembourg (ADR 0020 amendment).
 
-## [0.314.0] — 2027-01-01
+## [0.315.0] — 2027-01-01
 
 ### Fixed
 - **Stairs on footbridges keep their slope** (register row 70, #361). A bridge deck may not be steeper than 8%, a limit made for roads. Stairs mapped as bridges had it too, so they lay almost flat near the ground. They may now be as steep as 80% (`transport.bridges.max_grade_stairs`). Stairs without a bridge flag keep the road limit, because many of them are inside buildings, where the surface model shows the roof.
   - **Effect:** 20 of the 62 stairs at the 13 sites change: 16 become right, one is unclear and three become wrong (listed in #492).
+
+## [0.314.1] — 2027-01-01
+
+### Added
+- **Ten more models of landmark buildings in New Zealand:** the Old Government Building, the Antigua Boat Sheds and McLean's Mansion in Christchurch, Alberton and St Paul's Church in Auckland, St Mary's Basilica in Invercargill, the Criterion Hotel in Oamaru, the Landing Service Building in Timaru, St Gerard's Church and Monastery in Wellington, and Mansion House on Kawau Island. They are made from open LiDAR and photographs, each with a record of its sources and rights (ADR 0156). No build uses them yet, so no product changes.
+
+## [0.314.0] — 2027-01-01
+
+### Changed
+- **Tanks, silos, water towers and glasshouses get their own look** (landmark library 0.49.0, #464). A `building=conservatory` now takes the glasshouse look, with glass walls. `man_made=silo` and `man_made=storage_tank` take the silo look, so tanks lose their band of windows and get plain walls. A new `water-tower` look (concrete panels, a flat roof, portrait windows) matches `man_made=water_tower` before the silo look. Only styled products change. Conservatory roofs keep their observed colour until a glass roof material exists.
 
 ## [0.313.2] — 2027-01-01
 
