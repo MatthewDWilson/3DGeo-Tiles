@@ -1,0 +1,162 @@
+{
+ "name": "puhoi_church",
+ "title": "Church of Saints Peter and Paul, Puhoi",
+ "city": "Auckland",
+ "country": "NZL",
+ "completed": 1881,
+ "ids": {
+  "osm": [
+   "w338914748"
+  ],
+  "wikidata": "Q77375815",
+  "overture": [
+   "2f1d4d7b-f84e-46dc-a498-e8701c95ff9c"
+  ]
+ },
+ "anchor": {
+  "lon": 174.6619074,
+  "lat": -36.5144742,
+  "region": "nz",
+  "horizontal_crs": "EPSG:2193",
+  "easting": 1748811.0,
+  "northing": 5957702.0,
+  "vertical_crs": "EPSG:7839",
+  "height_m": 9.68,
+  "height_reference": "NZVD2016; the ground at the front door, by the LiDAR of 2024. The ground falls 2 m towards the back",
+  "method": "A whole-metre point inside the building. The direction comes from the planes of the roofs in LiDAR"
+ },
+ "height_m": 14.83,
+ "model_licence": "CC-BY-4.0",
+ "model_credit": "3DGeo-Tiles building models",
+ "capture_method": "Measured from LiDAR and modelled in code.",
+ "made_by": "Written as code by the project's docs agent (Claude Opus 5.6) from the inputs listed here, 1 January 2027. No other 3D model was used or opened.",
+ "inputs": [
+  {
+   "kind": "lidar",
+   "title": "Auckland Part 2, New Zealand 2024 LiDAR (NZ24_Auckland2), tile CL2_AZ31_2024_1000_3436",
+   "author": "Copyright in the underlying dataset from which this work has been derived is owned by Auckland Council. Auckland Council, Toitū Te Whenua Land Information New Zealand (2025); collected by Woolpert, distributed by OpenTopography and LINZ",
+   "licence": "CC-BY-4.0",
+   "url": "https://doi.org/10.5069/G9M906V9",
+   "date": "2024-10-08 UTC (from the time stamps of the points)",
+   "used_for": "position and direction; every roof, the walls, the ramp and the ground; the heights and distances from which the cameras of the photographs were worked out"
+  },
+  {
+   "kind": "lidar",
+   "title": "Auckland North, New Zealand 2016-2018 LiDAR (NZ16_NAuckland), tile CL3_AZ31_2016_1000_3436",
+   "author": "Copyright in the underlying dataset from which this work has been derived is owned by Auckland Council. Auckland Council, Toitū Te Whenua Land Information New Zealand (2020); collected by Aerial Surveys, distributed by OpenTopography and LINZ",
+   "licence": "CC-BY-4.0",
+   "url": "https://doi.org/10.5069/G92R3PVR",
+   "date": "2017-01-04 UTC (from the time stamps of the points)",
+   "used_for": "the same roofs and walls, together with the survey of 2024. Its heights lie 0.035 m lower here and were raised by that much"
+  },
+  {
+   "kind": "photograph",
+   "title": "SS. Peter and Paul Church, Puhoi (frontal).jpg",
+   "author": "Bjankuloski06",
+   "licence": "CC-BY-4.0",
+   "url": "https://commons.wikimedia.org/wiki/File:SS._Peter_and_Paul_Church,_Puhoi_(frontal).jpg",
+   "date": "2025-03-10",
+   "used_for": "measured, with its camera worked out from LiDAR: the front, the porch and the belfry; colours",
+   "sha1": "923f859616626d5ba5555feeaf2a35b0fbbc8628"
+  },
+  {
+   "kind": "photograph",
+   "title": "SS. Peter and Paul, Church, Puhoi from SE.jpg",
+   "author": "Bjankuloski06",
+   "licence": "CC-BY-4.0",
+   "url": "https://commons.wikimedia.org/wiki/File:SS._Peter_and_Paul,_Church,_Puhoi_from_SE.jpg",
+   "date": "2025-03-10",
+   "used_for": "measured, with its camera worked out from LiDAR: the left wing's door, the belfry and the porch; colours",
+   "sha1": "c2a72ccc6c12709d9158fd9a224eb2d0d2d9f946"
+  },
+  {
+   "kind": "photograph",
+   "title": "SS. Peter and Paul Church, Puhoi from S.jpg",
+   "author": "Bjankuloski06",
+   "licence": "CC-BY-4.0",
+   "url": "https://commons.wikimedia.org/wiki/File:SS._Peter_and_Paul_Church,_Puhoi_from_S.jpg",
+   "date": "2025-03-10",
+   "used_for": "measured, with its camera worked out from LiDAR: the windows and vents of the left side and the ramp; colours",
+   "sha1": "67411ba219b2f9ae3c106bd1948ea99e72d7b2d7"
+  },
+  {
+   "kind": "photograph",
+   "title": "Puhoi Church 1881 (15544985340).jpg",
+   "author": "GPS 56",
+   "licence": "CC-BY-2.0",
+   "url": "https://commons.wikimedia.org/wiki/File:Puhoi_Church_1881_(15544985340).jpg",
+   "date": "2014-11-07",
+   "used_for": "measured, with its camera worked out from LiDAR: the right side; colours",
+   "sha1": "ed9c9f854e8db830dcefbbd8527e5ffe0bb40b53"
+  },
+  {
+   "kind": "photograph",
+   "title": "Church in Puhoi - 2.jpg",
+   "author": "Szilas",
+   "licence": "public domain",
+   "url": "https://commons.wikimedia.org/wiki/File:Church_in_Puhoi_-_2.jpg",
+   "date": "2016-01-22",
+   "used_for": "viewed: the front and the left side. Its author released it into the public domain",
+   "sha1": "85f70e02ecf32a15f2276e74994f33e842735c38"
+  },
+  {
+   "kind": "photograph",
+   "title": "Catholic Church, congregation leaving, 46527-A.jpg",
+   "author": "Henry Winkelmann",
+   "licence": "public domain",
+   "url": "https://commons.wikimedia.org/wiki/File:Catholic_Church,_congregation_leaving,_46527-A.jpg",
+   "date": "1903",
+   "used_for": "viewed: what stood in 1903. Auckland War Memorial Museum states 'No known copyright restrictions', as Wikimedia Commons quotes it. Winkelmann died on 5 July 1931 (Wikipedia), so his copyright ended by 2002 even at life plus 70 years",
+   "sha1": "7e373dc195a401f564c46ef5af524c4304ec9308"
+  }
+ ],
+ "accuracy": [
+  "3,879 LiDAR points of 2024 on the roofs, the porch and the belfry: a median of 0.02 m and an RMSE of 0.04 m, measured in any direction; 90% are within 0.07 m. The model was shaped from the same points, so this isn't an independent test.",
+  "The 2,119 points of January 2017 give an RMSE of 0.04 m, after their heights were raised by 0.035 m. They were used for the roofs' shape too.",
+  "The belfry: 87 points of 2024, with an RMSE of 0.09 m. Its size comes from the photographs, and points at an edge spread outwards.",
+  "The windows, the vents and the trim: about 0.03 m. The four cameras fit the points that we marked to about 0.03 m, and the windows that two photographs show agree to 0.03 m on the left and 0.05 m on the right.",
+  "The ends of the wings' roofs: about 0.1 m, where LiDAR and the photographs differ by that much.",
+  "The windows of one kind are drawn at one size.",
+  "Not seen in an open photograph: the back of the church, and most of the right wing. Their roofs are measured. The back has no windows in the model. The right wing's end window, and the last window of the nave on the right, are copied from the left.",
+  "Left out: the small building beside the right wing, which is a building of its own on the map; the words on the two signs; the pictures and the lead in the windows; the corrugations of the roof; the scrolls of the iron cross; the downpipes, the lamp and the cable; the walls and fences towards the road.",
+  "The height counts the cross."
+ ],
+ "rights": {
+  "architects": [
+   {
+    "name": "James Wrigley",
+    "died": 1882,
+    "note": "Named as the architect by Heritage New Zealand Pouhere Taonga (List No. 83), which gives his death year as 1882. James Wenzlick, a local builder, built the church."
+   }
+  ],
+  "design_copyright": "Expired: Wrigley died in 1882, more than 140 years ago. That is past New Zealand's term (life plus 50 years) and the policy's test, life plus 70. Heritage New Zealand lists two later changes that may show outside, and names no designer: in 1899 a \"lean to at front of church\" was replaced by a stepped altar and a side sacristy, and in 1923 plain glass was replaced by coloured glass. A photograph of 1903 already shows the belfry, the porch and the left wing. The model has plain dark glass and doesn't copy the coloured windows. The ramp at the left is recent and plain. If any later part were in copyright, the building stands in the open as a work of architecture, and freedom of panorama is the ground for that, as the owner of the project accepted for other buildings.",
+  "panorama_table": "Wikimedia Commons, Freedom of panorama table, New Zealand, Buildings: yes (read 31 December 2026). Needed only for later parts.",
+  "heritage_law": "On the New Zealand Heritage List as No. 83, Church of St Peter and St Paul (Catholic), Historic Place Category 1, entered 16 November 1989. A listing covers work on the building, not models of it.",
+  "trademarks": "Not searched yet. The New Zealand register asks for a captcha, and we don't get round those. The project's owner makes the search by hand (row T62 of issue #361).",
+  "other": "The church is in use for worship. The model leaves out the words on its two signs. Heritage New Zealand's entry has a heading for associated iwi, hapū and whānau, with nothing under it. Neither it nor Wikipedia's page on Puhoi names an iwi, or calls this site a pā, a burial ground or a wāhi tapu. Wikipedia says that Māori took the first settlers up the river in 1863.",
+  "owner_terms": "Neither page that we read names the building's owner. We take it to be the Catholic Church (the Diocese of Auckland), and the letter asks. We didn't look for terms about photographs. We took no photographs there; we used other people's open photographs, taken from the road and the ground beside the church.",
+  "archived": "Copies of the photographs' licence details, read on 1 January 2027, are kept by the docs agent outside the repository."
+ },
+ "decision": {
+  "outcome": "use with conditions",
+  "design": "expired",
+  "opt_in": true,
+  "remove_on_request": true,
+  "release_alone": "after letters",
+  "conditions": [
+   "A letter goes to the building's owner before the model is released on its own, for example on Zenodo.",
+   "The building's name and shape are not used in the project's branding, product names, logos or thumbnails, and nothing suggests that its owner endorses the project."
+  ],
+  "filled_by": "docs agent, 1 January 2027",
+  "approved_by": null,
+  "second_check": null,
+  "open_points": [
+   "The project's owner has not seen this model yet.",
+   "The second check of rights and sources.",
+   "Who designed the two wings and the changes of 1899 and 1923 isn't known. The letter asks.",
+   "Before the model is released on its own, the letter asks which iwi or hapū hold mana whenua here, and asks them whether they object; the project's owner decides with their answer.",
+   "The search of New Zealand's trade mark register, which the project's owner makes (row T62 of issue #361)."
+  ]
+ },
+ "checked": "2027-01-01"
+}

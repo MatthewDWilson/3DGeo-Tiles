@@ -77,6 +77,7 @@ DIGESTS = {
     "broadgreen_house": "f3714e9c717a239c",
     "melanesian_mission": "39ee7ab226b96b7b",
     "ophir_post_office": "2ff5e6130f8921a2",
+    "puhoi_church": "7360c2bab4fd2b18",
 }
 
 
@@ -1433,6 +1434,33 @@ def test_ophir_post_office_matches_its_measurements() -> None:
     panes = [s.vertices for s in m.solids if s.material == "glass" and s.vertices[:, 1].max() < -2]
     centres = sorted({round(float(v[:, 0].min() + v[:, 0].max()) / 2, 2) for v in panes})
     assert centres == [pytest.approx(1.045 + k * 2.17, abs=0.01) for k in (-1, 0, 1)]
+
+
+def test_puhoi_church_matches_its_measurements() -> None:
+    """The gabled roofs from LiDAR, and the windows, in the church's own axes: x to the right of
+    the ridge seen from the road, y into the church."""
+    m = models.build("puhoi_church").placed(-93.83, (0, 0)).placed(0, (-0.55, 0))
+    roofs = [s.vertices for s in m.solids if s.material == "roof" and np.ptp(s.vertices[:, 2]) > 1]
+    nave = np.concatenate([v for v in roofs if np.ptp(v[:, 1]) > 19])
+    assert nave[:, 2].max() == pytest.approx(9.11, abs=0.01)
+    assert abs(nave[nave[:, 2] > 9.05][:, 0]).max() < 0.01
+    assert (nave[:, 1].min(), nave[:, 1].max()) == (pytest.approx(-10.7, abs=0.01), pytest.approx(9.0, abs=0.01))  # noqa: E501  # fmt: skip
+    edge = nave[nave[:, 0] > 4.27]
+    assert edge[:, 2].max() == pytest.approx(9.11 - 1.144 * 4.28, abs=0.01)
+    for side, end, middle, top in ((-1, 6.88, 4.15, 5.92), (1, 6.92, 4.21, 5.96)):
+        wing = np.concatenate([v for v in roofs if (v[:, 0] * side).max() > 6])
+        wing = wing[wing[:, 0] * side > 0]
+        ridge = wing[wing[:, 2] > wing[:, 2].max() - 0.01]
+        assert ridge[:, 2].max() == pytest.approx(top, abs=0.01)
+        assert ridge[:, 1] == pytest.approx(middle, abs=0.01)
+        assert (ridge[:, 0] * side).max() == pytest.approx(end, abs=0.01)
+    # five pointed windows in the front: two below, two above them and one at the top
+    panes = [s.vertices for s in m.solids if s.material == "glass"]
+    front = [v for v in panes if v[:, 1].min() == pytest.approx(-10.4, abs=0.01)]
+    tops = sorted((round(float(v[:, 2].max()), 2), round(float(v[:, 0].mean()), 1)) for v in front)
+    assert tops == [(3.0, -2.4), (3.0, 2.4), (5.76, -1.7), (5.76, 1.7), (7.88, 0.0)]
+    spire = np.concatenate([s.vertices for s in m.solids if s.material == "spire"])
+    assert spire[:, 2].max() == pytest.approx(14.1, abs=0.01)
 
 
 def test_a_moulding_keeps_its_width_round_a_corner() -> None:
