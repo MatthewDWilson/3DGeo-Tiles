@@ -33,6 +33,8 @@ from three_dgeo_tiles.surfaces import polygonal, polygons_of, surface_height_at,
 STAIRS_VERSION = "1"
 #: The ramp is read this often along the centreline (m).
 STATION_M = 0.1
+#: A flight without room for treads this long is a jump in the ground model: no steps.
+SHORTEST_M = 0.05
 #: A step's face goes this far into the ramp, so no gap shows.
 SINK_M = 0.02
 #: No face where the tread is less than this above the ramp: its upper end.
@@ -74,6 +76,24 @@ def runs_of(z: FloatArray, turn_m: float) -> list[tuple[int, int]]:
     return [(a, b) for a, b in pairwise(cuts) if b > a]
 
 
+def _leaves(s: FloatArray, up: FloatArray, level: float) -> float:
+    """Where a profile that never falls rises above ``level``."""
+    i = min(int(np.searchsorted(up, level + 1e-6)), len(s) - 1)
+    if i == 0:
+        return float(s[0])
+    f = (level - up[i - 1]) / max(float(up[i] - up[i - 1]), 1e-9)
+    return float(s[i - 1] + np.clip(f, 0.0, 1.0) * (s[i] - s[i - 1]))
+
+
+def _with_room(at: list[float], end: float, going: float) -> list[float]:
+    """Where the treads start, each at least ``going`` long. They only move towards the
+    low end, which keeps every tread above the ramp; the first may end up before the flight."""
+    out = list(at)
+    for k in range(len(out) - 1, -1, -1):
+        out[k] = min(out[k], (out[k + 1] if k + 1 < len(out) else end) - going)
+    return out
+
+
 def _flight(s: FloatArray, z: FloatArray, cfg: Mapping[str, Any]) -> list[Tread]:
     """The treads of one run that climbs along ``s`` (or falls: it is then turned round)."""
     if z[-1] < z[0]:
@@ -85,17 +105,23 @@ def _flight(s: FloatArray, z: FloatArray, cfg: Mapping[str, Any]) -> list[Tread]
         return []
     going = float(cfg["min_going_m"])
     n = max(1, round(climb / float(cfg["riser_m"])))
-    n = min(n, max(1, math.floor((s[-1] - s[0]) / going)))
+    # Steeper than stairs are: higher steps, up to max_riser_m, then narrower ones. The
+    # ground model shows a stairway cut into a quay wall as the wall.
+    fewest = min(n, math.ceil(climb / float(cfg["max_riser_m"]) - 1e-9))
+    n = max(fewest, min(n, math.floor((s[-1] - s[0]) / going)))
     while True:
         rise = climb / n
         # a tread starts where the ramp leaves the level of the one below
-        over = [int(np.searchsorted(up, up[0] + k * rise + 1e-6)) for k in range(n)]
-        at = [float(s[max(i - 1, 0)]) for i in over]
-        for k in range(n - 1, -1, -1):  # room for a foot; earlier keeps a tread above the ramp
-            at[k] = min(at[k], (at[k + 1] if k + 1 < n else float(s[-1])) - going)
-        if at[0] >= s[0] - 1e-9 or n == 1:
+        at = [_leaves(s, up, float(up[0]) + k * rise) for k in range(n)]
+        at = _with_room(at, float(s[-1]), going)
+        if at[0] >= s[0] - 1e-9:
             break
-        n -= 1
+        if n > fewest:
+            n -= 1
+        else:
+            going *= 0.8
+            if going < SHORTEST_M:  # a jump in the ground model, not a flight
+                return []
     at[0] = max(at[0], float(s[0]))
     ends = [*at[1:], float(s[-1])]
     return [
@@ -110,7 +136,8 @@ def steps_of(
     """The treads of one stairway from its whole draped ramp (``xyz``, ``tris``).
 
     The height at a station is the highest of the ramp's across the path, as a tread is
-    level from side to side."""
+    level from side to side. A flight whose ramp mostly tilts sideways by more than
+    ``max_tilt_m`` gets none: there the ground model shows a wall or a bank."""
     if line.is_empty or line.length < 2 * STATION_M or not len(tris):
         return []
     s = np.linspace(0.0, line.length, max(2, math.ceil(line.length / STATION_M)) + 1)
@@ -118,11 +145,12 @@ def steps_of(
     d = np.gradient(p, axis=0)
     d /= np.maximum(np.hypot(d[:, 0], d[:, 1]), 1e-9)[:, None]
     side = np.column_stack([-d[:, 1], d[:, 0]])
-    z = np.full(len(s), -np.inf)
+    z, bottom = np.full(len(s), -np.inf), np.full(len(s), np.inf)
     for off in (-0.45, -0.225, 0.0, 0.225, 0.45):
         q = p + side * (off * width_m)
         h = surface_height_at(xyz, tris, q[:, 0], q[:, 1])
         z = np.fmax(z, np.where(np.isfinite(h), h, -np.inf))
+        bottom = np.fmin(bottom, np.where(np.isfinite(h), h, np.inf))
     ok = np.isfinite(z)
     out: list[Tread] = []
     edges = np.flatnonzero(np.diff(np.concatenate([[0], ok.astype(np.int8), [0]])))
@@ -130,6 +158,9 @@ def steps_of(
         if b - a < 3:
             continue
         for i, j in runs_of(z[a:b], 2 * float(cfg["riser_m"])):
+            tilt = np.median((z - bottom)[a + i : a + j + 1])
+            if tilt > float(cfg["max_tilt_m"]):
+                continue
             out += _flight(s[a + i : a + j + 1], z[a + i : a + j + 1], cfg)
     return out
 

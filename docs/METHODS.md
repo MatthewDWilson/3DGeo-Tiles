@@ -1404,6 +1404,9 @@ Each piece is triangulated by the shared `surfaces.triangulate`:
 
 The same `drape` function is used for deck tops, rail beds and water surfaces. Each passes in a different base-height function in place of the DEM.
 
+#### Steps on stairs (ADR 0020, amendment of 2 January 2027)
+Paths of class `steps` get level treads on top of their draped ramp, each with a face down to the ramp on every side (`transport/stairs.py`, settings `transport.stairs`). The ramp's height is read every 0.1 m along the centreline, as the highest of five points across the path. The path is cut into flights where it turns from up to down or back. A flight's climb divided by `riser_m` (0.17 m) gives its number of steps, and a new step starts where the ramp has risen by one. Steep flights get steps up to `max_riser_m` (0.25 m) high before their treads become shorter than `min_going_m` (0.25 m). A flight stays a ramp when it climbs less than `min_climb_m`, when its surface tilts sideways by more than `max_tilt_m`, or when it has no room for treads of 5 cm. Tiles that share a stairway take their steps from the whole ramp, so they meet. The mapped number of steps isn't used. The QA counts the stairways, those with steps and the triangles (`stairs`). `transport.stairs: null` turns it off.
+
 #### Bridge decks (ADR 0020)
 
 Deck height comes from the 1 m LiDAR DSM, or from the prepared **deck surface** (`prepare/deck_surface.py`, [ADR 0020](decisions/0020-m10-delivery-and-bridges.md), amendment of 1 January 2027) where the survey marks at least half of the deck's stations as a bridge (`prepare.deck_classes`: 17 in the ASPRS list, 13 in Luxembourg's survey). That surface is the median of the bridge points; nothing in the cells beside them; elsewhere the highest point that is no vegetation, wire, pylon or noise, and never more than the DSM. "DSM" in the steps below means the one that the deck uses. `deck_profile` measures one profile per deck part:

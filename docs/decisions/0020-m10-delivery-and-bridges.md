@@ -234,3 +234,35 @@ Such a deck, if the survey does not mark it, may be no higher than the ground at
 The 84 decks come down by 5.0 m in the median and 29.7 m at most. No deck goes up, and no deck that the rule does not pick changes. The transport stage's QA lists every deck that the rule lowered, and by how much (`bridges.crossings`).
 
 **Limits.** Longer bridges under trees stay as they were, such as `abc6bcd8` at Auckland (20.7 m long, 4.7 m up). A real high footbridge shorter than 20 m between two banks with a mapped path at each end is safe only if the ground within 8 m of its ends is as high as the deck, or the survey marks it.
+
+## Amendment, 2 January 2027: steps on stairs
+**The request** (register row 82, issue #361). Paths mapped as stairs (`highway=steps`) were smooth ramps, on the ground and on bridges. The owner asked for steps.
+
+**What is drawn** (`transport/stairs.py`, config `transport.stairs`). The ramp stays. Level treads stand on it, each with a face down to the ramp on every side.
+1. The height of the ramp is read every 0.1 m along the centreline: the highest of five points across the path, as a tread is level from side to side.
+2. Where the path turns from up to down, or back, by more than two risers, it is cut into flights.
+3. A flight gets its climb divided by `riser_m` (0.17 m) as its number of steps, all equally high. A new step starts where the ramp has risen by one riser. So a landing stays level and a gentle slope gets long treads.
+4. Treads are at least `min_going_m` (0.25 m) long. Steeper flights get higher steps, up to `max_riser_m` (0.25 m), and only then shorter treads.
+5. Three kinds of flight stay a smooth ramp: one that climbs less than `min_climb_m` (0.12 m); one whose surface tilts sideways by more than `max_tilt_m` (0.5 m, the median along the flight), because the map puts it on a wall or a bank; and one without room for treads of 5 cm, which is a jump in the ground model.
+
+A tread is never lower than the ramp under it, so neither the ramp nor the ground comes through. Where a tile edge cuts a stairway, both sides take their steps from the whole ramp, so they meet.
+
+**Why not evenly spaced steps:** 1,010 stairways were measured at 12 sites, 787 of them in Auckland. There the median length is 6.2 m and the median slope 0.23, less than half that of a normal flight (0.17 m up, 0.30 m along). The mapped line often takes in landings and level ends, and the survey shows where they are.
+
+**Why a limit on the height of a step:** a stairway cut into the quay wall at Basel (`73a18c92`) climbs most of its 3 m within about a metre of the ground model. Without the limit it got a few steps as tall as a person.
+
+**Measured on the ground model alone** (`transport/stairs.py` on every mapped stairway):
+
+| Site | Stairways | With steps | Steps | Triangles |
+|---|---|---|---|---|
+| Auckland | 787 | 664 | 10,055 | 133,937 |
+| Christchurch | 64 | 45 | 236 | 3,129 |
+| Basel | 61 | 56 | 575 | 7,252 |
+| Ottawa | 24 | 22 | 251 | 3,410 |
+
+**The limits:**
+- At a few stairways in Auckland the ramp still shows through a step by up to 0.2 m, where the path turns sharply or the ground tilts sideways in one spot.
+- Where a flight between two others stays a ramp, the steps above and below it don't join up.
+- The number of steps is a guess from the climb. The mapped number (`step_count`) isn't used.
+- The ramp follows a surface with a vertex every 2 to 3 m, so short landings are smoothed away.
+- There are no handrails.

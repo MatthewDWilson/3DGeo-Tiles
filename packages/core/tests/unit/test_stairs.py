@@ -14,7 +14,10 @@ import shapely
 from three_dgeo_tiles.surfaces import surface_height_at, triangulate
 from three_dgeo_tiles.transport.stairs import step_mesh, steps_of
 
-CFG = {"riser_m": 0.17, "min_going_m": 0.25, "min_climb_m": 0.12}
+CFG = {
+    "riser_m": 0.17, "max_riser_m": 0.25, "min_going_m": 0.25, "min_climb_m": 0.12,
+    "max_tilt_m": 0.5,
+}  # fmt: skip
 WIDTH = 1.5
 
 
@@ -64,10 +67,39 @@ def test_stairs_over_a_hump_go_up_and_down() -> None:
 
 def test_steep_stairs_keep_room_for_a_foot() -> None:
     line = _straight(3)
-    _, xyz, tris = _ramp(line, lambda s: 10 + 1.2 * s)
+    _, xyz, tris = _ramp(line, lambda s: 10 + 0.9 * s)
     treads = steps_of(line, xyz, tris, WIDTH, CFG)
-    assert len(treads) > 5
     assert min(t.end - t.start for t in treads) >= 0.25 - 1e-9
+    assert 0.17 < treads[1].z - treads[0].z <= 0.25
+
+
+def test_a_wall_gets_no_giant_steps() -> None:
+    """Stairs in a quay wall at Basel: the ground model rises 4.5 m in about a metre."""
+    line = _straight(12)
+    area, xyz, tris = _ramp(line, lambda s: 10 + 4.5 * np.clip(s - 0.5, 0, 1))
+    treads = steps_of(line, xyz, tris, WIDTH, CFG)
+    z = np.array([10, *(t.z for t in treads)])
+    assert np.diff(z).max() <= 0.25 + 1e-9
+    assert z[-1] == pytest.approx(14.5, abs=1e-6)
+    assert all(t.end > t.start for t in treads)
+    top, top_tris, _, _ = step_mesh(area, line, treads, xyz, tris, WIDTH)
+    mid = top[top_tris].mean(axis=1)
+    above = mid[:, 2] - surface_height_at(xyz, tris, mid[:, 0], mid[:, 1])
+    assert above.min() > -1e-6
+
+
+def test_stairs_mapped_on_the_edge_of_a_wall_stay_a_ramp() -> None:
+    """Auckland: the map puts some on a retaining wall, and the ramp tilts sideways."""
+    line = _straight(6)
+    _, xyz, tris = _ramp(line, lambda s: 10 + 0.3 * s, slant=0.8)
+    assert steps_of(line, xyz, tris, WIDTH, CFG) == []
+
+
+def test_a_jump_at_the_end_of_a_path_gets_no_steps() -> None:
+    """Auckland: the ground model jumps a metre within the last few centimetres."""
+    line = _straight(0.4)
+    _, xyz, tris = _ramp(line, lambda s: 10 + 5 * s)
+    assert steps_of(line, xyz, tris, WIDTH, CFG) == []
 
 
 def test_level_ground_gets_no_steps() -> None:
