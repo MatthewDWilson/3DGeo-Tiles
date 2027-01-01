@@ -12,7 +12,7 @@ blocks, foliage), coloured from the style.
 from __future__ import annotations
 
 import json
-from collections.abc import Mapping
+from collections.abc import Mapping, Sequence
 from pathlib import Path
 from typing import Any
 
@@ -65,6 +65,7 @@ from three_dgeo_tiles.transport.stage import (
     terrain_meshes,
     width_for,
 )
+from three_dgeo_tiles.water.stage import CHANNELS_VERSION, channels
 
 log = get_logger(__name__)
 
@@ -180,6 +181,17 @@ def _rows(path: Path) -> list[dict[str, Any]]:
     return list(gpd.read_parquet(path).to_dict("records"))
 
 
+def water_obstacles(
+    recs: Sequence[Mapping[str, Any]], area: BaseGeometry, widths: Mapping[str, float]
+) -> list[BaseGeometry]:
+    """The water that rule lines stop at: polygons as mapped, and each water line as the
+    channel that the water stage draws for it. The line itself has no width, so it
+    would cut nothing out of a fence."""
+    polygons = [r["geometry"] for r in recs if "Polygon" in r["geometry"].geom_type]
+    lines = channels({r["feature_id"]: r for r in recs}, area, widths)
+    return polygons + [g for _, g in lines]
+
+
 def _ground_along(parts: list[Any], ground: Any, step: float) -> list[float]:
     """Ground heights sampled every ``step`` metres along ``parts`` (ends included)."""
     out: list[float] = []
@@ -199,7 +211,8 @@ class BarriersStage:
     # 4: licence_refs as source IDs (#62); ground_elev_m is the ground
     # 5: hedge leaf cards (ADR 0102)
     # 6: mapped walls and fences on a bridge stand on its deck
-    algorithm_version = "8"
+    # 9: rule lines stop at the channels drawn for water lines
+    algorithm_version = "9"
     writes_tileset = True  # tiles.version enters the fingerprint (ADR 0087)
     upstream: tuple[str, ...] = ("prepare", "features", "terrain")
     # The porch footprints of the buildings stage (review on #327), only when it wrote
@@ -210,8 +223,8 @@ class BarriersStage:
     style_sections: tuple[str, ...] = ("barrier", "road")
 
     def extra_fingerprint(self, ctx: BuildContext) -> dict[str, Any] | None:
-        """The gate-gap version, only where the style sets ``barrier.gate_gap_m``, and the
-        settings of the bridge decks that barriers stand on."""
+        """The gate-gap version, only where the style sets ``barrier.gate_gap_m``, the
+        settings of the bridge decks that barriers stand on, and the channels of water lines."""
         style = style_of(ctx)
         if "barrier" not in style.doc:
             return None
@@ -220,7 +233,11 @@ class BarriersStage:
                 "profile": dict(ctx.config["transport"]["bridges"]),
                 "skip_subtypes": list(ctx.config["transport"]["skip_subtypes"]),
                 "roofs": dict(ctx.config["buildings"].get("bridge_roof") or {}),
-            }
+            },
+            "channels": {
+                "version": CHANNELS_VERSION,
+                "width_m": dict(ctx.config["water"]["channel_width_m"]),
+            },
         }
         if style.section("barrier").get("gate_gap_m") is not None:
             extra["gate_gap"] = rules.GATE_GAP_VERSION
@@ -284,7 +301,11 @@ class BarriersStage:
                 w = float(road["width_by_class"].get(t.get("class"), road["default_width_m"]))
                 obstacles.append(t["geometry"].buffer(w / 2))
         if "water" in feats.outputs:
-            obstacles += [w["geometry"] for w in _rows(feats.dir / feats.outputs["water"]["file"])]
+            obstacles += water_obstacles(
+                _rows(feats.dir / feats.outputs["water"]["file"]),
+                halo,
+                ctx.config["water"]["channel_width_m"],
+            )
         obstacles += [b.line.buffer(float(rc["mapped_clear_m"])) for b in mapped_whole]
         obs_tree = shapely.STRtree(obstacles)
 

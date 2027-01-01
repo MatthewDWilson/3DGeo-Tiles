@@ -2104,6 +2104,8 @@ From the style profile → `barrier.rules` (default style; `switzerland` and `lu
 | `front_weights` | none 0.3, low_wall 0.25, hedge 0.2, picket_fence 0.25 | Front type per plot. |
 | `side_weights` | paling_fence 0.85, hedge 0.15 | Type of side and edge lines. |
 
+Rule lines also stop at water: at the mapped polygons, and at the channel that the `water` stage draws for each water line (`water.channel_width_m`, through the same function, `water.stage.channels`). A bare line has no width, so it would cut nothing out of a fence.
+
 Code constants in `three_dgeo_tiles/barriers/rules.py`, `mesh.py` and `stage.py`:
 
 | Constant | Value | Meaning |
