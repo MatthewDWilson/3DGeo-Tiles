@@ -2,6 +2,88 @@
 
 All notable changes to 3DGeo-Tiles are recorded here. The format loosely follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions follow [Semantic Versioning](https://semver.org); see `VERSIONING.md` for the project's policy and why it starts at 0.1.0.
 
+## [0.313.0] — 2027-01-01
+
+### Fixed
+- **A water body with hardly any LiDAR water points takes the level of the water it touches** (register row 63, #361). It must touch at least two bodies with enough points, whose levels agree within 0.2 m; otherwise it keeps its own level and QA lists it. At Basel, the basin at the harbour mouth goes from 245.04 to 244.14 m, level with the Rhine. In the cached builds of all our sites, nothing else changes.
+- **Setting:** `water.connected_level`, with `min_points_m2` and `agree_m`; null turns it off (ADR 0017, amendment).
+
+## [0.312.0] — 2027-01-01
+
+### Fixed
+- **One river has one colour, read from the water and not from the trees over it** (register rows 58 and 61, #361). For builds with a measured water colour (ADR 0097, amendment):
+  - Parts of a river that touch and have the same name share one colour.
+  - Trees, boats and bridges over the water are left out, where there is a surface model.
+  - A narrow river is measured closer to its banks, so that it no longer takes its colour from a few pixels under willows, as the Kaiapoi River did.
+- **The shore colour no longer follows the line between two water bodies.** It starts at the banks of all the connected water. This changes default builds too, wherever two water bodies touch; only the water layer changes.
+
+### Added
+- **Style key `min_share`** for the measured water colour (optional, default 0.1): the smallest share of a water body that the colour may be read from.
+
+## [0.311.0] — 2027-01-01
+
+### Changed
+- **The desert style draws no hedges from scrub, and no fences in open desert** (register row 64, #361). `styles/sonoran.json` 0.3.0: plot lines no longer become hedges because the photo shows green on them, and they stay within 15 m of a house, where the other styles have 30 m. At Catalina Foothills, hedges go from 19.5 km to 0 and all plot lines from 67.2 to 48.9 km; the walls between houses stay. Other styles give the same result as before.
+  - **Trees and house details** in builds with this style are drawn again at random, because the style's version is part of every random draw. Nothing measured changes.
+
+### Added
+- **Style key `barrier.hedge_evidence`** (optional, default true): false keeps plot lines from becoming hedges from the photo. Hedges mapped in OpenStreetMap stay (ADR 0038, update).
+
+## [0.310.0] — 2027-01-01
+
+### Fixed
+- **Towers that a survey cut off get their tops back** (register row 68, #361). Some LiDAR surveys put every point above a set height in the noise class, so a tower ended at 40 or 74 m. The prepare stage now finds building outlines whose noise points carry on from the building's own points, and gives those points the building class. The decision is made once for each building, over all its tiles. Points over another building's own footprint stay noise.
+  - **Tucson:** Bank of America Plaza goes from 19.9 to 83.5 m, One South Church from 73.4 to 98.9 m, and the Pima County Legal Services Building from 74.4 to 79.0 m.
+  - **Other sites:** none of the other 12 changes.
+- **Setting:** `prepare.reclass.noise_tops` (ADR 0065 amendment).
+
+## [0.309.6] — 2027-01-01
+
+### Added
+- **Models of ten more landmark buildings** in New Zealand, each with its record of sources and rights: Highwic and St Mary's Church, Parnell (Auckland), St Patrick's Basilica (Oamaru), St Joseph's Cathedral (Dunedin), Mona Vale homestead and Our City Ōtautahi (Christchurch), the Lyttelton Timeball Station, the Wharf Office and the Head Office and Bond Store (Wellington), and the former Government Buildings (Hokitika). They are opt-in, and no build places them yet. The page about building models compares each one with LiDAR and lists what is simplified (#522).
+
+## [0.309.5] — 2027-01-01
+
+### Added
+- **A frame-time bench in the viewer** (`?bench=1`, `viewer/bench.js`): it times each viewpoint in the browser it runs in, with the median and 95th percentile per view and a mean, the graphics card's name, and the results as JSON to copy. This checks ADR 0120's 45 fps target outside WSL, whose graphics layer is in every figure measured so far. `viewer/README.md` gives the steps.
+
+## [0.309.4] — 2027-01-01
+
+### Fixed
+- **The model of Parliament House in Wellington:** a block covered the flat roof of the east pavilion, 0.65 m too high. It is now a parapet along the front.
+
+### Changed
+- **[Our models of single buildings](docs/reference/building-models.md) says where its distances flatter a model.** They ran to the nearest surface, even one hidden inside the model. We measured 29 models again on outer surfaces only. For Parliament House and the Dunedin Law Courts, today's shape is closer to LiDAR over the whole building.
+
+## [0.309.3] — 2027-01-01
+
+### Documentation
+- **The `detailed` preset with library trees:** what it costs in size and drawing time, the one-off download of 260 MB, and what the seasons add on top of it (`docs/detail.md` and the pages that mention it).
+- **Corrected in METHODS, PRODUCTS and ADD-A-LOCATION:** the metadata schema is 1.6.0 with its newer columns; modelled ground is lowered under large buildings; the choice of tree models by region also runs without the land map; the `detailed` style has street furniture (#516).
+
+## [0.309.2] — 2027-01-01
+
+### Fixed
+- **A build with library trees and no plant library stopped only at the trees,** after every stage before them (an hour or more on a large site). `build --style detailed`, `--detail`, or a config with instancing on now stop before the first stage with the same message `fetch-library` fixes, as `--season time-slider` already did (found by the docs agent).
+
+## [0.309.1] — 2027-01-01
+
+### Fixed
+- **`detailed` drew jacarandas and cabbage trees in Zurich.** 0.309.0 turned library trees on, but the choice of models that grow in the region ran only with `species_from_land`. It now runs wherever library trees are on, using the botanical countries alone when there is no land map: a tree with no species takes oak or ash at Zurich, and oak, ash or cabbage tree at Kaiapoi. Builds with library trees rebuild their vegetation once (ADR 0151, update).
+
+## [0.309.0] — 2027-01-01
+
+### Changed
+- **The `detailed` preset draws the plant library's trees** (owner, hub #65, 31 December 2026). Until now only `--season` turned them on, so `detailed` drew the plain tree forms. The style key `tree.library_models: true` turns instancing on, and `--detail` carries it to a regional style. A build with it needs `3dgeo-tiles fetch-library` once. At Kaiapoi it adds 29% to the detailed product (155.6 → 200.3 MB) and 73 s. The opt-in target is now 40% (ADR 0120, update). Ground cover follows after a test (ADR 0155, update). Against the plain build (144.1 MB) the preset with library trees is +39%, and a season build +50%: inside the targets of 40% and 55% (ADR 0120, update).
+
+## [0.308.4] — 2027-01-01
+
+### Fixed
+- **A product with the season slider and street furniture drew nothing in the viewer.** The viewer's season shader reads each instanced tile's phenology set, and the furniture tiles had none, so the shader failed to compile and Cesium stopped drawing. In a season product, street furniture now carries the set, with code 0 (no seasons), as tree bark does. Products without the slider are unchanged. Season products with furniture built earlier must be rebuilt (ADR 0092, update). The viewer tests also stop waiting as soon as Cesium reports an error (#501).
+
+## [0.308.3] — 2027-01-01
+- **`vegetation.instancing.mid_range.close_split`** (default 1, as before): 0 puts the close level's full models in the middle quarter's own 128 m tile, split only over budget, so there are a quarter as many close tiles. At Kaiapoi the 1,132 close tiles of 64 m held 36.6 MB, 30.6 MB of it their JSON (flora). Without `close_distance_m`, nothing changes.
+
 ## [0.308.2] — 2027-01-01
 
 ### Added

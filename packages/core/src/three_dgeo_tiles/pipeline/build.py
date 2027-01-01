@@ -118,6 +118,22 @@ def build_context(
             "--style and --detail as the build (for example acquire --style detailed, or "
             "acquire --style styles/sonoran.json --detail), or acquire --only osm.boundaries"
         )
+    # The detailed preset's library trees (owner, hub #65, 31 December 2026): instancing
+    # on, as --season does, so close views draw the plant library's models
+    if (style.doc.get("tree") or {}).get("library_models"):
+        veg = dict(config["vegetation"])
+        veg["instancing"] = {**dict(veg.get("instancing") or {}), "enabled": True}
+        config = {**config, "vegetation": veg}
+    # Library trees need the fetched plant library: stop here, not after every stage before
+    # the trees (docs, 1 January 2027), as --season time-slider already does
+    inst_cfg = (config.get("vegetation") or {}).get("instancing") or {}
+    if inst_cfg.get("enabled"):
+        from three_dgeo_tiles.vegetation import flora
+
+        try:
+            flora.source_dirs(inst_cfg)
+        except flora.LibraryError as exc:
+            raise StageError(f"the library trees need the plant library: {exc}") from exc
     return BuildContext(
         aoi=aoi,
         halo_m=lock.halo_m,
