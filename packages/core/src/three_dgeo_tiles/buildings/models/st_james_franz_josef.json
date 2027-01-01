@@ -1,0 +1,144 @@
+{
+ "name": "st_james_franz_josef",
+ "title": "St James Church, Franz Josef",
+ "city": "Franz Josef",
+ "country": "NZL",
+ "completed": 1931,
+ "ids": {
+  "osm": [
+   "w900171747"
+  ],
+  "wikidata": "Q79304080",
+  "overture": [
+   "fc94ee0b-8b0b-46dc-b400-90803b828707"
+  ]
+ },
+ "anchor": {
+  "lon": 170.181287,
+  "lat": -43.391743,
+  "region": "nz",
+  "horizontal_crs": "EPSG:2193",
+  "easting": 1371711.0,
+  "northing": 5191822.0,
+  "vertical_crs": "EPSG:7839",
+  "height_m": 156.65,
+  "height_reference": "NZVD2016; just below the ground round the church, by the LiDAR of 2021 and 2023",
+  "method": "A whole-metre point inside the building. The direction comes from the ridges of the roofs in LiDAR"
+ },
+ "height_m": 7.93,
+ "model_licence": "CC-BY-4.0",
+ "model_credit": "3DGeo-Tiles building models",
+ "capture_method": "Measured from LiDAR and modelled in code.",
+ "made_by": "Written as code by the project's docs agent (Claude Opus 5.6) from the inputs listed here, 2 January 2027. No other 3D model was used or opened.",
+ "inputs": [
+  {
+   "kind": "lidar",
+   "title": "West Coast, New Zealand 2020-2025 LiDAR (NZ20_Westport), tile CL2_BW15_2020_1000_4850",
+   "author": "West Coast Regional Council (copyright), Toitū Te Whenua Land Information New Zealand; collected by Aerial Surveys; distributed by OpenTopography and LINZ",
+   "licence": "CC-BY-4.0",
+   "url": "https://doi.org/10.5069/G9Z31WV0",
+   "date": "2021-05-22 and 2023-01-08 UTC (from the time stamps of the points)",
+   "used_for": "position and direction; the roofs and the ground; the heights and distances from which the cameras of the photographs were worked out"
+  },
+  {
+   "kind": "photograph",
+   "title": "St James Franz MRD 02.jpg",
+   "author": "Mike Dickison",
+   "licence": "CC-BY-4.0",
+   "url": "https://commons.wikimedia.org/wiki/File:St_James_Franz_MRD_02.jpg",
+   "date": "2020-10-11",
+   "used_for": "measured, with its camera worked out from LiDAR together with the other three: the east side, the porch and the tower; colours",
+   "sha1": "4d4607370a5ef8742d3e1c8278b8487da53fbef3"
+  },
+  {
+   "kind": "photograph",
+   "title": "St James Franz MRD 01.jpg",
+   "author": "Mike Dickison",
+   "licence": "CC-BY-4.0",
+   "url": "https://commons.wikimedia.org/wiki/File:St_James_Franz_MRD_01.jpg",
+   "date": "2020-10-11",
+   "used_for": "measured, with its camera worked out from LiDAR together with the other three: the east side, the porch and the tower",
+   "sha1": "24b617a4b8f4c04257987aa60fe3330559b2a228"
+  },
+  {
+   "kind": "photograph",
+   "title": "St James Franz MRD 08.jpg",
+   "author": "Mike Dickison",
+   "licence": "CC-BY-4.0",
+   "url": "https://commons.wikimedia.org/wiki/File:St_James_Franz_MRD_08.jpg",
+   "date": "2020-10-11",
+   "used_for": "measured, with its camera worked out from LiDAR together with the other three: the back, from the south; colours",
+   "sha1": "98c3f628b84942dc6de72d1f2de97b5fd286a500"
+  },
+  {
+   "kind": "photograph",
+   "title": "St James Franz MRD 09.jpg",
+   "author": "Mike Dickison",
+   "licence": "CC-BY-4.0",
+   "url": "https://commons.wikimedia.org/wiki/File:St_James_Franz_MRD_09.jpg",
+   "date": "2020-10-11",
+   "used_for": "measured, with its camera worked out from LiDAR together with the other three: the back, straight on",
+   "sha1": "8f033c225d6345b0d2cba27cebfe503181cb76af"
+  },
+  {
+   "kind": "photograph",
+   "title": "St James Franz MRD 06.jpg",
+   "author": "Mike Dickison",
+   "licence": "CC-BY-4.0",
+   "url": "https://commons.wikimedia.org/wiki/File:St_James_Franz_MRD_06.jpg",
+   "date": "2020-10-11",
+   "used_for": "looked at, not measured: the window in the west arm, seen from inside",
+   "sha1": "168056e8a4ea04e0e44af3c6c3eeb2301648dd4b"
+  }
+ ],
+ "accuracy": [
+  "1,031 LiDAR points of 2021 and 2023 on the roofs: a median of 0.03 m and an RMSE of 0.08 m, measured in any direction; 90% are within 0.12 m. We left out 3 points of a tree. The model was shaped from the same points, so this isn't an independent test.",
+  "The walls, the openings and the timbers on the east side, the north side of the tower and the back: about 0.05 m, from four photographs solved together.",
+  "Not seen in an open photograph: the west side. Its two windows in the nave, its timbers and the opening in the tower are copied from the east side; the window in the west arm shows in a photograph from inside. The south side of the tower, above the roof, has plain boards.",
+  "The colours are those of October 2020. We found no report of a change to the outside since then, and the LiDAR of 2023 shows the same roofs.",
+  "Left out: the signs and notices, the words on the foundation stone, the hanging baskets, the lamp post, the corrugations of the roofs and the rust on them, and the plants.",
+  "The height is that of the battlements of the tower. The ridge of the nave is at 7.4 m."
+ ],
+ "rights": {
+  "architects": [
+   {
+    "name": "Percy Watts Rule",
+    "died": 1953,
+    "note": "Of Turnbull and Rule, Timaru. Heritage New Zealand (List No. 4994) says that Rule became the firm's chief designer."
+   },
+   {
+    "name": "James S. Turnbull",
+    "died": 1947,
+    "note": "Of Turnbull and Rule. Heritage New Zealand says that Turnbull was largely responsible for the specifications and for supervising the construction."
+   }
+  ],
+  "design_copyright": "Expired. Heritage New Zealand names the partnership Turnbull and Rule, and gives the years of both partners: James S. Turnbull (1864-1947) and Percy Watts Rule (1888-1953). Rule died in 1953, which is past New Zealand's term (life plus 50 years) and the policy's test, life plus 70, which ended with 2023. The church was designed in 1928 and built in 1931 by Bullock and Stewart. The entry says that the vicar of the time changed the plan and set the colours inside. An earlier design by Maurice Guthrie (1891-1968) was given up, and we have not seen it. Under modifications the entry says \"None\". The paint outside, the corrugated iron, the downpipes, the water tank and the bench of 2020 are ordinary parts.",
+  "panorama_table": "Wikimedia Commons, Freedom of panorama table, New Zealand, Buildings: yes (read 31 December 2026). Needed only if a later part that we don't know of were in copyright.",
+  "heritage_law": "On the New Zealand Heritage List as No. 4994, St James Church (Anglican), Historic Place Category 1, entered 28 June 1990. A listing covers work on the building, not models of it.",
+  "trademarks": "Not searched yet. The New Zealand register asks for a captcha, and we don't get round those. The project's owner makes the search by hand (row T65 of issue #361).",
+  "other": "The church is in use for worship. The model leaves out all words. Heritage New Zealand's entry has a heading for associated iwi, hapū and whānau, with nothing under it. Neither it nor Wikipedia's page on the church names an iwi, or calls this site a pā, a burial ground or a wāhi tapu.",
+  "owner_terms": "The church is listed by the Anglican Diocese of Christchurch under its Westland parish. No page that we read names the owner of the building. None of the three pages that we read gives rules about photographs; one of them, a tourism page, says that visitors are welcome. We took no photographs there; we used other people's open photographs.",
+  "archived": "Copies of the photographs' licence details, read on 2 January 2027, are kept by the docs agent outside the repository."
+ },
+ "decision": {
+  "outcome": "use with conditions",
+  "design": "expired",
+  "opt_in": true,
+  "remove_on_request": true,
+  "release_alone": "after letters",
+  "conditions": [
+   "A letter goes to the building's owner before the model is released on its own, for example on Zenodo.",
+   "The building's name and shape are not used in the project's branding, product names, logos or thumbnails, and nothing suggests that its owner endorses the project."
+  ],
+  "filled_by": "docs agent, 2 January 2027",
+  "approved_by": null,
+  "second_check": null,
+  "open_points": [
+   "The project's owner has not seen this model yet.",
+   "The second check of rights and sources.",
+   "Before the model is released on its own, the letter asks which iwi or hapū hold mana whenua here, and asks them whether they object; the project's owner decides with their answer.",
+   "The search of New Zealand's trade mark register, which the project's owner makes (row T65 of issue #361)."
+  ]
+ },
+ "checked": "2027-01-02"
+}
