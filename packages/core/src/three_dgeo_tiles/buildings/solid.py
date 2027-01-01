@@ -27,6 +27,11 @@ kept only if it lies on, or just beside, a **solid surface**:
    several echoes. A spire, a tower or a plant room on the roof has few, and then the
    building keeps all its points.
 
+6. Roofer cuts an outline where it finds ground points and no building points. So where
+   leaves were left out inside an outline, the ground seen between them goes too, and the
+   nearest roof face is carried on to the outline. Should that give a peak more than
+   ``max_peak_m`` above every roof point, the building is made again with its ground.
+
 The plane is fitted as z = ax + by + c, in closed form: no linear-algebra library is
 involved, so the result doesn't depend on the processor.
 """
@@ -65,6 +70,10 @@ MIN_ROOF_POINTS = MIN_LIDAR_POINTS
 #: Side of the cells that a surface's area is counted in, and the ground's.
 AREA_CELL_M = 0.5
 GROUND_CELL_M = 1.0
+#: Side of the cells in which the ground under points left out goes too, and its class
+#: then (roofer reads only classes 2 and 6).
+UNDER_LEAVES_M = 1.0
+UNDER_LEAVES_CLASS = 1
 #: Points this far above the solid roof stand over it (m).
 OVER_ROOF_M = 1.0
 #: With a smaller share of its points on a solid surface, a roof may just be rough.
@@ -157,6 +166,10 @@ class Cleaned:
     no_roof: dict[str, bool] = field(default_factory=dict)
     #: Buildings that keep all their points, because the rest is no leaves.
     structure: list[str] = field(default_factory=list)
+    #: Buildings that lost ground points under the leaves, and of those the ones made
+    #: again with them (:func:`stage.check_peaks`).
+    ground_out: list[str] = field(default_factory=list)
+    peaks: list[str] = field(default_factory=list)
 
     def summary(self) -> dict[str, Any]:
         """For the QA report."""
@@ -166,8 +179,23 @@ class Cleaned:
             "buildings": len(self.left_out),
             "no_roof": sorted(self.no_roof),
             "structure": sorted(self.structure),
+            "peaks": sorted(self.peaks),
             "only_trees": sorted(f for f, ground in self.no_roof.items() if ground),
         }
+
+
+def ground_back(laz: Path, path: Path) -> None:
+    """A copy of what :func:`clean` wrote, with the ground under the leaves as ground."""
+    stages: list[dict[str, Any]] = [
+        {"type": "readers.las", "filename": str(laz)},
+        {
+            "type": "filters.assign",
+            "value": f"Classification = 2 WHERE Classification == {UNDER_LEAVES_CLASS}",
+        },
+        {"type": "writers.las", "filename": str(path), "forward": "all"},
+    ]
+    path.parent.mkdir(parents=True, exist_ok=True)
+    pdal.Pipeline(json.dumps(stages)).execute()
 
 
 def ground_share(g: BaseGeometry, ground_xy: FloatArray) -> float:
@@ -197,7 +225,8 @@ def clean(
     kinds: Mapping[str, str | None] | None = None,
 ) -> Cleaned:
     """Write the ground points and the solid building points around ``polys`` to ``path``.
-    Only classes 2 and 6 are written: nothing after this step in a batch reads another.
+    Only classes 2 and 6 are written, and ``UNDER_LEAVES_CLASS`` for the ground under the
+    leaves: nothing after this step in a batch reads another.
     ``kinds`` gives the mapped class of each building."""
     kinds = kinds or {}
     near = shapely.union_all([shapely.box(*g.buffer(LAZ_MARGIN_M).bounds) for g in polys.values()])
@@ -261,6 +290,14 @@ def clean(
     out.points = int(total.sum())
     out.left_out = {ids[k]: int(dropped[k]) for k in np.flatnonzero(dropped)}
 
+    # Roofer cuts an outline where it finds ground points and no building points. Under the
+    # leaves left out, that would cut a corner off the building: there the ground goes too.
+    inside = np.zeros(len(xyz), dtype=bool)
+    inside[pi] = True
+    cell = np.floor(xyz[:, :2] / UNDER_LEAVES_M).astype(np.int64)
+    cell = (cell[:, 0] << 32) + cell[:, 1]
+    under = inside & ~roof & np.isin(cell, cell[inside & roof & ~solid])
+    out.ground_out = [ids[k] for k in np.unique(fi[under[pi]])]
     keep = ~roof | solid
     merged = np.empty(
         int(keep.sum()),
@@ -268,7 +305,7 @@ def clean(
     )
     for c, axis in enumerate("XYZ"):
         merged[axis] = xyz[keep, c]
-    merged["Classification"] = np.where(roof[keep], 6, 2)
+    merged["Classification"] = np.where(roof[keep], 6, np.where(under[keep], UNDER_LEAVES_CLASS, 2))
     path.parent.mkdir(parents=True, exist_ok=True)
     writer: dict[str, Any] = {
         "type": "writers.las",

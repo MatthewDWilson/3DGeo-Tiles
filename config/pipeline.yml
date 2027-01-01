@@ -70,11 +70,13 @@ buildings:          # plan §6.5, §6.6; roofer pinned in ADR 0016
   # with several echoes (leaves) has no visible roof; with ground seen under
   # min_ground_share of it, only trees stand there, and `unobserved` applies. A building
   # keeps all its points where fewer than min_leaf_share of those over its solid roof have
-  # several echoes: a spire or a tower, not leaves. null: off.
+  # several echoes: a spire or a tower, not leaves. Where leaves are left out, the ground
+  # under them is too, or roofer cuts the building there; if it then draws a peak more than
+  # max_peak_m above every roof point, the building is made again with its ground. null: off.
   solid_roofs: {tree_classes: [3, 4, 5], neighbours: 16, flat_m: 0.08, link_m: 0.8,
                 min_area_m2: 4.0, reach_m: 0.6, min_multi_share: 0.4,
                 min_ground_share: 0.5, only_trees_max_m2: 200.0, see_through: [greenhouse],
-                min_leaf_share: 0.15}
+                min_leaf_share: 0.15, max_peak_m: 3.0}
   # Buildings under a mapped bridge (ADR 0016, #381): the points from the deck up are left
   # out when the gap_m below it is empty, and the roof is made again. Null: no check.
   deck_check: {reach_m: 6.0, min_height_m: 5.0, below_m: 2.0, gap_m: 6.0, max_gap_share: 0.02,
