@@ -154,6 +154,19 @@ def test_leaves_vanish_from_cards_seen_small_or_at_a_slant() -> None:
     assert seen(1.4, 20.0) == 0 < seen(0.0, 20.0)
 
 
+def test_cards_that_all_hang_one_way_keep_the_model_whole(textures: inst.TextureSet) -> None:
+    """Their repeated pictures would line up in rows over the crown."""
+    cards = _cards(4000, "leaves_oak")
+    flat = cards.positions.reshape(-1, 4, 3)
+    centre = flat.mean(axis=1, keepdims=True)
+    corners = np.array([[-1, 1, 0], [1, 1, 0], [1, -1, 0], [-1, -1, 0]]) * 0.17
+    hung = _part("leaves_oak", (centre + corners).reshape(-1, 3), cards.normals, cards.uvs,
+                 cards.indices.reshape(-1, 3))  # fmt: skip
+    assert middle._hangs_one_way(hung) and not middle._hangs_one_way(cards)
+    tree = inst.Model("hung", (_bark(), hung), licence="CC0", source="test")
+    assert inst.middle_model(tree, textures) is None
+
+
 def test_a_crown_too_thin_or_dense_near_or_far_keeps_the_model_whole(
     textures: inst.TextureSet, monkeypatch: pytest.MonkeyPatch
 ) -> None:

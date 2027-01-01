@@ -51,10 +51,12 @@ CROWN_MOVED, CROWN_ENLARGED = 0.4, 2.2
 #: at different distances from cards of different sizes.
 CROWN_DISTANCES_M = (60.0, 120.0)
 CROWN_COVER = (0.82, 1.2)
-#: With the most cards and still enlarged more than this, the model stays whole: each card
-#: then shows its picture three times over each way, in rows that line up where the cards
-#: all hang one way (jacaranda, in the viewer).
+#: With the most cards and still enlarged more than this, the model stays whole.
 MOST_CROWN_ENLARGED = 2.5
+#: Single cards hang one way when their pictures' mean direction is at least this long (1: all
+#: the same). Repeated on larger cards, such pictures line up in rows over the whole crown
+#: (jacaranda, in the viewer), so a model with them stays whole where a picture repeats.
+ONE_WAY = 0.8
 BRANCH_TRIANGLES = 1000
 #: Branches made of rings get more, step by step up to a most, until the bare tree stands
 #: where it did (:func:`moved` at most this) and covers at least this share of what it did.
@@ -84,6 +86,8 @@ MATCH_YAWS = (0.0, math.radians(80), math.radians(160))
 #: Metres a pixel covers at 1 m (1080 px viewport, 60 degrees), and samples across a pixel.
 _PIXEL = 2 * math.tan(math.radians(30)) / 1080
 _SUB = 4
+#: Points worked on at once.
+_BATCH = 1_000_000
 _ALPHA = 128
 
 
@@ -185,6 +189,20 @@ def _long_blades(size: F) -> bool:
     """Whether most pieces of a part are long blades, from their sizes."""
     long = size.max(axis=1) >= BLADE_ASPECT * np.maximum(size.min(axis=1), 1e-9)
     return bool(np.median(long))
+
+
+def _hangs_one_way(q: Part) -> bool:
+    """Whether the part is single flat cards whose pictures nearly all point one way."""
+    tri = q.indices.reshape(-1, 3).astype(np.int64)
+    c = _leaves(q, tri)
+    n = int(c.max()) + 1
+    if len(tri) > 2 * n:  # tufts of cards, which point all ways within each
+        return False
+    owner = _sizes(q, c, tri)[0]
+    down = _along_uv(q.positions.astype(np.float64), q.uvs.astype(np.float64), owner, n)[:, 1]
+    long = vm.norm(down, axis=1)
+    on = long > 1e-9
+    return bool(on.any() and vm.norm((down[on] / long[on, None]).mean(axis=0)) >= ONE_WAY)
 
 
 def _has_blades(q: Part) -> bool:
@@ -491,36 +509,47 @@ def cover(parts: Sequence[Part], cutout: Cutout, distance_m: float = MATCH_DISTA
     out = np.zeros((len(MATCH_YAWS), ny, nx), dtype=bool)
     for q in parts:
         tri = q.indices.reshape(-1, 3).astype(np.int64)
-        k = np.repeat(np.arange(len(tri)), rng.poisson(_areas(q.positions, tri) / sub**2 * 2))
-        u, v = rng.random((2, len(k)), dtype=np.float32)
-        over = u + v > 1
-        u[over], v[over] = 1 - u[over], 1 - v[over]
-        px, py, pz = (_across(q.positions[:, a], tri, k, u, v) for a in range(3))
-        y = ((py + 1.0) / sub).astype(np.int32)
+        each = rng.poisson(_areas(q.positions, tri) / sub**2 * 2)
+        every = np.repeat(np.arange(len(tri), dtype=np.int32), each)
+        us, vs = rng.random((2, len(every)), dtype=np.float32)
         alpha = cutout(q.name)
+        deeps = []
         if alpha is not None:
             levels = _levels(alpha)
             flat = np.concatenate([a.ravel() for a in levels])
             size = np.array([a.shape for a in levels])
             start = np.cumsum([0, *(a.size for a in levels[:-1])])
-            tu, tv = (_across(q.uvs[:, a], tri, k, u, v) % 1.0 for a in (0, 1))
-        for i, yaw in enumerate(MATCH_YAWS):
-            x = ((px * math.cos(yaw) + pz * math.sin(yaw) + half) / sub).astype(np.int32)
-            on = (x >= 0) & (x < nx) & (y >= 0) & (y < ny)
+            last = len(levels) - 1
+            deeps = [
+                np.minimum(_level(q, tri, yaw, pixel, alpha.shape), last) for yaw in MATCH_YAWS
+            ]
+        # a full crown has tens of millions of points: in batches, or they fill gigabytes
+        for first in range(0, len(every), _BATCH):
+            part = slice(first, first + _BATCH)
+            k, u, v = every[part].astype(np.int64), us[part], vs[part]
+            over = u + v > 1
+            u[over], v[over] = 1 - u[over], 1 - v[over]
+            px, py, pz = (_across(q.positions[:, a], tri, k, u, v) for a in range(3))
+            y = ((py + 1.0) / sub).astype(np.int32)
             if alpha is not None:
-                # by triangle first, then for the points in the view: most of the time goes here
-                deep = np.minimum(_level(q, tri, yaw, pixel, alpha.shape), len(levels) - 1)
-                at = np.flatnonzero(on)
-                kk, uu, vv = k[at], tu[at], tv[at]
-                value = np.zeros(len(at), dtype=np.float32)
-                for lv, share in ((np.floor(deep), 1 - deep % 1), (np.ceil(deep), deep % 1)):
-                    lv = lv.astype(np.int64)
-                    h, w = (size[lv, a].astype(np.int32)[kk] for a in (0, 1))
-                    row, column = (vv * h).astype(np.int32), (uu * w).astype(np.int32)
-                    cell = start[lv].astype(np.int32)[kk] + np.minimum(row, h - 1) * w
-                    value += share.astype(np.float32)[kk] * flat[cell + np.minimum(column, w - 1)]
-                on[at] = value >= _ALPHA
-            out[i, y[on], x[on]] = True
+                tu, tv = (_across(q.uvs[:, a], tri, k, u, v) % 1.0 for a in (0, 1))
+            for i, yaw in enumerate(MATCH_YAWS):
+                x = ((px * math.cos(yaw) + pz * math.sin(yaw) + half) / sub).astype(np.int32)
+                on = (x >= 0) & (x < nx) & (y >= 0) & (y < ny)
+                if alpha is not None:
+                    at = np.flatnonzero(on)
+                    kk, uu, vv = k[at], tu[at], tv[at]
+                    value = np.zeros(len(at), dtype=np.float32)
+                    deep = deeps[i]
+                    for lv, share in ((np.floor(deep), 1 - deep % 1), (np.ceil(deep), deep % 1)):
+                        lv = lv.astype(np.int64)
+                        h, w = (size[lv, a].astype(np.int32)[kk] for a in (0, 1))
+                        row = np.minimum((vv * h).astype(np.int32), h - 1)
+                        column = np.minimum((uu * w).astype(np.int32), w - 1)
+                        cell = start[lv].astype(np.int32)[kk] + row * w + column
+                        value += share.astype(np.float32)[kk] * flat[cell]
+                    on[at] = value >= _ALPHA
+                out[i, y[on], x[on]] = True
     return np.asarray(
         out.reshape(len(out), ny // _SUB, _SUB, nx // _SUB, _SUB).mean(
             axis=(2, 4), dtype=np.float64
@@ -533,7 +562,8 @@ def middle_parts(
 ) -> tuple[Part, ...] | None:
     """The parts of the middle version, in the model's order, or None when the model
     would hardly get lighter, its blades far too wide (:data:`WIDEST_BLADE`) or its cards
-    far too large (:data:`MOST_CROWN_ENLARGED`), or its crown too thin or dense near or far.
+    far too large (:data:`MOST_CROWN_ENLARGED`, :data:`ONE_WAY`),
+    or its crown too thin or dense near or far.
 
     Parts whose names start with ``seasonal`` (flowers, fruit) are thinned and enlarged as
     the leaves are, but don't count towards the crown."""
@@ -571,6 +601,7 @@ def middle_parts(
         ]
 
     bladed = any(cutout(q.name) is not None and _has_blades(q) for q in crown)
+    one_way = any(cutout(q.name) is not None and _hangs_one_way(q) for q in crown)
 
     def with_crown(share: float) -> tuple[list[Part], float, list[F]]:
         """The tree with this share of its cards, enlarged to cover what all of them did,
@@ -619,7 +650,8 @@ def middle_parts(
         still = sum(elsewhere) / len(elsewhere) <= CROWN_MOVED
         if share >= 1.0 or (still and scale <= CROWN_ENLARGED and not wide and not uneven):
             break
-    if wide or uneven or (not bladed and scale > MOST_CROWN_ENLARGED):
+    most_enlarged = 1.5 if one_way else MOST_CROWN_ENLARGED  # from 1.5 a picture repeats
+    if wide or uneven or (not bladed and scale >= most_enlarged):
         return None
     kept = sum(len(q.indices) for q in out) / sum(len(q.indices) for q in parts)
     return tuple(out) if kept <= MOST_KEPT else None
