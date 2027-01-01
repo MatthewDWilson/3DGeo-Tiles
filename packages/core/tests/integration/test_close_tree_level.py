@@ -34,12 +34,15 @@ pytestmark = pytest.mark.skipif(
 )
 
 
-def _build(tmp: Path, close_m: float | None) -> tuple[dict[str, Any], dict[str, Any]]:
+def _build(
+    tmp: Path, close_m: float | None, split: int = 1
+) -> tuple[dict[str, Any], dict[str, Any]]:
     ctx = fixture_context(tmp)
     veg = dict(ctx.config["vegetation"])
     mr = dict(veg["instancing"].get("mid_range") or {})
     if close_m:
         mr["close_distance_m"] = close_m
+        mr["close_split"] = split
     veg["instancing"] = {**veg["instancing"], "enabled": True, "mid_range": mr}
     ctx = dataclasses.replace(ctx, config={**ctx.config, "vegetation": veg})
     res = default_pipeline().run(ctx, until="vegetation")
@@ -85,3 +88,48 @@ def test_the_close_level(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> Non
     doc0, qa0 = _build(tmp_path / "plain", None)
     assert not any(".middle." in u for n in _nodes(doc0["root"]) for u in _uris(n))
     assert "-middle" not in qa0["instancing"]["library"]["version"]
+
+
+def test_the_close_level_in_the_same_quarters(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """``close_split: 0``: the full models in the middle quarter's own box, a quarter of the
+    tiles (Kaiapoi: 1,132 close tiles of mostly JSON at 64 m)."""
+    monkeypatch.setattr(inst, "middle_model", lambda m, textures=None: inst.mid_model(m))
+    doc, _ = _build(tmp_path / "same", 40.0, split=0)
+    middle = [n for n in _nodes(doc["root"]) if any(".middle." in u for u in _uris(n))]
+    assert middle
+    for n in middle:
+        stem = next(u for u in _uris(n) if u.endswith(".middle.trees.glb"))
+        kids = n["children"]
+        # the same quarter's full tile, split only over budget
+        assert (
+            stem.replace(".middle.trees.glb", ".trees.glb") in [u for k in kids for u in _uris(k)]
+            or len(kids) > 1
+        )
+
+
+def _colours(files: list[Path]) -> dict[str, set[str]]:
+    """The crown colours each model is drawn in, over all the files."""
+    out: dict[str, set[str]] = {}
+    for f in files:
+        data = f.read_bytes()
+        doc = json.loads(data[20 : 20 + int.from_bytes(data[12:16], "little")])
+        for mesh in doc["meshes"]:
+            for prim in mesh["primitives"]:
+                part, _, tint = doc["materials"][prim["material"]]["name"].rpartition("_")
+                if part.startswith("leaves") and len(tint) == 6:
+                    model = mesh["name"].removesuffix("_leafoff").removesuffix(f"_{tint}")
+                    out.setdefault(model, set()).add(tint)
+    return out
+
+
+def test_mid_range_draws_each_model_in_two_colours_at_most(tmp_path: Path) -> None:
+    """ADR 0101 amendment (owner, hub #65, 1 January 2027); the near tiles keep them all."""
+    doc, _ = _build(tmp_path, None)
+    assert any(".mid.trees." in u for n in _nodes(doc["root"]) for u in _uris(n))
+    files = sorted(tmp_path.rglob("*.trees.glb"))
+    mid = _colours([f for f in files if f.name.endswith(".mid.trees.glb")])
+    near = _colours([f for f in files if not f.name.endswith(".mid.trees.glb")])
+    assert mid and max(len(c) for c in mid.values()) == 2
+    assert max(len(c) for c in near.values()) > 2

@@ -84,3 +84,35 @@ The human asked for it on the Tucson review (#29): "a second AOI with a golf cou
     - The desert trees use the temperate archetypes.
 
   The first gap is the dry-channel work (ADR 0066); the others are for step 4.
+
+## Amendment, 1 January 2027: tops of tall buildings in the noise class
+**What was wrong** (register row 68, found in the full-detail build of Tucson). The survey puts nearly every point above about 75 m into class 18 (high noise), and `prepare` gives only classes 1 and 6 to the buildings. So the tallest towers lost their tops: Bank of America Plaza was drawn 19.9 m high (its roof was measured at about 82 m), One South Church 73.4 m (97 m) and the Pima County Legal Services Building 74.4 m (79 m).
+
+**Why not simply use class 18.** Real noise is in it too: 100 points at 1,625 m over a house, and a few at 160 m over the centre.
+
+**Rule** (`prepare.reclass.noise_tops`, `three_dgeo_tiles/prepare/tall.py`). After the class-6 overlay, the class 7 and 18 points inside a building's outline (with the 0.5 m buffer), more than `hag_min_m` above the ground, become building points when they are the building's top:
+- **Joined:** they are joined to the building's ordinary points. The points are put into cubes of `cell_m` = 1.5 m; cubes that touch are joined, so a gap of 3 m or more always separates them.
+- **Enough of them:** those more than `over_m` = 3 m above the ordinary points (their 99th percentile) number at least `min_points` = 50 and `min_share` = 15% of the ordinary points.
+- **Over enough of the building:** they lie over at least `min_cover` = 10% of the outline. A wall that a low building shares with a tower does not.
+
+**The margin of 0.5 m stays out of other buildings.** A point there that is over another building's own footprint stays noise. The first real build of Tucson showed why: 251f6444, a building 10 m high beside the Legal Services Building, got the points of the tower's wall along its edge, and roofer made a fin of 79 m on it.
+
+The decision is made once per building over all its tiles: One South Church lies in two. The buildings stage reads the tiles after this, so its surface check (ADR 0016) applies to these points too: where a site has its own DSM, a top that stands far above it is looked at again like a crane. Where the DSM is made from the LiDAR, as at Tucson, it is made after this step, or that check would cut the tops off again.
+
+**Why joined is not enough.** A first version asked only for the join and 50 points. It also took crane jibs at Auckland and Luxembourg, overhead lines, and reflections from glass roofs at Christchurch and Luxembourg:
+
+| Outlines | Noise points above, as a share of the ordinary points | Cover |
+|---|---|---|
+| Three towers and a roof piece, Tucson | 0.22 to 1.31 | 0.33 to 0.80 |
+| Low buildings that share a wall with a tower, Tucson | 0.03 to 0.50 | 0.01 to 0.06 |
+| Cranes, lines and reflections (8 outlines, 3 sites) | 0.001 to 0.036 | 0.02 to 0.24 |
+
+**Checked on the prepared tiles of 13 sites:**
+
+| Site | Outlines with at least 50 noise points above the building, over at least 10% of it | Outlines changed |
+|---|---|---|
+| Tucson | 4 | 4: the three towers and a roof piece (107,629 points) |
+| Auckland | 23 | 0 |
+| Christchurch, Luxembourg | 4 each | 0 |
+| Burlington, Catalina, Franz Josef, Kaiapoi, Northland, Ottawa | 0 | 0 |
+| Basel, Emmendingen, Zurich | no point in class 7 or 18 | 0 |

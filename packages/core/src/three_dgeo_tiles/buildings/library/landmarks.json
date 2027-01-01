@@ -1014,7 +1014,8 @@
    "match": {
     "building": [
      "greenhouse",
-     "glasshouse"
+     "glasshouse",
+     "conservatory"
     ]
    },
    "look": {
@@ -1134,9 +1135,122 @@
    }
   },
   {
+   "id": "water-tower",
+   "match": {
+    "building": [
+     "water_tower"
+    ],
+    "man_made": [
+     "water_tower"
+    ]
+   },
+   "look": {
+    "id": "water-tower",
+    "label": "Water tower",
+    "weight": 1.0,
+    "eras": "1900-now",
+    "note": "Concrete, with some brick and painted render; small windows lighting the stair shaft. Matched on building or man_made water_tower before the silo look, so a tower is not drawn as a tank. Generic look given by OSM tag (ADR 0136), never a model of one building; colours are judgement, not yet checked against photographs.",
+    "wall": {
+     "material": "concrete_panel",
+     "palette": [
+      {
+       "colour": "#c9c6bf",
+       "weight": 0.3
+      },
+      {
+       "colour": "#b3b0a9",
+       "weight": 0.2
+      },
+      {
+       "colour": "#dcd8cf",
+       "weight": 0.15
+      },
+      {
+       "colour": "#9c9992",
+       "weight": 0.1
+      },
+      {
+       "colour": "#a65c45",
+       "weight": 0.1
+      },
+      {
+       "colour": "#e8e4dc",
+       "weight": 0.1
+      },
+      {
+       "colour": "#8a8780",
+       "weight": 0.05
+      }
+     ]
+    },
+    "trim": {
+     "lightness": 0.05
+    },
+    "windows": {
+     "shape": "portrait",
+     "bay_m": 6.0,
+     "storey_m": 6.0,
+     "width": 0.12,
+     "height": 0.3,
+     "sill_m": 2.0,
+     "frame_m": 0.05,
+     "panes": [
+      1,
+      2
+     ],
+     "shutters": 0.0
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#5a5d61",
+       "weight": 0.6
+      },
+      {
+       "colour": "#8d9193",
+       "weight": 0.4
+      }
+     ],
+     "width_m": 1.0,
+     "height_m": 2.1
+    },
+    "roof": {
+     "materials": {
+      "concrete_slab": 0.6,
+      "standing_seam": 0.4
+     },
+     "fallback_palette": [
+      {
+       "colour": "#b3b0a9",
+       "weight": 0.5
+      },
+      {
+       "colour": "#8d9193",
+       "weight": 0.3
+      },
+      {
+       "colour": "#6e7d8c",
+       "weight": 0.2
+      }
+     ],
+     "eaves_m": 0.3
+    },
+    "typical": {
+     "storeys": 6,
+     "width_m": 10.0,
+     "depth_m": 10.0,
+     "roof_form": "flat"
+    }
+   }
+  },
+  {
    "id": "silo",
    "match": {
     "building": [
+     "silo",
+     "storage_tank"
+    ],
+    "man_made": [
      "silo",
      "storage_tank"
     ]

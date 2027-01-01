@@ -42,6 +42,10 @@ def _areas_at(lon: float, lat: float) -> set[str]:
     }
 
 
+#: Named genera without a range: hybrids, sunk genera and spellings the checklist lacks.
+NO_GENUS_RANGE = {"Chordospartium", "Cupressocyparis", "Laburnocytisus", "Mespilus", "Toronia"}
+
+
 def test_every_model_says_where_it_grows() -> None:
     lands = set(PROPERTIES["land"]) - {"unknown", "built", "water"}
     for name, m in _json("catalogue.json")["models"].items():
@@ -63,13 +67,16 @@ def test_garden_forms_have_no_habitat() -> None:
         assert models[name]["habitats"] == [], name
 
 
-def test_ranges_cover_the_catalogue() -> None:
+def test_ranges_cover_the_catalogue_the_mixes_and_the_taxa() -> None:
     """Every species has a range or is listed as not found: run the script again after
-    adding a plant."""
+    adding a plant, or naming one in a mix or in ``taxa.json``."""
     r = _json("ranges.json")
-    species, _ = _script().catalogue_names(LIBRARY)
+    species, genera = _script().named_taxa(LIBRARY)
     assert set(species) == set(r["species"]) | set(r["not_found"])
     assert not set(r["species"]) & set(r["not_found"])
+    assert "Olneya" in r["genera"]  # named by a mix, not by the catalogue
+    # hybrid genera and names the checklist doesn't have
+    assert set(genera) - set(r["genera"]) <= NO_GENUS_RANGE
     assert r["licence"] == "CC-BY-4.0"
 
 
@@ -128,15 +135,17 @@ def test_ranges_are_read_from_the_checklist(tmp_path: Path) -> None:
     """A synonym takes its accepted name's range; doubtful and extinct records are out."""
     import zipfile
 
+    (tmp_path / "taxa.json").write_text('{"species": {}, "genera": {}}')
     (tmp_path / "catalogue.json").write_text(
         json.dumps(
             {"models": {"a": {"genus": "Poa", "species": ["Poa cita", "Poa olda", "Poa x"]}}}
         )
     )
     names = (
-        "plant_name_id|taxon_status|genus|taxon_name|accepted_plant_name_id|climate_description\n"
-        "1|Accepted|Poa|Poa cita|1|temperate\n"
-        "2|Synonym|Poa|Poa olda|1|\n"
+        "plant_name_id|taxon_status|taxon_rank|genus|taxon_name|accepted_plant_name_id"
+        "|climate_description\n"
+        "1|Accepted|Species|Poa|Poa cita|1|temperate\n"
+        "2|Synonym|Species|Poa|Poa olda|1|\n"
     )
     places = (
         "plant_name_id|area_code_l3|area|introduced|extinct|location_doubtful\n"
@@ -149,5 +158,36 @@ def test_ranges_are_read_from_the_checklist(tmp_path: Path) -> None:
     got = _script().ranges(tmp_path / "w.zip", tmp_path)
     row = {"native": "NZS", "introduced": "TAS", "climate": "temperate"}
     assert got["species"] == {"Poa cita": row, "Poa olda": row}
-    assert got["genera"] == {"Poa": {"native": "NZS", "introduced": "TAS"}}
+    genus = {"native": "NZS", "introduced": "TAS", "climates": ["temperate"]}
+    assert got["genera"] == {"Poa": genus}
     assert got["not_found"] == ["Poa x"]
+
+
+def test_a_split_genus_keeps_the_places_of_its_old_species() -> None:
+    """New Zealand's tree ferns and beeches are under other names in the checklist now."""
+    genera = _json("ranges.json")["genera"]
+    for name in ("Cyathea", "Fuscospora", "Weinmannia", "Prumnopitys", "Dysoxylum", "Nestegis"):
+        assert "NZN" in genera[name]["native"].split(), name
+    assert genera["Waterhousea"]["native"] == "NSW QLD"  # not all of Syzygium
+    # the species that had the old name, not all of Calamagrostis or Nothofagus
+    assert "MON" not in genera["Ammophila"]["native"].split()
+    assert set(genera["Fuscospora"]["native"].split()) == {"CLC", "NZN", "NZS", "TAS"}
+
+
+def test_american_mesquite_is_neltuma() -> None:
+    genera = _json("ranges.json")["genera"]
+    assert "ARI" in genera["Neltuma"]["native"].split()
+    assert "ARI" not in genera["Prosopis"]["native"].split()
+    m = _json("catalogue.json")["models"]["mesquite"]
+    assert m["genus"] == "Neltuma" and "Prosopis" in m["species"]  # inventories' old name
+
+
+def test_a_genus_has_the_climates_of_a_fifth_of_its_species() -> None:
+    from collections import Counter
+
+    few = _script().common_climates
+    assert few(Counter({"temperate": 6, "subtropical": 3, "wet tropical": 1})) == [
+        "temperate",
+        "subtropical",
+    ]
+    assert _json("ranges.json")["genera"]["Washingtonia"]["climates"] == ["desert or dry shrubland"]

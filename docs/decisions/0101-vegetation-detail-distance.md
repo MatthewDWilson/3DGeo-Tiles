@@ -144,24 +144,49 @@ another. The cholla was one cylinder about 5 m wide.
 - **`MID_VERSION` is 7**, so every site with twins builds its vegetation layer once more. No
   key or layout in a product changes.
 
-## Amendment, 1 January 2027: a middle version of each tree
+## Amendment, 1 January 2027: two crown colours per model at mid range
 
-The owner agreed to it on hub #65 (14:01Z, 31 December 2026): "This is foundational work so should be done now rather than later."
+The owner asked for faster display first (hub #65, 31 December 2026), and chose this option on
+1 January 2027. A tile draws each model once per crown colour, up to six times, and most of the
+plants' share of a frame is the number of draw calls beyond 150 m.
 
-**Why.** Within 150 m every tree was drawn in full, with up to 26,000 triangles, and the next step down has about 60. At Kaiapoi a tile near the camera held a median of 656,000 triangles and up to 2 million.
+- **The rule** (`vegetation/mid_tints.py`): over the whole site, each model's crown colours are
+  put in order of luminance and cut in two where the trees' colours change least. Each half is
+  drawn in its trees' mean colour, in linear light. Trees nearer than the switch keep every
+  colour, and so do the patch shrubs.
+- **Measured at Kaiapoi** (full site, 5 views, graphics card through WSL): the mean frame went
+  from 66.6 to 60.3 ms (-9%), the draw commands per view from 1,418-2,346 to 710-1,528, and the
+  product from 198 to 196 MB. At most 0.04% of a picture's pixels changed visibly.
+- **Not chosen:** one colour per model (56.2 ms, but bluish conifers turn green), and a colour
+  per tree in the shader (about 56 ms by estimate; it changes the output contract and is kept
+  for later).
+- **Rebuild:** the rule's version is in the vegetation fingerprint where the mid-range level is
+  on, so those sites build their vegetation once more. No key or layout in a product changes.
 
-**What.** A model over 2,500 triangles gets a middle version, `<name>_middle`, drawn from about 40 to 150 m (`mid_range.close_distance_m`), unless it would save less than a quarter of the triangles. It is worked out from the full model by one rule for every model (`vegetation/middle.py`), and uses the same materials and textures:
+## Amendment, 2 January 2027: a middle version of each tree, off by default
 
-- **Leaves, flowers and fruit:** 1,000 triangles of leaf cards are kept, spread evenly through the crown, and the flowers and fruit by the same share. A crown where more than 40% of the cover would move gets more, up to 1,800. Each card is enlarged about its centre until the tree covers as much of the view as the full one.
-- **Leaf size:** an enlarged card shows its picture two or three times over, so the leaves stay near their true size. Stretched pictures gave elms and cabbage trees giant leaves at 60 m in the real viewer, though every cover figure was good. Long blades (three times longer than wide: cabbage tree, pandanus) are each drawn as one flat strip, or two where they bend over, and get 1.8 times the triangles, so most of them stay. Those left get wider, never longer, and at most twice their own width: past that they looked like planks in the viewer. The crown then gets more blades, and if that isn't enough the model keeps its full version (frangipani, wax palm). Repeating a blade's picture made solid plates. A rosette whose leaves touch at the foot is thinned leaf by leaf.
+The owner agreed to the display-speed plan on hub #65 (14:01Z, 31 December 2026): "This is foundational work so should be done now rather than later."
+
+**Why.** Within 150 m every tree is drawn in full, with up to 26,000 triangles, and the next step down has about 60. At Kaiapoi a tile near the camera held a median of 656,000 triangles and up to 2 million.
+
+**What.** A model over 2,500 triangles gets a middle version, `<name>_middle`, drawn from about 40 to 150 m where `mid_range.close_distance_m` is set, unless it would save less than a quarter of the triangles. It is worked out from the full model by one rule for every model (`vegetation/middle.py`), and uses the same materials and textures:
+
+- **Leaves, flowers and fruit:** 1,000 triangles of leaf cards are kept, spread evenly through the crown, and the flowers and fruit by the same share. A crown where more than 40% of the cover would move, or whose cards would be enlarged more than 2.2 times, gets more, up to 1,800. Each card is enlarged about its centre until the tree covers as much of the view as the full one, matched over 60 and 120 m together.
+- **Leaf size:** an enlarged card shows its picture two or three times over, so the leaves stay near their true size. Stretched pictures gave elms and cabbage trees giant leaves at 60 m in the real viewer, though every cover figure was good. Long blades (three times longer than wide: cabbage tree, pandanus) are each drawn as one flat strip, or two where they bend over, and get 1.8 times the triangles, so most of them stay. Those left get wider, never longer, and at most twice their own width: past that they looked like planks in the viewer. Repeating a blade's picture made solid plates. A rosette whose leaves touch at the foot is thinned leaf by leaf.
 - **Branches built from rings:** three sides each, widened to look as thick, with the fewest segments that follow the line. They start at 1,000 triangles and grow to at most 2,600, until at most half of the bare tree's cover has moved and at least 93% of it is there. A leafless elm needs that.
 - **Other branches, and the solid stems of cacti:** simplified with `fast_simplification` (MIT).
 
-**The check** is the share of each pixel covered, from three sides at 90 m, leaf cut-outs included. The enlargement is found with it.
+**Models that keep their full version.** Of 469 models, 160 do: those already light, and those the rule can't thin without the change being seen. Each of these rules came from a fault seen in the real viewer:
 
-**Known limits**
+- the cover is off by more than a fifth at 60 or 120 m, or the cards need more than 2.5 times their size, or a blade more than twice its width (frangipani, wax palm);
+- the cards all hang one way, so their repeated pictures line up in rows over the crown (jacaranda, *Maytenus*, *Schinus*, black poplar);
+- the crown stands in tiers and the larger cards fill the gaps between them (spruce, fir, hemlock, larch, terminalia). Neither more cards, up to 6,996 triangles, nor flatter ones brought a spruce's tiers back;
+- the leaves alone cover less than 70% of what they did, hidden in the total by the branches (brazilwood).
 
-- **Jacaranda** keeps only 62% of its branch cover without leaves, at 4,940 triangles: its converted branches aren't rings. The M12 agent will export it again.
-- **Trees with hundreds of branches** (`combretum_imberbe`, `cassia_fistula`) reach the 2,600 limit before their bare outline settles.
+**The check** is the share of each pixel covered, from three sides, leaf cut-outs included, read from the leaf pictures at the size a graphics card would use. The enlargement is found with it.
+
+**Off by default.** On its own the level didn't make Kaiapoi faster (66.8 ms against 67.5), because triangles weren't the main cost: draw calls beyond 150 m were. Those are now fewer (the amendment above), so it will be timed again before any site uses it.
+
+**Known limit:** trees with hundreds of branches (`combretum_imberbe`, `cassia_fistula`) reach the 2,600 limit before their bare outline settles.
 
 `MIDDLE_VERSION` joins the library version of sites that use the level. Sites without it don't change.

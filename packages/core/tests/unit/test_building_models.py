@@ -25,21 +25,51 @@ DIGESTS = {
     "ferry_building_auckland": "4c0eee1c9b58366c",
     "first_church_otago": "3eab375a58bb2599",
     "good_shepherd_tekapo": "91c5eef6d5968ac2",
+    "invercargill_water_tower": "d2cf5c06a84797d1",
+    "hokitika_clock_tower": "9124decc38808683",
     "knox_church_dunedin": "4fb06b225aa50125",
     "larnach_castle": "68e3e99d33470830",
+    "lyttelton_timeball": "bebabc19fb8fd924",
+    "mona_vale": "c32cdde530ffba97",
+    "national_tobacco_napier": "fb2d23fbcd5cbf1a",
     "old_bank_arcade_wellington": "3cbc65825f48a391",
     "old_government_buildings": "2c7f3bf70f81729b",
     "old_st_pauls_wellington": "f9edbf99f5b2ada4",
+    "olveston": "906882966f6bc8ab",
     "otago_boys_high": "fc2833ce63a41cd6",
     "otago_clocktower": "e28429a273804df6",
-    "parliament_house_wellington": "05ed0b9bc24c4205",
+    "parliament_house_wellington": "9a979480bb2b56a9",
     "parliamentary_library_wellington": "7eb16c1086c74ec5",
     "public_trust_wellington": "37b85b5ec9cc8811",
     "st_mary_of_the_angels_wellington": "4ed7b313a0a87d93",
+    "st_marys_parnell": "e0a113db87419eb9",
+    "old_government_house_auckland": "40cca29311979194",
+    "highwic": "dd457281116e5ee2",
+    "pah_homestead": "d567fcc4abb8ea61",
+    "riccarton_house": "0f28b7d325e43448",
+    "rotorua_bath_house": "bd26e648f1781016",
+    "sacred_heart_timaru": "13b4e4e599e1af83",
     "sky_tower": "dd53224ae8aba9a2",
+    "st_josephs_dunedin": "a75de9d304a0051c",
     "st_matthews_auckland": "2d104bf534ae923e",
     "st_patricks_auckland": "29d05a2c73f5728b",
+    "st_patricks_oamaru": "e3da2bc73fc614e7",
+    "stone_store_kerikeri": "3d98693b0496cafc",
     "victoria_clock_tower": "dfac15a2c7e4c39c",
+    "wharf_office_wellington": "327fcd6017b3aa8b",
+    "bond_store_wellington": "a2af573704b9a284",
+    "our_city_christchurch": "2e830df922b52ee8",
+    "hokitika_government_buildings": "34f086fe537755f4",
+    "old_government_building_christchurch": "152a810e40393293",
+    "alberton": "66834e8d138dc89a",
+    "st_pauls_auckland": "8c588ac36d74c8f6",
+    "st_marys_invercargill": "f6a5145f8c2fa7f4",
+    "antigua_boat_sheds": "c477c6420924173b",
+    "criterion_hotel_oamaru": "8f954e4158ab0f05",
+    "landing_service_building_timaru": "e037b0b8229fa878",
+    "st_gerards_wellington": "d88f871cef8f2389",
+    "mansion_house_kawau": "fefcb4f08a8cd8ba",
+    "mcleans_mansion": "eb1e521a17352dfc",
 }
 
 
@@ -480,6 +510,160 @@ def test_auckland_chief_post_office_matches_its_measurements() -> None:
     assert (y.min(), y.max()) == pytest.approx((-0.8, 43.2), abs=0.05)
 
 
+def test_olveston_matches_its_measurements() -> None:
+    """The heights of the chimneys and the tower, the ridge that LiDAR gives, and the
+    distance between the entrance front's wall and the back of the wing."""
+    m = models.build("olveston")
+    turn = np.radians(69.97)
+    c, s = np.cos(turn), np.sin(turn)
+    tops = {round(float(v.vertices[:, 2].max()) + 71.25, 2) for v in m.solids}
+    # the flagpole, the tower's chimney and its gables, and the west chimney
+    assert {87.34, 84.93, 84.22, 84.47} <= tops
+    tiles = np.concatenate([v.vertices for v in m.solids
+                            if v.material == "tile" and len(v.triangles) == 16])  # fmt: skip
+    ridge = tiles[np.isclose(tiles[:, 2] + 71.25, 82.43, atol=1e-3)]
+    across = ridge[:, 0] * c + ridge[:, 1] * s
+    assert (across.min(), across.max()) == pytest.approx((-4.14, 2.3), abs=0.01)
+    walls = np.concatenate([v.vertices for v in m.solids if v.material == "wall"])
+    along = -walls[:, 0] * s + walls[:, 1] * c
+    # the front of the bays, and the west wall of the wing with its thin gable wall
+    assert (along.min(), along.max()) == pytest.approx((-8.9 - 1.95, 23.35 + 0.04), abs=0.05)
+
+
+def test_invercargill_water_tower_matches_its_measurements() -> None:
+    """The heights of the ledges that LiDAR gives, the square foot and the round tank, and
+    the door, which is on one side only."""
+    m = models.build("invercargill_water_tower")
+    turn = np.radians(-87.3)
+    c, s = np.cos(turn), np.sin(turn)
+
+    def points(material: str) -> np.ndarray:
+        v = np.concatenate([q.vertices for q in m.solids if q.material == material])
+        return np.stack([v[:, 0] * c + v[:, 1] * s, v[:, 1] * c - v[:, 0] * s, v[:, 2] + 12.85], 1)
+
+    stone, eaves, iron = points("stone"), points("eaves"), points("iron")
+    for z in (17.7, 28.96, 30.72):  # both cornices and the ledge under the shaft
+        assert np.isclose(stone[:, 2], z, atol=2e-3).any()
+    lower = stone[np.isclose(stone[:, 2], 17.7, atol=2e-3)]
+    assert np.abs(lower[:, :2]).max() == pytest.approx(6.22, abs=0.01)
+    rim = eaves[np.isclose(eaves[:, 2], 44.84, atol=2e-3)]
+    assert np.hypot(rim[:, 0], rim[:, 1]) == pytest.approx(5.0 / np.cos(np.pi / 16), abs=0.01)
+    assert iron[:, 2].max() == pytest.approx(40.36, abs=0.01)
+    door = points("door")
+    assert door[:, 1].max() < -5.4 and np.abs(door[:, 0]).max() == pytest.approx(0.5, abs=0.01)
+
+
+def test_stone_store_kerikeri_matches_its_measurements() -> None:
+    """The eaves and the ridge that LiDAR gives, the chimney at the north end, and the three
+    dormers, which are on the front only."""
+    m = models.build("stone_store_kerikeri")
+    turn = np.radians(93.86)
+    c, s = np.cos(turn), np.sin(turn)
+
+    def points(material: str) -> np.ndarray:
+        v = np.concatenate([q.vertices for q in m.solids if q.material == material])
+        return np.stack([v[:, 0] * c + v[:, 1] * s, v[:, 1] * c - v[:, 0] * s, v[:, 2] + 3.5], 1)
+
+    shingle, brick, board = points("shingle"), points("brick"), points("board")
+    ridge = shingle[np.isclose(shingle[:, 2], 14.12, atol=2e-3)]
+    assert (ridge[:, 0].min(), ridge[:, 0].max()) == pytest.approx((-4.19, 2.0), abs=0.01)
+    assert (shingle[:, 0].min(), shingle[:, 0].max()) == pytest.approx((-9.35, 7.35), abs=0.01)
+    assert (shingle[:, 1].min(), shingle[:, 1].max()) == pytest.approx((-5.02, 5.7), abs=0.01)
+    assert brick[:, 0].min() > 5.7 and brick[:, 2].max() == pytest.approx(14.34, abs=0.01)
+    assert board[:, 1].max() < -1.0  # nothing of a dormer on the back slope
+
+
+def test_national_tobacco_napier_matches_its_measurements() -> None:
+    """The parapets that LiDAR gives, the three steps of the right side, the flagpoles, and
+    the arch in the middle of the entrance front."""
+    m = models.build("national_tobacco_napier")
+    turn = np.radians(145.5)
+    c, s = np.cos(turn), np.sin(turn)
+
+    def points(material: str) -> np.ndarray:
+        v = np.concatenate([q.vertices for q in m.solids if q.material == material])
+        return np.stack([v[:, 0] * c + v[:, 1] * s, v[:, 1] * c - v[:, 0] * s, v[:, 2] + 3.3], 1)
+
+    cream, white, flower = points("cream"), points("white"), points("flower")
+    top = cream[np.isclose(cream[:, 2], 9.48, atol=2e-3)]
+    corners = ((-3.9, -0.18), (3.7, -0.18), (4.68, 1.66), (6.6, 6.7), (9.28, 10.02), (-8.72, 1.66))
+    for x, y in corners:
+        assert np.hypot(top[:, 0] - x, top[:, 1] - y).min() < 0.01
+    assert white[:, 2].max() == pytest.approx(15.32, abs=0.01)
+    assert (flower[:, 0].min() + flower[:, 0].max()) / 2 == pytest.approx(-0.1, abs=0.02)
+
+
+def test_hokitika_clock_tower_matches_its_measurements() -> None:
+    """The four like sides, the heights that LiDAR gives, and the sizes from the photographs."""
+    m = models.build("hokitika_clock_tower")
+    turn = np.radians(-34.2)
+    c, s = np.cos(turn), np.sin(turn)
+
+    def points(material: str) -> np.ndarray:
+        v = np.concatenate([q.vertices for q in m.solids if q.material == material])
+        return np.stack([v[:, 0] * c + v[:, 1] * s, v[:, 1] * c - v[:, 0] * s, v[:, 2]], 1)
+
+    red, olive, wall, copper = (points(k) for k in ("red", "olive", "wall", "copper"))
+    cornice = red[red[:, 2] > 6.9]
+    assert cornice[:, 2].max() == pytest.approx(7.46, abs=2e-3)
+    arches = red[(red[:, 2] > 4.3) & (red[:, 2] < 5.2)]
+    assert arches[:, 2].max() == pytest.approx(5.10, abs=0.01)
+    assert copper[:, 2].min() == pytest.approx(9.19, abs=2e-3)
+    for axis in (0, 1):  # like sides: the same reach each way
+        for v, reach in ((cornice, 1.055), (arches, 1.29), (olive, 1.717), (wall, 1.85)):
+            assert v[:, axis].max() == pytest.approx(reach, abs=0.003)
+            assert v[:, axis].min() == pytest.approx(-reach, abs=0.003)
+
+
+def test_sacred_heart_timaru_matches_its_measurements() -> None:
+    """The heights that LiDAR gives, the widths from the photographs, and the like sides."""
+    m = models.build("sacred_heart_timaru")
+    turn = np.radians(90.9)
+    c, s = np.cos(turn), np.sin(turn)
+
+    def points(material: str) -> np.ndarray:
+        v = np.concatenate([q.vertices for q in m.solids if q.material == material])
+        return np.stack([v[:, 0] * c + v[:, 1] * s, v[:, 1] * c - v[:, 0] * s, v[:, 2]], 1)
+
+    stone, copper, tile = (points(k) for k in ("stone", "copper", "tile"))
+    ground = 20.6
+    top = stone[np.abs(stone[:, 2] - (39.38 - ground)) < 1e-3]  # the towers' cornices
+    assert np.abs(top[:, 0]).max() == pytest.approx(9.2 + 3.46, abs=2e-3)
+    assert np.abs(top[:, 0]).min() == pytest.approx(9.2 - 3.46, abs=2e-3)
+    assert (top[:, 1].min() + top[:, 1].max()) / 2 == pytest.approx(-20.83, abs=2e-3)
+    assert tile[:, 2].max() == pytest.approx(38.82 - ground, abs=1e-3)
+    dome = copper[np.hypot(copper[:, 0], copper[:, 1] - 4.0) < 7]
+    assert dome[:, 2].max() == pytest.approx(49.3 - ground, abs=0.05)
+    assert dome[:, 0].max() == pytest.approx(6.3, abs=0.05)
+    front = stone[stone[:, 1] < 10]
+    for z0, z1 in ((0.0, 14.0), (18.0, 27.0)):  # the south side mirrors the north side
+        part = front[(front[:, 2] > z0) & (front[:, 2] < z1)]
+        assert part[:, 0].max() == pytest.approx(-part[:, 0].min(), abs=2e-3)
+
+
+def test_rotorua_bath_house_matches_its_measurements() -> None:
+    """The heights that LiDAR gives, and what the two halves of the building share."""
+    m = models.build("rotorua_bath_house")
+    turn = np.radians(-91.67)
+    c, s = np.cos(turn), np.sin(turn)
+
+    def points(material: str) -> np.ndarray:
+        v = np.concatenate([q.vertices for q in m.solids if q.material == material])
+        return np.stack([v[:, 0] * c + v[:, 1] * s, v[:, 1] * c - v[:, 0] * s, v[:, 2] + 284.75], 1)
+
+    tile, render = points("tile"), points("render")
+    hall = tile[(np.abs(tile[:, 0]) < 0.01) & (np.abs(tile[:, 1]) > 12)]
+    assert hall[:, 2].max() == pytest.approx(305.8, abs=1e-3)
+    for side, top in ((1, 296.37), (-1, 296.12)):
+        end = tile[(tile[:, 0] * side > 50) & (tile[:, 0] * side < 53)]
+        assert end[:, 2].max() == pytest.approx(top, abs=1e-3)
+        for x in (27.1, 36.2):  # the ridges of the paired gables
+            ridge = tile[np.abs(tile[:, 0] - side * x) < 1e-3]
+            assert ridge[ridge[:, 1] < -19][:, 2].max() == pytest.approx(295.0, abs=1e-3)
+    assert render[:, 0].max() == pytest.approx(-render[:, 0].min(), abs=2e-3)
+    assert render[:, 2].min() == pytest.approx(280.9, abs=1e-3)
+
+
 def _groups() -> dict[str, list[models.Record]]:
     out: dict[str, list[models.Record]] = {}
     for r in map(models.record, models.names()):
@@ -622,3 +806,492 @@ def test_a_design_in_copyright_keeps_the_owners_conditions(change: dict[str, obj
     models.Decision.model_validate(doc)
     with pytest.raises(ValueError, match="owner's conditions"):
         models.Decision.model_validate({**doc, **change})
+
+
+def test_riccarton_house_matches_its_measurements() -> None:
+    """The heights that LiDAR gives for the ridges and the chimneys."""
+    m = models.build("riccarton_house")
+    turn = np.radians(179.54)
+    c, s = np.cos(turn), np.sin(turn)
+
+    def points(material: str) -> np.ndarray:
+        v = np.concatenate([q.vertices for q in m.solids if q.material == material])
+        return np.stack([v[:, 0] * c + v[:, 1] * s, v[:, 1] * c - v[:, 0] * s, v[:, 2] + 11.35], 1)
+
+    roof, brick, pot = points("shingle"), points("brick"), points("pot")
+    assert roof[:, 2].max() == pytest.approx(22.62, abs=1e-3)
+    for x in (-4.6, 4.6):  # the two front gables
+        ridge = roof[(np.abs(roof[:, 0] - x) < 0.01) & (roof[:, 1] < -6)]
+        assert ridge[:, 2].max() == pytest.approx(21.63, abs=1e-3)
+    for x, y, top in ((-9.78, -1.02, 22.35), (-13.85, 9.2, 22.4), (2.76, 12.26, 23.95)):
+        near = pot[np.hypot(pot[:, 0] - x, pot[:, 1] - y) < 0.7]
+        assert near[:, 2].max() == pytest.approx(top, abs=1e-3)
+    low = brick[np.hypot(brick[:, 0] - 17.3, brick[:, 1] - 18.95) < 0.8]
+    assert low[:, 2].max() == pytest.approx(17.7, abs=1e-3)
+
+
+def test_old_government_house_matches_its_measurements() -> None:
+    """The heights and distances that LiDAR gives for the cornice, the roofs and the arch."""
+    m = models.build("old_government_house_auckland")
+    turn = np.radians(125.95)
+    c, s = np.cos(turn), np.sin(turn)
+
+    def points(material: str) -> np.ndarray:
+        v = np.concatenate([q.vertices for q in m.solids if q.material == material])
+        return np.stack([v[:, 0] * c + v[:, 1] * s, v[:, 1] * c - v[:, 0] * s, v[:, 2] + 38.1], 1)
+
+    roof, trim = points("roof"), points("trim")
+    assert roof[:, 2].max() == pytest.approx(50.35, abs=1e-2)  # the arched gable
+    main = roof[np.abs(np.abs(roof[:, 0]) - 11.1) < 0.01]
+    assert main[:, 2].max() == pytest.approx(50.21, abs=1e-3)
+    assert np.abs(roof[:, 0]).max() == pytest.approx(23.6, abs=1e-3)  # both wings
+    cornice = trim[np.abs(trim[:, 2] - 48.25) < 1e-3]
+    assert cornice[:, 0].min() == pytest.approx(-16.41, abs=1e-3)
+    assert cornice[:, 0].max() == pytest.approx(16.41, abs=1e-3)
+    assert cornice[:, 1].min() == pytest.approx(-0.74, abs=1e-3)
+
+
+def test_pah_homestead_matches_its_measurements() -> None:
+    """The heights and distances that LiDAR gives for the roofs, the tower and the verandah."""
+    m = models.build("pah_homestead")
+    turn = np.radians(-73.1)
+    c, s = np.cos(turn), np.sin(turn)
+
+    def points(material: str) -> np.ndarray:
+        v = np.concatenate([q.vertices for q in m.solids if q.material == material])
+        return np.stack([v[:, 0] * c + v[:, 1] * s, v[:, 1] * c - v[:, 0] * s, v[:, 2] + 85.75], 1)
+
+    slate, iron = points("slate"), points("iron")
+    assert slate[:, 2].max() == pytest.approx(104.34, abs=1e-3)  # under the tower's lantern
+    house = slate[(np.abs(slate[:, 2] - 95.10) < 1e-3) & (slate[:, 0] > -12)]
+    assert house[:, 0].min() == pytest.approx(-10.77, abs=1e-3)
+    assert house[:, 0].max() == pytest.approx(11.6, abs=1e-3)
+    assert house[:, 1].min() == pytest.approx(0.55, abs=1e-3)
+    verandah = iron[(iron[:, 0] > -14) & (iron[:, 2] < 92)]
+    assert verandah[:, 0].max() == pytest.approx(9.9 + 6.28, abs=0.05)  # the bow of the south end
+    assert verandah[:, 1].max() == pytest.approx(22.26 + 6.28, abs=0.05)  # the bow of the garden
+    assert verandah[:, 2].min() == pytest.approx(89.82, abs=0.03)
+
+
+def test_highwic_matches_its_measurements() -> None:
+    """The heights and distances that LiDAR gives for the slate roofs."""
+    m = models.build("highwic")
+    turn = np.radians(176.4)
+    c, s = np.cos(turn), np.sin(turn)
+
+    def points(material: str) -> np.ndarray:
+        v = np.concatenate([q.vertices for q in m.solids if q.material == material])
+        return np.stack([v[:, 0] * c + v[:, 1] * s, v[:, 1] * c - v[:, 0] * s, v[:, 2] + 74.35], 1)
+
+    slate, old = points("slate"), points("old slate")
+    east = slate[slate[:, 2] > 83.3]
+    assert east[:, 2].max() == pytest.approx(83.38, abs=1e-3)  # the ridge of the east block
+    assert np.unique(east[:, 0].round(3)).tolist() == [-6.6]
+    assert east[:, 1].min() == pytest.approx(-0.38, abs=1e-3)
+    assert old[:, 2].max() == pytest.approx(83.07, abs=1e-3)  # the ridge of the south block
+    ridge = old[old[:, 2] > 83.0]
+    assert ridge[:, 1].mean() == pytest.approx(20.45, abs=1e-3)
+    brick = points("brick")
+    assert brick[:, 0].max() == pytest.approx(17.66, abs=1e-3)  # the chimney on the west wall
+
+
+def test_st_marys_parnell_matches_its_measurements() -> None:
+    """The heights and distances that LiDAR gives for the roofs and the walls."""
+    m = models.build("st_marys_parnell")
+    turn = np.radians(181.96)
+    c, s = np.cos(turn), np.sin(turn)
+
+    def points(material: str) -> np.ndarray:
+        v = np.concatenate([q.vertices for q in m.solids if q.material == material])
+        return np.stack([v[:, 0] * c + v[:, 1] * s, v[:, 1] * c - v[:, 0] * s, v[:, 2] + 67.15], 1)
+
+    slate, wall = points("slate"), points("wall")
+    ridge = slate[slate[:, 2] > 81.97]
+    assert ridge[:, 2].max() == pytest.approx(81.98, abs=1e-3)  # the ridge of the nave
+    assert np.unique(ridge[:, 0].round(3)).tolist() == [0.53]
+    assert ridge[:, 1].max() == pytest.approx(39.9, abs=1e-3)  # where the chancel's end begins
+    assert wall[:, 1].max() == pytest.approx(43.73, abs=0.05)  # the south wall
+    assert wall[:, 1].min() == pytest.approx(-4.75, abs=1e-3)  # the porch
+    assert wall[:, 0].min() == pytest.approx(-8.42, abs=1e-3)  # the east aisle
+    assert wall[:, 0].max() == pytest.approx(12.95, abs=1e-3)  # the north-west wing
+
+
+def test_st_patricks_oamaru_matches_its_measurements() -> None:
+    """The heights and distances that LiDAR gives for the roofs and the domes."""
+    m = models.build("st_patricks_oamaru")
+    turn = np.radians(71.71)
+    c, s = np.cos(turn), np.sin(turn)
+
+    def points(material: str) -> np.ndarray:
+        v = np.concatenate([q.vertices for q in m.solids if q.material == material])
+        return np.stack([v[:, 0] * c + v[:, 1] * s, v[:, 1] * c - v[:, 0] * s, v[:, 2] + 16.1], 1)
+
+    roof, dome = points("iron"), points("dome")
+    ridge = roof[roof[:, 2] > 30.98]
+    assert ridge[:, 2].max() == pytest.approx(30.985, abs=1e-3)  # the ridge of the nave
+    assert abs(ridge[:, 0]).max() < 1e-3
+    assert abs(roof[:, 0]).max() == pytest.approx(8.73, abs=1e-3)  # the eaves of the aisles
+    large = dome[dome[:, 2] > 38.5]
+    assert large[:, 2].max() == pytest.approx(43.05, abs=1e-3)
+    assert large[:, 1].mean() == pytest.approx(32.03, abs=1e-2)  # the middle of the main dome
+    small = dome[(dome[:, 2] < 36) & (dome[:, 0] > 0)]
+    assert (small[:, 0].min() + small[:, 0].max()) / 2 == pytest.approx(9.30, abs=1e-3)
+    assert m.bounds[1][2] + 16.1 == pytest.approx(47.53, abs=0.02)  # the copper cross
+
+
+def test_st_josephs_dunedin_matches_its_measurements() -> None:
+    """The heights and distances that LiDAR gives for the roofs, the towers and the gables."""
+    m = models.build("st_josephs_dunedin")
+    turn = np.radians(69.6)
+    c, s = np.cos(turn), np.sin(turn)
+
+    def points(material: str) -> np.ndarray:
+        v = np.concatenate([q.vertices for q in m.solids if q.material == material])
+        return np.stack([v[:, 0] * c + v[:, 1] * s, v[:, 1] * c - v[:, 0] * s, v[:, 2] + 51.8], 1)
+
+    slate, cement, cross = points("slate"), points("cement"), points("cross")
+    ridge = slate[slate[:, 2] > 71]
+    assert ridge[:, 2].max() == pytest.approx(71.14, abs=1e-3)  # the ridge of the nave
+    assert abs(ridge[:, 0]).max() < 1e-3
+    tips = cement[cement[:, 2] > 76.57]
+    assert tips[:, 2].max() == pytest.approx(76.58, abs=1e-3)  # the eight pinnacles
+    for x in (-9.87, -5.84, 5.84, 9.87):
+        assert abs(tips[:, 0] - x).min() < 0.05
+    assert tips[:, 1].min() == pytest.approx(0.54, abs=0.05)
+    assert tips[:, 1].max() == pytest.approx(4.57, abs=0.05)
+    front, back = cross[cross[:, 1] < 5], cross[cross[:, 1] > 36]
+    assert front[:, 2].max() == pytest.approx(74.05, abs=1e-3)
+    assert back[:, 2].max() == pytest.approx(73.42, abs=1e-3)
+    assert m.bounds[1][2] + 51.8 == pytest.approx(76.58, abs=0.02)
+
+
+def test_mona_vale_matches_its_measurements() -> None:
+    """The heights and places that LiDAR gives for the ridges, the porch and the chimneys."""
+    m = models.build("mona_vale")
+    turn = np.radians(155.0)
+    c, s = np.cos(turn), np.sin(turn)
+
+    def points(material: str) -> np.ndarray:
+        v = np.concatenate([q.vertices for q in m.solids if q.material == material])
+        return np.stack([v[:, 0] * c + v[:, 1] * s, v[:, 1] * c - v[:, 0] * s, v[:, 2] + 9.8], 1)
+
+    tile, brick, roofing = points("tile"), points("brick"), points("roofing")
+    assert tile[:, 2].max() == pytest.approx(20.66, abs=1e-3)  # the cross ridge
+    for x, z in ((-5.65, 19.62), (5.45, 19.64), (0.0, 17.84)):  # the three garden gables
+        front = tile[(abs(tile[:, 0] - x) < 0.01) & (tile[:, 1] < 0)]
+        assert front[:, 2].max() == pytest.approx(z, abs=1e-3)
+    assert tile[:, 1].min() == pytest.approx(-0.62, abs=1e-3)
+    wing = tile[abs(tile[:, 0] + 5.8) < 0.01]
+    assert wing[:, 1].max() == pytest.approx(23.68, abs=1e-3)  # the end of the south wing
+    assert brick[:, 2].max() == pytest.approx(23.15, abs=1e-3)  # the middle chimney
+    west = brick[(brick[:, 0] > 8.5) & (brick[:, 2] > 20)]
+    assert west[:, 2].max() == pytest.approx(21.6, abs=1e-3)
+    porch = roofing[roofing[:, 0] > 9]
+    assert porch[:, 2].max() == pytest.approx(13.92, abs=1e-3)
+    assert m.bounds[1][2] + 9.8 == pytest.approx(23.15, abs=0.02)
+
+
+def test_lyttelton_timeball_matches_its_measurements() -> None:
+    """The heights that LiDAR gives, and the widths from the photographs."""
+    m = models.build("lyttelton_timeball")
+    v = np.concatenate([q.vertices for q in m.solids])
+    z, r = v[:, 2] + 86.2, np.hypot(v[:, 0], v[:, 1])
+    ball = np.concatenate([q.vertices for q in m.solids if q.material in ("ball", "yellow")])
+    assert (ball[:, 2].max() + ball[:, 2].min()) / 2 + 86.2 == pytest.approx(100.37, abs=0.01)
+    middle = (ball[:, :2].max(0) + ball[:, :2].min(0)) / 2
+    wide = np.hypot(*(ball[:, :2] - middle).T).max()
+    assert wide == pytest.approx(0.756 * np.cos(np.radians(9)), abs=0.01)  # its widest ring
+    coping = np.concatenate([q.vertices for q in m.solids if q.material == "stone"])
+    assert coping[:, 2].max() + 86.2 == pytest.approx(99.3, abs=0.01)
+    corner = 1 / np.cos(np.pi / 8)
+    assert np.hypot(coping[:, 0], coping[:, 1]).max() == pytest.approx(1.943 * corner, abs=0.01)
+    shaft = r[(z > 89) & (z < 95)]  # with the concrete, which stands proud of the stone
+    assert 1.65 < shaft.max() < 2.1
+    assert m.bounds[1][2] + 86.2 == pytest.approx(105.88, abs=0.02)
+
+
+def test_wharf_office_matches_its_measurements() -> None:
+    """The corners of the cornice from LiDAR, and the heights of the bands and the domes."""
+    m = models.build("wharf_office_wellington")
+    v = {k: np.concatenate([q.vertices for q in m.solids if q.material == k]) for k in ("stucco", "copper", "plinth")}  # noqa: E501  # fmt: skip
+    lip = v["stucco"][np.isclose(v["stucco"][:, 2] + 2.0, 18.1, atol=1e-3)][:, :2]
+    corners = [(-9.67, -22.42), (-10.36, -4.82), (-10.25, -8.1), (-9.92, -2.51), (-9.33, 14.71), (-6.77, 34.53)]  # noqa: E501  # fmt: skip
+    for x, y in corners:
+        assert np.hypot(lip[:, 0] - x, lip[:, 1] - y).min() < 0.03
+    parapet = v["stucco"][v["stucco"][:, 0] < 10, 2].max() + 2.0
+    assert parapet == pytest.approx(19.45, abs=0.01)
+    assert v["plinth"][:, 2].max() + 2.0 == pytest.approx(2.82, abs=0.01)
+    south, north = (v["copper"][s * v["copper"][:, 1] > 0] for s in (-1, 1))
+    for dome, x, y, top in ((south, 13.555, -30.634, 21.55), (north, -1.65, 43.6, 22.2)):
+        assert (dome[:, :2].max(0) + dome[:, :2].min(0)) / 2 == pytest.approx([x, y], abs=0.03)
+        wide = dome[np.hypot(dome[:, 0] - x, dome[:, 1] - y) > 0.025]  # without the rod on top
+        assert wide[:, 2].max() + 2.0 == pytest.approx(top, abs=0.01)
+    assert m.bounds[1][2] + 2.0 == pytest.approx(23.6, abs=0.01)
+
+
+def test_bond_store_matches_its_measurements() -> None:
+    """The cornice, the roof's edge, the dormers and the flagpoles from LiDAR, in the building's
+    own axes: x to the south along the west front, y to the back."""
+    m = models.build("bond_store_wellington").placed(-277.33, (0, 0), -1.85)
+    v = {k: np.concatenate([q.vertices for q in m.solids if q.material == k]) for k in ("trim", "kerb", "iron_roof", "pole", "red")}  # noqa: E501  # fmt: skip
+    lip = v["trim"][np.isclose(v["trim"][:, 2], 12.72, atol=1e-3)][:, :2] + [-1.57, -0.43]
+    assert lip.min(0) == pytest.approx([-30.25, -8.24], abs=0.01)
+    assert lip.max(0) == pytest.approx([27.1, 7.38], abs=0.01)
+    length = lip[:, 0].max() - lip[:, 0].min()
+    assert length == pytest.approx(57, abs=0.5), "Heritage New Zealand gives 57 m"
+    assert v["kerb"][:, 2].max() == pytest.approx(19.05, abs=0.01)
+    peaks = {round(float(z), 2) for z in v["iron_roof"][:, 2]}
+    assert {16.25, 16.42, 16.8} <= peaks
+    tops = v["pole"][v["pole"][:, 2] > 22][:, 2]
+    assert {round(float(z), 1) for z in tops} == {22.2, 22.3, 22.4, 23.7}
+    assert v["red"][:, 0].max() - 1.57 < -29.5, "the red arch is on the north side"
+    assert m.bounds[1][2] == pytest.approx(23.7, abs=0.01)
+
+
+def test_our_city_matches_its_measurements() -> None:
+    """The ridges and the gutter from LiDAR, and the turret and the porch from the photographs,
+    in the building's own axes: x to the east along the south front, y to the back."""
+    m = models.build("our_city_christchurch").placed(-0.5, (0, -1), -3.75)
+    v = {k: np.concatenate([q.vertices for q in m.solids if q.material == k]) for k in ("tile", "gutter", "paving", "mould", "stone")}  # noqa: E501  # fmt: skip
+    west = v["tile"][v["tile"][:, 0] < -4.9]
+    ridge = west[west[:, 2] > 18.5]
+    assert ridge[:, 0] == pytest.approx(-5.05, abs=0.02)
+    assert ridge[:, 2] == pytest.approx(18.85, abs=0.01)
+    ranges = {round(float(z), 2) for z in v["tile"][:, 2]}
+    assert {16.05, 16.08} <= ranges, "the ridges of the other three ranges"
+    east = v["gutter"][(v["gutter"][:, 0] > 10.4) & (v["gutter"][:, 1] > 0)]
+    assert east[:, 2].max() == pytest.approx(12.30, abs=0.06), "the gutter's edge in LiDAR"
+    porch = v["paving"][(abs(v["paving"][:, 0] - 4.6) < 2.4) & (v["paving"][:, 1] < -6.2)]
+    assert porch[porch[:, 2] < 7][:, 2].max() == pytest.approx(4.57, abs=0.05)
+    top = v["mould"][v["mould"][:, 2].argmax()]
+    assert top == pytest.approx([8.43, -7.11, 22.14], abs=0.03), "the tip of the spire"
+    urn = v["stone"][(v["stone"][:, 0] > 9.9) & (v["stone"][:, 2] > 17)]
+    assert urn[:, 1].mean() == pytest.approx(8.24, abs=0.05), "the east gable's middle"
+
+
+def test_hokitika_government_buildings_match_their_measurements() -> None:
+    """The ridge, the eaves and the parapets from LiDAR, and the ledge, the glass and the door
+    from the photographs, in the building's own axes: x along the front, y to the back."""
+    m = models.build("hokitika_government_buildings").placed(124.0, (0, 0), 0)
+    m = m.placed(0, (1.25, 0), -2.35)
+    v = {k: np.concatenate([q.vertices for q in m.solids if q.material == k]) for k in ("stone", "iron_roof", "glass", "door", "sash")}  # noqa: E501  # fmt: skip
+    roof = v["iron_roof"]
+    assert roof[:, 2].max() == pytest.approx(14.15, abs=0.02), "the ridges"
+    long = roof[(roof[:, 2] > 14) & (roof[:, 1] < -1) & (roof[:, 1] > -2)]
+    assert long[:, 1] == pytest.approx(-1.44, abs=0.05), "the long ridge"
+    parapet = v["stone"][v["stone"][:, 2] > 12.85]
+    assert parapet[:, 2].max() == pytest.approx(13.16, abs=0.03)
+    ends = parapet[parapet[:, 1] > -6]
+    assert ends[:, 1].max() == pytest.approx(-3.8, abs=0.05), "where the ends' parapets stop"
+    middle = (parapet[:, 0].min() + parapet[:, 0].max()) / 2
+    assert middle == pytest.approx(-1.25, abs=0.03)
+    door = v["door"]
+    assert [door[:, 0].min(), door[:, 0].max()] == pytest.approx([-2.05, -0.45], abs=0.02)
+    assert door[:, 2].max() == pytest.approx(4.7, abs=0.03)
+    assert v["sash"][:, 2].max() == pytest.approx(18.5, abs=0.01), "the flagpole"
+
+
+def test_old_government_building_christchurch_matches_its_measurements() -> None:
+    """The roofs, the parapets and the back walls from LiDAR, and the windows and the brick from
+    the photographs, in the building's own axes: x along the front, y to the back."""
+    m = models.build("old_government_building_christchurch").placed(-180.40, (0, 0), 0)
+    m = m.placed(0, (0, 0), -5.35)
+    v = {k: np.concatenate([q.vertices for q in m.solids if q.material == k]) for k in ("cream", "roof", "brick", "glass", "render")}  # noqa: E501  # fmt: skip
+    cream, roof, brick = v["cream"], v["roof"], v["brick"]
+    assert cream[:, 2].max() == pytest.approx(27.78, abs=0.03), "the block behind the pediment"
+    ends = cream[np.abs(cream[:, 0]) > 30]
+    assert ends[:, 2].max() == pytest.approx(26.33, abs=0.02), "the parapets of the ends"
+    assert [ends[:, 0].min(), ends[:, 0].max()] == pytest.approx([-40.05, 40.05], abs=0.02)
+    assert roof[:, 2].max() == pytest.approx(27.23, abs=0.02), "the storey on the roof"
+    assert [brick[:, 0].min(), brick[:, 0].max()] == pytest.approx([-39.25, 39.25], abs=0.02)
+    assert [brick[:, 1].min(), brick[:, 1].max()] == pytest.approx([-12.76, 12.15], abs=0.02)
+    assert brick[:, 2].max() == pytest.approx(21.65, abs=0.02)
+    assert v["render"][:, 2].max() == pytest.approx(30.12, abs=0.02), "the chimneys"
+    # the end roofs lie open behind their parapets, 0.5 m below the top of the cornice
+    for x in (-34.0, 34.0):
+        over = [q for q in m.solids if q.vertices[:, 0].min() < x < q.vertices[:, 0].max() and q.vertices[:, 1].min() < -9.0 < q.vertices[:, 1].max()]  # noqa: E501  # fmt: skip
+        assert max(q.vertices[:, 2].max() for q in over) == pytest.approx(23.06, abs=0.03)
+
+
+def test_alberton_matches_its_measurements() -> None:
+    """The roofs, towers and chimneys from LiDAR, and the verandahs from the photographs, in the
+    house's own axes: x along the front, y to the back."""
+    m = models.build("alberton").placed(-131.4, (0, 0), 0).placed(0, (0, 0), -57.9)
+    v = {k: np.concatenate([q.vertices for q in m.solids if q.material == k]) for k in ("roof", "tower roof", "iron", "brick", "ledge")}  # noqa: E501  # fmt: skip
+    assert v["roof"][:, 2].max() == pytest.approx(67.68, abs=0.02), "the main ridge"
+    assert [v["roof"][:, 0].min(), v["roof"][:, 0].max()] == pytest.approx([-12.62, 8.8], abs=0.02)
+    assert v["roof"][:, 1].min() == pytest.approx(-12.0, abs=0.02), "the edge of the front verandah"
+    towers = [q.vertices for q in m.solids if q.material == "tower roof"]
+    middles = sorted((float(t[:, 0].mean()), float(t[:, 1].mean())) for t in towers)
+    want = [(-6.86, -10.62), (7.4, -1.65), (7.44, -10.62)]
+    assert np.array(middles) == pytest.approx(np.array(want), abs=0.02)
+    for t in towers:
+        assert t[:, 2].max() == pytest.approx(67.08, abs=0.02)
+    assert v["iron"][:, 2].max() == pytest.approx(68.24, abs=0.02)
+    assert v["brick"][:, 2].max() == pytest.approx(68.55, abs=0.02)
+    assert v["ledge"][:, 2].max() == pytest.approx(61.43, abs=0.02), "the edge of the upper floor"
+
+
+def test_st_pauls_auckland_matches_its_measurements() -> None:
+    """The roofs, gables, crosses and pinnacles from LiDAR, and the rose window and the doors from
+    the photographs, in the church's own axes: x along the front, y to the back."""
+    m = models.build("st_pauls_auckland").placed(-230.96, (0, 0), 0).placed(0, (0, 0), -47.4)
+    v = {k: np.concatenate([q.vertices for q in m.solids if q.material == k]) for k in ("tile", "weathered", "glass", "door", "iron")}  # noqa: E501  # fmt: skip
+    nave = v["tile"][v["tile"][:, 1] < 9.0]
+    assert nave[:, 2].max() == pytest.approx(65.82, abs=0.02), "the ridge of the nave"
+    assert nave[:, 1].min() == pytest.approx(-17.95, abs=0.02)
+    chancel = v["tile"][(v["tile"][:, 1] > 20) & (abs(v["tile"][:, 0]) < 5)]
+    assert chancel[:, 2].max() == pytest.approx(64.95, abs=0.02), "the ridge of the chancel"
+    w = v["weathered"]
+    for y, z in ((-18.1, 68.79), (9.4, 68.72), (21.7, 67.07)):
+        cross = w[(abs(w[:, 0]) < 0.6) & (abs(w[:, 1] - y) < 0.3)]
+        assert cross[:, 2].max() == pytest.approx(z, abs=0.1), "a cross on the ridge"
+    spire = w[(abs(w[:, 0] - 6.0) < 0.4) & (abs(w[:, 1] + 18.12) < 0.4)]
+    assert spire[:, 2].max() == pytest.approx(64.95, abs=0.02), "the tall pinnacle"
+    g = v["glass"]
+    rose = g[(g[:, 1] < -18) & (abs(g[:, 0]) < 1.95) & (abs(g[:, 2] - 58.03) < 1.95)]
+    assert [rose[:, 2].min(), rose[:, 2].max()] == pytest.approx([56.13, 59.93], abs=0.03)
+    doors = sorted(float(q.vertices[:, 0].mean()) for q in m.solids if q.material == "door")
+    assert doors == pytest.approx([-8.75, -0.21, 10.67], abs=0.06), "the three doors"
+    assert v["iron"][v["iron"][:, 1] < -11][:, 2].max() == pytest.approx(57.87, abs=0.02)
+
+
+def test_st_marys_invercargill_matches_its_measurements() -> None:
+    """The roofs, the dome and the crosses from LiDAR, and the walls and windows from the
+    photographs, in the church's own axes: x along the front, y to the back."""
+    m = models.build("st_marys_invercargill").placed(-183.23, (0, 0), 0).placed(0, (0, 0), -2.85)
+    v = {k: np.concatenate([q.vertices for q in m.solids if q.material == k]) for k in ("stone", "slate", "copper", "glass", "brick")}  # noqa: E501  # fmt: skip
+    stone, slate, copper = v["stone"], v["slate"], v["copper"]
+    assert stone[:, 2].max() == pytest.approx(40.5, abs=0.02), "the cross on the dome"
+    for x, y in ((0.0, -11.5), (11.5, 0.0), (0.0, 11.5), (-11.5, 0.0)):
+        near = stone[(abs(stone[:, 0] - x) < 0.6) & (abs(stone[:, 1] - y) < 0.6)]
+        assert near[:, 2].max() == pytest.approx(21.55, abs=0.02), "the cross on a gable"
+    assert slate[slate[:, 1] > -11.5][:, 2].max() == pytest.approx(19.58, abs=0.02)
+    assert slate[slate[:, 1] < -12.6][:, 2].max() == pytest.approx(13.42, abs=0.02), "the porch"
+    r = np.hypot(copper[:, 0], copper[:, 1])
+    assert r.max() * np.cos(np.pi / 32) == pytest.approx(7.18, abs=0.02), "the main cornice"
+    assert copper[:, 2].max() == pytest.approx(34.45, abs=0.02), "the top of the dome"
+    brick = v["brick"][v["brick"][:, 2] > 10]
+    assert abs(brick[:, :2]).max() == pytest.approx(11.65, abs=0.02), "the walls of the gables"
+    drum = [q for q in m.solids if q.material == "glass" and 22 < q.vertices[:, 2].mean() < 26]
+    assert len(drum) == 16, "the windows of the drum"
+
+
+def test_antigua_boat_sheds_match_their_measurements() -> None:
+    """The roofs, the canopy and the mast from LiDAR, and the walls from the photographs, in the
+    sheds' own axes: x along the front, y to the street."""
+    m = models.build("antigua_boat_sheds").placed(29.63, (0, 0), 0).placed(0, (0, 0), -4.9)
+    v = {k: np.concatenate([q.vertices for q in m.solids if q.material == k]) for k in ("roof", "cloth", "mast", "white")}  # noqa: E501  # fmt: skip
+    roof = v["roof"]
+    for x, front, back in ((-9.3, 8.95, 9.14), (-4.8, 8.83, 9.14), (-0.3, 8.68, 9.03), (4.4, 8.67, 9.06), (9.0, 10.69, 11.13), (13.7, 10.66, 11.16)):  # noqa: E501  # fmt: skip
+        ridge = roof[abs(roof[:, 0] - x) < 0.3]
+        assert ridge[ridge[:, 1] < -4][:, 2].max() == pytest.approx(front, abs=0.02)
+        assert ridge[abs(ridge[:, 1] - 5.15) < 0.12][:, 2].max() == pytest.approx(back, abs=0.02)
+    assert roof[:, 0].min() == pytest.approx(-12.0, abs=0.02), "the left eaves"
+    assert roof[:, 0].max() == pytest.approx(16.15, abs=0.02), "the right eaves"
+    assert v["cloth"][:, 2].max() == pytest.approx(7.79, abs=0.02), "the canopy"
+    assert v["mast"][:, 2].max() == pytest.approx(17.9, abs=0.02), "the tall mast"
+    assert v["white"][:, 1].min() == pytest.approx(-4.45, abs=0.02), "the front wall"
+    battens = [q for q in m.solids if q.material == "green" and np.ptp(q.vertices[:, 0]) < 0.12]
+    assert len(battens) > 200, "the stripes are real battens"
+
+
+def test_criterion_hotel_matches_its_measurements() -> None:
+    """The roofs and the parapet from LiDAR, and the urns from three photographs, in the hotel's
+    own axes: x along Tyne Street, y into the building."""
+    m = models.build("criterion_hotel_oamaru").placed(99.7, (0, 0), 0).placed(0, (0, 0), -6.1)
+    v = np.concatenate([q.vertices for q in m.solids if q.material == "stone"])
+    roof = np.concatenate([q.vertices for q in m.solids if q.material == "roof"])
+    urns = [(-10.18, -7.21), (-6.81, -7.21), (3.8, -7.21), (-10.78, -6.84), (-12.21, -4.4), (-12.19, -3.71), (-8.32, 1.62), (-2.34, 9.86)]  # noqa: E501  # fmt: skip
+    for x, y in urns:
+        near = v[(np.hypot(v[:, 0] - x, v[:, 1] - y) < 0.12) & (v[:, 2] > 17.2)]
+        assert near[:, 2].max() == pytest.approx(17.32, abs=0.02), (x, y)
+    gable = v[(abs(v[:, 0] + 1.47) < 0.3) & (v[:, 1] < -6)]
+    assert gable[:, 2].max() == pytest.approx(18.36, abs=0.02)
+    assert roof[:, 2].max() == pytest.approx(16.5, abs=0.05), "the ridges"
+    yard = roof[(roof[:, 0] > 0.9) & (roof[:, 1] > 1) & (roof[:, 1] < 8.4)]
+    assert yard[:, 2].max() < 12.0, "the low roofs at the back"
+    rail = v[(abs(v[:, 2] - 16.02) < 0.01) & (v[:, 1] < -6.9) & (v[:, 0] > -10)]
+    assert rail[:, 1].mean() == pytest.approx(-7.215, abs=0.05), "the parapet on Tyne Street"
+
+
+def test_landing_service_building_matches_its_measurements() -> None:
+    """The three roofs from LiDAR and the front's openings from a photograph, in the building's
+    own axes: x along George Street, y into the building."""
+    m = models.build("landing_service_building_timaru")
+    m = m.placed(-122.1, (0, 0), 0).placed(0, (0, 0), -5.2)
+    v = {n: np.concatenate([q.vertices for q in m.solids if q.material == n]) for n in ("roof", "dressed", "wood", "brick")}  # noqa: E501  # fmt: skip
+    for x, y, z in ((-6.14, -12.9, 14.89), (6.09, -12.9, 14.89), (8.37, -2.2, 15.54), (14.85, 7.42, 14.8)):  # noqa: E501  # fmt: skip
+        near = v["roof"][np.hypot(v["roof"][:, 0] - x, v["roof"][:, 1] - y) < 0.05]
+        assert near[:, 2].max() == pytest.approx(z, abs=0.02), (x, y)
+    coping = v["dressed"][v["dressed"][:, 2] > 12.7]
+    assert (coping[:, 0].min(), coping[:, 0].max()) == pytest.approx((-11.6, 11.65), abs=0.02)
+    assert coping[:, 2].max() == pytest.approx(12.76, abs=0.01)
+    beam = v["wood"][v["wood"][:, 1] < -19]
+    assert beam[:, 1].min() == pytest.approx(-19.45, abs=0.02), "the beam of the hoist"
+    arch = v["brick"][(v["brick"][:, 0] > 14.5) & (v["brick"][:, 1] < 0) & (v["brick"][:, 2] > 9)]
+    assert arch[:, 1].mean() == pytest.approx(-2.07, abs=0.05), "the brick arch at the north"
+
+
+def test_st_gerards_matches_its_measurements() -> None:
+    """The ridges, the spire and the piers from LiDAR, and the bays from a photograph, in the
+    building's own axes: x to the right seen from the harbour, y into the building."""
+    m = models.build("st_gerards_wellington")
+    m = m.placed(-205.15, (0, 0), 0).placed(0, (0, 0), -51.7)
+    v = {n: np.concatenate([q.vertices for q in m.solids if q.material == n]) for n in ("slate", "lead", "cream", "glass")}  # noqa: E501  # fmt: skip
+    for x, y, z in ((-17.24, 14.0, 70.2), (14.42, 15.5, 69.48), (-1.1, -3.71, 69.33), (24.5, 1.08, 64.22)):  # noqa: E501  # fmt: skip
+        near = v["slate"][np.hypot(v["slate"][:, 0] - x, v["slate"][:, 1] - y) < 0.1]
+        assert near[:, 2].max() == pytest.approx(z, abs=0.02), (x, y)
+    assert v["lead"][:, 2].max() == pytest.approx(76.9, abs=0.02)
+    assert v["lead"][:, :2].mean(axis=0) == pytest.approx((14.42, -7.9), abs=0.05)
+    piers = v["cream"][(v["cream"][:, 2] > 66.5) & (v["cream"][:, 2] < 66.6)]
+    assert (piers[:, 0].min(), piers[:, 0].max()) == pytest.approx((-23.55, -11.05), abs=0.1)
+    sills = v["glass"][(abs(v["glass"][:, 2] - 61.7) < 0.01) & (v["glass"][:, 1] < -9)]
+    left = np.unique(sills[:, 0].round(2))[::2]
+    assert len(left) == 6, "six bays of the cloister wing"
+    assert np.diff(left) == pytest.approx([3.46] * 5, abs=0.02)
+
+
+def test_mansion_house_matches_its_measurements() -> None:
+    """The ridges, the chimneys and the verandah from LiDAR, and the windows from photographs, in
+    the building's own axes: x to the right seen from the beach, y into the house."""
+    m = models.build("mansion_house_kawau")
+    m = m.placed(-202.81, (0, 0), 0).placed(0, (0, 0), -2.2)
+    v = {n: np.concatenate([q.vertices for q in m.solids if q.material == n]) for n in ("slate", "white", "gutter", "glass", "iron")}  # noqa: E501  # fmt: skip
+    for x, y, z in ((-5.69, -11.0, 12.47), (-5.69, 4.74, 12.47), (-10.05, -2.72, 12.45), (10.3, -7.35, 9.57), (-10.15, 12.86, 10.05)):  # noqa: E501  # fmt: skip
+        near = v["slate"][np.hypot(v["slate"][:, 0] - x, v["slate"][:, 1] - y) < 0.1]
+        assert near[:, 2].max() == pytest.approx(z, abs=0.02), (x, y)
+    assert v["white"][:, 2].max() == pytest.approx(13.92, abs=0.02), "the tallest chimney"
+    edge = v["gutter"][(v["gutter"][:, 2] > 9.2) & (v["gutter"][:, 1] < -11)]
+    reach = np.hypot(edge[:, 0] + 5.69, edge[:, 1] + 11.0).max()
+    assert reach == pytest.approx(6.0 / np.cos(np.pi / 8), abs=0.15), "half an octagon, 6 m deep"
+    court = [q.vertices for q in m.solids if (q.vertices[:, :2].min(0) < (3.0, 6.0)).all() and (q.vertices[:, :2].max(0) > (3.0, 6.0)).all()]  # noqa: E501  # fmt: skip
+    assert not court, "the court lies open to the sky"
+
+
+def test_mcleans_mansion_matches_its_measurements() -> None:
+    """The ridges, the domes and the parapet from LiDAR, and the windows from photographs, in the
+    building's own axes: x to the right seen from the street, y into the house."""
+    m = models.build("mcleans_mansion").placed(-90.0, (0, 0), 0).placed(0, (0, 0), -5.8)
+    v = {n: np.concatenate([q.vertices for q in m.solids if q.material == n]) for n in ("roof", "lead", "white", "glass")}  # noqa: E501  # fmt: skip
+    for x, y, z in ((-6.4, 14.95, 19.8), (9.54, 11.25, 19.8), (-4.0, -13.85, 20.58), (1.57, -10.67, 20.0), (0.33, -3.49, 20.25), (-7.35, 21.72, 12.2)):  # noqa: E501  # fmt: skip
+        near = v["roof"][np.hypot(v["roof"][:, 0] - x, v["roof"][:, 1] - y) < 0.1]
+        assert near[:, 2].max() == pytest.approx(z, abs=0.02), (x, y)
+    for x in (-6.84, 9.98):
+        dome = v["lead"][np.abs(v["lead"][:, 0] - x) < 3]
+        assert dome[:, 2].max() == pytest.approx(25.38, abs=0.02)
+        assert np.ptp(dome[:, 1]) == pytest.approx(8.04, abs=0.05), "the eave from front to back"
+    top = v["white"][(v["white"][:, 1] > 15.5) & (v["white"][:, 0] < -2)]
+    assert top[:, 2].max() == pytest.approx(17.95, abs=0.02), "the balustrade of the left back part"
+    sides = [sorted(np.round(np.abs(v["glass"][s * (v["glass"][:, 0] - 1.57) > 10.3][:, 1]), 2)) for s in (-1, 1)]  # noqa: E501  # fmt: skip
+    assert sides[0] == pytest.approx(sides[1], abs=0.011), "the left side repeats the right"
+    court = [q for q in m.solids if (q.vertices[:, :2].min(0) < (3.0, 10.0)).all() and (q.vertices[:, :2].max(0) > (3.0, 10.0)).all()]  # noqa: E501  # fmt: skip
+    assert all(q.material in ("white", "stone") for q in court), "the court lies open"
+
+
+def test_parliament_house_pavilion_has_its_roof_below_its_parapet() -> None:
+    """The flat roof of the east pavilion lies open: no block covers it (LiDAR: 31.05 m)."""
+    m = models.build("parliament_house_wellington").placed(3.0, (0, 0), 0)
+    x, y = 33.0, 28.5
+    over = [q.vertices for q in m.solids if (q.vertices[:, :2].min(0) < (x, y)).all() and (q.vertices[:, :2].max(0) > (x, y)).all()]  # noqa: E501  # fmt: skip
+    assert max(v[:, 2].max() for v in over) + 12.1 == pytest.approx(31.0, abs=0.02)

@@ -8,7 +8,7 @@ status: reviewed
 rows:
   - land: grassland
     realm: Nearctic
-    trees: &r1 {Prosopis: 0.28, Parkinsonia: 0.18, Olneya: 0.08, Larrea: 0.14, Carnegiea: 0.10, Opuntia: 0.08, Juniperus: 0.05, Populus: 0.05, Salix: 0.04}
+    trees: &r1 {Neltuma: 0.28, Parkinsonia: 0.18, Olneya: 0.08, Larrea: 0.14, Carnegiea: 0.10, Opuntia: 0.08, Juniperus: 0.05, Populus: 0.05, Salix: 0.04}
     low: {deergrass: 1.00}
     evidence: estimate
   - land: [forest, scrub]
