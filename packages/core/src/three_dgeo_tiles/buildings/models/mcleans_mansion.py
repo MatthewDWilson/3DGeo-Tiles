@@ -13,7 +13,7 @@ import itertools
 import math
 
 from three_dgeo_tiles.buildings.models.mesh import Model, Point
-from three_dgeo_tiles.buildings.models.walls import Boarded, Section, arched
+from three_dgeo_tiles.buildings.models.walls import Boarded, Section, arched, span
 
 MATERIALS: dict[str, tuple[str, float]] = {
     "wall": ("#e6e4dc", 0.85),
@@ -252,13 +252,11 @@ def _roofs(w: _Wood) -> None:
     # the roof with the skylights over the stair hall, and the one behind it
     _hipped(w, (-3.54, 6.59), (-7.42, 0.61), 17.25, ((0.33, -3.49, 20.25), (2.81, -3.49, 20.25)), 16.8)  # noqa: E501  # fmt: skip
     _hipped(w, (-1.95, 5.1), (0.39, 5.29), 17.18, ((0.55, 2.84, 19.16), (2.65, 2.84, 19.16)), 16.8)
-    front, back = (lambda y: 0.772 * y + 22.98), (lambda y: -0.736 * y + 17.74)
-    for height, y0, y1 in ((front, -6.8, -4.2), (back, -3.0, -0.3)):
-        pane = {k: (x, y, height(y)) for k, x, y in (("a", 0.5, y0), ("b", 2.6, y0), ("c", 2.6, y1), ("d", 0.5, y1))}  # noqa: E501  # fmt: skip
+    for m, c, y0, y1 in ((0.772, 22.98, -6.8, -4.2), (-0.736, 17.74, -3.0, -0.3)):
+        pane = {k: (x, y, m * y + c) for k, x, y in (("a", 0.5, y0), ("b", 2.6, y0), ("c", 2.6, y1), ("d", 0.5, y1))}  # noqa: E501  # fmt: skip
         w.mesh("sky", (pane, "a b c,a c d"), 17.0)
-    for x0, x1 in ((-2.9, -0.6), (3.75, 6.05)):
-        rise = (lambda x: 0.775 * x + 20.03) if x0 < 0 else (lambda x: -0.794 * x + 22.51)
-        pane = {k: (x, y, rise(x)) for k, x, y in (("a", x0, -4.6), ("b", x1, -4.6), ("c", x1, -2.4), ("d", x0, -2.4))}  # noqa: E501  # fmt: skip
+    for m, c, x0, x1 in ((0.775, 20.03, -2.9, -0.6), (-0.794, 22.51, 3.75, 6.05)):
+        pane = {k: (x, y, m * x + c) for k, x, y in (("a", x0, -4.6), ("b", x1, -4.6), ("c", x1, -2.4), ("d", x0, -2.4))}  # noqa: E501  # fmt: skip
         w.mesh("sky", (pane, "a b c,a c d"), 17.0)
 
 
@@ -276,13 +274,13 @@ def _gable(w: _Wood) -> None:
             n = (-(zb - za) / d * 0.07, (b - a) / d * 0.07)
             cope = [(a - n[0], za - n[1]), (b - n[0], zb - n[1]), (b + n[0], zb + n[1]), (a + n[0], za + n[1])]  # noqa: E501  # fmt: skip
             f.m.prism("white", [(s * u, z) for u, z in (cope if s > 0 else cope[::-1])], "y", -0.16, 0.36)  # noqa: E501  # fmt: skip
-        f.box("white", *sorted((s * 2.5, s * 3.16)), -0.16, 0.42, 18.45, 18.62)
+        f.box("white", *span(s * 2.5, s * 3.16), -0.16, 0.42, 18.45, 18.62)
         f.box("white", s * 2.83 - 0.17, s * 2.83 + 0.17, -0.02, 0.32, 18.6, 19.25)
         f.box("white", s * 2.83 - 0.22, s * 2.83 + 0.22, -0.07, 0.37, 19.22, 19.32)
         ball = Model("ball")
         ball.turned("white", [(0.0, 19.3), (0.16, 19.4), (0.16, 19.55), (0.0, 19.66)], 6)
         f.put_model(ball, 0, (s * 2.83, 0.15))
-        f.strip("white", *sorted((s * 1.0, s * 1.9)), 17.2, 17.9, 0.05)
+        f.strip("white", *span(s * 1.0, s * 1.9), 17.2, 17.9, 0.05)
     f.box("white", -1.25, 1.25, -0.2, 0.42, 20.56, 20.74)
     arc = [(0.84 * math.cos(math.pi * k / 8), 20.66 + 0.84 * math.sin(math.pi * k / 8)) for k in range(9)]  # noqa: E501  # fmt: skip
     f.m.prism("white", arc, "y", -0.16, 0.36)
@@ -396,10 +394,10 @@ def _steps(w: _Wood) -> None:
         w.box("stone", MID - half, MID + half, -22.8 - 0.45 * k, -22.0, FOOT, 6.85 - 0.15 * k)
     for s in (-1, 1):
         for reach, top in ((12.5, 7.05), (13.0, 6.87), (13.45, 6.65), (13.95, 6.44), (14.4, 6.25), (14.85, 6.06)):  # noqa: E501  # fmt: skip
-            w.box("stone", *sorted((MID + s * 12.0, MID + s * reach)), 0.95, 4.75, FOOT, top)
+            w.box("stone", *span(MID + s * 12.0, MID + s * reach), 0.95, 4.75, FOOT, top)
         for y in (0.8, 4.9):
-            w.box("white", *sorted((MID + s * 12.0, MID + s * 15.1)), y - 0.14, y + 0.14, FOOT, 6.7)
-            w.box("white", *sorted((MID + s * 14.85, MID + s * 15.4)), y - 0.27, y + 0.27, FOOT, 6.9)  # noqa: E501  # fmt: skip
+            w.box("white", *span(MID + s * 12.0, MID + s * 15.1), y - 0.14, y + 0.14, FOOT, 6.7)
+            w.box("white", *span(MID + s * 14.85, MID + s * 15.4), y - 0.27, y + 0.27, FOOT, 6.9)
 
 
 def _rear(w: _Wood) -> None:
