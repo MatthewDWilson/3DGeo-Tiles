@@ -167,7 +167,7 @@
    "licence": "public domain",
    "url": "https://commons.wikimedia.org/wiki/File:The_Esplanade_Hotel_1900s.jpg",
    "date": "1900s, by the file's title",
-   "used_for": "looked at, not measured: the Victoria Road front with its old verandah. The file's title dates the photograph to the 1900s. New Zealand photographs taken before 1944 are out of copyright, so its age puts it in the public domain, whoever took it",
+   "used_for": "looked at, not measured: the Victoria Road front with its old verandah. The file's title dates the photograph to the 1900s. The unsealed street, the two-storeyed verandahs and the post and telegraph office next door fit the early 1900s. New Zealand photographs taken before 1944 are in the public domain, and Wikimedia Commons tags it so (PD-New Zealand)",
    "sha1": "0157690a974301360e2c5e6a5d9c457fee19c561"
   }
  ],
@@ -187,10 +187,10 @@
    {
     "name": "Edward Bartley",
     "died": 1919,
-    "note": "Named as the architect by Heritage New Zealand (List No. 4481), which says that he was born in Jersey in 1839. Wikipedia gives 28 May 1919 as the day of his death, from the Auckland Star."
+    "note": "Named as the architect by Heritage New Zealand (List No. 4481), which says that he was born in Jersey in 1839. The year of his death is from the Getty's Union List of Artist Names (500260895), as cited by Wikidata (Q5341793). Wikipedia gives the day, 28 May 1919, from the Auckland Star. Even without these, he would have had to live past 1956, to about 117, for the design to be in copyright today."
    }
   ],
-  "design_copyright": "Expired. Bartley died in 1919, which is past New Zealand's term (life plus 50 years) and the policy's test, life plus 70. Heritage New Zealand lists later changes without a year or a designer: the two-storeyed verandahs that once stood on all three fronts were taken away on Victoria Road, lost their upper part on Queens Parade, and were glazed at the corner. The blocks that now stand on the ground floor, the glazed balcony and the low buildings at the back may date from then or later. If any later part were in copyright, the building stands in the open as a work of architecture, and freedom of panorama is the ground for that, as the owner of the project accepted for other buildings.",
+  "design_copyright": "Expired. Bartley died in 1919, which is past New Zealand's term (life plus 50 years) and the policy's test, life plus 70. Heritage New Zealand's report of 1989 lists later changes without a year or a designer: the two-storeyed verandahs that once stood on all three fronts were taken away on Victoria Road, lost their upper part on Queens Parade, and were glazed at the corner. The blocks that now stand on the ground floor, the glazed balcony and the low buildings at the back may date from then or later. If any later part were in copyright, the building stands in the open as a work of architecture, and freedom of panorama is the ground for that, as the owner of the project accepted for other buildings.",
   "panorama_table": "Wikimedia Commons, Freedom of panorama table, New Zealand, Buildings: yes (read 31 December 2026). Needed only for later parts.",
   "heritage_law": "On the New Zealand Heritage List as No. 4481, Esplanade Hotel, Historic Place Category 1, entered 15 February 1990. A listing covers work on the building, not models of it.",
   "trademarks": "Not searched yet. The New Zealand register asks for a captcha, and we don't get round those. The project's owner makes the search by hand (row T71 of issue #361).",
@@ -210,11 +210,10 @@
   ],
   "filled_by": "docs agent, 2 January 2027",
   "approved_by": null,
-  "second_check": null,
+  "second_check": "Passed. styles agent, 2 January 2027. Rights and sources checked against Heritage New Zealand's entry; the licence and sha1 of the thirteen Wikimedia Commons photographs confirmed on Commons. Its two suggestions, about Bartley's year of death and the old photograph, are in.",
   "open_points": [
    "The project's owner has not seen this model yet.",
-   "A second check of the rights and the sources.",
-   "Who designed the later changes, and when they were made, isn't known. The letter asks.",
+   "Who designed the later changes, and exactly when they were made, isn't known. The letter asks.",
    "Before the model is released on its own, the letter asks which iwi or hapū hold mana whenua here, and asks them whether they object; the project's owner decides with their answer.",
    "The search of New Zealand's trade mark register, which the project's owner makes (row T71 of issue #361)."
   ]
