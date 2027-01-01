@@ -86,3 +86,17 @@ buildings by projecting their roof centres to the screen, and takes screenshots 
 viewpoint. Set `THREEDGEO_SCREENSHOT_DIR` to keep the screenshots. First-time setup:
 `pixi run playwright-install` (and once, with sudo, the system libraries:
 `sudo $(pixi run which python) -m playwright install-deps chromium`).
+
+## Timing frames on your own machine (`bench=1`)
+
+To measure how fast a product draws in an ordinary browser (ADR 0120's frame-time target), serve it and open the viewer with `bench=1`:
+
+```
+pixi run 3dgeo-tiles serve <product folder> --port 8765
+```
+
+Then, in Chrome or Edge on the same machine (from WSL, Windows reaches it at the same address), open `http://localhost:8765/?bench=1`. Keep the window the same size between products and close other tabs.
+
+For each viewpoint it waits for the tiles, renders 90 frames back to back (each waited for on the graphics card), and reports the median and 95th percentile in ms, with the fps they mean. Two rounds run by default, the second in reverse order. The panel shows a table, the graphics card's name and the canvas size, and a **Copy results** button for the JSON.
+
+Parameters: `views=<id,id,...>` (default: all the product's viewpoints), `limit=<n>`, `rounds=<n>` (default 2) and `frames=<n>` (default 90). The times are for the whole frame, so compare products on the same machine, window and views.
