@@ -162,7 +162,7 @@ A mix's `low` list gives only the plants and their shares. Two things are set in
 | grassland | 0.7 |
 | wetland | 0.7 |
 | scrub | 0.6 |
-| forest (understorey) | 0.45 (0.2 until 0.304.0) |
+| forest (understorey) | 0.45 (0.2 before PR #542) |
 | bare (dunes, sand) | 0.15 |
 
 - **Arrangement by the model's size:** a tall model stands in loose groups 2.5 m apart; any other in drifts 0.8 m apart. These are the values of the Kaiapoi evidence style.

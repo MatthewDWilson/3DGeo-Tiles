@@ -64,7 +64,7 @@ KEPT_CLEAR = frozenset(
 )
 #: The land classes that are planted, each with the share of its lattice cells that hold
 #: a plant when the mix's weights add to one. Forest is an understorey: under half of
-#: the floor, which is in shade (0.2 until 0.300.0; the owner found that too thin).
+#: the floor, which is in shade (0.2 before PR #542; the owner found that too thin).
 COVER: dict[str, float] = {
     "bare": 0.15,
     "forest": 0.45,
