@@ -128,7 +128,7 @@ An architecture decision record (ADR) states one decision, why it was made, what
 | [0144](0144-style-auto.md) | `--style auto`, a building style pack per building by where it stands | proposed †, 2026-12-28 | `--style auto` gives each building the style pack of the place it stands in. | 0115 (ridge cap fixes the Basel roof fault), 0145 (LiDAR at Basel) |
 | [0147](0147-eaves-soffit-and-fascia.md) | Soffit and fascia under a template roof's overhang | proposed †, 2026-12-28 | Close the underside and edge of the roof overhang on estimated buildings. | — |
 | [0148](0148-plinth-band.md) | The plinth band, a look's `base` at the foot of the walls | proposed †, 2026-12-28 | Draw a look's base as a coloured band along the foot of the walls. | — |
-| [0157](0157-landmark-look-windows.md) | A landmark look's own windows on the walls | proposed, 2026-12-31 | A landmark look's `windows` block becomes a facade texture of its own, so a church has tall, narrow windows and not its group's; two new window shapes, `lancet` and `arched`. | — |
+| [0157](0157-landmark-look-windows.md) | A landmark look's own windows on the walls | accepted, 2027-01-01 | A landmark look's `windows` block becomes a facade texture of its own, so a church has tall, narrow windows and not its group's; two new window shapes, `lancet` and `arched`. | — |
 
 ## Context layer and calibration
 

@@ -1,8 +1,12 @@
 # Building style library: changelog
 
-## 0.50.0 — 2027-01-01
+## 0.51.0 — 2027-01-02
 
 - **A glass roof material, `glass`, and the glasshouse look takes it** (`materials.json`, `materials.schema.json`, `landmarks.json`; the owner's request on hub #65, 1 January 2027). `glass` is a roof material of pale panes 0.6 m wide between thin glazing bars that run down the slope, with a lap every 1.2 m, smoother than the other roofs (roughness 0.2); it is not transparent and shows no reflection. `legacy_pattern` gains the value `glass`. A look whose largest share of `roof.materials` is `glass` is drawn with it on every roof face, and takes its roof colour from its own `fallback_palette` even where the aerial photo gave a colour, because the photo sees what stands under the glass. The `glasshouse` look (greenhouses, glasshouses and conservatories) changes from `standing_seam` to `glass`; its palette is unchanged. No other look changes.
+
+## 0.50.0 — 2027-01-01
+
+- **Old churches get round-headed windows** (ADR 0157). The generic `church` look, the Greece pack's `church-greek` (0.6.0) and the South Aegean pack's `church-cycladic` (0.2.0) change `windows.shape` from `portrait` to `arched`: tall, narrow windows with a semicircular head, at the same sizes. In the open photographs of the landmark check (CC BY, CC0 and public domain only), round heads outnumber pointed ones, 7 of 13 against 1, with 5 flat. The post-war `church-modern` keeps flat heads. `lancet` waits for packs where open photographs support it. Only styled products with a church change.
 
 ## 0.49.0 — 2026-12-31
 

@@ -1,6 +1,6 @@
 # ADR 0157: a landmark look's own windows on the walls
 
-- **Status:** proposed (it changes styled builds only; it waits for the owner's look at the pictures)
+- **Status:** accepted, 1 January 2027: the owner approved round-headed windows for old churches, the follow-up this ADR promised ([hub #65, 11:41Z](https://github.com/MatthewDWilson-agent/agent-hub/issues/65#issuecomment-8280194072): "Yes, that it fine."; #543)
 - **Date:** 31 December 2026
 - **Workstream:** procedural (`procgen`) for the drawing; the buildings stage and the style schema are the Phase 2 agent's, who reviews; the looks are the styles agent's
 - **Related:** ADR 0115 (looks and their `windows` block), ADR 0133 and 0136 (landmark looks), ADR 0029 (a facade texture per group), ADR 0078 (walls fitted in whole bays), register #361 row 45

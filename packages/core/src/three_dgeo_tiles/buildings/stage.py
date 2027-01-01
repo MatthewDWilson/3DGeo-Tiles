@@ -138,7 +138,7 @@ from three_dgeo_tiles.tiles.tileset import (
     tiles_version,
     write_json,
 )
-from three_dgeo_tiles.transport.bridges import RasterProbe, deck_profile
+from three_dgeo_tiles.transport.bridges import DeckProbe, RasterProbe, deck_profile, surface_files
 
 log = get_logger(__name__)
 FloatArray = npt.NDArray[np.float64]
@@ -986,13 +986,17 @@ def check_decks(
     those roofs again. Returns the number of points left out per building."""
     cfg = job["deck_check"]
     lines = [decks.DeckLine(shapely.from_wkb(bytes.fromhex(w)), *m) for w, *m in job["decks"]]
-    box = shapely.union_all([d.line for d in lines] + list(polys.values())).buffer(5.0).bounds
-    dsm, dem = RasterProbe(job["dsm"], box), RasterProbe(job["dem"], box)
+    box = (
+        shapely.union_all([d.line for d in lines] + list(polys.values()))
+        .buffer(decks.PAST_END_M)
+        .bounds
+    )
+    dsm, dem = DeckProbe(job["deck_surfaces"], box), RasterProbe(job["dem"], box)
     all_decks = [
         decks.Deck(
             d.line,
             d.width_m / 2 + float(cfg["reach_m"]),
-            deck_profile(d.line, d.width_m, dsm, dem, job["deck_profile"]),
+            deck_profile(d.line, d.width_m, dsm, dem, job["deck_profile"], d.stairs, d.crossing),
             d.level,
         )
         for d in lines
@@ -2644,7 +2648,11 @@ class BuildingsStage:
     # 32: roofer 1.1.0-beta.2, and the surface check against cranes (ADR 0016)
     # 33: a bridge deck's points are left out of the buildings below it (ADR 0016, #381)
     # 34: open roofs that stand on a bridge are left out (ADR 0016)
-    algorithm_version = "35"  # 35: estimated record heights say "model"
+    # 35: estimated record heights say "model"
+    # 36: stairs on a bridge keep their slope, and the deck height with it (ADR 0020)
+    # 37: decks that the survey marks are measured on their own points (ADR 0020)
+    # 38: a short bridge from ground to ground stays out of the trees (ADR 0020)
+    algorithm_version = "39"
     writes_tileset = True  # tiles.version enters the fingerprint (ADR 0087)
     # context (ADR 0072): each building's context label selects its style rule
     upstream: tuple[str, ...] = ("prepare", "features", "terrain", "context")
@@ -2908,7 +2916,13 @@ class BuildingsStage:
         deck_cfg = cfg.get("deck_check")
         bridge_lines = (
             decks.deck_lines(
-                gpd.read_parquet(feats.dir / feats.outputs["transport"]["file"]).to_dict("records"),
+                decks.mark_crossings(
+                    gpd.read_parquet(feats.dir / feats.outputs["transport"]["file"]).to_dict(
+                        "records"
+                    ),
+                    ctx.config["transport"],
+                    list(gdf.geometry.values),
+                ),
                 road["width_by_class"],
                 float(road["default_width_m"]),
             )
@@ -2916,8 +2930,9 @@ class BuildingsStage:
             else []
         )
         on_bridge: dict[str, float] = {}
-        if bridge_lines and bridge_roof["mode"] == "drop" and "dsm" in prep.outputs:
-            dsm_file, dem_file = (prep.dir / prep.outputs[k]["file"] for k in ("dsm", "dem"))
+        deck_files = surface_files(prep)
+        if bridge_lines and bridge_roof["mode"] == "drop" and deck_files:
+            dem_file = prep.dir / prep.outputs["dem"]["file"]
             on_bridge = decks.roofs_on_bridges(
                 (
                     (str(f), _str_or_none(c), decks.mapped_level(p), g)
@@ -2930,7 +2945,7 @@ class BuildingsStage:
                     )
                 ),
                 bridge_lines,
-                lambda box: (RasterProbe(dsm_file, box), RasterProbe(dem_file, box)),
+                lambda box: (DeckProbe(deck_files, box), RasterProbe(dem_file, box)),
                 ctx.config["transport"]["bridges"],
                 bridge_roof,
             )
@@ -3028,7 +3043,7 @@ class BuildingsStage:
                 "roofer": str(roofer),
                 "surface_check": cfg.get("surface_check"),
                 "decks": [
-                    (shapely.to_wkb(d.line, hex=True), d.width_m, d.level)
+                    (shapely.to_wkb(d.line, hex=True), d.width_m, d.level, d.stairs, d.crossing)
                     for d in decks.lines_near(
                         bridge_lines, list(geoms), float(deck_cfg["reach_m"]) if deck_cfg else 0.0
                     )
@@ -3052,6 +3067,7 @@ class BuildingsStage:
                 },
                 "dem": str(prep.dir / prep.outputs["dem"]["file"]),
                 "dsm": str(prep.dir / prep.outputs["dsm"]["file"]) if "dsm" in prep.outputs else "",
+                "deck_surfaces": surface_files(prep),
                 "modelled_lidar": provenance.is_modelled(ctx.lock, "lidar"),
                 "modelled_dsm": provenance.is_modelled(ctx.lock, "dsm"),
                 "ortho": str(prep.dir / prep.outputs["ortho"]["file"])
