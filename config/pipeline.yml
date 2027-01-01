@@ -140,6 +140,10 @@ transport:          # plan §6.7 roads; widths and colours come from the style p
 
 water:              # plan §6.7; colour, alpha and roughness come from the style profile
   min_class9_points: 20
+  # A body with fewer class-9 points per m2 than this takes the level of the denser water it
+  # touches (ADR 0017), if that is at least two bodies whose levels agree with each other
+  # within agree_m. Otherwise it keeps its own. null: off.
+  connected_level: {min_points_m2: 0.05, agree_m: 0.2}
   surface_offset_m: 0.05
   segment_m: 2.0         # vertex spacing where the surface follows the terrain (ADR 0017)
   steiner_m: 3.0

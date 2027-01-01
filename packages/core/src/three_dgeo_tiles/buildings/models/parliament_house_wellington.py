@@ -268,7 +268,7 @@ def _tops(w: _House) -> None:
     # north-east pavilion: its parapet goes all the way round
     _rim(w, 24.2, 37.65, 22.35, 34.55, 31.35, 31.0)
     _rim(w, -36.9, -23.3, 22.2, 35.4, 30.95, 30.5)
-    w.box("marble", 30.0, 38.3, ARCH - 4.0, ARCH + 4.0, 26.9, 31.7)
+    w.box("marble", 36.3, 38.3, ARCH - 4.0, ARCH + 4.0, 26.9, 31.7)
     w.box("marble", -37.3, -35.4, ARCH - 3.9, ARCH + 3.9, 26.9, 31.35)
     w.box("marble", -33.4, -25.6, 34.0, 35.9, 26.9, 31.1)
     w.box("marble", 27.1, 34.9, 34.0, 35.4, 26.9, 31.7)
