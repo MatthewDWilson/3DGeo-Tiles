@@ -1129,7 +1129,7 @@ def hidden_heights(
     return out, capped
 
 
-def check_peaks(
+def check_carried_on(
     job: Mapping[str, Any],
     batch_dir: Path,
     features: dict[str, Feature],
@@ -1137,36 +1137,41 @@ def check_peaks(
     class6: Mapping[str, FloatArray],
     trees: solid.Cleaned,
 ) -> None:
-    """Make the models again that roofer carried on, under leaves, to more than
-    ``max_peak_m`` above all their roof points (``solid_roofs``, ADR 0016): now with the
-    ground that was left out there. The lower of the two models stays."""
+    """Make the models again in which roofer carried a face on, under leaves, to far above
+    or below the building's roof points (``solid_roofs.max_beyond_share``, ADR 0016): now
+    with the ground that was left out there. The model with less of that stays."""
+    cfg = job["solid_roofs"]
 
-    def top(fid: str) -> float:
+    def beyond(fid: str) -> float:
         f = features.get(fid)
-        return float(f.vertices[:, 2].max()) if f is not None and _has_model(f) else -math.inf
+        if f is None or not _has_model(f):
+            return math.inf
+        area = solid.area_beyond(f, class6[fid][:, 2], float(cfg["max_beyond_m"]))
+        return float(area / max(polys[fid].area, 1e-9))
 
-    over = float(job["solid_roofs"]["max_peak_m"])
-    first = {
-        fid: features[fid]
+    wild = {
+        fid: beyond(fid)
         for fid in trees.ground_out
-        if len(class6.get(fid, ())) and top(fid) > float(class6[fid][:, 2].max()) + over
+        if fid in features
+        and _has_model(features[fid])
+        and len(class6.get(fid, ())) >= MIN_LIDAR_POINTS
     }
+    first = {f: features[f] for f, w in wild.items() if w > float(cfg["max_beyond_share"])}
     if not first:
         return
-    tops = {fid: top(fid) for fid in first}
-    laz = batch_dir / "peaks" / "ground.laz"
+    laz = batch_dir / "carried_on" / "ground.laz"
     solid.ground_back(trees.path, laz)
     roofer_again(
         {**job, "laz": [str(laz)]},
-        batch_dir / "peaks",
+        batch_dir / "carried_on",
         features,
         {fid: polys[fid] for fid in sorted(first)},
         dict.fromkeys(first, math.inf),
     )
     laz.unlink()
     for fid, feat in first.items():
-        if -math.inf < top(fid) < tops[fid]:
-            trees.peaks.append(fid)
+        if beyond(fid) < wild[fid]:
+            trees.ground_kept.append(fid)
         else:
             features[fid] = feat
 
@@ -1211,7 +1216,7 @@ def process_batch(job: dict[str, Any]) -> dict[str, Any]:
 
     class6 = _class6_by_building(job["laz"], polys)
     if trees is not None:
-        check_peaks(job, batch_dir, features, polys, class6, trees)
+        check_carried_on(job, batch_dir, features, polys, class6, trees)
     dem = rasterio.open(job["dem"])
     dsm = rasterio.open(job["dsm"]) if job["dsm"] else None
     under_deck = (
@@ -3724,7 +3729,7 @@ class BuildingsStage:
                 "buildings": sum(c["buildings"] for c in cleaned),
                 **{
                     k: sorted(f for c in cleaned for f in c[k])
-                    for k in ("no_roof", "only_trees", "structure", "peaks")
+                    for k in ("no_roof", "only_trees", "structure", "ground_kept")
                 },
             }
         if leaves_cfg and results:
