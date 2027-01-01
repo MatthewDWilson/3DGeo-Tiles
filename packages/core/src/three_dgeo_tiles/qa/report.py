@@ -539,7 +539,17 @@ def build_report(
             )
         thresholds += ground_surface_thresholds(tq.get("ground_vs_surface", {}))
         ac = tq.get("anchor_check", {})
-        if "h_minus_dem_m" in ac:
+        if "disc_median_m" in ac:  # ADR 0160: the chain over a disc, not one point
+            thresholds.append(
+                _threshold(
+                    "vertical.anchor",
+                    f"|median(mesh − DEM)| within {ac['disc_radius_m']:g} m of the anchor (m)",
+                    round(abs(ac["disc_median_m"]), 4),
+                    0.15,
+                    source="§5.1 vertical chain, ADR 0160",
+                )
+            )
+        elif "h_minus_dem_m" in ac:
             dev = round(abs(ac["h_minus_dem_m"] - ac["geoid_N_m"]), 4)
             thresholds.append(
                 _threshold(

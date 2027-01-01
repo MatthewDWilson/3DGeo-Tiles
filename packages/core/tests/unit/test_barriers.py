@@ -5,6 +5,7 @@ from __future__ import annotations
 
 import io
 import json
+import zlib
 from pathlib import Path
 
 import numpy as np
@@ -29,7 +30,8 @@ X0, Y0 = 1570000.0, 5190000.0
 
 
 def rng_for(key: str) -> np.random.Generator:
-    return np.random.Generator(np.random.PCG64(abs(hash(key)) % 2**32))
+    # Not hash(): Python salts it in every process, so each run would draw other fences
+    return np.random.Generator(np.random.PCG64(zlib.crc32(key.encode())))
 
 
 def test_mapped_barriers_lines_and_polygons() -> None:
@@ -220,6 +222,8 @@ def test_a_dry_style_keeps_plot_lines_near_the_house() -> None:
     far = {}
     for style in ("default", "sonoran"):
         spec = load_style(default_style_path().with_name(f"{style}.json")).section("barrier")
+        # Every front has a wall: where a style may leave fronts open, there can be no line
+        spec = {**spec, "rules": {**spec["rules"], "front_weights": {"wall": 1.0}}}
         got = rules.rule_boundaries(block, cells, fps, street, homes.buffer(0.4), spec, rng_for)
         assert got
         ends = [shapely.Point(c) for b in got for c in shapely.get_coordinates(b.line)]
