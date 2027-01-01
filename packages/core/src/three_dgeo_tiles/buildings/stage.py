@@ -2609,7 +2609,7 @@ class BuildingsStage:
     # 36: stairs on a bridge keep their slope, and the deck height with it (ADR 0020)
     # 37: decks that the survey marks are measured on their own points (ADR 0020)
     # 38: a short bridge from ground to ground stays out of the trees (ADR 0020)
-    algorithm_version = "38"
+    algorithm_version = "39"
     writes_tileset = True  # tiles.version enters the fingerprint (ADR 0087)
     # context (ADR 0072): each building's context label selects its style rule
     upstream: tuple[str, ...] = ("prepare", "features", "terrain", "context")

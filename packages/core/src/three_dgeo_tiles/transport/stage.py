@@ -560,7 +560,7 @@ class TransportStage:
     # 11: every style roughness used, one primitive each (issue 5)
     # 12: a deck under an open roof takes the height of the deck beside it (ADR 0020)
     # 15: a short bridge from ground to ground stays out of the trees (ADR 0020)
-    algorithm_version = "15"
+    algorithm_version = "16"
     writes_tileset = True  # tiles.version enters the fingerprint (ADR 0087)
     upstream: tuple[str, ...] = ("prepare", "features", "terrain")
     lock_roles: tuple[str, ...] = ()
