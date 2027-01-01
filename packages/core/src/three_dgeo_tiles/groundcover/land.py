@@ -38,7 +38,7 @@ from three_dgeo_tiles.landcover import reader as lc_reader
 from three_dgeo_tiles.vegetation import mixes, ranges
 
 #: Bump when anything here changes what is placed, so that cached layers are rebuilt.
-LAND_VERSION = "10"
+LAND_VERSION = "11"
 #: The landcover stage's output that this stage reads: its site record, which carries
 #: the digests of the map and the ecoregions, and the country. The map's band of land
 #: classes.
@@ -52,11 +52,14 @@ BARE = "bare"
 ORIGIN_NEEDED: dict[str, tuple[str, ...]] = {"grassland": ("native",)}
 #: The exception (the owner, hub #65, 31 December 2026): in the grassland biomes
 #: (tropical, temperate and montane grasslands) grassland of unknown origin is planted
-#: too, from the grasses whose range takes in the site. :func:`read_zones` gives that
-#: ground under this key, and :func:`split_zones` joins it to the grassland.
+#: too, from the grasses whose range takes in the site. It is a zone of its own
+#: (``GRASS_UNKNOWN``), because it is mostly pasture: it is planted more thinly
+#: (``PASTURE_COVER``, an estimate) and it yields to every other plant when the site's
+#: limit is reached (:func:`yields`). Its features are grassland features.
 GRASS_BIOMES = frozenset({7, 8, 10})
 GRASS_UNKNOWN = "grassland_unknown"
 GRASSLAND = "grassland"
+PASTURE_COVER = 0.3
 #: A site that touches several ecoregions is planted part by part, each from its own
 #: mixes. The zone of a land class in the ecoregion ``e`` is keyed ``<land>@<e>``; a
 #: site in one ecoregion keeps the plain land class as its key.
@@ -398,9 +401,31 @@ def open_site(landcover: Any) -> lc_reader.Site | None:
     return lc_reader.open_site(landcover)
 
 
-def base_land(key: str) -> str:
-    """The land class of a zone key (``forest@123`` -> ``forest``)."""
+def zone_class(key: str) -> str:
+    """A zone key without its ecoregion (``forest@123`` -> ``forest``)."""
     return key.split(ZONE_SEP, 1)[0]
+
+
+def base_land(key: str) -> str:
+    """The land class of a zone key, which names its features: the zone's class, with
+    grassland of unknown origin as grassland."""
+    cls = zone_class(key)
+    return GRASSLAND if cls == GRASS_UNKNOWN else cls
+
+
+def yields(key: str) -> bool:
+    """Whether a zone's plants give way to every other zone's at the site's limit."""
+    return zone_class(key) == GRASS_UNKNOWN
+
+
+def pasture(
+    lows: Mapping[str, Mapping[str, float]], sizes: Mapping[str, str], biome: int | None
+) -> list[dict[str, Any]]:
+    """The placement entries for grassland of unknown origin: the grassland list at
+    ``PASTURE_COVER``, in a grassland biome; none elsewhere."""
+    if biome not in GRASS_BIOMES or GRASSLAND not in lows:
+        return []
+    return entries(lows[GRASSLAND], sizes, PASTURE_COVER)[0]
 
 
 @dataclass(frozen=True)
@@ -447,28 +472,17 @@ def site_parts(site: Any, aoi: BaseGeometry) -> list[Part]:
 
 def split_zones(zones: Mapping[str, BaseGeometry], parts: list[Part]) -> dict[str, BaseGeometry]:
     """The zones of :func:`zones` by part. Grassland of unknown origin
-    (``GRASS_UNKNOWN``) joins the grassland of the parts in a grassland biome and is
-    dropped elsewhere. With one part the keys stay the land classes."""
+    (``GRASS_UNKNOWN``) is kept only in the parts in a grassland biome. With one part
+    the keys stay as they are."""
     out: dict[str, BaseGeometry] = {}
-    unknown = zones.get(GRASS_UNKNOWN)
     for part in parts:
         for land, zone in zones.items():
-            if land == GRASS_UNKNOWN:
+            if land == GRASS_UNKNOWN and part.biome not in GRASS_BIOMES:
                 continue
-            if land == GRASSLAND and unknown is not None and part.biome in GRASS_BIOMES:
-                zone = shapely.union_all([zone, unknown])
             if part.ground is not None:
                 zone = shapely.intersection(zone, part.ground)
             if not zone.is_empty:
                 out[f"{land}{part.suffix}"] = zone
-    if unknown is not None and GRASSLAND not in zones:
-        for part in parts:
-            if part.biome in GRASS_BIOMES:
-                zone = (
-                    unknown if part.ground is None else shapely.intersection(unknown, part.ground)
-                )
-                if not zone.is_empty:
-                    out[f"{GRASSLAND}{part.suffix}"] = zone
     return out
 
 

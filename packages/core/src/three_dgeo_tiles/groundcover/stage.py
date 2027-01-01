@@ -235,6 +235,10 @@ class GroundcoverStage:
                 chosen, missing = land_mod.by_land(lows, sizes_of)
                 if place.WATER_EDGE in ids:
                     ids[land_mod.WATER_MARGIN] = ids[place.WATER_EDGE]
+                paddock = land_mod.pasture(lows, sizes_of, part.biome)
+                if paddock:  # grassland of unknown origin, in a grassland biome
+                    chosen[land_mod.GRASS_UNKNOWN] = paddock
+                    ids[land_mod.GRASS_UNKNOWN] = ids[land_mod.GRASSLAND]
                 cfg["by_land"].update({f"{k}{part.suffix}": v for k, v in chosen.items()})
                 unknown.update({f"{k}{part.suffix}": v for k, v in missing.items()})
                 mixes.update({f"{k}{part.suffix}": v for k, v in ids.items()})
@@ -274,9 +278,7 @@ class GroundcoverStage:
         )
         blocked = self._blocked(feats, transport, drawn, water, aoi, cfg["clear_m"])
         if site is not None and site.map_path is not None:
-            wanted = {land_mod.base_land(k) for k in cfg["by_land"]}
-            if any(p.biome in land_mod.GRASS_BIOMES for p in parts):
-                wanted.add(land_mod.GRASS_UNKNOWN)
+            wanted = {land_mod.zone_class(k) for k in cfg["by_land"]}
             zones = land_mod.split_zones(
                 land_mod.zones(
                     site.map_path, wanted, aoi, water, blocked, cfg["water_edge_m"],
@@ -324,7 +326,17 @@ class GroundcoverStage:
         if not placed:
             log.info("groundcover: no tufts in the AOI")
             return {"groundcover": 0}
-        groups, thinned_site = place.thin_site(groups, cfg["max_per_site"])
+        # Pasture (grassland of unknown origin) gives way: the other plants take the
+        # site's limit first, and it takes what is left.
+        stay = [g for g in groups if not land_mod.yields(g.land)]
+        stay, thinned_site = place.thin_site(stay, cfg["max_per_site"])
+        room = max(0, int(cfg["max_per_site"]) - sum(len(g) for g in stay))
+        pasture, thinned_pasture = place.thin_site(
+            [g for g in groups if land_mod.yields(g.land)], room
+        )
+        it_stay = iter(stay)
+        it_pasture = iter(pasture)
+        groups = [next(it_pasture) if land_mod.yields(g.land) else next(it_stay) for g in groups]
 
         # One flat table of tufts; a tuft takes its model's flowering variant by its own
         # number, never by a shared stream.
@@ -541,7 +553,12 @@ class GroundcoverStage:
         qa = {
             "summary": summary,
             "placed_before_thinning": placed,
-            "thinned": {"site": thinned_site, "tile": thinned_tile},
+            "thinned": {
+                "site": thinned_site,
+                "tile": thinned_tile,
+                # pasture that gave way at the site's limit, where there is pasture
+                **({"pasture": thinned_pasture} if pasture else {}),
+            },
             "budgets": {
                 k: cfg[k] for k in ("max_per_tile", "max_per_site", "max_triangles_per_tile")
             },

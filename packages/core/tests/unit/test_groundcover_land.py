@@ -481,21 +481,26 @@ def test_a_site_in_two_ecoregions_is_planted_part_by_part() -> None:
 
 def test_grassland_of_unknown_origin_is_planted_in_a_grassland_biome(tmp_path: Path) -> None:
     """The owner's rule (31 December 2026): in biomes 7, 8 and 10 grassland of unknown
-    origin is planted too; elsewhere it stays plain, part by part."""
+    origin is planted too, as a zone of its own that is thinner, yields at the site's
+    limit and is named grassland; elsewhere it stays plain, part by part."""
     path = tmp_path / "unknown.tif"
     write_map(path, [["grassland", "scrub"]], origin="unknown")
     read = land.read_zones(path, {"grassland", "scrub", land.GRASS_UNKNOWN})
     assert sorted(read) == [land.GRASS_UNKNOWN, "scrub"]
     assert land.GRASS_UNKNOWN not in land.read_zones(path, {"grassland", "scrub"})
     steppe, wood = land.Part(1, 8), land.Part(2, 4)
-    assert sorted(land.split_zones(read, [steppe])) == ["grassland", "scrub"]
+    assert sorted(land.split_zones(read, [steppe])) == [land.GRASS_UNKNOWN, "scrub"]
     assert sorted(land.split_zones(read, [wood])) == ["scrub"]
     west, east = shapely.box(0, 0, 5, 10), shapely.box(5, 0, 20, 10)
     two = land.split_zones(read, [land.Part(1, 8, west), land.Part(2, 4, east)])
-    assert sorted(two) == ["grassland@1", "scrub@2"]  # scrub lies in the east half
-    assert two["grassland@1"].area == pytest.approx(
-        shapely.intersection(read[land.GRASS_UNKNOWN], west).area
-    )
+    assert sorted(two) == ["grassland_unknown@1", "scrub@2"]  # scrub lies in the east half
+    assert land.base_land("grassland_unknown@1") == "grassland"
+    assert land.zone_class("grassland_unknown@1") == land.GRASS_UNKNOWN
+    assert land.yields("grassland_unknown@1") and not land.yields("grassland@1")
+    lows = {"grassland": {"grass_rough": 1.0, "tussock_silver": 3.0}}
+    es = land.pasture(lows, SIZES, 8)
+    assert sum(e["weight"] for e in es) == pytest.approx(land.PASTURE_COVER)
+    assert land.pasture(lows, SIZES, 4) == [] and land.pasture({}, SIZES, 8) == []
 
 
 def test_the_low_list_is_filtered_by_range_as_unknown_origin(
