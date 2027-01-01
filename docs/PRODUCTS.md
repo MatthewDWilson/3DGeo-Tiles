@@ -44,8 +44,8 @@ A build writes `<output>/<aoi_id>/<fingerprint>/`. The fingerprint is 16 hexadec
 | `qa/validator-report.json` | Unless the build used `--no-validate` |
 | `metadata/features.gpkg` | With `--gpkg`. The same table as a GeoPackage, with lists as JSON text |
 | `citymodel/` | With `--citymodel`. See [CITYMODEL.md](CITYMODEL.md) |
-| `layers/furniture/`, `layers/groundcover/` | When the style has a section of that name. No shipped style does. |
-| `layers/vegetation/tiles/.../*.trees.glb`, `*.patches.glb`, `*.mid.trees.glb`, `*.mid.patches.glb` | With detailed trees: `vegetation.instancing.enabled`, or `--season time-slider` |
+| `layers/furniture/`, `layers/groundcover/` | When the style has a section of that name. Of the shipped styles, only `detailed` has furniture, and none has ground cover. |
+| `layers/vegetation/tiles/.../*.trees.glb`, `*.patches.glb`, `*.mid.trees.glb`, `*.mid.patches.glb` | With detailed trees: `--style detailed`, `--detail`, `--season time-slider`, or `vegetation.instancing.enabled` |
 | `layers/<layer>/assets/` | The shared models that furniture, ground cover and detailed trees point to |
 
 **To copy or host a product,** take the whole folder. With `vegetation.instancing.library.mode: shared`, the tree models are outside it, in `<output>/libraries/`, and must be copied too.
@@ -332,7 +332,7 @@ This column records what the style chose for each feature. Only keys that apply 
 | road, rail | `surface_colour`, `width_m` | Colour and width drawn |
 | water | `colour`, `alpha` | Colour and opacity |
 | | `shore_colour`, `gradient_m`, `far_colour`, `far_gradient_m` | Colours near and far from the shore, and how far they reach |
-| | `sediment`, `ripple`, `observed_colour` | Settings of these effects, where the style has them. `observed_colour` includes the colour measured in the imagery |
+| | `sediment`, `ripple`, `observed_colour` | Settings of these effects, where the style has them. `observed_colour` includes the colour measured in the imagery (`rgb`), the pixels used, how far inside the outline they are (`inset_used_m`) and the share of the water they cover (`share`). Parts of one river that are read together all give the same values, for all the parts together, so don't add them up |
 | | `dry_bed` | For a dry bed, in place of all the others |
 | tree | `archetype`, `detail`, `crown_colour` | Form, mesh detail (`high` or `low`) and colour |
 | | `vegetation_context` | `street_tree`, `garden`, `park`, `woodland`, `riparian`, `wetland`, `mangrove`, `shelterbelt` or `other` |

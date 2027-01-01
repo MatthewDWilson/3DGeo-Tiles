@@ -384,7 +384,7 @@ class BarriersStage:
         decided: dict[str, dict[str, Any]] = {}
         for fid, b in sorted(lines.items()):
             ev = evidence.get(fid, {"share": 0.0, "height": None})
-            hedge = b.role != "mapped" and ev["share"] >= share_min
+            hedge = rules.hedge_seen(b, spec, ev["share"], share_min)
             rng = style.rng(fid)
             typ = rules.choose_type(b, rng, spec, hedge)
             if typ == "none":
