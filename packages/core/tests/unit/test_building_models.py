@@ -63,6 +63,7 @@ DIGESTS = {
     "old_government_building_christchurch": "152a810e40393293",
     "alberton": "66834e8d138dc89a",
     "st_pauls_auckland": "8c588ac36d74c8f6",
+    "st_marys_invercargill": "f6a5145f8c2fa7f4",
 }
 
 
@@ -1147,6 +1148,27 @@ def test_st_pauls_auckland_matches_its_measurements() -> None:
     doors = sorted(float(q.vertices[:, 0].mean()) for q in m.solids if q.material == "door")
     assert doors == pytest.approx([-8.75, -0.21, 10.67], abs=0.06), "the three doors"
     assert v["iron"][v["iron"][:, 1] < -11][:, 2].max() == pytest.approx(57.87, abs=0.02)
+
+
+def test_st_marys_invercargill_matches_its_measurements() -> None:
+    """The roofs, the dome and the crosses from LiDAR, and the walls and windows from the
+    photographs, in the church's own axes: x along the front, y to the back."""
+    m = models.build("st_marys_invercargill").placed(-183.23, (0, 0), 0).placed(0, (0, 0), -2.85)
+    v = {k: np.concatenate([q.vertices for q in m.solids if q.material == k]) for k in ("stone", "slate", "copper", "glass", "brick")}  # noqa: E501  # fmt: skip
+    stone, slate, copper = v["stone"], v["slate"], v["copper"]
+    assert stone[:, 2].max() == pytest.approx(40.5, abs=0.02), "the cross on the dome"
+    for x, y in ((0.0, -11.5), (11.5, 0.0), (0.0, 11.5), (-11.5, 0.0)):
+        near = stone[(abs(stone[:, 0] - x) < 0.6) & (abs(stone[:, 1] - y) < 0.6)]
+        assert near[:, 2].max() == pytest.approx(21.55, abs=0.02), "the cross on a gable"
+    assert slate[slate[:, 1] > -11.5][:, 2].max() == pytest.approx(19.58, abs=0.02)
+    assert slate[slate[:, 1] < -12.6][:, 2].max() == pytest.approx(13.42, abs=0.02), "the porch"
+    r = np.hypot(copper[:, 0], copper[:, 1])
+    assert r.max() * np.cos(np.pi / 32) == pytest.approx(7.18, abs=0.02), "the main cornice"
+    assert copper[:, 2].max() == pytest.approx(34.45, abs=0.02), "the top of the dome"
+    brick = v["brick"][v["brick"][:, 2] > 10]
+    assert abs(brick[:, :2]).max() == pytest.approx(11.65, abs=0.02), "the walls of the gables"
+    drum = [q for q in m.solids if q.material == "glass" and 22 < q.vertices[:, 2].mean() < 26]
+    assert len(drum) == 16, "the windows of the drum"
 
 
 def test_parliament_house_pavilion_has_its_roof_below_its_parapet() -> None:

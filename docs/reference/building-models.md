@@ -53,6 +53,7 @@ Models of well-known buildings that the project has made itself. [ADR 0156](../d
 | Old Government Building | Christchurch | 0.30 m in any direction; 0.11 m on the parapets and the cornice | 0.51 m; 0.88 m on the parapets and the cornice | 14,968 | The design is out of copyright, but a plain later storey on the roof may not be: opt-in, removed on request |
 | Alberton | Auckland | 0.13 m in any direction, or 0.17 m on outer surfaces only; 0.09 m on the towers | 0.45 m; 1.34 m on the towers | 14,802 | The design is out of copyright, but the plain back parts of 1910 to 1920 may not be: opt-in, removed on request |
 | St Paul's Church, Symonds Street | Auckland | 0.09 m in any direction, or 0.12 m on outer surfaces only; 0.13 m on the unfinished tower | 0.31 m; 0.28 m on the tower | 14,900 | The design is out of copyright, but the plain chancel of 1936 and the low rooms beside it may not be: opt-in, removed on request |
+| St Mary's Basilica | Invercargill | 0.16 m in any direction, or 0.17 m on outer surfaces only; 0.15 m on the drum and the dome | 0.48 m; 0.53 m on the drum and the dome | 14,902 | The design is out of copyright, but the later porch and colonnade may not be: opt-in, removed on request |
 | ChristChurch Cathedral, before the 2011 earthquakes (the default) | Christchurch | 0.18 m on the roofs that still stand | 0.21 m on the same roofs; no tower or west front, which are gone | 14,698 | Out of copyright; opt-in and removed on request |
 | ChristChurch Cathedral, as surveyed in December 2024 | Christchurch | 0.15 m (median, not RMSE) from a 1 m grid | 0.31 m (median) | 7,954 | As above |
 
@@ -1223,3 +1224,29 @@ Distance from the LiDAR points of 2024, in any direction, in metres:
 - **Not seen in a photograph of today:** the left transept, the back, and the low rooms beside the chancel. They are plain in the model.
 - **Left out:** the carved heads and leaves, the gutter pipes, the signs, the garden wall and the fence. The glass is plain and dark.
 - **Rights:** William Skinner, the architect, died in 1915. We don't know who designed the chancel of 1936, the left transept or the low rooms beside the chancel.
+
+## St Mary's Basilica, Invercargill
+
+![Left: a stack of grey blocks with no dome. Right: the model, a red brick church with cream trim, a brown copper dome on a cream drum, four gables with crosses, and a dark red porch behind a curved colonnade](../evidence/building-models/st-marys-invercargill-current-code.jpg)
+
+*Left: what the code makes today from the same LiDAR. Right: the model, from the north-west. Drawn with a simple script, not in the viewer. LiDAR: Environment Southland and Toitū Te Whenua Land Information New Zealand, CC BY 4.0.*
+
+A Catholic church of 1905 in red brick, on a plan of four equal arms. Its copper dome stands on a drum with 16 windows. The dark red porch and the curved colonnade in front of it are later.
+
+Distance from the LiDAR points of 2021, in any direction, in metres:
+
+| Part | Points | The model, RMSE | Today's code, RMSE |
+|---|---|---|---|
+| All points above 3 m | 3,817 | 0.16 | 0.48 |
+| The roofs of the four arms | 1,427 | 0.10 | 0.21 |
+| The drum and the dome | 585 | 0.15 | 0.53 |
+| The porch and the colonnade | 889 | 0.16 | 0.34 |
+| The low parts beside the church | 647 | 0.21 | 0.76 |
+
+- **On outer surfaces only**, the model's RMSE is 0.17 m. We know of no other open survey, so there is no independent check.
+- **What it adds:** the round dome with its ribs, the drum, the lantern, the crosses, the gables, the windows, the porch and the open colonnade.
+- **Sizes:** the heights and the roofs from LiDAR. The points of the survey spread up to 0.25 m past the edges of roofs and cornices. So the widths come from photographs of 1925 and 2011, whose cameras were worked out from LiDAR.
+- **Seen only from a distance:** the left side. It has the right side's windows.
+- **Less exact:** the porch and the colonnade, which come from LiDAR and one small photograph of 2006. The colonnade's back row of posts is a guess.
+- **Left out:** the studs on the arches, the railings and the signs. The glass is plain and dark.
+- **Rights:** Francis William Petre, the architect, died in 1918. We don't know who designed the porch, the colonnade or the annexe at the back.
