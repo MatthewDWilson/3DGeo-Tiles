@@ -1,0 +1,146 @@
+{
+ "name": "st_gerards_wellington",
+ "title": "St Gerard's Church and Monastery",
+ "city": "Wellington",
+ "country": "NZL",
+ "completed": 1932,
+ "ids": {
+  "osm": [
+   "w288582434"
+  ],
+  "wikidata": "Q7593249",
+  "overture": [
+   "7f9582d3-6a99-491b-bd97-eabf022f2e59"
+  ]
+ },
+ "anchor": {
+  "lon": 174.7908704,
+  "lat": -41.2917714,
+  "region": "nz",
+  "horizontal_crs": "EPSG:2193",
+  "easting": 1749952.0,
+  "northing": 5427306.0,
+  "vertical_crs": "EPSG:7839",
+  "height_m": 51.7,
+  "height_reference": "NZVD2016; the terrace in front of the monastery and the cloister wing. The ground falls to about 48.6 m at the chapel and rises to about 56.3 m behind the building",
+  "method": "A whole-metre point near the middle of the building. The direction comes from the slopes of the five main roofs in LiDAR, which agree with each other to about 0.2 degrees"
+ },
+ "height_m": 25.2,
+ "model_licence": "CC-BY-4.0",
+ "model_credit": "3DGeo-Tiles building models",
+ "capture_method": "Measured from LiDAR and modelled in code.",
+ "made_by": "Written as code by the project's docs agent (Claude Opus 5.6) from the inputs listed here, 1 January 2027. No other 3D model was used or opened.",
+ "inputs": [
+  {
+   "kind": "lidar",
+   "title": "Wellington City, New Zealand 2019-2020 LiDAR (NZ19_Wellington), tile CL2_BQ31_2019_1000_2138",
+   "author": "Wellington City Council, Toitū Te Whenua Land Information New Zealand (2020); collected by Aerial Surveys, distributed by OpenTopography and LINZ",
+   "licence": "CC-BY-4.0",
+   "url": "https://doi.org/10.5069/G9K935QX",
+   "date": "2019-03-30 UTC (from the time stamps of the points)",
+   "used_for": "position and direction; every roof, gable, parapet and buttress, the spire and the ground; the heights and distances from which the cameras of the photographs were worked out"
+  },
+  {
+   "kind": "lidar",
+   "title": "Wellington - Wellington City LiDAR 1m DSM (2025), tile BQ31_10000_0304",
+   "author": "Toitū Te Whenua Land Information New Zealand, Aerial Surveys, Wellington City Council",
+   "licence": "CC-BY-4.0",
+   "url": "https://nz-elevation.s3-ap-southeast-2.amazonaws.com/wellington/wellington-city_2025/dsm_1m/2193/collection.json",
+   "date": "2025-01-22 to 2025-02-07",
+   "used_for": "a check of the roofs after the model was made"
+  },
+  {
+   "kind": "photograph",
+   "title": "Wellington Buildings 15 (31400007320).jpg",
+   "author": "Tony Hisgett from Birmingham, UK",
+   "licence": "CC-BY-2.0",
+   "url": "https://commons.wikimedia.org/wiki/File:Wellington_Buildings_15_(31400007320).jpg",
+   "date": "2016-11-30",
+   "used_for": "measured, with its camera worked out from LiDAR: every opening and band on the side towards the harbour; the spire; colours",
+   "sha1": "2e45be3fda73513f0ec4e9cf800e3eb2f966936a"
+  },
+  {
+   "kind": "photograph",
+   "title": "St Gerard's Monastery Wellington, 2008.jpg",
+   "author": "Gouldy99",
+   "licence": "CC-BY-2.0",
+   "url": "https://commons.wikimedia.org/wiki/File:St_Gerard%27s_Monastery_Wellington,_2008.jpg",
+   "date": "2008-03-10",
+   "used_for": "measured, with its camera worked out from LiDAR: a second view that the model is drawn over as a check; colours",
+   "sha1": "017f883f966664f06495cc673ea737ecc752e5f0"
+  },
+  {
+   "kind": "photograph",
+   "title": "St Gerard's Monastery, Wellington, 2010.jpg",
+   "author": "Frank Doherty",
+   "licence": "CC-BY-2.0",
+   "url": "https://commons.wikimedia.org/wiki/File:St_Gerard%27s_Monastery,_Wellington,_2010.jpg",
+   "date": "2010-07-27",
+   "used_for": "viewed: the arches on the ground floor, which trees hide in the others",
+   "sha1": "83970c93695ab1e3cb11b6fdc9acfa77fe69d9c1"
+  },
+  {
+   "kind": "photograph",
+   "title": "St Gerard's Church and Monastery, 2010.jpg",
+   "author": "Andrew McMillan",
+   "licence": "CC-BY-2.0",
+   "url": "https://commons.wikimedia.org/wiki/File:St_Gerard%27s_Church_and_Monastery,_2010.jpg",
+   "date": "2010-01-19",
+   "used_for": "viewed: the same side from further away",
+   "sha1": "fca528c6676db52b86aef6f4c38bca5b378d410a"
+  }
+ ],
+ "accuracy": [
+  "All 23,409 LiDAR points of March 2019 within 0.6 m of the map outline that the survey marks as building: a median of 0.03 m and an RMSE of 0.11 m, measured in any direction; 90% are within 0.13 m. Measured only to surfaces that aren't inside another part, the RMSE is 0.14 m. The model was shaped from the same points, so this isn't an independent test.",
+  "By part, as RMSE: 0.08 m on the monastery (6,460 points), 0.06 m on the cloister wing (3,448), 0.06 m on the church (5,032), 0.11 m on its short arm, chapel and porch to the south-west (1,589), 0.11 m on the low parts behind (4,288) and 0.17 m on the spire (155).",
+  "A check with a survey that wasn't used for the shape (a 1 m grid of early 2025), on 859 cells of the roofs. The grid lies 0.6 m to the west and 0.2 m to the north of the points of 2019. We found that offset from the two surveys alone and took it away. Then 95% of the cells are within 0.25 m of the model and 98% within 0.5 m. Without that step only 13% are within 0.25 m, because the roofs are steep.",
+  "The openings towards the harbour: read from one photograph at about 60 pixels to the metre. The six bays of the cloister wing come out equal to within 0.1 m.",
+  "Known from LiDAR only: everything on the sides towards Hawker Street and the north-east. Those walls are plain, and the church's front on Hawker Street has no door or window in the model. No open photograph shows them.",
+  "The short arm of the church on the court side is taken as a mirror image of the one towards the city. LiDAR shows the same roof, gable and cross there.",
+  "The statues in the two gables are plain pillars, and the crosses are simple.",
+  "The photographs are from 2008 to 2016, and the laser survey is from 2019.",
+  "Left out: the tracery and the coloured glass, the small quatrefoils in the bands, the downpipes, the mouldings, and the garden walls.",
+  "Colours: judged from the photographs of 2008 and 2016."
+ ],
+ "rights": {
+  "architects": [
+   {
+    "name": "John Sydney Swan",
+    "died": 1936,
+    "note": "Architect of the church of 1908. Heritage New Zealand Pouhere Taonga (List No. 226) names Swan and gives 1874 to 1936."
+   },
+   {
+    "name": "Frederick de Jersey Clere",
+    "died": 1952,
+    "note": "Architect of the monastery of 1931 to 1932. Heritage New Zealand (List No. 227) names Clere and gives 1856 to 1952. Wikipedia says that Clere worked \"in succession to, or in collaboration with\" Swan."
+   }
+  ],
+  "design_copyright": "Expired. Swan died in 1936 and Clere in 1952, both more than 70 years ago. Heritage New Zealand says that the open galleries of the cloister wing were enclosed later, and that part of the front entrance was taken down in 1971 for a car park. It names no designer or date for the galleries. Their windows are plain glazing in the old openings. The building stands in the open as a work of architecture, so freedom of panorama is the ground for those windows, as the owner of the project accepted for other buildings. We don't know who carved the two statues, so the model shows plain pillars in their place.",
+  "panorama_table": "Wikimedia Commons, Freedom of panorama table, New Zealand, Buildings: yes (read 31 December 2026). Needed only for the later windows of the cloister wing.",
+  "heritage_law": "On the New Zealand Heritage List as No. 226, St Gerard's Church, and No. 227, St Gerard's Monastery, both Historic Place Category 1, entered 5 April 1984. The second entry mentions a heritage covenant of 1993, to last until at least 2012. These cover work on the buildings, not models of them.",
+  "trademarks": "Not searched yet. The New Zealand register asks for a captcha, and we don't get round those. The project's owner makes the search by hand (row T52 of issue #361).",
+  "other": "A church and a former monastery, with religious statues and crosses on the gables. Neither page of Heritage New Zealand says anything about the Māori history of the site. Each has a heading for associated iwi, hapū and whānau, with nothing under it.",
+  "owner_terms": "Wikipedia says that the buildings were closed in 2021 for fear of earthquakes, and sold on 27 March 2023 to St Gerard's Limited. We haven't checked who owns them now, or whether work has started. We found no terms about pictures of the outside.",
+  "archived": "Copies of the photographs' licence details, read on 1 January 2027, are kept by the docs agent outside the repository."
+ },
+ "decision": {
+  "outcome": "use with conditions",
+  "design": "expired",
+  "opt_in": true,
+  "remove_on_request": true,
+  "release_alone": "after letters",
+  "conditions": [
+   "A letter goes to the building's owner before the model is released on its own, for example on Zenodo.",
+   "The building's name and shape are not used in the project's branding, product names, logos or thumbnails, and nothing suggests that its owner endorses the project."
+  ],
+  "filled_by": "docs agent, 1 January 2027",
+  "approved_by": null,
+  "second_check": null,
+  "open_points": [
+   "The project's owner has not seen this model yet.",
+   "Who designed the windows that enclosed the galleries of the cloister wing, and when, isn't known. The letter asks.",
+   "The search of New Zealand's trade mark register, which the project's owner makes (row T52 of issue #361)."
+  ]
+ },
+ "checked": "2027-01-01"
+}

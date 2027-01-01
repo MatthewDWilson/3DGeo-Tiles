@@ -57,6 +57,7 @@ Models of well-known buildings that the project has made itself. [ADR 0156](../d
 | Antigua Boat Sheds | Christchurch | 0.05 m in any direction; on a later survey, 93% of the cells of the low roofs are within 0.25 m | 0.08 m, but with false walls up to 17 m high where a tree hangs over the roof; 87% of the cells | 8,376 | The design is out of copyright, but the part rebuilt in 1907 may not be: opt-in, removed on request |
 | Criterion Hotel | Oamaru | 0.10 m in any direction; on an earlier survey, 83% of the cells of the roofs are within 0.25 m | 0.45 m; 74% of the cells | 14,928 | The design is out of copyright: opt-in, removed on request |
 | Landing Service Building | Timaru | 0.10 m in any direction; on an earlier survey, 75% of the cells of the roofs are within 0.25 m | 0.24 m; 69% of the cells | 4,312 | No designer known; the lantern and a small block may be recent: opt-in, removed on request |
+| St Gerard's Church and Monastery | Wellington | 0.11 m in any direction; on a later survey, 95% of the cells of the roofs are within 0.25 m | 0.29 m; 89% of the cells | 10,152 | Design out of copyright; later windows by an unknown designer: opt-in, removed on request |
 | ChristChurch Cathedral, before the 2011 earthquakes (the default) | Christchurch | 0.18 m on the roofs that still stand | 0.21 m on the same roofs; no tower or west front, which are gone | 14,698 | Out of copyright; opt-in and removed on request |
 | ChristChurch Cathedral, as surveyed in December 2024 | Christchurch | 0.15 m (median, not RMSE) from a 1 m grid | 0.31 m (median) | 7,954 | As above |
 
@@ -1206,7 +1207,7 @@ Distance from the LiDAR points of 2024, in any direction, in metres:
 
 ![Left: a plain grey block with a long roof and broken front corners. Right: the model, a church of dark stone with white trim, a large rose window, three red doors, a flat unfinished tower on the left, and crosses on its gables](../evidence/building-models/st-pauls-auckland-current-code.jpg)
 
-*Left: what the code makes today from the same LiDAR. Right: the model, from the west. Drawn with a simple script, not in the viewer. The lower walls go down below the ground, which falls about 8 m to the back. LiDAR: Ministry for the Environment, Regional Software Holdings Limited and Toitū Te Whenua Land Information New Zealand, CC BY 4.0.*
+*Left: what the code makes today from the same LiDAR. Right: the model, from the harbour side. Drawn with a simple script, not in the viewer. The lower walls go down below the ground, which falls about 8 m to the back. LiDAR: Ministry for the Environment, Regional Software Holdings Limited and Toitū Te Whenua Land Information New Zealand, CC BY 4.0.*
 
 An Anglican church of 1894 and 1895 in dark stone with white trim. Its tower and spire were never finished, so the tower ends in a flat roof. The chancel was added in concrete in 1936.
 
@@ -1332,3 +1333,29 @@ Distance from the LiDAR points of November 2020 that the survey marks as buildin
 - **From LiDAR only:** seven plain boxes on the roofs, and a long raised part behind the second ridge. The boxes may be vents, skylights and machines.
 - **Not seen in an open photograph:** the small block at the south, and the north end of the first bay, behind a tree. Their walls are plain.
 - **Left out:** the signs, the flags, the joints between the stones, and the glass conference centre that touches the south end.
+
+## St Gerard's Church and Monastery, Wellington
+
+![Left: plain grey blocks with steep roofs. Right: the model, a red and cream building with a monastery gable, a cloister wing of six bays, a church with a small spire, and a chapel](../evidence/building-models/st-gerards-current-code.jpg)
+
+*Left: what the code makes today from the same LiDAR. Right: the model, from the harbour side. Drawn with a simple script, not in the viewer. LiDAR: Wellington City Council and Toitū Te Whenua Land Information New Zealand, CC BY 4.0.*
+
+The red and cream building on the cliff above Oriental Bay. John Sydney Swan designed the church of 1908, and Frederick de Jersey Clere the monastery of 1931 to 1932.
+
+Distance from the LiDAR points of March 2019 that the survey marks as building, in any direction, in metres:
+
+| Part | Points | The model, RMSE | Today's code, RMSE |
+|---|---|---|---|
+| All building points | 23,409 | 0.11 | 0.29 |
+| The monastery | 6,460 | 0.08 | 0.23 |
+| The cloister wing | 3,448 | 0.06 | 0.12 |
+| The church | 5,032 | 0.06 | 0.28 |
+| Its short arm, chapel and porch to the south-west | 1,589 | 0.11 | 0.27 |
+| The low parts behind | 4,288 | 0.11 | 0.38 |
+| The spire | 155 | 0.17 | 1.27 |
+
+- **An independent check:** on a 1 m grid of 2025, which wasn't used for the shape, 95% of 859 cells of the roofs are within 0.25 m of the model, and 89% of today's shape. The grid lies about 0.6 m to the west of the points of 2019. We found that offset from the two surveys alone and took it away first. Without that step only 13% are within 0.25 m, because half a metre sideways on these steep roofs is half a metre in height.
+- **The side towards the harbour:** every opening was read from one photograph of 2016, taken from about a kilometre away, whose camera was worked out from LiDAR. The six bays of the cloister wing come out equal to within 0.1 m.
+- **What it adds:** the two gables with their niches, the bay windows, the arches, the three rows of windows, the chapel, the porches and the small spire.
+- **Not seen in an open photograph:** the sides towards Hawker Street and the north-east. Their roofs, gables and buttresses come from LiDAR, and their walls are plain. The church's front on Hawker Street has no door or window in the model.
+- **Simplified:** the statues are plain pillars, because we don't know who carved them.

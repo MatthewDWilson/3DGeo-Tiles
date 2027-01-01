@@ -67,6 +67,7 @@ DIGESTS = {
     "antigua_boat_sheds": "c477c6420924173b",
     "criterion_hotel_oamaru": "8f954e4158ab0f05",
     "landing_service_building_timaru": "e037b0b8229fa878",
+    "st_gerards_wellington": "d88f871cef8f2389",
 }
 
 
@@ -1228,6 +1229,25 @@ def test_landing_service_building_matches_its_measurements() -> None:
     assert beam[:, 1].min() == pytest.approx(-19.45, abs=0.02), "the beam of the hoist"
     arch = v["brick"][(v["brick"][:, 0] > 14.5) & (v["brick"][:, 1] < 0) & (v["brick"][:, 2] > 9)]
     assert arch[:, 1].mean() == pytest.approx(-2.07, abs=0.05), "the brick arch at the north"
+
+
+def test_st_gerards_matches_its_measurements() -> None:
+    """The ridges, the spire and the piers from LiDAR, and the bays from a photograph, in the
+    building's own axes: x to the right seen from the harbour, y into the building."""
+    m = models.build("st_gerards_wellington")
+    m = m.placed(-205.15, (0, 0), 0).placed(0, (0, 0), -51.7)
+    v = {n: np.concatenate([q.vertices for q in m.solids if q.material == n]) for n in ("slate", "lead", "cream", "glass")}  # noqa: E501  # fmt: skip
+    for x, y, z in ((-17.24, 14.0, 70.2), (14.42, 15.5, 69.48), (-1.1, -3.71, 69.33), (24.5, 1.08, 64.22)):  # noqa: E501  # fmt: skip
+        near = v["slate"][np.hypot(v["slate"][:, 0] - x, v["slate"][:, 1] - y) < 0.1]
+        assert near[:, 2].max() == pytest.approx(z, abs=0.02), (x, y)
+    assert v["lead"][:, 2].max() == pytest.approx(76.9, abs=0.02)
+    assert v["lead"][:, :2].mean(axis=0) == pytest.approx((14.42, -7.9), abs=0.05)
+    piers = v["cream"][(v["cream"][:, 2] > 66.5) & (v["cream"][:, 2] < 66.6)]
+    assert (piers[:, 0].min(), piers[:, 0].max()) == pytest.approx((-23.55, -11.05), abs=0.1)
+    sills = v["glass"][(abs(v["glass"][:, 2] - 61.7) < 0.01) & (v["glass"][:, 1] < -9)]
+    left = np.unique(sills[:, 0].round(2))[::2]
+    assert len(left) == 6, "six bays of the cloister wing"
+    assert np.diff(left) == pytest.approx([3.46] * 5, abs=0.02)
 
 
 def test_parliament_house_pavilion_has_its_roof_below_its_parapet() -> None:
