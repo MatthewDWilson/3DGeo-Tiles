@@ -459,10 +459,10 @@ def test_the_height_never_comes_from_the_trees(
 
     limited: list[set[str]] = []
 
-    def heights(mapped: float | None, **kw: Any) -> Any:
+    def heights(mapped: float | None, small_m2: float = 0.0, **kw: Any) -> Any:
         job = {
             "laz": [laz],
-            "under_trees": {**UNDER, "solid": CFG},
+            "under_trees": {**UNDER, "small_m2": small_m2, "solid": CFG},
             "buildings": [
                 {"feature_id": f, "height_m": mapped, "num_floors": None} for f in sorted(polys)
             ],
@@ -481,10 +481,15 @@ def test_the_height_never_comes_from_the_trees(
     }  # fmt: skip
     assert got["shed"].roof == pytest.approx(5.0, abs=0.1)
     assert got["no_roof"].roof - got["no_roof"].ground == pytest.approx(6.0)
+    # a shed or a garage is no house of two storeys; a mapped height still goes first
+    small = polys["no_roof"].area + 1.0
+    for record, limit_m2, want in ((None, small, 3.0), (4.0, small, 4.0), (None, small - 2, 6.0)):
+        h = heights(record, small_m2=limit_m2)["no_roof"]
+        assert h.roof - h.ground == pytest.approx(want)
     mapped = heights(4.0)["no_roof"]
     assert (mapped.source, mapped.roof - mapped.ground) == ("overture", pytest.approx(4.0))
     # a mapped height above the trees can't be right
-    assert limited == [set(), set()]
+    assert not any(limited)
     assert heights(40.0)["no_roof"].roof == pytest.approx(17.0)
     assert limited[-1] == {"no_roof"}
     low = _Raster(tmp_path / "low.tif", 3.0).ds

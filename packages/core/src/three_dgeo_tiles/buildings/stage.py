@@ -24,7 +24,7 @@ import hashlib
 import json
 import math
 from collections.abc import Collection, Mapping, Sequence
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 from pathlib import Path
 from typing import Any
 
@@ -1123,6 +1123,8 @@ def hidden_heights(
             polys[fid], dem, None, np.zeros(0), b["height_m"], b["num_floors"],
             record_height_modelled=bool(b.get("height_modelled")),
         )  # fmt: skip
+        if h.source == "default" and polys[fid].area < float(cfg["small_m2"]):
+            h = replace(h, roof=h.ground + float(cfg["small_height_m"]))  # a shed, not a house
         out[fid] = below_cover(h, polys[fid], dsm)
         if out[fid].roof < h.roof:
             capped.add(fid)
