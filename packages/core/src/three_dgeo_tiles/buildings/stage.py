@@ -66,6 +66,7 @@ from three_dgeo_tiles.buildings.cityjson import (
 )
 from three_dgeo_tiles.buildings.lod1 import (
     Heights,
+    below_cover,
     extrude,
     lod1_heights,
     raster_cells,
@@ -1103,6 +1104,8 @@ def process_batch(job: dict[str, Any]) -> dict[str, Any]:
             fp, dem, own_dsm, c6[:, 2], b["height_m"], b["num_floors"], lidar_xy=c6[:, :2],
             record_height_modelled=bool(b.get("height_modelled")),
         )  # fmt: skip
+        if dsm is not None and own_dsm is None and fid not in under_deck:
+            h = below_cover(h, fp, dsm)
         rgba, n_px, spread = (
             colour.roof_evidence(ortho, fp) if ortho else (colour.ROOF_FALLBACK_RGBA, 0, 0.0)
         )

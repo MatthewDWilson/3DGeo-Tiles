@@ -235,3 +235,38 @@ def test_only_where_the_survey_has_no_tree_classes() -> None:
     assert not survey_has_classes({"1": 900, "2": 500, "6": 80}, trees)  # Tucson
     assert not survey_has_classes({"1": 900, "5": 0}, trees)
     assert survey_has_classes({"1": 900, "2": 500, "5": 1}, trees)
+
+
+@pytest.mark.parametrize(
+    ("cover", "mapped", "want"),
+    [
+        (2.1, None, 2.1),  # a shed at Tucson (5d5c6554): not 6 m
+        (9.0, None, 6.0),  # a tree over it says nothing about the shed
+        (4.0, 7.0, 4.0),  # nor can a mapped height stand above the tree
+        (9.0, 3.5, 3.5),
+        (0.4, None, 6.0),  # the DSM missed it
+    ],
+)
+def test_a_hidden_building_is_no_taller_than_what_covers_it(
+    tmp_path: Path, cover: float, mapped: float | None, want: float
+) -> None:
+    import rasterio
+    from rasterio.transform import from_origin
+
+    from three_dgeo_tiles.buildings.lod1 import below_cover, lod1_heights
+
+    def raster(name: str, z: float) -> Any:
+        path = tmp_path / f"{name}.tif"
+        with rasterio.open(
+            path, "w", driver="GTiff", width=20, height=20, count=1, dtype="float32",
+            transform=from_origin(X, Y + 20, 1, 1), nodata=-9999.0,
+        ) as ds:  # fmt: skip
+            ds.write(np.full((1, 20, 20), z, dtype=np.float32))
+        return rasterio.open(path)
+
+    shed = _outline(8, 8, 4)
+    dem, dsm = raster("dem", 100.0), raster("dsm", 99.9 + cover)
+    h = lod1_heights(shed, dem, None, np.zeros(0), mapped, None)
+    got = below_cover(h, shed, dsm)
+    assert got.roof - got.ground == pytest.approx(want, abs=1e-3)
+    assert (got.source, got.confidence) == (h.source, h.confidence)

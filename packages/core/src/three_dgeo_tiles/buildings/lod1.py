@@ -22,7 +22,7 @@ from __future__ import annotations
 
 import json
 import math
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from typing import Any
 
 import mapbox_earcut
@@ -48,6 +48,8 @@ REACH_TOLERANCE_M = 2.0
 #: The combined heights are not used below this height above ground (m), which is too low
 #: for a building: the footprint is empty, or its building is newer than the LiDAR.
 MIN_COMBINED_M = 2.0
+#: What the DSM must show over a hidden roof to limit its height, above the ground.
+MIN_COVER_M = 1.5
 FLOOR_HEIGHT_M = 3.0
 DEFAULT_HEIGHT_M = 6.0
 #: height_source -> confidence (plan §6.5 fixes only "default": 0.2).
@@ -209,6 +211,17 @@ def lod1_heights(
             ground, ground + FLOOR_HEIGHT_M * num_floors, "overture", CONFIDENCE["overture"], n
         )
     return Heights(ground, ground + DEFAULT_HEIGHT_M, "default", CONFIDENCE["default"], n)
+
+
+def below_cover(h: Heights, footprint: BaseGeometry, dsm: Any) -> Heights:
+    """``h`` (a mapped or default height), lowered to what the DSM shows over a building
+    whose own roof can't be seen: it can't stand higher than the trees that hide it. A DSM
+    that shows next to nothing there (under ``MIN_COVER_M``) doesn't count."""
+    top = raster_values(dsm, footprint)
+    if not len(top):
+        return h
+    cover = float(np.percentile(top, 70))
+    return replace(h, roof=min(h.roof, cover)) if cover - h.ground > MIN_COVER_M else h
 
 
 def _polygons(g: BaseGeometry) -> list[shapely.Polygon]:
