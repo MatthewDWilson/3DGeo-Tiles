@@ -150,7 +150,7 @@ The stage gains a second way to choose its plants, as ADR 0151 section 5 sets ou
 - **A style that names its plants still wins** (`groundcover.tufts.by_land`). Nothing changes for it, with the switch on or off.
 - **Otherwise, with `vegetation.species_from_land` on,** the stage plants by the land map. It needs no `groundcover` section in the style. A section without `by_land` still sets the budgets and clearances.
 - **Where:** the land map's scrub, wetland and bare cells, grassland that the map calls native, and forest as an understorey. Built land, cropland, orchard, mangrove, water and unknown cells are not planted. The water edge stays a zone of its own and comes first, as before.
-- **What:** the `low` list of the plant mix for each land class. The mix is picked once for the site, at its centre: ecoregion, then country, then biome. The water edge takes the wetland mix.
+- **What:** the `low` list of the plant mix for each land class. The mix is picked once for the site, at its centre: ecoregion, then country, then biome. The water edge takes the wetland mix. (From 2 January 2027: once for each ecoregion the site touches, and filtered by natural range; see ADR 0151.)
 - **Everything else holds:** the clearances, repeatable placement, the budgets and the two tile levels.
 
 ### Choices made here
@@ -231,4 +231,4 @@ The owner looked at the ferns (hub #65, 31 December 2026): "these look good but 
 
 - Shrubs (kānuka, mānuka) are not tuft models: they come with the shrub placement of #310, by the same rule.
 - Hard ground that nothing maps (a yard or a quay beside water) can get a few edge plants.
-- One mix for a site: a site that spans two ecoregions takes its centre's.
+- ~~One mix for a site: a site that spans two ecoregions takes its centre's.~~ Done on 2 January 2027 (ADR 0151, "Areas are not zones"): a site is planted part by part, one part for each ecoregion with at least 2% of it.

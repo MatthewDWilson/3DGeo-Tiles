@@ -329,6 +329,14 @@ The table is generous on purpose: range and habitat do most of the work.
 
 This changes section 8. In the grassland biomes (7, 8 and 10), grassland whose origin the map doesn't know gets ground cover: grasses native to the area, or introduced pasture grasses where they are established. The owner agreed (hub #65, 13:40Z 31 December 2026): "Yes, I think this is a good approach for v1.0 and we can refine over time." Land mapped as park, lawn, pitch, farmland and the like is still left out (`KEPT_SHORT`).
 
+### How ground cover does both (2 January 2027)
+
+- **Parts, not cells.** Ground cover does not look up a zone for every plant: it cuts the site into parts, one for each RESOLVE ecoregion with at least 2% of the AOI, and plants each part from its own mixes. Ground in a smaller ecoregion, or in none, goes to the largest part. A site in one ecoregion is one part and keeps its zone keys, so nothing else about it moves.
+- **The range filter on every low list,** asked as kind `low` and origin unknown, since low plants carry no origin of their own. Names that are not tuft models (shrubs, until #310) are listed in the QA and not placed.
+- **Pasture is its own zone.** Grassland of unknown origin in a grassland biome is planted on 30% of its lattice (native grassland: 70%) and gives way to every other plant at the site's limit. The first build without this rule showed why: at Kaiapoi 22.5 ha of paddock took two thirds of the site's 60,000 plants, and the forest ferns fell from 7,939 to 3,599. With the rule they are 7,798, and the paddocks hold 28,966 plants.
+- **Evidence.** Kaiapoi (all biome 8): grassland gains paspalum and wiwi by the filter; no pampas, no variant names. A 1.5 km box on the boundary west of Franz Josef township: two parts of 116 ha each, Westland temperate forests (180, biome 4) and South Island montane grasslands (194, biome 10), each with its own mixes (`ecoregion:180/…`, `ecoregion:194/…`); 6.4 ha of pasture in the montane part. There the forest alone reaches the site's limit, so the pasture gives way entirely (15,474 plants): the limit as a density, which the owner asked for on 1 January 2027, is the follow-up that lets it show. Validator 0 errors and 0 warnings at both.
+- **Not done:** the gaps of a genus (`absent`) are not passed for low plants; the only gap today has no low-plant model.
+
 ### Records
 
 - **No new product field.** `species_source` keeps its values.

@@ -616,6 +616,11 @@ class GroundcoverStage:
             "glb_bytes_total": sum(sizes.values()),
         }
         write_json(ws.path / "groundcover_qa.json", qa)
+        # plants chosen by natural range credit the ranges' source (ADR 0151)
+        credits = [
+            *inst.texture_credits(textures),
+            *([ranges.asset_credit()] if by_map else []),
+        ]
         log.info("groundcover done", **summary)
         layer_box = Box.union(c.box for c in contents.values())
         return {
@@ -625,7 +630,7 @@ class GroundcoverStage:
             "companion": "_companion.parquet",
             "qa": "groundcover_qa.json",
             # only when there are any: products with generated cards are unchanged
-            **({"asset_credits": qa["texture_credits"]} if qa["texture_credits"] else {}),
+            **({"asset_credits": credits} if credits else {}),
             **summary,
         }
 
