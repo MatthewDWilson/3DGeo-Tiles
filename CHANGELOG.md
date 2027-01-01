@@ -8,6 +8,33 @@ All notable changes to 3DGeo-Tiles are recorded here. The format loosely follows
 - **Stairs on footbridges keep their slope** (register row 70, #361). A bridge deck may not be steeper than 8%, a limit made for roads. Stairs mapped as bridges had it too, so they lay almost flat near the ground. They may now be as steep as 80% (`transport.bridges.max_grade_stairs`). Stairs without a bridge flag keep the road limit, because many of them are inside buildings, where the surface model shows the roof.
   - **Effect:** 20 of the 62 stairs at the 13 sites change: 16 become right, one is unclear and three become wrong (listed in #492).
 
+## [0.313.0] — 2027-01-01
+
+### Fixed
+- **A water body with hardly any LiDAR water points takes the level of the water it touches** (register row 63, #361). It must touch at least two bodies with enough points, whose levels agree within 0.2 m; otherwise it keeps its own level and QA lists it. At Basel, the basin at the harbour mouth goes from 245.04 to 244.14 m, level with the Rhine. In the cached builds of all our sites, nothing else changes.
+- **Setting:** `water.connected_level`, with `min_points_m2` and `agree_m`; null turns it off (ADR 0017, amendment).
+
+## [0.312.0] — 2027-01-01
+
+### Fixed
+- **One river has one colour, read from the water and not from the trees over it** (register rows 58 and 61, #361). For builds with a measured water colour (ADR 0097, amendment):
+  - Parts of a river that touch and have the same name share one colour.
+  - Trees, boats and bridges over the water are left out, where there is a surface model.
+  - A narrow river is measured closer to its banks, so that it no longer takes its colour from a few pixels under willows, as the Kaiapoi River did.
+- **The shore colour no longer follows the line between two water bodies.** It starts at the banks of all the connected water. This changes default builds too, wherever two water bodies touch; only the water layer changes.
+
+### Added
+- **Style key `min_share`** for the measured water colour (optional, default 0.1): the smallest share of a water body that the colour may be read from.
+
+## [0.311.0] — 2027-01-01
+
+### Changed
+- **The desert style draws no hedges from scrub, and no fences in open desert** (register row 64, #361). `styles/sonoran.json` 0.3.0: plot lines no longer become hedges because the photo shows green on them, and they stay within 15 m of a house, where the other styles have 30 m. At Catalina Foothills, hedges go from 19.5 km to 0 and all plot lines from 67.2 to 48.9 km; the walls between houses stay. Other styles give the same result as before.
+  - **Trees and house details** in builds with this style are drawn again at random, because the style's version is part of every random draw. Nothing measured changes.
+
+### Added
+- **Style key `barrier.hedge_evidence`** (optional, default true): false keeps plot lines from becoming hedges from the photo. Hedges mapped in OpenStreetMap stay (ADR 0038, update).
+
 ## [0.310.0] — 2027-01-01
 
 ### Fixed
