@@ -6,7 +6,7 @@ All notable changes to 3DGeo-Tiles are recorded here. The format loosely follows
 
 ### Fixed
 - **Stairs on footbridges keep their slope** (register row 70, #361). A bridge deck may not be steeper than 8%, a limit made for roads. Stairs mapped as bridges had it too, so they lay almost flat near the ground. They may now be as steep as 80% (`transport.bridges.max_grade_stairs`). Stairs without a bridge flag keep the road limit, because many of them are inside buildings, where the surface model shows the roof.
-  - **Effect:** 20 of the 62 stairs at the 13 sites change: 16 become right, one is unclear and three become wrong (listed in #492).
+  - **Effect:** 20 of the 62 stairs at the 13 sites change: 16 become right, one is unclear and three are still wrong (listed in #492).
 
 ## [0.314.1] — 2027-01-01
 
