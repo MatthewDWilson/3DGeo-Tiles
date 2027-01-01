@@ -64,6 +64,7 @@ Models of well-known buildings that the project has made itself. [ADR 0156](../d
 | Kemp House (Kerikeri Mission House) | Kerikeri | 0.06 m in any direction | 0.30 m; 1.58 m on the chimneys, which it loses | 4,262 | No known architect, and out of copyright by age; repairs by unknown designers: opt-in, removed on request |
 | Bank of Otago (former) | Oamaru | 0.07 m in any direction; on an earlier survey, 91% of the cells of the roofs are within 0.25 m | 0.66 m, because the map outline is 1.7 m off; 73% of the cells | 9,122 | Design out of copyright; addition of the 1980s by an unknown designer: opt-in, removed on request |
 | Sign of the Kiwi | Christchurch | 0.03 m in any direction; 0.04 m from another survey, of 2019 | 0.62 m, a flat block: the survey calls this roof vegetation | 2,310 | Design out of copyright; changes of the 1950s and the repair of 2015 to 2017 by unknown designers: opt-in, removed on request |
+| Broadgreen Historic House | Nelson | 0.06 m in any direction; 0.07 m from another survey, of 2022 | 0.27 m | 7,436 | Design out of copyright: opt-in, removed on request |
 | ChristChurch Cathedral, before the 2011 earthquakes (the default) | Christchurch | 0.18 m on the roofs that still stand | 0.21 m on the same roofs; no tower or west front, which are gone | 14,698 | Out of copyright; opt-in and removed on request |
 | ChristChurch Cathedral, as surveyed in December 2024 | Christchurch | 0.15 m (median, not RMSE) from a 1 m grid | 0.31 m (median) | 7,954 | As above |
 
@@ -1520,3 +1521,31 @@ Distance from the LiDAR points of 2021, in any direction, in metres:
 - **After the repair:** no open photograph shows the front after the repair of 2015 to 2017. The LiDAR and the aerial photograph are from after it.
 - **The sides and the back are plain:** no photograph shows them well.
 - **Left out:** the verse on the beam, the signs, the tables and walls of the terrace, and the pillar at the road.
+
+## Broadgreen Historic House, Nelson
+
+![Left: a grey block with rough gables and flat walls. Right: the model, a white house with three steep slate gables trimmed with red cusped boards, two bay windows, a verandah and a glasshouse](../evidence/building-models/broadgreen-house-current-code.jpg)
+
+*From the north-west. Left: what today's code makes from the map outline and LiDAR. Right: the model. Drawn with a simple script, not in the viewer. LiDAR: Nelson City Council and Toitū Te Whenua Land Information New Zealand, CC BY 4.0.*
+
+A house of cob (clay and straw) at Stoke, built about 1855 for the merchant Edmund Buxton and his family. Heritage New Zealand names the architect as "Mr Beatson", whom we take to be William Beatson. It has been a museum since 1968.
+
+Distance from the LiDAR points of 2021, in any direction, in metres:
+
+| Part | Points | The model, RMSE | Today's code, RMSE |
+|---|---:|---:|---:|
+| All points | 6,866 | **0.06** | **0.27** |
+| The main house | 3,936 | **0.06** | **0.12** |
+| The kitchen wing | 1,124 | **0.06** | **0.36** |
+| The glasshouse | 696 | **0.08** | **0.10** |
+| The slate lean-to | 525 | **0.06** | **0.07** |
+| The verandah | 215 | **0.09** | **0.71** |
+| The pantry, shed and side porch | 307 | **0.04** | **0.74** |
+| The chimneys | 63 | **0.08** | **0.73** |
+
+- **An independent check:** on 1,457 points of a survey of August 2022, the model's RMSE is 0.07 m and that of today's code is 0.30 m.
+- **Today's code does well on the steep main roofs.** The model adds what it misses: the verandah, the chimneys, the bay windows and the edges of the gables.
+- **Front, left side and back:** measured in four photographs, two of about 1890 and two of 2011. The bay windows, the verandah and the glasshouse are already there in 1890.
+- **The right-hand side is mostly a guess:** no open photograph shows it. Its dormer copies the left one, in the place LiDAR gives. The aerial photograph shows a white edge below it, perhaps of another bay window, which the model leaves out.
+- **The glasshouse is solid,** with its panes drawn on it, so you can't see in.
+- **Left out:** the garden, the urns and benches, the fence, the climbing plants, and the separate building behind the house.
