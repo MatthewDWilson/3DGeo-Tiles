@@ -2,7 +2,7 @@
 
 All notable changes to 3DGeo-Tiles are recorded here. The format loosely follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions follow [Semantic Versioning](https://semver.org); see `VERSIONING.md` for the project's policy and why it starts at 0.1.0.
 
-## [0.311.0] — 2027-01-01
+## [0.314.0] — 2027-01-01
 
 ### Fixed
 - **Stairs on footbridges keep their slope** (register row 70, #361). A bridge deck may not be steeper than 8%, a limit made for roads. Stairs mapped as bridges had it too, so they lay almost flat near the ground. They may now be as steep as 80% (`transport.bridges.max_grade_stairs`). Stairs without a bridge flag keep the road limit, because many of them are inside buildings, where the surface model shows the roof.
@@ -15,6 +15,35 @@ All notable changes to 3DGeo-Tiles are recorded here. The format loosely follows
   - **Tucson:** Bank of America Plaza goes from 19.9 to 83.5 m, One South Church from 73.4 to 98.9 m, and the Pima County Legal Services Building from 74.4 to 79.0 m.
   - **Other sites:** none of the other 12 changes.
 - **Setting:** `prepare.reclass.noise_tops` (ADR 0065 amendment).
+
+## [0.309.6] — 2027-01-01
+
+### Added
+- **Models of ten more landmark buildings** in New Zealand, each with its record of sources and rights: Highwic and St Mary's Church, Parnell (Auckland), St Patrick's Basilica (Oamaru), St Joseph's Cathedral (Dunedin), Mona Vale homestead and Our City Ōtautahi (Christchurch), the Lyttelton Timeball Station, the Wharf Office and the Head Office and Bond Store (Wellington), and the former Government Buildings (Hokitika). They are opt-in, and no build places them yet. The page about building models compares each one with LiDAR and lists what is simplified (#522).
+
+## [0.309.5] — 2027-01-01
+
+### Added
+- **A frame-time bench in the viewer** (`?bench=1`, `viewer/bench.js`): it times each viewpoint in the browser it runs in, with the median and 95th percentile per view and a mean, the graphics card's name, and the results as JSON to copy. This checks ADR 0120's 45 fps target outside WSL, whose graphics layer is in every figure measured so far. `viewer/README.md` gives the steps.
+
+## [0.309.4] — 2027-01-01
+
+### Fixed
+- **The model of Parliament House in Wellington:** a block covered the flat roof of the east pavilion, 0.65 m too high. It is now a parapet along the front.
+
+### Changed
+- **[Our models of single buildings](docs/reference/building-models.md) says where its distances flatter a model.** They ran to the nearest surface, even one hidden inside the model. We measured 29 models again on outer surfaces only. For Parliament House and the Dunedin Law Courts, today's shape is closer to LiDAR over the whole building.
+
+## [0.309.3] — 2027-01-01
+
+### Documentation
+- **The `detailed` preset with library trees:** what it costs in size and drawing time, the one-off download of 260 MB, and what the seasons add on top of it (`docs/detail.md` and the pages that mention it).
+- **Corrected in METHODS, PRODUCTS and ADD-A-LOCATION:** the metadata schema is 1.6.0 with its newer columns; modelled ground is lowered under large buildings; the choice of tree models by region also runs without the land map; the `detailed` style has street furniture (#516).
+
+## [0.309.2] — 2027-01-01
+
+### Fixed
+- **A build with library trees and no plant library stopped only at the trees,** after every stage before them (an hour or more on a large site). `build --style detailed`, `--detail`, or a config with instancing on now stop before the first stage with the same message `fetch-library` fixes, as `--season time-slider` already did (found by the docs agent).
 
 ## [0.309.1] — 2027-01-01
 

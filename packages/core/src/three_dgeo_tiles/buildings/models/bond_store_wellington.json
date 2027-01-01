@@ -1,0 +1,131 @@
+{
+ "name": "bond_store_wellington",
+ "title": "Wellington Harbour Board Head Office and Bond Store (Wellington Museum)",
+ "city": "Wellington",
+ "country": "NZL",
+ "completed": 1892,
+ "ids": {
+  "osm": [
+   "w250856271"
+  ],
+  "wikidata": "Q7981405",
+  "overture": [
+   "af97a1e3-8071-4385-9885-394c1904bba5"
+  ]
+ },
+ "anchor": {
+  "lon": 174.7781,
+  "lat": -41.2853085,
+  "region": "nz",
+  "horizontal_crs": "EPSG:2193",
+  "easting": 1748897.373,
+  "northing": 5428045.502,
+  "vertical_crs": "EPSG:7839",
+  "height_m": 1.85,
+  "height_reference": "NZVD2016; the pavement at the north-west corner. The ground at the north-east corner is about 1 m higher",
+  "method": "The middle of the building without its lift tower. The direction and the line of the cornice come from LiDAR points and from three photographs whose cameras were worked out from the same points"
+ },
+ "height_m": 21.85,
+ "model_licence": "CC-BY-4.0",
+ "model_credit": "3DGeo-Tiles building models",
+ "capture_method": "Measured from LiDAR and modelled in code.",
+ "made_by": "Written as code by the project's docs agent (Claude Opus 5.6) from the inputs listed here, 1 January 2027. No other 3D model was used or opened.",
+ "inputs": [
+  {
+   "kind": "lidar",
+   "title": "Wellington City, New Zealand 2019-2020 LiDAR (NZ19_Wellington), tile CL2_BQ31_2019_1000_2036",
+   "author": "Wellington City Council, Toitū Te Whenua Land Information New Zealand (2020); collected by Aerial Surveys, distributed by OpenTopography and LINZ",
+   "licence": "CC-BY-4.0",
+   "url": "https://doi.org/10.5069/G9K935QX",
+   "date": "2019-03-19 UTC (from the time stamps of the points)",
+   "used_for": "position and direction; the line of the cornice and the string course; the steep roof, its dormers and tower; the flagpoles; the boxes on the roof; the lift tower and its bridge; the scale of the photographs"
+  },
+  {
+   "kind": "photograph",
+   "title": "Architecture of Wellington - Te Whanganui-a-Tara - WellingtonArchitecture9211.jpg",
+   "author": "lumoplank",
+   "licence": "CC0-1.0",
+   "url": "https://commons.wikimedia.org/wiki/File:Architecture_of_Wellington_-_Te_Whanganui-a-Tara_-_WellingtonArchitecture9211.jpg",
+   "date": "before 2026-08-04",
+   "used_for": "measured, with its camera worked out: the west side, the dormers and the ironwork; colours",
+   "sha1": "e8d0320183c90ef3c897293b641caec87bf4773e"
+  },
+  {
+   "kind": "photograph",
+   "title": "Wellington Museum - Wellington, NZ - DSC09519.jpg",
+   "author": "Daderot",
+   "licence": "CC0-1.0",
+   "url": "https://commons.wikimedia.org/wiki/File:Wellington_Museum_-_Wellington,_NZ_-_DSC09519.jpg",
+   "date": "2024-10-11",
+   "used_for": "measured, with its camera worked out: the northern half of the west side; the tower; colours",
+   "sha1": "dbae6fe397492e7457c391b87f05e861304474ff"
+  },
+  {
+   "kind": "photograph",
+   "title": "Wellington Museum - Wellington, NZ - DSC09525.jpg",
+   "author": "Daderot",
+   "licence": "CC0-1.0",
+   "url": "https://commons.wikimedia.org/wiki/File:Wellington_Museum_-_Wellington,_NZ_-_DSC09525.jpg",
+   "date": "2024-10-11",
+   "used_for": "measured, with its camera worked out: the north side with its door and balcony; the first bays of the east side; the lift tower's colour",
+   "sha1": "e8e86e1383be5f4aa2be40eb835f811b008dccdd"
+  },
+  {
+   "kind": "photograph",
+   "title": "Wellington, detail, 2016-01-25-4.jpg",
+   "author": "Szilas",
+   "licence": "public domain",
+   "url": "https://commons.wikimedia.org/wiki/File:Wellington,_detail,_2016-01-25-4.jpg",
+   "date": "2016-01-25",
+   "used_for": "looked at, not measured: the ironwork on the corners",
+   "sha1": "c6c71fa6432273a6bb129e1c783156e3b6f237ea"
+  }
+ ],
+ "accuracy": [
+  "A median of 0.05 m and an RMSE of 0.16 m from the 21,831 LiDAR points of 2019 on the building, measured in any direction. 90% are within 0.21 m and 99% within 0.69 m. The model was shaped from the same points, so this isn't an independent test.",
+  "That distance runs to the nearest surface of the model, even one hidden inside it. Counting only surfaces that can be seen from outside, the RMSE is 0.29 m. The machinery on the flat roof is drawn as plain boxes that cover the gaps between the real machines.",
+  "By part, as RMSE: 0.09 m on the steep roof with its dormers and on the flat roof, 0.14 m on the walls and the cornice, 0.23 m on the lift tower and its bridge, 0.26 m on what stands on the flat roof.",
+  "The building's length comes out as 57.3 m. Heritage New Zealand gives 57 m.",
+  "The places and heights of the windows, pilasters and doors come from three photographs. The known points fall within 3 to 6 pixels (RMS) at a width of 3,840 pixels.",
+  "Judged by eye: how deep the wall panels and the window frames are, and the underside of the bridge.",
+  "Not seen in any open photograph: the south side, which repeats the north side without its door and balcony; and the east side south of its first bays, which repeats the bays of the west side with windows in place of the two doors. The ironwork at the south-east corner is there because LiDAR shows a flagpole, and each of the other six flagpoles stands inside ironwork.",
+  "Left out or simplified: the lettering, signs and flags, the grooves of the pilasters, the scrolls of the ironwork, and the vents and cellar windows in the plinth. The machinery on the roof is plain boxes. The main door's leaves are covered by a picture in the photographs, so their colour is a guess.",
+  "Colours: judged from the photographs of 2024 and the undated one."
+ ],
+ "rights": {
+  "architects": [
+   {
+    "name": "Frederick de Jersey Clere",
+    "died": 1952,
+    "note": "Named as the architect by Heritage New Zealand (List No. 234), which gives 1856 to 1952."
+   }
+  ],
+  "design_copyright": "Expired for the design of the 1890s. Heritage New Zealand says that the Harbour Board asked Clere for the building in 1890 and that Robert Carmichael and Son finished it in 1892; its list of Clere's works has 1891. Clere died in 1952, which is past New Zealand's term (life plus 50 years) and the policy's test, life plus 70. The page also names a plasterer, Edmund Platt, without dates. The page lists these later changes: steel joists at the top (1904), a new board room inside by the chief engineer James Marchbanks (1926), strengthening (1942 to 1943), a new roof covering (1958), a committee room (1967), a museum inside (1972), restoration (1988 to 1991) and the attic (2016). It names no designer for any of them but the board room of 1926. The attic of 2016 is described as an exhibition space, so we take it as work inside. The page speaks of the steep roof and its attic as part of Clere's building, but we found no older photograph that shows whether all the dormers are original. The page doesn't mention the lift tower behind the building, the bridge to it or the machinery on the roof, so we don't know who designed them or when. If the designer of any of them died after 1956, that part may still be in copyright. These parts are plain shapes. They rest on New Zealand's freedom of panorama, under the project owner's general rule, and can be left out if someone objects.",
+  "panorama_table": "Wikimedia Commons, Freedom of panorama table, New Zealand, Buildings: yes (read 31 December 2026). Needed only if the unnamed designer of the lift tower, the bridge or another later part has rights in it.",
+  "heritage_law": "On the New Zealand Heritage List as No. 234, Historic Place Category 1, since 18 March 1982. A listing covers work on the building, not models of it.",
+  "trademarks": "Not searched yet. The New Zealand register asks for a captcha, and we don't get round those. The project's owner makes the search by hand (row T42 of issue #361).",
+  "other": "The words THE BOND STORE on the balcony, the museum's signs and flags, and the pictures on the main door and on the containers beside the building, which are artworks, are not in the model. The gates and lamps beside the building aren't either. Heritage New Zealand's page for the building has a heading for iwi and hapū with nothing under it, and names no pā, burial ground or wāhi tapu. It says that the building stands on land reclaimed from the harbour about three years before. Kumutoto Pā stood a few hundred metres away, at the old mouth of the Kumutoto Stream, where Woodward Street and The Terrace meet (Heritage New Zealand's listing of the wāhi tūpuna Kumutoto, List No. 9078).",
+  "owner_terms": "The Wellington Museum is in the building. None of the pages that we read says who owns it. We found no terms about pictures of its outside.",
+  "archived": "Copies of the photographs' licence details, read on 1 January 2027, are kept by the docs agent outside the repository."
+ },
+ "decision": {
+  "outcome": "use with conditions",
+  "design": "expired",
+  "opt_in": true,
+  "remove_on_request": true,
+  "release_alone": "after letters",
+  "conditions": [
+   "A letter goes to the building's owner before the model is released on its own, for example on Zenodo.",
+   "The building's name and shape are not used in the project's branding, product names, logos or thumbnails, and nothing suggests that its owner endorses the project."
+  ],
+  "filled_by": "docs agent, 1 January 2027",
+  "approved_by": "The project's owner, in general: 'I would like us to do a range of models for key buildings' (hub #65, 22:16 UTC 30 December 2026). After seeing the batch of ten models that this one is in: 'All OK to include under the usual terms.' (hub #65, 00:09 UTC 1 January 2027).",
+  "second_check": "Passed. styles agent, 31 December 2026 (21:00 UTC). Rights and sources checked against the landmark policy (section 6.3); the licence, author and sha1 of its 4 Wikimedia Commons inputs confirmed on Commons the same day (CC0 three times, public domain once; none share-alike). Clere's design has expired (d. 1952). The lift tower, bridge and roof machinery have no named designer. They are plain shapes, rest on freedom of panorama under the owner's rule, and keep the open point. The lettering, signs, flags, artworks, gates and lamps are not in the model. The Kumutoto Pā open point matches #509.",
+  "open_points": [
+   "Who designed the lift tower, the bridge and the machinery on the roof, and when, isn't known, nor whether the work on the attic in 2016 changed the dormers. The letter asks.",
+   "The building stands on reclaimed land near the site of Kumutoto Pā (Heritage New Zealand, List No. 9078). We found no record of a wāhi tapu here. Before the model is released on its own, the letter asks which iwi or hapū hold mana whenua here (perhaps Taranaki Whānui ki te Upoko o te Ika), and we ask them whether they object; the project's owner decides with their answer.",
+   "The search of New Zealand's trade mark register, which the project's owner makes (row T42 of issue #361)."
+  ]
+ },
+ "checked": "2027-01-01"
+}

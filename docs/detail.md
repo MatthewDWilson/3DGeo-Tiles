@@ -4,16 +4,26 @@ A default build draws what the sources observe, with a neutral look. Three switc
 
 | You want | Add to `build` | What it costs |
 |---|---|---|
-| **Street detail:** kerbs, raised footpaths, zebra crossings, textured roads and ground, waves, street furniture, and building styles by region | `--style detailed`, or `--detail` with a regional style | About 11% larger and 16% slower at Kaiapoi |
-| **Seasons:** a slider in the viewer that takes the trees through the year | `--season time-slider` | About 50% larger at Kaiapoi, and a download of about 240 MB, once |
-| **Vehicles:** parked cars | `--vehicles`, with one of the street detail options | Not measured alone; the 11% above includes them |
+| **Detail:** kerbs, raised footpaths, zebra crossings, textured roads and ground, waves, street furniture, building styles by region, and trees with real branches and leaves up close | `--style detailed`, or `--detail` with a regional style | About 40% larger at Kaiapoi, and a download of about 260 MB, once |
+| **Seasons:** a slider in the viewer that takes the trees through the year | `--season time-slider` | About 5% more on top of the detail. Without it, the slider brings the same trees and the same download |
+| **Vehicles:** parked cars | `--vehicles`, with one of the street detail options | At most 2 MB at Kaiapoi |
 
-**Seasons and vehicles are not part of the `detailed` preset.** Seasons alone cost twice what the project allows for optional detail. Vehicles come and go, and you may want to add your own, for example in a game ([ADR 0155](decisions/0155-detailed-preset.md)).
+**Seasons and vehicles are not part of the `detailed` preset.** Each has a switch of its own. Vehicles come and go, and you may want to add your own, for example in a game ([ADR 0155](decisions/0155-detailed-preset.md)).
+
+**What the detail costs,** measured at Kaiapoi (5.3 km²) on 1 January 2027 ([ADR 0120](decisions/0120-opt-in-budget.md)):
+
+| Build | Product | Against the default |
+|---|---:|---:|
+| Default | 144 MB | |
+| `detailed`, before it had the library's trees | 156 MB | +8% |
+| `detailed` | 200 MB | +39% |
+
+The trees also take longer to draw. In five views, a frame took 72 ms with them and 53 ms without. The test setup adds time of its own to every frame, so compare the two with each other only.
 
 ## Everything at once
 
 ```bash
-pixi run fetch-library     # once: the tree models that the seasons need
+pixi run fetch-library     # once: the tree models
 
 pixi run 3dgeo-tiles acquire --style detailed \
     --aoi <aoi.geojson> --profile <profile.yml>
@@ -24,7 +34,9 @@ pixi run 3dgeo-tiles build --style detailed --season time-slider --vehicles \
 
 Leave out `--season time-slider` or `--vehicles` if you don't want them.
 
-## Street detail
+## Detail
+
+**Fetch the tree models first,** with `pixi run fetch-library`. Without them, the build stops at once and says so. [seasons.md](seasons.md#get-the-tree-models) says what the command downloads.
 
 **Give `--style detailed` to `acquire` too.** The building styles need two sources from OpenStreetMap that no profile lists: boundaries and landmark tags. Without the boundaries, the build stops at once and says that the lock has no `osm.boundaries` source. This can also happen after a full `acquire`, if OpenStreetMap's server was too busy to answer. To add only those two to a source lock that you have:
 
@@ -50,9 +62,20 @@ The style keeps its own walls, hedges, trees and colours, and gains only the det
 
 ## Seasons
 
-`--season time-slider` works with every style, with or without street detail. It turns on the detailed trees, finds the site's monthly temperatures and makes the viewer's **Season** panel active. [seasons.md](seasons.md) explains how it works and how to use the slider.
+`--season time-slider` works with every style, with or without street detail. It finds the site's monthly temperatures and makes the viewer's **Season** panel active. It also turns on the library's trees; with `--style detailed` or `--detail` you already have them. [seasons.md](seasons.md) explains how it works and how to use the slider.
 
-The product holds only the tree models it uses. A small area can still grow a lot: the 200 m sample is 1.8 MB with street detail, 12.5 MB with seasons as well, and 88 MB with `styles/canterbury.json`, which names many more kinds of tree.
+## Tree models in the product
+
+The product holds only the tree models it uses. A small area can still grow a lot. This is the 200 m sample of [GETTING-STARTED.md](GETTING-STARTED.md), built with version 0.309.1:
+
+| Build | Product | Tree models in it |
+|---|---:|---:|
+| Default | 1.6 MB | none |
+| `--style detailed` | 9.8 MB | 7.4 MB |
+| `--style detailed --season time-slider` | 9.9 MB | 7.4 MB |
+| `--style styles/canterbury.json --detail` | 88.5 MB | 85.7 MB |
+
+The Canterbury style names many more kinds of tree, so it needs many more models.
 
 ## Vehicles
 
