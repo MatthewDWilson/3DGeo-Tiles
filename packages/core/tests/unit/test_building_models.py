@@ -84,6 +84,7 @@ DIGESTS = {
     "ewelme_cottage": "5b3cd047aebb68dc",
     "st_john_parnell": "cd454a4276dcdd8f",
     "minniesdale_chapel": "2b1fc69127af34a4",
+    "ponsonby_post_office": "b2fef33ee6688004",
 }
 
 
@@ -1620,6 +1621,39 @@ def test_minniesdale_chapel_matches_its_measurements() -> None:
     # the spike of the belfry is the top
     top = max((s.vertices for s in m.solids), key=lambda v: v[:, 2].max())
     assert top[:, :2].mean(0) == pytest.approx([-0.05, -4.46], abs=0.01)
+
+
+def test_ponsonby_post_office_matches_its_measurements() -> None:
+    """The plan, the roofs and the tower from LiDAR and the openings from photographs, in the
+    building's own axes: x to the right as seen from the entrance, y to the back."""
+    m = models.build("ponsonby_post_office").placed(80.0, (0, 0))
+    dome = np.concatenate([s.vertices for s in m.solids if s.material == "dome"])
+    ball = dome[dome[:, 2] > 21.3]
+    assert ball[:, :2].mean(0) == pytest.approx([-0.65, -10.42], abs=0.02)
+    # a clock on each side of the tower
+    dials = [s.vertices for s in m.solids if s.material == "dial"]
+    assert len(dials) == 4
+    for v in dials:
+        face = v[:-1]
+        assert face[:, 2].mean() == pytest.approx(17.28, abs=0.01)
+        assert np.hypot(face[:, 0] + 0.58, face[:, 1] + 10.42).min() == pytest.approx(2.07, abs=0.02)  # noqa: E501  # fmt: skip
+    # along the south side, whose far corner is 24 m from the entrance's
+    a = np.radians(74.2)
+    glass = [s.vertices for s in m.solids if s.material == "glass"]
+    along = [(v[:, 0] - 2.54) * np.cos(a) + (v[:, 1] + 12.69) * np.sin(a) for v in glass]
+    inside = [(2.54 - v[:, 0]) * np.sin(a) + (v[:, 1] + 12.69) * np.cos(a) for v in glass]
+    south = [
+        (round(float(s[:-1].min() + s[:-1].max()) / 2, 2), float(v[:, 2].max()))
+        for s, e, v in zip(along, inside, glass, strict=True)
+        if abs(e[:-1]).max() < 0.2 and s.min() > 0.5
+    ]
+    upper = sorted(s for s, z in south if z > 9)
+    lower = sorted(s for s, z in south if z < 5)
+    assert upper == pytest.approx([2.15, 4.95, 8.46, 11.26, 14.58, 18.4, 21.2], abs=0.02)
+    assert lower == pytest.approx(upper, abs=0.02)
+    walls = np.concatenate([s.vertices for s in m.solids if s.material in ("wall", "recess")])
+    far = (walls[:, 0] - 2.54) * np.cos(a) + (walls[:, 1] + 12.69) * np.sin(a)
+    assert far.max() == pytest.approx(24.0, abs=0.01)
 
 
 def test_a_moulding_keeps_its_width_round_a_corner() -> None:
