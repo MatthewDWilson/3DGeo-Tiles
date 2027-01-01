@@ -114,6 +114,7 @@ it as `false` when it is absent. Every other switch above is in the file or the 
 | `transport.bridges.crossing` | `{max_length_m: 20.0, end_clearance_m: 0.5, end_reach_m: 8.0, building_clear_m: 2.0}` | A short bridge that meets a road on the ground at both ends starts and ends there: under trees the DSM is the treetops. building_clear_m: not one that ends this close to a building. |
 | `transport.bridges.thickness_m` | `1.0` | skirt and underside depth below the deck top |
 | `transport.bridges.ground_cut_below_m` | `2.0` | ground roads are cut under deck parts lower than this |
+| `transport.stairs` | `{riser_m: 0.17, min_going_m: 0.25, min_climb_m: 0.12}` | Steps on paths mapped as stairs (ADR 0020): a new one where the surface has risen by about riser_m; none shorter than min_going_m, nor where a flight climbs less than min_climb_m. null: a smooth ramp. |
 | `transport.priority` | `[motorway, trunk, primary, secondary, tertiary, residential, living_street, unclassified, unknown, service, track, cycleway, pedestrian, footway, path, steps]` | — |
 | `water` | *(section)* | plan §6.7; colour, alpha and roughness come from the style profile |
 | `water.min_class9_points` | `20` | — |

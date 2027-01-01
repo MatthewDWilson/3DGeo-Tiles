@@ -133,6 +133,7 @@ from three_dgeo_tiles.transport.rail import (
     sleepers,
 )
 from three_dgeo_tiles.transport.rail import profile_sampler as rail_sampler
+from three_dgeo_tiles.transport.stairs import STAIRS_VERSION, step_mesh, steps_of
 
 log = get_logger(__name__)
 FloatArray = npt.NDArray[np.float64]
@@ -432,7 +433,12 @@ def transport_cell(job: dict[str, Any]) -> dict[str, Any]:
     """One L2 cell (worker): drape every piece, sample the terrain clearance."""
     cfg = job["cfg"]
     pieces = [(fid, shapely.from_wkb(bytes.fromhex(w))) for fid, w in job["pieces"]]
-    bounds = shapely.total_bounds([g for _, g in pieces])
+    wide = [
+        shapely.from_wkb(bytes.fromhex(s["whole"]))
+        for s in job.get("stairs", {}).values()
+        if s["whole"]
+    ]
+    bounds = shapely.total_bounds([g for _, g in pieces] + wide)
     dem = DemSampler(job["dem"], tuple(bounds))
     terrain = TerrainSampler(job["terrain_meshes"], job["leaf_size"])
     arrays: dict[str, Any] = {}
@@ -501,6 +507,26 @@ def transport_cell(job: dict[str, Any]) -> dict[str, Any]:
             mxyz, mtris = on_surface(g, xyz, tris, lift, 2.0)
             arrays[f"mxyz{i}"] = mxyz
             arrays[f"mtris{i}"] = mtris
+        if str(i) in job.get("stairs", {}):
+            # Steps on stairs: level treads on the ramp. Found on the whole ramp, so that
+            # they meet where a tile edge cuts the stairs.
+            st = job["stairs"][str(i)]
+            line = shapely.from_wkb(bytes.fromhex(st["line"]))
+            whole = (xyz, tris)
+            if st["whole"]:
+                sampler: Callable[[Any, Any], FloatArray] = dem
+                if deck is not None:
+                    sampler = profile_sampler(deck["line"], deck["stations"], deck["z"], off)
+                wxyz, wtris = drape(
+                    shapely.from_wkb(bytes.fromhex(st["whole"])), sampler, terrain, cfg
+                )
+                if fid in job.get("raised", {}) and deck is None:
+                    wxyz[:, 2] += float(cfg["footpath"]["raise_m"])
+                whole = (wxyz, wtris)
+            treads = steps_of(line, *whole, st["width_m"], cfg["stairs"])
+            txyz, ttris, vxyz, vtris = step_mesh(geom, line, treads, xyz, tris, st["width_m"])
+            arrays[f"txyz{i}"], arrays[f"ttris{i}"] = txyz, ttris
+            arrays[f"vxyz{i}"], arrays[f"vtris{i}"] = vxyz, vtris
         if fid in job.get("kerbs", {}) and deck is None:
             # Kerbs (ADR 0112): the strip along this piece's edge, raised on its surface.
             src = shapely.from_wkb(bytes.fromhex(job["kerbs"][fid]))
@@ -560,7 +586,8 @@ class TransportStage:
     # 11: every style roughness used, one primitive each (issue 5)
     # 12: a deck under an open roof takes the height of the deck beside it (ADR 0020)
     # 15: a short bridge from ground to ground stays out of the trees (ADR 0020)
-    algorithm_version = "16"
+    # 17: steps on stairs (register row 82)
+    algorithm_version = "17"
     writes_tileset = True  # tiles.version enters the fingerprint (ADR 0087)
     upstream: tuple[str, ...] = ("prepare", "features", "terrain")
     lock_roles: tuple[str, ...] = ()
@@ -580,6 +607,8 @@ class TransportStage:
             extra["road_detail"] = DETAIL_VERSION
         if road.get("kerb"):  # ADR 0112
             extra["road_kerb"] = KERB_VERSION
+        if ctx.config["transport"].get("stairs"):
+            extra["stairs"] = STAIRS_VERSION
         if (road.get("markings") or {}).get("crossings"):  # ADR 0119
             extra["crossings"] = {
                 "version": crossings_mod.CROSSINGS_VERSION,
@@ -781,6 +810,26 @@ class TransportStage:
                     if k not in raised
                 }
             )
+        # Steps on stairs: the centreline, and the whole surface where tiles cut it.
+        stairs: dict[tuple[str, str | None], dict[str, Any]] = {}
+        if cfg.get("stairs"):
+            for fid, g, deck in surfaces:
+                if str(rows[fid].get("class")) != "steps":
+                    continue
+                line = (deck_info[deck] if deck is not None else rows[fid])["geometry"]
+                line = shapely.line_merge(line)
+                if line.geom_type != "LineString":
+                    continue
+                n_cells = sum(
+                    1 for c, ps in by_cell.items() for f, _, d in ps if (f, d) == (fid, deck)
+                )
+                stairs[fid, deck] = {
+                    "line": shapely.to_wkb(line, hex=True),
+                    "whole": shapely.to_wkb(polygonal(shapely.intersection(g, aoi)), hex=True)
+                    if n_cells > 1
+                    else "",
+                    "width_m": width_for(rows[fid], cfg),
+                }
         leaf = grid.max_level
         meshes = terrain_meshes(terr.dir, leaf)
         jobs: dict[str, dict[str, Any]] = {}
@@ -812,6 +861,17 @@ class TransportStage:
                     if raised
                     else {}
                 ),
+                **(
+                    {
+                        "stairs": {
+                            str(i): stairs[fid, d]
+                            for i, (fid, _, d) in enumerate(cell_items)
+                            if (fid, d) in stairs
+                        }
+                    }
+                    if stairs
+                    else {}
+                ),
                 "rail_profiles": {
                     fid: {"parts": rail_profiles[fid], "outline": rail_outlines.get(fid, "")}
                     for fid, _, _ in cell_items
@@ -838,6 +898,8 @@ class TransportStage:
         marking_rgba = hex_rgba(cfg["markings"].get("colour", "#e8e6df"))
         kerb_rgba = hex_rgba((cfg.get("kerb") or {}).get("colour", "#b9b6ae"))
         n_kerb_tris = 0
+        n_step_tris = 0
+        step_fids: set[str] = set()
         n_face_tris = 0
         n_mark_tris = 0
         deck_fids = {str(r["feature_id"]) for r in deck_rows}
@@ -901,6 +963,24 @@ class TransportStage:
                             row, arr[f"rxyz{i}"], arr[f"rtris{i}"], rail_rgba, material=rail_mat
                         )
                     )
+                if f"ttris{i}" in arr.files and len(arr[f"ttris{i}"]):
+                    n_step_tris += len(arr[f"ttris{i}"]) + len(arr[f"vtris{i}"])
+                    step_fids.add(fid)
+                    txyz = arr[f"txyz{i}"]
+                    items.append(
+                        FeatureMesh(
+                            row, txyz, arr[f"ttris{i}"], surface_rgba,
+                            uv=None if surface_uv is None
+                            else detail_uv(txyz, anchor, float(detail["period_m"])),
+                            material=surface_mat,
+                        )
+                    )  # fmt: skip
+                    if len(arr[f"vtris{i}"]):
+                        items.append(
+                            FeatureMesh(
+                                row, arr[f"vxyz{i}"], arr[f"vtris{i}"], colour_for(rows[fid], cfg)
+                            )
+                        )
                 if f"mtris{i}" in arr.files and len(arr[f"mtris{i}"]):
                     n_mark_tris += len(arr[f"mtris{i}"])
                     items.append(FeatureMesh(row, arr[f"mxyz{i}"], arr[f"mtris{i}"], marking_rgba))
@@ -999,6 +1079,12 @@ class TransportStage:
                 "drawn": crossing_stats.get("drawn", 0),
                 "roads": crossing_stats.get("roads", 0),
                 "polygons": crossing_stats.get("polygons", 0),
+            }
+        if cfg.get("stairs"):
+            qa["stairs"] = {
+                "mapped": len({f for f, _ in stairs}),
+                "with_steps": len(step_fids),
+                "triangles": n_step_tris,
             }
         if cfg.get("kerb"):  # ADR 0112; only when on, so the default QA file is unchanged
             width = float(cfg["kerb"]["width_m"])
