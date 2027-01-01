@@ -98,7 +98,7 @@ See `docs/IMPLEMENTATION-PLAN.md` §9.
 | `reference/spikes/` | Research spike scripts (not production code) |
 | `aois/`, `config/regions/` | Other sites and the region profiles (CRS, height system, geoid, tile grid) |
 | `styles/` | Style profiles (colours, textures, archetypes) |
-| `viewer/` | CesiumJS viewer |
+| [`viewer/`](viewer/README.md) | CesiumJS viewer: how to use it, its options, viewpoints for your own site, and how to measure its speed |
 | `aoi.geojson` | Authoritative POC boundary; do not modify |
 
 ## Licence
