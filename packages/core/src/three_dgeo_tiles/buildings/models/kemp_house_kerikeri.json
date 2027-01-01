@@ -1,0 +1,136 @@
+{
+ "name": "kemp_house_kerikeri",
+ "title": "Kemp House (Kerikeri Mission House)",
+ "city": "Kerikeri",
+ "country": "NZL",
+ "completed": 1822,
+ "ids": {
+  "osm": [
+   "w437739178"
+  ],
+  "wikidata": "Q1939039",
+  "overture": [
+   "6f0660f2-c96b-4e29-b518-01a95aeb25ff"
+  ]
+ },
+ "anchor": {
+  "lon": 173.9623014,
+  "lat": -35.2174948,
+  "region": "nz",
+  "horizontal_crs": "EPSG:2193",
+  "easting": 1687580.0,
+  "northing": 6102413.0,
+  "vertical_crs": "EPSG:7839",
+  "height_m": 4.4,
+  "height_reference": "NZVD2016; the ground before the verandah. At the back it is about 0.25 m higher",
+  "method": "A whole-metre point near the middle of the house. The direction comes from the slopes of the roofs in LiDAR"
+ },
+ "height_m": 9.06,
+ "model_licence": "CC-BY-4.0",
+ "model_credit": "3DGeo-Tiles building models",
+ "capture_method": "Measured from LiDAR and modelled in code.",
+ "made_by": "Written as code by the project's docs agent (Claude Opus 5.6) from the inputs listed here, 1 January 2027. No other 3D model was used or opened.",
+ "inputs": [
+  {
+   "kind": "lidar",
+   "title": "Northland, New Zealand 2018-2020 LiDAR (NZ18_North), tile CL2_AV29_2018_1000_3308",
+   "author": "Northland Regional Council, Toitū Te Whenua Land Information New Zealand; collected by RPS Group; distributed by OpenTopography and LINZ",
+   "licence": "CC-BY-4.0",
+   "url": "https://doi.org/10.5069/G9BR8QDQ",
+   "date": "2019-02-14 to 2019-02-16 (from the time stamps of the points; the tile name says 2018)",
+   "used_for": "position and direction; the slopes, ridges and eaves of every roof; the chimneys; the ground"
+  },
+  {
+   "kind": "photograph",
+   "title": "Northland 0.1m Urban Aerial Photos (2014-2015), tile AV29_500_066015",
+   "author": "Toitū Te Whenua Land Information New Zealand, Aerial Surveys, Northland Aerial Imagery Consortium (NAIC)",
+   "licence": "CC-BY-4.0",
+   "url": "https://nz-imagery.s3-ap-southeast-2.amazonaws.com/northland/northland_2014-2015_0.1m/rgb/2193/collection.json",
+   "date": "2014-10-08 to 2015-05-02 (UTC)",
+   "used_for": "viewed: the layout of the roofs, the chimneys and the skylights",
+   "sha1": "a1215f7490608e14da3784e7e6c87d9dc81fcad9"
+  },
+  {
+   "kind": "photograph",
+   "title": "Mission House at Kerikeri.jpg",
+   "author": "Moriori at English Wikipedia",
+   "licence": "public domain",
+   "url": "https://commons.wikimedia.org/wiki/File:Mission_House_at_Kerikeri.jpg",
+   "date": "30 November 2006 (when it was first uploaded)",
+   "used_for": "measured, with its camera worked out from LiDAR: the windows, the door, the posts and the rail of the front; the window of the south side; colours",
+   "sha1": "2d7eb6b6a13294d7c33f0bce3a0aa2b897115ed2"
+  },
+  {
+   "kind": "photograph",
+   "title": "Kemp House and Stone Store from the back.jpg",
+   "author": "Pseudopanax",
+   "licence": "public domain",
+   "url": "https://commons.wikimedia.org/wiki/File:Kemp_House_and_Stone_Store_from_the_back.jpg",
+   "date": "2018-01-23",
+   "used_for": "measured, with its camera worked out from LiDAR: the chimneys, the skylights, the upper windows of the back and the south side, and the windows of the low rooms; colours",
+   "sha1": "e3d848129e9ece1d65eea7d69ba3d2070e242772"
+  },
+  {
+   "kind": "photograph",
+   "title": "Stone Store and Kemp House.jpg",
+   "author": "Pseudopanax",
+   "licence": "public domain",
+   "url": "https://commons.wikimedia.org/wiki/File:Stone_Store_and_Kemp_House.jpg",
+   "date": "2018-01-23",
+   "used_for": "a check of the front from across the river",
+   "sha1": "06b17289563f9a210c7116f9d27782f8c32dfb73"
+  },
+  {
+   "kind": "photograph",
+   "title": "Housing - Historic Publicity Caption Kemp House, Kerikeri, Bay of Islands, which was donated to the country by the Kemp Family in 1973.jpg",
+   "author": "Archives New Zealand",
+   "licence": "CC-BY-2.0",
+   "url": "https://commons.wikimedia.org/wiki/File:Housing_-_Historic_Publicity_Caption_Kemp_House,_Kerikeri,_Bay_of_Islands,_which_was_donated_to_the_country_by_the_Kemp_Family_in_1973.jpg",
+   "date": "1974",
+   "used_for": "measured roughly: the windows of the north side. The verandah was rebuilt in 1982, so nothing of it was taken from this photograph",
+   "sha1": "bc6a7c5d119652c57a7d9c7495d36955a1177828"
+  }
+ ],
+ "accuracy": [
+  "All 1,558 LiDAR points of 2019 above 2.1 m from the ground, within 0.6 m of the map outline: a median of 0.02 m and an RMSE of 0.06 m, measured in any direction; 90% are within 0.07 m. We left out 35 points of trees and shrubs beside the verandah. The model was shaped from the same points, so this isn't an independent test. LiDAR has almost no points on the walls.",
+  "By part, as RMSE: 0.05 m on the old house's roof (498 points), 0.05 m on the three chimneys (40), 0.04 m on the verandah (309) and 0.04 m on the low rooms at the back (666).",
+  "The front's windows, door and posts: roughly 0.1 m. Three cameras were worked out together with the size of the house, and the photograph of 2006 fits it to about 1 pixel, or 0.03 m. The photograph of 1974 puts the upper windows within about 0.1 m of that. The one of 2018 from across the river puts them within 0.25 m at the south end and 0.6 m at the north end, where a tree hides the corner that would tie its camera.",
+  "The upper windows of the back: roughly 0.15 m. The two windows on the north side, and the one at the north end of the verandah: roughly 0.3 m, from the photograph of 1974.",
+  "The back of the low rooms: only one window is drawn. Trees hide the rest in the one photograph that shows it, so the real wall has more openings.",
+  "The north wing at the back: no photograph shows its walls. They are plain in the model.",
+  "The steps before the verandah: seen only in part, behind plants. Their width and depth are roughly 0.3 m.",
+  "The height counts the tallest chimney. The ridge is 8.1 m above the ground.",
+  "Colours: judged from the photographs of 2006 and 2018."
+ ],
+ "rights": {
+  "architects": [],
+  "design_copyright": "Expired. Built in 1821 and 1822 for the Reverend John Butler (who died in 1841) \"by both missionary carpenters and Maori sawyers\" (Heritage New Zealand, List No. 2), which names no designer. The low rooms at the back were added in the 1830s and the open verandah in 1842 and 1843; it was narrowed in 1869. Work on the lean-to and bathroom followed in 1925 to 1926 and in 1957, shingles in 1978, and the verandah was rebuilt in 1982. The list names no designer for any of it. We treat the shingles and the verandah as copies of old parts, and the rest as plain building work. If a later part were a new design, the house stands in the open as a work of architecture, and freedom of panorama is the ground for that, as the owner of the project accepted for other buildings.",
+  "panorama_table": "Wikimedia Commons, Freedom of panorama table, New Zealand, Buildings: yes (read 31 December 2026). Needed only for anything new in the later work.",
+  "heritage_law": "On the New Zealand Heritage List as No. 2, Historic Place Category 1, entered 23 June 1983. A listing covers work on the building, not models of it.",
+  "trademarks": "Not searched yet. The New Zealand register asks for a captcha, and we don't get round those. The project's owner makes the search by hand (row T56 of issue #361).",
+  "other": "A museum. The model shows only the outside, and has no signs, lettering or logos. Kororipo (Heritage New Zealand, List No. 7598), a Wāhi Tapu Area of the hapū Ngāti Rēhia of Ngāpuhi, lies close by. It takes in the pā and kāinga, the pool, and wāhi tapu just below the pā and across the river. Its legal description names three parcels of land, and the house stands on another one, so the building isn't in it and the rule of section 5.4 of the policy doesn't apply. The model shows nothing of the pā, the river or the ground. Heritage New Zealand's page on the house names no iwi or hapū.",
+  "owner_terms": "Heritage New Zealand Pouhere Taonga looks after the house; Ernest Kemp gave it to its forerunner, the New Zealand Historic Places Trust, in 1974. It says on its website (read 31 December 2026) that visitors may take pictures 'within and around' its properties for private purposes, and that such images 'may not be sold commercially or displayed publicly' without its permission. We took no photographs there. We used other people's open photographs, taken from the garden or the road before the house, from the slope behind and from across the river. Its logo and name are protected and are not used.",
+  "archived": "Copies of the photographs' licence details, read on 1 January 2027, are kept by the docs agent outside the repository."
+ },
+ "decision": {
+  "outcome": "use with conditions",
+  "design": "expired",
+  "opt_in": true,
+  "remove_on_request": true,
+  "release_alone": "after letters",
+  "conditions": [
+   "A letter goes to the building's owner before the model is released on its own, for example on Zenodo.",
+   "The building's name and shape are not used in the project's branding, product names, logos or thumbnails, and nothing suggests that its owner endorses the project."
+  ],
+  "filled_by": "docs agent, 1 January 2027",
+  "approved_by": null,
+  "second_check": null,
+  "open_points": [
+   "The project's owner has not seen this model yet.",
+   "The Wāhi Tapu Area Kororipo (List No. 7598) lies close by. Before the model is released on its own, a letter also goes to Ngāti Rēhia, whom the list names, to ask whether they object; the project's owner decides with their answer.",
+   "Whether anyone designed the shingles of 1978 and the verandah of 1982 anew isn't known. The letter asks.",
+   "The search of New Zealand's trade mark register, which the project's owner makes (row T56 of issue #361)."
+  ]
+ },
+ "checked": "2027-01-01"
+}

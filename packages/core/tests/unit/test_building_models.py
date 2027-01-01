@@ -71,6 +71,7 @@ DIGESTS = {
     "mansion_house_kawau": "fefcb4f08a8cd8ba",
     "mcleans_mansion": "eb1e521a17352dfc",
     "chief_post_office_christchurch": "f40bcc61a15f6700",
+    "kemp_house_kerikeri": "c583070e0b109a23",
 }
 
 
@@ -1305,6 +1306,25 @@ def test_chief_post_office_christchurch_matches_its_measurements() -> None:
     assert sum(q.material == "dial" for q in m.solids) == 4, "a clock on every side of the tower"
     assert (v["dial"][:, 2].min() + v["dial"][:, 2].max()) / 2 == pytest.approx(20.92, abs=0.02)
     assert sum(q.material == "glass" for q in m.solids) == 52, "26 openings on each storey"
+
+
+def test_kemp_house_kerikeri_matches_its_measurements() -> None:
+    """The ridges, chimneys and eaves from LiDAR, and the windows from photographs, in the house's
+    own axes: x to the right seen from the river (north), y to the back (west)."""
+    m = models.build("kemp_house_kerikeri").placed(-94.9, (0, 0), 0).placed(0, (0, 0), -4.4)
+    v = {n: np.concatenate([q.vertices for q in m.solids if q.material == n]) for n in ("shingle", "iron", "cap", "glass")}  # noqa: E501  # fmt: skip
+    ridge = v["shingle"][v["shingle"][:, 2] > 12.4]
+    assert ridge[:, 2].max() == pytest.approx(12.5, abs=0.02)
+    assert np.ptp(ridge[:, 0]) == pytest.approx(9.03, abs=0.05)
+    assert np.allclose(ridge[:, 1], -1.67, atol=0.02)
+    for x, y, z in ((-9.07, -6.13, 7.27), (9.05, -6.13, 7.27), (-11.0, 4.73, 7.33), (10.7, 7.22, 6.91)):  # noqa: E501  # fmt: skip
+        near = v["iron"][np.hypot(v["iron"][:, 0] - x, v["iron"][:, 1] - y) < 0.05]
+        assert near[:, 2].max() == pytest.approx(z, abs=0.02), (x, y)
+    tops = [q.vertices[:, 2].max() for q in m.solids if q.material == "cap"]
+    assert sorted(tops) == pytest.approx([10.04, 13.31, 13.46], abs=0.02), "three chimneys"
+    front = [q.vertices.mean(0) for q in m.solids if q.material == "glass"]
+    upper = sorted(c[0] for c in front if c[1] < -4.1 and c[2] > 8.5)
+    assert upper == pytest.approx([-4.25, 0.08, 4.33], abs=0.02), "the upper windows of the front"
 
 
 def test_parliament_house_pavilion_has_its_roof_below_its_parapet() -> None:
