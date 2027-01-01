@@ -2,6 +2,12 @@
 
 All notable changes to 3DGeo-Tiles are recorded here. The format loosely follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions follow [Semantic Versioning](https://semver.org); see `VERSIONING.md` for the project's policy and why it starts at 0.1.0.
 
+## [0.321.0] — 2027-01-01
+
+### Changed
+- **Old churches get round-headed windows** (landmark library 0.50.0, #543; ADR 0157, now accepted). The generic `church` look and the Greek `church-greek` and Cycladic `church-cycladic` looks change from tall flat-headed windows to round-headed ones of the same size. In the open photographs we counted, round heads outnumber pointed ones 7 to 1 (13 churches, 5 with flat heads). `church-modern` keeps its tall flat-headed windows.
+  - **Effect:** only styled builds (`--style`) with churches change, and only the churches' window pictures. Default builds don't change.
+
 ## [0.320.0] — 2027-01-01
 
 ### Fixed

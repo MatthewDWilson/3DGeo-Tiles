@@ -1,7 +1,7 @@
 {
  "format": 1,
  "id": "grc-south-aegean",
- "version": "0.1.0",
+ "version": "0.2.0",
  "region": "grc-south-aegean",
  "name": "South Aegean islands (Cyclades and Dodecanese)",
  "description": "Low whitewashed masonry houses under flat terraces, with coloured joinery, stone field houses and the colour-washed neoclassical towns of the Dodecanese.",
@@ -3263,7 +3263,7 @@
      "lightness": 0.0
     },
     "windows": {
-     "shape": "portrait",
+     "shape": "arched",
      "bay_m": 3.0,
      "storey_m": 5.0,
      "width": 0.2,
