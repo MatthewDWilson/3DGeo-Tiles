@@ -103,8 +103,8 @@ gbr-south-west,regional,South West England,0.1.1,low,50,15,,4697f6a3f94105951182
 gbr-wales,regional,Wales,0.1.1,low,50,16,,5c031750ccdb830487db1038dab61e3c6eca84708ff684e1ac1c703a7c249f9c
 geo-country,country,Georgia,0.3.1,low,49,31,GEO.md,961e047ea25ba4a150123a5eba4f4b81442b985413bca688413faf2aa07b38c6
 gha-country,country,Ghana,0.3.1,low,46,29,GHA.md,f22410f63b6f340f1c7df857f2111f5539aa54e3c9ad5a82df09527d1a74ff49
-grc-country,country,Greece,0.5.0,medium,47,30,GRC.md,275f389a65dc0d5f677f485e9132af8bc3c7ed23a75bd59587fa52f07844f6a9
-grc-south-aegean,regional,South Aegean islands (Cyclades and Dodecanese),0.1.0,medium,39,28,GRC-SA.md,d096b4b6cb735ef9c5ce6edae596939be04bbeaaf298529fcb3614be2e70cc75
+grc-country,country,Greece,0.6.0,medium,47,30,GRC.md,76f65cb7687a9d8d5bdae618dcd94e6267ffe777b8e17f30004d121ae775c825
+grc-south-aegean,regional,South Aegean islands (Cyclades and Dodecanese),0.2.0,medium,39,28,GRC-SA.md,b934b6980e45fd6bbf85f928e6bc3f147f0fcecf22de95edc79ba9c4ab846aff
 gtm-country,country,Guatemala,0.3.2,low,47,28,GTM.md,daaddb1c8f045fd171a98f3cf927f8eb39a16c280970a3b5b883c26de1be35f3
 hnd-country,country,Honduras,0.3.1,low,47,28,HND.md,2fc574f455067a2c3c9650bed6060691964013618a4d6189913ffe702d34ac08
 hrv-country,country,Croatia,0.3.1,low,47,28,HRV.md,18b13b91b6e276525eafc29c293f8b9cc9529e4805299625425c62bdf4ef7025
