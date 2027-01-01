@@ -219,6 +219,19 @@ Notes:
 - **Firms and works made for hire:** in the United States the term is 95 years from publication
   or 120 from creation [5]. Elsewhere the term usually still follows the human authors.
 - **Anonymous works:** typically 70 years (or the local term) from publication [5][12][33].
+- **Government works in New Zealand (Crown copyright):** a work made by someone employed by the
+  New Zealand government in the course of that work belongs to the Crown. Crown copyright lasts
+  **100 years from the end of the calendar year in which the work was made**, not the author's
+  life plus 50 (Copyright Act 1994 s 26, as IPONZ states it [78]). So for a building designed in
+  a government office, such as the Public Works Department's post offices, courthouses and
+  police stations, use the year the design was made: anything made before 1927 is out of
+  copyright in 2027, **whoever drew it in that office**, even where the listing names only the
+  head of the office. The test in [section 1](#the-rule-three-checks-then-the-extras) still
+  applies to a named architect, and the building passes if either test does. Later parts made
+  by the government are Crown works too, each counted from its own year; parts by outside
+  architects follow their own authors' terms. We read IPONZ's summary and not the statute
+  text, because legislation.govt.nz refused our automated reads: **statute wording not
+  verified**.
 - **A firm with no named architect:** treat the author as unknown, so the building as protected,
   unless it was finished before 1880 (before 1850 in Mexico, where the term is life + 100).
 
@@ -945,3 +958,4 @@ latest consolidation. Where a page could not be opened, the text above says "not
 75. heise online, "Bundesgerichtshof: Freedom of panorama does not apply to all drone footage" (secondary): <https://heise.de/-9993735>
 76. Wikipedia, for life dates and construction dates (tertiary; re-check before a decision), for example: <https://en.wikipedia.org/wiki/Sky_Tower_(Auckland)>
 77. Wikimedia Commons, "Commons:Freedom of panorama/table", read 27 December 2026 (page last edited 8 October 2026; permanent link oldid=1284646654): <https://commons.wikimedia.org/wiki/Commons:Freedom_of_panorama/table>
+78. IPONZ (Intellectual Property Office of New Zealand), "Crown copyright", read 2 January 2027: <https://www.iponz.govt.nz/get-ip/copyright/crown-copyright/>
