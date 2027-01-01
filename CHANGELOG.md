@@ -2,6 +2,14 @@
 
 All notable changes to 3DGeo-Tiles are recorded here. The format loosely follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions follow [Semantic Versioning](https://semver.org); see `VERSIONING.md` for the project's policy and why it starts at 0.1.0.
 
+## [0.309.4] — 2027-01-01
+
+### Fixed
+- **The model of Parliament House in Wellington:** a block covered the flat roof of the east pavilion, 0.65 m too high. It is now a parapet along the front.
+
+### Changed
+- **[Our models of single buildings](docs/reference/building-models.md) says where its distances flatter a model.** They ran to the nearest surface, even one hidden inside the model. We measured 29 models again on outer surfaces only. For Parliament House and the Dunedin Law Courts, today's shape is closer to LiDAR over the whole building.
+
 ## [0.309.3] — 2027-01-01
 
 ### Documentation
