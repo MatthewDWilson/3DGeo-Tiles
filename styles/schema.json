@@ -601,6 +601,7 @@
             }
           }
         },
+        "library_models": {"type": "boolean", "description": "Draw trees near the camera with the plant library's models (instancing, ADR 0101), as --season does. The detailed preset sets it (owner, hub #65, 31 December 2026). Needs 3dgeo-tiles fetch-library."},
         "species_weights": {
           "description": "Optional taxon weights (ADR 0091): for each tree, a taxon (genus, or 'Genus epithet') is drawn by weight among those that resolve to the tree's archetype (tree_taxa.json), and the tree's detail model is chosen among that taxon's models. Steers composition within an archetype only; recorded in style_choices as taxon_drawn (drawn, not observed). Every name must resolve to an archetype.",
           "type": "object",

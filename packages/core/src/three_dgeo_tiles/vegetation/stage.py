@@ -97,6 +97,7 @@ from three_dgeo_tiles.vegetation import archetypes as arch
 from three_dgeo_tiles.vegetation import contexts as vcx
 from three_dgeo_tiles.vegetation import leaf_habit, phenology, recorded, taxa
 from three_dgeo_tiles.vegetation import mixes as mixes_mod
+from three_dgeo_tiles.vegetation import ranges as ranges_mod
 from three_dgeo_tiles.vegetation import season as season_mod
 from three_dgeo_tiles.vegetation.chm import (
     CROWN_MASK_M,
@@ -686,6 +687,28 @@ def detail_l3_error(inst_cfg: Mapping[str, Any]) -> float:
     return distance_to_error(float(d)) if d else float(inst_cfg.get("l3_error", 2.0))
 
 
+def _nested(entries: Sequence[Mapping[str, Any]]) -> list[Mapping[str, Any]]:
+    """Detail entries and their children (the close level), depth first."""
+    out: list[Mapping[str, Any]] = []
+    for k in entries:
+        out.append(k)
+        out += _nested(k.get("children") or ())
+    return out
+
+
+def _detail_node(k: Mapping[str, Any]) -> dict[str, Any]:
+    """A detail entry as a tileset node: geometric error 0, or with the close level its
+    ``error`` and its children."""
+    node: dict[str, Any] = {
+        "boundingVolume": {"box": k["box"].to_3dtiles()},
+        "geometricError": float(k.get("error", 0.0)),
+        "contents": [{"uri": u} for u in k["uris"]],
+    }
+    if k.get("children"):
+        node["children"] = [_detail_node(c) for c in k["children"]]
+    return node
+
+
 def _attach_detail(
     doc: dict[str, Any],
     detail: Mapping[str, list[dict[str, Any]]],
@@ -703,14 +726,7 @@ def _attach_detail(
             node["geometricError"] = l3_error
             kids = [k for k in detail[uri] if not k.get("mid")]
             mids = [k for k in detail[uri] if k.get("mid")]
-            nodes = [
-                {
-                    "boundingVolume": {"box": k["box"].to_3dtiles()},
-                    "geometricError": 0.0,
-                    "contents": [{"uri": u} for u in k["uris"]],
-                }
-                for k in kids
-            ]
+            nodes = [_detail_node(k) for k in kids]
             if mids:
                 m = mids[0]
                 nodes = [
@@ -861,6 +877,11 @@ def _evergreen_fruit_profile(models: Sequence[str]) -> str | None:
     return None
 
 
+#: The library trees' town preference without the land map (biome 0): enters the
+#: fingerprint of library-tree builds without ``species_from_land`` only.
+TOWN_MODELS_VERSION = "1"
+
+
 def candidate_models(
     tree: Mapping[str, Any], sets: Mapping[str, Sequence[str]], lib: Container[str]
 ) -> list[str]:
@@ -870,6 +891,9 @@ def candidate_models(
     names = [n for n in tree.get("models") or () if n in lib] or list(sets[tree["kind"]])
     if tree.get("deciduous"):
         names = [n for n in names if n not in EVERGREEN] or names
+    town = tree.get("town")  # ADR 0151 amendment: a generic choice prefers local models
+    if town is not None and not tree.get("models"):
+        names = ranges_mod.prefer_for_town(names, town[0], int(town[1]))
     return names
 
 
@@ -975,6 +999,7 @@ def land_qa(
     mixes: Mapping[str, int],
     no_shape: Mapping[str, int],
     recorded_part: Mapping[str, Any] | None = None,
+    ranges_part: Mapping[str, Any] | None = None,
 ) -> dict[str, Any]:
     """QA ``species_from_land`` (ADR 0151): nothing when off; a ``skipped`` note when on
     but there is no land map, so the result is never silent. ``recorded`` (step 2) is
@@ -998,7 +1023,33 @@ def land_qa(
             "country": site.country,
             **({"skipped": NO_LAND_MAP} if site.map_path is None else {}),
             **rec,
+            **({"natural_range": dict(ranges_part)} if ranges_part else {}),
         }
+    }
+
+
+def ranges_qa(
+    areas: ranges_mod.SiteAreas | None,
+    routes: Mapping[str, int],
+    dropped: Mapping[str, int],
+    no_climate: set[str],
+    gap_trees: Mapping[str, int] | None = None,
+) -> dict[str, Any] | None:
+    """QA of the natural-range filter (ADR 0151 amendment): the site's botanical
+    countries, trees by route, the share of trees on natural land kept as introduced, the
+    entries dropped (with the trees whose row dropped them) and the catalogue species
+    left out for want of a climate."""
+    if areas is None:
+        return None
+    total = sum(routes.values())
+    return {
+        "areas": {"near": list(areas.near), "home": list(areas.home)},
+        "trees": {k: int(routes.get(k, 0)) for k in ranges_mod.ROUTES},
+        "introduced_share": round(routes.get("introduced", 0) / total, 4) if total else 0.0,
+        "dropped": dict(sorted(dropped.items())),
+        "no_climate": sorted(no_climate),
+        **({"gaps": dict(sorted(gap_trees.items()))} if gap_trees else {}),
+        "source": ranges_mod.credit(),
     }
 
 
@@ -1090,6 +1141,24 @@ def _land_mix(
         realm=site.realm_of(e) if e else None,
         country=site.country,
     )
+
+
+def _ranged(
+    mix: mixes_mod.Mix,
+    props: Mapping[str, npt.NDArray[np.uint8]],
+    biome: npt.NDArray[np.int64],
+    areas: ranges_mod.SiteAreas,
+    i: int,
+    absent: frozenset[str] = frozenset(),
+) -> ranges_mod.Filtered:
+    """Tree ``i``'s mix row filtered by natural range (ADR 0151 amendment of 1 January
+    2027), on the land and origin the row was picked for."""
+    land = LAND_PROPERTIES["land"][int(props["land"][i])]
+    return ranges_mod.filter_entries(
+        mix.trees, kind="trees", land=LAND_FOR_TREES.get(land, land),
+        origin=LAND_PROPERTIES["origin"][int(props["origin"][i])],
+        biome=int(biome[i]) or None, areas=areas, absent=absent,
+    )  # fmt: skip
 
 
 def _mix_refs(
@@ -1278,6 +1347,14 @@ class VegetationStage:
                 "mixes": mixes_mod.versions(drafts=_mix_drafts(ctx)),
                 "taxa_resolve": taxa.RESOLVE_VERSION,
                 "crown_colours": _crown_colours_sha(),
+                "natural_range": {"rule": ranges_mod.RULE_VERSION, **ranges_mod.digests()},
+            }
+        elif (ctx.config["vegetation"].get("instancing") or {}).get("enabled"):
+            # the library trees' town preference without the land map (ADR 0151 amendment)
+            out["town_models"] = {
+                "version": TOWN_MODELS_VERSION,
+                "rule": ranges_mod.RULE_VERSION,
+                **ranges_mod.digests(),
             }
         return out
 
@@ -1499,6 +1576,26 @@ class VegetationStage:
         weights_no_match = 0
         no_shape_match: dict[str, int] = {}
         mixes_used: dict[str, int] = {}
+        range_routes: dict[str, int] = {}
+        range_dropped: dict[str, int] = {}
+        range_no_climate: set[str] = set()
+        stand_ins: set[str] = set()  # trees whose species stands in for a relative
+        # ADR 0151 amendment: a generic library tree prefers models of the region, also
+        # without the land map (no biome then); the library trees are on in `detailed`
+        site_areas = (
+            ranges_mod.site_areas(ctx.aoi.crs84) if land_site is not None or inst_on else None
+        )
+        # genera naturally missing where a tree stands (ranges.GAPS_PATH)
+        site_gaps = ranges_mod.gaps(ctx.aoi.halo_crs84(ctx.halo_m)) if land_site else ()
+        tree_absent: list[frozenset[str]] = []
+        if site_gaps:
+            import pyproj
+
+            to84 = pyproj.Transformer.from_crs(
+                crs.region().horizontal_crs, "OGC:CRS84", always_xy=True
+            )
+            tree_absent = ranges_mod.gaps_at(site_gaps, *to84.transform(txs, tys))
+        gap_trees: dict[str, int] = {}
         if land_site is not None:
             tree_props = land_site.properties_at(txs, tys)
             tree_eco, tree_biome = land_site.ecoregion_at(txs, tys)
@@ -1558,17 +1655,29 @@ class VegetationStage:
                     mix = _land_mix(
                         land_site, land_mixes, vctx, tree_props, tree_eco, tree_biome, ti
                     )
-                    if mix is not None:
+                    if mix is not None and site_areas is not None:
+                        absent = tree_absent[ti] if tree_absent else frozenset()
+                        rf = _ranged(mix, tree_props, tree_biome, site_areas, ti, absent)
+                        if absent:
+                            key = " ".join(sorted(absent))
+                            gap_trees[key] = gap_trees.get(key, 0) + 1
+                        for n in rf.dropped:
+                            range_dropped[n] = range_dropped.get(n, 0) + 1
+                        range_no_climate.update(rf.no_climate)
                         pick = taxa.draw(
                             style.rng(f"{fid}/species"), kind, t["height"],
-                            _weighted(mix.trees), MODEL_HEIGHTS,
+                            _weighted(rf.weights), MODEL_HEIGHTS,
                         )  # fmt: skip
                         if pick is None:
                             no_shape_match[mix.id] = no_shape_match.get(mix.id, 0) + 1
                         else:
                             taxon, taxon_models = pick
                             taxa_drawn[taxon] = taxa_drawn.get(taxon, 0) + 1
-                            taxon_leaf = _leaf_of(mix.trees).get(taxon, "")
+                            taxon_leaf = _leaf_of(rf.weights).get(taxon, "")
+                            route = rf.routes.get(taxon, rf.row_route)
+                            range_routes[route] = range_routes.get(route, 0) + 1
+                            if route == "stand_in":
+                                stand_ins.add(fid)
                             mixes_used[mix.id] = mixes_used.get(mix.id, 0) + 1
                             source = "global_land_cover"
                             tree_refs.setdefault(fid, set()).update(
@@ -1685,6 +1794,12 @@ class VegetationStage:
                         f"archetype {kind} ({detail})"
                         if t.get("filled")
                         else f"CHM peak + watershed crown; archetype {kind} ({detail})"
+                    )
+                    + (
+                        f"; species {taxon} stands in for a relative not native here "
+                        "(ADR 0151, natural range)"
+                        if fid in stand_ins
+                        else ""
                     ),
                     "synthetic_appearance": 1,
                     "style_profile": style.ref,
@@ -1707,7 +1822,10 @@ class VegetationStage:
                          "height": t["top"] - t["base"], "crown_radius": t["crown_radius"],
                          "crown": crown_hex, "leaf_off": leaf_off, "deciduous": deciduous,
                          "phenology": pheno_code,
-                         "models": taxon_models}
+                         "models": taxon_models,
+                         **({"town": (site_areas,
+                                      int(tree_biome[ti]) if land_site is not None else 0)}
+                            if site_areas is not None and not taxon_models else {})}
                     )  # fmt: skip
                 archetype_counts[kind] = archetype_counts.get(kind, 0) + 1
                 tree_heights.append(t["height"])
@@ -1872,7 +1990,7 @@ class VegetationStage:
                     c.update(model_record(chosen[c["feature_id"]]))
             extra: dict[str, list[str]] = {}
             for kids in detail_tiles.values():
-                for k in kids:
+                for k in _nested(kids):
                     for fid in k["features"]:
                         extra.setdefault(fid, []).append(k["tile_id"])
             for c in companion:  # the detail tile holds the feature too
@@ -1968,6 +2086,7 @@ class VegetationStage:
                 mixes_used,
                 no_shape_match,
                 recorded_qa(rec_pts, rec_match, rec_qa),
+                ranges_qa(site_areas, range_routes, range_dropped, range_no_climate, gap_trees),
             ),
             **({"leaf_habit": dict(sorted(leaf_counts.items()))} if leaf_counts else {}),
             **(
@@ -2019,8 +2138,13 @@ class VegetationStage:
             **summary,
             # Photo textures in the tree library, credited in ATTRIBUTION.md (ADR 0088)
             **(
-                {"asset_credits": inst_qa["texture_credits"]}
-                if inst_qa and inst_qa.get("texture_credits")
+                {
+                    "asset_credits": [
+                        *((inst_qa or {}).get("texture_credits") or ()),
+                        *([ranges_mod.asset_credit()] if sum(range_routes.values()) else []),
+                    ]
+                }
+                if (inst_qa and inst_qa.get("texture_credits")) or sum(range_routes.values())
                 else {}
             ),
             # A user species-area file is a source of the product (ADR 0104)
@@ -2228,7 +2352,25 @@ class VegetationStage:
         version = str(lib_cfg.get("version") or inst.LIBRARY_VERSION)
         if mid_range:  # a different library: the plain one stays as it was
             version += f"-mid{inst.MID_VERSION}"
+        # The close level (owner, hub #65, 31 December 2026: display speed): middle
+        # versions in the quarters, the full models in smaller tiles from close_m
+        close_m = float(mr_cfg.get("close_distance_m") or 0.0) if mid_range else 0.0
+        # the full models' tiles: the middle quarter's own quarters (1, 64 m), or the same
+        # quarter (0, 128 m: a quarter of the tiles, each with more trees), split over budget
+        close_split = int(mr_cfg.get("close_split", 1))
+        if close_m:
+            version += f"-middle{inst.MIDDLE_VERSION}"
         shared = lib_cfg.get("mode", "bundle") == "shared"
+        middle_of: dict[str, str] = {}  # full model name: the name drawn at the middle level
+        # middle versions kept between builds (seconds to minutes per model)
+        middle_cache = ctx.cache_root.parent / "cache" / "middle" if close_m else None
+        if close_m and shared:  # a stored library is whole: every middle version up front
+            for m in [m for m in models if not m.name.endswith(inst.MID_SUFFIX)]:
+                mm = inst.cached_middle_model(m, textures, middle_cache)
+                middle_of[m.name] = m.name
+                if mm is not None:
+                    models.append(dataclasses.replace(mm, name=m.name + inst.MIDDLE_SUFFIX))
+                    middle_of[m.name] = m.name + inst.MIDDLE_SUFFIX
         if shared:  # one copy per data dir, published beside the products (ADR 0086)
             store = _library_store(ctx) / version
             lib, digest = inst.store_library(models, store, version, textures)
@@ -2238,6 +2380,20 @@ class VegetationStage:
             lib = {m.name: inst.library_model(m) for m in models}
             digest = ""
             lib_dir_uri = f"assets/{inst.LIBRARY_ID}/{version}/"
+
+        def middle_name(name: str) -> str:
+            """The model drawn for ``name`` at the middle level, made on first use (the
+            reduction takes seconds per model): its middle version, or itself."""
+            if name not in middle_of:
+                mm = inst.cached_middle_model(lib[name].model, textures, middle_cache)
+                if mm is None:
+                    middle_of[name] = name
+                else:
+                    mm = dataclasses.replace(mm, name=name + inst.MIDDLE_SUFFIX)
+                    lib[mm.name] = inst.library_model(mm)
+                    middle_of[name] = mm.name
+            return middle_of[name]
+
         used: set[str] = set()
         only = cfg.get("only")
         embed = bool(cfg.get("embed", False))
@@ -2386,8 +2542,15 @@ class VegetationStage:
         qa["kept_archetype"] = len(kept)
 
         def detail(
-            cell: Cell, q: Cell, bounds: tuple[float, float, float, float], depth: int
+            cell: Cell,
+            q: Cell,
+            bounds: tuple[float, float, float, float],
+            depth: int,
+            level: str = "full",
         ) -> list[dict[str, Any]]:
+            """The detail tiles of ``bounds``. ``level`` "middle": the quarter with the
+            middle versions, never split, and its own quarters at the full level as
+            children, from ``close_m``; "full": the full models, split over budget."""
             x0, y0, x1, y1 = bounds
             inside = [
                 t for t in trees[cell]
@@ -2395,13 +2558,18 @@ class VegetationStage:
             ]  # fmt: skip
             inside.sort(key=lambda t: str(t["row"]["feature_id"]))
             placements = placements_of(inside) if inside else []
+            middle = level == "middle"
+            if middle:
+                placements = [
+                    dataclasses.replace(p, model=middle_name(p.model)) for p in placements
+                ]
             shrub_fms = sorted(
                 (fm for fm in by_l3.get(cell, ()) if shrub_patch(fm)),
                 key=lambda fm: str(fm.row["feature_id"]),
             )
             shrubs, shrub_rows = shrubs_of(shrub_fms, bounds, len(inside))
             tris = inst.tile_triangles(placements + shrubs, lib)
-            if tris > budget and depth < max_depth:
+            if not middle and tris > budget and depth < max_depth:
                 hx, hy = (x1 - x0) / 2, (y1 - y0) / 2
                 kids = []
                 for c in q.children():
@@ -2420,8 +2588,9 @@ class VegetationStage:
                 and y0 <= float(fm.xyz[:, 1].mean()) < y1
             ]  # fmt: skip
             uris, boxes, sizes = [], [], {}
+            tag = ".middle" if middle else ""
             if patches:
-                uri = f"tiles/{q.path}.patches.glb"
+                uri = f"tiles/{q.path}{tag}.patches.glb"
                 box, size = surface_glb(
                     ws.path / uri, patches, anchor, transformer, material,
                     "vegetation", PROPERTY_KEYS, encoding=encoding,
@@ -2435,7 +2604,7 @@ class VegetationStage:
                     {key: r[key] for key in PROPERTY_KEYS if r.get(key) is not None}
                     for r in [t["row"] for t in inside] + list(shrub_rows)
                 ]
-                uri = f"tiles/{q.path}.trees.glb"
+                uri = f"tiles/{q.path}{tag}.trees.glb"
                 depth_up = "../" * (len(Path(uri).parts) - 1)
                 box, size = inst.instanced_glb(
                     ws.path / uri, placements + shrubs, rows, lib,
@@ -2450,7 +2619,9 @@ class VegetationStage:
                 boxes.append(box)
                 sizes[uri] = size
                 qa["tiles"][uri] = {"trees": len(inside), "bytes": size, "triangles": tris}
-                if shrubs:
+                if middle:
+                    qa["tiles"][uri]["middle"] = True
+                if shrubs and not middle:
                     qa["tiles"][uri]["shrubs"] = len(shrubs)
                     qa["patch_shrubs"]["shrubs"] += len(shrubs)
             if not uris:
@@ -2458,8 +2629,27 @@ class VegetationStage:
             fids = {str(t["row"]["feature_id"]) for t in inside}
             fids |= {str(fm.row["feature_id"]) for fm in patches}
             fids |= {str(r["feature_id"]) for r in shrub_rows}
-            return [{"uris": uris, "box": Box.union(boxes), "sizes": sizes,
-                     "tile_id": grid.tile_id(q), "features": sorted(fids)}]  # fmt: skip
+            entry: dict[str, Any] = {
+                "uris": uris,
+                "box": Box.union(boxes),
+                "sizes": sizes,
+                "tile_id": grid.tile_id(q),
+                "features": sorted(fids),
+            }
+            kids = []
+            if middle and not close_split:  # the full models in the same quarter
+                kids = detail(cell, q, bounds, depth)
+            elif middle:  # the full models in its own quarters, from close_m
+                hx, hy = (x1 - x0) / 2, (y1 - y0) / 2
+                for c in q.children():
+                    cx = x0 + (c.ix - 2 * q.ix) * hx
+                    cy = y0 + (c.iy - 2 * q.iy) * hy
+                    kids += detail(cell, c, (cx, cy, cx + hx, cy + hy), depth + 1)
+            if middle and kids:
+                entry["children"] = kids
+                entry["error"] = distance_to_error(close_m)
+                entry["box"] = Box.union([entry["box"], *(k["box"] for k in kids)])
+            return [entry]  # fmt: skip
 
         def mid_content(cell: Cell) -> dict[str, Any]:
             """The mid-range level of an L3 cell (ADR 0101): all its trees as low-poly
@@ -2533,7 +2723,9 @@ class VegetationStage:
             for q in cell.children():
                 x0 = px0 + (q.ix - 2 * cell.ix) * half
                 y0 = py0 + (q.iy - 2 * cell.iy) * half
-                kids += detail(cell, q, (x0, y0, x0 + half, y0 + half), 0)
+                kids += detail(
+                    cell, q, (x0, y0, x0 + half, y0 + half), 0, "middle" if close_m else "full"
+                )
             if mid_range and kids:
                 kids.append(mid_content(cell))
             out[cell] = kids
@@ -2544,7 +2736,8 @@ class VegetationStage:
         tiles = qa["tiles"].values()
         qa["summary"] = {
             "detail_tiles": len(qa["tiles"]),
-            "trees": sum(t["trees"] for t in tiles if not t.get("mid")),
+            "trees": sum(t["trees"] for t in tiles if not t.get("mid") and not t.get("middle")),
+            "middle_tiles": sum(1 for t in tiles if t.get("middle")),
             "mid_tiles": sum(1 for t in tiles if t.get("mid")),
             "max_triangles_per_tile": max((t["triangles"] for t in tiles), default=0),
             "max_bytes_per_tile": max((t["bytes"] for t in tiles), default=0),

@@ -44,8 +44,8 @@ A build writes `<output>/<aoi_id>/<fingerprint>/`. The fingerprint is 16 hexadec
 | `qa/validator-report.json` | Unless the build used `--no-validate` |
 | `metadata/features.gpkg` | With `--gpkg`. The same table as a GeoPackage, with lists as JSON text |
 | `citymodel/` | With `--citymodel`. See [CITYMODEL.md](CITYMODEL.md) |
-| `layers/furniture/`, `layers/groundcover/` | When the style has a section of that name. No shipped style does. |
-| `layers/vegetation/tiles/.../*.trees.glb`, `*.patches.glb`, `*.mid.trees.glb`, `*.mid.patches.glb` | With detailed trees: `vegetation.instancing.enabled`, or `--season time-slider` |
+| `layers/furniture/`, `layers/groundcover/` | When the style has a section of that name. Of the shipped styles, only `detailed` has furniture, and none has ground cover. |
+| `layers/vegetation/tiles/.../*.trees.glb`, `*.patches.glb`, `*.mid.trees.glb`, `*.mid.patches.glb` | With detailed trees: `--style detailed`, `--detail`, `--season time-slider`, or `vegetation.instancing.enabled` |
 | `layers/<layer>/assets/` | The shared models that furniture, ground cover and detailed trees point to |
 
 **To copy or host a product,** take the whole folder. With `vegetation.instancing.library.mode: shared`, the tree models are outside it, in `<output>/libraries/`, and must be copied too.

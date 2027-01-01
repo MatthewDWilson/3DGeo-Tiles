@@ -6,11 +6,13 @@
 //   test=1         expose window.__test for Playwright (plan §5.9)
 //   time=<ISO 8601> sun time for lighting (default: a fixed time, see SUN_*)
 //   season=...     seasons time slider, when the product has one (see season.js)
+//   bench=1        time each viewpoint in this browser (see bench.js; ADR 0120)
 "use strict";
 
 (function () {
   const params = new URLSearchParams(window.location.search);
-  const TEST = params.get("test") === "1";
+  // bench=1 (bench.js) drives the same hook
+  const TEST = params.get("test") === "1" || params.get("bench") === "1";
   const tilesetUrl = params.get("tileset") || "tiles/tileset.json";
   // maximumScreenSpaceError, tuned in M9 from screenshots (docs/decisions/0019).
   const SSE = 16;
