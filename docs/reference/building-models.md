@@ -71,6 +71,7 @@ Models of well-known buildings that the project has made itself. [ADR 0156](../d
 | Courthouse | Reefton | 0.09 m in any direction | 0.27 m | 4,576 | Design out of copyright: opt-in, removed on request |
 | Former Customhouse | Hokitika | 0.18 m in any direction; 0.06 m without the points that hang outside the eaves | 0.41 m | 6,552 | Design out of copyright: opt-in, removed on request |
 | St James Church | Franz Josef | 0.08 m in any direction | 0.52 m | 4,620 | Design out of copyright: opt-in, removed on request |
+| Ewelme Cottage | Auckland | 0.06 m in any direction | 0.95 m | 8,572 | Design out of copyright: opt-in, removed on request |
 | ChristChurch Cathedral, before the 2011 earthquakes (the default) | Christchurch | 0.18 m on the roofs that still stand | 0.21 m on the same roofs; no tower or west front, which are gone | 14,698 | Out of copyright; opt-in and removed on request |
 | ChristChurch Cathedral, as surveyed in December 2024 | Christchurch | 0.15 m (median, not RMSE) from a 1 m grid | 0.31 m (median) | 7,954 | As above |
 
@@ -1709,3 +1710,29 @@ Distance from the LiDAR points of 2021 and 2023, in any direction, in metres:
 - **Rights:** James S. Turnbull died in 1947 and Percy Watts Rule in 1953, so the design is out of copyright by life plus 70. Heritage New Zealand lists no modifications.
 - **Not seen in an open photograph:** the west side. Its nave windows, its timbers and the opening in the tower are copied from the east side. The window in its arm shows in a photograph from inside.
 - **Left out:** the signs, the words on the foundation stone, the lamp post, the corrugations of the roofs and their rust, and the plants.
+
+## Ewelme Cottage, Auckland
+
+![Left: a few plain grey blocks with sloping tops. Right: the model, a cream weatherboard house with red roofs, four brick chimneys, two dormers, a long verandah with pairs of slim posts, and a bay window](../evidence/building-models/ewelme-cottage-current-code.jpg)
+
+*From the garden, looking south. Left: what today's code makes from the map outline and LiDAR. Right: the model. Drawn with a simple script, not in the viewer. LiDAR: Ministry for the Environment, Regional Software Holdings Limited and Toitū Te Whenua Land Information New Zealand, CC BY 4.0.*
+
+The weatherboard house in Parnell that the Reverend Vicesimus Lush had built from 1863 to 1864, and that his family enlarged until 1883. It is now a museum.
+
+Distance from the LiDAR points of 2024, in any direction, in metres:
+
+| Part | Points | The model, RMSE | Today's code, RMSE |
+|---|---:|---:|---:|
+| All roofs | 2,029 | **0.06** | **0.95** |
+| The main roof | 859 | **0.06** | **0.37** |
+| The low roofs, over the verandah and round the house | 804 | **0.06** | **1.45** |
+| The wing towards the street | 185 | **0.08** | **0.37** |
+| The low wing with the kitchen chimney | 181 | **0.04** | **0.19** |
+
+- **This isn't an independent test:** the model was shaped from the same points.
+- **The walls, the openings and the verandah** come from six photographs, of 1977 and 2024, whose cameras we worked out together from LiDAR. They are good to about 0.05 m on the garden side and the street front.
+- **The outline on the map** has about the right size, 219 m², and lies nearly 4 m off.
+- **Rights:** the Reverend Vicesimus Lush set the plan himself and died in 1882. No page that we read names an architect, or a designer of the later parts, the last of which date from 1882 to 1883.
+- **Not seen in an open photograph:** the front of the bay towards the street, which gets two windows like those at its sides; the north side and the end of the low wing; and most of the west wall.
+- **Seen only in a photograph of 1904:** the east end, with plain boards and a window in the gable beside the chimney.
+- **Left out:** the signs, the downpipes, the corrugations of the roofs, the brick well, the separate shed in the garden, and the plants.
