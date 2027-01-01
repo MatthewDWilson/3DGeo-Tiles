@@ -270,3 +270,14 @@ def test_a_hidden_building_is_no_taller_than_what_covers_it(
     got = below_cover(h, shed, dsm)
     assert got.roof - got.ground == pytest.approx(want, abs=1e-3)
     assert (got.source, got.confidence) == (h.source, h.confidence)
+
+
+def test_a_default_height_is_no_neighbours_height() -> None:
+    from three_dgeo_tiles.buildings.stage import observed_heights
+
+    def record(source: str, height: float | None) -> dict[str, Any]:
+        return {"geometry": _outline(0, 0, 10), "height_source": source, "height_m": height}
+
+    rows = [record("lidar_roofer", 8.0), record("default", 6.0), record("dsm", 4.0)]
+    rows += [record("model", 3.0), record("not_observed", None), record("overture", 7.0)]
+    assert [h for _, _, h in observed_heights(rows)] == [8.0, 4.0, 7.0]

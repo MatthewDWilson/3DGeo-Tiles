@@ -1041,6 +1041,17 @@ def check_surface(
     return out
 
 
+def observed_heights(records: Sequence[Mapping[str, Any]]) -> list[tuple[float, float, float]]:
+    """(x, y, height) of the buildings whose height others near them may take. A height
+    measured on a modelled surface is none (it is terrain noise or canopy: docs, 29 December
+    2026), and neither is the default height (Basel, row 65: 40 buildings got 6.0 m)."""
+    return [
+        (r["geometry"].centroid.x, r["geometry"].centroid.y, float(r["height_m"]))
+        for r in records
+        if r["height_source"] not in ("not_observed", "model", "default") and r.get("height_m")
+    ]
+
+
 def process_batch(job: dict[str, Any]) -> dict[str, Any]:
     """One L2-cell batch (runs in a worker process). See the module docstring."""
     base_style = Style(job["style"], "")
@@ -2624,8 +2635,8 @@ class BuildingsStage:
     # 36: stairs on a bridge keep their slope, and the deck height with it (ADR 0020)
     # 37: decks that the survey marks are measured on their own points (ADR 0020)
     # 38: a short bridge from ground to ground stays out of the trees (ADR 0020)
-    # 39: trees over a roof are left out where the survey has no tree classes (ADR 0016)
-    algorithm_version = "39"
+    # 40: trees over a roof are left out where the survey has no tree classes (ADR 0016)
+    algorithm_version = "40"
     writes_tileset = True  # tiles.version enters the fingerprint (ADR 0087)
     # context (ADR 0072): each building's context label selects its style rule
     upstream: tuple[str, ...] = ("prepare", "features", "terrain", "context")
@@ -3176,13 +3187,7 @@ class BuildingsStage:
         # as the observed buildings around it (#54).
         if pending_procedural:
             radius = float(unobs.get("procedural_radius_m", 150.0))
-            # a height measured on a modelled surface is not a neighbour's height (it is
-            # terrain noise or canopy: docs, 29 December 2026)
-            observed = [
-                (r["geometry"].centroid.x, r["geometry"].centroid.y, float(r["height_m"]))
-                for r in records
-                if r["height_source"] not in ("not_observed", "model") and r.get("height_m")
-            ]
+            observed = observed_heights(records)
             # every footprint of the build, for the party walls of templates
             fp_rows = [r for r in records] + [r for r, _ in pending_procedural]
             fp_geoms = np.asarray([r["geometry"] for r in fp_rows], dtype=object)
