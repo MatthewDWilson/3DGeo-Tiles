@@ -38,7 +38,7 @@ DIGESTS = {
     "olveston": "906882966f6bc8ab",
     "otago_boys_high": "fc2833ce63a41cd6",
     "otago_clocktower": "e28429a273804df6",
-    "parliament_house_wellington": "05ed0b9bc24c4205",
+    "parliament_house_wellington": "9a979480bb2b56a9",
     "parliamentary_library_wellington": "7eb16c1086c74ec5",
     "public_trust_wellington": "37b85b5ec9cc8811",
     "st_mary_of_the_angels_wellington": "4ed7b313a0a87d93",
@@ -1079,3 +1079,11 @@ def test_hokitika_government_buildings_match_their_measurements() -> None:
     assert [door[:, 0].min(), door[:, 0].max()] == pytest.approx([-2.05, -0.45], abs=0.02)
     assert door[:, 2].max() == pytest.approx(4.7, abs=0.03)
     assert v["sash"][:, 2].max() == pytest.approx(18.5, abs=0.01), "the flagpole"
+
+
+def test_parliament_house_pavilion_has_its_roof_below_its_parapet() -> None:
+    """The flat roof of the east pavilion lies open: no block covers it (LiDAR: 31.05 m)."""
+    m = models.build("parliament_house_wellington").placed(3.0, (0, 0), 0)
+    x, y = 33.0, 28.5
+    over = [q.vertices for q in m.solids if (q.vertices[:, :2].min(0) < (x, y)).all() and (q.vertices[:, :2].max(0) > (x, y)).all()]  # noqa: E501  # fmt: skip
+    assert max(v[:, 2].max() for v in over) + 12.1 == pytest.approx(31.0, abs=0.02)

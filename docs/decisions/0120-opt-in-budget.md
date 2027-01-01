@@ -58,3 +58,23 @@ One build per site with every workstream H option on (contact shadows, ground an
 - **With roof relief as well** (ADR 0118 as amended; measured separately and added): size +10.0%, +17.9% and +7.8% at the default setting, and +12.7%, +21.9% and +9.9% at the strong setting. Frame time unchanged.
 - **Left for vegetation options:** at least 11 points of size without roof relief, 3 points with strong roof relief at Christchurch, and about 14 points of frame time.
 
+
+## Update, 31 December 2026: 40% as the target (owner)
+
+The owner (hub #65, 13:05Z, 31 December 2026): "I think 25% is a target rather than a limit. Yes, detailed should include both, and with this additional information I think we should increase the 25% to 40%, and higher again for season builds."
+
+- **The target for all options together is now 40%,** against the same build with no options (point 2's baseline, unchanged). It is a target, not a hard limit. A PR that goes over it says by how much and why.
+- **Season builds** (`--season`) have a target of 55%, against the same baseline.
+- **Measured at Kaiapoi** (flora, 1 January 2027; plain build 144.1 MB, default style and settings):
+
+| Build | Size | Against plain |
+|---|---:|---:|
+| Plain | 144.1 MB | |
+| `detailed` as it was (no library trees) | 155.6 MB | +8% |
+| plus the plant library's trees | 200.3 MB | +39% |
+| plus ground cover | 204.4 MB | +42% |
+| plus the season slider | 215.6 MB | +50% |
+
+  The builds used slightly different code versions, which moves the totals by well under 1%. With library trees, `detailed` is just inside 40%. With ground cover as well it is about 2% over, and the PR that adds ground cover says so.
+- **Frame time at Kaiapoi** (flora, 1 January 2027; median ms a frame over five views, two rounds in alternating order, on the RTX 5070 through WSL): `detailed` as it was 53, with library trees 72 (+35%), with ground cover as well 73. These compare versions only: WSL's graphics layer is in every figure, so they are not frame rates, and the 45 fps check needs an ordinary Windows browser. A 40 m level of lighter "middle" trees gave no measurable gain (67.5 against 66.8 and 67.1 ms), so it stays off. Draw calls are the suspect, and batching is the next lever.
+- Point 3 (frame time) follows the same 40%.
