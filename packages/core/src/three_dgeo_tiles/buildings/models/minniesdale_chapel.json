@@ -1,0 +1,160 @@
+{
+ "name": "minniesdale_chapel",
+ "title": "Minniesdale Chapel",
+ "city": "Wharehine",
+ "country": "NZL",
+ "completed": 1867,
+ "ids": {
+  "osm": [
+   "w1253453562"
+  ],
+  "wikidata": "Q79309814",
+  "overture": [
+   "a2db046e-f602-4da3-9871-4fd510105fdf"
+  ]
+ },
+ "anchor": {
+  "lon": 174.3996072,
+  "lat": -36.3140498,
+  "region": "nz",
+  "horizontal_crs": "EPSG:2193",
+  "easting": 1725645.0,
+  "northing": 5980309.0,
+  "vertical_crs": "EPSG:7839",
+  "height_m": 80.0,
+  "height_reference": "NZVD2016; about 2.3 m below the ground at the front of the porch and 0.4 m below it at the back, by the LiDAR of 2024: the ground slopes",
+  "method": "A whole-metre point inside the building. The direction comes from the ridges of the roofs in LiDAR"
+ },
+ "height_m": 9.17,
+ "model_licence": "CC-BY-4.0",
+ "model_credit": "3DGeo-Tiles building models",
+ "capture_method": "Measured from LiDAR and modelled in code.",
+ "made_by": "Written as code by the project's docs agent (Claude Opus 5.6) from the inputs listed here, 2 January 2027. No other 3D model was used or opened.",
+ "inputs": [
+  {
+   "kind": "lidar",
+   "title": "Auckland Part 2, New Zealand 2024 LiDAR (NZ24_Auckland2), tile CL2_AZ30_2024_1000_0337",
+   "author": "Copyright in the underlying dataset from which this work has been derived is owned by Auckland Council. Auckland Council, Toitū Te Whenua Land Information New Zealand (2025); collected by Woolpert, distributed by OpenTopography and LINZ",
+   "licence": "CC-BY-4.0",
+   "url": "https://doi.org/10.5069/G9M906V9",
+   "date": "2024-11-04 UTC (from the time stamps of the points)",
+   "used_for": "position and direction; the roofs, the distance between the walls and the ground; the heights and distances from which the cameras of the photographs were worked out"
+  },
+  {
+   "kind": "photograph",
+   "title": "Minniesdale Chapel from N.jpg",
+   "author": "Bjankuloski06",
+   "licence": "CC-BY-4.0",
+   "url": "https://commons.wikimedia.org/wiki/File:Minniesdale_Chapel_from_N.jpg",
+   "date": "2025-11-02",
+   "used_for": "measured, with its camera worked out from LiDAR together with the other three: the front and the right side; colours",
+   "sha1": "61d2ae6593d9c97d228d3f6fb7ef2432c798ce5d"
+  },
+  {
+   "kind": "photograph",
+   "title": "Minniesdale Chapel from NW.jpg",
+   "author": "Bjankuloski06",
+   "licence": "CC-BY-4.0",
+   "url": "https://commons.wikimedia.org/wiki/File:Minniesdale_Chapel_from_NW.jpg",
+   "date": "2025-11-02",
+   "used_for": "measured, with its camera worked out from LiDAR together with the other three: the right side; colours",
+   "sha1": "e6bea242de45061cb1dd977f668795c8243875e3"
+  },
+  {
+   "kind": "photograph",
+   "title": "Interior towards communion table, Minniesdale Chapel.jpg",
+   "author": "Bjankuloski06",
+   "licence": "CC-BY-4.0",
+   "url": "https://commons.wikimedia.org/wiki/File:Interior_towards_communion_table,_Minniesdale_Chapel.jpg",
+   "date": "2025-11-02",
+   "used_for": "measured, with its camera worked out from LiDAR together with the other three: the windows in the back wall, seen from inside, and the distance between the side windows",
+   "sha1": "e041a36a6b9e97fa3a3a2187ed4bb394db3cedce"
+  },
+  {
+   "kind": "photograph",
+   "title": "Interior towards rear, Minniesdale Chapel.jpg",
+   "author": "Bjankuloski06",
+   "licence": "CC-BY-4.0",
+   "url": "https://commons.wikimedia.org/wiki/File:Interior_towards_rear,_Minniesdale_Chapel.jpg",
+   "date": "2025-11-02",
+   "used_for": "measured, with its camera worked out from LiDAR together with the other three: the distance between the side windows, seen from inside",
+   "sha1": "e0276429e4445c28d611550e744524ca70ce953c"
+  },
+  {
+   "kind": "photograph",
+   "title": "Belfry, Minniesdale Chapel.jpg",
+   "author": "Bjankuloski06",
+   "licence": "CC-BY-4.0",
+   "url": "https://commons.wikimedia.org/wiki/File:Belfry,_Minniesdale_Chapel.jpg",
+   "date": "2025-11-02",
+   "used_for": "looked at, not measured: the belfry and the cut edges of the boards under the roof",
+   "sha1": "c5485beb39a34bf34241a211c0b6fcab40b01f06"
+  },
+  {
+   "kind": "photograph",
+   "title": "Name and date on gable above door, Minniesdale Chapel.jpg",
+   "author": "Bjankuloski06",
+   "licence": "CC-BY-4.0",
+   "url": "https://commons.wikimedia.org/wiki/File:Name_and_date_on_gable_above_door,_Minniesdale_Chapel.jpg",
+   "date": "2025-11-02",
+   "used_for": "looked at, not measured: the cut boards of the porch and the top of its door",
+   "sha1": "13b64e4c103f497a86042d105d821e4fc2916508"
+  },
+  {
+   "kind": "photograph",
+   "title": "Communion table, Minniesdale Chapel.jpg",
+   "author": "Bjankuloski06",
+   "licence": "CC-BY-4.0",
+   "url": "https://commons.wikimedia.org/wiki/File:Communion_table,_Minniesdale_Chapel.jpg",
+   "date": "2025-11-02",
+   "used_for": "looked at, not measured: the panes of the back windows",
+   "sha1": "44160cbdce1d356b6646765a616e8a534eb64a61"
+  }
+ ],
+ "accuracy": [
+  "558 LiDAR points of 2024 on the roofs: a median of 0.01 m and an RMSE of 0.04 m, measured in any direction; 90% are within 0.07 m. The model was shaped from the same points, so this isn't an independent test. Only 8 points fall on the belfry.",
+  "The openings, the belfry and the timbers: about 0.05 m along the building, from four photographs solved together. The side walls are placed to about 0.05 m: LiDAR and the two pictures from inside agree on the distance between them, while the two from outside alone would put the right wall 0.1 m further out.",
+  "The back wall's windows are placed from a picture taken inside, to about 0.1 m.",
+  "Not seen in an open photograph from outside: the back and the left side. The pictures from inside show the same two windows in the left wall as in the right one. The open rails below the floor are copied from the right side.",
+  "Heritage New Zealand's entry says that a Gothic door leads to a room under the chapel. No open photograph shows it, so the model leaves it out.",
+  "Left out: the sign over the door, the handles, the water tank behind the chapel, the solar panel, the wire beside the belfry, the downpipes, the corrugations of the roofs, the fence and the graves. The windows are plain dark glass, without their coloured panes.",
+  "The height is that of the spike on the belfry. The ridge of the nave is at 6.96 m. All heights count from the anchor."
+ ],
+ "rights": {
+  "architects": [
+   {
+    "name": "Edwin Brookes",
+    "died": 1889,
+    "note": "Not certain: Heritage New Zealand (List No. 84) gives the designer as \"Unknown but possibly the Reverend Edwin Brookes (1811-1889)\". The framework was made in England and brought over by the Brookes family in 1865. George Wilcockson put the building up."
+   }
+  ],
+  "design_copyright": "Expired. The framework was made in England before 1865, and the chapel was opened on 29 December 1867, 159 years ago. If Brookes designed it, he died in 1889, which is past New Zealand's term (life plus 50 years) and the policy's test, life plus 70. If nobody knows the designer, the age of the building gives the same answer. The entry lists one later change outside: doors added to the open porch in 1872, with no designer named.",
+  "panorama_table": "Wikimedia Commons, Freedom of panorama table, New Zealand, Buildings: yes (read 31 December 2026). Not needed here.",
+  "heritage_law": "On the New Zealand Heritage List as No. 84, Minniesdale Chapel, Historic Place Category 1, entered 16 November 1989. A listing covers work on the building, not models of it.",
+  "trademarks": "Not searched yet. The New Zealand register asks for a captcha, and we don't get round those. The project's owner makes the search by hand (row T68 of issue #361).",
+  "other": "The chapel stands in a churchyard where settlers are buried. The model shows no graves and leaves out the words over the door. The entry has a heading for associated iwi, hapū and whānau, with no name under it, and in the parts that we read it says nothing about Māori history here.",
+  "owner_terms": "The entry says that the chapel and its grounds were given to the Baptist Union on 1 June 1887, and later to the people of the Wharehine district, with a board of trustees. It doesn't name today's owner, and lists the access as private. It gives no rules about photographs. We took no photographs there; we used another person's open photographs. Three of them were taken inside.",
+  "archived": "Copies of the photographs' licence details, read on 2 January 2027, are kept by the docs agent outside the repository."
+ },
+ "decision": {
+  "outcome": "use with conditions",
+  "design": "expired",
+  "opt_in": true,
+  "remove_on_request": true,
+  "release_alone": "after letters",
+  "conditions": [
+   "A letter goes to the building's owner before the model is released on its own, for example on Zenodo.",
+   "The building's name and shape are not used in the project's branding, product names, logos or thumbnails, and nothing suggests that its owner endorses the project."
+  ],
+  "filled_by": "docs agent, 2 January 2027",
+  "approved_by": null,
+  "second_check": null,
+  "open_points": [
+   "The project's owner has not seen this model yet.",
+   "The second check of rights and sources.",
+   "Before the model is released on its own, the letter asks which iwi or hapū hold mana whenua here, and asks them whether they object; the project's owner decides with their answer.",
+   "The search of New Zealand's trade mark register, which the project's owner makes (row T68 of issue #361)."
+  ]
+ },
+ "checked": "2027-01-02"
+}
