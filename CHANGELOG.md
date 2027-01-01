@@ -2,6 +2,11 @@
 
 All notable changes to 3DGeo-Tiles are recorded here. The format loosely follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions follow [Semantic Versioning](https://semver.org); see `VERSIONING.md` for the project's policy and why it starts at 0.1.0.
 
+## [0.314.2] — 2027-01-01
+
+### Changed
+- **The viewer's page is up to date** (`viewer/README.md`): how to start and use the viewer, every option in its web address (`time`, `season` and `sse` were missing), how to give a site its own viewpoints, and how to measure the speed. No code changes.
+
 ## [0.314.1] — 2027-01-01
 
 ### Added
