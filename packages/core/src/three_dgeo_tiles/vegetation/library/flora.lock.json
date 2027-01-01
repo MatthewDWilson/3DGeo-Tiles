@@ -2,26 +2,26 @@
  "catalogue": {
   "catalogue.json": {
    "asset": "catalogue.json",
-   "bytes": 671913,
-   "sha256": "fe28c62bcfcae9c4fc86aae86680264b23e8e052d6355039e4e7abc1c1c0daf1",
-   "url": "https://github.com/MatthewDWilson/3DGeo-Flora/releases/download/v1.49.0/catalogue.json"
+   "bytes": 691452,
+   "sha256": "3fcb88cf6a4490aa12ae3b2f38012f9dc12dfc7019bbaa9d60e752beea383e42",
+   "url": "https://github.com/MatthewDWilson/3DGeo-Flora/releases/download/v1.50.0/catalogue.json"
   },
   "models.json": {
    "asset": "models.json",
-   "bytes": 141753,
-   "sha256": "b7cc915ccb60c09b4cdadc1e6841d652a069af6943ac863daddcb6ee05176265",
-   "url": "https://github.com/MatthewDWilson/3DGeo-Flora/releases/download/v1.49.0/models.json"
+   "bytes": 141765,
+   "sha256": "10ba07e7eb8bd42ff804989b5546ed75bf6a65a56f39632422899b17bc2c9c43",
+   "url": "https://github.com/MatthewDWilson/3DGeo-Flora/releases/download/v1.50.0/models.json"
   },
   "taxa.json": {
    "asset": "taxa.json",
-   "bytes": 76900,
-   "sha256": "3f9eefca7e2887430f80ee846c693e24c93563173bcffe9c6164b780e1153c06",
-   "url": "https://github.com/MatthewDWilson/3DGeo-Flora/releases/download/v1.49.0/taxa.json"
+   "bytes": 77036,
+   "sha256": "dd0d18e89504ec532fe21af86bf54c2d0714ae66d30d4af6a46f90637c6d6d30",
+   "url": "https://github.com/MatthewDWilson/3DGeo-Flora/releases/download/v1.50.0/taxa.json"
   }
  },
  "digest_version": 1,
  "format": 1,
- "library_version": "1.49.0",
+ "library_version": "1.50.0",
  "models": {
   "abies_medium": {
    "asset": "abies_medium-1.0.0.zip",
@@ -719,7 +719,7 @@
    "wikipedia": "https://en.wikipedia.org/wiki/Ailanthus_altissima"
   },
   "alang_alang": {
-   "asset": "alang_alang-1.0.0.zip",
+   "asset": "alang_alang-1.0.1.zip",
    "bytes": 1735,
    "common_names": {
     "en": [
@@ -740,20 +740,20 @@
     "alang_alang.leaves_grass_alang_alang.uv.bin": "2015b253c4898841353d9d022006ba23e578321960eb381850e1ae3ab342da14"
    },
    "licence": "CC-BY-4.0",
-   "model_sha256": "7604736cd926abc26768218b50986f20f8637812742a94c7d01fa779b00f5368",
+   "model_sha256": "0793ac2accd9358f7f25e31961950c6c1d294a402859015751d5420ca35edf6c",
    "scientific_name": "Imperata cylindrica",
-   "sha256": "649deafcd42913b111bb74b702ac7a7f0a4f94d867e41e0f759cecf610773874",
+   "sha256": "6d0f2e007ac0c5a0aa2acf42de35fde5db903812e4021d14f98fb1c6f976993b",
    "source": "generated",
    "textures": [
     "leaf_grass_alang_alang.png"
    ],
-   "url": "https://github.com/MatthewDWilson/3DGeo-Flora/releases/download/v1.48.0/alang_alang-1.0.0.zip",
-   "version": "1.0.0",
+   "url": "https://github.com/MatthewDWilson/3DGeo-Flora/releases/download/v1.50.0/alang_alang-1.0.1.zip",
+   "version": "1.0.1",
    "wikidata": "Q693409",
    "wikipedia": "https://en.wikipedia.org/wiki/Imperata_cylindrica"
   },
   "alang_alang_flowering": {
-   "asset": "alang_alang_flowering-1.0.0.zip",
+   "asset": "alang_alang_flowering-1.0.1.zip",
    "bytes": 2919,
    "common_names": {
     "en": [
@@ -778,16 +778,16 @@
     "alang_alang_flowering.leaves_grass_alang_alang.uv.bin": "2015b253c4898841353d9d022006ba23e578321960eb381850e1ae3ab342da14"
    },
    "licence": "CC-BY-4.0",
-   "model_sha256": "69d71c6de3c2d3a578c79d77d178d8f950425b1bed21b09a0277a94431293c6e",
+   "model_sha256": "25828456bfc4373341053e70a8cebdf0f36c48410580ce02658daba58be9be7f",
    "scientific_name": "Imperata cylindrica",
-   "sha256": "7d95c95731d84fc483c3cc8f2d9c3e01a8e5c233beeedea6c1cd301989f0bd52",
+   "sha256": "8525dde8421a009fa70542d6105abcbf602e02a17d3b978848e820ae1e395ffb",
    "source": "generated",
    "textures": [
     "heads_grass_alang_alang.png",
     "leaf_grass_alang_alang.png"
    ],
-   "url": "https://github.com/MatthewDWilson/3DGeo-Flora/releases/download/v1.48.0/alang_alang_flowering-1.0.0.zip",
-   "version": "1.0.0",
+   "url": "https://github.com/MatthewDWilson/3DGeo-Flora/releases/download/v1.50.0/alang_alang_flowering-1.0.1.zip",
+   "version": "1.0.1",
    "wikidata": "Q693409",
    "wikipedia": "https://en.wikipedia.org/wiki/Imperata_cylindrica"
   },
@@ -2294,7 +2294,7 @@
    "wikipedia": "https://en.wikipedia.org/wiki/Strelitzia_reginae"
   },
   "bluestem_little": {
-   "asset": "bluestem_little-1.0.0.zip",
+   "asset": "bluestem_little-1.0.1.zip",
    "bytes": 2832,
    "common_names": {
     "en": [
@@ -2322,16 +2322,16 @@
     "bluestem_little.leaves_grass_bluestem_little.uv.bin": "2015b253c4898841353d9d022006ba23e578321960eb381850e1ae3ab342da14"
    },
    "licence": "CC-BY-4.0",
-   "model_sha256": "63a800f308a2087eca239c6de2e128ae19a80c5abb028127ac09781c586fe7fc",
+   "model_sha256": "e5fb691543e7d63ed8b1059503649084987d882bf2bbb1f7948ae4e0d0b7f3f5",
    "scientific_name": "Schizachyrium scoparium",
-   "sha256": "fe8ab856e1f64bbf98fc407709fd31df08958ef4872a79e0d6fafb700dc8b2a5",
+   "sha256": "51b63223227b5373e2a63a18cc956a5de2827b4ec4aa4529892c4d8093ea3d67",
    "source": "generated",
    "textures": [
     "flower_bluestem_little.png",
     "leaf_grass_bluestem_little.png"
    ],
-   "url": "https://github.com/MatthewDWilson/3DGeo-Flora/releases/download/v1.48.0/bluestem_little-1.0.0.zip",
-   "version": "1.0.0",
+   "url": "https://github.com/MatthewDWilson/3DGeo-Flora/releases/download/v1.50.0/bluestem_little-1.0.1.zip",
+   "version": "1.0.1",
    "wikidata": "Q3013856",
    "wikipedia": "https://en.wikipedia.org/wiki/Schizachyrium_scoparium"
   },
@@ -5901,7 +5901,7 @@
    "wikipedia": "https://en.wikipedia.org/wiki/Dacrydium_cupressinum"
   },
   "deergrass": {
-   "asset": "deergrass-1.0.0.zip",
+   "asset": "deergrass-1.0.1.zip",
    "bytes": 2865,
    "common_names": {
     "en": [
@@ -5929,16 +5929,16 @@
     "deergrass.leaves_grass_deergrass.uv.bin": "ad6356bc2ed258d91b2d660fc2c29214bbc156fec9c54acc65fb5536481d328e"
    },
    "licence": "CC-BY-4.0",
-   "model_sha256": "086449ed096a32eac41f96462a00f7f4fced0ff8f77f3c4b49a14676a4d46823",
+   "model_sha256": "a122a4547ea98e33139da2202e614e5508bc50f53a7f61ed5203877e86da4927",
    "scientific_name": "Muhlenbergia rigens",
-   "sha256": "c7ab4ff5ee879a135928e848126e52f8baebc34b1a6cdb7cee0cba667110e857",
+   "sha256": "3496f518664a27b5aeab66f2e6a2f6fc1994f70338d37cd22f76bd89af9e4ac1",
    "source": "generated",
    "textures": [
     "flower_deergrass.png",
     "leaf_grass_deergrass.png"
    ],
-   "url": "https://github.com/MatthewDWilson/3DGeo-Flora/releases/download/v1.48.0/deergrass-1.0.0.zip",
-   "version": "1.0.0",
+   "url": "https://github.com/MatthewDWilson/3DGeo-Flora/releases/download/v1.50.0/deergrass-1.0.1.zip",
+   "version": "1.0.1",
    "wikidata": "Q6933070",
    "wikipedia": "https://en.wikipedia.org/wiki/Muhlenbergia_rigens"
   },
@@ -6023,8 +6023,8 @@
    "wikipedia": "https://en.wikipedia.org/wiki/Delonix_regia"
   },
   "desert_bunchgrass": {
-   "asset": "desert_bunchgrass-1.0.0.zip",
-   "bytes": 3013,
+   "asset": "desert_bunchgrass-1.0.1.zip",
+   "bytes": 3014,
    "common_names": {
     "en": [
      "bushman grasses"
@@ -6051,16 +6051,16 @@
     "desert_bunchgrass.leaves_grass_desert_bunchgrass.uv.bin": "2015b253c4898841353d9d022006ba23e578321960eb381850e1ae3ab342da14"
    },
    "licence": "CC-BY-4.0",
-   "model_sha256": "ae438e862ff6f029981b91f777dfa496e808caa0eae60edf5b643ca4786372d2",
+   "model_sha256": "3811713042d958e0059ed5fec66cb5289c737838bde40df00f7f205af078e752",
    "scientific_name": "Stipagrostis spp.",
-   "sha256": "12703f7d0f73a604449eb3b613c4ed37049ded38e6a52f799e2be322eb8628c7",
+   "sha256": "c71e476b617a327466e9ee4cb04a1b8f15f46994bca8d4add7b58d165dbeae2b",
    "source": "generated",
    "textures": [
     "flower_desert_bunchgrass.png",
     "leaf_grass_desert_bunchgrass.png"
    ],
-   "url": "https://github.com/MatthewDWilson/3DGeo-Flora/releases/download/v1.48.0/desert_bunchgrass-1.0.0.zip",
-   "version": "1.0.0",
+   "url": "https://github.com/MatthewDWilson/3DGeo-Flora/releases/download/v1.50.0/desert_bunchgrass-1.0.1.zip",
+   "version": "1.0.1",
    "wikidata": "Q2375857",
    "wikipedia": "https://en.wikipedia.org/wiki/Stipagrostis"
   },
@@ -7517,7 +7517,7 @@
    "wikipedia": "https://en.wikipedia.org/wiki/Honey_locust"
   },
   "grass_rough": {
-   "asset": "grass_rough-1.0.0.zip",
+   "asset": "grass_rough-1.0.1.zip",
    "bytes": 2687,
    "common_names": {
     "en": [
@@ -7546,16 +7546,16 @@
     "grass_rough.leaves_grass_grass_rough.uv.bin": "2015b253c4898841353d9d022006ba23e578321960eb381850e1ae3ab342da14"
    },
    "licence": "CC-BY-4.0",
-   "model_sha256": "f89e2d45e998e67f7bfba5b1bd099c8d9dbdcfb92f6b5e0f6052152f36d4971c",
+   "model_sha256": "fad04a7ef6aba3b33d4d9329d17467ac6ed92c7d453e8211f01a25c0f3027c01",
    "scientific_name": "Dactylis glomerata",
-   "sha256": "f7b65e4ce07237439b0c6e8520a74e173da5229df63fbe266c969be26b9ed12b",
+   "sha256": "d790d7aa1bbe1ef6f9a9dcae043410f2c9d4f7599a6a033e93ab5c42ace420a0",
    "source": "generated",
    "textures": [
     "flower_grass_rough.png",
     "leaf_grass_grass_rough.png"
    ],
-   "url": "https://github.com/MatthewDWilson/3DGeo-Flora/releases/download/v1.48.0/grass_rough-1.0.0.zip",
-   "version": "1.0.0",
+   "url": "https://github.com/MatthewDWilson/3DGeo-Flora/releases/download/v1.50.0/grass_rough-1.0.1.zip",
+   "version": "1.0.1",
    "wikidata": "Q161735",
    "wikipedia": "https://en.wikipedia.org/wiki/Dactylis_glomerata"
   },
@@ -7790,8 +7790,8 @@
    "wikipedia": "https://en.wikipedia.org/wiki/Handroanthus_chrysanthus"
   },
   "harakeke": {
-   "asset": "harakeke-1.0.0.zip",
-   "bytes": 3771,
+   "asset": "harakeke-1.1.0.zip",
+   "bytes": 3757,
    "common_names": {
     "en": [
      "New Zealand flax",
@@ -7808,27 +7808,27 @@
    },
    "files": {
     "harakeke.json": "e17c02f610e0475e46d84623b8f82ba8c2089bff2f25dc3c3128f799ec07e017",
-    "harakeke.leaves_grass_harakeke.index.bin": "e260e6c0269abe924356f736bf899ede390b499f7b18ac06b1bb92816d124e80",
-    "harakeke.leaves_grass_harakeke.normal.bin": "66eab9db4d7096da2183cbf180481e8d74f606c2e8f9236981db86295b75a3ca",
-    "harakeke.leaves_grass_harakeke.position.bin": "104df559aa717e2b08f7a7443fa8adfa9027d57d41598d588189a93318547b81",
+    "harakeke.leaves_grass_harakeke.index.bin": "473970ac828bf740a1f4f4e299345c8f84c5b3ea82da065d692d2f6490fc55ba",
+    "harakeke.leaves_grass_harakeke.normal.bin": "b72c9e2c69585ee606fd0b6153c82546f56bb520576005b847a1a85e198fbfcb",
+    "harakeke.leaves_grass_harakeke.position.bin": "e275c18d15685a1564a339d4cdc392af9e982025542154e5fdc746ea0b99ffb8",
     "harakeke.leaves_grass_harakeke.uv.bin": "24d4bd967874736cc501bdfbab8985dcc80a86e7a029a8a36d0a965405329ac7"
    },
    "licence": "CC-BY-4.0",
-   "model_sha256": "ee6e170217d878c6d486dd568cbf9351bbedccd009310d37584f4f20c53b3bed",
+   "model_sha256": "135ae8da51cb4ac13576efa81d7140274613931febe45f2ece72c7657f172360",
    "scientific_name": "Phormium tenax",
-   "sha256": "db73d744a4d071b9f9b2200df8ca6740b1154187e9e039bccfc6e463c71e6f31",
+   "sha256": "8c001e1bd661649e9283ec796b7aa6b556ca55ce5dcf518dbf7efd28170e5605",
    "source": "generated",
    "textures": [
     "leaf_grass_harakeke.png"
    ],
-   "url": "https://github.com/MatthewDWilson/3DGeo-Flora/releases/download/v1.48.0/harakeke-1.0.0.zip",
-   "version": "1.0.0",
+   "url": "https://github.com/MatthewDWilson/3DGeo-Flora/releases/download/v1.50.0/harakeke-1.1.0.zip",
+   "version": "1.1.0",
    "wikidata": "Q607380",
    "wikipedia": "https://en.wikipedia.org/wiki/Phormium_tenax"
   },
   "harakeke_flowering": {
-   "asset": "harakeke_flowering-1.0.0.zip",
-   "bytes": 5733,
+   "asset": "harakeke_flowering-1.1.0.zip",
+   "bytes": 5726,
    "common_names": {
     "en": [
      "New Zealand flax",
@@ -7850,30 +7850,30 @@
    "files": {
     "harakeke_flowering.flower_harakeke.index.bin": "1412af103f3fc4b58e09e94fa0accb328851e2ae53dc0f517ca101ccc0952385",
     "harakeke_flowering.flower_harakeke.normal.bin": "fa67dac01355352d638eca357e67f8f3fae6d4a3052ccbc2c7032c38d84eaba8",
-    "harakeke_flowering.flower_harakeke.position.bin": "84fa9be24f7bb4c69de74691bb611f33ef2fdbdf5aa59d74ead72e0eb52f744c",
+    "harakeke_flowering.flower_harakeke.position.bin": "21b81461e898bf1943f4ba6ebcdec00c52b10af9ec25fb269c74a71047208ce1",
     "harakeke_flowering.flower_harakeke.uv.bin": "6de61dbf7e5457fd887fad6e3601281ca39d916c7f8ea018159fab70cf388ce1",
     "harakeke_flowering.heads_grass_harakeke.index.bin": "cfa9d0ebd70f82671873b67e96a9c2ada648c7be237b9e03db3fefbef652b19d",
     "harakeke_flowering.heads_grass_harakeke.normal.bin": "ee9b8928dc25129ccc3c7f867ae710ce361f91a60c4e9150af119ae3e0c9c35e",
-    "harakeke_flowering.heads_grass_harakeke.position.bin": "3ac725c038452ab3043f3a5b6aab0db95ef95b82afa094ddb6b9c897bbbbfff1",
+    "harakeke_flowering.heads_grass_harakeke.position.bin": "47d84cd17158cc1bcb77c950a02b428f6feb470ca4d0d12f1b34cdb6e364d3ca",
     "harakeke_flowering.heads_grass_harakeke.uv.bin": "b6d05df20112edd60df7bfad3a1b9709f7201dbe5a8f4ae1713b93d8daa8204f",
     "harakeke_flowering.json": "9bcdb8a65d162861fd633c5b9637c3cdaa3a7c7a16affbd22ab8a16a71f092f4",
-    "harakeke_flowering.leaves_grass_harakeke.index.bin": "e260e6c0269abe924356f736bf899ede390b499f7b18ac06b1bb92816d124e80",
-    "harakeke_flowering.leaves_grass_harakeke.normal.bin": "916a5533bfd6c04d812dd65fd81e4ad255e1b76c12d2a49dbe7a08c9c2d2ea40",
-    "harakeke_flowering.leaves_grass_harakeke.position.bin": "49afb2b00982f7f650297809a14c17643122fbf68f7307b1bd27498a492faa3d",
+    "harakeke_flowering.leaves_grass_harakeke.index.bin": "4936abbc60fdba9a4c074179edd45ac0629936acf54875ef422feb530df39ccb",
+    "harakeke_flowering.leaves_grass_harakeke.normal.bin": "1adcdefa2f1c75d9168d8c3a8c3c04b3dc1bbb6e1eca1f95d925725c831f6095",
+    "harakeke_flowering.leaves_grass_harakeke.position.bin": "c92e91782c5e76567c092908b7d512d02a4c42b3bbea4ce1ba5ba011e9eae785",
     "harakeke_flowering.leaves_grass_harakeke.uv.bin": "24d4bd967874736cc501bdfbab8985dcc80a86e7a029a8a36d0a965405329ac7"
    },
    "licence": "CC-BY-4.0",
-   "model_sha256": "f585508fc5fe05ce32aa89cf9350330f24999124a5abc01e5eb6bca1de893f48",
+   "model_sha256": "a16032a9754ca1cb519a1681f9044aefcd187c664ae40e1424a4bcbce1c7640c",
    "scientific_name": "Phormium tenax",
-   "sha256": "38871a4bef668561b7b07033c764b85265255c7cba5ebfd4b788a7fcca222552",
+   "sha256": "97de3fa3b05bde2997a591356f4e168cb39f7848f4e20e09bc302f5230b6892e",
    "source": "generated",
    "textures": [
     "flower_harakeke.png",
     "heads_grass_harakeke.png",
     "leaf_grass_harakeke.png"
    ],
-   "url": "https://github.com/MatthewDWilson/3DGeo-Flora/releases/download/v1.48.0/harakeke_flowering-1.0.0.zip",
-   "version": "1.0.0",
+   "url": "https://github.com/MatthewDWilson/3DGeo-Flora/releases/download/v1.50.0/harakeke_flowering-1.1.0.zip",
+   "version": "1.1.0",
    "wikidata": "Q607380",
    "wikipedia": "https://en.wikipedia.org/wiki/Phormium_tenax"
   },
@@ -9410,8 +9410,8 @@
    "version": "1.0.0"
   },
   "kikuyu": {
-   "asset": "kikuyu-1.0.0.zip",
-   "bytes": 3240,
+   "asset": "kikuyu-1.0.1.zip",
+   "bytes": 3241,
    "common_names": {
     "en": [
      "kikuyu grass"
@@ -9430,15 +9430,15 @@
     "kikuyu.leaves_grass_kikuyu.uv.bin": "58f0a9a354c4fc05b9cee924fb3f6dc43e8d47875f14bbd037083a94905574e5"
    },
    "licence": "CC-BY-4.0",
-   "model_sha256": "4e0cc15b5db4e3e7ef0622f057049d7051f7bede4eae79844b8ba1e3841b4e7d",
+   "model_sha256": "2a6c457121344b4ed2a84981b774de8176ffe78f889e129b11c0eb59634e6bf1",
    "scientific_name": "Cenchrus clandestinus",
-   "sha256": "0addbd03bfd71cfb932ccfcb835fd538301384c65c6fd11f2281a69fb08de01d",
+   "sha256": "95356e7cfe5c5c15d9de6e2180b6e5355affc0216f40fe99a986b866ec7cf615",
    "source": "generated",
    "textures": [
     "leaf_grass_kikuyu.png"
    ],
-   "url": "https://github.com/MatthewDWilson/3DGeo-Flora/releases/download/v1.48.0/kikuyu-1.0.0.zip",
-   "version": "1.0.0",
+   "url": "https://github.com/MatthewDWilson/3DGeo-Flora/releases/download/v1.50.0/kikuyu-1.0.1.zip",
+   "version": "1.0.1",
    "wikidata": "Q50840658",
    "wikipedia": "https://en.wikipedia.org/wiki/Cenchrus_clandestinus"
   },
@@ -10793,7 +10793,7 @@
    "wikipedia": "https://en.wikipedia.org/wiki/M%C4%81nuka"
   },
   "marram": {
-   "asset": "marram-1.0.0.zip",
+   "asset": "marram-1.0.1.zip",
    "bytes": 2614,
    "common_names": {
     "en": [
@@ -10822,16 +10822,16 @@
     "marram.leaves_grass_marram.uv.bin": "2015b253c4898841353d9d022006ba23e578321960eb381850e1ae3ab342da14"
    },
    "licence": "CC-BY-4.0",
-   "model_sha256": "113724eb26adbbac496615fef2ccc7f1f3ee77d1b493b8bea7a5fd103c88fca9",
+   "model_sha256": "8f51471f8d0a5ea65524af14994ca5397889fbdea69316571b79a7f5751f897d",
    "scientific_name": "Ammophila arenaria",
-   "sha256": "f12348372fdd48ce536cb0256ab62d648a70174cda0975928aba598811480bbc",
+   "sha256": "06af1765cc63b5b9aba020a0976ff91c5d8a8709872aa94acb4890e4937f8c1a",
    "source": "generated",
    "textures": [
     "flower_marram.png",
     "leaf_grass_marram.png"
    ],
-   "url": "https://github.com/MatthewDWilson/3DGeo-Flora/releases/download/v1.48.0/marram-1.0.0.zip",
-   "version": "1.0.0",
+   "url": "https://github.com/MatthewDWilson/3DGeo-Flora/releases/download/v1.50.0/marram-1.0.1.zip",
+   "version": "1.0.1",
    "wikidata": "Q161568",
    "wikipedia": "https://en.wikipedia.org/wiki/Ammophila_arenaria"
   },
@@ -11133,17 +11133,17 @@
    },
    "licence": "CC-BY-4.0",
    "model_sha256": "e13117aff5bc3e3048fa71a1ba1b83d820e387f36f949bc8c4117575a46d4cbe",
-   "scientific_name": "Prosopis spp.",
-   "sha256": "4309d23cad5be23e5879f731f6b1123c28318fbe8d4940e20699c7f6257a6cd0",
+   "scientific_name": "Neltuma spp.",
+   "sha256": "ba4ad7b66e6bce15046c38defaa851a830a51e9765c9d3a19a2a029520aa3eb3",
    "source": "exported",
    "textures": [
     "bark_mesquite.png",
     "leaf_fine.png"
    ],
-   "url": "https://github.com/MatthewDWilson/3DGeo-Flora/releases/download/v1.48.0/mesquite-1.0.0.zip",
+   "url": "https://github.com/MatthewDWilson/3DGeo-Flora/releases/download/v1.50.0/mesquite-1.0.0.zip",
    "version": "1.0.0",
-   "wikidata": "Q133422",
-   "wikipedia": "https://en.wikipedia.org/wiki/Prosopis"
+   "wikidata": "Q119142105",
+   "wikipedia": "https://en.wikipedia.org/wiki/Neltuma"
   },
   "metasequoia_medium": {
    "asset": "metasequoia_medium-1.0.0.zip",
@@ -12181,8 +12181,8 @@
    "wikipedia": "https://en.wikipedia.org/wiki/Parkinsonia"
   },
   "pampas": {
-   "asset": "pampas-1.0.0.zip",
-   "bytes": 2992,
+   "asset": "pampas-1.0.1.zip",
+   "bytes": 2993,
    "common_names": {
     "en": [
      "pampas grass"
@@ -12209,16 +12209,16 @@
     "pampas.leaves_grass_pampas.uv.bin": "2015b253c4898841353d9d022006ba23e578321960eb381850e1ae3ab342da14"
    },
    "licence": "CC-BY-4.0",
-   "model_sha256": "d446b8283dfe5ce5f21ffeb9594d27ccafe211fa2cbd1fd7fa491f2df4b51f71",
+   "model_sha256": "7a9dd845396459be777eb2b7631ced14439d9deea003e295b0924dfcaf6aa9fb",
    "scientific_name": "Cortaderia selloana",
-   "sha256": "c0f63f7815737b9c6ddc7db77e5add61569ceccfb189151a5ea4b9f71a20e347",
+   "sha256": "aa9bf405950b366bd18429832ada68a4faf8c4d1da2c10916217a5274e71dfee",
    "source": "generated",
    "textures": [
     "flower_pampas.png",
     "leaf_grass_pampas.png"
    ],
-   "url": "https://github.com/MatthewDWilson/3DGeo-Flora/releases/download/v1.48.0/pampas-1.0.0.zip",
-   "version": "1.0.0",
+   "url": "https://github.com/MatthewDWilson/3DGeo-Flora/releases/download/v1.50.0/pampas-1.0.1.zip",
+   "version": "1.0.1",
    "wikidata": "Q470109",
    "wikipedia": "https://en.wikipedia.org/wiki/Cortaderia_selloana"
   },
@@ -12347,7 +12347,7 @@
    "wikipedia": "https://en.wikipedia.org/wiki/Parrotia_persica"
   },
   "paspalum": {
-   "asset": "paspalum-1.0.0.zip",
+   "asset": "paspalum-1.0.1.zip",
    "bytes": 2970,
    "common_names": {
     "en": [
@@ -12376,16 +12376,16 @@
     "paspalum.leaves_grass_paspalum.uv.bin": "d499307b411698ec3197db726b15da8a4e94b8fb7080192345a9a492bbbedcd2"
    },
    "licence": "CC-BY-4.0",
-   "model_sha256": "6505f33b827ce638b5d98ce5ccb483f52efbd6420e024d55b08718cc37ed465e",
+   "model_sha256": "13050ed242b3800b07c6de2b0466302365612c5d176fe70ee513e2c5297f3066",
    "scientific_name": "Paspalum dilatatum",
-   "sha256": "ded08b5da740c2f47fcd2e6e8ec7a25d12d68155d2d1615bcf658ace454cf8dc",
+   "sha256": "81268e59d02433366b9f9787614ae9809eb21035da02f1495191292bd34ec40d",
    "source": "generated",
    "textures": [
     "flower_paspalum.png",
     "leaf_grass_paspalum.png"
    ],
-   "url": "https://github.com/MatthewDWilson/3DGeo-Flora/releases/download/v1.48.0/paspalum-1.0.0.zip",
-   "version": "1.0.0",
+   "url": "https://github.com/MatthewDWilson/3DGeo-Flora/releases/download/v1.50.0/paspalum-1.0.1.zip",
+   "version": "1.0.1",
    "wikidata": "Q3020700",
    "wikipedia": "https://en.wikipedia.org/wiki/Paspalum_dilatatum"
   },
@@ -12892,8 +12892,8 @@
    "wikipedia": "https://en.wikipedia.org/wiki/Pine"
   },
   "pingao": {
-   "asset": "pingao-1.0.0.zip",
-   "bytes": 1658,
+   "asset": "pingao-1.0.1.zip",
+   "bytes": 1657,
    "common_names": {
     "en": [
      "golden sand sedge"
@@ -12915,20 +12915,20 @@
     "pingao.leaves_grass_pingao.uv.bin": "2015b253c4898841353d9d022006ba23e578321960eb381850e1ae3ab342da14"
    },
    "licence": "CC-BY-4.0",
-   "model_sha256": "2c63f4d942d23153db24f6acbc150cd8546c3c96dcf3c92dfcc72fb900afc196",
+   "model_sha256": "d83324d6bed74bed7b42b76cae21223496a2386b2903c1938156d1f91010663d",
    "scientific_name": "Ficinia spiralis",
-   "sha256": "f7954dcf051a913d722ad9490d0d5eb8cc4b14c48a4035da06941a655db5ad1e",
+   "sha256": "8f474d398d4dc0f3178321db4e4c74fedc7514f41f34d7f665520dc14304f138",
    "source": "generated",
    "textures": [
     "leaf_grass_pingao.png"
    ],
-   "url": "https://github.com/MatthewDWilson/3DGeo-Flora/releases/download/v1.48.0/pingao-1.0.0.zip",
-   "version": "1.0.0",
+   "url": "https://github.com/MatthewDWilson/3DGeo-Flora/releases/download/v1.50.0/pingao-1.0.1.zip",
+   "version": "1.0.1",
    "wikidata": "Q7265030",
    "wikipedia": "https://en.wikipedia.org/wiki/Ficinia_spiralis"
   },
   "pingao_flowering": {
-   "asset": "pingao_flowering-1.0.0.zip",
+   "asset": "pingao_flowering-1.0.1.zip",
    "bytes": 2839,
    "common_names": {
     "en": [
@@ -12959,16 +12959,16 @@
     "pingao_flowering.leaves_grass_pingao.uv.bin": "2015b253c4898841353d9d022006ba23e578321960eb381850e1ae3ab342da14"
    },
    "licence": "CC-BY-4.0",
-   "model_sha256": "f66800b898187de09187668d3187985d9ceb0602faf8edb81be13f4e57adf7b5",
+   "model_sha256": "53bdb4d0a99dfe3717d16abd4d8707cac3c0a1e645eddf49856df82d09750a32",
    "scientific_name": "Ficinia spiralis",
-   "sha256": "3ad2bf753593ffa14b93f3ccf0aa27b04392bc2794b9bad7f4efd1cc7d940923",
+   "sha256": "06bc627359ab565e28609c27d32948720b1873b5fc618140ffe6e1df20444a75",
    "source": "generated",
    "textures": [
     "flower_pingao.png",
     "leaf_grass_pingao.png"
    ],
-   "url": "https://github.com/MatthewDWilson/3DGeo-Flora/releases/download/v1.48.0/pingao_flowering-1.0.0.zip",
-   "version": "1.0.0",
+   "url": "https://github.com/MatthewDWilson/3DGeo-Flora/releases/download/v1.50.0/pingao_flowering-1.0.1.zip",
+   "version": "1.0.1",
    "wikidata": "Q7265030",
    "wikipedia": "https://en.wikipedia.org/wiki/Ficinia_spiralis"
   },
@@ -16960,7 +16960,7 @@
    "wikipedia": "https://en.wikipedia.org/wiki/Dasylirion"
   },
   "spinifex": {
-   "asset": "spinifex-1.0.0.zip",
+   "asset": "spinifex-1.0.1.zip",
    "bytes": 1696,
    "common_names": {
     "en": [
@@ -16983,20 +16983,20 @@
     "spinifex.leaves_grass_spinifex.uv.bin": "2015b253c4898841353d9d022006ba23e578321960eb381850e1ae3ab342da14"
    },
    "licence": "CC-BY-4.0",
-   "model_sha256": "3fb6aaf28123f9b5046612a30e7e7ba348b4417b46f7db9da6bc9c0da2cecd9a",
+   "model_sha256": "afdb8575d2f08d660c91d2562eb7eb02cd98c6d889ea86412728d622474df3df",
    "scientific_name": "Spinifex sericeus",
-   "sha256": "6f3a43eb87c17ef1a3c86b8ddae2ce7ce822ec06845e90d258b70ca709ea1e56",
+   "sha256": "2db41e06aef941fd4eb0f357dcc4f3948af61abd2066a0c0875c400131392c33",
    "source": "generated",
    "textures": [
     "leaf_grass_spinifex.png"
    ],
-   "url": "https://github.com/MatthewDWilson/3DGeo-Flora/releases/download/v1.48.0/spinifex-1.0.0.zip",
-   "version": "1.0.0",
+   "url": "https://github.com/MatthewDWilson/3DGeo-Flora/releases/download/v1.50.0/spinifex-1.0.1.zip",
+   "version": "1.0.1",
    "wikidata": "Q7577558",
    "wikipedia": "https://en.wikipedia.org/wiki/Spinifex_sericeus"
   },
   "spinifex_flowering": {
-   "asset": "spinifex_flowering-1.0.0.zip",
+   "asset": "spinifex_flowering-1.0.1.zip",
    "bytes": 2942,
    "common_names": {
     "en": [
@@ -17027,16 +17027,16 @@
     "spinifex_flowering.leaves_grass_spinifex.uv.bin": "2015b253c4898841353d9d022006ba23e578321960eb381850e1ae3ab342da14"
    },
    "licence": "CC-BY-4.0",
-   "model_sha256": "19f8a58f2ae056d7249e6317582fc27fc4773316d6e89c580006fc7274bd8f67",
+   "model_sha256": "fb7d7265d8400a6341e05e0a16faf52e64539ede6c401e81ec14feba283a1926",
    "scientific_name": "Spinifex sericeus",
-   "sha256": "7cdf073eaa129f4064fc59ca4742154f25f3bbbaff4c939314d37bde8c06d8f5",
+   "sha256": "720adaf86059b8318cb78844955a26a639f98c264ed05ce249ec43810c515b64",
    "source": "generated",
    "textures": [
     "flower_spinifex.png",
     "leaf_grass_spinifex.png"
    ],
-   "url": "https://github.com/MatthewDWilson/3DGeo-Flora/releases/download/v1.48.0/spinifex_flowering-1.0.0.zip",
-   "version": "1.0.0",
+   "url": "https://github.com/MatthewDWilson/3DGeo-Flora/releases/download/v1.50.0/spinifex_flowering-1.0.1.zip",
+   "version": "1.0.1",
    "wikidata": "Q7577558",
    "wikipedia": "https://en.wikipedia.org/wiki/Spinifex_sericeus"
   },
@@ -17946,7 +17946,7 @@
    "wikidata": "Q2716902"
   },
   "toetoe": {
-   "asset": "toetoe-1.0.0.zip",
+   "asset": "toetoe-1.0.1.zip",
    "bytes": 1643,
    "common_names": {
     "en": [
@@ -17969,21 +17969,21 @@
     "toetoe.leaves_grass_toetoe.uv.bin": "2015b253c4898841353d9d022006ba23e578321960eb381850e1ae3ab342da14"
    },
    "licence": "CC-BY-4.0",
-   "model_sha256": "77938eb8c8af29a440ee200fcbc6891c98eecb0b8e621f4210c0d62a2ab92da9",
+   "model_sha256": "a2f772ae6f9f7098eddb07eb9f4bf940e10cae2c8b76fafb2eb3c23c0e0cde76",
    "scientific_name": "Austroderia richardii",
-   "sha256": "497a5ca6b1547522e437bbfc58f1c49c6881925b7b61c53aee5945d942658b25",
+   "sha256": "cf22610113d5759ac7f53a8e48c891506873d19b3b58f6feebf492d016749afc",
    "source": "generated",
    "textures": [
     "leaf_grass_toetoe.png"
    ],
-   "url": "https://github.com/MatthewDWilson/3DGeo-Flora/releases/download/v1.48.0/toetoe-1.0.0.zip",
-   "version": "1.0.0",
+   "url": "https://github.com/MatthewDWilson/3DGeo-Flora/releases/download/v1.50.0/toetoe-1.0.1.zip",
+   "version": "1.0.1",
    "wikidata": "Q4825625",
    "wikipedia": "https://en.wikipedia.org/wiki/Austroderia_richardii"
   },
   "toetoe_flowering": {
-   "asset": "toetoe_flowering-1.0.0.zip",
-   "bytes": 2828,
+   "asset": "toetoe_flowering-1.0.1.zip",
+   "bytes": 2829,
    "common_names": {
     "en": [
      "toetoe"
@@ -18013,16 +18013,16 @@
     "toetoe_flowering.leaves_grass_toetoe.uv.bin": "2015b253c4898841353d9d022006ba23e578321960eb381850e1ae3ab342da14"
    },
    "licence": "CC-BY-4.0",
-   "model_sha256": "c6ef8ab51f31f7faf8ecdffda03bc1797ef43e007d3752effdd34a7dd57a5e9f",
+   "model_sha256": "933c0dd5677ba28bca8b558c1f980e6cce49db425e9dde0dc6cc65ae39cf25ab",
    "scientific_name": "Austroderia richardii",
-   "sha256": "866bcb4531ecadeb69b8600cd9fea0ffd1a642324c4e481ed3ccaec48673163b",
+   "sha256": "3ba9cba42bdf2995bfb8b3543081d902883f7a3e5569179e1afb1f5f9d12dd4f",
    "source": "generated",
    "textures": [
     "flower_toetoe.png",
     "leaf_grass_toetoe.png"
    ],
-   "url": "https://github.com/MatthewDWilson/3DGeo-Flora/releases/download/v1.48.0/toetoe_flowering-1.0.0.zip",
-   "version": "1.0.0",
+   "url": "https://github.com/MatthewDWilson/3DGeo-Flora/releases/download/v1.50.0/toetoe_flowering-1.0.1.zip",
+   "version": "1.0.1",
    "wikidata": "Q4825625",
    "wikipedia": "https://en.wikipedia.org/wiki/Austroderia_richardii"
   },
@@ -18149,8 +18149,8 @@
    "wikipedia": "https://en.wikipedia.org/wiki/Cyathea"
   },
   "triodia_hummock": {
-   "asset": "triodia_hummock-1.0.0.zip",
-   "bytes": 2021,
+   "asset": "triodia_hummock-1.1.0.zip",
+   "bytes": 2093,
    "common_names": {
     "en": [
      "hard spinifex"
@@ -18163,27 +18163,27 @@
    },
    "files": {
     "triodia_hummock.json": "e8abcac6c30218d44cd1ebaba0d5dc7ce9c8cd454a019141a40683faa54250ae",
-    "triodia_hummock.leaves_grass_triodia_hummock.index.bin": "6751b821fb9f5d175fe49d02b0dc871f49afc84cd34636d1017e724627d2c340",
-    "triodia_hummock.leaves_grass_triodia_hummock.normal.bin": "f13cbd51fdcacdebcf2dd6842e107b1ae5cb92d5e1c8003e4efa3941117c3d61",
-    "triodia_hummock.leaves_grass_triodia_hummock.position.bin": "43d1623818f391194cbd069218543890c6bedc108ac0cbeac32df3402a44740f",
+    "triodia_hummock.leaves_grass_triodia_hummock.index.bin": "8b26bf9942256b715db1c8f55511a6a1296df77611a8e38971d44f265144d7c3",
+    "triodia_hummock.leaves_grass_triodia_hummock.normal.bin": "af4a92841205ccb5381e0ce89396be14fb29ba3ca31a4a963567f12bd71ed0cf",
+    "triodia_hummock.leaves_grass_triodia_hummock.position.bin": "45e8d2283df7b29f8ab451a6d652f1711663a693ef954a81038bb86a7bb0c28b",
     "triodia_hummock.leaves_grass_triodia_hummock.uv.bin": "d499307b411698ec3197db726b15da8a4e94b8fb7080192345a9a492bbbedcd2"
    },
    "licence": "CC-BY-4.0",
-   "model_sha256": "74ea5a7163fa72e98a0ad11b9fc8c49e6fa86d5f8deddcf9f2e26b5a6cb959e6",
+   "model_sha256": "c99126dbc3f8c1d1edee69625d31ab7cf1e125ce1fdd02b1a48e570c6f13af06",
    "scientific_name": "Triodia basedowii",
-   "sha256": "4f90cb6886bf13b804a122a2104186e706ce812af925a06f5fca86e74c91d853",
+   "sha256": "c2b4995969e8bab96bb9383257d35c785dffbc52722e660231cd0cb5adf9e453",
    "source": "generated",
    "textures": [
     "leaf_grass_triodia_hummock.png"
    ],
-   "url": "https://github.com/MatthewDWilson/3DGeo-Flora/releases/download/v1.48.0/triodia_hummock-1.0.0.zip",
-   "version": "1.0.0",
+   "url": "https://github.com/MatthewDWilson/3DGeo-Flora/releases/download/v1.50.0/triodia_hummock-1.1.0.zip",
+   "version": "1.1.0",
    "wikidata": "Q15510216",
    "wikipedia": "https://en.wikipedia.org/wiki/Triodia_basedowii"
   },
   "triodia_hummock_flowering": {
-   "asset": "triodia_hummock_flowering-1.0.0.zip",
-   "bytes": 3268,
+   "asset": "triodia_hummock_flowering-1.1.0.zip",
+   "bytes": 3345,
    "common_names": {
     "en": [
      "hard spinifex"
@@ -18196,26 +18196,26 @@
    },
    "files": {
     "triodia_hummock_flowering.heads_grass_triodia_hummock.index.bin": "1412af103f3fc4b58e09e94fa0accb328851e2ae53dc0f517ca101ccc0952385",
-    "triodia_hummock_flowering.heads_grass_triodia_hummock.normal.bin": "3237e0087f2533fec3d8c49461bddffab6458a5cdfebe2480adfc8fc1345b34b",
-    "triodia_hummock_flowering.heads_grass_triodia_hummock.position.bin": "f7c1bb8e96cd1475b8722cf0e821f61ec63f86ab2557cfaa34027038ea77b206",
+    "triodia_hummock_flowering.heads_grass_triodia_hummock.normal.bin": "d3b98fd8159a30ea0cd3089aed1bbc94db623053f020b0d1d07dcf95f895a8b2",
+    "triodia_hummock_flowering.heads_grass_triodia_hummock.position.bin": "33b27cbf15160cb4f669f16c71becb80bc57fbf8858877ba62f98ddbd3c3d4c2",
     "triodia_hummock_flowering.heads_grass_triodia_hummock.uv.bin": "6de61dbf7e5457fd887fad6e3601281ca39d916c7f8ea018159fab70cf388ce1",
     "triodia_hummock_flowering.json": "7528f52d31276086c48d39505cd44ec934132a93e69017cb10fed4fa82ba1f59",
-    "triodia_hummock_flowering.leaves_grass_triodia_hummock.index.bin": "6751b821fb9f5d175fe49d02b0dc871f49afc84cd34636d1017e724627d2c340",
-    "triodia_hummock_flowering.leaves_grass_triodia_hummock.normal.bin": "db7d3c14aa36a982b49c39445f7532c2188146d9dc9b209e3f5b5a1f9165bbe0",
-    "triodia_hummock_flowering.leaves_grass_triodia_hummock.position.bin": "c9ad03faad1134cdd48fe1a960772258ce138595e4f44bf50f5a72e075dec318",
+    "triodia_hummock_flowering.leaves_grass_triodia_hummock.index.bin": "8b26bf9942256b715db1c8f55511a6a1296df77611a8e38971d44f265144d7c3",
+    "triodia_hummock_flowering.leaves_grass_triodia_hummock.normal.bin": "73a81deb58bcb9b3c6a0b5f80a1186e5e458244cbc632bd72823a0101db158b4",
+    "triodia_hummock_flowering.leaves_grass_triodia_hummock.position.bin": "48cb93c8af68acebd6929ad72bc0928eab8753c1ec430397e3008e50a9721421",
     "triodia_hummock_flowering.leaves_grass_triodia_hummock.uv.bin": "d499307b411698ec3197db726b15da8a4e94b8fb7080192345a9a492bbbedcd2"
    },
    "licence": "CC-BY-4.0",
-   "model_sha256": "dbc0794c2ab37e45850b129ac56761efa78e1d2bebe7ecc0956579d0878937d4",
+   "model_sha256": "5b735a68fff1e54bbe8b0aba7cfb1fbc113bfe891f0fb7adad619ae8033ae1bc",
    "scientific_name": "Triodia basedowii",
-   "sha256": "ad52245973606665294e587e3c52ebf3d44a71a22c6314cb1f548be7a2c5909d",
+   "sha256": "08503b9f44c582ee984de6b4e7c55b8ff33d11266d0ddf78832ec58b419a71b8",
    "source": "generated",
    "textures": [
     "heads_grass_triodia_hummock.png",
     "leaf_grass_triodia_hummock.png"
    ],
-   "url": "https://github.com/MatthewDWilson/3DGeo-Flora/releases/download/v1.48.0/triodia_hummock_flowering-1.0.0.zip",
-   "version": "1.0.0",
+   "url": "https://github.com/MatthewDWilson/3DGeo-Flora/releases/download/v1.50.0/triodia_hummock_flowering-1.1.0.zip",
+   "version": "1.1.0",
    "wikidata": "Q15510216",
    "wikipedia": "https://en.wikipedia.org/wiki/Triodia_basedowii"
   },
@@ -18338,7 +18338,7 @@
    "wikipedia": "https://en.wikipedia.org/wiki/Koompassia_excelsa"
   },
   "tussock_red": {
-   "asset": "tussock_red-1.0.0.zip",
+   "asset": "tussock_red-1.0.1.zip",
    "bytes": 1732,
    "common_names": {
     "en": [
@@ -18358,20 +18358,20 @@
     "tussock_red.leaves_grass_tussock_red.uv.bin": "2015b253c4898841353d9d022006ba23e578321960eb381850e1ae3ab342da14"
    },
    "licence": "CC-BY-4.0",
-   "model_sha256": "bd7c83b4eccc4f9679c18c79650bd3892a92004cad405b461aaa8bb9fc15f15e",
+   "model_sha256": "53b20962d2551765f33caf39846e2ee313b1cb3cb50fb276f3d2997da5da7719",
    "scientific_name": "Chionochloa rubra",
-   "sha256": "edd396c2f51b099645de0032b505664239368bb7348e97a152db86dd74ab98d9",
+   "sha256": "6bae66a54d916e21d81a5004bd44fa59510574b0ec1ab8e2e64ce3453b7646ca",
    "source": "generated",
    "textures": [
     "leaf_grass_tussock_red.png"
    ],
-   "url": "https://github.com/MatthewDWilson/3DGeo-Flora/releases/download/v1.48.0/tussock_red-1.0.0.zip",
-   "version": "1.0.0",
+   "url": "https://github.com/MatthewDWilson/3DGeo-Flora/releases/download/v1.50.0/tussock_red-1.0.1.zip",
+   "version": "1.0.1",
    "wikidata": "Q5101430",
    "wikipedia": "https://en.wikipedia.org/wiki/Chionochloa_rubra"
   },
   "tussock_red_flowering": {
-   "asset": "tussock_red_flowering-1.0.0.zip",
+   "asset": "tussock_red_flowering-1.0.1.zip",
    "bytes": 2876,
    "common_names": {
     "en": [
@@ -18399,21 +18399,21 @@
     "tussock_red_flowering.leaves_grass_tussock_red.uv.bin": "2015b253c4898841353d9d022006ba23e578321960eb381850e1ae3ab342da14"
    },
    "licence": "CC-BY-4.0",
-   "model_sha256": "501a1c405f04846605be2373a2848d903075d588c2b043d8a22bb7b7ce5520ba",
+   "model_sha256": "26ad50e92c01353ec3ece3b3a400c6d356cdd155c295dde6b080c0cbb33cb004",
    "scientific_name": "Chionochloa rubra",
-   "sha256": "b1ab4db9353339e212c7083f202d4462c77f461e32970f8bb2d91d85fba3466c",
+   "sha256": "eedf31d91ecd0b70fe7785ac14636a55a9d083e793f79661699291eb713de2d0",
    "source": "generated",
    "textures": [
     "flower_tussock_red.png",
     "leaf_grass_tussock_red.png"
    ],
-   "url": "https://github.com/MatthewDWilson/3DGeo-Flora/releases/download/v1.48.0/tussock_red_flowering-1.0.0.zip",
-   "version": "1.0.0",
+   "url": "https://github.com/MatthewDWilson/3DGeo-Flora/releases/download/v1.50.0/tussock_red_flowering-1.0.1.zip",
+   "version": "1.0.1",
    "wikidata": "Q5101430",
    "wikipedia": "https://en.wikipedia.org/wiki/Chionochloa_rubra"
   },
   "tussock_silver": {
-   "asset": "tussock_silver-1.0.0.zip",
+   "asset": "tussock_silver-1.0.1.zip",
    "bytes": 2551,
    "common_names": {
     "en": [
@@ -18444,16 +18444,16 @@
     "tussock_silver.leaves_grass_tussock_silver.uv.bin": "6de61dbf7e5457fd887fad6e3601281ca39d916c7f8ea018159fab70cf388ce1"
    },
    "licence": "CC-BY-4.0",
-   "model_sha256": "9f84416dbeeb93a9d3dbee890e0ceae4c57cb7d2d75b4d54be2f70bab670f853",
+   "model_sha256": "b2e75f883c8e036cc983c71b8412d54ebb276bf7e2542fa1bb2d93a8261ca195",
    "scientific_name": "Poa cita",
-   "sha256": "c005dd350d93bbdeff2fefc4b2cdd411ef62223716896d7b8ed998ef72e4d86c",
+   "sha256": "155e9719ddb3faa7199273f3efd9cfef27e14b38803389639e74115f215fa929",
    "source": "generated",
    "textures": [
     "flower_tussock_silver.png",
     "leaf_grass_tussock_silver.png"
    ],
-   "url": "https://github.com/MatthewDWilson/3DGeo-Flora/releases/download/v1.48.0/tussock_silver-1.0.0.zip",
-   "version": "1.0.0",
+   "url": "https://github.com/MatthewDWilson/3DGeo-Flora/releases/download/v1.50.0/tussock_silver-1.0.1.zip",
+   "version": "1.0.1",
    "wikidata": "Q15513999",
    "wikipedia": "https://en.wikipedia.org/wiki/Poa_cita"
   },
@@ -19368,7 +19368,7 @@
    "wikipedia": "https://en.wikipedia.org/wiki/Zelkova_serrata"
   }
  },
- "release": "v1.49.0",
+ "release": "v1.50.0",
  "textures": {
   "bark.png": {
    "asset": "1da7097bf79e16e0ffa8a58ff3bb28d49d2c9ddc287a332b69e6ea1755845ea6.png",
@@ -21661,12 +21661,12 @@
    "url": "https://github.com/MatthewDWilson/3DGeo-Flora/releases/download/v1.49.0/8666636b519d9891017d5839b4844348d9c03e4a9885e53c00ad6c94c3b85449.png"
   },
   "flower_bluestem_little.png": {
-   "asset": "23444dc318a07eb9a414b5f2b6327e114cdf50bc8c5513d661bdce1b78ce2bd7.png",
-   "bytes": 12280,
+   "asset": "59e82e2df2393fa007877fa7bac95cc380df982aa3deacc2234355d006ac0eb7.png",
+   "bytes": 15981,
    "credit": "3DGeo-Flora contributors",
    "licence": "CC-BY-4.0",
-   "sha256": "23444dc318a07eb9a414b5f2b6327e114cdf50bc8c5513d661bdce1b78ce2bd7",
-   "url": "https://github.com/MatthewDWilson/3DGeo-Flora/releases/download/v1.45.0/23444dc318a07eb9a414b5f2b6327e114cdf50bc8c5513d661bdce1b78ce2bd7.png"
+   "sha256": "59e82e2df2393fa007877fa7bac95cc380df982aa3deacc2234355d006ac0eb7",
+   "url": "https://github.com/MatthewDWilson/3DGeo-Flora/releases/download/v1.50.0/59e82e2df2393fa007877fa7bac95cc380df982aa3deacc2234355d006ac0eb7.png"
   },
   "flower_bougainvillea.png": {
    "asset": "5e525c4992be59adc152fb9ea6c7c3c27aa387a510923f2595393aa79948a03f.png",
@@ -21731,12 +21731,12 @@
    "url": "https://github.com/MatthewDWilson/3DGeo-Flora/releases/download/v1.48.0/bcc275b3cba4970eaff8d58b7342abe15b8e3a708a4f19c3b006ffb14dc76e23.png"
   },
   "flower_grass_rough.png": {
-   "asset": "b7a002470b9f6f5fe64c28dbbcd2e46ed60d4165dbf588bceb9810be883822ee.png",
-   "bytes": 10885,
+   "asset": "ef289e1cbf5f87278a6771732319b143931e1fe94f22909db0155983f7fa293b.png",
+   "bytes": 8362,
    "credit": "3DGeo-Flora contributors",
    "licence": "CC-BY-4.0",
-   "sha256": "b7a002470b9f6f5fe64c28dbbcd2e46ed60d4165dbf588bceb9810be883822ee",
-   "url": "https://github.com/MatthewDWilson/3DGeo-Flora/releases/download/v1.45.0/b7a002470b9f6f5fe64c28dbbcd2e46ed60d4165dbf588bceb9810be883822ee.png"
+   "sha256": "ef289e1cbf5f87278a6771732319b143931e1fe94f22909db0155983f7fa293b",
+   "url": "https://github.com/MatthewDWilson/3DGeo-Flora/releases/download/v1.50.0/ef289e1cbf5f87278a6771732319b143931e1fe94f22909db0155983f7fa293b.png"
   },
   "flower_harakeke.png": {
    "asset": "13b5558735cf3bb45abd6c5acc8d7d4678b020673a3f85268fc18ccf1a763795.png",
@@ -21849,12 +21849,12 @@
    "url": "https://github.com/MatthewDWilson/3DGeo-Flora/releases/download/v1.45.0/c7eda313668c5549149bbcc285a6148d374fb7a1d6831c2ab88e79e7f18dce42.png"
   },
   "flower_marram.png": {
-   "asset": "cfb92fc1fb68c4ea353d0ab1602f2a35e5a5023597d1b5e97601d7a18f1153b2.png",
-   "bytes": 11507,
+   "asset": "546ddb8857c654fb98c46246bbb78d8434b8a3173214ad840478bcb4b7e33462.png",
+   "bytes": 6095,
    "credit": "3DGeo-Flora contributors",
    "licence": "CC-BY-4.0",
-   "sha256": "cfb92fc1fb68c4ea353d0ab1602f2a35e5a5023597d1b5e97601d7a18f1153b2",
-   "url": "https://github.com/MatthewDWilson/3DGeo-Flora/releases/download/v1.45.0/cfb92fc1fb68c4ea353d0ab1602f2a35e5a5023597d1b5e97601d7a18f1153b2.png"
+   "sha256": "546ddb8857c654fb98c46246bbb78d8434b8a3173214ad840478bcb4b7e33462",
+   "url": "https://github.com/MatthewDWilson/3DGeo-Flora/releases/download/v1.50.0/546ddb8857c654fb98c46246bbb78d8434b8a3173214ad840478bcb4b7e33462.png"
   },
   "flower_oleander.png": {
    "asset": "d7751c0406503ded4a1fc84f01821149328e94f571f59ce06f1f6e1efde5c158.png",
@@ -21997,20 +21997,20 @@
    "url": "https://github.com/MatthewDWilson/3DGeo-Flora/releases/download/v1.45.0/fc0967bc81f57de4929620b324f101bca96dc135ca5d04585ef60550274794c2.png"
   },
   "flower_tussock_red.png": {
-   "asset": "f759bb011fdc5a96ae940244094d39f68a811c4d4de2d3960b71fa37d40ebf94.png",
-   "bytes": 11754,
+   "asset": "6f2dda1e9e99450e6a965f2dc9356b4619ce19749ca8d29a0ff02ce32d6e1006.png",
+   "bytes": 28851,
    "credit": "3DGeo-Flora contributors",
    "licence": "CC-BY-4.0",
-   "sha256": "f759bb011fdc5a96ae940244094d39f68a811c4d4de2d3960b71fa37d40ebf94",
-   "url": "https://github.com/MatthewDWilson/3DGeo-Flora/releases/download/v1.45.0/f759bb011fdc5a96ae940244094d39f68a811c4d4de2d3960b71fa37d40ebf94.png"
+   "sha256": "6f2dda1e9e99450e6a965f2dc9356b4619ce19749ca8d29a0ff02ce32d6e1006",
+   "url": "https://github.com/MatthewDWilson/3DGeo-Flora/releases/download/v1.50.0/6f2dda1e9e99450e6a965f2dc9356b4619ce19749ca8d29a0ff02ce32d6e1006.png"
   },
   "flower_tussock_silver.png": {
-   "asset": "20647cdd953dca7f3e8252956f095b08ed77a585db1755ad82e6d1abfea87b91.png",
-   "bytes": 11315,
+   "asset": "862b2d153471931de8ff303389587e927be7535a9de2b2bbb16c8be9c1f8cb2a.png",
+   "bytes": 33571,
    "credit": "3DGeo-Flora contributors",
    "licence": "CC-BY-4.0",
-   "sha256": "20647cdd953dca7f3e8252956f095b08ed77a585db1755ad82e6d1abfea87b91",
-   "url": "https://github.com/MatthewDWilson/3DGeo-Flora/releases/download/v1.45.0/20647cdd953dca7f3e8252956f095b08ed77a585db1755ad82e6d1abfea87b91.png"
+   "sha256": "862b2d153471931de8ff303389587e927be7535a9de2b2bbb16c8be9c1f8cb2a",
+   "url": "https://github.com/MatthewDWilson/3DGeo-Flora/releases/download/v1.50.0/862b2d153471931de8ff303389587e927be7535a9de2b2bbb16c8be9c1f8cb2a.png"
   },
   "flower_viburnum_opulus.png": {
    "asset": "cc97a77424cbc993601f6ae1276584a598d2f48d2947801ec0ebf71bdd87e20c.png",
@@ -23295,132 +23295,132 @@
    "url": "https://github.com/MatthewDWilson/3DGeo-Flora/releases/download/v1.45.0/b6e1b82f50cb5d4948b17d59c1b446901f5fd1f641467d2efb8a7334c26becc7.png"
   },
   "leaf_grass_alang_alang.png": {
-   "asset": "87d7570ac00bc502cfd3c1ae65d1f2563cf3d725e93b3adf02e085a8c14cd101.png",
-   "bytes": 10029,
+   "asset": "78c190039f1dbe43fe0bf40713695dba3130218efce3b447f0af067c79c6420d.png",
+   "bytes": 58245,
    "credit": "3DGeo-Flora contributors",
    "licence": "CC-BY-4.0",
-   "sha256": "87d7570ac00bc502cfd3c1ae65d1f2563cf3d725e93b3adf02e085a8c14cd101",
-   "url": "https://github.com/MatthewDWilson/3DGeo-Flora/releases/download/v1.45.0/87d7570ac00bc502cfd3c1ae65d1f2563cf3d725e93b3adf02e085a8c14cd101.png"
+   "sha256": "78c190039f1dbe43fe0bf40713695dba3130218efce3b447f0af067c79c6420d",
+   "url": "https://github.com/MatthewDWilson/3DGeo-Flora/releases/download/v1.50.0/78c190039f1dbe43fe0bf40713695dba3130218efce3b447f0af067c79c6420d.png"
   },
   "leaf_grass_bluestem_little.png": {
-   "asset": "95d730950392265a4ac0d8b748ac04b7bed9bd22e4686fe0477533cb32e856d3.png",
-   "bytes": 10389,
+   "asset": "6d1f89e2867f759d5981c656ef457617f9bdfb87c51581fc45e4045b5bfc2d55.png",
+   "bytes": 81468,
    "credit": "3DGeo-Flora contributors",
    "licence": "CC-BY-4.0",
-   "sha256": "95d730950392265a4ac0d8b748ac04b7bed9bd22e4686fe0477533cb32e856d3",
-   "url": "https://github.com/MatthewDWilson/3DGeo-Flora/releases/download/v1.45.0/95d730950392265a4ac0d8b748ac04b7bed9bd22e4686fe0477533cb32e856d3.png"
+   "sha256": "6d1f89e2867f759d5981c656ef457617f9bdfb87c51581fc45e4045b5bfc2d55",
+   "url": "https://github.com/MatthewDWilson/3DGeo-Flora/releases/download/v1.50.0/6d1f89e2867f759d5981c656ef457617f9bdfb87c51581fc45e4045b5bfc2d55.png"
   },
   "leaf_grass_deergrass.png": {
-   "asset": "1e55011d7380c6331a2221efbed9e8fa96343c5df16ae7e312c0b5df1ba2f978.png",
-   "bytes": 118218,
+   "asset": "38d9c3e08061115771a6cc8e4d41ccd59bdb375ead374e4384b7dba82bc9a9b2.png",
+   "bytes": 145752,
    "credit": "3DGeo-Flora contributors",
    "licence": "CC-BY-4.0",
-   "sha256": "1e55011d7380c6331a2221efbed9e8fa96343c5df16ae7e312c0b5df1ba2f978",
-   "url": "https://github.com/MatthewDWilson/3DGeo-Flora/releases/download/v1.45.0/1e55011d7380c6331a2221efbed9e8fa96343c5df16ae7e312c0b5df1ba2f978.png"
+   "sha256": "38d9c3e08061115771a6cc8e4d41ccd59bdb375ead374e4384b7dba82bc9a9b2",
+   "url": "https://github.com/MatthewDWilson/3DGeo-Flora/releases/download/v1.50.0/38d9c3e08061115771a6cc8e4d41ccd59bdb375ead374e4384b7dba82bc9a9b2.png"
   },
   "leaf_grass_desert_bunchgrass.png": {
-   "asset": "52ede4ee43566f5abb5930c3e996919d6032d5c5f01beb106b8c1668552d7953.png",
-   "bytes": 63535,
+   "asset": "49dadd4055ea5d39e32d36b9b955ff26682b391f4141ccd05d7f06de6c8addd6.png",
+   "bytes": 88156,
    "credit": "3DGeo-Flora contributors",
    "licence": "CC-BY-4.0",
-   "sha256": "52ede4ee43566f5abb5930c3e996919d6032d5c5f01beb106b8c1668552d7953",
-   "url": "https://github.com/MatthewDWilson/3DGeo-Flora/releases/download/v1.48.0/52ede4ee43566f5abb5930c3e996919d6032d5c5f01beb106b8c1668552d7953.png"
+   "sha256": "49dadd4055ea5d39e32d36b9b955ff26682b391f4141ccd05d7f06de6c8addd6",
+   "url": "https://github.com/MatthewDWilson/3DGeo-Flora/releases/download/v1.50.0/49dadd4055ea5d39e32d36b9b955ff26682b391f4141ccd05d7f06de6c8addd6.png"
   },
   "leaf_grass_grass_rough.png": {
-   "asset": "d5f0c0f458324e94e864d2af9d44ad8a41562045881be929c4211345d7ce1d03.png",
-   "bytes": 10558,
+   "asset": "d7e1e71321662b1a8cce8db620f11682403a95fd71b6ba248e1173f525d0c8af.png",
+   "bytes": 95444,
    "credit": "3DGeo-Flora contributors",
    "licence": "CC-BY-4.0",
-   "sha256": "d5f0c0f458324e94e864d2af9d44ad8a41562045881be929c4211345d7ce1d03",
-   "url": "https://github.com/MatthewDWilson/3DGeo-Flora/releases/download/v1.45.0/d5f0c0f458324e94e864d2af9d44ad8a41562045881be929c4211345d7ce1d03.png"
+   "sha256": "d7e1e71321662b1a8cce8db620f11682403a95fd71b6ba248e1173f525d0c8af",
+   "url": "https://github.com/MatthewDWilson/3DGeo-Flora/releases/download/v1.50.0/d7e1e71321662b1a8cce8db620f11682403a95fd71b6ba248e1173f525d0c8af.png"
   },
   "leaf_grass_harakeke.png": {
-   "asset": "c2e9a010b337155352a1e0ec371b256b238ebec3544634b425e059b6d5db5b04.png",
-   "bytes": 9820,
+   "asset": "361a1e7f8693e4761cc5a723a58daca0c55f54f70d0604f459873496558508c5.png",
+   "bytes": 18251,
    "credit": "3DGeo-Flora contributors",
    "licence": "CC-BY-4.0",
-   "sha256": "c2e9a010b337155352a1e0ec371b256b238ebec3544634b425e059b6d5db5b04",
-   "url": "https://github.com/MatthewDWilson/3DGeo-Flora/releases/download/v1.45.0/c2e9a010b337155352a1e0ec371b256b238ebec3544634b425e059b6d5db5b04.png"
+   "sha256": "361a1e7f8693e4761cc5a723a58daca0c55f54f70d0604f459873496558508c5",
+   "url": "https://github.com/MatthewDWilson/3DGeo-Flora/releases/download/v1.50.0/361a1e7f8693e4761cc5a723a58daca0c55f54f70d0604f459873496558508c5.png"
   },
   "leaf_grass_kikuyu.png": {
-   "asset": "7361c1ec90e179c500cdf1e0379b5b3726b9d8c7b0fa1015c5b7922934b593a9.png",
-   "bytes": 61393,
+   "asset": "0e83aec0d2297fa87b2a863d41e81739329bd9e5d8f086a3f9c8f0c75763b5db.png",
+   "bytes": 86863,
    "credit": "3DGeo-Flora contributors",
    "licence": "CC-BY-4.0",
-   "sha256": "7361c1ec90e179c500cdf1e0379b5b3726b9d8c7b0fa1015c5b7922934b593a9",
-   "url": "https://github.com/MatthewDWilson/3DGeo-Flora/releases/download/v1.45.0/7361c1ec90e179c500cdf1e0379b5b3726b9d8c7b0fa1015c5b7922934b593a9.png"
+   "sha256": "0e83aec0d2297fa87b2a863d41e81739329bd9e5d8f086a3f9c8f0c75763b5db",
+   "url": "https://github.com/MatthewDWilson/3DGeo-Flora/releases/download/v1.50.0/0e83aec0d2297fa87b2a863d41e81739329bd9e5d8f086a3f9c8f0c75763b5db.png"
   },
   "leaf_grass_marram.png": {
-   "asset": "def270c4ce2c99fec0ebade73437c649e2bbd567506cd41e6d8f35f8e43df650.png",
-   "bytes": 11290,
+   "asset": "60b20859e265f9fbfef5a9300cd8d31b9e313e878f6207985ae7b7d94db5b5e6.png",
+   "bytes": 114212,
    "credit": "3DGeo-Flora contributors",
    "licence": "CC-BY-4.0",
-   "sha256": "def270c4ce2c99fec0ebade73437c649e2bbd567506cd41e6d8f35f8e43df650",
-   "url": "https://github.com/MatthewDWilson/3DGeo-Flora/releases/download/v1.45.0/def270c4ce2c99fec0ebade73437c649e2bbd567506cd41e6d8f35f8e43df650.png"
+   "sha256": "60b20859e265f9fbfef5a9300cd8d31b9e313e878f6207985ae7b7d94db5b5e6",
+   "url": "https://github.com/MatthewDWilson/3DGeo-Flora/releases/download/v1.50.0/60b20859e265f9fbfef5a9300cd8d31b9e313e878f6207985ae7b7d94db5b5e6.png"
   },
   "leaf_grass_pampas.png": {
-   "asset": "10b0456a6fb32410305431d8087680f04b422c186575bca133691cc208902a18.png",
-   "bytes": 9986,
+   "asset": "3efe2ba234dc102fef1dd59c2cf08f5f8bdf787abe6cb7f44eddbc6b1bb3fc5e.png",
+   "bytes": 123825,
    "credit": "3DGeo-Flora contributors",
    "licence": "CC-BY-4.0",
-   "sha256": "10b0456a6fb32410305431d8087680f04b422c186575bca133691cc208902a18",
-   "url": "https://github.com/MatthewDWilson/3DGeo-Flora/releases/download/v1.45.0/10b0456a6fb32410305431d8087680f04b422c186575bca133691cc208902a18.png"
+   "sha256": "3efe2ba234dc102fef1dd59c2cf08f5f8bdf787abe6cb7f44eddbc6b1bb3fc5e",
+   "url": "https://github.com/MatthewDWilson/3DGeo-Flora/releases/download/v1.50.0/3efe2ba234dc102fef1dd59c2cf08f5f8bdf787abe6cb7f44eddbc6b1bb3fc5e.png"
   },
   "leaf_grass_paspalum.png": {
-   "asset": "4ab4692e0495f64950a1a5639cb24adc2a03fc151db758d7d55fca58fd3715eb.png",
-   "bytes": 25231,
+   "asset": "e481bb8e00409f81c9fe62ef5f140dcf2044d33469b38e6fa1b365ec43a19963.png",
+   "bytes": 39134,
    "credit": "3DGeo-Flora contributors",
    "licence": "CC-BY-4.0",
-   "sha256": "4ab4692e0495f64950a1a5639cb24adc2a03fc151db758d7d55fca58fd3715eb",
-   "url": "https://github.com/MatthewDWilson/3DGeo-Flora/releases/download/v1.45.0/4ab4692e0495f64950a1a5639cb24adc2a03fc151db758d7d55fca58fd3715eb.png"
+   "sha256": "e481bb8e00409f81c9fe62ef5f140dcf2044d33469b38e6fa1b365ec43a19963",
+   "url": "https://github.com/MatthewDWilson/3DGeo-Flora/releases/download/v1.50.0/e481bb8e00409f81c9fe62ef5f140dcf2044d33469b38e6fa1b365ec43a19963.png"
   },
   "leaf_grass_pingao.png": {
-   "asset": "b8ee52b255781993feeb08dedd8212f81d33d9b79e275a7519885afb50ec7140.png",
-   "bytes": 82688,
+   "asset": "2138cc6058ddaa81ac30c4a26623c52e65c01eb249c8ab9ca0ea872213a32320.png",
+   "bytes": 106006,
    "credit": "3DGeo-Flora contributors",
    "licence": "CC-BY-4.0",
-   "sha256": "b8ee52b255781993feeb08dedd8212f81d33d9b79e275a7519885afb50ec7140",
-   "url": "https://github.com/MatthewDWilson/3DGeo-Flora/releases/download/v1.45.0/b8ee52b255781993feeb08dedd8212f81d33d9b79e275a7519885afb50ec7140.png"
+   "sha256": "2138cc6058ddaa81ac30c4a26623c52e65c01eb249c8ab9ca0ea872213a32320",
+   "url": "https://github.com/MatthewDWilson/3DGeo-Flora/releases/download/v1.50.0/2138cc6058ddaa81ac30c4a26623c52e65c01eb249c8ab9ca0ea872213a32320.png"
   },
   "leaf_grass_spinifex.png": {
-   "asset": "d6f02d201479e35357518cf1c1049871722876341bb77db74f108ef2ebecdfc4.png",
-   "bytes": 43706,
+   "asset": "54d8a0517d777f2abcad503a6a80d97f06075e108bfaeb6fe0790104da471d4f.png",
+   "bytes": 65471,
    "credit": "3DGeo-Flora contributors",
    "licence": "CC-BY-4.0",
-   "sha256": "d6f02d201479e35357518cf1c1049871722876341bb77db74f108ef2ebecdfc4",
-   "url": "https://github.com/MatthewDWilson/3DGeo-Flora/releases/download/v1.45.0/d6f02d201479e35357518cf1c1049871722876341bb77db74f108ef2ebecdfc4.png"
+   "sha256": "54d8a0517d777f2abcad503a6a80d97f06075e108bfaeb6fe0790104da471d4f",
+   "url": "https://github.com/MatthewDWilson/3DGeo-Flora/releases/download/v1.50.0/54d8a0517d777f2abcad503a6a80d97f06075e108bfaeb6fe0790104da471d4f.png"
   },
   "leaf_grass_toetoe.png": {
-   "asset": "3ca73e8dada86ee2f0b9c0fff61eb3335b7f857285ba446f1a332d9933e8f6e4.png",
-   "bytes": 10139,
+   "asset": "50fe6ed413db50bbd1a2d662af85fbf867a947a516264fe01846757de2bf1dda.png",
+   "bytes": 105212,
    "credit": "3DGeo-Flora contributors",
    "licence": "CC-BY-4.0",
-   "sha256": "3ca73e8dada86ee2f0b9c0fff61eb3335b7f857285ba446f1a332d9933e8f6e4",
-   "url": "https://github.com/MatthewDWilson/3DGeo-Flora/releases/download/v1.45.0/3ca73e8dada86ee2f0b9c0fff61eb3335b7f857285ba446f1a332d9933e8f6e4.png"
+   "sha256": "50fe6ed413db50bbd1a2d662af85fbf867a947a516264fe01846757de2bf1dda",
+   "url": "https://github.com/MatthewDWilson/3DGeo-Flora/releases/download/v1.50.0/50fe6ed413db50bbd1a2d662af85fbf867a947a516264fe01846757de2bf1dda.png"
   },
   "leaf_grass_triodia_hummock.png": {
-   "asset": "7dac73c703c3d16dab09ef1abdace3d66a3550666ab511e4fde0b1d5ecfcc689.png",
-   "bytes": 10402,
+   "asset": "6c3739372d6af1f3916ebf05369fa3fb4a0fa41a9a6e82516dda07dad4c53b0f.png",
+   "bytes": 152946,
    "credit": "3DGeo-Flora contributors",
    "licence": "CC-BY-4.0",
-   "sha256": "7dac73c703c3d16dab09ef1abdace3d66a3550666ab511e4fde0b1d5ecfcc689",
-   "url": "https://github.com/MatthewDWilson/3DGeo-Flora/releases/download/v1.45.0/7dac73c703c3d16dab09ef1abdace3d66a3550666ab511e4fde0b1d5ecfcc689.png"
+   "sha256": "6c3739372d6af1f3916ebf05369fa3fb4a0fa41a9a6e82516dda07dad4c53b0f",
+   "url": "https://github.com/MatthewDWilson/3DGeo-Flora/releases/download/v1.50.0/6c3739372d6af1f3916ebf05369fa3fb4a0fa41a9a6e82516dda07dad4c53b0f.png"
   },
   "leaf_grass_tussock_red.png": {
-   "asset": "23ec4b5834cc0eea5a45d1ac6f1021ba41678d3966f5199a1c69aad2b0ebc1e7.png",
-   "bytes": 9044,
+   "asset": "fc404024c48f3334b4972080a22838e5a8393ecc70e900a9ada4149cd612cfe3.png",
+   "bytes": 118379,
    "credit": "3DGeo-Flora contributors",
    "licence": "CC-BY-4.0",
-   "sha256": "23ec4b5834cc0eea5a45d1ac6f1021ba41678d3966f5199a1c69aad2b0ebc1e7",
-   "url": "https://github.com/MatthewDWilson/3DGeo-Flora/releases/download/v1.45.0/23ec4b5834cc0eea5a45d1ac6f1021ba41678d3966f5199a1c69aad2b0ebc1e7.png"
+   "sha256": "fc404024c48f3334b4972080a22838e5a8393ecc70e900a9ada4149cd612cfe3",
+   "url": "https://github.com/MatthewDWilson/3DGeo-Flora/releases/download/v1.50.0/fc404024c48f3334b4972080a22838e5a8393ecc70e900a9ada4149cd612cfe3.png"
   },
   "leaf_grass_tussock_silver.png": {
-   "asset": "baddf43ac42e086075c70fadfdb40e798ddefb1a8f965375794e0d7aec40df96.png",
-   "bytes": 9679,
+   "asset": "654ed3fb030d8028691b44dd1a0eea79bea6e3c1a9386ec3da3fd7678f60a0f5.png",
+   "bytes": 122301,
    "credit": "3DGeo-Flora contributors",
    "licence": "CC-BY-4.0",
-   "sha256": "baddf43ac42e086075c70fadfdb40e798ddefb1a8f965375794e0d7aec40df96",
-   "url": "https://github.com/MatthewDWilson/3DGeo-Flora/releases/download/v1.45.0/baddf43ac42e086075c70fadfdb40e798ddefb1a8f965375794e0d7aec40df96.png"
+   "sha256": "654ed3fb030d8028691b44dd1a0eea79bea6e3c1a9386ec3da3fd7678f60a0f5",
+   "url": "https://github.com/MatthewDWilson/3DGeo-Flora/releases/download/v1.50.0/654ed3fb030d8028691b44dd1a0eea79bea6e3c1a9386ec3da3fd7678f60a0f5.png"
   },
   "leaf_grevillea.png": {
    "asset": "5e3c6849e9ee505212a2b4d51da1377275acb16f312be843d46f01c464cc1323.png",
