@@ -361,7 +361,7 @@ Each was looked at on the aerial photo and in the LiDAR.
 **The fault** (register row 65, issue #361). A shed under a tree often has no point of the building class, so roofer makes no roof and the height came from the DSM. The DSM shows the top of the tree: a shed of 11 m² at Kaiapoi was drawn 11.0 m tall. In a survey without tree classes the height was the default of 6 m.
 
 **The rule** (`buildings/solid.py`, `under_trees`; `hidden_heights` in the stage; config `buildings.under_trees`). It looks at buildings without a roof from roofer, with too few building points, and with trees over at least `min_tree_share` (half) of the outline. Where the survey has no tree classes, it looks at those in which `solid_roofs` found no roof. Buildings under a mapped bridge are left out.
-1. **The roof under the leaves.** A laser pulse that gets through the leaves ends on the roof, so the last echoes are searched for a solid surface, as in the amendments above but from `min_area_m2` (2 m²). The lowest such surface gives the height if it covers at least `min_roof_share` (20%) of the outline. `height_source` is `lidar_percentile`.
+1. **The roof under the leaves.** A laser pulse that gets through the leaves ends on the roof, so the last echoes are searched for a solid surface, as in the amendments above but from `min_area_m2` (2 m²). The lowest such surface gives the height if it covers at least `min_roof_share` (20%) of the outline. `height_source` is `lidar_percentile`, and `reconstruction_method` says that the roof was seen under trees.
 2. **No roof seen:** the mapped height or storeys count, and without those a default. For an outline under `small_m2` (50 m²) that is `small_height_m` (3 m), else 6 m.
 3. **Never above the trees.** A height from step 2 is never more than the DSM shows over the building.
 
@@ -386,3 +386,4 @@ Each was looked at on the aerial photo and in the LiDAR.
 **The limits:**
 - A roof that no pulse reaches stays unknown: 26 buildings at Kaiapoi and 13 at Basel have a default height.
 - A flat layer of branches low in a tree can count as the roof.
+- Something else with a flat top, from 1.5 m up, can count as the roof too. Of the twelve lowest finds at Kaiapoi (1.7 to 2.1 m), at least eight are sheds on the aerial photo; in two outlines it shows a car or yard clutter (`454c98db`, `a44c9b75`). A limit of 2 m would lose real sheds.

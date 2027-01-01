@@ -1069,6 +1069,10 @@ def check_leaves(
     return removed
 
 
+#: ``reconstruction_method`` of a block whose roof was found under the leaves (ADR 0016).
+UNDER_TREES_METHOD = "lod1 extrusion (P70 of a roof seen under trees)"
+
+
 def hidden_heights(
     job: Mapping[str, Any],
     features: Mapping[str, Feature],
@@ -1309,6 +1313,8 @@ def process_batch(job: dict[str, Any]) -> dict[str, Any]:
         chosen: TriMesh | None = None
         block: TriMesh | None = None
         lod, method, source, conf = "LoD1", "lod1 extrusion (P70)", h.source, h.confidence
+        if fid in hidden and h.source == "lidar_percentile":
+            method = UNDER_TREES_METHOD
         if feat is None:
             reason = "not in roofer output"
         elif not attrs.get("rf_success", False):
