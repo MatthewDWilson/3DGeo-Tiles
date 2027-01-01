@@ -2,6 +2,69 @@
 
 All notable changes to 3DGeo-Tiles are recorded here. The format loosely follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions follow [Semantic Versioning](https://semver.org); see `VERSIONING.md` for the project's policy and why it starts at 0.1.0.
 
+## [0.320.0] — 2027-01-01
+
+### Fixed
+- **Stairs up to a footbridge climb all the way** (register row 79, #361). Bridge heights are smoothed over 10 m, which took off the top and the bottom of a climb: nine long stairs at Auckland got 67 to 87% of it, and short ones almost none. Stairs that the survey marks as a bridge are no longer smoothed. A spot without marks counts only if the stairs could reach it from every marked one.
+  - **Effect:** of the 25 stairs that the survey marks at Auckland, Zurich and Basel, 22 come closer to it, one stays the same and two get slightly worse (listed in #544).
+  - **Not fixed:** stairs that the survey doesn't mark (register row 78).
+
+## [0.319.0] — 2027-01-01
+
+### Fixed
+- **Short bridges under trees are no longer drawn up in the treetops** (register row 71, #361). Where the survey doesn't mark a bridge, its height comes from the highest thing above it. A bridge of at most 20 m that meets a road on the ground at both ends now starts and ends on the ground, and rises by at most 8% in between. Bridges that end at a building, stairs and railways are left out.
+  - **Effect:** 84 bridges at 9 of 13 sites come down by more than 0.3 m, in the median by 5.0 m and at most by 29.7 m; none goes up. In a random sample of 28 such bridges, 23 were right, 2 wrong (now left out, because they lead into a building) and 3 unclear.
+  - **Not fixed:** longer bridges under trees.
+- **Setting:** `transport.bridges.crossing`. The transport QA lists every bridge that it lowered (`bridges.crossings`) (ADR 0020 amendment).
+
+## [0.318.0] — 2027-01-01
+
+### Fixed
+- **Fences, walls and hedges made by the plot rule stop at streams** (register row 72, #361). Where the map gives a stream only as a line, the water stage draws it with a width, but the fence rule still used the bare line, which cut nothing. The rule now uses the same channel (`water.channel_width_m`), from the same function.
+  - **Effect:** 48 such lines crossed a stream by more than 1 m (Catalina 24, Tucson 10, Emmendingen 9, Kaiapoi 5), and none does now. Basel, Burlington and Ottawa don't change.
+  - **Not changed:** fences that the map itself draws over water.
+
+## [0.317.0] — 2027-01-01
+
+### Fixed
+- **Bridge decks stay below the trees, wires and sails over them** (register row 69, #361). Where the survey marks the bridge points and they cover at least half of a deck, the deck's height now comes from those points, not from the highest thing above. Such a deck may be as steep as 12% (`transport.bridges.max_grade_marked`), because the points show the deck itself. Everywhere else the rule is as before.
+  - **Effect:** 234 decks at 7 of the 13 sites move by more than 0.3 m. The mean error of the 621 marked decks against their own points falls from 0.48 to 0.11 m; three decks get worse by more than 0.5 m (listed in #493).
+  - **Not fixed:** decks that the survey doesn't mark, such as those at Emmendingen (register row 71).
+- **Setting:** `prepare.deck_classes` gives the survey's bridge classes for each source: 17, and 13 at Luxembourg (ADR 0020 amendment).
+
+## [0.316.0] — 2027-01-01
+
+### Fixed
+- **Stairs on footbridges keep their slope** (register row 70, #361). A bridge deck may not be steeper than 8%, a limit made for roads. Stairs mapped as bridges had it too, so they lay almost flat near the ground. They may now be as steep as 80% (`transport.bridges.max_grade_stairs`). Stairs without a bridge flag keep the road limit, because many of them are inside buildings, where the surface model shows the roof.
+  - **Effect:** 20 of the 62 stairs at the 13 sites change: 16 become right, one is unclear and three are still wrong (listed in #492).
+
+## [0.315.1] — 2027-01-01
+
+### Changed
+- **Natural-range filter, rule 3** (ADR 0151). This affects only `vegetation.species_from_land` and ground cover when switched on; default products don't change.
+  - A low plant's variants (`_flowering`, `_low`) are no longer added beside their base model. The stage that places the plant picks its variants itself, and before this their share was lost from the row.
+  - Only grasses 0.6 m or shorter are added to grassland and cropland as introduced pasture, so pampas and alang-alang no longer are.
+
+## [0.315.0] — 2027-01-01
+
+### Changed
+- **Beyond 150 m, each tree model is drawn in two crown colours instead of up to six** (#538, ADR 0101 amendment), a darker and a lighter one, chosen over the whole site so that the trees together stay as bright. At Kaiapoi a view needs 710 to 1,528 draw commands instead of 1,418 to 2,346, and a frame takes 60.3 ms instead of 66.6 ms on average. Trees nearer than 150 m keep all their colours. Sites with the mid-range level build their vegetation stage once more; that takes as long as before.
+
+## [0.314.3] — 2027-01-01
+
+### Fixed
+- **The frame-time bench (`?bench=1`) timed the Kaiapoi views on any site without viewpoints of its own,** where they look at empty ground, and said nothing. It now shows a warning in its status line and results (`warning`), naming the site. Found by the docs agent.
+
+## [0.314.2] — 2027-01-01
+
+### Changed
+- **The viewer's page is up to date** (`viewer/README.md`): how to start and use the viewer, every option in its web address (`time`, `season` and `sse` were missing), how to give a site its own viewpoints, and how to measure the speed. No code changes.
+
+## [0.314.1] — 2027-01-01
+
+### Added
+- **Ten more models of landmark buildings in New Zealand:** the Old Government Building, the Antigua Boat Sheds and McLean's Mansion in Christchurch, Alberton and St Paul's Church in Auckland, St Mary's Basilica in Invercargill, the Criterion Hotel in Oamaru, the Landing Service Building in Timaru, St Gerard's Church and Monastery in Wellington, and Mansion House on Kawau Island. They are made from open LiDAR and photographs, each with a record of its sources and rights (ADR 0156). No build uses them yet, so no product changes.
+
 ## [0.314.0] — 2027-01-01
 
 ### Changed

@@ -316,14 +316,15 @@ The table describes the first eight profiles. For the others, see the comments i
 
 ### Method
 
-`prepare` turns the locked raw sources into four products on the processing grid:
+`prepare` turns the locked raw sources into five products on the processing grid:
 
 - a DEM and a DSM. Without a DSM source, the DSM is made from the LiDAR (ADR 0065);
 - an RGB ortho mosaic, if an imagery source is locked;
 - a buffered building-footprint layer;
-- a cropped and reclassified LiDAR point cloud with height above ground.
+- a cropped and reclassified LiDAR point cloud with height above ground;
+- a deck surface: the heights of the bridge decks that the LiDAR survey marks (section 6).
 
-It has no upstream stage. Its fingerprint covers the lock entries of roles `dem`, `dsm`, `imagery`, `lidar` and `buildings`, the `prepare` section of `config/pipeline.yml`, the AOI and halo, the tile grid and the algorithm version, currently `"5"` ([ADR 0014](decisions/0014-m4-stage-runner-prepare-features.md)).
+It has no upstream stage. Its fingerprint covers the lock entries of roles `dem`, `dsm`, `imagery`, `lidar` and `buildings`, the `prepare` section of `config/pipeline.yml`, the AOI and halo, the tile grid and the algorithm version, currently `"6"` ([ADR 0014](decisions/0014-m4-stage-runner-prepare-features.md)).
 
 Each product is a named, resumable step of the stage workspace: `dem`, `dsm`, `ortho`, `footprints`, and one `lidar/<tile>` step per tile. If a build is killed, the rerun repeats only the unfinished steps.
 
@@ -458,6 +459,7 @@ The reclassification rule comes from the M3 evidence report. In the Kaiapoi surv
 - `three_dgeo_tiles/prepare/lidar.py:laz_name`: names the output tile.
 - `three_dgeo_tiles/prepare/lidar.py:pipeline_stages`, `where_clause`: build the PDAL stage list and the overlay condition.
 - `three_dgeo_tiles/prepare/lidar.py:tile_footprints`: writes the footprint subset for a tile's bounds.
+- `three_dgeo_tiles/prepare/deck_surface.py:tile_surface`, `merge`, `write_surface`: the surface bridge decks are measured on.
 - `three_dgeo_tiles/prepare/tall.py:TopFinder`, `restore_tops`: look for buildings whose top is in the noise classes while the tiles are prepared, then take those tops back, once per building over all its tiles (`building_top` decides).
 - `three_dgeo_tiles/prepare/lidar.py:reclassify_tile`: the worker. Unzips if needed, runs the pipeline (streaming in 1 M-point chunks where possible) and returns counts and histograms.
 - `three_dgeo_tiles/pipeline/runner.py:Workspace.step`, `Workspace.parallel_steps`, `atomic_output`: resumable steps, the spawned worker pool, and atomic file output.
@@ -1404,14 +1406,22 @@ The same `drape` function is used for deck tops, rail beds and water surfaces. E
 
 #### Bridge decks (ADR 0020)
 
-The prepared point cloud has no bridge-deck class, so deck height comes from the 1 m LiDAR DSM. `deck_profile` measures one profile per deck part:
+Deck height comes from the 1 m LiDAR DSM, or from the prepared **deck surface** (`prepare/deck_surface.py`, [ADR 0020](decisions/0020-m10-delivery-and-bridges.md), amendment of 1 January 2027) where the survey marks at least half of the deck's stations as a bridge (`prepare.deck_classes`: 17 in the ASPRS list, 13 in Luxembourg's survey). That surface is the median of the bridge points; nothing in the cells beside them; elsewhere the highest point that is no vegetation, wire, pylon or noise, and never more than the DSM. "DSM" in the steps below means the one that the deck uses. `deck_profile` measures one profile per deck part:
 
 1. **Stations** every `station_m` (2.0 m) along the centreline.
 2. **Samples:** at each station, 5 DSM samples across the deck, evenly spaced over ± min(width/4, `sample_half_width_m` = 1.5 m). The DSM is read by nearest pixel, with no gap filling. The station value is their median.
-3. **Gaps:** stations without DSM values are interpolated. A rolling centred median over `median_window` (5) stations removes lamp posts and vehicles. The profile is held at or above the DEM.
+3. **Gaps:** stations without DSM values are interpolated. A rolling centred median over `median_window` (5) stations removes lamp posts and vehicles. Stairs that the survey marks as a bridge are not smoothed, because over 10 m the median takes off the top and bottom of a climb. A station without marks counts there only if it lies no steeper than `max_grade_stairs` from every marked station (`reachable`); the others are interpolated. The profile is held at or above the DEM.
 4. **End pinning:** an end within `end_pin_m` (1.0 m) of the DEM is set to the DEM, so the deck meets the draped road. A higher end keeps its measured height, and the step is recorded as `end_step_m`. Pinning every end would flatten decks whose Overture range starts or stops mid-span.
-5. **Grade limit:** the profile is replaced by its lower envelope with slope `max_grade` (0.08), min_j(z_j + grade·|s − s_j|). This removes what the DSM sees above the deck, such as an overpass or trees, and keeps real ramps. Stations more than 0.5 m above the envelope (`OCCLUDED_M`), except pinned ends, are treated as occluded. They are re-interpolated from the other stations, and the envelope is taken again. The share of clipped stations is recorded as `grade_clipped_share`.
+5. **Grade limit:** the profile is replaced by its lower envelope with slope `max_grade` (0.08), min_j(z_j + grade·|s − s_j|). This removes what the DSM sees above the deck, such as an overpass or trees, and keeps real ramps. Decks measured on the deck surface may be as steep as `max_grade_marked` (0.12), and stairs mapped as a bridge (class `steps` with the bridge flag) as steep as `max_grade_stairs` (0.8). Stations more than 0.5 m above the envelope (`OCCLUDED_M`), except pinned ends, are treated as occluded. They are re-interpolated from the other stations, and the envelope is taken again. The share of clipped stations is recorded as `grade_clipped_share`.
 6. **No DSM:** a deck with no DSM sample at all is flat between its ground heights at the two ends, and recorded as `fallback`.
+
+**Short bridges from ground to ground** (`mark_crossings`, `crossing_limit`; [ADR 0020](decisions/0020-m10-delivery-and-bridges.md), amendment of 1 January 2027; settings `transport.bridges.crossing`): under trees the DSM is the treetops over the whole deck. A bridge part of at most `max_length_m` (20 m), no stairway and no railway, whose two ends each lie within 0.5 m of a ground road and at least 1 m from any other bridge part, must start and end on the ground. One that ends within `building_clear_m` (2 m) of a building is left out, unless at least half of it lies inside a building. After step 6, unless the survey marks the deck:
+
+1. **Ground at an end:** g = the highest DEM value from 0 to `end_reach_m` (8 m) past the end, every 2 m along the direction of the deck.
+2. **Limit:** z(s) ≤ min over both ends of g + `end_clearance_m` (0.5 m) + `max_grade` · distance to that end, and never below the DEM.
+3. **Ends** within `end_pin_m` of the DEM are set to it.
+
+The limit only lowers. QA lists the decks and how much each came down (`bridges.crossings`). At 13 sites, 171 unmarked decks meet the conditions and 84 come down by more than 0.3 m (median 5.0 m). On 99 marked decks with their marks hidden, the mean error falls from 0.81 to 0.40 m.
 
 **Decks under an open roof** (`DeckHeights`): where a shelter covers a footpath on a bridge, the DSM shows the roof, not the deck. The roofs are the open roofs on mapped bridges of section 5.7 (`open_roofs_on_decks`: class, mapped level and share over the deck; the settings are `buildings.bridge_roof`), widened by 0.5 m. A DSM sample under one is replaced:
 
@@ -1574,6 +1584,7 @@ Dash patterns are centred on each segment, so both ends look alike. A line short
 - `three_dgeo_tiles/transport/bridges.py:deck_profile`, `grade_envelope`: measure a deck profile from the DSM; lower grade envelope.
 - `three_dgeo_tiles/transport/bridges.py:extend_decks`: moves high deck ends to the abutment (DEM test, then DSM test).
 - `three_dgeo_tiles/transport/bridges.py:low_zone`: deck footprint where the deck is less than `ground_cut_below_m` above the DEM.
+- `three_dgeo_tiles/transport/bridges.py:surface_files`, `deck_source`: the rasters that deck heights are read from, and the one a deck uses, in the transport, buildings, barriers and furniture stages.
 - `three_dgeo_tiles/transport/bridges.py:profile_sampler`, `skirt`, `RasterProbe`: deck-top height function, walls and underside, nearest-pixel DSM reader.
 - `three_dgeo_tiles/transport/rail.py:rail_profile`, `span_dips`, `running_median`, `upper_envelope`: the grade-limited rail profile.
 - `three_dgeo_tiles/transport/rail.py:profile_sampler`, `deck_profile_from_rail`, `profile_stats`: bed height function, rail deck profiles, QA statistics.
@@ -2100,6 +2111,8 @@ From the style profile → `barrier.rules` (default style; `switzerland` and `lu
 | `driveway_gap_m` | 3.0 | Gap left in a front line. |
 | `front_weights` | none 0.3, low_wall 0.25, hedge 0.2, picket_fence 0.25 | Front type per plot. |
 | `side_weights` | paling_fence 0.85, hedge 0.15 | Type of side and edge lines. |
+
+Rule lines also stop at water: at the mapped polygons, and at the channel that the `water` stage draws for each water line (`water.channel_width_m`, through the same function, `water.stage.channels`). A bare line has no width, so it would cut nothing out of a fence.
 
 Code constants in `three_dgeo_tiles/barriers/rules.py`, `mesh.py` and `stage.py`:
 
