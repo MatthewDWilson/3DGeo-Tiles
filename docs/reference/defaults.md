@@ -114,6 +114,7 @@ it as `false` when it is absent. Every other switch above is in the file or the 
 | `transport.priority` | `[motorway, trunk, primary, secondary, tertiary, residential, living_street, unclassified, unknown, service, track, cycleway, pedestrian, footway, path, steps]` | — |
 | `water` | *(section)* | plan §6.7; colour, alpha and roughness come from the style profile |
 | `water.min_class9_points` | `20` | — |
+| `water.connected_level` | `{min_points_m2: 0.05, agree_m: 0.2}` | A body with fewer class-9 points per m2 than this takes the level of the denser water it touches (ADR 0017), if that is at least two bodies whose levels agree with each other within agree_m. Otherwise it keeps its own. null: off. |
 | `water.surface_offset_m` | `0.05` | — |
 | `water.segment_m` | `2.0` | vertex spacing where the surface follows the terrain (ADR 0017) |
 | `water.steiner_m` | `3.0` | — |
@@ -222,6 +223,7 @@ it as `false` when it is absent. Every other switch above is in the file or the 
 | `prepare.reclass.hag_min_m` | `2.0` | — |
 | `prepare.reclass.from_classes` | `[1, 6]` | — |
 | `prepare.reclass.to_class` | `6` | — |
+| `prepare.reclass.noise_tops` | `{from_classes: [7, 18], cell_m: 1.5, over_m: 3.0, min_points: 50, min_share: 0.15, min_cover: 0.1}` | Tops of tall buildings that the survey marks as noise: taken back where they join the building's other points (touching cubes of cell_m) and those more than over_m above these are at least min_points, at least min_share of the building's other points, and over at least min_cover of its outline. {} turns it off. |
 | `features` | *(section)* | plan §6.3 |
 | `features.min_building_area_m2` | `4.0` | — |
 | `features.leave_out_route_flags` | `[is_abandoned, is_indoor, is_under_construction]` | Roads, paths and railways are left out where the map flags them as abandoned, not built yet or inside a building (ADR 0152). A disused railway is drawn. [] draws all. |

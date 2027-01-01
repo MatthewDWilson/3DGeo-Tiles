@@ -323,7 +323,7 @@ The table describes the first eight profiles. For the others, see the comments i
 - a buffered building-footprint layer;
 - a cropped and reclassified LiDAR point cloud with height above ground.
 
-It has no upstream stage. Its fingerprint covers the lock entries of roles `dem`, `dsm`, `imagery`, `lidar` and `buildings`, the `prepare` section of `config/pipeline.yml`, the AOI and halo, the tile grid and the algorithm version, currently `"4"` ([ADR 0014](decisions/0014-m4-stage-runner-prepare-features.md)).
+It has no upstream stage. Its fingerprint covers the lock entries of roles `dem`, `dsm`, `imagery`, `lidar` and `buildings`, the `prepare` section of `config/pipeline.yml`, the AOI and halo, the tile grid and the algorithm version, currently `"5"` ([ADR 0014](decisions/0014-m4-stage-runner-prepare-features.md)).
 
 Each product is a named, resumable step of the stage workspace: `dem`, `dsm`, `ortho`, `footprints`, and one `lidar/<tile>` step per tile. If a build is killed, the rerun repeats only the unfinished steps.
 
@@ -342,6 +342,7 @@ Each product is a named, resumable step of the stage workspace: `dem`, `dsm`, `o
 | `reclass.hag_min_m` | 2.0 | minimum height above ground for reclassification |
 | `reclass.from_classes` | [1, 6] | ASPRS classes eligible for reclassification (unclassified, building) |
 | `reclass.to_class` | 6 | target class (building) |
+| `reclass.noise_tops` | classes 7 and 18, `cell_m` 1.5, `over_m` 3.0, `min_points` 50, `min_share` 0.15, `min_cover` 0.1 | takes back the tops of tall buildings that a survey marks as noise; `{}` turns it off ([ADR 0065](decisions/0065-us-region-and-tucson.md), amendment) |
 | `runtime.workers` | 8 | LiDAR tiles processed in parallel, capped at the CPU count. Not fingerprinted |
 
 #### Source paths
@@ -457,6 +458,7 @@ The reclassification rule comes from the M3 evidence report. In the Kaiapoi surv
 - `three_dgeo_tiles/prepare/lidar.py:laz_name`: names the output tile.
 - `three_dgeo_tiles/prepare/lidar.py:pipeline_stages`, `where_clause`: build the PDAL stage list and the overlay condition.
 - `three_dgeo_tiles/prepare/lidar.py:tile_footprints`: writes the footprint subset for a tile's bounds.
+- `three_dgeo_tiles/prepare/tall.py:TopFinder`, `restore_tops`: look for buildings whose top is in the noise classes while the tiles are prepared, then take those tops back, once per building over all its tiles (`building_top` decides).
 - `three_dgeo_tiles/prepare/lidar.py:reclassify_tile`: the worker. Unzips if needed, runs the pipeline (streaming in 1 M-point chunks where possible) and returns counts and histograms.
 - `three_dgeo_tiles/pipeline/runner.py:Workspace.step`, `Workspace.parallel_steps`, `atomic_output`: resumable steps, the spawned worker pool, and atomic file output.
 
@@ -1613,6 +1615,7 @@ Surfaces never go under the rendered terrain. Colour follows a shore-to-deep gra
 
 - **Class-9 points:** class-9 (water) points are read from every prepared LAZ tile, one resumable PDAL step per tile (`filters.range` on Classification 9, `filters.crop` to the AOI bounds), and kept if they lie inside the AOI.
 - **Median:** with at least `min_class9_points` (20) points inside the polygon, the level is their median Z. Source `lidar_class9_median`, confidence 0.8.
+- **Few points:** a body with fewer than `connected_level.min_points_m2` (0.05) points per m² takes the level of the water it touches, if it touches at least two bodies with enough points and their levels agree with each other within `agree_m` (0.2 m). Otherwise it keeps its own, and QA lists it. `fallback_reason` gives its own level, and QA counts these bodies ([ADR 0017](decisions/0017-m7-transport-water.md), amended).
 - **Fallback:** otherwise the level is the 5th percentile of the DEM cells inside the polygon. Source `dem_p5`, confidence 0.4, and `fallback_reason` records the point count.
 - **Channels** have no single level. Source `dem_drape`, confidence 0.3. Their recorded `water_level_m` is the median of the draped surface minus the offset.
 
@@ -1735,6 +1738,7 @@ The Canterbury style sets darker grey-green colours (`#41494c`, shore `#5e6d69`,
 - **DEM P5 fallback:** the fallback level lies below most of an interpolated DEM. Such surfaces depend on the terrain clamp, and their confidence is low (0.4).
 - **Channel widths:** widths are by class, not measured. A channel is not cut where a drain passes under a road in a culvert; the road (+0.15 m) is drawn over it.
 - **Intermittent water:** an intermittent body gets a water surface unless the evidence shows that it is dry, in which case it is drawn as a dry bed (ADR 0066).
+- **Colour from the imagery** (`water.observed_colour`): the median of the photo inside the body. It is read 30 m inside the outline, or closer to the bank where that leaves less than 10% of the body. Trees, boats and bridges over the water are left out by the measured surface model, where the site has one. Parts of one river that touch and have the same name share a colour. A body with too little to see keeps the style's colours ([ADR 0097](decisions/0097-br-region-and-no-lidar-sites.md), amended). Trees that the LiDAR survey does not show can still tint a small body.
 - **Shading:** the shore gradient measures distance to the polygon edge, not water depth. The sediment tint has no flow direction, so it is also applied where a river flows out of a lake; the Swiss style turns it off for that reason.
 - **No hull fallback:** water is built only where Overture has polygons or lines. A concave-hull fallback from class-9 points is not implemented.
 
@@ -1748,6 +1752,7 @@ The Canterbury style sets darker grey-green colours (`#41494c`, shore `#5e6d69`,
 - `three_dgeo_tiles/water/satellite.py`; `three_dgeo_tiles/water/stage.py:WaterStage._water_frequency`, `sentinel2_check`; `three_dgeo_tiles/sources/stac_series.py`: Sentinel-2 water frequency and the comparison (ADR 0067).
 - `three_dgeo_tiles/water/dryness.py:decide`, `imagery_evidence`, `PointCounts`, `bed_colours`: the rule, its evidence and the dry-bed colours.
 - `three_dgeo_tiles/prepare/dsm.py:ndwi_raster`, `index_raster`: the NDWI raster from the imagery's green and NIR bands.
+- `three_dgeo_tiles/water/observed.py:observed_colours`, `hidden_pixels`: each water body's colour in the imagery (ADR 0097).
 - `three_dgeo_tiles/water/stage.py:shore_distance`, `graded_colours`: vertex distance to the banks; shore, deep and far colour ramp.
 - `three_dgeo_tiles/water/stage.py:outlets`, `sediment_tint`: river-mouth points and the sediment blend (ADR 0047).
 - `three_dgeo_tiles/water/stage.py:WaterStage._qa`: coverage, class-9 and gap-line QA.
@@ -2089,7 +2094,7 @@ From the style profile → `barrier.rules` (default style; `switzerland` and `lu
 | `house_area_m2` | [60, 400] | Footprints in this area range are houses. |
 | `front_setback_m` | 2.5 | Streets are widened by this (footpath and verge) before they cut the residential zone into blocks. |
 | `front_max_m` | 8.0 | A plot-rim segment whose midpoint is within this distance of a street is a front. OSM residential polygons often stop several metres short of the road, so a fixed setback alone missed most fronts. |
-| `reach_m` | 30 | Lines are kept only within this distance of a house in the block. |
+| `reach_m` | 30 (`sonoran.json`: 15) | Lines are kept only within this distance of a house in the block. |
 | `clearance_m` | 0.4 | Lines keep this clear of every building. |
 | `mapped_clear_m` | 1.5 | Rule lines keep this clear of mapped barriers. |
 | `driveway_gap_m` | 3.0 | Gap left in a front line. |
@@ -2204,7 +2209,7 @@ For each line, in feature-ID order, the generator is seeded by its feature ID:
 
 1. **Type:**
    - mapped lines keep their mapped type;
-   - a rule line with hedge evidence becomes `hedge`;
+   - a rule line with hedge evidence becomes `hedge`, unless the style sets `barrier.hedge_evidence` to false (`sonoran.json` does: the green along a plot line there is desert scrub);
    - a front line keeps its plot's type;
    - side and edge lines draw from `side_weights`.
 
@@ -2934,7 +2939,7 @@ A style profile is a data-only JSON document (`styles/*.json`). It holds the app
 | `canterbury.json` | 0.15.0 | NZ, NZ-CAN | yes | calibrated over Kaiapoi ([ADR 0027](decisions/0027-m10-canterbury-style.md)); rule `shelterbelt-conifers` ([ADR 0074](decisions/0074-tree-context-rules.md)); facade group from the archetype ([ADR 0077](decisions/0077-archetype-facade-groups.md)) |
 | `switzerland.json` | 0.4.0 | CH, CH-ZH | yes | [ADR 0040](decisions/0040-zurich-poc.md); facade group from the archetype ([ADR 0077](decisions/0077-archetype-facade-groups.md)) |
 | `luxembourg.json` | 0.1.1 | LU | yes | calibrated over Luxembourg City with the Swiss profile as the base ([ADR 0048](decisions/0048-luxembourg-style.md)) |
-| `sonoran.json` | 0.2.0 | US, US-AZ | yes | roofs, roads and crowns measured over Tucson; arid trees ([ADR 0068](decisions/0068-arid-vegetation.md)), facades by hand ([ADR 0070](decisions/0070-sonoran-facades.md)), rule `compact-adobe` ([ADR 0072](decisions/0072-context-rules.md)) |
+| `sonoran.json` | 0.3.0 | US, US-AZ | yes | roofs, roads and crowns measured over Tucson; arid trees ([ADR 0068](decisions/0068-arid-vegetation.md)), facades by hand ([ADR 0070](decisions/0070-sonoran-facades.md)), rule `compact-adobe` ([ADR 0072](decisions/0072-context-rules.md)) |
 | `eastern-ontario.json` | 0.2.0 | CA, CA-ON | yes | Ottawa |
 | `amazon.json` | 0.3.0 | BR | yes | the two Amazon sites, without LiDAR |
 
