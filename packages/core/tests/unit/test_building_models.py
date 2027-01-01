@@ -79,6 +79,7 @@ DIGESTS = {
     "ophir_post_office": "2ff5e6130f8921a2",
     "puhoi_church": "7360c2bab4fd2b18",
     "reefton_courthouse": "bd534f6f689af422",
+    "hokitika_customhouse": "d15ff70c09d431ff",
 }
 
 
@@ -123,7 +124,8 @@ def test_record_matches_the_model(name: str) -> None:
 @pytest.mark.parametrize("name", models.names())
 def test_inputs_are_openly_licensed_and_traceable(name: str) -> None:
     r = models.record(name)
-    assert r.ids.osm and r.ids.wikidata.startswith("Q")
+    assert r.ids.osm or r.ids.overture  # OpenStreetMap doesn't have every building
+    assert r.ids.wikidata.startswith("Q")
     assert any(i.kind in ("lidar", "footprint") for i in r.inputs), "a measured input"
     for i in r.inputs:
         assert i.licence.startswith(OPEN), (i.title, i.licence)
@@ -1489,6 +1491,32 @@ def test_reefton_courthouse_matches_its_measurements() -> None:
     tall = [v for v in panes if v[:, 1].min() == pytest.approx(-7.59, abs=0.005)]
     assert sorted(round(float(v[:, 0].mean()), 1) for v in tall) == [-1.7, 0.0, 1.7]
     assert {round(float(v[:, 2].max()), 2) for v in tall} == {3.6}
+
+
+def test_hokitika_customhouse_matches_its_measurements() -> None:
+    """The roofs from LiDAR and the openings from photographs, in the building's own axes: x to
+    the right of the door seen from the quay, y into the building."""
+    m = models.build("hokitika_customhouse").placed(-166.11, (0, 0)).placed(0, (-0.42, 0))
+    roofs = [s.vertices for s in m.solids if s.material == "roof"]
+    main = next(v for v in roofs if v[:, 2].max() > 6)
+    top = main[main[:, 2] > 6.29]
+    assert sorted(top[:, 0]) == pytest.approx([-1.37, 1.37], abs=0.01)
+    assert top[:, 1] == pytest.approx(-1.425, abs=0.01)
+    assert (np.ptp(main[:, 0]), np.ptp(main[:, 1])) == (pytest.approx(10.94, abs=0.01), pytest.approx(8.29, abs=0.01))  # noqa: E501  # fmt: skip
+    porch = np.concatenate([v for v in roofs if v[:, 2].max() < 6])
+    assert porch[:, 2].max() == pytest.approx(5.45, abs=0.01)
+    assert porch[:, 1].min() == pytest.approx(-6.81, abs=0.01)
+    # two windows each side of the porch and two in each side wall, with their feet at 1.82 m
+    panes = [s.vertices for s in m.solids if s.material == "glass"]
+    low = [v for v in panes if v[:, 2].min() == pytest.approx(1.82, abs=0.01)]
+    front = sorted(float(v[:4, 0].mean()) for v in low if v[:, 1].max() < -4.5)
+    assert front == pytest.approx([-2.89, 2.89], abs=0.01)
+    left = sorted(float(v[:4, 1].mean()) for v in low if v[:4, 0].max() < -4.9)
+    right = sorted(float(v[:4, 1].mean()) for v in low if v[:4, 0].min() > 4.9)
+    assert left == pytest.approx([-2.5, -0.33], abs=0.01)
+    assert right == pytest.approx([-3.0, 0.28], abs=0.01)
+    # the flagpole is the highest point
+    assert m.bounds[1][2] == pytest.approx(7.65, abs=0.01)
 
 
 def test_a_moulding_keeps_its_width_round_a_corner() -> None:
