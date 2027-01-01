@@ -2,6 +2,11 @@
 
 All notable changes to 3DGeo-Tiles are recorded here. The format loosely follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions follow [Semantic Versioning](https://semver.org); see `VERSIONING.md` for the project's policy and why it starts at 0.1.0.
 
+## [0.313.1] — 2027-01-01
+
+### Fixed
+- **The terrain anchor check failed where the anchor sits on sharp relief,** and stopped an Auckland Domain build from publishing (0.22 m against 0.15 m), although its terrain matched LiDAR ground with RMSE 0.078 m. The check now takes the median of mesh minus DEM within 20 m of the anchor, with the same 0.15 m limit: a datum error still moves it by its full size, and one steep spot doesn't. The terrain rebuilds once (ADR 0160).
+
 ## [0.313.0] — 2027-01-01
 
 ### Fixed
