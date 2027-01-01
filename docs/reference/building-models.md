@@ -19,14 +19,14 @@ Models of well-known buildings that the project has made itself. [ADR 0156](../d
 | Old St Paul's | Wellington | 0.24 m | 0.24 m | 7,974 | Out of copyright, without the vestry of 1944; opt-in and removed on request |
 | St Mary of the Angels | Wellington | 0.20 m; 0.11 m (median) on a survey not used for the shape | 0.46 m | 14,596 | Perhaps in copyright, through one of its two architects: opt-in, removed on request |
 | Parliamentary Library | Wellington | 0.30 m; 0.16 m without the rooflights, which are left out | 0.55 m | 14,936 | Mostly out of copyright; the rear, rebuilt in the 1990s, may not be. A government building in use: opt-in, removed on request |
-| Parliament House | Wellington | 0.25 m; 0.22 m (median) on a survey not used for the shape | 0.29 m | 13,612 | Mostly out of copyright; the low storey of the 1990s behind the parapets may not be. A government building in use: opt-in, removed on request |
+| Parliament House | Wellington | 0.25 m, or 0.33 m on outer surfaces only; 0.22 m (median) on a survey not used for the shape | 0.29 m | 13,612 | Mostly out of copyright; the low storey of the 1990s behind the parapets may not be. A government building in use: opt-in, removed on request |
 | Public Trust Building | Wellington | 0.30 m; 0.15 m on the fronts and the tower | 0.43 m | 14,896 | Out of copyright; opt-in and removed on request |
 | Old Bank Arcade | Wellington | 0.24 m; 0.13 m on the fronts of No. 1 | 0.53 m | 14,884 | Out of copyright; the plain parts of the 1990s arcade may not be: opt-in, removed on request |
 | Auckland Town Hall | Auckland | 0.26 m; 0.17 m on the tower | 0.61 m | 14,908 | Out of copyright; opt-in and removed on request |
 | Clock tower building, University of Otago | Dunedin | 0.14 m; 0.10 m on the tower | 0.28 m; 2.58 m on the tower, which it loses | 14,976 | Out of copyright; opt-in and removed on request |
 | Knox Church | Dunedin | 0.14 m; 0.07 m on the spire | 0.92 m; the tower is missing | 14,020 | Out of copyright; opt-in and removed on request |
 | Victoria Clock Tower | Christchurch | 0.05 m; 0.15 m on a survey not used for the shape | 1.59 m; 1.36 m on the same second survey | 14,904 | Out of copyright; opt-in and removed on request |
-| Dunedin Law Courts | Dunedin | 0.21 m; 0.06 m on the tower | 0.22 m; 1.47 m on the tower, which becomes a wedge | 14,996 | Out of copyright; opt-in and removed on request |
+| Dunedin Law Courts | Dunedin | 0.21 m, or 0.32 m on outer surfaces only; 0.06 m on the tower | 0.22 m; 1.47 m on the tower, which becomes a wedge | 14,996 | Out of copyright; opt-in and removed on request |
 | Otago Boys' High School, main building | Dunedin | 0.13 m; 0.12 m on the front tower, 0.19 m on the back tower | 0.51 m; 2.40 m and 1.82 m on the towers, which lose their turrets | 14,988 | The design is out of copyright, but one later roof may not be: opt-in and removed on request |
 | Customhouse | Auckland | 0.18 m; 0.14 m on the tower, 0.34 m on the steep roofs | 0.35 m; 0.82 m on the tower and 2.40 m on the steep roofs, most of which it loses | 14,996 | Out of copyright; opt-in and removed on request |
 | Chief Post Office | Auckland | 0.21 m; 0.11 m on the front, 0.12 m on the towers | 0.51 m; 1.07 m on the front and 0.46 m on the towers | 14,992 | The design is out of copyright, but the later roofs and canopies may not be: opt-in, removed on request |
@@ -56,6 +56,17 @@ Models of well-known buildings that the project has made itself. [ADR 0156](../d
 | ChristChurch Cathedral, as surveyed in December 2024 | Christchurch | 0.15 m (median, not RMSE) from a 1 m grid | 0.31 m (median) | 7,954 | As above |
 
 "What we draw today" is the shape the current code makes from the same LiDAR. Every model has a record beside its code, in `packages/core/src/three_dgeo_tiles/buildings/models/`, with its position, sources, credits, accuracy and rights.
+
+**The distances flatter some models.** Each distance runs to the nearest surface of the model, even one hidden inside it, such as a low roof under a plain block. On 1 January 2027 we measured 39 models again, counting outer surfaces only:
+
+| The RMSE rises by | Models |
+|---|---|
+| 0.02 m or less | 24 |
+| 0.03 to 0.06 m | 8: Customhouse, Chief Post Office, Knox Church, Ferry Building, Otago Boys' High School, Old Government Buildings, St Mary of the Angels, St Matthew-in-the-City |
+| 0.07 to 0.11 m | 5: Water Tower, Public Trust Building, Parliament House, Parliamentary Library, Dunedin Law Courts |
+| 0.13 to 0.15 m | 2: Head Office and Bond Store, Wharf Office (Shed 7) |
+
+For Parliament House and the Dunedin Law Courts this changes the result: over the whole building, today's shape is closer to LiDAR than the model is.
 
 ## Several models of one building
 
@@ -381,7 +392,7 @@ Distance from the LiDAR points of 2019 to 2020, in metres:
 | Whole building | 94,566 | 0.05 | 0.35 | **0.25** | 0.04 | 0.40 | **0.29** |
 | Entrance side | 9,150 | 0.04 | 0.29 | **0.16** | 0.05 | 0.44 | **0.23** |
 
-- **The gain is in the fronts:** the porch, columns, steps, windows and glass. The roofs are already drawn well today.
+- **The gain is in the fronts:** the porch, columns, steps, windows and glass. The roofs are already drawn well today. Counting outer surfaces only, the model's RMSE is 0.33 m, so over the whole building today's shape is closer. The model covers some low inner roofs with plain blocks.
 - **Counted:** points at least 8 m above the anchor and within 0.6 m of the building's outline, without the flagpoles.
 - **Another survey agrees:** the median difference from the 1 m grid of 2025, which we didn't use for the shape, is 0.08 m, and the median size of the difference is 0.22 m.
 - **The entrance porch and the row of columns** are measured from three photographs whose cameras were worked out together. Depths there may be up to 0.5 m out.
@@ -552,7 +563,7 @@ Distance from the LiDAR points of 2021, in metres:
 | The later block, from that sample | 1,835 | 0.05 | 0.19 | **0.15** | 0.02 | 0.19 | **0.16** |
 | Tower, above the main parapet | 223 | 0.04 | 0.09 | **0.06** | 0.66 | 2.51 | **1.47** |
 
-- **What it adds:** the tower, the gables and the fronts. On the roofs, today's code is as close to the points as the model is, and its median is better. But it turns the tower into a wedge that rises 10 m above the real roof.
+- **What it adds:** the tower, the gables and the fronts. On the roofs, today's code is closer to the points. Counting outer surfaces only, the model's RMSE is 0.32 m, because plain blocks cover a low inner roof. But it turns the tower into a wedge that rises 10 m above the real roof.
 - **Measured in photographs:** three, of 2016, 2019 and 2023. We worked out where their cameras stood from points that LiDAR shows, then read off the windows, bands, turrets and porches.
 - **Not seen:** no open photograph that we found shows the south end or the yard side. They have no windows here.
 - **The block at the back is later.** We didn't find who designed it, so it is a plain box with heights from LiDAR.
