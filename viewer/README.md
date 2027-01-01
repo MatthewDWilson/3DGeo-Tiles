@@ -66,7 +66,7 @@ To add a file:
 3. Wait for the table. For each viewpoint, the page waits until the tiles have loaded, then draws 90 frames and times them. It does all of them twice, the second time in reverse order.
 4. **Copy results** copies the numbers as JSON, with the name of the graphics card and the size of the window.
 
-It needs viewpoints on the site itself (above). Compare two products only on the same computer, window size and viewpoints.
+It needs viewpoints on the site itself (above). Without them it times the views of Kaiapoi, and the page warns you: those numbers mean nothing for your site. Compare two products only on the same computer, window size and viewpoints.
 
 | Option | Meaning | Default |
 |---|---|---|
