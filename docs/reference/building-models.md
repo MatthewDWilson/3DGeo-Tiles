@@ -58,6 +58,7 @@ Models of well-known buildings that the project has made itself. [ADR 0156](../d
 | Criterion Hotel | Oamaru | 0.10 m in any direction; on an earlier survey, 83% of the cells of the roofs are within 0.25 m | 0.45 m; 74% of the cells | 14,928 | The design is out of copyright: opt-in, removed on request |
 | Landing Service Building | Timaru | 0.10 m in any direction; on an earlier survey, 75% of the cells of the roofs are within 0.25 m | 0.24 m; 69% of the cells | 4,312 | No designer known; the lantern and a small block may be recent: opt-in, removed on request |
 | St Gerard's Church and Monastery | Wellington | 0.11 m in any direction; on a later survey, 95% of the cells of the roofs are within 0.25 m | 0.29 m; 89% of the cells | 10,152 | Design out of copyright; later windows by an unknown designer: opt-in, removed on request |
+| Mansion House | Kawau Island | 0.10 m in any direction; on an earlier survey, 84% of the cells of the roofs are within 0.25 m | 0.30 m; 78% of the cells | 14,830 | Design out of copyright; restoration by an unknown designer: opt-in, removed on request |
 | ChristChurch Cathedral, before the 2011 earthquakes (the default) | Christchurch | 0.18 m on the roofs that still stand | 0.21 m on the same roofs; no tower or west front, which are gone | 14,698 | Out of copyright; opt-in and removed on request |
 | ChristChurch Cathedral, as surveyed in December 2024 | Christchurch | 0.15 m (median, not RMSE) from a 1 m grid | 0.31 m (median) | 7,954 | As above |
 
@@ -1359,3 +1360,30 @@ Distance from the LiDAR points of March 2019 that the survey marks as building, 
 - **What it adds:** the two gables with their niches, the bay windows, the arches, the three rows of windows, the chapel, the porches and the small spire.
 - **Not seen in an open photograph:** the sides towards Hawker Street and the north-east. Their roofs, gables and buttresses come from LiDAR, and their walls are plain. The church's front on Hawker Street has no door or window in the model.
 - **Simplified:** the statues are plain pillars, because we don't know who carved them.
+
+## Mansion House, Kawau Island
+
+![Left: grey blocks with low roofs and broken chimneys. Right: the model, a cream house with slate roofs, tall white chimneys, a many-sided double verandah with lace brackets, and a long wing with an iron verandah](../evidence/building-models/mansion-house-kawau-current-code.jpg)
+
+*Left: what the code makes today from the same LiDAR. Right: the model, from the beach. Drawn with a simple script, not in the viewer. Copyright in the underlying dataset from which this work has been derived is owned by Auckland Council. LiDAR: Auckland Council and Toitū Te Whenua Land Information New Zealand, CC BY 4.0.*
+
+The house by the beach on Kawau Island. It was built in 1845 for the manager of a copper mine. Frederick Thatcher enlarged it in the 1860s for Sir George Grey, who was Governor of New Zealand. The double verandah is from about 1890, by the architect Robert Watt.
+
+Distance from the LiDAR points of June and July 2024, without the ground and the plants, in any direction, in metres:
+
+| Part | Points | The model, RMSE | Today's code, RMSE |
+|---|---|---|---|
+| All points | 18,883 | 0.10 | 0.30 |
+| The roofs of the main block and its bay | 4,717 | 0.06 | 0.34 |
+| The upper verandah | 1,319 | 0.06 | 0.16 |
+| The old wing | 4,821 | 0.10 | 0.26 |
+| The back wing and the passage | 3,451 | 0.10 | 0.32 |
+| The low stores | 2,145 | 0.12 | 0.19 |
+
+- **An independent check:** on a 1 m grid of 2016 to 2018, which wasn't used for the shape, 84% of 460 cells of the roofs are within 0.25 m of the model, and 78% of today's shape. The points of 2024 themselves reach 88% on the same cells, so the grid can't show much more than that.
+- **The front and the garden side:** they come from photographs of 2024 and about 2006, whose cameras were worked out from LiDAR.
+- **The end of the old wing and the small tower:** their windows and arches come from photographs of about 1898 and 1901. We found no recent open photograph of that side. The roofs and walls in LiDAR of 2024 agree with the old pictures.
+- **The court:** it is open to the sky, with open galleries along the main block, the passage and the back of the old wing. LiDAR shows their floors, and two photographs of 1901 show their posts and rails.
+- **What it adds:** the two verandahs, the bay with its tall windows, the vented chimneys, the small tower with its outside stair, the curved iron roof along the old wing, and the galleries.
+- **The map outline is off:** it is about 1 m too far to the west, and it still shows a small shed that is gone. The model follows LiDAR.
+- **Simplified:** the iron lace is plain brackets and bars, and the turned balusters are square.

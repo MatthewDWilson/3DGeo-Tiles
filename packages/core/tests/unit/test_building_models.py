@@ -68,6 +68,7 @@ DIGESTS = {
     "criterion_hotel_oamaru": "8f954e4158ab0f05",
     "landing_service_building_timaru": "e037b0b8229fa878",
     "st_gerards_wellington": "d88f871cef8f2389",
+    "mansion_house_kawau": "fefcb4f08a8cd8ba",
 }
 
 
@@ -1248,6 +1249,23 @@ def test_st_gerards_matches_its_measurements() -> None:
     left = np.unique(sills[:, 0].round(2))[::2]
     assert len(left) == 6, "six bays of the cloister wing"
     assert np.diff(left) == pytest.approx([3.46] * 5, abs=0.02)
+
+
+def test_mansion_house_matches_its_measurements() -> None:
+    """The ridges, the chimneys and the verandah from LiDAR, and the windows from photographs, in
+    the building's own axes: x to the right seen from the beach, y into the house."""
+    m = models.build("mansion_house_kawau")
+    m = m.placed(-202.81, (0, 0), 0).placed(0, (0, 0), -2.2)
+    v = {n: np.concatenate([q.vertices for q in m.solids if q.material == n]) for n in ("slate", "white", "gutter", "glass", "iron")}  # noqa: E501  # fmt: skip
+    for x, y, z in ((-5.69, -11.0, 12.47), (-5.69, 4.74, 12.47), (-10.05, -2.72, 12.45), (10.3, -7.35, 9.57), (-10.15, 12.86, 10.05)):  # noqa: E501  # fmt: skip
+        near = v["slate"][np.hypot(v["slate"][:, 0] - x, v["slate"][:, 1] - y) < 0.1]
+        assert near[:, 2].max() == pytest.approx(z, abs=0.02), (x, y)
+    assert v["white"][:, 2].max() == pytest.approx(13.92, abs=0.02), "the tallest chimney"
+    edge = v["gutter"][(v["gutter"][:, 2] > 9.2) & (v["gutter"][:, 1] < -11)]
+    reach = np.hypot(edge[:, 0] + 5.69, edge[:, 1] + 11.0).max()
+    assert reach == pytest.approx(6.0 / np.cos(np.pi / 8), abs=0.15), "half an octagon, 6 m deep"
+    court = [q.vertices for q in m.solids if (q.vertices[:, :2].min(0) < (3.0, 6.0)).all() and (q.vertices[:, :2].max(0) > (3.0, 6.0)).all()]  # noqa: E501  # fmt: skip
+    assert not court, "the court lies open to the sky"
 
 
 def test_parliament_house_pavilion_has_its_roof_below_its_parapet() -> None:
