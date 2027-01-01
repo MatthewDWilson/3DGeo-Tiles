@@ -2,6 +2,51 @@
 
 All notable changes to 3DGeo-Tiles are recorded here. The format loosely follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions follow [Semantic Versioning](https://semver.org); see `VERSIONING.md` for the project's policy and why it starts at 0.1.0.
 
+## [0.313.2] — 2027-01-01
+
+### Fixed
+- **A test that failed at random in about 1 run in 10:** `test_a_dry_style_keeps_plot_lines_near_the_house` drew its random numbers from Python's `hash()`, which differs in every run, and sometimes had no fence to measure. The barrier tests now use fixed seeds. Only tests change, so builds are the same.
+
+## [0.313.1] — 2027-01-01
+
+### Fixed
+- **The terrain anchor check failed where the anchor sits on sharp relief,** and stopped an Auckland Domain build from publishing (0.22 m against 0.15 m), although its terrain matched LiDAR ground with RMSE 0.078 m. The check now takes the median of mesh minus DEM within 20 m of the anchor, with the same 0.15 m limit: a datum error still moves it by its full size, and one steep spot doesn't. The terrain rebuilds once (ADR 0160).
+
+## [0.313.0] — 2027-01-01
+
+### Fixed
+- **A water body with hardly any LiDAR water points takes the level of the water it touches** (register row 63, #361). It must touch at least two bodies with enough points, whose levels agree within 0.2 m; otherwise it keeps its own level and QA lists it. At Basel, the basin at the harbour mouth goes from 245.04 to 244.14 m, level with the Rhine. In the cached builds of all our sites, nothing else changes.
+- **Setting:** `water.connected_level`, with `min_points_m2` and `agree_m`; null turns it off (ADR 0017, amendment).
+
+## [0.312.0] — 2027-01-01
+
+### Fixed
+- **One river has one colour, read from the water and not from the trees over it** (register rows 58 and 61, #361). For builds with a measured water colour (ADR 0097, amendment):
+  - Parts of a river that touch and have the same name share one colour.
+  - Trees, boats and bridges over the water are left out, where there is a surface model.
+  - A narrow river is measured closer to its banks, so that it no longer takes its colour from a few pixels under willows, as the Kaiapoi River did.
+- **The shore colour no longer follows the line between two water bodies.** It starts at the banks of all the connected water. This changes default builds too, wherever two water bodies touch; only the water layer changes.
+
+### Added
+- **Style key `min_share`** for the measured water colour (optional, default 0.1): the smallest share of a water body that the colour may be read from.
+
+## [0.311.0] — 2027-01-01
+
+### Changed
+- **The desert style draws no hedges from scrub, and no fences in open desert** (register row 64, #361). `styles/sonoran.json` 0.3.0: plot lines no longer become hedges because the photo shows green on them, and they stay within 15 m of a house, where the other styles have 30 m. At Catalina Foothills, hedges go from 19.5 km to 0 and all plot lines from 67.2 to 48.9 km; the walls between houses stay. Other styles give the same result as before.
+  - **Trees and house details** in builds with this style are drawn again at random, because the style's version is part of every random draw. Nothing measured changes.
+
+### Added
+- **Style key `barrier.hedge_evidence`** (optional, default true): false keeps plot lines from becoming hedges from the photo. Hedges mapped in OpenStreetMap stay (ADR 0038, update).
+
+## [0.310.0] — 2027-01-01
+
+### Fixed
+- **Towers that a survey cut off get their tops back** (register row 68, #361). Some LiDAR surveys put every point above a set height in the noise class, so a tower ended at 40 or 74 m. The prepare stage now finds building outlines whose noise points carry on from the building's own points, and gives those points the building class. The decision is made once for each building, over all its tiles. Points over another building's own footprint stay noise.
+  - **Tucson:** Bank of America Plaza goes from 19.9 to 83.5 m, One South Church from 73.4 to 98.9 m, and the Pima County Legal Services Building from 74.4 to 79.0 m.
+  - **Other sites:** none of the other 12 changes.
+- **Setting:** `prepare.reclass.noise_tops` (ADR 0065 amendment).
+
 ## [0.309.6] — 2027-01-01
 
 ### Added
