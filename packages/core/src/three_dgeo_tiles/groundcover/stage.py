@@ -187,10 +187,7 @@ class GroundcoverStage:
     def _seasonal(ctx: BuildContext) -> bool:
         """Whether the product draws its seasons in the viewer (ADR 0092)."""
         cfg = style_of(ctx).section("tree").get("season")
-        if not cfg:
-            return False
-        state = season_mod.drawn_state(cfg, ctx.lock, float(ctx.aoi.crs84.centroid.y))
-        return bool(state["drawn"] == season_mod.TIME_SLIDER)
+        return season_mod.time_slider(cfg, ctx.lock, float(ctx.aoi.crs84.centroid.y))
 
     def run(
         self, ctx: BuildContext, upstream: Mapping[str, StageResult], ws: Workspace
