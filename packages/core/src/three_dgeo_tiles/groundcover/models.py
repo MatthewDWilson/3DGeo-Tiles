@@ -13,10 +13,11 @@ from typing import Any
 from three_dgeo_tiles.groundcover import place
 from three_dgeo_tiles.vegetation import instancing as inst
 
-#: The modules of generated models that are tufts: grasses, wetland plants and
-#: forest-floor ferns, where the library has them (ADR 0151 section 5).
+#: The modules of generated models that are tufts: grasses, wetland plants, forest-floor
+#: ferns and the other forest-floor plants, where the library has them (ADR 0151
+#: section 5).
 GRASS_MODULE = "grass_models"
-TUFT_MODULES = (GRASS_MODULE, "wetland_models", "fern_models")
+TUFT_MODULES = (GRASS_MODULE, "wetland_models", "fern_models", "floor_models")
 
 
 def tuft_modules() -> list[Any]:
