@@ -77,6 +77,7 @@ Models of well-known buildings that the project has made itself. [ADR 0156](../d
 | Ponsonby Post Office (former) | Auckland | 0.12 m in any direction | 0.62 m | 14,964 | Design out of copyright: opt-in, removed on request |
 | St Mary's Catholic Church | Hokitika | 0.15 m in any direction | 0.50 m | 14,960 | Design out of copyright: opt-in, removed on request |
 | Esplanade Hotel | Auckland (Devonport) | 0.27 m in any direction; 0.20 m on the three-storeyed part | 0.45 m; 0.53 m on the same part | 14,942 | Design out of copyright: opt-in, removed on request |
+| Moana Railway Station | Moana, West Coast | 0.10 m in any direction; 0.05 m on the front slope | 0.23 m; 0.30 m on the front slope; the verandah is filled in | 3,576 | Design out of copyright: opt-in, removed on request |
 | ChristChurch Cathedral, before the 2011 earthquakes (the default) | Christchurch | 0.18 m on the roofs that still stand | 0.21 m on the same roofs; no tower or west front, which are gone | 14,698 | Out of copyright; opt-in and removed on request |
 | ChristChurch Cathedral, as surveyed in December 2024 | Christchurch | 0.15 m (median, not RMSE) from a 1 m grid | 0.31 m (median) | 7,954 | As above |
 
@@ -1869,3 +1870,26 @@ Distance from the LiDAR points of 2024 inside the model's plan, in any direction
 - **Not seen:** the back, which is plain walls and roofs from LiDAR.
 - **Left out:** all names and signs, the flagpole and the aerials.
 - **Rights:** Bartley died in 1919. Who designed the later changes, such as the glazed balcony, isn't known.
+
+## Moana Railway Station
+
+![Left: a grey block with solid walls under the edge of the roof. Right: the model, a long timber station with pale weatherboards, green doors, window frames and roof, a verandah on brackets, a bench, and the name Moana on the scalloped end of the verandah](../evidence/building-models/moana-station-current-code.jpg)
+
+*From the platform side. Left: what today's code makes from the map outline and LiDAR. Right: the model. Its base reaches below the ground. Drawn with a simple script, not in the viewer. LiDAR: West Coast Regional Council and Toitū Te Whenua Land Information New Zealand, CC BY 4.0.*
+
+A country station beside Lake Brunner, where the TranzAlpine train still stops. It is one of George Troup's standard Class A stations. It was built in 1926, after a fire destroyed the one before it.
+
+Distance from the LiDAR points of 2021, in any direction, in metres:
+
+| Part | Points | The model, RMSE | Today's code, RMSE |
+|---|---:|---:|---:|
+| The whole roof | 647 | **0.10** | **0.23** |
+| The front slope, over the platform | 265 | **0.05** | **0.30** |
+| The back slope, with the annexe | 382 | **0.13** | **0.16** |
+
+- **This isn't an independent test:** the model was shaped from the same points.
+- **The platform front** comes from one photograph of 2012, and is good to about 0.1 m.
+- **The annexe at the far end** is hidden in that photograph and missing from the map. LiDAR and a survey from the air of 2025 to 2026 show its roof. Its walls are plain, because no open photograph shows them.
+- **Not seen:** the back and the east end, which are plain too.
+- **The name** is part of the model, because it is the name of the place. Advertisements and notices are left out.
+- **Rights:** Troup died in 1941. If the design counts as the Crown's, its 100 years are over too.

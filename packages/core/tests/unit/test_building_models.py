@@ -87,6 +87,7 @@ DIGESTS = {
     "ponsonby_post_office": "b2fef33ee6688004",
     "st_marys_hokitika": "b4c6c3b6793ea996",
     "esplanade_hotel": "b0aa031b2e35d92c",
+    "moana_station": "8c460bdae3c9751d",
 }
 
 
@@ -1715,6 +1716,28 @@ def test_esplanade_hotel_matches_its_measurements() -> None:
     top = walls[walls[:, 2] > 16.01]
     assert np.isclose(top[:, 2], 16.02).any()
     assert walls[:, 2].max() == pytest.approx(16.75, abs=0.02)
+
+
+def test_moana_station_matches_its_measurements() -> None:
+    """The roof from LiDAR and the platform front from a photograph, in the station's own axes: x
+    to the right as seen from the platform with 0 in the middle, y from the ridge to the back."""
+    m = models.build("moana_station").placed(-177.141, (0, 0)).placed(0, (0.964, -1.504))
+
+    def parts(material: str) -> list[np.ndarray]:
+        return [s.vertices for s in m.solids if s.material == material]
+
+    roof = np.concatenate(parts("roof"))
+    assert roof.min(0)[:2] == pytest.approx([-11.95, -3.29], abs=0.01)
+    assert roof.max(0) == pytest.approx([9.42, 4.42, 4.615], abs=0.01)
+    # the annexe keeps back from the platform, under the same slope
+    far = roof[roof[:, 0] < -11.9]
+    assert far[:, 1].min() == pytest.approx(1.4, abs=0.01)
+    assert far[:, 2].max() == pytest.approx(4.24, abs=0.01)
+    # the lower panes of the eight windows on the platform
+    low = [v[:-1] for v in parts("glass") if abs(v[:-1, 2].min() - 1.58) < 0.01]
+    at = sorted(float(v[:, 0].min() + v[:, 0].max()) / 2 for v in low)
+    assert at == pytest.approx([-5.58, -2.12, 0.48, 2.5, 3.45, 4.4, 5.87, 8.62], abs=0.02)
+    assert all(abs(v[:, 1] + 0.17).max() < 0.01 for v in low)
 
 
 def test_a_moulding_keeps_its_width_round_a_corner() -> None:
