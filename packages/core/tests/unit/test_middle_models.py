@@ -135,6 +135,26 @@ def test_the_crown_and_the_bare_tree_cover_what_they_did(
     assert made.bounds[1][1] <= tree.bounds[1][1] + 1e-3  # no taller
 
 
+def test_the_cover_is_worked_out_in_batches(
+    tree: inst.Model, textures: inst.TextureSet, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """A full crown has tens of millions of points: held at once they took 7 GB."""
+    cut = middle.cutouts(textures.files, inst.MATERIALS)
+    parts = [q for q in tree.parts if q.name in inst.MATERIALS]
+    whole = middle.cover(parts, cut, 60.0)
+    at_once: list[int] = []
+    across = middle._across
+
+    def counted(a, tri, k, u, v):
+        at_once.append(len(k))
+        return across(a, tri, k, u, v)
+
+    monkeypatch.setattr(middle, "_across", counted)
+    monkeypatch.setattr(middle, "_BATCH", 5000)
+    assert (middle.cover(parts, cut, 60.0) == whole).all()
+    assert max(at_once) == 5000 and len(at_once) > 20
+
+
 def test_leaves_vanish_from_cards_seen_small_or_at_a_slant() -> None:
     """As a graphics card draws them, from smaller versions of the picture."""
     stripes = np.zeros((64, 64), dtype=np.uint8)
