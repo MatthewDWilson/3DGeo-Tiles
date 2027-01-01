@@ -1,5 +1,9 @@
 # Building style library: changelog
 
+## 0.50.0 — 2027-01-01
+
+- **Old churches get round-headed windows** (ADR 0157). The generic `church` look, the Greece pack's `church-greek` (0.6.0) and the South Aegean pack's `church-cycladic` (0.2.0) change `windows.shape` from `portrait` to `arched`: tall, narrow windows with a semicircular head, at the same sizes. In the open photographs of the landmark check (CC BY, CC0 and public domain only), round heads outnumber pointed ones, 7 of 13 against 1, with 5 flat. The post-war `church-modern` keeps flat heads. `lancet` waits for packs where open photographs support it. Only styled products with a church change.
+
 ## 0.49.0 — 2026-12-31
 
 - **Tanks, silos and water towers matched by `man_made`, and conservatories as glasshouses** (building kinds, V2b items 1 and 1b). The `silo` look now also matches a building outline tagged `man_made=silo` or `man_made=storage_tank`. Worldwide, 285k of the 422k tank buildings are `building=yes` with `man_made=storage_tank` (taginfo, 30 Dec 2026), so matching on the building tag alone missed about three in four. A new `water-tower` look (concrete, some brick and render, small shaft windows, flat roof) matches `building=water_tower` or `man_made=water_tower`, ahead of `silo`, so a tower is not drawn as a tank. The `glasshouse` look also matches `building=conservatory`. A building's own `man_made` tag reaches the stage from 0.290.3 (#436); older locks need `osm.way_tags` locked again. The water tower's colours are judgement, not yet checked against photographs.

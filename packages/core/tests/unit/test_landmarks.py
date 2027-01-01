@@ -344,6 +344,18 @@ def test_the_generic_castle_has_the_parapet_and_flat_roofs() -> None:
     assert castle["typical"]["roof_form"] == "flat" and "pitch_deg" not in castle["typical"]
 
 
+def test_old_churches_have_round_headed_windows() -> None:
+    """ADR 0157: round heads about twice as common as pointed in open photographs, so the
+    generic church and the two Greek churches say `arched`; the post-war church keeps flat
+    heads."""
+    generic = {e["id"]: e["look"] for e in packs.load_landmarks()}
+    assert generic["church"]["windows"]["shape"] == "arched"
+    assert generic["church-modern"]["windows"]["shape"] == "portrait"
+    for pid in ("grc-country", "grc-south-aegean"):
+        look = packs.load_pack(pid)["landmark_looks"][0]["look"]
+        assert look["windows"]["shape"] == "arched"
+
+
 def test_a_building_way_takes_landmark_keys_from_its_enclosure() -> None:
     """Carlisle: the castle is a curtain-wall ring (historic=castle, no building); the
     keep and barracks inside are building=yes ways of their own (styles, after #234)."""
