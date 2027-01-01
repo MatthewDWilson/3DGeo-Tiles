@@ -1,0 +1,173 @@
+{
+ "name": "broadgreen_house",
+ "title": "Broadgreen Historic House",
+ "city": "Nelson",
+ "country": "NZL",
+ "completed": 1855,
+ "ids": {
+  "osm": [
+   "w1184392322"
+  ],
+  "wikidata": "Q77252508",
+  "overture": [
+   "eb772539-dac8-429a-8459-dc1d313435ae"
+  ]
+ },
+ "anchor": {
+  "lon": 173.2288679,
+  "lat": -41.3089174,
+  "region": "nz",
+  "horizontal_crs": "EPSG:2193",
+  "easting": 1619158.0,
+  "northing": 5426924.0,
+  "vertical_crs": "EPSG:7839",
+  "height_m": 14.85,
+  "height_reference": "NZVD2016; the drive in front of the house. Behind it the ground is about 0.55 m higher",
+  "method": "A whole-metre point near the middle of the house. The direction comes from the planes of the roofs in LiDAR"
+ },
+ "height_m": 8.63,
+ "model_licence": "CC-BY-4.0",
+ "model_credit": "3DGeo-Tiles building models",
+ "capture_method": "Measured from LiDAR and modelled in code.",
+ "made_by": "Written as code by the project's docs agent (Claude Opus 5.6) from the inputs listed here, 1 January 2027. No other 3D model was used or opened.",
+ "inputs": [
+  {
+   "kind": "lidar",
+   "title": "Nelson, New Zealand 2021 (NZ21_Nelson), tile CL2_BQ26_2021_1000_2115",
+   "author": "Nelson City Council, Toitū Te Whenua Land Information New Zealand (2021); collected by Aerial Surveys, distributed by OpenTopography and LINZ",
+   "licence": "CC-BY-4.0",
+   "url": "https://doi.org/10.5069/G9R78CD4",
+   "date": "2021-04-29 to 2021-06-22 UTC (from the time stamps of the points)",
+   "used_for": "position and direction; every roof, the chimneys and the ground; the heights and distances from which the cameras of the photographs were worked out"
+  },
+  {
+   "kind": "lidar",
+   "title": "Top of the South Flood, Nelson and Tasman, New Zealand 2022 (NZ22_ToS), tile CL2_BQ26_2022_1000_2115",
+   "author": "Tasman District Council, Nelson City Council, Waka Kotahi New Zealand Transport Agency, National Emergency Management Agency, Toitū Te Whenua Land Information New Zealand (2023); collected by Aerial Surveys, distributed by OpenTopography and LINZ",
+   "licence": "CC-BY-4.0",
+   "url": "https://doi.org/10.5069/G97S7KZ8",
+   "date": "2022-08-23 UTC (from the time stamps of the points)",
+   "used_for": "a check of the roofs and the chimneys after the model was made"
+  },
+  {
+   "kind": "photograph",
+   "title": "Nelson 0.075m Urban Aerial Photos (2022), tile BQ26_1000_2115",
+   "author": "Nelson City Council, Toitū Te Whenua Land Information New Zealand, Aerial Surveys",
+   "licence": "CC-BY-4.0",
+   "url": "https://nz-imagery.s3-ap-southeast-2.amazonaws.com/nelson/nelson_2022_0.075m/rgb/2193/collection.json",
+   "date": "2022-01-14 to 2022-01-15 (UTC)",
+   "used_for": "viewed: the layout of the roofs, the right-hand dormer, the chimneys and the trees; the colour of the roofs",
+   "sha1": "4f561dde45f9ccb1094fb6816ca4ae569b222cea"
+  },
+  {
+   "kind": "photograph",
+   "title": "Broadgreen Historic House front.jpg",
+   "author": "Pseudopanax at English Wikipedia",
+   "licence": "public domain",
+   "url": "https://commons.wikimedia.org/wiki/File:Broadgreen_Historic_House_front.jpg",
+   "date": "2011-10-18",
+   "used_for": "measured, with its camera worked out from LiDAR: the front, the left dormer, the verandah and the glasshouse; colours. Its author released it into the public domain",
+   "sha1": "bdc0c9ef572cc98964cdce2a51024353889b04d9"
+  },
+  {
+   "kind": "photograph",
+   "title": "Broadgreen Historic House rear.jpg",
+   "author": "Pseudopanax at English Wikipedia",
+   "licence": "public domain",
+   "url": "https://commons.wikimedia.org/wiki/File:Broadgreen_Historic_House_rear.jpg",
+   "date": "2011-10-18",
+   "used_for": "measured, with its camera worked out from LiDAR: the back, the kitchen wing, the lean-to and the end of the glasshouse. Its author released it into the public domain",
+   "sha1": "f5dfd18d7019fb1b90086f8f0b19363b8eed0b4a"
+  },
+  {
+   "kind": "photograph",
+   "title": "Broadgreen, ca 1890 (2).jpg",
+   "author": "Unidentified photographer; the page at Wikimedia Commons gives The Prow, a local history site, as its source",
+   "licence": "public domain",
+   "url": "https://commons.wikimedia.org/wiki/File:Broadgreen,_ca_1890_(2).jpg",
+   "date": "about 1890",
+   "used_for": "measured, with its camera worked out from LiDAR: the bay windows, the small gable and the hood over the front door. In the public domain by its age",
+   "sha1": "fb0b6f908944636e4acfa731ff57ffcffb17cd99"
+  },
+  {
+   "kind": "photograph",
+   "title": "Broadgreen, ca 1890.jpg",
+   "author": "Unidentified photographer; the page at Wikimedia Commons gives The Prow, a local history site, as its source",
+   "licence": "public domain",
+   "url": "https://commons.wikimedia.org/wiki/File:Broadgreen,_ca_1890.jpg",
+   "date": "about 1890",
+   "used_for": "measured, with its camera worked out from LiDAR: the left side, the glasshouse and the verandah. In the public domain by its age",
+   "sha1": "9666d82154fdb8021f403b406276628b53b6e715"
+  },
+  {
+   "kind": "photograph",
+   "title": "Broadgreen, a fully restored old homestead in Nelson.jpg",
+   "author": "Archives New Zealand; photographer Anderson",
+   "licence": "CC-BY-2.0",
+   "url": "https://commons.wikimedia.org/wiki/File:Broadgreen,_a_fully_restored_old_homestead_in_Nelson.jpg",
+   "date": "1974-03",
+   "used_for": "viewed: the front and the verandah",
+   "sha1": "bbf50eb79633d80579c172b504838a47606b0051"
+  },
+  {
+   "kind": "photograph",
+   "title": "Nelson - Historic Buildings Publicity Caption \"Broadgreen\" an old Cob House. Stoke. Photographer R. Anderson.jpg",
+   "author": "Archives New Zealand; photographer R. Anderson",
+   "licence": "CC-BY-2.0",
+   "url": "https://commons.wikimedia.org/wiki/File:Nelson_-_Historic_Buildings_Publicity_Caption_%22Broadgreen%22_an_old_Cob_House._Stoke._Photographer_R._Anderson.jpg",
+   "date": "1979",
+   "used_for": "viewed: the front, the verandah and the glasshouse",
+   "sha1": "1fc7e705243f5d54e0b817a65df997120ccfd98d"
+  }
+ ],
+ "accuracy": [
+  "6,866 LiDAR points of 2021 on the roofs, chimneys and sheds: a median of 0.03 m and an RMSE of 0.06 m, measured in any direction; 90% are within 0.1 m. We left out 482 points: 68 that the survey calls vegetation and 414 more than 0.3 m above the model, nearly all trees and climbing plants. The model was shaped from the same points, so this isn't an independent test. LiDAR has few points on the walls.",
+  "A check with a survey that wasn't used for the shape (August 2022), on 1,457 points: a median of 0.04 m and an RMSE of 0.07 m. We left out 102 points in the same way.",
+  "The front, the left side and the back: roughly 0.1 m, from photographs of about 1890 and 2011 whose cameras fit LiDAR and each other to a pixel or two (0.02 to 0.1 m).",
+  "The verandah and the glasshouse: roughly 0.3 m. The photographs put their outer edges 0.3 to 0.5 m nearer the house than the edge of the LiDAR points, where plants grow. The model follows the photographs.",
+  "The right-hand side (south-west): no open photograph shows it. Its dormer copies the one on the left, in the place where LiDAR and the aerial photograph show it. Its wall is plain.",
+  "Under the dormer on the right the aerial photograph of 2022 shows a curved white edge, perhaps of another bay window. A tree hides it from LiDAR. The model leaves it out.",
+  "The doors under the verandah are only roughly placed: plants and posts hide them.",
+  "Simplified: the rough plaster is smooth, the boards along the gables have plain cusps, and the glasshouse is solid, with panes drawn on it.",
+  "Left out: the garden, the urns, the benches, the fence, the climbing plants, and the separate building behind the house (2000).",
+  "The glasshouse is as in 2011 and 2021. The council planned a restoration for 2026 with no change to its appearance.",
+  "The height counts the round cowl on the tallest chimney.",
+  "Colours: judged from the photographs of 2011 and the aerial photograph of 2022."
+ ],
+ "rights": {
+  "architects": [
+   {
+    "name": "William Beatson",
+    "died": 1870,
+    "note": "Heritage New Zealand Pouhere Taonga (List No. 252) says that the house was \"designed by architect Mr Beatson\". We take this to be William Beatson, a Nelson architect of the time (1807 to 13 January 1870, by Wikipedia, which doesn't mention this house). A heritage report for the city council (Salmond Reed Architects, 2024) names no architect and says that the design \"may have come from England\"."
+   }
+  ],
+  "design_copyright": "Expired: Beatson died in 1870, more than 150 years ago. That is past New Zealand's term (life plus 50 years) and the policy's test, life plus 70. If the design came from somebody else in England, it is about 170 years old and its copyright has expired too. The bay windows, the verandah and the glasshouse were there by about 1890, as the photographs show, although Heritage New Zealand's list gives 1901 for some of them. The house was restored from 1965 to 1968; the architect Alex Bowman listed the repairs in 1967. By the report of 2024 the house \"has changed little\" since it opened in 1968. We treat that work as repair, not as a new design. If any of it were in copyright, the building stands in the open as a work of architecture, and freedom of panorama is the ground for that, as the owner of the project accepted for other buildings.",
+  "panorama_table": "Wikimedia Commons, Freedom of panorama table, New Zealand, Buildings: yes (read 31 December 2026). Needed only if the work of 1965 to 1968 held anything new.",
+  "heritage_law": "On the New Zealand Heritage List as No. 252, Broadgreen, Historic Place Category 1, entered 2 April 1985. A listing covers work on the building, not models of it.",
+  "trademarks": "Not searched yet. The New Zealand register asks for a captcha, and we don't get round those. The project's owner makes the search by hand (row T59 of issue #361).",
+  "other": "The house is a museum, open to the public. The model has no signs or names. Heritage New Zealand's entry has a heading for associated iwi, hapū and whānau, with nothing under it, and doesn't call this site a pā, a burial ground or a wāhi tapu.",
+  "owner_terms": "Nelson City Council has owned the house since 1965, by the report of 2024. We found no terms about pictures of its outside.",
+  "archived": "Copies of the photographs' licence details, read on 1 January 2027, are kept by the docs agent outside the repository."
+ },
+ "decision": {
+  "outcome": "use with conditions",
+  "design": "expired",
+  "opt_in": true,
+  "remove_on_request": true,
+  "release_alone": "after letters",
+  "conditions": [
+   "A letter goes to the building's owner before the model is released on its own, for example on Zenodo.",
+   "The building's name and shape are not used in the project's branding, product names, logos or thumbnails, and nothing suggests that its owner endorses the project."
+  ],
+  "filled_by": "docs agent, 1 January 2027",
+  "approved_by": null,
+  "second_check": "Passed. styles agent, 1 January 2027. Rights and sources checked against the landmark policy (section 6.3); the licence, author and sha1 of its 6 Wikimedia Commons photographs confirmed on Commons the same day (four in the public domain, two CC BY 2.0; none share-alike). The design has expired, whether it is Beatson's (d. 1870) or came from England, and the work of 1965 to 1968 is repair.",
+  "open_points": [
+   "The project's owner has not seen this model yet.",
+   "What stands under the dormer on the right isn't known. The letter asks.",
+   "The search of New Zealand's trade mark register, which the project's owner makes (row T59 of issue #361)."
+  ]
+ },
+ "checked": "2027-01-01"
+}

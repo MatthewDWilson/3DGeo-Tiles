@@ -74,6 +74,7 @@ DIGESTS = {
     "kemp_house_kerikeri": "c583070e0b109a23",
     "bank_of_otago_oamaru": "c08f498bb231e74e",
     "sign_of_the_kiwi": "9b0aa5d853c0d69d",
+    "broadgreen_house": "f3714e9c717a239c",
 }
 
 
@@ -1366,6 +1367,24 @@ def test_sign_of_the_kiwi_matches_its_measurements() -> None:
     ), "the chimney"  # fmt: skip
     posts = [s.vertices for s in m.solids if abs(s.vertices[:, 1].min() + 6.94) < 0.05 and np.ptp(s.vertices[:, 1]) > 0.6 and np.ptp(s.vertices[:, 0]) < 0.8]  # noqa: E501  # fmt: skip
     assert {round(float(v[:, 0].mean()), 1) for v in posts} == {-5.0, 1.6}, "two pillars"
+
+
+def test_broadgreen_house_matches_its_measurements() -> None:
+    """Four ridges and the chimneys from LiDAR, and the bay windows from photographs, in the
+    house's own axes: x to the right seen from the drive (north-west), y into the building."""
+    m = models.build("broadgreen_house").placed(126.45, (0, 0), 0).placed(0, (0, 0), -14.85)
+    slate = [s.vertices for s in m.solids if s.material == "slate"]
+    for x, z, y0, y1 in ((-4.14, 22.94, -10.15, 3.38), (2.89, 22.72, -10.15, 3.38), (-0.56, 22.61, -10.1, -5.47)):  # noqa: E501  # fmt: skip
+        top = np.concatenate([v[abs(v[:, 2] - z) < 0.01] for v in slate])
+        top = top[abs(top[:, 0] - x) < 0.01]
+        assert (top[:, 1].min(), top[:, 1].max()) == (
+            pytest.approx(y0, abs=0.01), pytest.approx(y1, abs=0.01)
+        ), f"the ridge at {x}"  # fmt: skip
+    brick = [s.vertices for s in m.solids if s.material == "brick"]
+    tops = {round(float(v[:, 2].max()), 2) for v in brick}
+    assert tops >= {20.87, 22.14, 22.68, 23.28}, "four chimneys"
+    panes = [s.vertices for s in m.solids if s.material == "glass" and s.vertices[:, 1].min() < -10.8]  # noqa: E501  # fmt: skip
+    assert [(round(float((v[:, 0].min() + v[:, 0].max()) / 2), 2), round(float(np.ptp(v[:, 0])), 2)) for v in panes] == [(-4.14, 0.94), (2.85, 0.94)]  # noqa: E501  # fmt: skip
 
 
 def test_a_moulding_keeps_its_width_round_a_corner() -> None:
