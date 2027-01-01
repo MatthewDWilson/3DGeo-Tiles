@@ -2655,11 +2655,17 @@ class VegetationStage:
 
         # ADR 0101 amendment: two colours per model over the whole site at mid range
         mid_tint: dict[str, dict[str, str]] = {}
+        # the trees are placed once for the count and drawn from the same placements
+        mid_trees: dict[Cell, tuple[list[dict[str, Any]], list[inst.Placement]]] = {}
         if mid_range:
             shades: dict[str, Counter[str]] = {}
             for cell in sorted(trees):
-                own = [t for t in trees[cell] if t["kind"] in sets]
-                for p in placements_of(own) if own else []:
+                own = sorted(
+                    (t for t in trees[cell] if t["kind"] in sets),
+                    key=lambda t: str(t["row"]["feature_id"]),
+                )
+                mid_trees[cell] = own, placements_of(own) if own else []
+                for p in mid_trees[cell][1]:
                     if p.tint:
                         shades.setdefault(p.model, Counter())[p.tint] += 1
             mid_tint = {name: mid_tints.two_tints(n) for name, n in shades.items()}
@@ -2667,17 +2673,14 @@ class VegetationStage:
         def mid_content(cell: Cell) -> dict[str, Any]:
             """The mid-range level of an L3 cell (ADR 0101): all its trees as low-poly
             twins, with its canopy patches and the trees kept merged."""
-            inside = sorted(
-                (t for t in trees[cell] if t["kind"] in sets),
-                key=lambda t: str(t["row"]["feature_id"]),
-            )
+            inside, placed = mid_trees.pop(cell)
             placements = [
                 dataclasses.replace(
                     p,
                     model=p.model + inst.MID_SUFFIX,
                     tint=mid_tint.get(p.model, {}).get(p.tint or "", p.tint),
                 )
-                for p in placements_of(inside)
+                for p in placed
             ]
             shrubs: list[inst.Placement] = []
             shrub_rows: list[Mapping[str, Any]] = []
