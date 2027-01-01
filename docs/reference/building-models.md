@@ -75,6 +75,7 @@ Models of well-known buildings that the project has made itself. [ADR 0156](../d
 | Church of St John the Baptist | Auckland | 0.04 m in any direction | 0.26 m | 9,760 | Design out of copyright, with small later parts by unknown designers: opt-in, removed on request |
 | Minniesdale Chapel | Wharehine | 0.04 m in any direction | 0.45 m, a flat block: the survey calls this roof vegetation | 3,458 | Design out of copyright: opt-in, removed on request |
 | Ponsonby Post Office (former) | Auckland | 0.12 m in any direction | 0.62 m | 14,964 | Design out of copyright: opt-in, removed on request |
+| St Mary's Catholic Church | Hokitika | 0.15 m in any direction | 0.50 m | 14,960 | Design out of copyright: opt-in, removed on request |
 | ChristChurch Cathedral, before the 2011 earthquakes (the default) | Christchurch | 0.18 m on the roofs that still stand | 0.21 m on the same roofs; no tower or west front, which are gone | 14,698 | Out of copyright; opt-in and removed on request |
 | ChristChurch Cathedral, as surveyed in December 2024 | Christchurch | 0.15 m (median, not RMSE) from a 1 m grid | 0.31 m (median) | 7,954 | As above |
 
@@ -1816,3 +1817,28 @@ Distance from the LiDAR points of 2024, in any direction, in metres:
 - **Not seen:** the back, which is plain, and the tower's two far faces, which copy the others.
 - **Left out:** the royal arms over the entrance, all names and signs, the clocks' hands, the flag and the awnings.
 - **Rights:** Campbell died in 1942. If the design counts as the Crown's, its 100 years are over too.
+
+## St Mary's Catholic Church, Hokitika
+
+![Left: a grey block with a plain upright slab for the tower. Right: the model, a pale church with a pillared porch, a square tower with an open round gallery and a dome, and tall round-headed windows along a slate-roofed nave](../evidence/building-models/st-marys-hokitika-current-code.jpg)
+
+*From the south-south-east. Left: what today's code makes from the map outline and LiDAR. Right: the model. Its base reaches below the ground. Drawn with a simple script, not in the viewer. LiDAR: West Coast Regional Council and Toitū Te Whenua Land Information New Zealand, CC BY 4.0.*
+
+The neo-classical church by the Luttrell brothers of Christchurch, on the corner of Sewell and Stafford Streets. The nave dates from 1914, and the portico and the domed tower from 1920 to 1921. It has been closed since June 2012 because of the risk in an earthquake.
+
+Distance from the LiDAR points of 2020, in any direction, in metres:
+
+| Part | Points | The model, RMSE | Today's code, RMSE |
+|---|---:|---:|---:|
+| All parts | 2,367 | **0.15** | **0.50** |
+| The tower | 332 | **0.20** | **0.67** |
+| The front block and its parapets | 543 | **0.18** | **0.62** |
+| The nave | 1,492 | **0.13** | **0.38** |
+
+- **This isn't an independent test:** the model was shaped from the same points.
+- **The openings and the ornament** come from four photographs of 2020 and one of 2012, solved together.
+- **The top of the tower:** the photographs put the dome about 0.2 m higher than LiDAR does. The model keeps the LiDAR height, 24.1 m above its anchor, and the cross stands on that.
+- **As it was in January 2023:** a plan of 2016 would take down the back gable's parapet and cross for a time. Both still stand in the newest photograph we have. We found no later news.
+- **The right side** is seen only from a distance, so it copies the left side.
+- **Left out:** the inscription over the entrance, the notices, the lamps and the handrails.
+- **Rights:** the brothers died in 1924 and 1932. T. Watson of Greymouth made preliminary drawings that guided them in a general way; we don't know when he died.
