@@ -948,7 +948,7 @@ MID_VERSION = "7"
 MIDDLE_SUFFIX = "_middle"
 #: Bump whenever ``middle_model`` changes: a library with middle versions is version
 #: ``...-middle<MIDDLE_VERSION>``.
-MIDDLE_VERSION = "4"
+MIDDLE_VERSION = "5"
 #: A model at or under this many triangles is drawn whole at the middle level too.
 MIDDLE_MAX_TRIANGLES = 2500
 

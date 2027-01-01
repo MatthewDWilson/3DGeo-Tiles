@@ -41,10 +41,20 @@ Cutout = Callable[[str], "npt.NDArray[np.uint8] | None"]
 #: A middle version with more of the full model's triangles than this isn't worth a file.
 MOST_KEPT = 0.75
 CARD_TRIANGLES = 1000
-#: A crown whose cover would stand elsewhere (:func:`moved` over this) gets more cards, step
-#: by step up to a most: few large cards leave it patchy.
+#: A crown whose cover would stand elsewhere (:func:`moved` over this), or whose cards would
+#: be enlarged more than this, gets more cards, step by step up to a most: few large cards
+#: leave it patchy, and a spruce loses its tiers.
 CARD_STEP, MOST_CARD_TRIANGLES = 400, 1800
-CROWN_MOVED = 0.4
+CROWN_MOVED, CROWN_ENLARGED = 0.4, 2.2
+#: The crown's cover is matched over both these distances at once, and may be this much off at
+#: either; else it gets more cards, and in the end the model stays whole. Small leaves vanish
+#: at different distances from cards of different sizes.
+CROWN_DISTANCES_M = (60.0, 120.0)
+CROWN_COVER = (0.82, 1.2)
+#: With the most cards and still enlarged more than this, the model stays whole: each card
+#: then shows its picture three times over each way, in rows that line up where the cards
+#: all hang one way (jacaranda, in the viewer).
+MOST_CROWN_ENLARGED = 2.5
 BRANCH_TRIANGLES = 1000
 #: Branches made of rings get more, step by step up to a most, until the bare tree stands
 #: where it did (:func:`moved` at most this) and covers at least this share of what it did.
@@ -439,47 +449,91 @@ def _across(
     return np.asarray(base[k] + u * (c[:, 1] - base)[k] + v * (c[:, 2] - base)[k])
 
 
+def _levels(alpha: npt.NDArray[np.uint8]) -> list[npt.NDArray[np.float32]]:
+    """The cut-out and its smaller versions, each half the size of the one before."""
+    out = [alpha.astype(np.float32)]
+    while min(out[-1].shape) > 1:
+        a = out[-1][: out[-1].shape[0] // 2 * 2, : out[-1].shape[1] // 2 * 2]
+        four = a[::2, ::2] + a[1::2, ::2] + a[::2, 1::2] + a[1::2, 1::2]
+        out.append((four / 4).astype(np.float32))
+    return out
+
+
+def _level(q: Part, tri: I, yaw: float, pixel: float, shape: tuple[int, ...]) -> F:
+    """How far down :func:`_levels` a graphics card goes for each triangle: until a pixel
+    is at most one texel across and down. A card seen at a slant goes further."""
+    p, uv = q.positions.astype(np.float64), q.uvs.astype(np.float64) * [shape[1], shape[0]]
+    x, y, t = (p[:, 0] * math.cos(yaw) + p[:, 2] * math.sin(yaw))[tri], p[:, 1][tri], uv[tri]
+    ax, ay, bx, by = (a[:, k] - a[:, 0] for k in (1, 2) for a in (x, y))
+    det = ax * by - ay * bx
+    det = np.where(np.abs(det) < 1e-9, 1e-9, det)[:, None]
+    a, b = t[:, 1] - t[:, 0], t[:, 2] - t[:, 0]
+    across, down = (
+        (a * by[:, None] - b * ay[:, None]) / det,
+        (b * ax[:, None] - a * bx[:, None]) / det,
+    )
+    most = np.maximum(vm.norm(across, axis=1), vm.norm(down, axis=1)) * pixel
+    return np.asarray(np.log2(np.maximum(most, 1.0)))
+
+
 def cover(parts: Sequence[Part], cutout: Cutout, distance_m: float = MATCH_DISTANCE_M) -> F:
     """What the parts cover of the view at a distance, from the side, one picture per yaw of
-    :data:`MATCH_YAWS`: each pixel's share, by points spread over the surfaces."""
-    sub = distance_m * _PIXEL / _SUB
+    :data:`MATCH_YAWS`: each pixel's share, by points spread over the surfaces.
+
+    The cut-out is read as the viewer reads it, from the smaller version its graphics card
+    takes at that size and slant: leaves vanish there, which shows in a crown with few cards
+    and not in the full one, whose cards lie ten deep."""
+    pixel = distance_m * _PIXEL
+    sub = pixel / _SUB
     rng = np.random.default_rng(1)
-    pts = []
+    half, tall = 10.0, 12.0  # metres: a model is 10 m tall
+    nx, ny = int(2 * half / sub) // _SUB * _SUB, int(tall / sub) // _SUB * _SUB
+    out = np.zeros((len(MATCH_YAWS), ny, nx), dtype=bool)
     for q in parts:
         tri = q.indices.reshape(-1, 3).astype(np.int64)
         k = np.repeat(np.arange(len(tri)), rng.poisson(_areas(q.positions, tri) / sub**2 * 2))
         u, v = rng.random((2, len(k)), dtype=np.float32)
         over = u + v > 1
         u[over], v[over] = 1 - u[over], 1 - v[over]
+        px, py, pz = (_across(q.positions[:, a], tri, k, u, v) for a in range(3))
+        y = ((py + 1.0) / sub).astype(np.int32)
         alpha = cutout(q.name)
         if alpha is not None:
+            levels = _levels(alpha)
+            flat = np.concatenate([a.ravel() for a in levels])
+            size = np.array([a.shape for a in levels])
+            start = np.cumsum([0, *(a.size for a in levels[:-1])])
             tu, tv = (_across(q.uvs[:, a], tri, k, u, v) % 1.0 for a in (0, 1))
-            h, w = alpha.shape
-            on = alpha[
-                np.minimum((tv * h).astype(np.int32), h - 1),
-                np.minimum((tu * w).astype(np.int32), w - 1),
-            ] >= _ALPHA  # fmt: skip
-            k, u, v = k[on], u[on], v[on]
-        pts.append([_across(q.positions[:, a], tri, k, u, v) for a in range(3)])
-    px, py, pz = (np.concatenate(a) for a in zip(*pts, strict=True))
-    half, tall = 10.0, 12.0  # metres: a model is 10 m tall
-    nx, ny = int(2 * half / sub) // _SUB * _SUB, int(tall / sub) // _SUB * _SUB
-    y = ((py + 1.0) / sub).astype(np.int32)
-    out = []
-    for yaw in MATCH_YAWS:
-        x = ((px * math.cos(yaw) + pz * math.sin(yaw) + half) / sub).astype(np.int32)
-        on = (x >= 0) & (x < nx) & (y >= 0) & (y < ny)
-        g = np.zeros((ny, nx), dtype=bool)
-        g[y[on], x[on]] = True
-        out.append(g.reshape(ny // _SUB, _SUB, nx // _SUB, _SUB).mean(axis=(1, 3)))
-    return np.stack(out)
+        for i, yaw in enumerate(MATCH_YAWS):
+            x = ((px * math.cos(yaw) + pz * math.sin(yaw) + half) / sub).astype(np.int32)
+            on = (x >= 0) & (x < nx) & (y >= 0) & (y < ny)
+            if alpha is not None:
+                # by triangle first, then for the points in the view: most of the time goes here
+                deep = np.minimum(_level(q, tri, yaw, pixel, alpha.shape), len(levels) - 1)
+                at = np.flatnonzero(on)
+                kk, uu, vv = k[at], tu[at], tv[at]
+                value = np.zeros(len(at), dtype=np.float32)
+                for lv, share in ((np.floor(deep), 1 - deep % 1), (np.ceil(deep), deep % 1)):
+                    lv = lv.astype(np.int64)
+                    h, w = (size[lv, a].astype(np.int32)[kk] for a in (0, 1))
+                    row, column = (vv * h).astype(np.int32), (uu * w).astype(np.int32)
+                    cell = start[lv].astype(np.int32)[kk] + np.minimum(row, h - 1) * w
+                    value += share.astype(np.float32)[kk] * flat[cell + np.minimum(column, w - 1)]
+                on[at] = value >= _ALPHA
+            out[i, y[on], x[on]] = True
+    return np.asarray(
+        out.reshape(len(out), ny // _SUB, _SUB, nx // _SUB, _SUB).mean(
+            axis=(2, 4), dtype=np.float64
+        )
+    )
 
 
 def middle_parts(
     parts: Sequence[Part], cutout: Cutout, seasonal: tuple[str, ...]
 ) -> tuple[Part, ...] | None:
     """The parts of the middle version, in the model's order, or None when the model
-    would hardly get lighter, or its blades far too wide (:data:`WIDEST_BLADE`).
+    would hardly get lighter, its blades far too wide (:data:`WIDEST_BLADE`) or its cards
+    far too large (:data:`MOST_CROWN_ENLARGED`), or its crown too thin or dense near or far.
 
     Parts whose names start with ``seasonal`` (flowers, fruit) are thinned and enlarged as
     the leaves are, but don't count towards the crown."""
@@ -506,14 +560,21 @@ def middle_parts(
             made.append(simplified(left, max(12, round(LOOSE_BRANCH_TRIANGLES * own * loose))))
         bark[i] = made[0] if len(made) == 1 else _joined(q, made)
 
-    def tree(ps: Sequence[Part]) -> F:
-        return cover([q for q in ps if not q.name.startswith(seasonal)], cutout)
+    def tree(ps: Sequence[Part]) -> list[F]:
+        drawn = [q for q in ps if not q.name.startswith(seasonal)]
+        return [cover(drawn, cutout, d) for d in CROWN_DISTANCES_M]
+
+    def shares(views: Sequence[F]) -> list[float]:
+        """What the tree covers of what the full one does, at each distance."""
+        return [
+            float(a.sum()) / max(float(b.sum()), 1e-9) for a, b in zip(views, full, strict=True)
+        ]
 
     bladed = any(cutout(q.name) is not None and _has_blades(q) for q in crown)
 
-    def with_crown(share: float) -> tuple[list[Part], float]:
+    def with_crown(share: float) -> tuple[list[Part], float, list[F]]:
         """The tree with this share of its cards, enlarged to cover what all of them did,
-        and the enlargement."""
+        the enlargement, and what it covers."""
         fixed, thin = dict(bark), {}
         for i, q in enumerate(parts):
             if is_bark[i]:
@@ -529,27 +590,36 @@ def middle_parts(
             return [fixed[i] if i in fixed else thin[i](scale) for i in range(len(parts))]
 
         if not thin:
-            return at(1.0), 1.0
-        want, lo, hi = float(full.sum()), 1.0, MAX_ENLARGEMENT
+            return at(1.0), 1.0, tree(at(1.0))
+        seen: dict[float, list[F]] = {}
+
+        def off(scale: float) -> float:
+            if scale not in seen:
+                seen[scale] = tree(at(scale))
+            return sum(shares(seen[scale])) / len(CROWN_DISTANCES_M) - 1
+
+        lo, hi = 1.0, MAX_ENLARGEMENT
         for _ in range(6):
             scale = (lo + hi) / 2
-            lo, hi = (scale, hi) if float(tree(at(scale)).sum()) < want else (lo, scale)
+            lo, hi = (scale, hi) if off(scale) < 0 else (lo, scale)
         # the cover steps up where cards begin to show their picture once more: the search
         # can end on such a step, and the better side of it is taken
-        off = {k: abs(float(tree(at(k)).sum()) - want) for k in (lo, hi)}
-        best = min(off, key=lambda k: (off[k], k))
-        return at(best), best
+        best = min((lo, hi), key=lambda k: (abs(off(k)), k))
+        return at(best), best, seen[best]
 
     full = tree(parts)
     out: list[Part] = []
-    wide = False
+    wide, uneven, scale = False, False, 1.0
     for most in range(CARD_TRIANGLES, MOST_CARD_TRIANGLES + 1, CARD_STEP):
         share = min(1.0, most / cards) if cards else 1.0
-        out, scale = with_crown(share)
+        out, scale, views = with_crown(share)
         wide = bladed and scale**2 > WIDEST_BLADE
-        if share >= 1.0 or (not wide and moved(full, tree(out)) <= CROWN_MOVED):
+        uneven = not all(CROWN_COVER[0] <= k <= CROWN_COVER[1] for k in shares(views))
+        elsewhere = [moved(a, b) for a, b in zip(full, views, strict=True)]
+        still = sum(elsewhere) / len(elsewhere) <= CROWN_MOVED
+        if share >= 1.0 or (still and scale <= CROWN_ENLARGED and not wide and not uneven):
             break
-    if wide:
+    if wide or uneven or (not bladed and scale > MOST_CROWN_ENLARGED):
         return None
     kept = sum(len(q.indices) for q in out) / sum(len(q.indices) for q in parts)
     return tuple(out) if kept <= MOST_KEPT else None

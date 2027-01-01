@@ -109,9 +109,10 @@ def test_it_is_light_and_keeps_the_materials(tree: inst.Model, made: inst.Model)
     assert made.name == "oakish_middle"
     assert [q.name for q in made.parts] == [q.name for q in tree.parts]
     count = {q.name: len(q.indices) // 3 for q in made.parts}
-    assert count["leaves_oak"] == middle.CARD_TRIANGLES
+    # cards enlarged too much at first (4,000 of them thinned to 500), so it gets the most
+    assert count["leaves_oak"] == middle.MOST_CARD_TRIANGLES
     assert count["bark"] <= middle.BRANCH_TRIANGLES
-    assert count["flower_x"] == 100  # the leaves' share, an eighth of 800
+    assert count["flower_x"] == 180  # the leaves' share, 1,800 of 8,000, of 800
     for q in made.parts:
         assert np.isfinite(q.positions).all()
         assert q.indices.max() < len(q.positions) == len(q.normals) == len(q.uvs)
@@ -122,10 +123,51 @@ def test_the_crown_and_the_bare_tree_cover_what_they_did(
     tree: inst.Model, made: inst.Model, textures: inst.TextureSet
 ) -> None:
     cut = middle.cutouts(textures.files, inst.MATERIALS)
-    for first in (0, 1):
-        full, light = (middle.cover([m.parts[first]], cut).sum() for m in (tree, made))
-        assert light / full == pytest.approx(1, abs=0.05)
+    full, light = (middle.cover(m.parts[:1], cut).sum() for m in (tree, made))
+    assert light / full == pytest.approx(1, abs=0.05)
+    # the crown with its branches, without the flowers: matched over two distances at once
+    share = [
+        middle.cover(made.parts[:2], cut, d).sum() / middle.cover(tree.parts[:2], cut, d).sum()
+        for d in middle.CROWN_DISTANCES_M
+    ]
+    assert np.mean(share) == pytest.approx(1, abs=0.05)
+    assert middle.CROWN_COVER[0] <= min(share) and max(share) <= middle.CROWN_COVER[1]
     assert made.bounds[1][1] <= tree.bounds[1][1] + 1e-3  # no taller
+
+
+def test_leaves_vanish_from_cards_seen_small_or_at_a_slant() -> None:
+    """As a graphics card draws them, from smaller versions of the picture."""
+    stripes = np.zeros((64, 64), dtype=np.uint8)
+    stripes[:, ::4] = 255  # a quarter of the card, in lines one texel wide
+
+    def card(turn: float) -> inst.Part:
+        x, z = np.cos(turn), np.sin(turn)
+        p = np.array([[-x, 4, -z], [x, 4, z], [x, 6, z], [-x, 6, -z]])
+        uv = [[0, 0], [1, 0], [1, 1], [0, 1]]
+        return _part("leaves_oak", p, np.tile([-z, 0, x], (4, 1)), uv, [[0, 1, 2], [0, 2, 3]])
+
+    def seen(turn: float, distance_m: float) -> float:
+        return float(middle.cover([card(turn)], lambda _: stripes, distance_m)[0].sum())
+
+    assert seen(0.0, 5.0) > 0
+    assert seen(0.0, 90.0) == 0  # a texel is smaller than a pixel: the lines blur away
+    assert seen(1.4, 20.0) == 0 < seen(0.0, 20.0)
+
+
+def test_a_crown_too_thin_or_dense_near_or_far_keeps_the_model_whole(
+    textures: inst.TextureSet, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    dense = inst.Model("dense", (_bark(), _cards(4000, "leaves_oak")), licence="CC0", source="test")
+    monkeypatch.setattr(middle, "CROWN_COVER", (0.9999, 1.0001))
+    assert inst.middle_model(dense, textures) is None
+
+
+def test_a_crown_of_cards_that_would_get_far_too_large_keeps_the_model_whole(
+    textures: inst.TextureSet, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    dense = inst.Model("dense", (_bark(), _cards(4000, "leaves_oak")), licence="CC0", source="test")
+    monkeypatch.setattr(middle, "MOST_CROWN_ENLARGED", 1.1)
+    assert inst.middle_model(dense, textures) is None
 
 
 def test_it_is_the_same_every_time(
