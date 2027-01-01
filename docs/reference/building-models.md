@@ -72,6 +72,7 @@ Models of well-known buildings that the project has made itself. [ADR 0156](../d
 | Former Customhouse | Hokitika | 0.18 m in any direction; 0.06 m without the points that hang outside the eaves | 0.41 m | 6,552 | Design out of copyright: opt-in, removed on request |
 | St James Church | Franz Josef | 0.08 m in any direction | 0.52 m | 4,620 | Design out of copyright: opt-in, removed on request |
 | Ewelme Cottage | Auckland | 0.06 m in any direction | 0.95 m | 8,572 | Design out of copyright: opt-in, removed on request |
+| Church of St John the Baptist | Auckland | 0.04 m in any direction | 0.26 m | 9,760 | Design out of copyright, with small later parts by unknown designers: opt-in, removed on request |
 | ChristChurch Cathedral, before the 2011 earthquakes (the default) | Christchurch | 0.18 m on the roofs that still stand | 0.21 m on the same roofs; no tower or west front, which are gone | 14,698 | Out of copyright; opt-in and removed on request |
 | ChristChurch Cathedral, as surveyed in December 2024 | Christchurch | 0.15 m (median, not RMSE) from a 1 m grid | 0.31 m (median) | 7,954 | As above |
 
@@ -1736,3 +1737,30 @@ Distance from the LiDAR points of 2024, in any direction, in metres:
 - **Not seen in an open photograph:** the front of the bay towards the street, which gets two windows like those at its sides; the north side and the end of the low wing; and most of the west wall.
 - **Seen only in a photograph of 1904:** the east end, with plain boards and a window in the gable beside the chimney.
 - **Left out:** the signs, the downpipes, the corrugations of the roofs, the brick well, the separate shed in the garden, and the plants.
+
+## Church of St John the Baptist, Parnell, Auckland
+
+![Left: a plain grey church shape with a blunt tower. Right: the model, a white weatherboard church with green roofs, a belfry with an iron cross, pointed windows, a hood over the front door, and low rooms with a small verandah at the back right](../evidence/building-models/st-john-parnell-current-code.jpg)
+
+*From Parnell Road, looking north-east. Left: what today's code makes from the map outline and LiDAR. Right: the model. Its base reaches below the ground, so that it also fits the slope. Drawn with a simple script, not in the viewer. LiDAR: Ministry for the Environment, Regional Software Holdings Limited and Toitū Te Whenua Land Information New Zealand, CC BY 4.0.*
+
+The wooden Catholic church of 1861 on Parnell Road, thought to be by Edward Mahoney, and enlarged in 1898, probably by his son Thomas.
+
+Distance from the LiDAR points of 2024, in any direction, in metres:
+
+| Part | Points | The model, RMSE | Today's code, RMSE |
+|---|---:|---:|---:|
+| All roofs | 2,939 | **0.04** | **0.26** |
+| The nave | 1,013 | **0.04** | **0.07** |
+| The higher part at the back | 1,300 | **0.03** | **0.10** |
+| The belfry | 138 | **0.04** | **0.10** |
+| The low rooms at the back right, with their verandah | 440 | **0.05** | **0.57** |
+| The hood at the front and the small gable at the right | 48 | **0.05** | **0.92** |
+
+- **This isn't an independent test:** the model was shaped from the same points. We left out one point in the air beside the belfry.
+- **Today's code does well here:** the outline on the map lies only about 0.3 m off, and the roofs are simple. The model adds the overhanging eaves, the small roofs, the openings and the timbers.
+- **The openings and the timbers** come from three photographs of 2025 whose cameras we worked out together from LiDAR. They are good to about 0.05 m.
+- **Rights:** Edward Mahoney died in 1895 and Thomas in 1923. Nobody is named for the belfry that replaced the spire in or soon after 1894, or for the two small lean-tos at the right. The one with the sacristy is probably from 1898.
+- **Not seen in an open photograph:** the back, and the far side of the low rooms. Heritage New Zealand mentions an entrance made in the east wall in the 1980s; we don't know where it is, so the model leaves it out.
+- **Partly hidden by a hedge and a tree:** the lower part of the right side. The door there is copied from the left side.
+- **Left out:** the signs, the year over the door, the pictures in the windows, the downpipes, the ramp, the fence and the plants.
