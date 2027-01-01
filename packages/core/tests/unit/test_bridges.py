@@ -21,8 +21,10 @@ from three_dgeo_tiles.transport.bridges import (
     TUNNEL,
     DeckHeights,
     DeckLine,
+    deck_lines,
     deck_profile,
     extend_decks,
+    is_stairs,
     low_zone,
     open_roofs_on_decks,
     profile_sampler,
@@ -37,6 +39,7 @@ BCFG = {
     "median_window": 5,
     "max_extend_m": 15.0,
     "max_grade": 0.08,
+    "max_grade_stairs": 0.8,
     "end_pin_m": 1.0,
 }
 
@@ -366,3 +369,55 @@ def test_open_roofs_on_decks_goes_by_class_level_and_share() -> None:
     )
     assert found == {"a": [0, 1]}
     assert open_roofs_on_decks([("a", "roof", 1, on)], [], 0.8, 2.0) == {}
+
+
+def test_stairs_keep_their_slope() -> None:
+    """The stairs of Onslow Footbridge at Auckland rise 5.6 m over 14 m (register row 70).
+    With a road's limit they lay on the ground."""
+    line = shapely.LineString([(0, 0), (14, 0)])
+
+    def dsm(x: np.ndarray, y: np.ndarray) -> np.ndarray:
+        return np.asarray(0.5 + 0.36 * np.asarray(x))
+
+    def dem(x: np.ndarray, y: np.ndarray) -> np.ndarray:
+        return np.zeros(len(np.atleast_1d(x)))
+
+    road = deck_profile(line, 2.0, dsm, dem, BCFG)
+    stairs = deck_profile(line, 2.0, dsm, dem, BCFG, stairs=True)
+    assert road.max_height_m < 2.0
+    assert stairs.max_height_m > 4.5 and stairs.grade_clipped_share == 0.0
+    old = {k: v for k, v in BCFG.items() if k != "max_grade_stairs"}  # a config without the key
+    assert deck_profile(line, 2.0, dsm, dem, old, stairs=True).to_json() == road.to_json()
+
+
+@pytest.mark.parametrize(
+    ("cls", "bridge", "stairs"),
+    [
+        ("steps", True, True),
+        ("steps", False, False),  # inside a building at Auckland: up to its roof
+        ("steps", None, False),
+        ("footway", True, False),
+        ("path", True, False),
+        (None, True, False),
+    ],
+)
+def test_only_stairs_on_a_bridge_are_steeper_than_a_road(
+    cls: str | None, bridge: bool | None, stairs: bool
+) -> None:
+    """The same slope mapped as a footway ramp keeps the limit of 8%. Overture carries no
+    ``step_count``, so the class is all there is to tell stairs by."""
+    line = shapely.LineString([(0, 0), (14, 0)])
+    rec = {"class": cls, "geometry": line, "level": 1, "is_bridge": bridge, "level_rules": None}
+    deck = deck_lines([rec], {}, 2.0)[0]
+    heights = DeckHeights(
+        [deck],
+        [],
+        lambda x, y: 0.5 + 0.36 * np.asarray(x),
+        lambda x, y: np.zeros(len(x)),
+        BCFG,
+        0.5,
+    )
+    prof, _ = heights.profile(deck)
+    slope = np.abs(np.diff(prof.z) / np.diff(prof.stations)).max()
+    assert is_stairs(rec) is stairs and deck.stairs is stairs
+    assert slope > 0.3 if stairs else slope <= 0.08 + 1e-9

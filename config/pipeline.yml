@@ -128,6 +128,7 @@ transport:          # plan §6.7 roads; widths and colours come from the style p
     end_pin_m: 1.0           # a deck end this close to the DEM is joined to the ground
     max_extend_m: 15.0       # a higher end is moved up to this far to the abutment
     max_grade: 0.08          # deck slope limit: removes what the DSM sees above the deck
+    max_grade_stairs: 0.8    # the same for stairs mapped as a bridge
     thickness_m: 1.0         # skirt and underside depth below the deck top
     ground_cut_below_m: 2.0  # ground roads are cut under deck parts lower than this
   priority: [motorway, trunk, primary, secondary, tertiary, residential, living_street,
