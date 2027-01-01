@@ -1,0 +1,154 @@
+{
+ "name": "landing_service_building_timaru",
+ "title": "Landing Service Building",
+ "city": "Timaru",
+ "country": "NZL",
+ "completed": 1876,
+ "ids": {
+  "osm": [
+   "w412581315"
+  ],
+  "wikidata": "Q79311391",
+  "overture": [
+   "559de9db-f06b-46ba-80b0-7c87ba30e766"
+  ]
+ },
+ "anchor": {
+  "lon": 171.2561243,
+  "lat": -44.3972235,
+  "region": "nz",
+  "horizontal_crs": "EPSG:2193",
+  "easting": 1461122.0,
+  "northing": 5082528.0,
+  "vertical_crs": "EPSG:7839",
+  "height_m": 5.2,
+  "height_reference": "NZVD2016; the paving round the building, which is level to about 0.1 m",
+  "method": "A whole-metre point near the middle of the building. The direction comes from the slopes of the roofs in LiDAR, which agree with each other to about half a degree. It is 2.7 degrees off the map outline"
+ },
+ "height_m": 11.42,
+ "model_licence": "CC-BY-4.0",
+ "model_credit": "3DGeo-Tiles building models",
+ "capture_method": "Measured from LiDAR and modelled in code.",
+ "made_by": "Written as code by the project's docs agent (Claude Opus 5.6) from the inputs listed here, 1 January 2027. No other 3D model was used or opened.",
+ "inputs": [
+  {
+   "kind": "lidar",
+   "title": "Canterbury, New Zealand 2020-2025 LiDAR (NZ20_Cant2), tile CL2_BZ19_2020_1000_5036",
+   "author": "Environment Canterbury Regional Council (copyright), Toitū Te Whenua Land Information New Zealand; collected by Aerial Surveys; distributed by OpenTopography and LINZ",
+   "licence": "CC-BY-4.0",
+   "url": "https://doi.org/10.5069/G9Q23XF8",
+   "date": "2020-11-13 UTC (from the time stamps of the points)",
+   "used_for": "position and direction; every roof, the lantern, the coping and the ground; the heights and distances from which the cameras of the photographs were worked out"
+  },
+  {
+   "kind": "lidar",
+   "title": "Canterbury LiDAR 1m DSM (2010), tile BZ19_10000_0504",
+   "author": "NZ Aerial Mapping, Environment Canterbury, Toitū Te Whenua Land Information New Zealand",
+   "licence": "CC-BY-4.0",
+   "url": "https://nz-elevation.s3-ap-southeast-2.amazonaws.com/canterbury/canterbury_2010/dsm_1m/2193/collection.json",
+   "date": "2010-03-17 to 2010-03-31",
+   "used_for": "a check of the roofs after the model was made"
+  },
+  {
+   "kind": "photograph",
+   "title": "Landing Service Building MRD 04.jpg",
+   "author": "Mike Dickison",
+   "licence": "CC-BY-4.0",
+   "url": "https://commons.wikimedia.org/wiki/File:Landing_Service_Building_MRD_04.jpg",
+   "date": "2026-12-07",
+   "used_for": "measured, with its camera worked out from LiDAR: the front on George Street; colours",
+   "sha1": "bb856cff7ff767c6f79a08c19060a2f0983a9e57"
+  },
+  {
+   "kind": "photograph",
+   "title": "Landing Service Building MRD 02.jpg",
+   "author": "Mike Dickison",
+   "licence": "CC-BY-4.0",
+   "url": "https://commons.wikimedia.org/wiki/File:Landing_Service_Building_MRD_02.jpg",
+   "date": "2026-12-07",
+   "used_for": "measured, with its camera worked out from LiDAR: the north ends of the second and third bays; colours",
+   "sha1": "cdaf6fe37d2475be6557f4bba31467896bf68b65"
+  },
+  {
+   "kind": "photograph",
+   "title": "Landing Service Building MRD 03.jpg",
+   "author": "Mike Dickison",
+   "licence": "CC-BY-4.0",
+   "url": "https://commons.wikimedia.org/wiki/File:Landing_Service_Building_MRD_03.jpg",
+   "date": "2026-12-07",
+   "used_for": "measured, with its camera worked out from LiDAR: the third bay's end and back wall, and the lantern",
+   "sha1": "75dff771e06899f2dbdbaa7fd7b988edddcb787a"
+  },
+  {
+   "kind": "photograph",
+   "title": "Landing Service Building MRD 01.jpg",
+   "author": "Mike Dickison",
+   "licence": "CC-BY-4.0",
+   "url": "https://commons.wikimedia.org/wiki/File:Landing_Service_Building_MRD_01.jpg",
+   "date": "2026-12-07",
+   "used_for": "viewed: the brick arch, the small window and the narrow door at the north",
+   "sha1": "4a03baa40f6609352636395cadf16704c933245e"
+  },
+  {
+   "kind": "photograph",
+   "title": "Landing Service Building MRD 05.jpg",
+   "author": "Mike Dickison",
+   "licence": "CC-BY-4.0",
+   "url": "https://commons.wikimedia.org/wiki/File:Landing_Service_Building_MRD_05.jpg",
+   "date": "2026-12-07",
+   "used_for": "viewed: the south end of the front, and where the glass conference centre begins",
+   "sha1": "ebbd7aa0fdd539af0d0a5abe2ee5d84232e5f6c5"
+  }
+ ],
+ "accuracy": [
+  "All 4,096 LiDAR points of November 2020 within 0.6 m of the map outline that the survey marks as building: a median of 0.03 m and an RMSE of 0.10 m, measured in any direction; 90% are within 0.12 m. Most points that are far off are on a gutter at the south end that belongs to the glass conference centre. The model was shaped from the same points, so this isn't an independent test.",
+  "By part, as RMSE: 0.05 m on the first bay's roof (1,027 points), 0.08 m on the second (1,172 points), 0.09 m on the third (1,198 points), 0.07 m on the small block at the south (283 points) and 0.03 m on the coping of the front (42 points).",
+  "A check with a survey that wasn't used for the shape (a 1 m grid of March 2010), on 790 cells of the roofs: the grid is level with the model at the median; 75% of the cells are within 0.25 m and 92% within 0.5 m.",
+  "The front: we measured each opening by itself. Those left and right of the middle door come out as mirror images to within 0.08 m.",
+  "The map outline puts the front on George Street 1 to 2 m too far back. The model follows LiDAR.",
+  "In the photograph from the north-west the lantern's near corner stands about 0.3 m lower than in the model. The model follows LiDAR there.",
+  "Seven plain boxes on the roofs, and a long raised part behind the second bay's ridge, come from LiDAR only. The boxes may be vents, skylights and machines. No open photograph shows them.",
+  "Not seen in an open photograph: the small hipped block at the south, the south ends of the bays, and the north end of the first bay, which stands behind a tree. Those walls are plain and have the colour of the other stone walls.",
+  "The photographs are all of 7 December 2026, six years after the laser survey.",
+  "Left out: the signs, the flags, the lettering, the lamps, the joints between the stones, and the glass conference centre that touches the south end.",
+  "The pale blue boards in the lower openings of the front carry pictures and names in the photographs. The model has plain boards.",
+  "Colours: judged from the photographs of December 2026."
+ ],
+ "rights": {
+  "architects": [
+   {
+    "name": "Not known. Begun by Peter McRae",
+    "died": null,
+    "note": "Heritage New Zealand Pouhere Taonga (List No. 326) says that Peter McRae, who owned the Club Hotel, \"began to build\" the first bay in 1870 to 1871. It names no architect or designer for any part."
+   }
+  ],
+  "design_copyright": "Taken as expired. The three bays were built in 1870 to 1871, in about 1873 to 1875 and by 1876. No source that we read names a designer. Whoever planned them would have had to live more than 80 years after 1876 to still be in copyright by the policy's test, life plus 70. Heritage New Zealand lists dormers and skylights added in 1889. The glazed lantern and the small hipped block at the south have no date or designer in the sources that we read, and may be recent. They are plain shapes in the model. The building stands in the open as a work of architecture, so freedom of panorama is the ground for those parts, as the owner of the project accepted for other buildings. The glass conference centre is a separate, modern design, and the model leaves it out.",
+  "panorama_table": "Wikimedia Commons, Freedom of panorama table, New Zealand, Buildings: yes (read 31 December 2026). Needed only for the lantern and the small block at the south.",
+  "heritage_law": "On the New Zealand Heritage List as No. 326, Landing Service Building (Former), Historic Place Category 1, entered 6 September 1984. A listing covers work on the building, not models of it.",
+  "trademarks": "Not searched yet. The New Zealand register asks for a captcha, and we don't get round those. The project's owner makes the search by hand (row T51 of issue #361).",
+  "other": "The building holds a visitor centre, an ale house and Te Ana Māori Rock Art Centre. The model leaves out their signs, names and logos, and nothing from the rock art is in it. Heritage New Zealand says that Timaru \"had long been a landing place for Maori moving up and down the eastern coast of the South Island\". Its entry has a heading for associated iwi, hapū and whānau, with nothing under it. It doesn't call this site a pā, a burial ground or a wāhi tapu.",
+  "owner_terms": "Heritage New Zealand says that the Timaru City Council gave the building to the Timaru Civic Trust in 1988 to 1989, and leases the land to it. We haven't checked who owns it now. We found no terms about pictures of its outside.",
+  "archived": "Copies of the photographs' licence details, read on 1 January 2027, are kept by the docs agent outside the repository."
+ },
+ "decision": {
+  "outcome": "use with conditions",
+  "design": "expired",
+  "opt_in": true,
+  "remove_on_request": true,
+  "release_alone": "after letters",
+  "conditions": [
+   "A letter goes to the building's owner before the model is released on its own, for example on Zenodo.",
+   "The building's name and shape are not used in the project's branding, product names, logos or thumbnails, and nothing suggests that its owner endorses the project."
+  ],
+  "filled_by": "docs agent, 1 January 2027",
+  "approved_by": null,
+  "second_check": null,
+  "open_points": [
+   "The project's owner has not seen this model yet.",
+   "Who designed the lantern and the small block at the south, and when, isn't known. The letter asks.",
+   "The shore here was a landing place for Māori, and the building holds a Māori rock art centre. We found no record of a wāhi tapu at the building. Before the model is released on its own, the letter goes to the rock art centre and to Ngāi Tahu too. It asks which hapū holds mana whenua here, and we ask them whether they object; the project's owner decides with their answer.",
+   "The search of New Zealand's trade mark register, which the project's owner makes (row T51 of issue #361)."
+  ]
+ },
+ "checked": "2027-01-01"
+}

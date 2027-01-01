@@ -56,6 +56,7 @@ Models of well-known buildings that the project has made itself. [ADR 0156](../d
 | St Mary's Basilica | Invercargill | 0.16 m in any direction, or 0.17 m on outer surfaces only; 0.15 m on the drum and the dome | 0.48 m; 0.53 m on the drum and the dome | 14,902 | The design is out of copyright, but the later porch and colonnade may not be: opt-in, removed on request |
 | Antigua Boat Sheds | Christchurch | 0.05 m in any direction; on a later survey, 93% of the cells of the low roofs are within 0.25 m | 0.08 m, but with false walls up to 17 m high where a tree hangs over the roof; 87% of the cells | 8,376 | The design is out of copyright, but the part rebuilt in 1907 may not be: opt-in, removed on request |
 | Criterion Hotel | Oamaru | 0.10 m in any direction; on an earlier survey, 83% of the cells of the roofs are within 0.25 m | 0.45 m; 74% of the cells | 14,928 | The design is out of copyright: opt-in, removed on request |
+| Landing Service Building | Timaru | 0.10 m in any direction; on an earlier survey, 75% of the cells of the roofs are within 0.25 m | 0.24 m; 69% of the cells | 4,312 | No designer known; the lantern and a small block may be recent: opt-in, removed on request |
 | ChristChurch Cathedral, before the 2011 earthquakes (the default) | Christchurch | 0.18 m on the roofs that still stand | 0.21 m on the same roofs; no tower or west front, which are gone | 14,698 | Out of copyright; opt-in and removed on request |
 | ChristChurch Cathedral, as surveyed in December 2024 | Christchurch | 0.15 m (median, not RMSE) from a 1 m grid | 0.31 m (median) | 7,954 | As above |
 
@@ -1304,3 +1305,30 @@ Distance from the LiDAR points of September 2021 that the survey marks as buildi
 - **A guess:** a block at the back that stands above the roof edge. It may be a chimney.
 - **Left out:** the lettering and signs, the leaves of the capitals and the joints between the stones.
 - **Next door:** the same style of front goes on to the right. That is another building, and it isn't in the model.
+
+## Landing Service Building, Timaru
+
+![Left: plain grey blocks with hipped roofs. Right: the model, three stone bays with hipped roofs, a front with arches and sash windows, brick arches at the side and a glazed lantern on the roof](../evidence/building-models/landing-service-building-current-code.jpg)
+
+*Left: what the code makes today from the same LiDAR. Right: the model, from the north-east. Drawn with a simple script, not in the viewer. LiDAR: Environment Canterbury and Toitū Te Whenua Land Information New Zealand, CC BY 4.0.*
+
+A stone warehouse of 1870 to 1876 in the old landing service area. It has three bays side by side, and the third one stands askew.
+
+Distance from the LiDAR points of November 2020 that the survey marks as building, in any direction, in metres:
+
+| Part | Points | The model, RMSE | Today's code, RMSE |
+|---|---|---|---|
+| All building points | 4,096 | 0.10 | 0.24 |
+| The first bay's roof, on George Street | 1,027 | 0.05 | 0.09 |
+| The second bay's roof | 1,172 | 0.08 | 0.27 |
+| The third bay's roof, with the lantern | 1,198 | 0.09 | 0.22 |
+| The small block at the south | 283 | 0.07 | 0.16 |
+| The coping of the front | 42 | 0.03 | 0.41 |
+
+- **An independent check:** on a 1 m grid of 2010, which wasn't used for the shape, 75% of 790 cells of the roofs are within 0.25 m of the model, and 69% of today's shape.
+- **The front:** it comes from a photograph of December 2026 whose camera was worked out from LiDAR. Each opening was measured by itself, and those left and right of the middle door are mirror images to within 0.08 m.
+- **The map outline is off:** it puts the front on George Street 1 to 2 m too far back, and it is turned by 2.7 degrees. The model follows LiDAR.
+- **What it adds:** the sandstone front with its arches, sash windows and hoist beam, the brick arches and windows at the side, the gutters, and the glazed lantern.
+- **From LiDAR only:** seven plain boxes on the roofs, and a long raised part behind the second ridge. The boxes may be vents, skylights and machines.
+- **Not seen in an open photograph:** the small block at the south, and the north end of the first bay, behind a tree. Their walls are plain.
+- **Left out:** the signs, the flags, the joints between the stones, and the glass conference centre that touches the south end.

@@ -66,6 +66,7 @@ DIGESTS = {
     "st_marys_invercargill": "f6a5145f8c2fa7f4",
     "antigua_boat_sheds": "c477c6420924173b",
     "criterion_hotel_oamaru": "8f954e4158ab0f05",
+    "landing_service_building_timaru": "e037b0b8229fa878",
 }
 
 
@@ -1209,6 +1210,24 @@ def test_criterion_hotel_matches_its_measurements() -> None:
     assert yard[:, 2].max() < 12.0, "the low roofs at the back"
     rail = v[(abs(v[:, 2] - 16.02) < 0.01) & (v[:, 1] < -6.9) & (v[:, 0] > -10)]
     assert rail[:, 1].mean() == pytest.approx(-7.215, abs=0.05), "the parapet on Tyne Street"
+
+
+def test_landing_service_building_matches_its_measurements() -> None:
+    """The three roofs from LiDAR and the front's openings from a photograph, in the building's
+    own axes: x along George Street, y into the building."""
+    m = models.build("landing_service_building_timaru")
+    m = m.placed(-122.1, (0, 0), 0).placed(0, (0, 0), -5.2)
+    v = {n: np.concatenate([q.vertices for q in m.solids if q.material == n]) for n in ("roof", "dressed", "wood", "brick")}  # noqa: E501  # fmt: skip
+    for x, y, z in ((-6.14, -12.9, 14.89), (6.09, -12.9, 14.89), (8.37, -2.2, 15.54), (14.85, 7.42, 14.8)):  # noqa: E501  # fmt: skip
+        near = v["roof"][np.hypot(v["roof"][:, 0] - x, v["roof"][:, 1] - y) < 0.05]
+        assert near[:, 2].max() == pytest.approx(z, abs=0.02), (x, y)
+    coping = v["dressed"][v["dressed"][:, 2] > 12.7]
+    assert (coping[:, 0].min(), coping[:, 0].max()) == pytest.approx((-11.6, 11.65), abs=0.02)
+    assert coping[:, 2].max() == pytest.approx(12.76, abs=0.01)
+    beam = v["wood"][v["wood"][:, 1] < -19]
+    assert beam[:, 1].min() == pytest.approx(-19.45, abs=0.02), "the beam of the hoist"
+    arch = v["brick"][(v["brick"][:, 0] > 14.5) & (v["brick"][:, 1] < 0) & (v["brick"][:, 2] > 9)]
+    assert arch[:, 1].mean() == pytest.approx(-2.07, abs=0.05), "the brick arch at the north"
 
 
 def test_parliament_house_pavilion_has_its_roof_below_its_parapet() -> None:
