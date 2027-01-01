@@ -24,7 +24,7 @@ import hashlib
 import json
 import math
 from collections.abc import Collection, Mapping, Sequence
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 from pathlib import Path
 from typing import Any
 
@@ -65,6 +65,7 @@ from three_dgeo_tiles.buildings.cityjson import (
     read_cityjsonseq,
 )
 from three_dgeo_tiles.buildings.lod1 import (
+    CONFIDENCE,
     MIN_LIDAR_POINTS,
     Heights,
     below_cover,
@@ -1068,6 +1069,72 @@ def check_leaves(
     return removed
 
 
+#: ``reconstruction_method`` of a block whose roof was found under the leaves (ADR 0016).
+UNDER_TREES_METHOD = "lod1 extrusion (P70 of a roof seen under trees)"
+
+
+def hidden_heights(
+    job: Mapping[str, Any],
+    features: Mapping[str, Feature],
+    polys: Mapping[str, BaseGeometry],
+    class6: Mapping[str, FloatArray],
+    dem: Any,
+    dsm: Any,
+    under_deck: Collection[str],
+    only: Collection[str] | None = None,
+) -> tuple[dict[str, Heights], set[str]]:
+    """The heights of the buildings that would be as tall as the trees over them (ADR 0016):
+    those with neither a roof from roofer nor enough building points, whose height would
+    come from the DSM, under trees for the most part.
+
+    The roof found among the tree points gives the height. Without one, it is the mapped
+    height or storeys, else the default, but never above the DSM: a building can't stand
+    higher than the trees that hide it. Also returns those that this limit lowered.
+
+    ``only``: at a survey without tree classes, the buildings whose roof can't be seen
+    (:func:`solid.clean`). No others are looked at there."""
+    tall: dict[str, Heights] = {}
+    for b in job["buildings"]:
+        fid = b["feature_id"]
+        feat = features.get(fid)
+        c6 = class6.get(fid, np.zeros((0, 3)))
+        made = feat is not None and feat.attributes.get("rf_success", False)
+        made = made and feat is not None and feat.attributes.get("rf_extrusion_mode") == "standard"
+        if made or len(c6) >= MIN_LIDAR_POINTS or fid in under_deck:
+            continue
+        if only is not None and fid not in only:
+            continue
+        h = lod1_heights(polys[fid], dem, dsm, c6[:, 2], b["height_m"], b["num_floors"])
+        if h.source == "dsm" and h.roof - h.ground > solid.MIN_ABOVE_M:
+            tall[fid] = h
+    cfg = job["under_trees"]
+    found = solid.under_trees(
+        job["laz"], {f: polys[f] for f in tall}, {f: h.ground for f, h in tall.items()},
+        cfg, cfg["solid"],
+    )  # fmt: skip
+    record = {b["feature_id"]: b for b in job["buildings"]}
+    out: dict[str, Heights] = {}
+    capped: set[str] = set()
+    for fid, seen in found.items():
+        top = tall[fid]
+        if seen.roof is not None:
+            out[fid] = Heights(
+                top.ground, seen.roof, "lidar_percentile", CONFIDENCE["dsm"], seen.n_points
+            )
+            continue
+        b = record[fid]
+        h = lod1_heights(
+            polys[fid], dem, None, np.zeros(0), b["height_m"], b["num_floors"],
+            record_height_modelled=bool(b.get("height_modelled")),
+        )  # fmt: skip
+        if h.source == "default" and polys[fid].area < float(cfg["small_m2"]):
+            h = replace(h, roof=h.ground + float(cfg["small_height_m"]))  # a shed, not a house
+        out[fid] = below_cover(h, polys[fid], dsm)
+        if out[fid].roof < h.roof:
+            capped.add(fid)
+    return out, capped
+
+
 def check_carried_on(
     job: Mapping[str, Any],
     batch_dir: Path,
@@ -1133,6 +1200,7 @@ def process_batch(job: dict[str, Any]) -> dict[str, Any]:
     batch_dir = Path(job["dir"])
     polys = {b["feature_id"]: shapely.from_wkb(bytes.fromhex(b["wkb"])) for b in job["buildings"]}
     trees: solid.Cleaned | None = None
+    survey = job["laz"]
     if job.get("solid_roofs") and job["laz"]:
         # A survey without tree classes: everything below sees only the solid points.
         kinds = {b["feature_id"]: b["mapped_class"] for b in job["buildings"]}
@@ -1174,6 +1242,13 @@ def process_batch(job: dict[str, Any]) -> dict[str, Any]:
         fid: under_deck.get(fid, 0) + checked.removed.get(fid, 0) + under_leaves.get(fid, 0)
         for fid in under_deck.keys() | checked.removed.keys() | under_leaves.keys()
     }
+    hidden: dict[str, Heights] = {}
+    capped: set[str] = set()
+    if dsm is not None and job.get("under_trees"):
+        only = None if trees is None else {f for f, gone in trees.no_roof.items() if not gone}
+        hidden, capped = hidden_heights(
+            {**job, "laz": survey}, features, polys, class6, dem, dsm, under_deck, only
+        )
     ortho = rasterio.open(job["ortho"]) if job["ortho"] else None
     terrain_at = TerrainAt(job["terrain_meshes"], job["l3_size"])
 
@@ -1198,6 +1273,7 @@ def process_batch(job: dict[str, Any]) -> dict[str, Any]:
         )  # fmt: skip
         if dsm is not None and own_dsm is None and fid not in under_deck:
             h = below_cover(h, fp, dsm)
+        h = hidden.get(fid, h)
         rgba, n_px, spread = (
             colour.roof_evidence(ortho, fp) if ortho else (colour.ROOF_FALLBACK_RGBA, 0, 0.0)
         )
@@ -1237,6 +1313,8 @@ def process_batch(job: dict[str, Any]) -> dict[str, Any]:
         chosen: TriMesh | None = None
         block: TriMesh | None = None
         lod, method, source, conf = "LoD1", "lod1 extrusion (P70)", h.source, h.confidence
+        if fid in hidden and h.source == "lidar_percentile":
+            method = UNDER_TREES_METHOD
         if feat is None:
             reason = "not in roofer output"
         elif not attrs.get("rf_success", False):
@@ -1372,6 +1450,8 @@ def process_batch(job: dict[str, Any]) -> dict[str, Any]:
         "under_deck": sorted(under_deck),
         "solid_roofs": None if trees is None else trees.summary(),
         "under_leaves": sorted(under_leaves),
+        "under_trees": {fid: h.source for fid, h in sorted(hidden.items())},
+        "under_trees_capped": sorted(capped),
     }
 
 
@@ -2721,7 +2801,8 @@ class BuildingsStage:
     # 40: trees over a roof are left out where the survey has no tree classes (ADR 0016)
     # 41: and the ground under them, so that roofer doesn't cut the building there
     # 42: also over single roofs where it has them (ADR 0016)
-    algorithm_version = "42"
+    # 43: a small building under trees is not as tall as the trees (ADR 0016)
+    algorithm_version = "43"
     writes_tileset = True  # tiles.version enters the fingerprint (ADR 0087)
     # context (ADR 0072): each building's context label selects its style rule
     upstream: tuple[str, ...] = ("prepare", "features", "terrain", "context")
@@ -3103,13 +3184,22 @@ class BuildingsStage:
         }
         door_terrain = TerrainAt(terrain_meshes, grid.cell_size(leaf))
         # Trees over a roof, only at a survey that doesn't tell trees apart (ADR 0016).
+        # A small building under trees, at a survey that does (ADR 0016).
         solid_cfg = cfg.get("solid_roofs")
         leaves_cfg = None  # at one that does: only models above their solid roof
+        under_cfg = None
         if solid_cfg:
             hist = json.loads((prep.dir / lidar["histogram"]).read_text(encoding="utf-8"))
             solid_cfg = solid.for_survey(solid_cfg, hist["before_aoi"])
             if solid_cfg is None and cfg["solid_roofs"].get("over_m") is not None:
                 leaves_cfg = cfg["solid_roofs"]
+            if cfg.get("under_trees"):
+                under_cfg = {**cfg["under_trees"], "solid": cfg["solid_roofs"]}
+                if solid_cfg is not None:
+                    # No tree classes: the trees are among the building points and, less
+                    # than 2 m up, the unclassified ones. ``clean`` has found them there.
+                    under_cfg["solid"] = {**solid_cfg, "tree_classes": [1, 6]}
+                    under_cfg["min_tree_share"] = 0.0
         jobs: dict[str, dict[str, Any]] = {}
         for l2 in sorted(owned):
             bl = owned[l2]
@@ -3122,6 +3212,7 @@ class BuildingsStage:
                 "surface_check": cfg.get("surface_check"),
                 "solid_roofs": solid_cfg,
                 "leaves": leaves_cfg,
+                "under_trees": under_cfg,
                 "decks": [
                     (shapely.to_wkb(d.line, hex=True), d.width_m, d.level, d.stairs, d.crossing)
                     for d in decks.lines_near(
@@ -3651,6 +3742,17 @@ class BuildingsStage:
             }
         if leaves_cfg and results:
             qa["under_leaves"] = sorted(f for r in results.values() for f in r["under_leaves"])
+        if under_cfg and results:  # small buildings under trees, by where the height is from
+            hidden = {f: s for r in results.values() for f, s in r["under_trees"].items()}
+            qa["under_trees"] = {
+                "count": len(hidden),
+                "by_height_source": {
+                    s: sorted(f for f, v in hidden.items() if v == s)
+                    for s in sorted(set(hidden.values()))
+                },
+                # a mapped or default height lowered to the top of the trees
+                "capped": sorted(f for r in results.values() for f in r["under_trees_capped"]),
+            }
         if bridge_lines and results:
             qa["under_deck"] = sorted(fid for r in results.values() for fid in r["under_deck"])
         write_json(ws.path / "buildings_qa.json", qa)

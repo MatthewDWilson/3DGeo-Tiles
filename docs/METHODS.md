@@ -1007,6 +1007,8 @@ A survey without tree classes gives trees the building class where they stand ov
 
 In a survey with tree classes, some branches are still unclassified and get the building class. A building whose model stands more than `solid_roofs.over_m` = 2 m above its solid roof is made again without what is over that roof, if at least 45% of those points have several echoes and at least 20% are within 2 m of a point the survey marks as vegetation ([ADR 0016](decisions/0016-m6-buildings-roofer.md), amendment of 1 January 2027).
 
+A small building under a tree often has no roof point, so the DSM would give it the height of the tree. Where at least `under_trees.min_tree_share` = half of an outline without a roof lies under trees, the last echoes, which come from under the leaves, are searched for a smooth surface of at least 2 m². The lowest one that covers 20% of the outline gives the height. Without one, the mapped height counts, else 3 m for an outline under 50 m² and 6 m for a larger one, and never more than the DSM shows. In a survey without tree classes the same is done for outlines in which no roof was seen ([ADR 0016](decisions/0016-m6-buildings-roofer.md), amendment of 2 January 2027).
+
 **Fallback chain** (plan §6.6 step 5), per building:
 
 1. If the building is missing from roofer's output, `rf_success` is false, or `rf_extrusion_mode` is not `standard` (roofer's own `lod11_fallback` or `skip`): our LoD1 extrusion.
