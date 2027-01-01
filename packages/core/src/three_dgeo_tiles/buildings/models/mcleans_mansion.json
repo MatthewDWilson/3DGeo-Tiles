@@ -157,10 +157,9 @@
    "The building's name and shape are not used in the project's branding, product names, logos or thumbnails, and nothing suggests that its owner endorses the project."
   ],
   "filled_by": "docs agent, 1 January 2027",
-  "approved_by": null,
+  "approved_by": "The project's owner, in general: 'I would like us to do a range of models for key buildings' (hub #65, 22:16 UTC 30 December 2026). After seeing the batch of ten models that this one is in: 'Yes to all. They look good.' (hub #65, 07:05 UTC 1 January 2027).",
   "second_check": "Passed. styles agent, 1 January 2027 (05:30 UTC). Rights and sources checked against the landmark policy; the licence, author and sha1 of its 5 Wikimedia Commons inputs confirmed on Commons the same day; the LiDAR and aerial inputs CC BY 4.0. The photograph of 1956 is fine for measuring. It is probably still in copyright in the United States, so it must stay out of any picture that the project publishes.",
   "open_points": [
-   "The project's owner has not seen this model yet.",
    "Who designed the restoration after the earthquake isn't known, nor whether it changed anything on the outside. The letter asks.",
    "The left side's windows are an assumption, and the back has none. The letter asks for photographs.",
    "The search of New Zealand's trade mark register, which the project's owner makes (row T54 of issue #361)."

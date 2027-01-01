@@ -141,10 +141,9 @@
    "The building's name and shape are not used in the project's branding, product names, logos or thumbnails, and nothing suggests that its owner endorses the project."
   ],
   "filled_by": "docs agent, 1 January 2027",
-  "approved_by": null,
+  "approved_by": "The project's owner, in general: 'I would like us to do a range of models for key buildings' (hub #65, 22:16 UTC 30 December 2026). After seeing the batch of ten models that this one is in: 'Yes to all. They look good.' (hub #65, 07:05 UTC 1 January 2027).",
   "second_check": "Passed. styles agent, 1 January 2027 (01:45 UTC). Rights and sources checked against the landmark policy (section 6.3); the licence, author and sha1 of its 6 Wikimedia Commons inputs confirmed on Commons the same day (CC BY 2.0 twice; public domain: Godber 1925 by age, and three photographs of 2006 released by their photographer, Jordan Wyatt, who uploaded them as Dafing; none share-alike); the LiDAR CC BY 4.0. Petre's design (d. 1918) has expired. The porch, colonnade and annexe, with no named designer, are plain shapes, rest on freedom of panorama under the owner's rule, and keep the open point. The stained glass and the old statue are not in the model.",
   "open_points": [
-   "The project's owner has not seen this model yet.",
    "Who designed the porch, the colonnade and the annexe isn't known. The letter asks.",
    "The search of New Zealand's trade mark register, which the project's owner makes (row T48 of issue #361)."
   ]
