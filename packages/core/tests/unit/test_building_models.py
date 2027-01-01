@@ -86,6 +86,7 @@ DIGESTS = {
     "minniesdale_chapel": "2b1fc69127af34a4",
     "ponsonby_post_office": "b2fef33ee6688004",
     "st_marys_hokitika": "b4c6c3b6793ea996",
+    "esplanade_hotel": "b0aa031b2e35d92c",
 }
 
 
@@ -1683,6 +1684,37 @@ def test_st_marys_hokitika_matches_its_measurements() -> None:
     # only the left side has a door, under a window that starts higher
     sills = {s: {round(float(v[:, 2].min()), 2) for v in tall if s * v[:, 0].mean() > 0} for s in (-1, 1)}  # noqa: E501  # fmt: skip
     assert sills == {-1: {3.19, 3.84}, 1: {3.19}}
+
+
+def test_esplanade_hotel_matches_its_measurements() -> None:
+    """The roofs and walls from LiDAR and the openings from photographs, in the hotel's own axes
+    and in those of its two wings: s along the front, n from the street to the back."""
+    m = models.build("esplanade_hotel").placed(-27.05, (0, 0))
+
+    def wing(v: np.ndarray, angle: float) -> tuple[np.ndarray, np.ndarray]:
+        c, t = np.cos(np.radians(angle)), np.sin(np.radians(angle))
+        return c * v[:, 0] + t * v[:, 1], c * v[:, 1] - t * v[:, 0]
+
+    roofs = np.concatenate([s.vertices for s in m.solids if s.material == "roof"])
+    assert roofs[:, 2].max() == pytest.approx(15.32, abs=0.01)
+    walls = np.concatenate([s.vertices for s in m.solids if s.material == "wall"])
+    main = walls[np.isclose(walls[:, 2], 13.64, atol=0.01)]
+    assert wing(main, 36.5)[0].max() == pytest.approx(14.75, abs=0.01)
+    assert wing(main, -41.6)[0].min() == pytest.approx(-6.75, abs=0.01)
+    # the windows of the top floor in the plane of each front
+    glass = [s.vertices for s in m.solids if s.material == "glass"]
+    rows = {36.5: (-16.3, [1.35, 12.8]), -41.6: (-14.75, [-4.63, -2.15, 0.3])}
+    for angle, (plane, expected) in rows.items():
+        found = set()
+        for v in glass:
+            s, n = wing(v[:-1], angle)
+            if v[:-1, 2].min() > 9.9 and abs(n - plane).max() < 0.03:
+                found.add(round(float(s.min() + s.max()) / 2, 2))
+        assert sorted(found) == pytest.approx(expected, abs=0.02)
+    # the two small domes stand at the same height on both sides of the gable
+    top = walls[walls[:, 2] > 16.01]
+    assert np.isclose(top[:, 2], 16.02).any()
+    assert walls[:, 2].max() == pytest.approx(16.75, abs=0.02)
 
 
 def test_a_moulding_keeps_its_width_round_a_corner() -> None:

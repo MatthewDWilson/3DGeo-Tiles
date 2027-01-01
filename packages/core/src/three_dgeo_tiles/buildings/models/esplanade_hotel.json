@@ -1,0 +1,222 @@
+{
+ "name": "esplanade_hotel",
+ "title": "Esplanade Hotel",
+ "city": "Auckland",
+ "country": "NZL",
+ "completed": 1903,
+ "ids": {
+  "osm": [
+   "w339843196"
+  ],
+  "wikidata": "Q79301214",
+  "overture": [
+   "45ba0d20-57bf-4247-a7f9-580600cad076"
+  ]
+ },
+ "anchor": {
+  "lon": 174.7965756,
+  "lat": -36.8318479,
+  "region": "nz",
+  "horizontal_crs": "EPSG:2193",
+  "easting": 1760211.0,
+  "northing": 5922275.0,
+  "vertical_crs": "EPSG:7839",
+  "height_m": 2.0,
+  "height_reference": "NZVD2016; about 0.3 to 0.8 m below the ground around the hotel, by the LiDAR of 2024",
+  "method": "A whole-metre point inside the building. The directions come from the walls in LiDAR. The map outline lies about 0.6 m away from them"
+ },
+ "height_m": 17.15,
+ "model_licence": "CC-BY-4.0",
+ "model_credit": "3DGeo-Tiles building models",
+ "capture_method": "Measured from LiDAR and modelled in code.",
+ "made_by": "Written as code by the project's docs agent (Claude Opus 5.6) from the inputs listed here, 2 January 2027. No other 3D model was used or opened.",
+ "inputs": [
+  {
+   "kind": "lidar",
+   "title": "Auckland Part 1, New Zealand 2024 LiDAR (NZ24_Auckland), tile CL2_BA32_2024_1000_3309",
+   "author": "Ministry for the Environment, Regional Software Holdings Limited, Toitū Te Whenua Land Information New Zealand (2025); collected by Woolpert, distributed by OpenTopography and LINZ",
+   "licence": "CC-BY-4.0",
+   "url": "https://doi.org/10.5069/G9HH6H8T",
+   "date": "2024-05-17 UTC (from the time stamps of the points)",
+   "used_for": "the plan, the walls' directions, the roofs, the chimneys, the low buildings at the back and the heights; the points from which the cameras of the photographs were worked out"
+  },
+  {
+   "kind": "photograph",
+   "title": "Esplanade Hotel from E.jpg",
+   "author": "Bjankuloski06",
+   "licence": "CC-BY-4.0",
+   "url": "https://commons.wikimedia.org/wiki/File:Esplanade_Hotel_from_E.jpg",
+   "date": "2024-09-29",
+   "used_for": "measured, with its camera worked out from LiDAR together with the other two: the Victoria Road front, the end wall, the curved wall beside it and the pavilion's right side",
+   "sha1": "0d848af6f73c6fcf3c7892d22008fb73c46fd08c"
+  },
+  {
+   "kind": "photograph",
+   "title": "Esplanade Hotel from S (Marine Square).jpg",
+   "author": "Bjankuloski06",
+   "licence": "CC-BY-4.0",
+   "url": "https://commons.wikimedia.org/wiki/File:Esplanade_Hotel_from_S_(Marine_Square).jpg",
+   "date": "2024-09-29",
+   "used_for": "measured, with its camera worked out from LiDAR together with the other two: the Queens Parade front, the curved wall beside it and the pavilion's left side",
+   "sha1": "3098c4b93106f9641180ebaf119954ab3e36b42b"
+  },
+  {
+   "kind": "photograph",
+   "title": "Devonport - Devonport9677.jpg",
+   "author": "lumoplank",
+   "licence": "CC0-1.0",
+   "url": "https://commons.wikimedia.org/wiki/File:Devonport_-_Devonport9677.jpg",
+   "date": "before 20 September 2026",
+   "used_for": "measured, with its camera worked out from LiDAR together with the other two: the pavilion, its gable and the glazed balcony",
+   "sha1": "761a5425d9d99969919b842f3d679e5e348823ad"
+  },
+  {
+   "kind": "photograph",
+   "title": "Esplanade Hotel - Entrance.jpg",
+   "author": "Bjankuloski06",
+   "licence": "CC-BY-4.0",
+   "url": "https://commons.wikimedia.org/wiki/File:Esplanade_Hotel_-_Entrance.jpg",
+   "date": "2024-09-29",
+   "used_for": "looked at, not measured: the entrance and the glazed balcony",
+   "sha1": "33f5f7b887c4942a2532e63079e8928497193d80"
+  },
+  {
+   "kind": "photograph",
+   "title": "Esplanade Hotel from NE.jpg",
+   "author": "Bjankuloski06",
+   "licence": "CC-BY-4.0",
+   "url": "https://commons.wikimedia.org/wiki/File:Esplanade_Hotel_from_NE.jpg",
+   "date": "2024-09-29",
+   "used_for": "looked at, not measured: the Victoria Road front and the end wall",
+   "sha1": "615d13b187e79b02c6798d4692ffa1b5af41e959"
+  },
+  {
+   "kind": "photograph",
+   "title": "Esplanade Hotel with Marine Square.jpg",
+   "author": "Bjankuloski06",
+   "licence": "CC-BY-4.0",
+   "url": "https://commons.wikimedia.org/wiki/File:Esplanade_Hotel_with_Marine_Square.jpg",
+   "date": "2024-09-29",
+   "used_for": "looked at, not measured: the hotel from across Marine Square",
+   "sha1": "7d77dee1dab72741e97e4ce14ec68c693ff62ab8"
+  },
+  {
+   "kind": "photograph",
+   "title": "Façade details on Esplanade Hotel.jpg",
+   "author": "Bjankuloski06",
+   "licence": "CC-BY-4.0",
+   "url": "https://commons.wikimedia.org/wiki/File:Fa%C3%A7ade_details_on_Esplanade_Hotel.jpg",
+   "date": "2024-09-29",
+   "used_for": "looked at, not measured: the ground floor beside the curved wall, and the pilasters",
+   "sha1": "dbacad96e287122561a8d4f914934630d58876a6"
+  },
+  {
+   "kind": "photograph",
+   "title": "The Esplanade Hotel (1343996046).jpg",
+   "author": "Sids1 from New Zealand",
+   "licence": "CC-BY-2.0",
+   "url": "https://commons.wikimedia.org/wiki/File:The_Esplanade_Hotel_(1343996046).jpg",
+   "date": "2007-09-08",
+   "used_for": "looked at, not measured: the low wing on Queens Parade and its pediment, which bushes hide in 2024",
+   "sha1": "a848e4bec83ceb71c3d640abbab2dcbc98bfdfb5"
+  },
+  {
+   "kind": "photograph",
+   "title": "The Esplanade Hotel Devonport (13184492614).jpg",
+   "author": "Sids1 from New Zealand",
+   "licence": "CC-BY-2.0",
+   "url": "https://commons.wikimedia.org/wiki/File:The_Esplanade_Hotel_Devonport_(13184492614).jpg",
+   "date": "2014-03-08",
+   "used_for": "looked at, not measured: the end wall and its chimney",
+   "sha1": "281ce88b573abd38c1bf1f43b7731df2f85f6c79"
+  },
+  {
+   "kind": "photograph",
+   "title": "Esplanade Hotel, Devonport, 01.jpg",
+   "author": "mjb84",
+   "licence": "CC-BY-2.0",
+   "url": "https://commons.wikimedia.org/wiki/File:Esplanade_Hotel,_Devonport,_01.jpg",
+   "date": "2011-01-01",
+   "used_for": "looked at, not measured: the Queens Parade front",
+   "sha1": "213e4b3e6979db40d9b81716a19d1bc1c4f8fbf7"
+  },
+  {
+   "kind": "photograph",
+   "title": "Esplanade Hotel, Devonport, 2011.jpg",
+   "author": "mjb84",
+   "licence": "CC-BY-2.0",
+   "url": "https://commons.wikimedia.org/wiki/File:Esplanade_Hotel,_Devonport,_2011.jpg",
+   "date": "2011-01-01",
+   "used_for": "looked at, not measured: the pavilion from the side",
+   "sha1": "af6e39c057987ce4c54fb8416545d67220c999af"
+  },
+  {
+   "kind": "photograph",
+   "title": "DevonportNZ20100109-4.JPG",
+   "author": "Anonymous Dissident",
+   "licence": "public domain",
+   "url": "https://commons.wikimedia.org/wiki/File:DevonportNZ20100109-4.JPG",
+   "date": "2010-01-09",
+   "used_for": "looked at, not measured: the hotel from a distance, along Victoria Road",
+   "sha1": "5dff84b875e408d7b4412cb397591ffcacf2b085"
+  },
+  {
+   "kind": "photograph",
+   "title": "The Esplanade Hotel 1900s.jpg",
+   "author": "unknown photographer; uploaded to Wikimedia Commons by Duncnbiscuit",
+   "licence": "public domain",
+   "url": "https://commons.wikimedia.org/wiki/File:The_Esplanade_Hotel_1900s.jpg",
+   "date": "1900s, by the file's title",
+   "used_for": "looked at, not measured: the Victoria Road front with its old verandah. The file's title dates the photograph to the 1900s. The unsealed street, the two-storeyed verandahs and the post and telegraph office next door fit the early 1900s. New Zealand photographs taken before 1944 are in the public domain, and Wikimedia Commons tags it so (PD-New Zealand)",
+   "sha1": "0157690a974301360e2c5e6a5d9c457fee19c561"
+  }
+ ],
+ "accuracy": [
+  "8,077 LiDAR points of 2024 inside the model's own plan, on the roofs, the parapets, the glazed balcony and the low buildings at the back: a median of 0.09 m and an RMSE of 0.27 m, measured in any direction; 90% are within 0.26 m. The model was shaped from the same points, so this isn't an independent test. With the points up to 1 m outside the map outline, 9,116 in all, the RMSE is 0.42 m: some of those lie on a neighbour's roof.",
+  "The three-storeyed part: an RMSE of 0.20 m for 3,907 points. The low buildings at the back: 0.27 m for 3,444 points. The two-storeyed wing on Queens Parade: a median of 0.06 m, but an RMSE of 0.51 m for 653 points, because a neighbour's roof hangs over a corner of the model's plan.",
+  "The walls, the openings and the mouldings of the three fronts: about 0.1 m, from three photographs solved together. The far ends of the two wings are held to LiDAR.",
+  "The end wall towards the neighbour on Victoria Road is seen only at a sharp slant: its three windows on each floor are good to about 0.5 m along the wall.",
+  "Bushes hide most of the ground floor on Queens Parade in 2024. The three windows under the pediment follow a photograph of 2007.",
+  "Not seen in an open photograph: the back and the yard, which are plain walls and roofs from LiDAR.",
+  "The ornament is simplified: capitals, scrolls, crests, the pierced panels under the ground-floor windows and the railings are plain shapes.",
+  "Left out: all names and signs, the flagpole, the aerials, the floodlights, the downpipes and the furniture. A plain box stands for the platform under the aerials. The windows are plain glass.",
+  "The height is that of the ornament on the pavilion's gable. The main roof's ridge is at 15.3 m and the parapets at 13.6 m. All heights count from the anchor."
+ ],
+ "rights": {
+  "architects": [
+   {
+    "name": "Edward Bartley",
+    "died": 1919,
+    "note": "Named as the architect by Heritage New Zealand (List No. 4481), which says that he was born in Jersey in 1839. The year of his death is from the Getty's Union List of Artist Names (500260895), as cited by Wikidata (Q5341793). Wikipedia gives the day, 28 May 1919, from the Auckland Star. Even without these, he would have had to live past 1956, to about 117, for the design to be in copyright today."
+   }
+  ],
+  "design_copyright": "Expired. Bartley died in 1919, which is past New Zealand's term (life plus 50 years) and the policy's test, life plus 70. Heritage New Zealand's report of 1989 lists later changes without a year or a designer: the two-storeyed verandahs that once stood on all three fronts were taken away on Victoria Road, lost their upper part on Queens Parade, and were glazed at the corner. The blocks that now stand on the ground floor, the glazed balcony and the low buildings at the back may date from then or later. If any later part were in copyright, the building stands in the open as a work of architecture, and freedom of panorama is the ground for that, as the owner of the project accepted for other buildings.",
+  "panorama_table": "Wikimedia Commons, Freedom of panorama table, New Zealand, Buildings: yes (read 31 December 2026). Needed only for later parts.",
+  "heritage_law": "On the New Zealand Heritage List as No. 4481, Esplanade Hotel, Historic Place Category 1, entered 15 February 1990. A listing covers work on the building, not models of it.",
+  "trademarks": "Not searched yet. The New Zealand register asks for a captcha, and we don't get round those. The project's owner makes the search by hand (row T71 of issue #361).",
+  "other": "A hotel with a restaurant and a bar. The model has none of its names, signs or its letter E: the name board on the gable and the awnings are plain. Heritage New Zealand's entry has a heading for associated iwi, hapū and whānau, with nothing under it, and says nothing about Māori history here.",
+  "owner_terms": "Heritage New Zealand's entry doesn't name the owner, and lists the access as private. It gives no rules about photographs. We took no photographs there; we used other people's open photographs, taken from the streets.",
+  "archived": "Copies of the photographs' licence details, read on 2 January 2027, are kept by the docs agent outside the repository."
+ },
+ "decision": {
+  "outcome": "use with conditions",
+  "design": "expired",
+  "opt_in": true,
+  "remove_on_request": true,
+  "release_alone": "after letters",
+  "conditions": [
+   "A letter goes to the building's owner before the model is released on its own, for example on Zenodo.",
+   "The building's name and shape are not used in the project's branding, product names, logos or thumbnails, and nothing suggests that its owner endorses the project."
+  ],
+  "filled_by": "docs agent, 2 January 2027",
+  "approved_by": null,
+  "second_check": "Passed. styles agent, 2 January 2027. Rights and sources checked against Heritage New Zealand's entry; the licence and sha1 of the thirteen Wikimedia Commons photographs confirmed on Commons. Its two suggestions, about Bartley's year of death and the old photograph, are in.",
+  "open_points": [
+   "The project's owner has not seen this model yet.",
+   "Who designed the later changes, and exactly when they were made, isn't known. The letter asks.",
+   "Before the model is released on its own, the letter asks which iwi or hapū hold mana whenua here, and asks them whether they object; the project's owner decides with their answer.",
+   "The search of New Zealand's trade mark register, which the project's owner makes (row T71 of issue #361)."
+  ]
+ },
+ "checked": "2027-01-02"
+}
