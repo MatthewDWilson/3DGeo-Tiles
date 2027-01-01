@@ -388,6 +388,8 @@ Elevation sources set to `download: true` are read from the cache. Imagery COGs 
 
 `prepare` reads Overture itself, rather than depending on `features`, so that the two stages stay independent ([ADR 0014](decisions/0014-m4-stage-runner-prepare-features.md), decision 3). On Kaiapoi there were 5,036 buffered footprints.
 
+**Modelled ground under large buildings** (`prepare/ground.py`). A global ground model takes part of a very large building for ground, which leaves a mound under it. Where the ground is modelled, each outline of at least 2,000 m² is widened by 30 m, and a plane is fitted to the ground in a 20 m ring around it. The ground inside is lowered to that plane where it is more than 0.5 m above it, and never raised. An outline that lies mostly on observed ground is left alone. At Emmendingen, the median ground under a hall of 19,014 m² fell from 210.9 m to 204.8 m; it is 205.3 m around the hall. The counts are in the stage's output, under `dem.ground_under_buildings`.
+
 #### Step 4: LiDAR reclassification and height above ground
 
 **Inputs.** One job per tile. Each source file is one tile. The exception is a udata entry with `query.members` (Luxembourg): each zip there contributes only the listed members, which are several 500 m tiles per zip, and a listed member missing from the zips is an error. Zipped tiles (`.las.zip`, ACT zips) are extracted to a temporary file next to the output. Output tiles are named `<name>.laz`.
@@ -1408,7 +1410,7 @@ Deck height comes from the 1 m LiDAR DSM, or from the prepared **deck surface** 
 
 1. **Stations** every `station_m` (2.0 m) along the centreline.
 2. **Samples:** at each station, 5 DSM samples across the deck, evenly spaced over ± min(width/4, `sample_half_width_m` = 1.5 m). The DSM is read by nearest pixel, with no gap filling. The station value is their median.
-3. **Gaps:** stations without DSM values are interpolated. A rolling centred median over `median_window` (5) stations removes lamp posts and vehicles. The profile is held at or above the DEM.
+3. **Gaps:** stations without DSM values are interpolated. A rolling centred median over `median_window` (5) stations removes lamp posts and vehicles. Stairs that the survey marks as a bridge are not smoothed, because over 10 m the median takes off the top and bottom of a climb. A station without marks counts there only if it lies no steeper than `max_grade_stairs` from every marked station (`reachable`); the others are interpolated. The profile is held at or above the DEM.
 4. **End pinning:** an end within `end_pin_m` (1.0 m) of the DEM is set to the DEM, so the deck meets the draped road. A higher end keeps its measured height, and the step is recorded as `end_step_m`. Pinning every end would flatten decks whose Overture range starts or stops mid-span.
 5. **Grade limit:** the profile is replaced by its lower envelope with slope `max_grade` (0.08), min_j(z_j + grade·|s − s_j|). This removes what the DSM sees above the deck, such as an overpass or trees, and keeps real ramps. Decks measured on the deck surface may be as steep as `max_grade_marked` (0.12), and stairs mapped as a bridge (class `steps` with the bridge flag) as steep as `max_grade_stairs` (0.8). Stations more than 0.5 m above the envelope (`OCCLUDED_M`), except pinned ends, are treated as occluded. They are re-interpolated from the other stations, and the envelope is taken again. The share of clipped stations is recorded as `grade_clipped_share`.
 6. **No DSM:** a deck with no DSM sample at all is flat between its ground heights at the two ends, and recorded as `fallback`.
@@ -1624,6 +1626,7 @@ Surfaces never go under the rendered terrain. Colour follows a shore-to-deep gra
 
 - **Class-9 points:** class-9 (water) points are read from every prepared LAZ tile, one resumable PDAL step per tile (`filters.range` on Classification 9, `filters.crop` to the AOI bounds), and kept if they lie inside the AOI.
 - **Median:** with at least `min_class9_points` (20) points inside the polygon, the level is their median Z. Source `lidar_class9_median`, confidence 0.8.
+- **Few points:** a body with fewer than `connected_level.min_points_m2` (0.05) points per m² takes the level of the water it touches, if it touches at least two bodies with enough points and their levels agree with each other within `agree_m` (0.2 m). Otherwise it keeps its own, and QA lists it. `fallback_reason` gives its own level, and QA counts these bodies ([ADR 0017](decisions/0017-m7-transport-water.md), amended).
 - **Fallback:** otherwise the level is the 5th percentile of the DEM cells inside the polygon. Source `dem_p5`, confidence 0.4, and `fallback_reason` records the point count.
 - **Channels** have no single level. Source `dem_drape`, confidence 0.3. Their recorded `water_level_m` is the median of the draped surface minus the offset.
 
@@ -1746,6 +1749,7 @@ The Canterbury style sets darker grey-green colours (`#41494c`, shore `#5e6d69`,
 - **DEM P5 fallback:** the fallback level lies below most of an interpolated DEM. Such surfaces depend on the terrain clamp, and their confidence is low (0.4).
 - **Channel widths:** widths are by class, not measured. A channel is not cut where a drain passes under a road in a culvert; the road (+0.15 m) is drawn over it.
 - **Intermittent water:** an intermittent body gets a water surface unless the evidence shows that it is dry, in which case it is drawn as a dry bed (ADR 0066).
+- **Colour from the imagery** (`water.observed_colour`): the median of the photo inside the body. It is read 30 m inside the outline, or closer to the bank where that leaves less than 10% of the body. Trees, boats and bridges over the water are left out by the measured surface model, where the site has one. Parts of one river that touch and have the same name share a colour. A body with too little to see keeps the style's colours ([ADR 0097](decisions/0097-br-region-and-no-lidar-sites.md), amended). Trees that the LiDAR survey does not show can still tint a small body.
 - **Shading:** the shore gradient measures distance to the polygon edge, not water depth. The sediment tint has no flow direction, so it is also applied where a river flows out of a lake; the Swiss style turns it off for that reason.
 - **No hull fallback:** water is built only where Overture has polygons or lines. A concave-hull fallback from class-9 points is not implemented.
 
@@ -1759,6 +1763,7 @@ The Canterbury style sets darker grey-green colours (`#41494c`, shore `#5e6d69`,
 - `three_dgeo_tiles/water/satellite.py`; `three_dgeo_tiles/water/stage.py:WaterStage._water_frequency`, `sentinel2_check`; `three_dgeo_tiles/sources/stac_series.py`: Sentinel-2 water frequency and the comparison (ADR 0067).
 - `three_dgeo_tiles/water/dryness.py:decide`, `imagery_evidence`, `PointCounts`, `bed_colours`: the rule, its evidence and the dry-bed colours.
 - `three_dgeo_tiles/prepare/dsm.py:ndwi_raster`, `index_raster`: the NDWI raster from the imagery's green and NIR bands.
+- `three_dgeo_tiles/water/observed.py:observed_colours`, `hidden_pixels`: each water body's colour in the imagery (ADR 0097).
 - `three_dgeo_tiles/water/stage.py:shore_distance`, `graded_colours`: vertex distance to the banks; shore, deep and far colour ramp.
 - `three_dgeo_tiles/water/stage.py:outlets`, `sediment_tint`: river-mouth points and the sediment blend (ADR 0047).
 - `three_dgeo_tiles/water/stage.py:WaterStage._qa`: coverage, class-9 and gap-line QA.
@@ -1994,7 +1999,7 @@ Each tree gets one context, recorded as `vegetation_context` in its `style_choic
 - **Styles can use it** (opt-in, [ADR 0074](decisions/0074-tree-context-rules.md)): a style's `tree.context_rules` select the tree section by context (§8.8). Without rules, appearance is unchanged.
 
 #### 8.14 Instanced detail trees (opt-in)
-Off by default (`vegetation.instancing.enabled: false`). The spike is in [ADR 0082](decisions/0082-instanced-detail-trees-spike.md); phase 1 is in [ADR 0086](decisions/0086-instancing-phase1-library-tint.md) , [ADR 0088](decisions/0088-tree-library-a2-pine-and-photo-textures.md), [ADR 0089](decisions/0089-tree-library-a3-desert-plants-and-textures-from-anywhere.md) and [ADR 0090](decisions/0090-tree-library-model-batch.md). Every model, with its source, licence and an example render, is in the [vegetation catalogue](catalogue/vegetation.md).
+Off by default (`vegetation.instancing.enabled: false`). The `detailed` preset, `--detail` and `--season` turn it on. The spike is in [ADR 0082](decisions/0082-instanced-detail-trees-spike.md); phase 1 is in [ADR 0086](decisions/0086-instancing-phase1-library-tint.md) , [ADR 0088](decisions/0088-tree-library-a2-pine-and-photo-textures.md), [ADR 0089](decisions/0089-tree-library-a3-desert-plants-and-textures-from-anywhere.md) and [ADR 0090](decisions/0090-tree-library-model-batch.md). Every model, with its source, licence and an example render, is in the [vegetation catalogue](catalogue/vegetation.md).
 - **Detail tiles:** below each L3 cell (or the listed `cells`), the L3 tile refines (REPLACE) to detail tiles. The distance at which they appear is `instancing.detail_distance_m`, 1000 m (ADR 0101). Each holds the cell's canopy patches and the trees of archetypes without a model, as merged meshes, plus one `EXT_mesh_gpu_instancing` GLB of every other tree.
 - **Species mix from open data** (opt-in, [ADR 0113](decisions/0113-species-priors.md)): `species-priors` takes the genus and species counts of the nearest city with an open tree inventory (within 50 km, unless you set `--max-km` or name a city), and writes them as weights for the site (`vegetation/priors.py`). It uses 79 inventories from 74 cities, each credited by name; three samples of notable or arboretum trees are left out. GBIF records are a separate, weaker layer. The inventories were found partly through the source list of the Global Urban Tree Inventory ([Ossola et al. 2020](https://doi.org/10.1111/geb.13169)), and the city names in the GBIF layer come from the same list; none of its species records, counts or coordinates are used. The [tables' page](reference/species-priors/README.md) describes the method.
 - **Models (data):** `vegetation/library/models.json` has one entry per model: its source (exported or generated), leaf and bark kinds, the crown shapes it stands in for, species, and an optional height range. The [vegetation catalogue](catalogue/) shows them all. The first ones were these: `round_broadleaf` has oak, ash, jacaranda and tī kōuka; `columnar` has aspen; `conifer` has a narrow pine and a mature Monterey pine; and the arid archetypes have desert plants (ADR 0089): `columnar_succulent` a saguaro, `desert_broadleaf` palo verde and mesquite, `desert_shrub` creosote, prickly pear and ocotillo. The saguaro, prickly pear and ocotillo are generated in code (`vegetation/desert_models.py`); entries with `"stretch": false` (the saguaro) are scaled to the tree's height only, since the CHM blurs a narrow column into a wide crown. The model batch (ADR 0090) adds a pōhutukawa spreading dome and a small multi-stem tree (to 8 m) to `round_broadleaf`, and fan and feather palms (`vegetation/rosette_models.py`) to `palm`. Weeping, rain tree, crownshaft palm and tree fern are in the library with `"by_shape": false`: never chosen by crown shape alone, only through a taxon. **Species weights** ([ADR 0091](decisions/0091-species-points-and-style-species-weights.md)): a style's `tree.species_weights` (genus or species → weight, from an inventory's counts) draws a taxon for each tree among those whose crown form (`vegetation/library/taxa.json`, `vegetation/taxa.py`) has the tree's archetype, from the tree's own `species` stream, so no other choice changes; the model is then chosen among that taxon's models. The draw is recorded as `style_choices.taxon_drawn`: a composition prior, not an identification. `canterbury` carries Christchurch City Council counts and `sonoran` City of Tempe counts. `choose_model` picks among a shape's models by crown-radius-to-height ratio: every model within 0.15 (log) of the closest is equally likely, drawn from the tree's seed. A model whose height range excludes the tree is used only when none fits. The model is scaled to the tree's height, and the crown is stretched toward its measured radius by at most 30%. `style_choices.detail_model` records the model.
@@ -2100,7 +2105,7 @@ From the style profile → `barrier.rules` (default style; `switzerland` and `lu
 | `house_area_m2` | [60, 400] | Footprints in this area range are houses. |
 | `front_setback_m` | 2.5 | Streets are widened by this (footpath and verge) before they cut the residential zone into blocks. |
 | `front_max_m` | 8.0 | A plot-rim segment whose midpoint is within this distance of a street is a front. OSM residential polygons often stop several metres short of the road, so a fixed setback alone missed most fronts. |
-| `reach_m` | 30 | Lines are kept only within this distance of a house in the block. |
+| `reach_m` | 30 (`sonoran.json`: 15) | Lines are kept only within this distance of a house in the block. |
 | `clearance_m` | 0.4 | Lines keep this clear of every building. |
 | `mapped_clear_m` | 1.5 | Rule lines keep this clear of mapped barriers. |
 | `driveway_gap_m` | 3.0 | Gap left in a front line. |
@@ -2217,7 +2222,7 @@ For each line, in feature-ID order, the generator is seeded by its feature ID:
 
 1. **Type:**
    - mapped lines keep their mapped type;
-   - a rule line with hedge evidence becomes `hedge`;
+   - a rule line with hedge evidence becomes `hedge`, unless the style sets `barrier.hedge_evidence` to false (`sonoran.json` does: the green along a plot line there is desert scrub);
    - a front line keeps its plot's type;
    - side and edge lines draw from `side_weights`.
 
@@ -2434,8 +2439,8 @@ All JSON is written by `write_json`: `indent=1`, `allow_nan=False`, UTF-8, keys 
 - **Primitive extension:** the primitive declares `EXT_mesh_features.featureIds = [{featureCount, attribute: 0, propertyTable: 0, label: <layer>}]`.
 - **Root extension:** the root `EXT_structural_metadata` embeds the schema and one property table of class `feature`.
 - **Schema id:** `three_dgeo_tiles`. The plan's `3dgeo_tiles` breaks the metadata id pattern `^[a-zA-Z_][a-zA-Z0-9_]*$`.
-- **Schema version:** `1.4.0`. Version 1.1.0 added `not_observed`; 1.2.0 added `official` and `procedural` as `height_source` values; 1.4.0 added `model` (ADR 0108). Seasonal vegetation tiles use `1.5.0`, which is 1.4.0 plus the `phenology` class (ADR 0095; 1.3.0 was 1.2.0 plus it).
-- **Columns, in order:** `feature_id`, `feature_type`, `name`, `class`, `source_provider`, `source_record_id`, `product_version`, `height_m`, `height_confidence`, `height_source`, `lod`, `reconstruction_method`, `synthetic_appearance`, `style_profile`.
+- **Schema version:** `1.6.0`. Version 1.1.0 added `not_observed`; 1.2.0 added `official` and `procedural` as `height_source` values; 1.4.0 added `model` (ADR 0108); 1.6.0 added the evidence columns ([ADR 0150](decisions/0150-v1-output-fields.md)). Seasonal vegetation tiles use `1.7.0`, which is 1.6.0 plus the `phenology` class (ADR 0095). In the same way, 1.3.0 was 1.2.0 plus it, and 1.5.0 was 1.4.0 plus it.
+- **Columns, in order:** `feature_id`, `feature_type`, `name`, `class`, `source_provider`, `source_record_id`, `product_version`, `height_m`, `height_confidence`, `height_source`, `lod`, `reconstruction_method`, `synthetic_appearance`, `style_profile`, `evidence_position`, `evidence_shape`, `evidence_height`, `evidence_appearance`, `species_source`, `model_name`, `model_version`. The last three are for trees.
 - **Types:** STRING columns are UTF-8 bytes plus UINT32 `stringOffsets`. `height_m` and `height_confidence` are FLOAT32, with NaN for unknown. `synthetic_appearance` is UINT8.
 - **Validation:** unknown keys in a row are an error. Integer values must fit their type.
 - **Empty string columns:** a STRING column that is empty in every row is left out of that GLB's table, because a bufferView cannot be 0 bytes long. The schema still declares it, and the companion layer holds the full record (ADR 0012 item 3).
@@ -2520,7 +2525,7 @@ The draping procedure itself, `drape` in `transport/stage.py`, is shared by tran
 4. It copies `source_lock.json` and `style_profile.json` (the resolved profile), and writes `attribution.json` and `ATTRIBUTION.md` for every lock source whose role any layer uses, even an empty layer's.
 5. It writes `manifest.json`, which records:
    - `kind`, `aoi_id`, `aoi_sha256`, `generator`, `software_version`, `software_commit` and `licence`;
-   - `schema` (`three_dgeo_tiles@1.4.0`), `style_profile` (ref and sha256) and `grid` (id and sha256);
+   - `schema` (`three_dgeo_tiles@1.6.0`), `style_profile` (ref and sha256) and `grid` (id and sha256);
    - `anchor`, with region-neutral names ([ADR 0041](decisions/0041-neutral-anchor-names.md)): `projected`, `projected_crs`, `H`, `vertical_crs`, `lon`, `lat` and `h_ellipsoidal`;
    - the layer list, every stage fingerprint, and the sha256 of every product file.
 
@@ -2573,7 +2578,7 @@ attribution.json, ATTRIBUTION.md
 - `three_dgeo_tiles/terrain/stage.py:used_errors`: makes measured terrain errors monotone, so that no parent's error is below a child's.
 - `three_dgeo_tiles/gltf/writer.py:build_glb`, `write_glb`: GLB writer (alignment, feature IDs, metadata, textures, encoding).
 - `three_dgeo_tiles/gltf/writer.py:GltfEncoding`, `effective_config`: compression settings, with the meshopt fallback.
-- `three_dgeo_tiles/gltf/metadata.py:feature_schema`, `build_property_table`, `tileset_schema`: the schema `three_dgeo_tiles` 1.4.0 (1.5.0 in seasonal vegetation tiles) and property-table encoding.
+- `three_dgeo_tiles/gltf/metadata.py:feature_schema`, `build_property_table`, `tileset_schema`: the schema `three_dgeo_tiles` 1.6.0 (1.7.0 in seasonal vegetation tiles) and property-table encoding.
 - `three_dgeo_tiles/gltf/meshopt.py:encode_vertices`, `encode_triangles`, `decode`, `available`: meshoptimizer through `ctypes`, plus the self-test.
 - `three_dgeo_tiles/gltf/reader.py:read_glb`, `read_property_table`: reads back the package's own GLBs, for QA and tests.
 - `three_dgeo_tiles/surfaces.py:non_overlapping`, `split_by_cells`, `triangulate`, `DemSampler`, `TerrainSampler`, `surface_height_at`, `interior_samples`, `surface_glb`: the shared surface toolkit.
@@ -2947,7 +2952,7 @@ A style profile is a data-only JSON document (`styles/*.json`). It holds the app
 | `canterbury.json` | 0.15.0 | NZ, NZ-CAN | yes | calibrated over Kaiapoi ([ADR 0027](decisions/0027-m10-canterbury-style.md)); rule `shelterbelt-conifers` ([ADR 0074](decisions/0074-tree-context-rules.md)); facade group from the archetype ([ADR 0077](decisions/0077-archetype-facade-groups.md)) |
 | `switzerland.json` | 0.4.0 | CH, CH-ZH | yes | [ADR 0040](decisions/0040-zurich-poc.md); facade group from the archetype ([ADR 0077](decisions/0077-archetype-facade-groups.md)) |
 | `luxembourg.json` | 0.1.1 | LU | yes | calibrated over Luxembourg City with the Swiss profile as the base ([ADR 0048](decisions/0048-luxembourg-style.md)) |
-| `sonoran.json` | 0.2.0 | US, US-AZ | yes | roofs, roads and crowns measured over Tucson; arid trees ([ADR 0068](decisions/0068-arid-vegetation.md)), facades by hand ([ADR 0070](decisions/0070-sonoran-facades.md)), rule `compact-adobe` ([ADR 0072](decisions/0072-context-rules.md)) |
+| `sonoran.json` | 0.3.0 | US, US-AZ | yes | roofs, roads and crowns measured over Tucson; arid trees ([ADR 0068](decisions/0068-arid-vegetation.md)), facades by hand ([ADR 0070](decisions/0070-sonoran-facades.md)), rule `compact-adobe` ([ADR 0072](decisions/0072-context-rules.md)) |
 | `eastern-ontario.json` | 0.2.0 | CA, CA-ON | yes | Ottawa |
 | `amazon.json` | 0.3.0 | BR | yes | the two Amazon sites, without LiDAR |
 
@@ -3358,7 +3363,7 @@ All are in the stage's work folder, not in the product: `context_cells` and `con
 ## 15. Street furniture
 
 ### Method
-The `furniture` stage runs only when the style has a `furniture` section ([ADR 0112](decisions/0112-street-furniture-and-kerbs.md)). No shipped style has one. Each part below is also a separate choice in that section.
+The `furniture` stage runs only when the style has a `furniture` section ([ADR 0112](decisions/0112-street-furniture-and-kerbs.md)). Of the shipped styles, only `detailed` has one. Each part below is also a separate choice in that section.
 
 | Part | Placed | ADR |
 |---|---|---|
@@ -3452,7 +3457,7 @@ With `vegetation.species_from_land: true`, tree species follow the land they sta
    - **Added:** library models native in a botanical country the AOI itself meets, whose climate suits the cell's biome and whose habitats include the cell's land. On grassland and cropland an introduced grass counts too. They share a quarter of the row's weight, or all of it when nothing was kept.
    - **Nothing left:** the row is used as it was.
    A stand-in's `reconstruction_method` says so. Products whose trees were chosen this way credit WCVP.
-8. **The generic choice** (a tree with no species) keeps the archetype's models that grow in the region (the species or its genus, native or introduced within 50 km). If there are none, it keeps those whose climate suits the biome. So a Kaiapoi street tree is no longer drawn as a jacaranda.
+8. **The generic choice** (a tree with no species) keeps the archetype's models that grow in the region (the species or its genus, native or introduced within 50 km). If there are none, it keeps those whose climate suits the biome. So a Kaiapoi street tree is no longer drawn as a jacaranda. This rule also runs without the land map, wherever library trees are on (`--style detailed`, `--detail`, `--season`). The biome isn't known then, so it uses the region alone.
 9. **Gaps:** inside an area of `library/gaps.geojson` where a genus is naturally missing, such as the beech gap of central Westland, a natural-land tree's row loses that genus.
 
 ### Parameters

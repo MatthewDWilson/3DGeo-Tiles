@@ -16,10 +16,10 @@ option.
 
 | Feature | Default | Turned on by | Why it is off |
 |---|---|---|---|
-| Detailed trees up close (ADR 0082, 0086, 0101) | off | `vegetation.instancing.enabled: true` | Needs the tree library (about 240 MB to fetch), and products link to its models. |
-| Seasons (ADR 0104) | off | a style with a season block; `build --season` | About 50% larger products at Kaiapoi. |
+| Detailed trees up close (ADR 0082, 0086, 0101) | off | `vegetation.instancing.enabled: true`; the `detailed` preset, `--detail` and `--season` set it | Needs the tree library (about 260 MB to fetch), and products link to its models. |
+| Seasons (ADR 0104) | off | a style with a season block; `build --season` | Turns on the detailed trees, so products are much larger. On top of the `detailed` preset it adds about 5% at Kaiapoi. |
 | Building styles by region (ADR 0144) | off | `build --style auto` | Styles are opt-in, never a region's default (owner). |
-| The `detailed` preset (ADR 0155) | off | `build --style detailed` | The default style plus street detail (pavements, kerbs, furniture, facade detail, water surface) and building styles by region. About 11% larger and 16% slower at Kaiapoi. No seasons, no vehicles: each has its own switch ([how to combine them](../detail.md)). |
+| The `detailed` preset (ADR 0155) | off | `build --style detailed` | The default style plus street detail (pavements, kerbs, furniture, facade detail, water surface), building styles by region and the tree library's models. About 39% larger at Kaiapoi. Needs the tree library (`3dgeo-tiles fetch-library`). No seasons, no vehicles: each has its own switch ([how to combine them](../detail.md)). |
 | Street detail on a regional style (ADR 0155) | off | `build --style styles/<region>.json --detail` | Adds the preset's street detail to a style that keeps its own look. |
 | Vehicles (ADR 0155) | off | `build --vehicles` | Parked cars in mapped spaces, car parks and at the kerb, for a style with street furniture (for example `--style detailed`). Left out of the preset as transitory. |
 | Street furniture (ADR 0112) | off | a style with a `furniture` section | Mostly modelled, not observed. |
@@ -118,6 +118,7 @@ it as `false` when it is absent. Every other switch above is in the file or the 
 | `transport.priority` | `[motorway, trunk, primary, secondary, tertiary, residential, living_street, unclassified, unknown, service, track, cycleway, pedestrian, footway, path, steps]` | — |
 | `water` | *(section)* | plan §6.7; colour, alpha and roughness come from the style profile |
 | `water.min_class9_points` | `20` | — |
+| `water.connected_level` | `{min_points_m2: 0.05, agree_m: 0.2}` | A body with fewer class-9 points per m2 than this takes the level of the denser water it touches (ADR 0017), if that is at least two bodies whose levels agree with each other within agree_m. Otherwise it keeps its own. null: off. |
 | `water.surface_offset_m` | `0.05` | — |
 | `water.segment_m` | `2.0` | vertex spacing where the surface follows the terrain (ADR 0017) |
 | `water.steiner_m` | `3.0` | — |

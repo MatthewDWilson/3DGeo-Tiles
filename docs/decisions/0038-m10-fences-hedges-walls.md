@@ -58,6 +58,16 @@
 
 **Evidence.** 84 barriers (7.0 km) at Auckland, Luxembourg and Zurich, and none at the other sites. Nine were checked in the aerial photos, and all stand on a bridge. The base of 79 is within 1.5 m of the DSM. In four of the other five the DSM shows something else: water, a railway, a tall screen or a construction site beside the line. The fifth is one of the Grafton walls, 2.7 m below the DSM; the shelter roof beside it is the likely reason.
 
+## Amendment, 1 January 2027: no hedges from evidence in dry country
+
+**Problem** (register row 64, issue #361). At Catalina Foothills, 910 rule lines (19.8 km) became hedges because the photo shows green on them at hedge height. Of 24 taken at random and compared with the aerial photo, one or two are planted strips. The others are desert scrub, gaps between houses, or garden walls. The Sonoran style would have drawn them too: the evidence overrides the style's own weights.
+
+**Decision.** A new optional style key, `barrier.hedge_evidence`, default true. Where it is false, no rule line becomes a hedge, and each keeps the type the style's rules give it. Mapped barriers are not affected: the evidence is never asked about them.
+
+`sonoran.json` (0.3.0) sets it to false. It is the only one of our styles for dry country.
+
+**Lines in open desert.** Without the hedges, the same rule lines get the style's walls and fences, and 260 of the 910 (5.3 km) lie 15 m or more from the nearest building. All come from our plot rule, none from OpenStreetMap. So `sonoran.json` also sets `barrier.rules.reach_m` to 15, where the other styles have 30: a rule line stays within 15 m of a house. Of the rule lines at Catalina, 17.3 of 62.3 km go, and at Tucson 10.0 of 90.2 km. Of 20 dropped pieces, 10 taken at random at each site and compared with the aerial photo, none is a real wall or fence. Mapped barriers don't depend on the reach.
+
 ## Amendment, 1 January 2027: rule lines stop at the streams that are drawn
 
 **Problem.** Rule lines are meant to stay clear of water (section 2 above). A stream that the map gives only as a line was used as it is, without a width, so it cut nothing, and the fence crossed the channel that the water stage draws (register row 72, #361).

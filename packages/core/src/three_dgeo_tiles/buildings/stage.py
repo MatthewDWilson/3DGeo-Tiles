@@ -2635,6 +2635,7 @@ class BuildingsStage:
     # 36: stairs on a bridge keep their slope, and the deck height with it (ADR 0020)
     # 37: decks that the survey marks are measured on their own points (ADR 0020)
     # 38: a short bridge from ground to ground stays out of the trees (ADR 0020)
+    # 39: stairs that the survey marks climb all the way (ADR 0020)
     # 40: trees over a roof are left out where the survey has no tree classes (ADR 0016)
     algorithm_version = "40"
     writes_tileset = True  # tiles.version enters the fingerprint (ADR 0087)

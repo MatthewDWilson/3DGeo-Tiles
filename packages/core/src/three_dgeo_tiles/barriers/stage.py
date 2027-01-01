@@ -213,7 +213,7 @@ class BarriersStage:
     # 6: mapped walls and fences on a bridge stand on its deck
     # 9: rule lines stop at the channels drawn for water lines
     # 10: a short bridge from ground to ground stays out of the trees (ADR 0020)
-    algorithm_version = "10"
+    algorithm_version = "11"
     writes_tileset = True  # tiles.version enters the fingerprint (ADR 0087)
     upstream: tuple[str, ...] = ("prepare", "features", "terrain")
     # The porch footprints of the buildings stage (review on #327), only when it wrote
@@ -385,7 +385,7 @@ class BarriersStage:
         decided: dict[str, dict[str, Any]] = {}
         for fid, b in sorted(lines.items()):
             ev = evidence.get(fid, {"share": 0.0, "height": None})
-            hedge = b.role != "mapped" and ev["share"] >= share_min
+            hedge = rules.hedge_seen(b, spec, ev["share"], share_min)
             rng = style.rng(fid)
             typ = rules.choose_type(b, rng, spec, hedge)
             if typ == "none":

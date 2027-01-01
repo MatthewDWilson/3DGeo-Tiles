@@ -305,7 +305,7 @@ Small plants are written in Python, and their leaf and flower pictures are usual
    ```
 6. **Run the tests** `test_furniture_models.py` and `test_furniture_rules.py`.
 
-**To see it in a build,** use a style with a `furniture` section. No shipped style has one. [`styles/README.md`](../styles/README.md) describes it.
+**To see it in a build,** build with `--style detailed`, or with a style of your own that has a `furniture` section. [`styles/README.md`](../styles/README.md) describes it.
 
 ## Changing how a stage works
 
