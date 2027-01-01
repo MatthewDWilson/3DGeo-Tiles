@@ -143,3 +143,22 @@ another. The cholla was one cylinder about 5 m wide.
   the same (`test_mid_twins.py`).
 - **`MID_VERSION` is 7**, so every site with twins builds its vegetation layer once more. No
   key or layout in a product changes.
+
+## Amendment, 1 January 2027: two crown colours per model at mid range
+
+The owner asked for faster display first (hub #65, 31 December 2026), and chose this option on
+1 January 2027. A tile draws each model once per crown colour, up to six times, and most of the
+plants' share of a frame is the number of draw calls beyond 150 m.
+
+- **The rule** (`vegetation/mid_tints.py`): over the whole site, each model's crown colours are
+  put in order of luminance and cut in two where the trees' colours change least. Each half is
+  drawn in its trees' mean colour, in linear light. Trees nearer than the switch keep every
+  colour, and so do the patch shrubs.
+- **Measured at Kaiapoi** (full site, 5 views, graphics card through WSL): the mean frame went
+  from 66.6 to 60.3 ms (-9%), the draw commands per view from 1,418-2,346 to 710-1,528, and the
+  product from 198 to 196 MB. At most 0.04% of a picture's pixels changed visibly.
+- **Not chosen:** one colour per model (56.2 ms, but bluish conifers turn green), and a colour
+  per tree in the shader (about 56 ms by estimate; it changes the output contract and is kept
+  for later).
+- **Rebuild:** the rule's version is in the vegetation fingerprint where the mid-range level is
+  on, so those sites build their vegetation once more. No key or layout in a product changes.

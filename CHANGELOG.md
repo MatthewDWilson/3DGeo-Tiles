@@ -2,6 +2,16 @@
 
 All notable changes to 3DGeo-Tiles are recorded here. The format loosely follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions follow [Semantic Versioning](https://semver.org); see `VERSIONING.md` for the project's policy and why it starts at 0.1.0.
 
+## [0.315.0] — 2027-01-01
+
+### Changed
+- **Beyond 150 m, each tree model is drawn in two crown colours instead of up to six** (#538, ADR 0101 amendment), a darker and a lighter one, chosen over the whole site so that the trees together stay as bright. At Kaiapoi a view needs 710 to 1,528 draw commands instead of 1,418 to 2,346, and a frame takes 60.3 ms instead of 66.6 ms on average. Trees nearer than 150 m keep all their colours. Sites with the mid-range level build their vegetation stage once more; that takes as long as before.
+
+## [0.314.3] — 2027-01-01
+
+### Fixed
+- **The frame-time bench (`?bench=1`) timed the Kaiapoi views on any site without viewpoints of its own,** where they look at empty ground, and said nothing. It now shows a warning in its status line and results (`warning`), naming the site. Found by the docs agent.
+
 ## [0.314.2] — 2027-01-01
 
 ### Changed

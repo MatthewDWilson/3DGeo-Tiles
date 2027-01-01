@@ -95,7 +95,7 @@ from three_dgeo_tiles.tiles.tileset import (
 from three_dgeo_tiles.transport.stage import terrain_meshes
 from three_dgeo_tiles.vegetation import archetypes as arch
 from three_dgeo_tiles.vegetation import contexts as vcx
-from three_dgeo_tiles.vegetation import leaf_habit, phenology, recorded, taxa
+from three_dgeo_tiles.vegetation import leaf_habit, mid_tints, phenology, recorded, taxa
 from three_dgeo_tiles.vegetation import mixes as mixes_mod
 from three_dgeo_tiles.vegetation import ranges as ranges_mod
 from three_dgeo_tiles.vegetation import season as season_mod
@@ -1332,6 +1332,8 @@ class VegetationStage:
             out["taxa_resolve"] = taxa.RESOLVE_VERSION  # ADR 0091 amendment
             if (inst_cfg.get("patch_shrubs") or {}).get("models"):
                 out["patch_shrubs"] = PATCH_SHRUBS_ALGORITHM
+            if (inst_cfg.get("mid_range") or {}).get("enabled"):
+                out["mid_tints"] = mid_tints.VERSION  # ADR 0101 amendment: only where on
             if season_cfg.get("mode") == season_mod.TIME_SLIDER:
                 out["far_seasons"] = FAR_SEASONS_VERSION  # ADR 0095: seasonal products only
         # ADR 0099, 0100: the closed-canopy and crown-fill code's own versions, only where on
@@ -2651,16 +2653,34 @@ class VegetationStage:
                 entry["box"] = Box.union([entry["box"], *(k["box"] for k in kids)])
             return [entry]  # fmt: skip
 
+        # ADR 0101 amendment: two colours per model over the whole site at mid range
+        mid_tint: dict[str, dict[str, str]] = {}
+        # the trees are placed once for the count and drawn from the same placements
+        mid_trees: dict[Cell, tuple[list[dict[str, Any]], list[inst.Placement]]] = {}
+        if mid_range:
+            shades: dict[str, Counter[str]] = {}
+            for cell in sorted(trees):
+                own = sorted(
+                    (t for t in trees[cell] if t["kind"] in sets),
+                    key=lambda t: str(t["row"]["feature_id"]),
+                )
+                mid_trees[cell] = own, placements_of(own) if own else []
+                for p in mid_trees[cell][1]:
+                    if p.tint:
+                        shades.setdefault(p.model, Counter())[p.tint] += 1
+            mid_tint = {name: mid_tints.two_tints(n) for name, n in shades.items()}
+
         def mid_content(cell: Cell) -> dict[str, Any]:
             """The mid-range level of an L3 cell (ADR 0101): all its trees as low-poly
             twins, with its canopy patches and the trees kept merged."""
-            inside = sorted(
-                (t for t in trees[cell] if t["kind"] in sets),
-                key=lambda t: str(t["row"]["feature_id"]),
-            )
+            inside, placed = mid_trees.pop(cell)
             placements = [
-                dataclasses.replace(p, model=p.model + inst.MID_SUFFIX)
-                for p in placements_of(inside)
+                dataclasses.replace(
+                    p,
+                    model=p.model + inst.MID_SUFFIX,
+                    tint=mid_tint.get(p.model, {}).get(p.tint or "", p.tint),
+                )
+                for p in placed
             ]
             shrubs: list[inst.Placement] = []
             shrub_rows: list[Mapping[str, Any]] = []
