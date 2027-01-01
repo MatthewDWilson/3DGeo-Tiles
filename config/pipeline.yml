@@ -128,6 +128,11 @@ transport:          # plan §6.7 roads; widths and colours come from the style p
     end_pin_m: 1.0           # a deck end this close to the DEM is joined to the ground
     max_extend_m: 15.0       # a higher end is moved up to this far to the abutment
     max_grade: 0.08          # deck slope limit: removes what the DSM sees above the deck
+    max_grade_marked: 0.12   # the same for decks that the survey marks as a bridge
+    max_grade_stairs: 0.8    # the same for stairs mapped as a bridge
+    # A short bridge that meets a road on the ground at both ends starts and ends there: under
+    # trees the DSM is the treetops. building_clear_m: not one that ends this close to a building.
+    crossing: {max_length_m: 20.0, end_clearance_m: 0.5, end_reach_m: 8.0, building_clear_m: 2.0}
     thickness_m: 1.0         # skirt and underside depth below the deck top
     ground_cut_below_m: 2.0  # ground roads are cut under deck parts lower than this
   priority: [motorway, trunk, primary, secondary, tertiary, residential, living_street,
@@ -308,6 +313,9 @@ prepare:            # plan §6.2
     # over at least min_cover of its outline. {} turns it off.
     noise_tops: {from_classes: [7, 18], cell_m: 1.5, over_m: 3.0, min_points: 50,
                  min_share: 0.15, min_cover: 0.1}
+  # LiDAR classes that hold bridge decks (ADR 0020): 17 in the ASPRS list. A survey that
+  # numbers them otherwise is listed by its source id.
+  deck_classes: {default: [17], act.lidar2024: [13]}
 
 features:           # plan §6.3
   min_building_area_m2: 4.0
