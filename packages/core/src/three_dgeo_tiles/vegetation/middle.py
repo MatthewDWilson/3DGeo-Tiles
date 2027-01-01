@@ -60,7 +60,7 @@ ONE_WAY = 0.8
 #: A crown stands in tiers (spruce, hemlock, terminalia) when its cover varies from row to row
 #: by this share of itself, seen from :data:`TIER_DISTANCE_M`. Enlarged cards fill the gaps
 #: between tiers: with less of the variation kept than ``TIERS_KEPT``, the model stays whole.
-TIERED, TIERS_KEPT, TIER_DISTANCE_M, TIER_M = 0.35, 0.65, 45.0, 1.6
+TIERED, TIERS_KEPT, TIER_DISTANCE_M, TIER_M = 0.35, 0.8, 45.0, 1.6
 #: The leaves alone cover at least this share of the full ones' at the near distance, or the
 #: model stays whole: where branches make up most of the cover, the total hides lost leaves.
 LEAVES_KEPT = 0.7

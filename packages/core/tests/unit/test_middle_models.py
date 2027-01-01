@@ -194,8 +194,8 @@ def test_tiers_that_blur_are_told_from_tiers_kept_and_from_even_crowns() -> None
     even = np.ones((1, rows, 40)) * 0.5
     tiered = even * (1 + np.sign(np.sin(2 * np.pi * y / 0.8)))[None, :, None]
     assert middle.tiers_blur(tiered, even, d)
-    assert middle.tiers_blur(tiered, 0.5 * tiered + 0.5 * even, d)
-    assert not middle.tiers_blur(tiered, 0.8 * tiered + 0.2 * even, d)
+    assert middle.tiers_blur(tiered, 0.7 * tiered + 0.3 * even, d)
+    assert not middle.tiers_blur(tiered, 0.9 * tiered + 0.1 * even, d)
     assert not middle.tiers_blur(tiered, tiered, d)
     assert not middle.tiers_blur(even, tiered, d)  # no tiers to lose
 
