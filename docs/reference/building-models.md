@@ -69,6 +69,7 @@ Models of well-known buildings that the project has made itself. [ADR 0156](../d
 | Ophir Post Office | Ophir | 0.03 m in any direction | 0.30 m | 9,586 | Design out of copyright; a small extension of 1978 may not be: opt-in, removed on request |
 | Church of Saints Peter and Paul | Puhoi, Auckland | 0.04 m in any direction | 0.44 m | 11,470 | Design out of copyright: opt-in, removed on request |
 | Courthouse | Reefton | 0.09 m in any direction | 0.27 m | 4,576 | Design out of copyright: opt-in, removed on request |
+| Former Customhouse | Hokitika | 0.18 m in any direction; 0.06 m without the points that hang outside the eaves | 0.41 m | 6,552 | Design out of copyright: opt-in, removed on request |
 | ChristChurch Cathedral, before the 2011 earthquakes (the default) | Christchurch | 0.18 m on the roofs that still stand | 0.21 m on the same roofs; no tower or west front, which are gone | 14,698 | Out of copyright; opt-in and removed on request |
 | ChristChurch Cathedral, as surveyed in December 2024 | Christchurch | 0.15 m (median, not RMSE) from a 1 m grid | 0.31 m (median) | 7,954 | As above |
 
@@ -1658,3 +1659,27 @@ Distance from the LiDAR points of 2022, in any direction, in metres:
 - **Rights:** the design was made for the Crown, whose copyright of 100 years ended with 1972. The rooms at the back date from about 1897, and their designer isn't named.
 - **Not seen in an open photograph:** the back, and the last 9 m of the left side. That side's second window is copied from the right, and the walls beyond it are plain.
 - **Left out:** the words on the sign, the wooden stocks in front of the building, the boxes on the left side, the corrugations of the roof, and the wall and fence at the right.
+
+## Former Customhouse, Hokitika
+
+![Left: a plain grey block with a hipped roof and an uneven front. Right: the model, a small cream wooden building with a green hipped roof, a porch with a gable and a flagpole, tall windows under dark red scalloped boards, and steps between white fences](../evidence/building-models/hokitika-customhouse-current-code.jpg)
+
+*From the north-west. Left: what today's code makes from the map outline and LiDAR. Right: the model. Drawn with a simple script, not in the viewer. LiDAR: West Coast Regional Council and Toitū Te Whenua Land Information New Zealand, CC BY 4.0.*
+
+The small wooden customhouse of 1897 by John Campbell, who later became Government Architect. It was moved to its site on Gibson Quay in 1984 and 1985.
+
+Distance from the LiDAR points of 2020, in any direction, in metres:
+
+| Part | Points | The model, RMSE | Today's code, RMSE |
+|---|---:|---:|---:|
+| All points | 404 | **0.18** | **0.41** |
+| Points inside the model's outline | 324 | **0.06** | **0.24** |
+| The main roof, all points | 383 | **0.18** | **0.34** |
+| The porch roof, all points | 21 | **0.18** | **1.03** |
+
+- **The edges follow the photographs, not LiDAR.** A laser spot on an edge spreads outwards, and 80 of the points hang up to 0.8 m outside the eaves. On such a small building they are a fifth of all the points.
+- **The walls, the openings and the trim** come from three photographs, of 1993 and 2021, whose cameras we worked out together from LiDAR. They are good to about 0.03 m at the front and about 0.1 m along the sides.
+- **The outline on the map** has the right size, 97 m², and lies about 1.1 m off. It comes from Overture Maps; OpenStreetMap has no outline of this building.
+- **Rights:** John Campbell died in 1942, and the design was made for the Crown, whose copyright of 100 years ended with 1997.
+- **Not seen in an open photograph:** the back, which is a plain wall here.
+- **Left out:** the sign, the lamps, the corrugations of the roof, the plants and the bollards in front, and the timber steps up the bank at the right.
