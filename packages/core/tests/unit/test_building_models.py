@@ -81,6 +81,7 @@ DIGESTS = {
     "reefton_courthouse": "bd534f6f689af422",
     "hokitika_customhouse": "d15ff70c09d431ff",
     "st_james_franz_josef": "487f9d391f22955a",
+    "ewelme_cottage": "5b3cd047aebb68dc",
 }
 
 
@@ -1543,6 +1544,33 @@ def test_st_james_franz_josef_matches_its_measurements() -> None:
     top = np.concatenate([s.vertices for s in m.solids])
     top = top[top[:, 2] > 7.92]
     assert (top[:, 1].min(), top[:, 1].max()) == (pytest.approx(-10.44, abs=0.01), pytest.approx(-7.33, abs=0.01))  # noqa: E501  # fmt: skip
+
+
+def test_ewelme_cottage_matches_its_measurements() -> None:
+    """The roofs from LiDAR and the verandah and openings from photographs, in the house's own
+    axes: x to the right as seen from Ayr Street, y towards the garden."""
+    m = models.build("ewelme_cottage").placed(40.73, (0, 0))
+    roofs = np.concatenate([s.vertices for s in m.solids if s.material == "roof"])
+    ridge = roofs[abs(roofs[:, 2] - 7.13) < 0.005]
+    assert ridge[:, 1] == pytest.approx(3.98, abs=0.01)
+    assert (ridge[:, 0].min(), ridge[:, 0].max()) == (pytest.approx(-2.1, abs=0.01), pytest.approx(10.28, abs=0.01))  # noqa: E501  # fmt: skip
+    wing = roofs[abs(roofs[:, 2] - 7.14) < 0.005]
+    assert wing[:, 0] == pytest.approx(0.288, abs=0.01)
+    assert wing[:, 1].min() == pytest.approx(-3.15, abs=0.01)
+    low = roofs[abs(roofs[:, 2] - 4.909) < 0.005]
+    assert low[:, 1] == pytest.approx(1.008, abs=0.01)
+    # the garden's low roof falls by 0.348 from the main eave to the gutter
+    edge = roofs[abs(roofs[:, 1] - 9.42) < 0.01][:, 2].max()
+    eave = roofs[(abs(roofs[:, 1] - 7.3) < 0.01) & (abs(roofs[:, 0] - 9.55) < 0.01)][:, 2].max()
+    assert (eave - edge) / (9.42 - 7.3) == pytest.approx(0.348, abs=0.005)
+    # seven pairs of posts along the verandah
+    slim = [s.vertices for s in m.solids if s.material == "trim" and np.ptp(s.vertices, axis=0) == pytest.approx([0.08, 0.08, 2.11], abs=0.005)]  # noqa: E501  # fmt: skip
+    assert sorted(v[:, 0].mean().round(2) for v in slim)[::2] == pytest.approx([-1.55, -0.17, 0.91, 3.09, 4.75, 6.98, 9.67], abs=0.01)  # noqa: E501  # fmt: skip
+    assert len(slim) == 14
+    # four chimneys; the pot on the middle one is the top
+    top = np.concatenate([s.vertices for s in m.solids])
+    top = top[top[:, 2] > 9.09]
+    assert top[:, :2].mean(0) == pytest.approx([5.76, 4.75], abs=0.02)
 
 
 def test_a_moulding_keeps_its_width_round_a_corner() -> None:
