@@ -176,11 +176,11 @@ The owner agreed to the display-speed plan on hub #65 (14:01Z, 31 December 2026)
 - **Branches built from rings:** three sides each, widened to look as thick, with the fewest segments that follow the line. They start at 1,000 triangles and grow to at most 2,600, until at most half of the bare tree's cover has moved and at least 93% of it is there. A leafless elm needs that.
 - **Other branches, and the solid stems of cacti:** simplified with `fast_simplification` (MIT).
 
-**Models that keep their full version.** Of 469 models, 160 do: those already light, and those the rule can't thin without the change being seen. Each of these rules came from a fault seen in the real viewer:
+**Models that keep their full version.** Of 469 models, 174 do: those already light, and those the rule can't thin without the change being seen. Each of these rules came from a fault seen in the real viewer:
 
 - the cover is off by more than a fifth at 60 or 120 m, or the cards need more than 2.5 times their size, or a blade more than twice its width (frangipani, wax palm);
 - the cards all hang one way, so their repeated pictures line up in rows over the crown (jacaranda, *Maytenus*, *Schinus*, black poplar);
-- the crown stands in tiers and the larger cards fill the gaps between them (spruce, fir, hemlock, larch, terminalia). Neither more cards, up to 6,996 triangles, nor flatter ones brought a spruce's tiers back;
+- the crown stands in tiers and the larger cards fill the gaps between them (spruce, fir, hemlock, larch, Douglas fir, redwood, arborvitae, terminalia). The line is low on purpose: a few crowns that would pass by eye, such as Lawson's cypress, stay whole with them. Neither more cards, up to 6,996 triangles, nor flatter ones brought a spruce's tiers back;
 - the leaves alone cover less than 70% of what they did, hidden in the total by the branches (brazilwood).
 
 **The check** is the share of each pixel covered, from three sides, leaf cut-outs included, read from the leaf pictures at the size a graphics card would use. The enlargement is found with it.

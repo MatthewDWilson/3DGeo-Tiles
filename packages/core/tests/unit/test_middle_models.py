@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+from collections.abc import Iterator
+
 import numpy as np
 import pytest
 
@@ -90,16 +92,16 @@ def textures() -> inst.TextureSet:
 
 
 @pytest.fixture(scope="module")
-def tree() -> inst.Model:
+def tree() -> Iterator[inst.Model]:
+    flower = {"texture": "leaf_oak.png", "alpha": True, "color": [1, 1, 1, 1]}
     parts = (_bark(), _cards(4000, "leaves_oak"), _cards(400, "flower_x", 6))
-    return inst.Model("oakish", parts, licence="CC0", source="test")
+    with pytest.MonkeyPatch.context() as patch:
+        patch.setitem(inst.MATERIALS, "flower_x", flower)
+        yield inst.Model("oakish", parts, licence="CC0", source="test")
 
 
 @pytest.fixture(scope="module")
 def made(tree: inst.Model, textures: inst.TextureSet) -> inst.Model:
-    inst.MATERIALS.setdefault(
-        "flower_x", {"texture": "leaf_oak.png", "alpha": True, "color": [1, 1, 1, 1]}
-    )
     out = inst.middle_model(tree, textures)
     assert out is not None
     return out
