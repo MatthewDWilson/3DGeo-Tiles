@@ -98,7 +98,9 @@
   "The west front: from one aerial view of August 1992, before the refurbishment. Points on the cornice fit within about 1 m along the wall (27 pixels at worst) and 0.1 m in height. We assume that its windows are still the same.",
   "Guessed, because no open photograph we found shows them: all windows of the north and south sides. Their walls, cornices and roofs are measured.",
   "Colours: judged from photographs.",
-  "On 31 December 2026 a fix in the shared code changed how some end faces are cut into triangles, so the model's checksum went from 81b5c41da69fb8f8 to 05ed0b9bc24c4205. The second check was made on the first of these. The points, the materials and the number of triangles are the same."
+  "On 31 December 2026 a fix in the shared code changed how some end faces are cut into triangles, so the model's checksum went from 81b5c41da69fb8f8 to 05ed0b9bc24c4205. The second check was made on the first of these. The points, the materials and the number of triangles are the same.",
+  "On 1 January 2027 we measured again, counting only surfaces that can be seen from outside, and not ones hidden inside the model. The RMSE is then 0.33 m, not 0.25 m (a sample of 40,000 points). The model covers some low inner roofs with plain blocks.",
+  "On 1 January 2027 a block over the east pavilion was made 2 m deep instead of 8.3 m. It had covered the pavilion's flat roof, 0.65 m too high over about 50 m2. The model's checksum went from 05ed0b9bc24c4205 to 9a979480bb2b56a9. The number of triangles is the same. The second check of rights and sources isn't affected."
  ],
  "rights": {
   "architects": [
