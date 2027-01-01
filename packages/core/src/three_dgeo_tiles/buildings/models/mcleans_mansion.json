@@ -105,7 +105,7 @@
    "author": "Frederick George Radcliffe (1863–1923)",
    "licence": "public domain",
    "url": "https://commons.wikimedia.org/wiki/File:McLean%27s_Mansion_by_Radcliffe_02.jpg",
-   "date": "between 1910 and 1919",
+   "date": "not given on Commons; before the photographer died in 1923",
    "used_for": "viewed: the front among its trees",
    "sha1": "42b3f8eda6313115b44610405afc69b97438cfcb"
   }
@@ -142,7 +142,7 @@
   "panorama_table": "Wikimedia Commons, Freedom of panorama table, New Zealand, Buildings: yes (read 31 December 2026). Needed only for anything new in the restoration.",
   "heritage_law": "On the New Zealand Heritage List as No. 300, Historic Place Category 1, entered 7 April 1983. The list covers work on the building, not models of it.",
   "trademarks": "Not searched yet. The New Zealand register asks for a captcha, and we don't get round those. The project's owner makes the search by hand (row T54 of issue #361).",
-  "other": "The architect's drawing is public on Commons under CC BY 2.0, from Archives New Zealand, and its author died in 1908. The photograph of 1956 is by an unknown photographer. Commons marks it as public domain in New Zealand, where the term for such a photograph, 50 years, ended in 2006. It may still be in copyright in the United States; we only measured from it, and no part of it is in the model. F. G. Radcliffe, who took the two photographs of the 1910s, died in 1923. None of the pages we read says anything about the Māori history of the site, and none calls it a wāhi tapu.",
+  "other": "The architect's drawing is public on Commons under CC BY 2.0, from Archives New Zealand, and its author died in 1908. The photograph of 1956 is by an unknown photographer. Commons marks it as public domain in New Zealand, where the term for such a photograph, 50 years, ended in 2006. It may still be in copyright in the United States; we only measured from it, and no part of it is in the model. F. G. Radcliffe, who took the other two old photographs, died in 1923. None of the pages we read says anything about the Māori history of the site, and none calls it a wāhi tapu.",
   "owner_terms": "The McLean's Mansion Charitable Trust bought the house in 2018 and offered it for sale in May 2025 (RNZ, 23 May 2025). The agent's page shows a \"sold\" mark, and we don't know who owns it now. We found no terms about pictures of the outside.",
   "archived": "Copies of the photographs' licence details, read on 1 January 2027, are kept by the docs agent outside the repository."
  },
@@ -158,7 +158,7 @@
   ],
   "filled_by": "docs agent, 1 January 2027",
   "approved_by": null,
-  "second_check": null,
+  "second_check": "Passed. styles agent, 1 January 2027 (05:30 UTC). Rights and sources checked against the landmark policy; the licence, author and sha1 of its 5 Wikimedia Commons inputs confirmed on Commons the same day; the LiDAR and aerial inputs CC BY 4.0. The photograph of 1956 is fine for measuring. It is probably still in copyright in the United States, so it must stay out of any picture that the project publishes.",
   "open_points": [
    "The project's owner has not seen this model yet.",
    "Who designed the restoration after the earthquake isn't known, nor whether it changed anything on the outside. The letter asks.",
