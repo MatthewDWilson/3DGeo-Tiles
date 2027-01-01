@@ -63,7 +63,7 @@
   {
    "kind": "photograph",
    "title": "SMBasilica 3 small.JPG",
-   "author": "Uploaded by Dafing to Wikimedia Commons, which takes the uploader to be the photographer. Another photograph of the same day is credited there to Jordan Wyatt",
+   "author": "Jordan Wyatt (Commons user Dafing, whose upload note reads \"Photo taken by myself, Jordan Wyatt\")",
    "licence": "public domain",
    "url": "https://commons.wikimedia.org/wiki/File:SMBasilica_3_small.JPG",
    "date": "2006-02-28",
@@ -73,7 +73,7 @@
   {
    "kind": "photograph",
    "title": "SMBasilica small.JPG",
-   "author": "Jordan Wyatt",
+   "author": "Jordan Wyatt (Commons user Dafing, whose upload note reads \"Photo taken by myself, Jordan Wyatt\")",
    "licence": "public domain",
    "url": "https://commons.wikimedia.org/wiki/File:SMBasilica_small.JPG",
    "date": "2006-02-28",
@@ -83,7 +83,7 @@
   {
    "kind": "photograph",
    "title": "SMBasilica 5.JPG",
-   "author": "Uploaded by Dafing to Wikimedia Commons, which takes the uploader to be the photographer. Another photograph of the same day is credited there to Jordan Wyatt",
+   "author": "Jordan Wyatt (Commons user Dafing, whose upload note reads \"Photo taken by myself, Jordan Wyatt\")",
    "licence": "public domain",
    "url": "https://commons.wikimedia.org/wiki/File:SMBasilica_5.JPG",
    "date": "2006-02-28",
@@ -142,7 +142,7 @@
   ],
   "filled_by": "docs agent, 1 January 2027",
   "approved_by": null,
-  "second_check": null,
+  "second_check": "Passed. styles agent, 1 January 2027 (01:45 UTC). Rights and sources checked against the landmark policy (section 6.3); the licence, author and sha1 of its 6 Wikimedia Commons inputs confirmed on Commons the same day (CC BY 2.0 twice; public domain: Godber 1925 by age, and three photographs of 2006 released by their photographer, Jordan Wyatt, who uploaded them as Dafing; none share-alike); the LiDAR CC BY 4.0. Petre's design (d. 1918) has expired. The porch, colonnade and annexe, with no named designer, are plain shapes, rest on freedom of panorama under the owner's rule, and keep the open point. The stained glass and the old statue are not in the model.",
   "open_points": [
    "The project's owner has not seen this model yet.",
    "Who designed the porch, the colonnade and the annexe isn't known. The letter asks.",
