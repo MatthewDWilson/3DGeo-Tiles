@@ -1,0 +1,123 @@
+{
+ "name": "moana_station",
+ "title": "Moana Railway Station",
+ "city": "Moana",
+ "country": "NZL",
+ "completed": 1926,
+ "ids": {
+  "osm": [
+   "w336951864"
+  ],
+  "wikidata": "Q79302840",
+  "overture": [
+   "56254da6-df3e-46f1-bc6f-8a34e60fd859"
+  ]
+ },
+ "anchor": {
+  "lon": 171.4785435,
+  "lat": -42.5769831,
+  "region": "nz",
+  "horizontal_crs": "EPSG:2193",
+  "easting": 1475140.0,
+  "northing": 5285037.0,
+  "vertical_crs": "EPSG:7839",
+  "height_m": 94.0,
+  "height_reference": "NZVD2016; about 0.5 m below the platform, and about the height of the ground behind the building, by the LiDAR of 2021",
+  "method": "A whole-metre point inside the building. The directions come from the roof in LiDAR. The map outline lies about 0.8 m away from it, mostly along the building, and leaves out the annexe"
+ },
+ "height_m": 4.62,
+ "model_licence": "CC-BY-4.0",
+ "model_credit": "3DGeo-Tiles building models",
+ "capture_method": "Measured from LiDAR and modelled in code.",
+ "made_by": "Written as code by the project's docs agent (Claude Opus 5.6) from the inputs listed here, 2 January 2027. No other 3D model was used or opened.",
+ "inputs": [
+  {
+   "kind": "lidar",
+   "title": "West Coast, New Zealand 2020-2025 LiDAR (NZ20_Westport), tiles CL2_BU20_2020_1000_1815 and _1915",
+   "author": "West Coast Regional Council (copyright), Toitū Te Whenua Land Information New Zealand; collected by Aerial Surveys; distributed by OpenTopography and LINZ",
+   "licence": "CC-BY-4.0",
+   "url": "https://doi.org/10.5069/G9Z31WV0",
+   "date": "2021-07-11 UTC (from the time stamps of the points)",
+   "used_for": "the plan, the direction, the roofs and the heights; the edges from which the photograph's camera was worked out"
+  },
+  {
+   "kind": "photograph",
+   "title": "Moana Station 01.jpg",
+   "author": "itravelNZ",
+   "licence": "CC-BY-2.0",
+   "url": "https://commons.wikimedia.org/wiki/File:Moana_Station_01.jpg",
+   "date": "2012-10-27",
+   "used_for": "measured, with its camera worked out from the roof in LiDAR: the platform front, the verandah, its brackets, the gable end with the name; colours",
+   "sha1": "f07d7048f4237edd409958160d7693d9e418b180"
+  },
+  {
+   "kind": "photograph",
+   "title": "Moana Station 795.jpg",
+   "author": "itravelNZ",
+   "licence": "CC-BY-2.0",
+   "url": "https://commons.wikimedia.org/wiki/File:Moana_Station_795.jpg",
+   "date": "2012-10-27",
+   "used_for": "looked at, not measured: the gable end from the footbridge, and the goods shed, which isn't modelled",
+   "sha1": "495e5186bdd40c04865eddd6ca99ce8000f10c19"
+  },
+  {
+   "kind": "photograph",
+   "title": "Grey 0.075m Urban Aerial Photos (2025-2026), tile BU20_1000_1915",
+   "author": "Toitū Te Whenua Land Information New Zealand, Aerial Surveys, Grey District Council",
+   "licence": "CC-BY-4.0",
+   "url": "https://nz-imagery.s3-ap-southeast-2.amazonaws.com/west-coast/grey_2025_0.075m/rgb/2193/collection.json",
+   "date": "2025-03-08 to 2026-02-14 (UTC; the whole survey)",
+   "used_for": "the length of the roof, and the annexe at the lake side of the east end, which no other open photograph shows",
+   "sha1": "90f92f7d88dfd54d4f7fd6b4e1ab47eb5f33a1e5"
+  }
+ ],
+ "accuracy": [
+  "647 LiDAR points of 2021 on the roof: a median of 0.01 m and an RMSE of 0.10 m, measured in any direction; 90% are within 0.07 m. Most of the large differences are points of bushes that hang over the eaves. The model was shaped from the same points, so this isn't an independent test.",
+  "The front slope alone, over the platform: an RMSE of 0.05 m for 265 points. The back slope with the annexe: 0.13 m for 382 points.",
+  "The platform front: about 0.05 m in height, and about 0.1 m along the wall, from one photograph. The ends of the roof are good to about 0.1 m: bushes hide them in LiDAR, so the length comes from the survey from the air.",
+  "The foot of the wall comes out 0.1 to 0.2 m lower in the photograph than the platform does in LiDAR.",
+  "The line of the back wall is an estimate. It follows the published width of this standard station, 13 feet.",
+  "Not seen in an open photograph: the back, the east end and the walls of the annexe. They are plain, without doors or windows. The east end has no name, though the real one may.",
+  "The colours are those of 2012. The roof is still green in the survey of 2025 to 2026.",
+  "Left out: the advertisements and notices, the small shelf, the lamp, the meter box, the downpipes, the water tank behind the annexe and the platform. The letters of the name are plain strokes.",
+  "The height is that of the ridge. All heights count from the anchor."
+ ],
+ "rights": {
+  "architects": [
+   {
+    "name": "George Alexander Troup",
+    "died": 1941,
+    "note": "Named as the architect by Heritage New Zealand (List No. 5004), which gives 1863 to 1941. It calls the station a standard Class A design, which Troup updated in 1904, built here as a mirror image under John Mahoney, the foreman of works for the West Coast."
+   }
+  ],
+  "design_copyright": "Expired. Troup died in 1941, which is past New Zealand's term (life plus 50 years) and the policy's test, life plus 70. He designed it for New Zealand Railways, so it may count as a work of the Crown, whose term is 100 years from the making: the standard design dates from 1904, and the station was finished by October 1926, so that has passed too. Heritage New Zealand lists one later change to the outside: the front of the verandah was cut back to clear modern trains, without a year or a designer. We don't know when the annexe was built. If any later part were in copyright, the building stands in the open as a work of architecture, and freedom of panorama is the ground for that, as the owner of the project accepted for other buildings.",
+  "panorama_table": "Wikimedia Commons, Freedom of panorama table, New Zealand, Buildings: yes (read 31 December 2026). Needed only for later parts.",
+  "heritage_law": "On the New Zealand Heritage List as No. 5004, Moana Railway Station, Historic Place Category 1, entered 28 June 1990, and part of the Moana Railway Station Historic Area, No. 7054. A listing covers work on the building, not models of it.",
+  "trademarks": "Not searched yet. The New Zealand register asks for a captcha, and we don't get round those. The project's owner makes the search by hand (row T72 of issue #361).",
+  "other": "A station still in use by the TranzAlpine train. The model carries the station's name, which is the name of the place, as the building does. It has no advertisement or notice. Heritage New Zealand gives Kōtukuwhakaoka as the Māori name of Lake Brunner and the Arnold River, and says that the area has a long Māori association as a place for occupation and resources. Its heading for associated iwi, hapū and whānau has nothing under it, and it says nothing of that kind about the station's own site.",
+  "owner_terms": "Heritage New Zealand's entries don't name the owner. They call the land railway land and list the access as private. They give no rules about photographs. We took no photographs there; we used other people's open photographs, and a survey from the air.",
+  "archived": "Copies of the photographs' licence details, read on 2 January 2027, are kept by the docs agent outside the repository."
+ },
+ "decision": {
+  "outcome": "use with conditions",
+  "design": "expired",
+  "opt_in": true,
+  "remove_on_request": true,
+  "release_alone": "after letters",
+  "conditions": [
+   "A letter goes to the building's owner before the model is released on its own, for example on Zenodo.",
+   "The building's name and shape are not used in the project's branding, product names, logos or thumbnails, and nothing suggests that its owner endorses the project."
+  ],
+  "filled_by": "docs agent, 2 January 2027",
+  "approved_by": null,
+  "second_check": null,
+  "open_points": [
+   "The project's owner has not seen this model yet.",
+   "A second check of the rights and the sources.",
+   "Who owns the building, and when the verandah was cut back and the annexe was built, isn't known. The letter asks.",
+   "Before the model is released on its own, the letter asks which iwi or hapū hold mana whenua here, and asks them whether they object; the project's owner decides with their answer.",
+   "The search of New Zealand's trade mark register, which the project's owner makes (row T72 of issue #361)."
+  ]
+ },
+ "checked": "2027-01-02"
+}
