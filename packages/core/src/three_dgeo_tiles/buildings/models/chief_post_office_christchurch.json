@@ -176,10 +176,9 @@
    "The building's name and shape are not used in the project's branding, product names, logos or thumbnails, and nothing suggests that its owner endorses the project."
   ],
   "filled_by": "docs agent, 1 January 2027",
-  "approved_by": null,
+  "approved_by": "The project's owner, in general: 'I would like us to do a range of models for key buildings' (hub #65, 22:16 UTC 30 December 2026). After seeing the batch of ten models that this one is in: 'Thanks, please merge under the same terms' (hub #65, 11:50 UTC 1 January 2027).",
   "second_check": "Passed. styles agent, 1 January 2027. Rights and sources checked against the landmark policy; the sha1, licence and author of its 6 Wikimedia Commons inputs confirmed on Commons the same day; the LiDAR of 2015 is released under CC BY 3.0 NZ in the acknowledgement on its page.",
   "open_points": [
-   "The project's owner has not seen this model yet.",
    "Who designed the repair and the canopy over the yard isn't known. The letter asks.",
    "The clock on the west side of the tower, and the spacing of the windows under the middle gable of the north front, are assumptions. The letter asks for photographs.",
    "The search of New Zealand's trade mark register, which the project's owner makes (row T55 of issue #361)."

@@ -75,11 +75,11 @@ Models of well-known buildings that the project has made itself. [ADR 0156](../d
 
 "What we draw today" is the shape the current code makes from the same LiDAR. Every model has a record beside its code, in `packages/core/src/three_dgeo_tiles/buildings/models/`, with its position, sources, credits, accuracy and rights.
 
-**The distances flatter some models.** Each distance runs to the nearest surface of the model, even one hidden inside it, such as a low roof under a plain block. On 1 January 2027 we measured 49 models again, counting outer surfaces only:
+**The distances flatter some models.** Each distance runs to the nearest surface of the model, even one hidden inside it, such as a low roof under a plain block. On 1 January 2027 we measured 59 models again, counting outer surfaces only:
 
 | The RMSE rises by | Models |
 |---|---|
-| 0.02 m or less | 33 |
+| 0.02 m or less | 43 |
 | 0.03 to 0.06 m | 9: St Gerard's Church and Monastery, Customhouse, Chief Post Office, Knox Church, Ferry Building, Otago Boys' High School, Old Government Buildings, St Mary of the Angels, St Matthew-in-the-City |
 | 0.07 to 0.11 m | 5: Water Tower, Public Trust Building, Parliament House, Parliamentary Library, Dunedin Law Courts |
 | 0.13 to 0.15 m | 2: Head Office and Bond Store, Wharf Office (Shed 7) |
