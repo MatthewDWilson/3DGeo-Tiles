@@ -1477,7 +1477,7 @@ Distance from the LiDAR points of 2019, in any direction, in metres:
 
 *From Thames Street. Left: what today's code makes from the map outline and LiDAR. Right: the model. Drawn with a simple script, not in the viewer. LiDAR: Otago Regional Council and Toitū Te Whenua Land Information New Zealand, CC BY 4.0.*
 
-The former Bank of Otago, designed by Robert Lawson and built of Oamaru stone from 1870. It was the National Bank from 1873.
+The former Bank of Otago, designed by Robert Lawson and built of Oamaru stone in 1870. It was the National Bank from 1873.
 
 Distance from the LiDAR points of 2021, in any direction, in metres:
 

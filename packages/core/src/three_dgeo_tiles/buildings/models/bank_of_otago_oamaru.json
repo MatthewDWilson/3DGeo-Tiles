@@ -3,7 +3,7 @@
  "title": "Bank of Otago (former), later the National Bank",
  "city": "Oamaru",
  "country": "NZL",
- "completed": 1871,
+ "completed": 1870,
  "ids": {
   "osm": [
    "w411855557"
@@ -111,7 +111,7 @@
     "note": "The designer, by Heritage New Zealand Pouhere Taonga (List No. 363). Wikipedia gives 1 January 1833 to 3 December 1902. Louis Godfrey carved the capitals."
    }
   ],
-  "design_copyright": "Expired: Lawson died in 1902. The list says that the bank was built in 1870 and that an older building was used until 1871, so 1871 as the year of completion is our inference. The bank made a two-storey addition at the back in the 1980s. The list names no designer for it. In the model it is a plain block with a flat roof, which has nothing of a design to copy. If it were in copyright, the building stands in the open as a work of architecture, and freedom of panorama is the ground for that, as the owner of the project accepted for other buildings.",
+  "design_copyright": "Expired: Lawson died in 1902. The list says that the bank was built in 1870. It also says that the bank used an older building until 1871, so this one may have opened a little later. The bank made a two-storey addition at the back in the 1980s. The list names no designer for it. In the model it is a plain block with a flat roof, which has nothing of a design to copy. If it were in copyright, the building stands in the open as a work of architecture, and freedom of panorama is the ground for that, as the owner of the project accepted for other buildings.",
   "panorama_table": "Wikimedia Commons, Freedom of panorama table, New Zealand, Buildings: yes (read 31 December 2026). Needed only for the addition of the 1980s.",
   "heritage_law": "On the New Zealand Heritage List as No. 363, Bank of Otago (Former), Historic Place Category 1, entered 2 July 1982. A listing covers work on the building, not models of it.",
   "trademarks": "Not searched yet. The New Zealand register asks for a captcha, and we don't get round those. The project's owner makes the search by hand (row T57 of issue #361).",
@@ -131,7 +131,7 @@
   ],
   "filled_by": "docs agent, 1 January 2027",
   "approved_by": null,
-  "second_check": null,
+  "second_check": "Passed. styles agent, 1 January 2027. Rights and sources checked against the landmark policy (section 6.3); the licence, author and sha1 of its 3 Wikimedia Commons photographs confirmed on Commons the same day (CC BY 3.0 twice, CC BY 2.0 once; none share-alike). Lawson's (d. 1902) design has expired. The wing of the 1980s is a private bank's addition by an unnamed designer, a plain block here, and stays an open point. The year 1870 follows the heritage list, at this check's advice.",
   "open_points": [
    "The project's owner has not seen this model yet.",
    "Who designed the addition of the 1980s isn't known. The letter asks.",
