@@ -58,7 +58,7 @@ class TuftForm:
     ``height_m`` × ``width_m`` is the leaf clump; heads (``heads`` cards, crossed in
     pairs) reach ``head_height_m`` and are ``head_width_m`` wide."""
 
-    layout: str  # crossed | star | fan
+    layout: str  # crossed | star | fan | mat | dome
     height_m: float
     width_m: float
     cards: int
@@ -115,14 +115,13 @@ FORMS: dict[str, TuftForm] = {
     "marram": TuftForm(
         "crossed", 1.1, 1.0, 3, lean_deg=10.0, heads=6, head_height_m=1.1, head_width_m=0.08
     ),
-    "triodia_hummock": TuftForm("star", 0.45, 1.5, 4, lean_deg=55.0, top_card=True),
+    "triodia_hummock": TuftForm("dome", 0.45, 1.5, 5, lean_deg=32.0),
     "triodia_hummock_flowering": TuftForm(
-        "star",
+        "dome",
         0.45,
         1.5,
-        4,
-        lean_deg=55.0,
-        top_card=True,
+        5,
+        lean_deg=32.0,
         heads=4,
         head_height_m=0.7,
         head_width_m=0.6,
@@ -345,6 +344,16 @@ def _leaves(b: Builder, rng: np.random.Generator, f: TuftForm, mat: str, az0: fl
             # one card over the dome at 80% of its height, facing up
             a, s = _horizontal(az0), _horizontal(az0 - math.pi / 2)
             card(b, mat, UP * h * 0.8 - a * w * 0.4, a, s, w * 0.8, w * 0.8)
+    elif f.layout == "dome":
+        # full-width cards through the middle, leaning to either side: a low mound from the
+        # side and from above alike
+        for k in range(f.cards):
+            az = az0 + k * math.pi / f.cards + rng.uniform(-0.06, 0.06)
+            lean = math.radians(f.lean_deg) * rng.uniform(0.8, 1.15) * (1.0 if k % 2 else -1.0)
+            out = _horizontal(az + math.pi / 2) * math.sin(lean)
+            along = _unit(UP * math.cos(lean) + out)
+            length = h / math.cos(lean) * (1.0 if k == 0 else rng.uniform(0.85, 1.0))
+            card(b, mat, -out * h * 0.3, along, _horizontal(az), length, w)
     elif f.layout == "fan":
         ring = 0.06 * w
         for k in range(f.cards):
@@ -378,7 +387,7 @@ def _leaves(b: Builder, rng: np.random.Generator, f: TuftForm, mat: str, az0: fl
             base = foot - out * length * math.sin(lean) / 2  # its middle over the cell
             card(b, mat, base, along, _horizontal(az + math.pi / 2), length, cell * 2.4)
     else:
-        raise ValueError(f"tuft layout {f.layout!r}: crossed, star, fan or mat")
+        raise ValueError(f"tuft layout {f.layout!r}: crossed, star, fan, mat or dome")
 
 
 def _heads(b: Builder, rng: np.random.Generator, f: TuftForm, mat: str) -> None:
@@ -481,6 +490,8 @@ class Blades:
     #: Where along a blade its tapering starts. 0: from the foot (grass). A sword leaf keeps
     #: its width to here, then comes to a point.
     shoulder: float = 0.0
+    #: A mound of stiff needles pointing every way out from its middle (Triodia).
+    dome: bool = False
 
 
 #: Blade shapes, widths and colours from the small-plants agent's report (29 Dec 2026;
@@ -550,9 +561,9 @@ BLADES: dict[str, Blades] = {
         dead="#9c9070", dead_share=0.12, dead_rise=0.6, halo=5,
     ),
     "triodia_hummock": Blades(
-        200, 0.60, 0.40, (0.55, 1.0), 0.05, (4.0, 5.5),
+        620, 0.60, 0.40, (0.55, 1.0), 0.05, (2.6, 4.0),
         (("#8c9268", 4), ("#a3a57a", 2.4), ("#747b54", 1.6), ("#c0b684", 1)),
-        dead="#b3a67e", dead_share=0.2, dead_rise=0.6, halo=5,
+        dead="#b3a67e", dead_share=0.2, dead_rise=0.6, halo=5, dome=True,
     ),
     "pampas": Blades(
         190, 0.20, 0.48, (0.6, 1.0), 0.85, (4.0, 6.0),
@@ -615,10 +626,12 @@ def _stroke(
 def _blade_card(sp: str, size: int = 512) -> bytes:
     """The leaf card of a species in :data:`BLADES`: the dead skirt first, then the living
     blades, the outer ones before the middle ones. A blade is darker at its foot, where
-    the clump shades itself."""
+    the clump shades itself. A mound has its own card (:func:`_dome_card`)."""
     from three_dgeo_tiles.vegetation.instancing import _png
 
     f = BLADES[sp]
+    if f.dome:
+        return _dome_card(sp)
     rng = np.random.default_rng([SEEDS[sp], 11])
     img = np.zeros((size, size, 4), dtype=np.uint8)
     total = sum(c[1] for c in f.colours)
@@ -666,6 +679,41 @@ def _blade_card(sp: str, size: int = 512) -> bytes:
             _stroke(img, pts, wide * 0.12, 1.0, rgb, 0.4 * g, 0.75 * g, f.shoulder)
     img = _at_colour(img, f)
     return _png(_halo(img, f.halo))
+
+
+def _dome_card(sp: str, w: int = 768, h: int = 256) -> bytes:
+    """A mound as wide as the card and as high: needles on an arch, each pointing straight
+    out from the middle, the outer ones over the inner."""
+    from three_dgeo_tiles.vegetation.instancing import _png
+
+    f = BLADES[sp]
+    rng = np.random.default_rng([SEEDS[sp], 11])
+    img = np.zeros((h, w, 4), dtype=np.uint8)
+    total = sum(c[1] for c in f.colours)
+    for k in range(f.count):
+        q = k / (f.count - 1)
+        a = math.pi * rng.uniform(0.0, 1.0)
+        r1 = (0.30 + 0.68 * math.sqrt(q)) * rng.uniform(0.86, 1.0)  # of the way to the rim
+        r0 = max(0.0, r1 - rng.uniform(0.24, 0.42))
+        lean = a + rng.uniform(-0.22, 0.22)  # needles cross a little
+        ends = [
+            (0.5 + 0.49 * rr * math.cos(t), rr * math.sin(t) * 0.97)
+            for rr, t in ((r0, a), ((r0 + r1) / 2, (a + lean) / 2), (r1, lean))
+        ]
+        pts = tuple(((x * (w - 1)), (h - 1) * (1.0 - max(0.0, y))) for x, y in ends)
+        if rng.uniform() < f.dead_share:
+            rgb = _rgb(f.dead)
+        else:
+            pick, acc = rng.uniform(0.0, total), 0.0
+            rgb = _rgb(f.colours[-1][0])
+            for colour, weight in f.colours:
+                acc += weight
+                if pick < acc:
+                    rgb = _rgb(colour)
+                    break
+        g = rng.uniform(0.82, 1.12) * (0.62 + 0.38 * q)  # the mound shades its own middle
+        _stroke(img, pts, rng.uniform(*f.width), 1.4, rgb, 0.7 * g, 1.1 * g)
+    return _png(_halo(_at_colour(img, f), f.halo))
 
 
 #: Alpha of a border texel: just under the cut-off (0.5), so it is never seen up close.
@@ -835,8 +883,142 @@ def _desert_bunchgrass_head() -> bytes:
     return _png(img)
 
 
-#: The second set's seasonal head cards, in place of the generic flower card.
+def _spread(rng: np.random.Generator, n: int, w: int) -> list[float]:
+    """``n`` stalk tops across a card, jittered, none at its edge."""
+    return [w * (0.16 + 0.68 * (k + rng.uniform(0.25, 0.75)) / n) for k in range(n)]
+
+
+@cache
+def _cocksfoot_head() -> bytes:
+    """Two stiff stalks (0.9 m x 0.18 m), each with dense clusters to one side of its top
+    0.15 m, the lowest on a bare branch (Flora of New Zealand: 7-20 cm, secund)."""
+    from three_dgeo_tiles.vegetation.instancing import _png
+
+    w, h = 128, 640
+    img, rng = _head_canvas(w, h, "grass_rough")
+    for k, x in enumerate(_spread(rng, 2, w)):
+        top = h * (0.03 + 0.10 * k + rng.uniform(0.0, 0.03))
+        foot = w * (0.5 + rng.uniform(-0.08, 0.08))
+        _stroke(img, ((foot, h - 1), (foot, h * 0.5), (x, top)), 5, 3.5, _rgb("#a59a62"), 0.8, 1.05)
+        side = 1.0 if x < w / 2 else -1.0
+        for c, (down, out, size) in enumerate(
+            ((0.0, 1, 6), (0.03, 5, 8), (0.06, 9, 9), (0.14, 17, 8))
+        ):
+            cx, cy = x + side * out, top + h * down
+            if c == 3:
+                _stroke(img, ((x, cy + 22), (x + side * 8, cy + 16), (cx, cy + 6)), 3, 3,
+                        _rgb("#a59a62"), 0.9, 1.0)  # fmt: skip
+            for _ in range(20):
+                px, py = cx + rng.uniform(-0.7, 0.7) * size, cy + rng.uniform(-1.1, 1.1) * size
+                tip = (px + side * rng.uniform(1, 5), py - rng.uniform(6, 11))
+                colour = ("#c2ad7a", "#b39f6c", "#a8a070")[int(rng.integers(0, 3))]
+                _stroke(img, ((px, py), (px, py - 4), tip), 5, 2, _rgb(colour), 0.78, 1.12)
+    return _png(_halo(img, 4))
+
+
+def _panicles(sp: str, n: int, w: int, h: int, head: float, wide: float,
+              stalk: str, grains: tuple[str, ...]) -> bytes:  # fmt: skip
+    """``n`` slender stalks with open heads: thin branches, bare below, small spikelets at
+    their ends. ``head`` and ``wide`` are a head's height and half width as shares of the
+    card."""
+    from three_dgeo_tiles.vegetation.instancing import _png
+
+    img, rng = _head_canvas(w, h, sp)
+    for k, x in enumerate(_spread(rng, n, w)):
+        top = h * (0.02 + 0.13 * abs(k / max(1, n - 1) - 0.4) + rng.uniform(0.0, 0.03))
+        foot = w * (0.5 + 0.12 * (x / w - 0.5))
+        _stroke(img, ((foot, h - 1), (foot, h * 0.45), (x, top)), 4.5, 2.5, _rgb(stalk), 0.8, 1.05)
+        for c in range(13):
+            t = c / 12  # down the head
+            y = top + h * head * t
+            reach = w * wide * (0.25 + 0.75 * math.sin(math.pi * min(1.0, 0.2 + 0.7 * t)))
+            side = 1.0 if c % 2 else -1.0
+            bx = min(w - 3.0, max(3.0, x + side * reach * rng.uniform(0.6, 1.0)))
+            by = y - h * head * rng.uniform(0.10, 0.26)
+            _stroke(img, ((x, y), ((x + bx) / 2, (y + by) / 2 - 2), (bx, by)), 2.4, 1.8,
+                    _rgb(stalk), 0.9, 1.05)  # fmt: skip
+            for _ in range(5):
+                u = rng.uniform(0.45, 1.0)
+                px, py = x + (bx - x) * u, y + (by - y) * u + rng.uniform(-3, 3)
+                colour = grains[int(rng.integers(0, len(grains)))]
+                _stroke(img, ((px, py), (px + side, py - 5), (px + side * 2.5, py - 10)), 4, 2,
+                        _rgb(colour), 0.85, 1.12)  # fmt: skip
+    return _png(_halo(img, 4))
+
+
+@cache
+def _silver_tussock_head() -> bytes:
+    """Four stalks (0.68 m x 0.3 m) with open heads of about 0.15 m (Flora of New Zealand:
+    10-20 cm, branches naked below)."""
+    return _panicles("tussock_silver", 4, 256, 576, 0.22, 0.13, "#a39a68",
+                     ("#9a915a", "#aba26c", "#b5a679"))  # fmt: skip
+
+
+@cache
+def _red_tussock_head() -> bytes:
+    """Three stalks (1.5 m x 0.35 m) with open straw heads; their shape is an ESTIMATE."""
+    return _panicles("tussock_red", 3, 192, 768, 0.17, 0.15, "#b8a67c",
+                     ("#d3c29c", "#c4b189", "#b7a276"))  # fmt: skip
+
+
+@cache
+def _marram_head() -> bytes:
+    """One stalk (1.1 m x 0.08 m) with a dense spike of about 0.22 m, tapering above
+    (Flora of New Zealand: 15-25 cm, spike-like, cylindric)."""
+    from three_dgeo_tiles.vegetation.instancing import _png
+
+    w, h = 64, 768
+    img, rng = _head_canvas(w, h, "marram")
+    c = w / 2
+    _stroke(img, ((c, h - 1), (c, h * 0.5), (c, h * 0.1)), 5, 4, _rgb("#a8a578"), 0.8, 1.05)
+    for k in range(260):
+        t = k / 259  # up the spike
+        y = h * (0.23 - 0.20 * t)
+        r = 8.5 * math.sqrt(max(0.05, math.sin(math.pi * (0.10 + 0.84 * t))))
+        x = c + rng.uniform(-1.0, 1.0) * r
+        colour = ("#d8c8a0", "#c8b88e", "#bdb388")[int(rng.integers(0, 3))]
+        _stroke(img, ((x, y), (x, y - 5), (x + (x - c) * 0.15, y - 11)), 4, 1.6, _rgb(colour),
+                0.76, 1.1)  # fmt: skip
+    return _png(_halo(img, 4))
+
+
+@cache
+def _little_bluestem_head() -> bytes:
+    """Three slender stalks (0.9 m x 0.12 m), their upper half set with small white-haired
+    spikes; the shape is an ESTIMATE."""
+    from three_dgeo_tiles.vegetation.instancing import _png
+
+    w, h = 96, 640
+    img, rng = _head_canvas(w, h, "bluestem_little")
+    for k, x in enumerate(_spread(rng, 3, w)):
+        top = h * (0.02 + 0.07 * k)
+        foot = w * (0.5 + rng.uniform(-0.1, 0.1))
+        _stroke(img, ((foot, h - 1), (foot, h * 0.5), (x, top)), 4, 3, _rgb("#a37a56"), 0.85, 1.05)
+        for c in range(12):
+            u = 1.0 - 0.48 * c / 11  # along the stalk, from its tip down
+            v = 1.0 - u
+            px = v * v * foot + 2 * u * v * foot + u * u * x
+            py = v * v * (h - 1) + 2 * u * v * h * 0.5 + u * u * top
+            side = 1.0 if c % 2 else -1.0
+            tip = (px + side * rng.uniform(5, 9), py - rng.uniform(14, 22))
+            _stroke(
+                img, ((px, py), (px + side * 2, py - 8), tip), 3.5, 2, _rgb("#b08a6a"), 0.9, 1.1
+            )
+            for _ in range(5):
+                q = rng.uniform(0.35, 1.0)
+                hx, hy = px + (tip[0] - px) * q, py + (tip[1] - py) * q
+                _stroke(img, ((hx, hy), (hx + side * 2, hy - 2), (hx + side * 4, hy - 4)), 2.2, 1.6,
+                        _rgb("#e2d6c6"), 0.95, 1.08)  # fmt: skip
+    return _png(_halo(img, 4))
+
+
+#: The seasonal head cards drawn here, in place of the generic flower card.
 _HEAD_CARDS: dict[str, Callable[[], bytes]] = {
+    "grass_rough": _cocksfoot_head,
+    "tussock_silver": _silver_tussock_head,
+    "tussock_red": _red_tussock_head,
+    "marram": _marram_head,
+    "bluestem_little": _little_bluestem_head,
     "pingao": _pingao_head,
     "spinifex": _spinifex_head,
     "deergrass": _deergrass_head,

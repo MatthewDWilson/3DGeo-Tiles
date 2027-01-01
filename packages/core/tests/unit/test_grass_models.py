@@ -58,10 +58,19 @@ def test_flowering_variants_add_heads_only() -> None:
         assert set(base) < set(flo), name
 
 
-def test_triodia_has_a_top_card() -> None:
-    """A low dome seen from above: one card faces up (m12's target forms)."""
+def test_triodia_is_a_low_mound_from_the_side_and_from_above() -> None:
+    """A flat card on top of it stood as a table top from the side (1 January 2027)."""
     leaves = next(p for p in gm.tuft("triodia_hummock").parts if p.name.startswith("leaves"))
-    assert (np.abs(leaves.normals[:, 1]) > 0.99).any()
+    f = gm.FORMS["triodia_hummock"]
+    assert np.abs(leaves.normals[:, 1]).max() < 0.99  # no card lies flat
+    k = f.height_m / float(leaves.positions[:, 1].max())
+    size = np.ptp(leaves.positions, axis=0) * k
+    assert size[0] == pytest.approx(f.width_m, rel=0.2)
+    assert size[2] == pytest.approx(f.width_m, rel=0.2)
+    on = _pixels(gm.TEXTURES["leaf_grass_triodia_hummock.png"]())[..., 3] > 127
+    wide = on.sum(axis=1)
+    h = len(wide)
+    assert wide[h // 10] < 0.75 * wide[h // 2] < 0.95 * wide[-h // 8]  # round, not flat-topped
 
 
 def test_every_seasonal_head_has_a_window() -> None:
@@ -245,6 +254,14 @@ def test_every_tuft_stops_short_of_the_card_tip() -> None:
             assert float(p.uvs[:, 1].min()) == pytest.approx(gm.TIP_INSET), (name, p.name)
 
 
+def _pixels(png: bytes) -> np.ndarray:
+    from io import BytesIO
+
+    from PIL import Image
+
+    return np.asarray(Image.open(BytesIO(png)))
+
+
 def _from_afar(png: bytes, levels: int) -> list[np.ndarray]:
     """The card as drawn (0 to 1), and at each of the graphics card's smaller copies."""
     a = np.asarray(Image.open(io.BytesIO(png)).convert("RGBA")) / 255.0
@@ -278,3 +295,17 @@ def test_a_tuft_keeps_its_shape_and_colour_at_a_distance(sp: str) -> None:
         h, w, b = shape(a)
         assert h > 0.85 * height and w > 0.75 * width, sp
         assert b == pytest.approx(bright, rel=0.15), sp
+
+
+@pytest.mark.parametrize(
+    "name", sorted(n for n, f in gm.FORMS.items() if f.heads and f.seasonal and not f.burst)
+)
+def test_a_seasonal_head_has_its_own_picture(name: str) -> None:
+    """Five grasses had the generic flower card, a blob of petals stretched up the stalk.
+    Pampas and toetoe have photos."""
+    sp = gm.SPECIES[name]
+    if sp not in ("pampas", "toetoe"):
+        on = _pixels(gm.TEXTURES[f"flower_{sp}.png"]())[..., 3] > 127
+        assert on[-1].any()  # its stalk starts at the foot
+        rows = np.flatnonzero(on.any(axis=1))
+        assert rows[0] < 0.1 * len(on)  # and it fills the card's height
