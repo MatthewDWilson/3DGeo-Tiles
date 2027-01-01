@@ -104,7 +104,7 @@
    {
     "name": "Percy Watts Rule",
     "died": 1953,
-    "note": "Of Turnbull and Rule, Timaru. Heritage New Zealand (List No. 4994) says that Rule became the firm's chief designer."
+    "note": "Of Turnbull and Rule, Timaru. Heritage New Zealand (List No. 4994) says that Rule became the firm's chief designer, and gives 1888-1953. Wikidata (Q141923146) gives 17 May 1953 as the date of death, and 1889 as the year of birth."
    },
    {
     "name": "James S. Turnbull",
@@ -112,7 +112,7 @@
     "note": "Of Turnbull and Rule. Heritage New Zealand says that Turnbull was largely responsible for the specifications and for supervising the construction."
    }
   ],
-  "design_copyright": "Expired. Heritage New Zealand names the partnership Turnbull and Rule, and gives the years of both partners: James S. Turnbull (1864-1947) and Percy Watts Rule (1888-1953). Rule died in 1953, which is past New Zealand's term (life plus 50 years) and the policy's test, life plus 70, which ended with 2023. The church was designed in 1928 and built in 1931 by Bullock and Stewart. The entry says that the vicar of the time changed the plan and set the colours inside. An earlier design by Maurice Guthrie (1891-1968) was given up, and we have not seen it. Under modifications the entry says \"None\". The paint outside, the corrugated iron, the downpipes, the water tank and the bench of 2020 are ordinary parts.",
+  "design_copyright": "Expired. Heritage New Zealand names the partnership Turnbull and Rule, and gives the years of both partners: James S. Turnbull (1864-1947) and Percy Watts Rule (1888-1953). Rule died in 1953, which is past New Zealand's term (life plus 50 years) and the policy's test, life plus 70, which ended with 2023. The church was designed in 1928 and built in 1931 by Bullock and Stewart. The entry says that the vicar of the time, the Reverend Warren, changed the plan and set the colours inside. An earlier design by Maurice Guthrie (1891-1968), for a church of stone, was given up because it cost too much; we have not seen it, and the church as built is of boards and battens. Under modifications the entry says \"None\". The paint outside, the corrugated iron, the downpipes, the water tank and the bench of 2020 are ordinary parts.",
   "panorama_table": "Wikimedia Commons, Freedom of panorama table, New Zealand, Buildings: yes (read 31 December 2026). Needed only if a later part that we don't know of were in copyright.",
   "heritage_law": "On the New Zealand Heritage List as No. 4994, St James Church (Anglican), Historic Place Category 1, entered 28 June 1990. A listing covers work on the building, not models of it.",
   "trademarks": "Not searched yet. The New Zealand register asks for a captcha, and we don't get round those. The project's owner makes the search by hand (row T65 of issue #361).",
@@ -132,10 +132,9 @@
   ],
   "filled_by": "docs agent, 2 January 2027",
   "approved_by": null,
-  "second_check": null,
+  "second_check": "Passed. styles agent, 2 January 2027. Rights and sources checked against the landmark policy (section 6.3); the licence, author and sha1 of its 5 Wikimedia Commons photographs confirmed on Commons the same day (all CC BY 4.0). Rule's death in 1953 has a second source, and the design that was given up isn't in the building.",
   "open_points": [
    "The project's owner has not seen this model yet.",
-   "The second check of rights and sources.",
    "Before the model is released on its own, the letter asks which iwi or hapū hold mana whenua here, and asks them whether they object; the project's owner decides with their answer.",
    "The search of New Zealand's trade mark register, which the project's owner makes (row T65 of issue #361)."
   ]
