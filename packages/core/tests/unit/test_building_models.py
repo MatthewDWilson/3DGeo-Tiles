@@ -80,6 +80,7 @@ DIGESTS = {
     "puhoi_church": "7360c2bab4fd2b18",
     "reefton_courthouse": "bd534f6f689af422",
     "hokitika_customhouse": "d15ff70c09d431ff",
+    "st_james_franz_josef": "487f9d391f22955a",
 }
 
 
@@ -1517,6 +1518,31 @@ def test_hokitika_customhouse_matches_its_measurements() -> None:
     assert right == pytest.approx([-3.0, 0.28], abs=0.01)
     # the flagpole is the highest point
     assert m.bounds[1][2] == pytest.approx(7.65, abs=0.01)
+
+
+def test_st_james_franz_josef_matches_its_measurements() -> None:
+    """The roofs from LiDAR and the openings from photographs, in the church's own axes: x to the
+    right of the tower seen from the north, y towards the apse."""
+    m = models.build("st_james_franz_josef").placed(-177.957, (0, 0)).placed(0, (-0.433, 0))
+    roofs = np.concatenate([s.vertices for s in m.solids if s.material == "roof"])
+    nave = roofs[abs(roofs[:, 2] - 7.39) < 0.01]
+    assert nave[:, 0] == pytest.approx(0.0, abs=0.01)
+    assert nave[:, 1].max() == pytest.approx(3.92, abs=0.01)
+    arms = roofs[abs(roofs[:, 2] - 5.28) < 0.01]
+    assert arms[:, 1] == pytest.approx(-0.15, abs=0.01)
+    assert (arms[:, 0].min(), arms[:, 0].max()) == (pytest.approx(-5.66, abs=0.01), pytest.approx(5.66, abs=0.01))  # noqa: E501  # fmt: skip
+    # the nave's pitch, from two corners of its east slope
+    low = roofs[(abs(roofs[:, 0] + 3.72) < 0.01) & (roofs[:, 1] > 3.9)][:, 2].max()
+    assert (7.39 - low) / 3.72 == pytest.approx(1.105, abs=0.01)
+    # two panes each in the two nave windows and the arm window of either side
+    panes = [s.vertices for s in m.solids if s.material == "glass"]
+    side = [v for v in panes if abs(v[:, 0]).max() > 3.19 and abs(np.ptp(v[:4, 0])) < 0.01 and v[:, 1].max() < 1]  # noqa: E501  # fmt: skip
+    assert len(side) == 12
+    assert sum(v[:, 0].mean() < 0 for v in side) == 6
+    # the battlements are the top, over a tower of 3.02 by 3.07 m
+    top = np.concatenate([s.vertices for s in m.solids])
+    top = top[top[:, 2] > 7.92]
+    assert (top[:, 1].min(), top[:, 1].max()) == (pytest.approx(-10.44, abs=0.01), pytest.approx(-7.33, abs=0.01))  # noqa: E501  # fmt: skip
 
 
 def test_a_moulding_keeps_its_width_round_a_corner() -> None:

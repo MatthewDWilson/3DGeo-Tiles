@@ -70,6 +70,7 @@ Models of well-known buildings that the project has made itself. [ADR 0156](../d
 | Church of Saints Peter and Paul | Puhoi, Auckland | 0.04 m in any direction | 0.44 m | 11,470 | Design out of copyright: opt-in, removed on request |
 | Courthouse | Reefton | 0.09 m in any direction | 0.27 m | 4,576 | Design out of copyright: opt-in, removed on request |
 | Former Customhouse | Hokitika | 0.18 m in any direction; 0.06 m without the points that hang outside the eaves | 0.41 m | 6,552 | Design out of copyright: opt-in, removed on request |
+| St James Church | Franz Josef | 0.08 m in any direction | 0.52 m | 4,620 | Design out of copyright: opt-in, removed on request |
 | ChristChurch Cathedral, before the 2011 earthquakes (the default) | Christchurch | 0.18 m on the roofs that still stand | 0.21 m on the same roofs; no tower or west front, which are gone | 14,698 | Out of copyright; opt-in and removed on request |
 | ChristChurch Cathedral, as surveyed in December 2024 | Christchurch | 0.15 m (median, not RMSE) from a 1 m grid | 0.31 m (median) | 7,954 | As above |
 
@@ -1683,3 +1684,28 @@ Distance from the LiDAR points of 2020, in any direction, in metres:
 - **Rights:** John Campbell died in 1942, and the design was made for the Crown, whose copyright of 100 years ended with 1997.
 - **Not seen in an open photograph:** the back, which is a plain wall here.
 - **Left out:** the sign, the lamps, the corrugations of the roof, the plants and the bollards in front, and the timber steps up the bank at the right.
+
+## St James Church, Franz Josef
+
+![Left: a plain grey shape with a steep roof and a blunt tower. Right: the model, a small white church with dark upright boards, a steep grey roof, two side arms, a square tower with battlements and louvres, and a timbered porch](../evidence/building-models/st-james-franz-josef-current-code.jpg)
+
+*From the north-east. Left: what today's code makes from the map outline and LiDAR. Right: the model. Drawn with a simple script, not in the viewer. LiDAR: West Coast Regional Council and Toitū Te Whenua Land Information New Zealand, CC BY 4.0.*
+
+The small board-and-batten church of 1931 above the Waiho River, by Turnbull and Rule of Timaru. It lies inside our Franz Josef test site.
+
+Distance from the LiDAR points of 2021 and 2023, in any direction, in metres:
+
+| Part | Points | The model, RMSE | Today's code, RMSE |
+|---|---:|---:|---:|
+| All roofs | 1,031 | **0.08** | **0.52** |
+| The nave and its two arms | 749 | **0.06** | **0.41** |
+| The tower | 168 | **0.12** | **0.76** |
+| The apse | 94 | **0.08** | **0.32** |
+| The porch | 20 | **0.06** | **1.47** |
+
+- **This isn't an independent test:** the model was shaped from the same points. We left out 3 points of a tree.
+- **The walls, the openings and the timbers** come from four photographs of 2020 whose cameras we worked out together from LiDAR. They are good to about 0.05 m.
+- **The outline on the map** has about the right size, 137 m², and lies about 1.0 m off.
+- **Rights:** James S. Turnbull died in 1947 and Percy Watts Rule in 1953, so the design is out of copyright by life plus 70. Heritage New Zealand lists no modifications.
+- **Not seen in an open photograph:** the west side. Its nave windows, its timbers and the opening in the tower are copied from the east side. The window in its arm shows in a photograph from inside.
+- **Left out:** the signs, the words on the foundation stone, the lamp post, the corrugations of the roofs and their rust, and the plants.
