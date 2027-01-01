@@ -107,3 +107,29 @@ def test_the_close_level_in_the_same_quarters(
             stem.replace(".middle.trees.glb", ".trees.glb") in [u for k in kids for u in _uris(k)]
             or len(kids) > 1
         )
+
+
+def _colours(files: list[Path]) -> dict[str, set[str]]:
+    """The crown colours each model is drawn in, over all the files."""
+    out: dict[str, set[str]] = {}
+    for f in files:
+        data = f.read_bytes()
+        doc = json.loads(data[20 : 20 + int.from_bytes(data[12:16], "little")])
+        for mesh in doc["meshes"]:
+            for prim in mesh["primitives"]:
+                part, _, tint = doc["materials"][prim["material"]]["name"].rpartition("_")
+                if part.startswith("leaves") and len(tint) == 6:
+                    model = mesh["name"].removesuffix("_leafoff").removesuffix(f"_{tint}")
+                    out.setdefault(model, set()).add(tint)
+    return out
+
+
+def test_mid_range_draws_each_model_in_two_colours_at_most(tmp_path: Path) -> None:
+    """ADR 0101 amendment (owner, hub #65, 1 January 2027); the near tiles keep them all."""
+    doc, _ = _build(tmp_path, None)
+    assert any(".mid.trees." in u for n in _nodes(doc["root"]) for u in _uris(n))
+    files = sorted(tmp_path.rglob("*.trees.glb"))
+    mid = _colours([f for f in files if f.name.endswith(".mid.trees.glb")])
+    near = _colours([f for f in files if not f.name.endswith(".mid.trees.glb")])
+    assert mid and max(len(c) for c in mid.values()) == 2
+    assert max(len(c) for c in near.values()) > 2

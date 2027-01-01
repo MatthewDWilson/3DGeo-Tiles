@@ -22,7 +22,7 @@
   const rounds = Math.max(1, Number(params.get("rounds")) || 2);
   const frames = Math.max(12, Number(params.get("frames")) || 90);
   const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
-  const state = { done: false, results: [], error: null };
+  const state = { done: false, results: [], error: null, warning: null };
   window.__bench = state;
 
   function panel() {
@@ -97,7 +97,16 @@
     const limit = Number(params.get("limit")) || Infinity;
     const views = (wanted.length ? wanted : known).slice(0, limit);
     if (!views.length) throw new Error("the product has no viewpoints to time");
+    // A site without viewpoints of its own gets the Kaiapoi ones; on another site they
+    // look at empty ground, and their frame times mean nothing.
+    const warning = t.viewpointsFallback
+      ? `This product (${t.aoiId || "unknown site"}) has no viewpoints of its own, so ` +
+        "the Kaiapoi ones are timed, and the times mean nothing. Add " +
+        "viewer/viewpoints/<aoi_id>.json first."
+      : null;
+    state.warning = warning;
     const info = {
+      warning,
       renderer: renderer(gl),
       canvas: [scene.canvas.width, scene.canvas.height],
       pixelRatio: window.devicePixelRatio,
@@ -115,7 +124,10 @@
         state.results.push({ round: r + 1, id, loaded, ...(await timeView(scene, gl)) });
       }
     }
-    status(`Done on ${info.renderer}, ${info.canvas.join(" × ")} px.`);
+    status(
+      `Done on ${info.renderer}, ${info.canvas.join(" × ")} px.` +
+        (warning ? ` Warning: ${warning}` : ""),
+    );
     show(el, info, state.results);
     state.info = info;
   }
