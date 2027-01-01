@@ -52,7 +52,7 @@ Models of well-known buildings that the project has made itself. [ADR 0156](../d
 | Former Government Buildings (Seddon House) | Hokitika | 0.11 m in any direction, on the roofs and parapets | 0.37 m on the same points; no parapet, windows or columns | 14,224 | The design is out of copyright, but the plain parapet of unknown date may not be: opt-in, removed on request |
 | Old Government Building | Christchurch | 0.30 m in any direction; 0.11 m on the parapets and the cornice | 0.51 m; 0.88 m on the parapets and the cornice | 14,968 | The design is out of copyright, but a plain later storey on the roof may not be: opt-in, removed on request |
 | Alberton | Auckland | 0.13 m in any direction, or 0.17 m on outer surfaces only; 0.09 m on the towers | 0.45 m; 1.34 m on the towers | 14,802 | The design is out of copyright, but the plain back parts of 1910 to 1920 may not be: opt-in, removed on request |
-| St Paul's Church, Symonds Street | Auckland | 0.09 m in any direction, or 0.12 m on outer surfaces only; 0.13 m on the unfinished tower | 0.31 m; 0.28 m on the tower | 14,900 | The design is out of copyright, but the plain chancel of 1936 may not be: opt-in, removed on request |
+| St Paul's Church, Symonds Street | Auckland | 0.09 m in any direction, or 0.12 m on outer surfaces only; 0.13 m on the unfinished tower | 0.31 m; 0.28 m on the tower | 14,900 | The design is out of copyright, but the plain chancel of 1936 and the low rooms beside it may not be: opt-in, removed on request |
 | ChristChurch Cathedral, before the 2011 earthquakes (the default) | Christchurch | 0.18 m on the roofs that still stand | 0.21 m on the same roofs; no tower or west front, which are gone | 14,698 | Out of copyright; opt-in and removed on request |
 | ChristChurch Cathedral, as surveyed in December 2024 | Christchurch | 0.15 m (median, not RMSE) from a 1 m grid | 0.31 m (median) | 7,954 | As above |
 
@@ -1211,4 +1211,4 @@ Distance from the LiDAR points of 2024, in any direction, in metres:
 - **Seen only in 1909:** the left side. Its windows have the right side's sizes.
 - **Not seen in a photograph of today:** the left transept, the back, and the low rooms beside the chancel. They are plain in the model.
 - **Left out:** the carved heads and leaves, the gutter pipes, the signs, the garden wall and the fence. The glass is plain and dark.
-- **Rights:** William Skinner, the architect, died in 1915. We don't know who designed the chancel of 1936.
+- **Rights:** William Skinner, the architect, died in 1915. We don't know who designed the chancel of 1936, the left transept or the low rooms beside the chancel.
