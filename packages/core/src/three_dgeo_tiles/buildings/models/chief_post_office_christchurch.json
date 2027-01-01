@@ -43,7 +43,7 @@
   {
    "kind": "lidar",
    "title": "Christchurch and Selwyn, Canterbury, New Zealand 2015 (Chch_Selwn_2015), tile CL2_BX24_2015_1000_1414",
-   "author": "Environment Canterbury Regional Council (copyright), Land Information New Zealand; collected by AAM New Zealand Limited; distributed by OpenTopography",
+   "author": "Environment Canterbury Regional Council (copyright), Land Information New Zealand; collected by AAM New Zealand Limited; distributed by OpenTopography. Copyright in the underlying dataset from which this work has been derived is owned by Environment Canterbury Regional Council",
    "licence": "CC-BY-3.0-NZ",
    "url": "https://doi.org/10.5069/G9JQ0XZV",
    "date": "October and November 2015",
@@ -177,7 +177,7 @@
   ],
   "filled_by": "docs agent, 1 January 2027",
   "approved_by": null,
-  "second_check": null,
+  "second_check": "Passed. styles agent, 1 January 2027. Rights and sources checked against the landmark policy; the sha1, licence and author of its 6 Wikimedia Commons inputs confirmed on Commons the same day; the LiDAR of 2015 is released under CC BY 3.0 NZ in the acknowledgement on its page.",
   "open_points": [
    "The project's owner has not seen this model yet.",
    "Who designed the repair and the canopy over the yard isn't known. The letter asks.",
