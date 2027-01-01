@@ -76,6 +76,7 @@ Models of well-known buildings that the project has made itself. [ADR 0156](../d
 | Minniesdale Chapel | Wharehine | 0.04 m in any direction | 0.45 m, a flat block: the survey calls this roof vegetation | 3,458 | Design out of copyright: opt-in, removed on request |
 | Ponsonby Post Office (former) | Auckland | 0.12 m in any direction | 0.62 m | 14,964 | Design out of copyright: opt-in, removed on request |
 | St Mary's Catholic Church | Hokitika | 0.15 m in any direction | 0.50 m | 14,960 | Design out of copyright: opt-in, removed on request |
+| Esplanade Hotel | Auckland (Devonport) | 0.27 m in any direction; 0.20 m on the three-storeyed part | 0.45 m; 0.53 m on the same part | 14,942 | Design out of copyright: opt-in, removed on request |
 | ChristChurch Cathedral, before the 2011 earthquakes (the default) | Christchurch | 0.18 m on the roofs that still stand | 0.21 m on the same roofs; no tower or west front, which are gone | 14,698 | Out of copyright; opt-in and removed on request |
 | ChristChurch Cathedral, as surveyed in December 2024 | Christchurch | 0.15 m (median, not RMSE) from a 1 m grid | 0.31 m (median) | 7,954 | As above |
 
@@ -1842,3 +1843,29 @@ Distance from the LiDAR points of 2020, in any direction, in metres:
 - **The right side** is seen only from a distance, so it copies the left side.
 - **Left out:** the inscription over the entrance, the notices, the lamps and the handrails.
 - **Rights:** the brothers died in 1924 and 1932. T. Watson of Greymouth made preliminary drawings that guided them in a general way; we don't know when he died.
+
+## Esplanade Hotel, Devonport
+
+![Left: a grey block with sloping fragments in place of the balconies. Right: the model, a cream hotel of three storeys on a corner, with a gabled pavilion between two small domes, curved walls leading to two wings, ochre pilasters and cornices, and a glazed balcony over the entrance](../evidence/building-models/esplanade-hotel-current-code.jpg)
+
+*From the south-south-east. Left: what today's code makes from the map outline and LiDAR. Right: the model. Its base reaches below the ground. Drawn with a simple script, not in the viewer. LiDAR: Ministry for the Environment, Regional Software Holdings Limited and Toitū Te Whenua Land Information New Zealand, CC BY 4.0.*
+
+The hotel on the corner of Victoria Road and Queens Parade, built in 1902 to 1903 to a design by Edward Bartley. A pavilion stands on the corner itself, and curved walls join it to a wing on each street.
+
+Distance from the LiDAR points of 2024 inside the model's plan, in any direction, in metres:
+
+| Part | Points | The model, RMSE | Today's code, RMSE |
+|---|---:|---:|---:|
+| All parts | 8,077 | **0.27** | **0.45** |
+| The three-storeyed part | 3,907 | **0.20** | **0.53** |
+| The glazed balcony | 73 | **0.07** | **0.52** |
+| The two-storeyed wing | 653 | **0.51** | **0.50** |
+| The low buildings at the back | 3,444 | **0.27** | **0.33** |
+
+- **This isn't an independent test:** the model was shaped from the same points.
+- **Today's code is as good on the two-storeyed wing.** The large errors there come from a neighbour's roof, which hangs over a corner of the plan. Half of the points are within 0.06 m in both.
+- **The openings and the ornament** come from two photographs of 2024 and one undated one, solved together. They are good to about 0.1 m.
+- **The ground floor on Queens Parade** stands behind bushes today, so part of it follows a photograph of 2007.
+- **Not seen:** the back, which is plain walls and roofs from LiDAR.
+- **Left out:** all names and signs, the flagpole and the aerials.
+- **Rights:** Bartley died in 1919. Who designed the later changes, such as the glazed balcony, isn't known.
