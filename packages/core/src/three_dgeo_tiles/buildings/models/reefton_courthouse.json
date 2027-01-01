@@ -98,7 +98,7 @@
   "heritage_law": "On the New Zealand Heritage List as No. 1685, Reefton Courthouse (Former), Historic Place Category 1, entered 27 August 1990. Its land was gazetted as a historic reserve in 1979. Both cover work on the building and its land, not models of it.",
   "trademarks": "Not searched yet. The New Zealand register asks for a captcha, and we don't get round those. The project's owner makes the search by hand (row T63 of issue #361).",
   "other": "The court closed on 30 June 1972. The main courtroom is used for community events and by a religious group. The model leaves out the words on the sign. Heritage New Zealand's entry has headings for associated iwi, hapū and whānau, with nothing under them, and doesn't call this site a pā, a burial ground or a wāhi tapu.",
-  "owner_terms": "Heritage New Zealand's entry says that the building came under the ownership of the Department of Conservation, and that the Reefton Historic Trust Board manages it. We didn't look for their terms about photographs. We took no photographs there; we used other people's open photographs, taken from the road and the open ground in front.",
+  "owner_terms": "Heritage New Zealand's entry says that the building came under the ownership of the Department of Conservation, and that the Reefton Historic Trust Board manages it. We didn't look for their terms about photographs. Such terms would bind visitors, not the project. We took no photographs there; we used other people's open photographs, taken from the road and the open ground in front.",
   "archived": "Copies of the photographs' licence details, read on 1 January 2027, are kept by the docs agent outside the repository."
  },
  "decision": {
@@ -113,10 +113,9 @@
   ],
   "filled_by": "docs agent, 1 January 2027",
   "approved_by": null,
-  "second_check": null,
+  "second_check": "Passed. styles agent, 1 January 2027. Rights and sources checked against the landmark policy (section 6.3); the licence, author and sha1 of its 4 Wikimedia Commons photographs confirmed on Commons the same day (three CC BY 4.0; one under both the GFDL and CC BY 3.0, used here under CC BY 3.0; none share-alike). The design is out of copyright whether or not Clayton himself made it.",
   "open_points": [
    "The project's owner has not seen this model yet.",
-   "The second check of rights and sources.",
    "Who designed the rooms of about 1897 at the back isn't known. The letter asks.",
    "Before the model is released on its own, the letter asks which iwi or hapū hold mana whenua here, and asks them whether they object; the project's owner decides with their answer.",
    "The search of New Zealand's trade mark register, which the project's owner makes (row T63 of issue #361)."
