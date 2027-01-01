@@ -1,0 +1,129 @@
+{
+ "name": "st_patricks_oamaru",
+ "title": "St Patrick's Basilica, Oamaru",
+ "city": "Oamaru",
+ "country": "NZL",
+ "completed": 1918,
+ "ids": {
+  "osm": [
+   "w411855975"
+  ],
+  "wikidata": "Q19876542",
+  "overture": [
+   "e2474e33-569b-4fe6-b6cc-1f65948f41e2"
+  ]
+ },
+ "anchor": {
+  "lon": 170.9698117,
+  "lat": -45.0927184,
+  "region": "nz",
+  "horizontal_crs": "EPSG:2193",
+  "easting": 1440248.44,
+  "northing": 5004744.71,
+  "vertical_crs": "EPSG:7839",
+  "height_m": 16.1,
+  "height_reference": "NZVD2016; the lawn at the foot of the two towers. The street is 2 m lower, and the lane along the sides 0.6 m higher",
+  "method": "The middle of the church, on the line of the front walls of the two towers. The position and the direction come from LiDAR: the ridge of the nave, the edges of the cornices and the middle of the main dome"
+ },
+ "height_m": 31.43,
+ "model_licence": "CC-BY-4.0",
+ "model_credit": "3DGeo-Tiles building models",
+ "capture_method": "Measured from LiDAR and modelled in code.",
+ "made_by": "Written as code by the project's docs agent (Claude Opus 5.6) from the inputs listed here, 1 January 2027. No other 3D model was used or opened.",
+ "inputs": [
+  {
+   "kind": "lidar",
+   "title": "Coastal Catchments, Otago, New Zealand 2021 (NZ21_OtagoCC), tile CL2_CC18_2021_1000_0843",
+   "author": "Otago Regional Council, Toitū Te Whenua Land Information New Zealand (2022); collected by AAM, distributed by OpenTopography and LINZ",
+   "licence": "CC-BY-4.0",
+   "url": "https://doi.org/10.5069/G9Q52MT4",
+   "date": "2021",
+   "used_for": "position and direction; every roof, ledge and dome; the heights and distances from which the cameras of the photographs were worked out"
+  },
+  {
+   "kind": "lidar",
+   "title": "Otago, New Zealand 2016 (NZ16_Otago), tile CL2_CC18_2016_2000_0843",
+   "author": "Otago Regional Council, Land Information New Zealand (2019); collected by Aerial Surveys, distributed by OpenTopography and LINZ",
+   "licence": "CC-BY-4.0",
+   "url": "https://doi.org/10.5069/G9F47M7K",
+   "date": "2016",
+   "used_for": "compared: the direction of the nave, the ridge and the middle of the main dome"
+  },
+  {
+   "kind": "photograph",
+   "title": "St Patrick's Basilica, Oamaru 001.jpg",
+   "author": "jeffowenphotos",
+   "licence": "CC-BY-2.0",
+   "url": "https://commons.wikimedia.org/wiki/File:St_Patrick's_Basilica,_Oamaru_001.jpg",
+   "date": "2011-01-21",
+   "used_for": "measured, with its camera worked out from LiDAR together with the two others: the front, its columns, doors, windows and niches; colours",
+   "sha1": "6ab4759c45d08142a2527d511e75fc32cf0fef46"
+  },
+  {
+   "kind": "photograph",
+   "title": "Oamaru - 7182339951.jpg",
+   "author": "itravelNZ",
+   "licence": "CC-BY-2.0",
+   "url": "https://commons.wikimedia.org/wiki/File:Oamaru_-_7182339951.jpg",
+   "date": "2012-06-02",
+   "used_for": "measured, with its camera worked out from LiDAR together with the two others: the main dome and its drum, the small domes and the back of the towers, from the hill behind; colours",
+   "sha1": "66de26cc902345ec1ce8c39c26f58e585f2c6c3b"
+  },
+  {
+   "kind": "photograph",
+   "title": "Basilica, Oamaru (20660492883).jpg",
+   "author": "William Archer Price (1866 to 1948); Alexander Turnbull Library, 1/2-001365-G. Public domain by age: Price died in 1948, so even life plus 70 ended with 2018, and New Zealand's term for a photograph of this age ended long before. The library states \"No known copyright restrictions\" (Flickr Commons)",
+   "licence": "public domain",
+   "url": "https://commons.wikimedia.org/wiki/File:Basilica,_Oamaru_(20660492883).jpg",
+   "date": "not stated; the main dome of 1918 is finished in it",
+   "used_for": "measured, with its camera worked out from LiDAR together with the two others: the north side: the tower, the pilasters and the windows of the aisle and the nave; the domes",
+   "sha1": "7074bdf6443d1d348485d215e272768193b68966"
+  }
+ ],
+ "accuracy": [
+  "A median of 0.06 m from 4,843 LiDAR points of 2021 higher than 18.2 m (2 m over the lawn), measured in any direction, that the survey marks as building or leaves unmarked, over the model or within 0.5 m of the outline. 90% are within 0.11 m, and the RMSE is 0.08 m. The shape that today's code makes from the same points has an RMSE of 1.29 m, mostly because the map's outline leaves out both aisles. The model was shaped from the same points, so this isn't an independent test.",
+  "By part, as RMSE: 0.06 m on the nave and the aisles, 0.08 m on the block over the entrance, 0.09 m on the transept and the back, 0.11 m on the portico and the main dome, 0.12 m on the towers.",
+  "The known corners fall within 3 pixels in the photograph of 2011 (1,280 pixels wide), 5 pixels in the old one (1,920 wide) and 13 pixels in that of 2012 (3,840 wide), which is at most about 0.15 m on the building.",
+  "The middles of the front columns, worked out from two photographs taken about 90 years apart, mirror each other to within 0.06 m.",
+  "The windows and pilasters of the long sides rest only on the old photograph, which shows the upper part of the north side. The south side is its mirror. The last three windows of the aisle are hidden in it and follow the others.",
+  "No open photograph shows the walls of the transept and the back below the roofs. They are plain, with the ledges that LiDAR shows. The real walls probably have pilasters and windows.",
+  "The two low blocks beside the aisles are only in LiDAR. They are plain boxes, and are taken to be the confessionals of 1962.",
+  "Simplified: the columns have no flutes, and plain capitals. The teeth under the cornices, the ribs of the small domes, the panels inside the porch, the rails, the lamps, the fence and the gates are left out.",
+  "Colours: judged from the photographs of 2011 and 2012."
+ ],
+ "rights": {
+  "architects": [
+   {
+    "name": "Francis William Petre",
+    "died": 1918,
+    "note": "Named as the architect by Heritage New Zealand Pouhere Taonga's list entry No. 58 and by Wikipedia. He died two days after the church's official opening."
+   }
+  ],
+  "design_copyright": "Expired. The nave was built in 1893 and 1894, the portico and the two front domes were finished in 1903, and the sanctuary and the main dome in 1918. Petre died in 1918, which is past New Zealand's term (life plus 50 years) and the policy's test, life plus 70. Later work on the outside that the sources name is the replacement of the slates with long run iron, side confessionals (about 1962) and a restoration in 1983, all without a designer's name. The model shows the confessionals as two plain boxes.",
+  "panorama_table": "Wikimedia Commons, Freedom of panorama table, New Zealand, Buildings: yes (read 31 December 2026). Needed only if an unnamed designer of the later work added something of their own that the model shows.",
+  "heritage_law": "On the New Zealand Heritage List as No. 58, St Patrick's Basilica (Catholic), Category 1. A listing covers work on the building, not models of it.",
+  "trademarks": "Not searched yet. The New Zealand register asks for a captcha, and we don't get round those. The project's owner makes the search by hand (row T37 of issue #361).",
+  "other": "Two statues, of St Columba and St Patrick, stand in niches on the front towers. We found no sculptor's name. One of them is already in the photograph taken soon after 1918. The model has plain shapes in their place, not copies. The pages that we read name no iwi and no pā, burial ground or wāhi tapu here. The model has no signs or logos.",
+  "owner_terms": "A Catholic parish church. The website that OpenStreetMap gives for it, oamarubasilica.org, didn't load on 1 January 2027, so we haven't read any terms about pictures or the name.",
+  "archived": "Copies of the photographs' licence details, read on 1 January 2027, are kept by the docs agent outside the repository."
+ },
+ "decision": {
+  "outcome": "use with conditions",
+  "design": "expired",
+  "opt_in": true,
+  "remove_on_request": true,
+  "release_alone": "after letters",
+  "conditions": [
+   "A letter goes to the building's owner before the model is released on its own, for example on Zenodo.",
+   "The building's name and shape are not used in the project's branding, product names, logos or thumbnails, and nothing suggests that its owner endorses the project."
+  ],
+  "filled_by": "docs agent, 1 January 2027",
+  "approved_by": "The project's owner, in general: 'I would like us to do a range of models for key buildings' (hub #65, 22:16 UTC 30 December 2026). After seeing the batch of ten models that this one is in: 'All OK to include under the usual terms.' (hub #65, 00:09 UTC 1 January 2027).",
+  "second_check": "Passed. styles agent, 31 December 2026 (18:15 UTC). Rights and sources checked against the landmark policy (section 6.3); the licence, author and sha1 of its 3 Wikimedia Commons inputs confirmed on Commons the same day (CC BY 2.0 twice; one photograph public domain by age; none share-alike). Petre's design has expired (d. 1918). The later work without a designer (the iron roof, the confessionals of about 1962, the 1983 restoration) is plain in the model, with the open point kept. The two statues are plain shapes, not copies.",
+  "open_points": [
+   "Who designed the later work on the outside, and what it changed, isn't known. The letter asks.",
+   "The search of New Zealand's trade mark register, which the project's owner makes (row T37 of issue #361)."
+  ]
+ },
+ "checked": "2027-01-01"
+}

@@ -1,0 +1,159 @@
+{
+ "name": "st_josephs_dunedin",
+ "title": "St Joseph's Cathedral, Dunedin",
+ "city": "Dunedin",
+ "country": "NZL",
+ "completed": 1886,
+ "ids": {
+  "osm": [
+   "w236977028"
+  ],
+  "wikidata": "Q1525638",
+  "overture": [
+   "81c60916-355b-4855-a2e2-8410c8f11950"
+  ]
+ },
+ "anchor": {
+  "lon": 170.4983023,
+  "lat": -45.8745323,
+  "region": "nz",
+  "horizontal_crs": "EPSG:2193",
+  "easting": 1405852.19,
+  "northing": 4916849.23,
+  "vertical_crs": "EPSG:7839",
+  "height_m": 51.8,
+  "height_reference": "NZVD2016; the paving along both long sides. The porch floor is 0.3 m higher, and the street at the foot of the steps 5.5 m lower",
+  "method": "The middle of the church, on the line of the cornices of the two towers. The position and the direction come from LiDAR: the ridge of the nave, the roofs and pinnacles of the towers and the gables"
+ },
+ "height_m": 24.78,
+ "model_licence": "CC-BY-4.0",
+ "model_credit": "3DGeo-Tiles building models",
+ "capture_method": "Measured from LiDAR and modelled in code.",
+ "made_by": "Written as code by the project's docs agent (Claude Opus 5.6) from the inputs listed here, 1 January 2027. No other 3D model was used or opened.",
+ "inputs": [
+  {
+   "kind": "lidar",
+   "title": "Dunedin and Mosgiel, Otago, New Zealand 2021 LiDAR (NZ21_Dunedin), tile CL2_CE17_2021_1000_3021",
+   "author": "Otago Regional Council, Toitū Te Whenua Land Information New Zealand (2022); collected by AAM, distributed by OpenTopography and LINZ",
+   "licence": "CC-BY-4.0",
+   "url": "https://doi.org/10.5069/G91J97ZM",
+   "date": "2021-06-24",
+   "used_for": "position and direction; every roof, parapet, gable, pinnacle and cross, and the steps; the heights and distances from which the cameras of the photographs were worked out"
+  },
+  {
+   "kind": "photograph",
+   "title": "St Joseph's RC Cathedral, Dunedin, NZ.jpg",
+   "author": "Robert Cutts",
+   "licence": "CC-BY-2.0",
+   "url": "https://commons.wikimedia.org/wiki/File:St_Joseph's_RC_Cathedral,_Dunedin,_NZ.jpg",
+   "date": "2007-01-12",
+   "used_for": "measured, with its camera worked out from LiDAR together with the three others: the south tower, the front, the buttresses and their ledges, the parapets; colours",
+   "sha1": "57b30ee43ef2bd57ed7f19320c14d4a13f976be2"
+  },
+  {
+   "kind": "photograph",
+   "title": "Katedrala svetoga Josipa.jpg",
+   "author": "August Dominus",
+   "licence": "CC0-1.0",
+   "url": "https://commons.wikimedia.org/wiki/File:Katedrala_svetoga_Josipa.jpg",
+   "date": "2023-12-02",
+   "used_for": "measured, with its camera worked out from LiDAR together with the three others: the front: the porch, the windows, the bands, the belfries and the gable; colours",
+   "sha1": "eb40b3afc9ffb3d8a9350dc4329f2fac6ff01fa0"
+  },
+  {
+   "kind": "photograph",
+   "title": "Katedrala svetog Josipa u Dunedinu.jpg",
+   "author": "August Dominus",
+   "licence": "CC0-1.0",
+   "url": "https://commons.wikimedia.org/wiki/File:Katedrala_svetog_Josipa_u_Dunedinu.jpg",
+   "date": "2023-12-02",
+   "used_for": "measured, with its camera worked out from LiDAR together with the three others: the north side: the windows, the piers and the band of the aisle; the north tower; colours",
+   "sha1": "f1dae6665b4ab62f91705eee6027cac350349c63"
+  },
+  {
+   "kind": "photograph",
+   "title": "St Joseph's Cathedral 1912.jpg",
+   "author": "New Zealand Graphic, photograph by Crombie and Co.; Auckland Libraries Heritage Collections, NZG-19120828-0023-02. Public domain by age: it was published on 28 August 1912, and New Zealand's term for a photograph of that age was 50 years from when it was taken. Wikimedia Commons marks it as public domain in New Zealand",
+   "licence": "public domain",
+   "url": "https://commons.wikimedia.org/wiki/File:St_Joseph's_Cathedral_1912.jpg",
+   "date": "1912-08-28",
+   "used_for": "measured, with its camera worked out from LiDAR together with the three others: the south side: the piers and windows of the aisle, the flying buttresses and the ledges of the towers",
+   "sha1": "3b3099479afb671bf49994f8aad545293d1079e9"
+  },
+  {
+   "kind": "photograph",
+   "title": "Katedrala svetog Josipa.jpg",
+   "author": "August Dominus",
+   "licence": "CC0-1.0",
+   "url": "https://commons.wikimedia.org/wiki/File:Katedrala_svetog_Josipa.jpg",
+   "date": "2023-12-02",
+   "used_for": "looked at: the front, and the empty niches in the windows of the towers",
+   "sha1": "67ee0bc4dd22e757da6498eeffada109f53fca63"
+  },
+  {
+   "kind": "photograph",
+   "title": "Katedrala sv. Josipa.jpg",
+   "author": "August Dominus",
+   "licence": "CC0-1.0",
+   "url": "https://commons.wikimedia.org/wiki/File:Katedrala_sv._Josipa.jpg",
+   "date": "2023-12-02",
+   "used_for": "looked at: a window of a tower",
+   "sha1": "51d1fa33b1f5c32b1072879b84e3f545cacb69cb"
+  },
+  {
+   "kind": "photograph",
+   "title": "Katedrala svetoga Josipa u Dunedinu.jpg",
+   "author": "August Dominus",
+   "licence": "CC0-1.0",
+   "url": "https://commons.wikimedia.org/wiki/File:Katedrala_svetoga_Josipa_u_Dunedinu.jpg",
+   "date": "2023-12-02",
+   "used_for": "looked at: the window over the doors",
+   "sha1": "5517f6bd4daf10379cc52c826d010a98334b1d91"
+  }
+ ],
+ "accuracy": [
+  "A median of 0.07 m from 5,084 LiDAR points of 2021 higher than 53.8 m (2 m over the paving), measured in any direction, that the survey marks as building or leaves unmarked, over the model or within 0.5 m of the outline. 90% are within 0.17 m, and the RMSE is 0.11 m. The shape that today's code makes from the same points has a smaller median, 0.03 m, but a larger RMSE, 0.23 m: it follows the plain roofs closely and loses the pinnacles, parapets and belfries. The model was shaped from the same points, so this isn't an independent test.",
+  "By part, as RMSE: 0.06 m on the back, 0.07 m on the aisles, 0.08 m on the towers, 0.11 m on the front between them, 0.12 m on the nave and on the two low arms.",
+  "The known corners fall within about 2 pixels (RMS) in all four photographs that were measured, which are 1,280 to 3,840 pixels wide.",
+  "The parapets and piers of the two low arms are in LiDAR points that the survey marks as vegetation, so the figures above leave those points out.",
+  "The windows of the south side rest on the photograph of 1912, and those of the north side on one of 2023 that shows the wall nearly end-on. The two sides are modelled as mirrors of each other, except for two low lean-tos on the north side.",
+  "No open photograph shows the walls at the back or the ends of the low arms. They are plain, and the real walls may have windows. The two lean-tos are only in LiDAR.",
+  "Simplified: the joints of the stone, the ragged edges of the corner stones, the carving, the lead bars, the crockets, the pipes, the rails, the lamps and the gates are left out. The bands of carved stone are rows of dark diamonds, the louvres are three broad strips, and each step of the long flight stands for two.",
+  "Colours: judged from the photographs of 2007 and 2023."
+ ],
+ "rights": {
+  "architects": [
+   {
+    "name": "Francis William Petre",
+    "died": 1918,
+    "note": "Named as the architect by Heritage New Zealand Pouhere Taonga's list entry No. 364 and by Wikipedia."
+   }
+  ],
+  "design_copyright": "Expired. The cathedral was built from 1878 and opened in 1886; the spire that Petre planned was never built. Petre died in 1918, which is past New Zealand's term (life plus 50 years) and the policy's test, life plus 70. The later work on the outside that Heritage New Zealand's page names: the pinnacles were taken down in 1949, and replicas in precast concrete were put up in 1974 and 1975 by Downer and Co.; the same firm renewed the flying buttresses in reinforced concrete in 1967; and the roofs of the aisles were renewed in 1955 and 1972. No designer is named for these. They repeat Petre's design. E. J. McCoy's work of 1969 is inside, and the model doesn't show it.",
+  "panorama_table": "Wikimedia Commons, Freedom of panorama table, New Zealand, Buildings: yes (read 31 December 2026). Needed only if an unnamed designer of the later work added something of their own that the model shows.",
+  "heritage_law": "On the New Zealand Heritage List as No. 364, Cathedral Church of St Joseph (Catholic), Category 1. A listing covers work on the building, not models of it.",
+  "trademarks": "Not searched yet. The New Zealand register asks for a captcha, and we don't get round those. The project's owner makes the search by hand (row T38 of issue #361).",
+  "other": "The stone carving is by Louis John Godfrey and his sons, and the glass by Franz Mayer and Co. of Munich. The model has neither: the carved bands are plain diamonds, and the glass is plain and dark. The page that we read names no iwi and no pā, burial ground or wāhi tapu here. The former Dominican Priory next door isn't in the model. The model has no signs or logos.",
+  "owner_terms": "The cathedral of the Catholic Diocese of Dunedin. We found no terms about pictures of its outside.",
+  "archived": "Copies of the photographs' licence details, read on 1 January 2027, are kept by the docs agent outside the repository."
+ },
+ "decision": {
+  "outcome": "use with conditions",
+  "design": "expired",
+  "opt_in": true,
+  "remove_on_request": true,
+  "release_alone": "after letters",
+  "conditions": [
+   "A letter goes to the building's owner before the model is released on its own, for example on Zenodo.",
+   "The building's name and shape are not used in the project's branding, product names, logos or thumbnails, and nothing suggests that its owner endorses the project."
+  ],
+  "filled_by": "docs agent, 1 January 2027",
+  "approved_by": "The project's owner, in general: 'I would like us to do a range of models for key buildings' (hub #65, 22:16 UTC 30 December 2026). After seeing the batch of ten models that this one is in: 'All OK to include under the usual terms.' (hub #65, 00:09 UTC 1 January 2027).",
+  "second_check": "Passed. styles agent, 31 December 2026 (18:40 UTC). Rights and sources checked against the landmark policy (section 6.3); the licence, author and sha1 of its 7 Wikimedia Commons inputs confirmed on Commons the same day (CC BY 2.0, CC0 five times, one 1912 photograph public domain by age; none share-alike). Petre's design has expired (d. 1918). The concrete replicas of 1967 and 1974–1975 and the renewed aisle roofs repeat his design and have no named designer, with the open point kept. McCoy's work of 1969 is inside and not shown. Godfrey's carving and Mayer's glass aren't copied: the bands are plain diamonds, and the glass is plain and dark.",
+  "open_points": [
+   "Who designed the renewed pinnacles, buttresses and aisle roofs, and whether they changed anything, isn't known. The letter asks.",
+   "The search of New Zealand's trade mark register, which the project's owner makes (row T38 of issue #361)."
+  ]
+ },
+ "checked": "2027-01-01"
+}
