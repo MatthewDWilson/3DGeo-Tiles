@@ -222,6 +222,7 @@ it as `false` when it is absent. Every other switch above is in the file or the 
 | `prepare.reclass.hag_min_m` | `2.0` | — |
 | `prepare.reclass.from_classes` | `[1, 6]` | — |
 | `prepare.reclass.to_class` | `6` | — |
+| `prepare.reclass.noise_tops` | `{from_classes: [7, 18], cell_m: 1.5, over_m: 3.0, min_points: 50, min_share: 0.15, min_cover: 0.1}` | Tops of tall buildings that the survey marks as noise: taken back where they join the building's other points (touching cubes of cell_m) and those more than over_m above these are at least min_points, at least min_share of the building's other points, and over at least min_cover of its outline. {} turns it off. |
 | `features` | *(section)* | plan §6.3 |
 | `features.min_building_area_m2` | `4.0` | — |
 | `features.leave_out_route_flags` | `[is_abandoned, is_indoor, is_under_construction]` | Roads, paths and railways are left out where the map flags them as abandoned, not built yet or inside a building (ADR 0152). A disused railway is drawn. [] draws all. |

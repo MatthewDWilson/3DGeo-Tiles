@@ -2,6 +2,14 @@
 
 All notable changes to 3DGeo-Tiles are recorded here. The format loosely follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions follow [Semantic Versioning](https://semver.org); see `VERSIONING.md` for the project's policy and why it starts at 0.1.0.
 
+## [0.310.0] — 2027-01-01
+
+### Fixed
+- **Towers that a survey cut off get their tops back** (register row 68, #361). Some LiDAR surveys put every point above a set height in the noise class, so a tower ended at 40 or 74 m. The prepare stage now finds building outlines whose noise points carry on from the building's own points, and gives those points the building class. The decision is made once for each building, over all its tiles. Points over another building's own footprint stay noise.
+  - **Tucson:** Bank of America Plaza goes from 19.9 to 83.5 m, One South Church from 73.4 to 98.9 m, and the Pima County Legal Services Building from 74.4 to 79.0 m.
+  - **Other sites:** none of the other 12 changes.
+- **Setting:** `prepare.reclass.noise_tops` (ADR 0065 amendment).
+
 ## [0.309.6] — 2027-01-01
 
 ### Added
