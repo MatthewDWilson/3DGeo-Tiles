@@ -2,6 +2,11 @@
 
 All notable changes to 3DGeo-Tiles are recorded here. The format loosely follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions follow [Semantic Versioning](https://semver.org); see `VERSIONING.md` for the project's policy and why it starts at 0.1.0.
 
+## [0.309.6] — 2027-01-01
+
+### Added
+- **Models of ten more landmark buildings** in New Zealand, each with its record of sources and rights: Highwic and St Mary's Church, Parnell (Auckland), St Patrick's Basilica (Oamaru), St Joseph's Cathedral (Dunedin), Mona Vale homestead and Our City Ōtautahi (Christchurch), the Lyttelton Timeball Station, the Wharf Office and the Head Office and Bond Store (Wellington), and the former Government Buildings (Hokitika). They are opt-in, and no build places them yet. The page about building models compares each one with LiDAR and lists what is simplified (#522).
+
 ## [0.309.5] — 2027-01-01
 
 ### Added

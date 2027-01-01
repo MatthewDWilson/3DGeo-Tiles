@@ -1,0 +1,150 @@
+{
+ "name": "mona_vale",
+ "title": "Mona Vale homestead, Christchurch",
+ "city": "Christchurch",
+ "country": "NZL",
+ "completed": 1900,
+ "ids": {
+  "osm": [
+   "w229054843"
+  ],
+  "wikidata": "Q93560358",
+  "overture": [
+   "bf1d5c3b-95cd-4ad9-b3d3-3ad2130aabdf"
+  ]
+ },
+ "anchor": {
+  "lon": 172.6086058,
+  "lat": -43.5231684,
+  "region": "nz",
+  "horizontal_crs": "EPSG:2193",
+  "easting": 1568370.09,
+  "northing": 5181011.18,
+  "vertical_crs": "EPSG:7839",
+  "height_m": 9.8,
+  "height_reference": "NZVD2016; the lawn and the drive. The terrace on the garden side is 0.4 m higher",
+  "method": "The middle of the balcony on the garden front, on the line of the upper walls. The position and the direction come from LiDAR: the ridges of the seven gabled roofs. OpenStreetMap's outline of the house lies about 5 m too far west, so it was not used for the position"
+ },
+ "height_m": 13.35,
+ "model_licence": "CC-BY-4.0",
+ "model_credit": "3DGeo-Tiles building models",
+ "capture_method": "Measured from LiDAR and modelled in code.",
+ "made_by": "Written as code by the project's docs agent (Claude Opus 5.6) from the inputs listed here, 1 January 2027. No other 3D model was used or opened.",
+ "inputs": [
+  {
+   "kind": "lidar",
+   "title": "Christchurch, Canterbury, New Zealand 2020-2021 LiDAR (NZ20_Canterbury), tile CL2_BX24_2020_1000_1310",
+   "author": "Christchurch City Council and Environment Canterbury Regional Council (copyright), Toitū Te Whenua Land Information New Zealand; collected by Landpro; distributed by OpenTopography and LINZ",
+   "licence": "CC-BY-4.0",
+   "url": "https://doi.org/10.5069/G9KD1W3T",
+   "date": "2021-01-22 to 2021-01-25 (from the time stamps of the points)",
+   "used_for": "position and direction; every roof, the chimneys, the carriage porch, the low parts on the east and the terrace; the heights and distances from which the cameras of the photographs were worked out"
+  },
+  {
+   "kind": "photograph",
+   "title": "Mona Vale Homestead. Christchurch. (9582248646).jpg",
+   "author": "Bernard Spragg",
+   "licence": "CC0-1.0",
+   "url": "https://commons.wikimedia.org/wiki/File:Mona_Vale_Homestead._Christchurch._(9582248646).jpg",
+   "date": "2008-10-24",
+   "used_for": "measured, with its camera worked out from LiDAR together with the five others: the garden front: the left gable, its windows, the slanting corner, the arches; the chimneys; colours",
+   "sha1": "fb0000aee82f82c031657b3568ff971b5cd5d69f"
+  },
+  {
+   "kind": "photograph",
+   "title": "Mona Vale homestead and grounds.jpg",
+   "author": "ProtoKiwi",
+   "licence": "CC-BY-4.0",
+   "url": "https://commons.wikimedia.org/wiki/File:Mona_Vale_homestead_and_grounds.jpg",
+   "date": "2020-05-19",
+   "used_for": "measured, with its camera worked out from LiDAR together with the five others: the garden front after the repairs of 2016: the right gable, the balcony, the arches and doors; colours",
+   "sha1": "4248d4e0fb0ed103e12374a4eef8f1f0b2830059"
+  },
+  {
+   "kind": "photograph",
+   "title": "Mona Vale homestead, 2006.jpg",
+   "author": "Florence3",
+   "licence": "CC-BY-2.0",
+   "url": "https://commons.wikimedia.org/wiki/File:Mona_Vale_homestead,_2006.jpg",
+   "date": "2006-04-13",
+   "used_for": "measured, with its camera worked out from LiDAR together with the five others: the entrance side: the carriage porch and its railing, the west gable, the bay window; colours",
+   "sha1": "92a76235065d8784e2b84b467cf49974ef531c92"
+  },
+  {
+   "kind": "photograph",
+   "title": "Canterbury - Historic Buildings Publicity Caption Canterbury \"Mona Vale\", Christchurch City Photographer S. Raynes.jpg",
+   "author": "S. Raynes; Archives New Zealand, R24837560, AAQT 6539 W3537 25 / B21761",
+   "licence": "CC-BY-2.0",
+   "url": "https://commons.wikimedia.org/wiki/File:Canterbury_-_Historic_Buildings_Publicity_Caption_Canterbury_%22Mona_Vale%22,_Christchurch_City_Photographer_S._Raynes.jpg",
+   "date": "1983",
+   "used_for": "measured, with its camera worked out from LiDAR together with the five others: the garden front and the side window of the slanting corner",
+   "sha1": "d6f579d38dfe5ba36660a1cdccc614d4f27c9a59"
+  },
+  {
+   "kind": "photograph",
+   "title": "Mona Vale, Christchurch.jpg",
+   "author": "W. Cleal; Archives New Zealand, AAQT 6539 W3537 192 / B16984",
+   "licence": "CC-BY-2.0",
+   "url": "https://commons.wikimedia.org/wiki/File:Mona_Vale,_Christchurch.jpg",
+   "date": "1979-08",
+   "used_for": "measured, with its camera worked out from LiDAR together with the five others: the entrance side: the two gables, the bay window, the arches and the tall window",
+   "sha1": "cd06fb7c5e698984425d062d2f88bfb15539691b"
+  },
+  {
+   "kind": "photograph",
+   "title": "Karewa, Christchurch.jpg",
+   "author": "Photographer unidentified; the National Library of New Zealand's collection is the source that Wikimedia Commons gives. Public domain by age: it was taken in the 1900s, and New Zealand's term for a photograph of that age was 50 years from when it was taken. Wikimedia Commons marks it as public domain in New Zealand",
+   "licence": "public domain",
+   "url": "https://commons.wikimedia.org/wiki/File:Karewa,_Christchurch.jpg",
+   "date": "1900s",
+   "used_for": "measured, with its camera worked out from LiDAR together with the five others: the entrance side and the west side: the gables, the arches, the windows, the timbers of the wing",
+   "sha1": "c2bcfa1f9c011fc6811c488c2e9765ba58c87b9b"
+  }
+ ],
+ "accuracy": [
+  "A median of 0.05 m and an RMSE of 0.11 m from 12,404 LiDAR points of 2021 higher than 11.8 m (2 m over the lawn), measured in any direction, that the survey marks as building and that lie over the model. 95% are within 0.22 m. The model was shaped from the same points, so this isn't an independent test.",
+  "The shape that today's code makes from the same LiDAR has a median of 0.06 m and an RMSE of 1.15 m. It follows the roofs well where it has them, but it starts from OpenStreetMap's outline, which lies about 5 m too far west. So it leaves out the eastern edge of the house and builds the trees at the south end as towers.",
+  "By part, as RMSE: 0.06 m on the carriage porch, 0.09 m on the main house, 0.11 m on the wing, 0.12 m on the chimneys, 0.20 m on the low parts on the east.",
+  "The known corners fall within 1 to 4 pixels (RMS) in the six photographs, which are 800 to 3,840 pixels wide.",
+  "The south wing is about 5 m longer in the LiDAR of 2021 than in the photograph of the 1900s. No open photograph shows the new end. It has the timbers and the window of the old one, moved, over a plain brick wall.",
+  "No open photograph shows the east side or the low parts there. They have no windows, and their walls are plain. The open shelter with the flat roof is known only from LiDAR, and its posts are a guess.",
+  "The depth of the balcony and of the space behind the arches is judged by eye: 1.4 m and 1.6 m.",
+  "Simplified: the leaded panes, the teeth of the ridge tiles, the lamps, the pipes, the ropes, the ramp and the fire stair on the east side are left out. The railings have a simpler pattern of the same kind, and the pointed timbers under the garden windows are straight.",
+  "Colours: judged from the photographs of 2006, 2008 and 2020. The white railing and the white boards of the west gable are as in 2006."
+ ],
+ "rights": {
+  "architects": [
+   {
+    "name": "Joseph Clarkson Maddison",
+    "died": 1923,
+    "note": "Named as the architect by Heritage New Zealand Pouhere Taonga's list entry No. 283."
+   }
+  ],
+  "design_copyright": "Expired. The house was built in 1899 and 1900 as Karewa, for Frederick Waymouth. Maddison died in 1923, which is past New Zealand's term (life plus 50 years) and the policy's test, life plus 70. Later parts that the model shows and whose designers we don't know: the carriage porch and the low roof beside it (after the photograph of the 1900s and before that of 1979), the longer end of the south wing, the low parts and the shelter on the east. They are plain, and the porch repeats the house's own cornice and piers. If the designer of any of them died after 1956, that part may still be in copyright. These parts are plain shapes. They rest on New Zealand's freedom of panorama, under the project owner's general rule, and can be left out if someone objects. The house was repaired after the earthquakes of 2010 and 2011 and opened again in November 2016; the pages that we read name no designer of the repairs.",
+  "panorama_table": "Wikimedia Commons, Freedom of panorama table, New Zealand, Buildings: yes (read 31 December 2026). Needed only if an unnamed designer of the later parts still has rights in them.",
+  "heritage_law": "On the New Zealand Heritage List as No. 283, Category 1, since 7 April 1983. A listing covers work on the building, not models of it.",
+  "trademarks": "Not searched yet. The New Zealand register asks for a captcha, and we don't get round those. The project's owner makes the search by hand (row T39 of issue #361).",
+  "other": "The garden, the gatehouse, the bathhouse and the fernery aren't in the model. The list entry that we read names no iwi, pā, burial ground or wāhi tapu here. The model has no signs or logos.",
+  "owner_terms": "Owned by Christchurch City Council. We found no terms about pictures of its outside.",
+  "archived": "Copies of the photographs' licence details, read on 1 January 2027, are kept by the docs agent outside the repository."
+ },
+ "decision": {
+  "outcome": "use with conditions",
+  "design": "expired",
+  "opt_in": true,
+  "remove_on_request": true,
+  "release_alone": "after letters",
+  "conditions": [
+   "A letter goes to the building's owner before the model is released on its own, for example on Zenodo.",
+   "The building's name and shape are not used in the project's branding, product names, logos or thumbnails, and nothing suggests that its owner endorses the project."
+  ],
+  "filled_by": "docs agent, 1 January 2027",
+  "approved_by": "The project's owner, in general: 'I would like us to do a range of models for key buildings' (hub #65, 22:16 UTC 30 December 2026). After seeing the batch of ten models that this one is in: 'All OK to include under the usual terms.' (hub #65, 00:09 UTC 1 January 2027).",
+  "second_check": "Passed. styles agent, 31 December 2026 (19:30 UTC). Rights and sources checked against the landmark policy (section 6.3); the licence, author and sha1 of its 6 Wikimedia Commons inputs confirmed on Commons the same day (CC0, CC BY 4.0, CC BY 2.0 three times, one photograph of the 1900s public domain by age; none share-alike). Maddison's design has expired (d. 1923). The later carriage porch, south-wing end and low east parts have no named designer. They are plain, rest on freedom of panorama under the owner's rule, and the open point is kept.",
+  "open_points": [
+   "Who designed the carriage porch, the longer end of the wing and the low parts on the east, and when, isn't known. The letter asks.",
+   "The search of New Zealand's trade mark register, which the project's owner makes (row T39 of issue #361)."
+  ]
+ },
+ "checked": "2027-01-01"
+}
