@@ -2,6 +2,16 @@
 
 All notable changes to 3DGeo-Tiles are recorded here. The format loosely follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions follow [Semantic Versioning](https://semver.org); see `VERSIONING.md` for the project's policy and why it starts at 0.1.0.
 
+## [0.314.1] — 2027-01-01
+
+### Added
+- **Ten more models of landmark buildings in New Zealand:** the Old Government Building, the Antigua Boat Sheds and McLean's Mansion in Christchurch, Alberton and St Paul's Church in Auckland, St Mary's Basilica in Invercargill, the Criterion Hotel in Oamaru, the Landing Service Building in Timaru, St Gerard's Church and Monastery in Wellington, and Mansion House on Kawau Island. They are made from open LiDAR and photographs, each with a record of its sources and rights (ADR 0156). No build uses them yet, so no product changes.
+
+## [0.314.0] — 2027-01-01
+
+### Changed
+- **Tanks, silos, water towers and glasshouses get their own look** (landmark library 0.49.0, #464). A `building=conservatory` now takes the glasshouse look, with glass walls. `man_made=silo` and `man_made=storage_tank` take the silo look, so tanks lose their band of windows and get plain walls. A new `water-tower` look (concrete panels, a flat roof, portrait windows) matches `man_made=water_tower` before the silo look. Only styled products change. Conservatory roofs keep their observed colour until a glass roof material exists.
+
 ## [0.313.2] — 2027-01-01
 
 ### Fixed
