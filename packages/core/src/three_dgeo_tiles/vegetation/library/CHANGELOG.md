@@ -2,6 +2,10 @@
 
 The `trees` library's own versions (see `README.md`). Package versions are in the repository's `CHANGELOG.md`.
 
+## [1.51.0]
+### Changed
+- **Prayer plant (`prayer_plant`, *Goeppertia*), model version 1.1.0:** its leaf stalks are thicker (18 mm at the foot, was 12) and darker. From about 5 m they were thinner than a pixel and had the ground's colour, so the leaves seemed to float. The new thickness and colour are judgements, as the old ones were. Still 112 triangles.
+
 ## [1.50.0]
 ### Changed
 - **Ten grasses drawn leaf by leaf** (`grass_models.py`; the owner's yes on hub #65, 1 January 2027). They still had a placeholder picture, and stood as brown or green stumps close up. Triangle counts don't change.
