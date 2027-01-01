@@ -60,6 +60,7 @@ Models of well-known buildings that the project has made itself. [ADR 0156](../d
 | St Gerard's Church and Monastery | Wellington | 0.11 m in any direction; on a later survey, 95% of the cells of the roofs are within 0.25 m | 0.29 m; 89% of the cells | 10,152 | Design out of copyright; later windows by an unknown designer: opt-in, removed on request |
 | Mansion House | Kawau Island | 0.10 m in any direction; on an earlier survey, 84% of the cells of the roofs are within 0.25 m | 0.30 m; 78% of the cells | 14,830 | Design out of copyright; restoration by an unknown designer: opt-in, removed on request |
 | McLean's Mansion (Holly Lea) | Christchurch | 0.07 m in any direction; on a later survey, 85% of the cells of the roofs are within 0.25 m | 0.30 m; 82% of the cells | 14,928 | Design out of copyright; restoration by an unknown designer: opt-in, removed on request |
+| Chief Post Office (former) | Christchurch | 0.12 m in any direction; on a later survey, 89% of the cells of the roofs are within 0.25 m | 0.27 m; 73% of the cells | 13,022 | Design out of copyright; repair by an unknown designer: opt-in, removed on request |
 | ChristChurch Cathedral, before the 2011 earthquakes (the default) | Christchurch | 0.18 m on the roofs that still stand | 0.21 m on the same roofs; no tower or west front, which are gone | 14,698 | Out of copyright; opt-in and removed on request |
 | ChristChurch Cathedral, as surveyed in December 2024 | Christchurch | 0.15 m (median, not RMSE) from a 1 m grid | 0.31 m (median) | 7,954 | As above |
 
@@ -1416,3 +1417,30 @@ Distance from the LiDAR points of January 2021 that count as building, in any di
 - **What it adds:** the two towers with their domes, the shaped gable, the porch on its columns, the bays, the balustrade, the skylights, and three flights of steps.
 - **Colours:** from the aerial photograph of March 2025. The restoration wasn't finished then.
 - **Simplified:** the brackets are plain corners, the balusters are three-sided, and the zigzag ribs of the domes are left out.
+
+## Chief Post Office, Christchurch
+
+![Left: a grey block with a lump for the tower and three tall thin slabs at the back. Right: the model, a brick building with white stonework, gables, rows of pointed and arched windows, and a clock tower with a small open turret](../evidence/building-models/chief-post-office-christchurch-current-code.jpg)
+
+*Left: what the code makes today from the LiDAR of January 2021. Right: the model, from Cathedral Square. Drawn with a simple script, not in the viewer. LiDAR: Christchurch City Council, Environment Canterbury and Toitū Te Whenua Land Information New Zealand, CC BY 4.0.*
+
+The former Chief Post Office in Cathedral Square, designed by William Henry Clayton in 1877 and finished in 1879. Pierre Finch Martineau Burrows took over after Clayton's death, and added the western part of the north front with its third gable in 1907. The building was repaired and strengthened in the early 2020s.
+
+Distance from the LiDAR points, in any direction, in metres:
+
+| Part | Points | The model, RMSE | Today's code on LiDAR of 2021, RMSE | Today's code on LiDAR of 2015, RMSE |
+|---|---|---|---|---|
+| All points | 30,033 | 0.12 | 0.27 | 0.17 |
+| The main roofs | 28,892 | 0.12 | 0.18 | 0.14 |
+| The tower above the roofs | 221 | 0.05 | 1.44 | 0.64 |
+| The south wing | 516 | 0.07 | 1.00 | 0.28 |
+| The walls and the rest | 404 | 0.15 | 0.79 | 0.51 |
+
+- **Two surveys:** the tower and the south wing stood under scaffolding in January 2021. Their points come from the survey of October and November 2015 (Environment Canterbury, CC BY 3.0 NZ), and the others from 2021. That is why the code does badly there on the LiDAR of 2021.
+- **The slabs at the back:** the map outline touches the office block behind, so today's code raises three thin slabs to 39 m. The model has none.
+- **A later check:** on a 1 m grid of December 2024 and January 2025, 89% of 924 cells of the roofs are within 0.25 m of the model, and 73% of today's shape. We used that grid to decide which small housings had gone and where the new canopy is, so it isn't fully independent.
+- **The windows:** from three photographs of 2020, 2022 and 2025, whose cameras were worked out from LiDAR. Trees hide the windows under the middle gable of the north front, so their spacing is an assumption.
+- **The clocks:** photographs show clocks on the east and north sides of the tower, and old ones on the south side. The one on the west side is an assumption.
+- **What it adds:** the fronts with their gables, windows, cornices and corner stones, the porch, the clock tower with its open turret, and the glazed canopy over the yard.
+- **The back is plain:** the office block hides most of it, and no photograph shows it.
+- **Simplified:** the royal arms are a plain gold shape, the worked corner stones are plain blocks, and the glass isn't set back into the wall.
