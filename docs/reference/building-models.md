@@ -66,6 +66,7 @@ Models of well-known buildings that the project has made itself. [ADR 0156](../d
 | Sign of the Kiwi | Christchurch | 0.03 m in any direction; 0.04 m from another survey, of 2019 | 0.62 m, a flat block: the survey calls this roof vegetation | 2,310 | Design out of copyright; changes of the 1950s and the repair of 2015 to 2017 by unknown designers: opt-in, removed on request |
 | Broadgreen Historic House | Nelson | 0.06 m in any direction; 0.07 m from another survey, of 2022 | 0.27 m | 7,436 | Design out of copyright: opt-in, removed on request |
 | Melanesian Mission House | Auckland | 0.03 m in any direction; 0.06 m from another survey, of 2016 | 0.57 m, mostly because the map outline lies about 3 m too far north | 13,802 | Design out of copyright; restored in 1928 and 2017: opt-in, removed on request |
+| Ophir Post Office | Ophir | 0.03 m in any direction | 0.30 m | 9,586 | Design out of copyright; a small extension of 1978 may not be: opt-in, removed on request |
 | ChristChurch Cathedral, before the 2011 earthquakes (the default) | Christchurch | 0.18 m on the roofs that still stand | 0.21 m on the same roofs; no tower or west front, which are gone | 14,698 | Out of copyright; opt-in and removed on request |
 | ChristChurch Cathedral, as surveyed in December 2024 | Christchurch | 0.15 m (median, not RMSE) from a 1 m grid | 0.31 m (median) | 7,954 | As above |
 
@@ -1576,3 +1577,31 @@ Distance from the LiDAR points of 2024, in any direction, in metres:
 - **The photographs are older than the restoration of 2017,** which brought back some missing ornaments. We don't know which ones, so the model doesn't have them.
 - **Not seen in an open photograph:** the south side, which plants hide. It has stones and no openings in the model.
 - **Left out:** the fence, the signs, the plants, a metal pipe by the back chimney, and the separate buildings, among them the restaurant of 2017.
+
+## Ophir Post Office
+
+![Left: a plain grey block with a hipped roof. Right: the model, a small stone building with a red roof, five arches under a low gabled parapet, three dark windows and a chimney](../evidence/building-models/ophir-post-office-current-code.jpg)
+
+*From the north-west. Left: what today's code makes from the map outline and LiDAR. Right: the model. Drawn with a simple script, not in the viewer. LiDAR: Otago Regional Council and Toitū Te Whenua Land Information New Zealand, CC BY 4.0.*
+
+A schist post office of 1886 in a small goldfields town in Central Otago, designed by the Public Works Department. It is our smallest model: about 8 by 6 m, with an arcade of five arches towards the street.
+
+Distance from the LiDAR points of 2022, in any direction, in metres:
+
+| Part | Points | The model, RMSE | Today's code, RMSE |
+|---|---:|---:|---:|
+| All points | 282 | **0.03** | **0.30** |
+| The main roof | 209 | **0.02** | **0.23** |
+| The additions at the back | 40 | **0.02** | **0.28** |
+| The parapet | 18 | **0.05** | **0.17** |
+| The entry at the left | 9 | **0.08** | **0.09** |
+| The chimney | 6 | **0.14** | **1.35** |
+
+- **Few points:** LiDAR is sparser here than in the cities, and only 6 points hit the chimney. Its size comes from the photographs.
+- **Two surveys were used together.** The survey of 2016 lies 0.13 m lower than that of 2022, at the roof as at the ground, so we raised it by that much. Neither is an independent test.
+- **The outline on the map** lies about 1 m too far east.
+- **The arcade** comes from two photographs whose cameras we worked out. Widths and heights are good to about 0.03 m, and how far it stands out to about 0.1 m.
+- **The stones are a pattern,** in rows like the real ones.
+- **Rights:** the design was made for the Crown, whose copyright of 100 years ended with 1986. Heritage New Zealand lists a small extension for a toilet in 1978, by a designer it doesn't name.
+- **Not seen in an open photograph:** the back and the left side. Their roofs are measured, but the walls of the two additions are plain.
+- **Left out:** the words and the year on the parapet, the signs, the corrugations of the roof and the fence.

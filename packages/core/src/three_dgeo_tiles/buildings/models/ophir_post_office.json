@@ -1,0 +1,134 @@
+{
+ "name": "ophir_post_office",
+ "title": "Ophir Post Office",
+ "city": "Ophir",
+ "country": "NZL",
+ "completed": 1886,
+ "ids": {
+  "osm": [
+   "w1211076829"
+  ],
+  "wikidata": "Q79312431",
+  "overture": [
+   "c0ad93e4-ace5-4110-94fd-e3d2d52c8f78"
+  ]
+ },
+ "anchor": {
+  "lon": 169.6024907,
+  "lat": -45.1103033,
+  "region": "nz",
+  "horizontal_crs": "EPSG:2193",
+  "easting": 1332739.0,
+  "northing": 4999179.0,
+  "vertical_crs": "EPSG:7839",
+  "height_m": 296.87,
+  "height_reference": "NZVD2016; the ground before the front, by the LiDAR of 2022",
+  "method": "A whole-metre point inside the building. The direction comes from the planes of the roof in LiDAR"
+ },
+ "height_m": 5.42,
+ "model_licence": "CC-BY-4.0",
+ "model_credit": "3DGeo-Tiles building models",
+ "capture_method": "Measured from LiDAR and modelled in code.",
+ "made_by": "Written as code by the project's docs agent (Claude Opus 5.6) from the inputs listed here, 1 January 2027. No other 3D model was used or opened.",
+ "inputs": [
+  {
+   "kind": "lidar",
+   "title": "Central Otago, Otago, New Zealand 2022-2023 LiDAR (NZ22_Otago), tile CL2_CC14_2022_1000_1619",
+   "author": "Otago Regional Council, Toitū Te Whenua Land Information New Zealand (2023); collected by AAM, distributed by OpenTopography and LINZ",
+   "licence": "CC-BY-4.0",
+   "url": "https://doi.org/10.5069/G9X34VP5",
+   "date": "2022-07-06 UTC (from the time stamps of the points)",
+   "used_for": "position and direction; the roofs, the parapet, the chimney, the additions at the back and the ground; the heights and distances from which the cameras of the photographs were worked out"
+  },
+  {
+   "kind": "lidar",
+   "title": "Otago, New Zealand 2016 LiDAR (NZ16_Otago), tile CL2_CC14_2016_1000_1619",
+   "author": "Toitū Te Whenua Land Information New Zealand (2019); collected by Aerial Surveys, distributed by OpenTopography and LINZ",
+   "licence": "CC-BY-4.0",
+   "url": "https://doi.org/10.5069/G9F47M7K",
+   "date": "2016-03-02 to 2016-04-10 (the whole survey)",
+   "used_for": "the same roofs, together with the survey of 2022. Its heights lie 0.13 m lower here, at the roof as at the ground, and were raised by that much"
+  },
+  {
+   "kind": "photograph",
+   "title": "Otago 0.1m Urban Aerial Photos (2023-2024), tile CC14_1000_1619",
+   "author": "Otago Regional Council, Woolpert, Toitū Te Whenua Land Information New Zealand",
+   "licence": "CC-BY-4.0",
+   "url": "https://nz-imagery.s3-ap-southeast-2.amazonaws.com/otago/otago_2023-2024_0.1m/rgb/2193/collection.json",
+   "date": "2023-10-24 to 2024-02-17 (UTC; the whole survey)",
+   "used_for": "the width of the two additions at the back, which LiDAR gives only to 0.3 m; viewed for the layout of the roofs",
+   "sha1": "0310308d75142f11e5fcaf9542173621005d2ac4"
+  },
+  {
+   "kind": "photograph",
+   "title": "Ophir Post Office.jpg",
+   "author": "Zaqrfv",
+   "licence": "public domain",
+   "url": "https://commons.wikimedia.org/wiki/File:Ophir_Post_Office.jpg",
+   "date": "2005-07",
+   "used_for": "measured, with its camera worked out from LiDAR: the front, the chimney and the entry; colours. Its author released it into the public domain",
+   "sha1": "b1b8c2c23f4dcf6bcf1d4e8ee1871ffe0f601fe2"
+  },
+  {
+   "kind": "photograph",
+   "title": "Houses In Pretty Little Town Of Ophir II.jpg",
+   "author": "Ingolfson",
+   "licence": "CC0-1.0",
+   "url": "https://commons.wikimedia.org/wiki/File:Houses_In_Pretty_Little_Town_Of_Ophir_II.jpg",
+   "date": "2011-04",
+   "used_for": "measured, with its camera worked out from LiDAR: the west side and the depth of the front",
+   "sha1": "068060e0be5090b31c2dd1525c45f2dc411dcffd"
+  },
+  {
+   "kind": "photograph",
+   "title": "Post&Telecraph Office Ophir.jpg",
+   "author": "Ischa1",
+   "licence": "public domain",
+   "url": "https://commons.wikimedia.org/wiki/File:Post%26Telecraph_Office_Ophir.jpg",
+   "date": "2010-02-17",
+   "used_for": "viewed: the consoles, the mouldings and the parapet from close by. Its author released it into the public domain",
+   "sha1": "c61323050c2961ec62d3230e11395e1b50302a41"
+  }
+ ],
+ "accuracy": [
+  "282 LiDAR points of 2022 on the roofs, the parapet and the chimney: a median of 0.02 m and an RMSE of 0.03 m, measured in any direction; 90% are within 0.04 m. All points above the eaves of the low parts are counted. The model was shaped from the same points, so this isn't an independent test.",
+  "The 151 points of March and April 2016 give an RMSE of 0.05 m, after their heights were raised by 0.13 m. They were used for the roof's shape too.",
+  "The chimney: only 6 points of 2022 hit it (RMSE 0.14 m), and points at an edge spread outwards. Its width and its mouldings come from the photographs, to about 0.05 m.",
+  "The front: about 0.03 m across and up. The five arches are drawn at one spacing and one size, which the photograph confirms to 0.03 m. How far the arcade stands out is less sure, about 0.1 m.",
+  "The edge of the entry's roof at the left: about 0.1 m. Nine points hit it, and the front slope comes from one photograph.",
+  "The stones are a pattern made by the code, in rows like the real ones, with about their sizes and colours.",
+  "Not seen in an open photograph: the back and the left side. Heritage New Zealand says that the stone there is unworked schist. The two additions at the back have plain walls in a colour that is a guess, and no doors or windows.",
+  "Left out: the words and the year on the parapet, the enamel sign, the notices, the corrugations of the roof, the wire brackets on the gutter, the fence and a low store beside the west addition.",
+  "The height counts the chimney."
+ ],
+ "rights": {
+  "architects": [],
+  "design_copyright": "Expired. Heritage New Zealand says that the building \"was designed by the Public Works Department for the Post and Telegraph Department\" and names nobody. A design made for the Crown is protected for 100 years in New Zealand, which ended with 1986. The two architects of the department at that time whom we know from other buildings have been dead for more than 70 years as well (Pierre Burrows, died 1920; John Campbell, died 1942). Its entry also says that there are \"two small additions to the back of the building\", without a date, and lists for 1978 an \"Extension to provide internal toilet and restoration programme\", without a designer. We take one of the two additions to be that extension. It is a plain box with a sloping roof. If its design, or anything of the restoration of 1978, were in copyright, the building stands in the open as a work of architecture, and freedom of panorama is the ground for that, as the owner of the project accepted for other buildings.",
+  "panorama_table": "Wikimedia Commons, Freedom of panorama table, New Zealand, Buildings: yes (read 31 December 2026). Needed only for the extension of 1978.",
+  "heritage_law": "On the New Zealand Heritage List as No. 341, Ophir Post Office, Historic Place Category 1, entered 22 November 1984. A listing covers work on the building, not models of it.",
+  "trademarks": "Not searched yet. The New Zealand register asks for a captcha, and we don't get round those. The project's owner makes the search by hand (row T61 of issue #361).",
+  "other": "The building has served as a postal agency. The model leaves out its name, the year and the signs. Heritage New Zealand's entry has a heading for associated iwi, hapū and whānau, with nothing under it. Wikipedia names Ngāi Tahu as the local iwi of Ophir. Neither page calls this site a pā, a burial ground or a wāhi tapu.",
+  "owner_terms": "Heritage New Zealand Pouhere Taonga: its forerunner, the New Zealand Historic Places Trust, took over the building from the Post Office on 1 September 1976 (list entry). It says on its website (read 31 December 2026) that visitors may take pictures 'within and around' its properties for private purposes, and that such images 'may not be sold commercially or displayed publicly' without its permission. We took no photographs there. We used other people's open photographs, taken from the street. Its logo and name are protected and are not used.",
+  "archived": "Copies of the photographs' licence details, read on 1 January 2027, are kept by the docs agent outside the repository."
+ },
+ "decision": {
+  "outcome": "use with conditions",
+  "design": "expired",
+  "opt_in": true,
+  "remove_on_request": true,
+  "release_alone": "after letters",
+  "conditions": [
+   "A letter goes to the building's owner before the model is released on its own, for example on Zenodo.",
+   "The building's name and shape are not used in the project's branding, product names, logos or thumbnails, and nothing suggests that its owner endorses the project."
+  ],
+  "filled_by": "docs agent, 1 January 2027",
+  "approved_by": null,
+  "second_check": "Passed. styles agent, 1 January 2027. Rights and sources checked against the landmark policy (section 6.3); the licence, author and sha1 of its 3 Wikimedia Commons photographs confirmed on Commons the same day (two in the public domain, one CC0; none share-alike). The Crown's 100 years from 1886 ended with 1986, before the Copyright Act 1994, which doesn't revive it. The extension of 1978 is a plain box, with panorama as the fallback.",
+  "open_points": [
+   "The project's owner has not seen this model yet.",
+   "Who designed the extension of 1978 isn't known. The letter asks.",
+   "The search of New Zealand's trade mark register, which the project's owner makes (row T61 of issue #361)."
+  ]
+ },
+ "checked": "2027-01-01"
+}

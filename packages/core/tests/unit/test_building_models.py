@@ -76,6 +76,7 @@ DIGESTS = {
     "sign_of_the_kiwi": "9b0aa5d853c0d69d",
     "broadgreen_house": "f3714e9c717a239c",
     "melanesian_mission": "39ee7ab226b96b7b",
+    "ophir_post_office": "2ff5e6130f8921a2",
 }
 
 
@@ -1407,6 +1408,31 @@ def test_melanesian_mission_matches_its_measurements() -> None:
     assert cap[:, 2].max() == pytest.approx(9.71, abs=0.01)
     corner = cap[cap[:, 1].argmin()]
     assert corner[0] == pytest.approx((cap[:, 0].min() + cap[:, 0].max()) / 2, abs=0.01)
+
+
+def test_ophir_post_office_matches_its_measurements() -> None:
+    """The hipped roof, the parapet and the low roofs from LiDAR, and the five arches, in the
+    building's own axes: x to the right seen from the street, y into the building."""
+    m = models.build("ophir_post_office").placed(-192.24, (0, 0), 0)
+    roofs = [s.vertices for s in m.solids if s.material == "roof"]
+    main = max(roofs, key=lambda v: float(np.ptp(v[:, 0]) * np.ptp(v[:, 1])))
+    ridge = main[main[:, 2] > 4.95]
+    assert sorted(ridge[:, 0]) == [pytest.approx(-0.03, abs=0.01), pytest.approx(2.17, abs=0.01)]
+    eaves = (main[:, 0].min(), main[:, 0].max(), main[:, 1].min(), main[:, 1].max())
+    assert eaves == tuple(pytest.approx(v, abs=0.01) for v in (-2.97, 5.24, -3.26, 2.86))
+    # the additions at the back fall 1 in 5
+    low = [v for v in roofs if v[:, 1].min() > 2.5]
+    assert sorted(float(v[:, 1].max()) for v in low) == [pytest.approx(4.5, abs=0.01), pytest.approx(5.0, abs=0.01)]  # noqa: E501  # fmt: skip
+    for v in low:
+        edge = v[v[:, 1] > v[:, 1].max() - 0.01]
+        assert edge[:, 2].max() == pytest.approx(2.71 - 0.2 * (v[:, 1].max() - 2.98), abs=0.01)
+    render = np.concatenate([s.vertices for s in m.solids if s.material == "render"])
+    gable = render[(render[:, 1] < -3.0) & (render[:, 2] > 4.0)]
+    assert gable[:, 2].max() == pytest.approx(4.15, abs=0.01)
+    # three sash windows and two panels of stone stand under the arches, 1.085 m apart
+    panes = [s.vertices for s in m.solids if s.material == "glass" and s.vertices[:, 1].max() < -2]
+    centres = sorted({round(float(v[:, 0].min() + v[:, 0].max()) / 2, 2) for v in panes})
+    assert centres == [pytest.approx(1.045 + k * 2.17, abs=0.01) for k in (-1, 0, 1)]
 
 
 def test_a_moulding_keeps_its_width_round_a_corner() -> None:
