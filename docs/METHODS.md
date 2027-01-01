@@ -2091,7 +2091,7 @@ From the style profile → `barrier.rules` (default style; `switzerland` and `lu
 | `house_area_m2` | [60, 400] | Footprints in this area range are houses. |
 | `front_setback_m` | 2.5 | Streets are widened by this (footpath and verge) before they cut the residential zone into blocks. |
 | `front_max_m` | 8.0 | A plot-rim segment whose midpoint is within this distance of a street is a front. OSM residential polygons often stop several metres short of the road, so a fixed setback alone missed most fronts. |
-| `reach_m` | 30 | Lines are kept only within this distance of a house in the block. |
+| `reach_m` | 30 (`sonoran.json`: 15) | Lines are kept only within this distance of a house in the block. |
 | `clearance_m` | 0.4 | Lines keep this clear of every building. |
 | `mapped_clear_m` | 1.5 | Rule lines keep this clear of mapped barriers. |
 | `driveway_gap_m` | 3.0 | Gap left in a front line. |
@@ -2206,7 +2206,7 @@ For each line, in feature-ID order, the generator is seeded by its feature ID:
 
 1. **Type:**
    - mapped lines keep their mapped type;
-   - a rule line with hedge evidence becomes `hedge`;
+   - a rule line with hedge evidence becomes `hedge`, unless the style sets `barrier.hedge_evidence` to false (`sonoran.json` does: the green along a plot line there is desert scrub);
    - a front line keeps its plot's type;
    - side and edge lines draw from `side_weights`.
 
@@ -2936,7 +2936,7 @@ A style profile is a data-only JSON document (`styles/*.json`). It holds the app
 | `canterbury.json` | 0.15.0 | NZ, NZ-CAN | yes | calibrated over Kaiapoi ([ADR 0027](decisions/0027-m10-canterbury-style.md)); rule `shelterbelt-conifers` ([ADR 0074](decisions/0074-tree-context-rules.md)); facade group from the archetype ([ADR 0077](decisions/0077-archetype-facade-groups.md)) |
 | `switzerland.json` | 0.4.0 | CH, CH-ZH | yes | [ADR 0040](decisions/0040-zurich-poc.md); facade group from the archetype ([ADR 0077](decisions/0077-archetype-facade-groups.md)) |
 | `luxembourg.json` | 0.1.1 | LU | yes | calibrated over Luxembourg City with the Swiss profile as the base ([ADR 0048](decisions/0048-luxembourg-style.md)) |
-| `sonoran.json` | 0.2.0 | US, US-AZ | yes | roofs, roads and crowns measured over Tucson; arid trees ([ADR 0068](decisions/0068-arid-vegetation.md)), facades by hand ([ADR 0070](decisions/0070-sonoran-facades.md)), rule `compact-adobe` ([ADR 0072](decisions/0072-context-rules.md)) |
+| `sonoran.json` | 0.3.0 | US, US-AZ | yes | roofs, roads and crowns measured over Tucson; arid trees ([ADR 0068](decisions/0068-arid-vegetation.md)), facades by hand ([ADR 0070](decisions/0070-sonoran-facades.md)), rule `compact-adobe` ([ADR 0072](decisions/0072-context-rules.md)) |
 | `eastern-ontario.json` | 0.2.0 | CA, CA-ON | yes | Ottawa |
 | `amazon.json` | 0.3.0 | BR | yes | the two Amazon sites, without LiDAR |
 

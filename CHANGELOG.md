@@ -2,6 +2,15 @@
 
 All notable changes to 3DGeo-Tiles are recorded here. The format loosely follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions follow [Semantic Versioning](https://semver.org); see `VERSIONING.md` for the project's policy and why it starts at 0.1.0.
 
+## [0.311.0] — 2027-01-01
+
+### Changed
+- **The desert style draws no hedges from scrub, and no fences in open desert** (register row 64, #361). `styles/sonoran.json` 0.3.0: plot lines no longer become hedges because the photo shows green on them, and they stay within 15 m of a house, where the other styles have 30 m. At Catalina Foothills, hedges go from 19.5 km to 0 and all plot lines from 67.2 to 48.9 km; the walls between houses stay. Other styles give the same result as before.
+  - **Trees and house details** in builds with this style are drawn again at random, because the style's version is part of every random draw. Nothing measured changes.
+
+### Added
+- **Style key `barrier.hedge_evidence`** (optional, default true): false keeps plot lines from becoming hedges from the photo. Hedges mapped in OpenStreetMap stay (ADR 0038, update).
+
 ## [0.310.0] — 2027-01-01
 
 ### Fixed
