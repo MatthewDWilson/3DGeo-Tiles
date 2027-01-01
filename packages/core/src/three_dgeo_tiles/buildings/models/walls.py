@@ -31,6 +31,23 @@ def bow(half: float, rise: float, z: float, steps: int = 5) -> Section:
             for k in range(steps + 1)]  # fmt: skip
 
 
+def moved(path: Section, d: float, closed: bool = True) -> Section:
+    """A path on the plan moved ``d`` to its right, with its corners mitred."""
+    n = len(path)
+    out: Section = []
+    for k, (x, y) in enumerate(path):
+        ends = []
+        for i, j in ((k - 1, k), (k, k + 1)):
+            if closed or (i >= 0 and j < n):
+                (ax, ay), (bx, by) = path[i % n], path[j % n]
+                m = math.hypot(bx - ax, by - ay)
+                ends.append(((by - ay) / m, (ax - bx) / m))
+        (px, py), (qx, qy) = ends[0], ends[-1]
+        s = d / (1 + px * qx + py * qy)
+        out.append((x + (px + qx) * s, y + (py + qy) * s))
+    return out
+
+
 class Walls:
     """Adds boxes, wall plates and windows to a model, along its x and y axes. ``frame``
     is the material round windows."""
@@ -122,6 +139,23 @@ class Front(Walls):
         for k in range(n):
             j = (k + 1) % n
             tris += [(k, j, n + j), (k, n + j, n + k)]
+        self.m.add(material, v, tris)
+
+    def along(self, material: str, path: Section, out: float, z0: float, z1: float, closed: bool = True, deep: float = 0.06) -> None:  # noqa: E501  # fmt: skip
+        """A moulding along a path of walls, mitred at the corners: one solid, from ``deep``
+        inside the walls to ``out`` in front. The outside lies to the right of the path."""
+        a, b = moved(path, out, closed), moved(path, -deep, closed)
+        n = len(path)
+        v: list[Point] = [(*p, z) for o, i in zip(a, b, strict=True) for p, z in ((o, z0), (i, z0), (i, z1), (o, z1))]  # noqa: E501  # fmt: skip
+        tris: list[tuple[int, int, int]] = []
+        for k in range(n if closed else n - 1):
+            p, q = 4 * k, 4 * ((k + 1) % n)
+            for c in range(4):
+                d = (c + 1) % 4
+                tris += [(p + c, p + d, q + d), (p + c, q + d, q + c)]
+        if not closed:
+            e = 4 * (n - 1)
+            tris += [(0, 2, 1), (0, 3, 2), (e, e + 1, e + 2), (e, e + 2, e + 3)]
         self.m.add(material, v, tris)
 
     def put(self, part: Front, turn_deg: float, at: tuple[float, float]) -> None:

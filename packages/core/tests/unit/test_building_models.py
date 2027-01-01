@@ -9,7 +9,7 @@ import numpy as np
 import pytest
 
 from three_dgeo_tiles.buildings import models
-from three_dgeo_tiles.buildings.models import mesh
+from three_dgeo_tiles.buildings.models import mesh, walls
 
 OPEN = ("CC0-1.0", "CC-BY-4.0", "CC-BY-3.0", "CC-BY-2.5", "CC-BY-2.0", "public domain")
 #: A changed shape must be a decision: update this with the model.
@@ -72,6 +72,7 @@ DIGESTS = {
     "mcleans_mansion": "eb1e521a17352dfc",
     "chief_post_office_christchurch": "f40bcc61a15f6700",
     "kemp_house_kerikeri": "c583070e0b109a23",
+    "bank_of_otago_oamaru": "c08f498bb231e74e",
 }
 
 
@@ -1325,6 +1326,35 @@ def test_kemp_house_kerikeri_matches_its_measurements() -> None:
     front = [q.vertices.mean(0) for q in m.solids if q.material == "glass"]
     upper = sorted(c[0] for c in front if c[1] < -4.1 and c[2] > 8.5)
     assert upper == pytest.approx([-4.25, 0.08, 4.33], abs=0.02), "the upper windows of the front"
+
+
+def test_bank_of_otago_oamaru_matches_its_measurements() -> None:
+    """The gables and roofs from LiDAR, and the columns and windows from photographs, in the
+    bank's own axes: x to the right seen from Thames Street (south), y into the building."""
+    m = models.build("bank_of_otago_oamaru").placed(108.2, (0, 0), 0).placed(0, (0, 0), -7.6)
+    v = {n: np.concatenate([q.vertices for q in m.solids if q.material == n]) for n in ("stone", "iron", "pale iron", "glass")}  # noqa: E501  # fmt: skip
+    apex = v["stone"][v["stone"][:, 2] > 19.44]
+    assert np.allclose(apex[:, 0], 1.69, atol=0.01)
+    assert (apex[:, 1].min(), apex[:, 1].max()) == pytest.approx((-12.96, 0.11), abs=0.02), "a gable at each end"  # noqa: E501  # fmt: skip
+    ridge = v["iron"][v["iron"][:, 2] > 19.0]
+    assert (ridge[:, 0].mean(), ridge[:, 2].max()) == pytest.approx((1.81, 19.09), abs=0.02)
+    assert v["pale iron"][:, 2].max() == pytest.approx(12.54, abs=0.02), "the wing at the back"
+    shafts = [q.vertices for q in m.solids if len(q.vertices) == 3 * 36 + 2]
+    at = sorted((s[:, 0].min() + s[:, 0].max()) / 2 for s in shafts)
+    assert at == pytest.approx([-2.39, 0.33, 3.05, 5.77], abs=0.02), "four columns, evenly apart"
+    front = [q.vertices.mean(0) for q in m.solids if q.material == "glass" and q.vertices[:, 1].min() < -9.5]  # noqa: E501  # fmt: skip
+    for low, high in ((8.5, 11.9), (12.5, 15.5)):
+        assert sum(low < c[2] < high and c[0] < 9 for c in front) == 5, "five openings on a storey"
+
+
+def test_a_moulding_keeps_its_width_round_a_corner() -> None:
+    """``along`` follows a closed path as one solid, with its outside to the right."""
+    f = walls.Front("along")
+    f.along("stone", [(0, 2), (0, 0), (3, 0), (3, 2)], 0.5, 1.0, 1.2, deep=0.1)
+    (s,) = f.m.solids
+    assert mesh.open_edges(s) == 0
+    assert mesh.volume(s) == pytest.approx(0.2 * (4 * 3 - 2.8 * 1.8))
+    assert (s.vertices.min(0).tolist(), s.vertices.max(0).tolist()) == ([-0.5, -0.5, 1.0], [3.5, 2.5, 1.2])  # noqa: E501  # fmt: skip
 
 
 def test_parliament_house_pavilion_has_its_roof_below_its_parapet() -> None:
