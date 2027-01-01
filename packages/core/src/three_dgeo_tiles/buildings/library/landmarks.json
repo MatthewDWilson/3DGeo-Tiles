@@ -355,7 +355,7 @@
     "label": "Stone or brick church",
     "weight": 1.0,
     "eras": "1100-now",
-    "note": "Stone, brick and pale render of parish churches and chapels; tall narrow windows; steep slate or tile roof. Generic look given by OSM tag (ADR 0136), never a model of one building; colours: judgement blended at half share with a Commons photo check (27 Dec 2026, refs lm-church).",
+    "note": "Stone, brick and pale render of parish churches and chapels; tall narrow round-headed windows (ADR 0157: round heads about twice as common as pointed in open photographs); steep slate or tile roof. Generic look given by OSM tag (ADR 0136), never a model of one building; colours: judgement blended at half share with a Commons photo check (27 Dec 2026, refs lm-church).",
     "wall": {
      "material": "stone_ashlar",
      "palette": [
@@ -401,7 +401,7 @@
      "lightness": 0.1
     },
     "windows": {
-     "shape": "portrait",
+     "shape": "arched",
      "bay_m": 4.5,
      "storey_m": 8.0,
      "width": 0.25,
