@@ -90,7 +90,7 @@
     "note": "Named as the architect by Heritage New Zealand (List No. 5004), which gives 1863 to 1941. It calls the station a standard Class A design, which Troup updated in 1904, built here as a mirror image under John Mahoney, the foreman of works for the West Coast."
    }
   ],
-  "design_copyright": "Expired. Troup died in 1941, which is past New Zealand's term (life plus 50 years) and the policy's test, life plus 70. He designed it for New Zealand Railways, so it may count as a work of the Crown, whose term is 100 years from the making: the standard design dates from 1904, and the station was finished by October 1926, so that has passed too. Heritage New Zealand lists one later change to the outside: the front of the verandah was cut back to clear modern trains, without a year or a designer. We don't know when the annexe was built. If any later part were in copyright, the building stands in the open as a work of architecture, and freedom of panorama is the ground for that, as the owner of the project accepted for other buildings.",
+  "design_copyright": "Expired. Troup died in 1941, which is past New Zealand's term (life plus 50 years) and the policy's test, life plus 70. He designed it for New Zealand Railways, so it may count as a work of the Crown, whose term is 100 years from the end of the year of making. Counted from 1926, when this slightly larger, mirrored version was built, that ended with 2026. The standard design itself dates from 1904. Heritage New Zealand lists one later change to the outside of the building: the front of the verandah was cut back to clear modern trains, without a year or a designer. In 1958 the front of the platform, which isn't modelled, was renewed in concrete. We don't know when the annexe was built. If any later part were in copyright, the building stands in the open as a work of architecture, and freedom of panorama is the ground for that, as the owner of the project accepted for other buildings.",
   "panorama_table": "Wikimedia Commons, Freedom of panorama table, New Zealand, Buildings: yes (read 31 December 2026). Needed only for later parts.",
   "heritage_law": "On the New Zealand Heritage List as No. 5004, Moana Railway Station, Historic Place Category 1, entered 28 June 1990, and part of the Moana Railway Station Historic Area, No. 7054. A listing covers work on the building, not models of it.",
   "trademarks": "Not searched yet. The New Zealand register asks for a captcha, and we don't get round those. The project's owner makes the search by hand (row T72 of issue #361).",
@@ -110,10 +110,9 @@
   ],
   "filled_by": "docs agent, 2 January 2027",
   "approved_by": null,
-  "second_check": null,
+  "second_check": "Passed. styles agent, 2 January 2027. Rights and sources checked against both of Heritage New Zealand's entries; the licence and sha1 of the two Wikimedia Commons photographs and of the aerial tile confirmed. Its two suggestions, about counting the Crown term from 1926 and the platform of 1958, are in.",
   "open_points": [
    "The project's owner has not seen this model yet.",
-   "A second check of the rights and the sources.",
    "Who owns the building, and when the verandah was cut back and the annexe was built, isn't known. The letter asks.",
    "Before the model is released on its own, the letter asks which iwi or hapū hold mana whenua here, and asks them whether they object; the project's owner decides with their answer.",
    "The search of New Zealand's trade mark register, which the project's owner makes (row T72 of issue #361)."
