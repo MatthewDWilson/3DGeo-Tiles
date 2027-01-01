@@ -5,7 +5,6 @@ from __future__ import annotations
 
 import json
 from pathlib import Path
-from types import SimpleNamespace
 from typing import Any
 
 import numpy as np
@@ -15,6 +14,7 @@ import shapely
 import yaml
 
 from three_dgeo_tiles.buildings import solid, stage
+from three_dgeo_tiles.buildings.cityjson import Feature
 from three_dgeo_tiles.prepare.lidar import survey_has_classes
 
 X, Y = 1_570_000.0, 5_180_000.0
@@ -203,40 +203,57 @@ def test_the_ground_under_leaves_left_out_goes_too(tmp_path: Path) -> None:
     assert (pipe.arrays[0]["Classification"] == 2).sum() == len(seen)
 
 
+def _model(*corners: float) -> Any:
+    """Flat 5 x 10 m of roof at 6 m, and 5 x 10 m beside it from one height to another."""
+    low, high = corners
+    v = np.array(
+        [[0, 0, 6], [5, 0, 6], [5, 10, 6], [0, 10, 6], [5, 0, low], [10, 0, high], [10, 10, high],
+         [5, 10, low], [0, 0, 0]], dtype=float,
+    )  # fmt: skip
+    roof = [("RoofSurface", [np.array([0, 1, 2, 3])]), ("RoofSurface", [np.array([4, 5, 6, 7])])]
+    wall = [("WallSurface", [np.array([0, 1, 8])])]
+    ok = {"rf_success": True, "rf_extrusion_mode": "standard"}
+    return Feature("x", ok, v, {"2.2": roof + wall})
+
+
+def test_the_area_of_faces_beyond_the_points() -> None:
+    z = np.linspace(5.0, 7.0, 200)
+    assert solid.area_beyond(_model(6.0, 6.0), z, 2.0) == 0.0
+    assert solid.area_beyond(_model(6.0, 8.9), z, 2.0) == 0.0
+    assert solid.area_beyond(_model(6.0, 9.1), z, 2.0) == pytest.approx(50.0)
+    assert solid.area_beyond(_model(2.9, 6.0), z, 2.0) == pytest.approx(50.0)
+
+
 @pytest.mark.parametrize(
-    ("carried_on", "again", "want"),
-    [(9.9, 7.0, 9.9), (10.1, 7.0, 7.0), (10.1, 12.0, 10.1), (10.1, None, 10.1)],
+    ("carried_on", "again", "taken"),
+    [
+        (_model(6.0, 8.0), _model(6.0, 6.0), False),  # near the points: not made again
+        (_model(6.0, 12.0), _model(6.0, 6.0), True),  # a peak
+        (_model(0.0, 7.0), _model(6.0, 6.0), True),  # down to the ground (Tucson, 29378f4a)
+        (_model(0.0, 7.0), _model(6.0, 12.0), False),  # no better
+        (_model(0.0, 7.0), None, False),  # no model at all
+    ],
 )
-def test_a_peak_above_all_roof_points_is_made_again(
-    tmp_path: Path,
-    monkeypatch: pytest.MonkeyPatch,
-    carried_on: float,
-    again: float | None,
-    want: float,
+def test_a_face_carried_on_too_far_is_made_again(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, carried_on: Any, again: Any, taken: bool
 ) -> None:
-    """The roof points reach 7 m: a peak 3 m above them is too much, unless the other model
-    is higher still or there is none. A house that lost no ground isn't asked."""
-
-    def model(z: float) -> Any:
-        ok = {"rf_success": True, "rf_extrusion_mode": "standard"}
-        return SimpleNamespace(attributes=ok, vertices=np.array([[0.0, 0.0, z]]))
-
     def rerun(job: Any, work: Path, features: Any, polys: Any, limits: Any) -> None:
         assert list(polys) == ["house"] and limits == {"house": float("inf")}
         del features["house"]
         if again is not None:
-            features["house"] = model(again)
+            features["house"] = again
 
     monkeypatch.setattr(stage, "roofer_again", rerun)
     monkeypatch.setattr(solid, "ground_back", lambda laz, path: _touch(path))
-    features = {"house": model(carried_on), "other": model(30.0)}
-    points = {f: np.array([[0.0, 0.0, 7.0]]) for f in features}
+    other = _model(0.0, 30.0)  # lost no ground, so it isn't asked
+    features = {"house": carried_on, "other": other}
+    points = {f: np.column_stack([np.zeros((200, 2)), np.linspace(5, 7, 200)]) for f in features}
     trees = solid.Cleaned(tmp_path / "solid.laz", ground_out=["house"])
     polys = {f: _outline(0, 0, 10) for f in features}
-    stage.check_peaks({"solid_roofs": CFG}, tmp_path, features, polys, points, trees)  # type: ignore[arg-type]
-    assert features["house"].vertices[0, 2] == want
-    assert features["other"].vertices[0, 2] == 30.0
-    assert trees.peaks == (["house"] if want == 7.0 else [])
+    stage.check_carried_on({"solid_roofs": CFG}, tmp_path, features, polys, points, trees)
+    assert features["house"] is (again if taken else carried_on)
+    assert features["other"] is other
+    assert trees.ground_kept == (["house"] if taken else [])
 
 
 def _touch(path: Path) -> None:

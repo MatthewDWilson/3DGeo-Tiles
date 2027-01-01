@@ -29,8 +29,10 @@ kept only if it lies on, or just beside, a **solid surface**:
 
 6. Roofer cuts an outline where it finds ground points and no building points. So where
    leaves were left out inside an outline, the ground seen between them goes too, and the
-   nearest roof face is carried on to the outline. Should that give a peak more than
-   ``max_peak_m`` above every roof point, the building is made again with its ground.
+   nearest roof face is carried on to the outline. It can carry on the wrong
+   face, a steep one. So if faces that reach more than ``max_beyond_m`` above or below the
+   building's roof points cover more than ``max_beyond_share`` of the outline, the building
+   is made again with its ground, and the model with less of such faces stays.
 
 **In a survey with tree classes** some branches are left unclassified, and ``prepare``
 gives them the building class as well. There, only a model that stands well above its
@@ -61,6 +63,7 @@ from scipy.spatial import cKDTree
 from shapely.geometry.base import BaseGeometry
 
 from three_dgeo_tiles import crs
+from three_dgeo_tiles.buildings.cityjson import ROOF, Feature
 from three_dgeo_tiles.buildings.lod1 import MIN_LIDAR_POINTS
 from three_dgeo_tiles.buildings.roofer import LAZ_MARGIN_M
 from three_dgeo_tiles.prepare.lidar import survey_has_classes
@@ -176,9 +179,9 @@ class Cleaned:
     #: Buildings that keep all their points, because the rest is no leaves.
     structure: list[str] = field(default_factory=list)
     #: Buildings that lost ground points under the leaves, and of those the ones made
-    #: again with them (:func:`stage.check_peaks`).
+    #: again with them (:func:`stage.check_carried_on`).
     ground_out: list[str] = field(default_factory=list)
-    peaks: list[str] = field(default_factory=list)
+    ground_kept: list[str] = field(default_factory=list)
 
     def summary(self) -> dict[str, Any]:
         """For the QA report."""
@@ -188,9 +191,25 @@ class Cleaned:
             "buildings": len(self.left_out),
             "no_roof": sorted(self.no_roof),
             "structure": sorted(self.structure),
-            "peaks": sorted(self.peaks),
+            "ground_kept": sorted(self.ground_kept),
             "only_trees": sorted(f for f, ground in self.no_roof.items() if ground),
         }
+
+
+def area_beyond(model: Feature, roof_z: FloatArray, margin: float) -> float:
+    """The plan area of the roof faces (LoD2.2) that reach more than ``margin`` above the
+    highest or below the lowest of a building's roof points (P1, for the stray ones)."""
+    low, high = float(np.percentile(roof_z, 1)) - margin, float(roof_z.max()) + margin
+    total = 0.0
+    for kind, rings in model.surfaces.get("2.2", []):
+        if kind != ROOF:
+            continue
+        p = model.vertices[np.asarray(rings[0])]
+        if p[:, 2].min() < low or p[:, 2].max() > high:
+            total += shapely.Polygon(
+                p[:, :2], [model.vertices[np.asarray(r)][:, :2] for r in rings[1:]]
+            ).area
+    return total
 
 
 def ground_back(laz: Path, path: Path) -> None:
