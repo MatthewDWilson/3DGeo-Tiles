@@ -27,3 +27,7 @@
 
 - **Products from observed sources:** the same values. Only the schema version string changes, so their tiles fingerprints change.
 - **Tapajós:** it can be published without claiming LiDAR heights.
+
+## Update, 31 December 2026: estimated record heights (#467)
+
+A building height that Overture takes from a model's estimate (Microsoft ML Buildings, Google Open Buildings; the record's `sources` entry for `/properties/height`) also says `model`, not `overture`, so its evidence is modelled (ADR 0150). Under `unobserved: {mode: procedural}` it gives way, like a height measured on a modelled surface, to the pack's storeys or real neighbours, and is not used as a neighbour's height: review found such estimates off by metres at Ottawa (too high under trees, by a median of 3.7 m at 7 buildings; too low in the open, by a median of 2.7 m over 1,659 roofs). Under `drop` it is kept. In the latest cached build of every site, no building used such a height (review, 31 December), so no product changes yet.

@@ -17,7 +17,11 @@ kept only if it lies on, or just beside, a **solid surface**:
    small parts of the roof stay.
 4. An outline left with fewer than ``MIN_ROOF_POINTS`` has no roof that can be seen, if at
    least ``min_multi_share`` of its points come from pulses with several echoes, as leaves
-   give. With fewer, it is a small or rough roof, and keeps all its points.
+   give. With fewer, it is a small or rough roof, and keeps all its points. Where the
+   ground is seen as well, only trees stand there, unless the outline is larger than
+   ``only_trees_max_m2`` or mapped as something a laser passes through
+   (``see_through``: a greenhouse). Those keep all their points: at Tucson, nine
+   greenhouses and the open steel frame of a hall.
 5. What would be left out must look like leaves (:func:`leaves`): at least
    ``min_leaf_share`` of the points that stand over the solid roof come from pulses with
    several echoes. A spire, a tower or a plant room on the roof has few, and then the
@@ -54,12 +58,13 @@ from shapely.geometry.base import BaseGeometry
 from three_dgeo_tiles import crs
 from three_dgeo_tiles.buildings.lod1 import MIN_LIDAR_POINTS
 from three_dgeo_tiles.buildings.roofer import LAZ_MARGIN_M
+from three_dgeo_tiles.prepare.lidar import survey_has_classes
 
 FloatArray = npt.NDArray[np.float64]
 BoolArray = npt.NDArray[np.bool_]
 
 #: Points handled at a time.
-CHUNK = 200_000
+CHUNK = 50_000
 #: Planes steeper than this are walls (rise over run; about 75 degrees).
 MAX_SLOPE = 3.7
 #: Fewer roof points than this don't give a height (``lod1.MIN_LIDAR_POINTS``).
@@ -102,7 +107,7 @@ def solid_points(xyz: FloatArray, one_echo: BoolArray, cfg: Mapping[str, Any]) -
     xyz = xyz - np.floor(xyz.min(axis=0))
     tree = cKDTree(xyz)
     flat = np.zeros(n, dtype=bool)
-    near = np.empty((n, k), dtype=np.int64)
+    near = np.empty((n, k), dtype=np.int32)
     link = np.zeros((n, k), dtype=bool)
     for at in range(0, n, CHUNK):
         s = slice(at, at + CHUNK)
@@ -114,8 +119,9 @@ def solid_points(xyz: FloatArray, one_echo: BoolArray, cfg: Mapping[str, Any]) -
     if not len(seeds):
         return keep
     link &= flat[:, None] & flat[near]
-    i, j = np.nonzero(link)
-    graph = coo_matrix((np.ones(len(i), dtype=np.int8), (i, near[i, j])), shape=(n, n))
+    i = np.repeat(np.arange(n, dtype=np.int32), link.sum(axis=1))
+    graph = coo_matrix((np.ones(len(i), dtype=np.int8), (i, near[link])), shape=(n, n))
+    del near, link, i
     _, label = connected_components(graph, directed=False)
     cells = np.floor(xyz[seeds, :2] / AREA_CELL_M).astype(np.int64)
     cells = np.unique(np.column_stack([label[seeds], cells]), axis=0)
@@ -186,10 +192,23 @@ def ground_share(g: BaseGeometry, ground_xy: FloatArray) -> float:
     return len(want & seen) / len(want)
 
 
+def for_survey(cfg: Mapping[str, Any], histogram: Mapping[str, int]) -> Mapping[str, Any] | None:
+    """``cfg`` where the survey tells no trees apart, else None: the rule is then off.
+    ``histogram`` counts the survey's points by class before ``prepare`` adds any."""
+    return None if survey_has_classes(histogram, cfg["tree_classes"]) else cfg
+
+
 def clean(
-    laz: Sequence[str], polys: Mapping[str, BaseGeometry], cfg: Mapping[str, Any], path: Path
+    laz: Sequence[str],
+    polys: Mapping[str, BaseGeometry],
+    cfg: Mapping[str, Any],
+    path: Path,
+    kinds: Mapping[str, str | None] | None = None,
 ) -> Cleaned:
-    """Write the ground points and the solid building points around ``polys`` to ``path``."""
+    """Write the ground points and the solid building points around ``polys`` to ``path``.
+    Only classes 2 and 6 are written: nothing after this step in a batch reads another.
+    ``kinds`` gives the mapped class of each building."""
+    kinds = kinds or {}
     near = shapely.union_all([shapely.box(*g.buffer(LAZ_MARGIN_M).bounds) for g in polys.values()])
     parts = []
     for f in laz:
@@ -204,8 +223,10 @@ def clean(
         pipe = pdal.Pipeline(json.dumps(stages))
         if pipe.execute():
             a = pipe.arrays[0]
+            del pipe
             xyz = np.column_stack([a[c].astype(np.float64) for c in ("X", "Y", "Z")])
             parts.append((xyz, a["Classification"] == 6, a["NumberOfReturns"] <= 1))
+            del a
     out = Cleaned(path)
     xyz = np.concatenate([p[0] for p in parts]) if parts else np.zeros((0, 3))
     roof = np.concatenate([p[1] for p in parts]) if parts else np.zeros(0, dtype=bool)
@@ -217,6 +238,8 @@ def clean(
     tree = shapely.STRtree([polys[i] for i in ids])
     pi, fi = tree.query(shapely.points(xyz[:, :2]), predicate="within")
     m = len(ids)
+    # A point inside two outlines that overlap is in ``pi`` twice: where one of them keeps
+    # all its points, the other gets the shared ones back too. Rare, and harmless.
     total = np.bincount(fi[roof[pi]], minlength=m)
     kept = np.bincount(fi[solid[pi]], minlength=m)
     several = np.bincount(fi[(roof & ~one)[pi]], minlength=m)
@@ -226,7 +249,15 @@ def clean(
             solid[mine[roof[mine]]] = True
             continue
         seen = ground_share(polys[ids[k]], xyz[mine[~roof[mine]], :2])
-        out.no_roof[ids[k]] = seen >= float(cfg["min_ground_share"])
+        gone = seen >= float(cfg["min_ground_share"])
+        if gone and (
+            polys[ids[k]].area > float(cfg["only_trees_max_m2"])
+            or kinds.get(ids[k]) in cfg["see_through"]
+        ):
+            solid[mine[roof[mine]]] = True
+            out.structure.append(ids[k])
+            continue
+        out.no_roof[ids[k]] = gone
     order = np.argsort(fi, kind="stable")
     starts = np.searchsorted(fi[order], np.arange(m + 1))
     for k in np.flatnonzero((kept >= MIN_ROOF_POINTS) & (kept < total)):

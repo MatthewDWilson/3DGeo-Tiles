@@ -151,7 +151,7 @@ The shipped mixes cover all 14 of the world's biomes, and all of them are estima
    ```
    In the vegetation stage's `vegetation_qa.json`, `species_from_land` shows which mixes were used and for how many trees. `no_shape_match` counts the trees that a mix had no matching shape for. If it is high, add species of the missing shape.
 
-   In the ground cover stage's `groundcover_qa.json`, `from_land` shows the mix used for each kind of land. `unknown_models` lists the low plants that the stage couldn't place. Today that includes the two ferns that the shipped mixes name for temperate forest, so forest gets no low plants yet.
+   In the ground cover stage's `groundcover_qa.json`, `from_land` shows the mix used for each kind of land. `unknown_models` lists the low plants that the stage couldn't place: names that are not tuft models in the library (shrubs, for example, which the stage doesn't place yet). `forest_off_canopy` counts the forest plants left out because no tree stands near them.
 
 The stage files are under `$THREEDGEO_DATA_DIR/work/<aoi_id>/`, in `landcover/`, `vegetation/` and `groundcover/`.
 
@@ -305,7 +305,7 @@ Small plants are written in Python, and their leaf and flower pictures are usual
    ```
 6. **Run the tests** `test_furniture_models.py` and `test_furniture_rules.py`.
 
-**To see it in a build,** use a style with a `furniture` section. No shipped style has one. [`styles/README.md`](../styles/README.md) describes it.
+**To see it in a build,** build with `--style detailed`, or with a style of your own that has a `furniture` section. [`styles/README.md`](../styles/README.md) describes it.
 
 ## Changing how a stage works
 

@@ -281,6 +281,18 @@ def _features(product: Path) -> dict[str, Any]:
             return {}
         return {str(k): int(v) for k, v in sorted(Counter(frame[col].dropna()).items())}
 
+    from three_dgeo_tiles.evidence import COLUMNS as EVIDENCE
+
+    if all(c in df for c in EVIDENCE):  # ADR 0150 §3: the share of each value per layer
+        out["evidence"] = {
+            str(ftype): {
+                c.removeprefix("evidence_"): {
+                    k: round(n / len(g), 4) for k, n in sorted(Counter(g[c].dropna()).items())
+                }
+                for c in EVIDENCE
+            }
+            for ftype, g in sorted(df.groupby("feature_type"), key=lambda kv: str(kv[0]))
+        }
     b = df[df["feature_type"] == "building"]
     if len(b):
         hs = counts(b, "height_source")
@@ -527,7 +539,17 @@ def build_report(
             )
         thresholds += ground_surface_thresholds(tq.get("ground_vs_surface", {}))
         ac = tq.get("anchor_check", {})
-        if "h_minus_dem_m" in ac:
+        if "disc_median_m" in ac:  # ADR 0160: the chain over a disc, not one point
+            thresholds.append(
+                _threshold(
+                    "vertical.anchor",
+                    f"|median(mesh − DEM)| within {ac['disc_radius_m']:g} m of the anchor (m)",
+                    round(abs(ac["disc_median_m"]), 4),
+                    0.15,
+                    source="§5.1 vertical chain, ADR 0160",
+                )
+            )
+        elif "h_minus_dem_m" in ac:
             dev = round(abs(ac["h_minus_dem_m"] - ac["geoid_N_m"]), 4)
             thresholds.append(
                 _threshold(
@@ -846,6 +868,15 @@ def report_markdown(r: Mapping[str, Any]) -> str:
         ]
     lines += ["", "**Fallbacks:** " + f"{f['fallbacks']['count']:,} features"]
     lines += [f"- {k}: {n:,}" for k, n in f["fallbacks"]["top_reasons"].items()]
+    if ev := f.get("evidence"):  # ADR 0150 §3: share observed, modelled, invented
+        lines += ["", "**Evidence (observed / modelled / invented share):**", ""]
+        lines += ["| Type | position | shape | height | appearance |", "|---|---|---|---|---|"]
+        for ftype, by in ev.items():
+            cells = [
+                " / ".join(f"{by[c].get(v, 0):.0%}" for v in ("observed", "modelled", "invented"))
+                for c in ("position", "shape", "height", "appearance")
+            ]
+            lines.append(f"| {ftype} | " + " | ".join(cells) + " |")
     lines += ["", "**Missing attributes (null share):**", ""]
     cols = list(KEY_ATTRIBUTES)
     lines += ["| Type | " + " | ".join(cols) + " |", "|---" * (len(cols) + 1) + "|"]

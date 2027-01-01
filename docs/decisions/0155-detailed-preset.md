@@ -67,3 +67,15 @@ Kaiapoi, built from the same code and the same source lock, with the default sty
 - **Vehicles are a switch of their own,** `--vehicles`. An API request has no such field yet; V6 settles that with the rest of the contract.
 - **The street detail is shipped before workstream H's review is finished.** It is opt-in, behind `--style detailed`, and its keys are those already reviewed in their own PRs.
 - A new street-detail key reaches preset users only when it is added to `styles/detailed.json`, with a measured build.
+
+## Update, 31 December 2026: the street detail on a regional style (register row 64, accepted)
+
+A build takes one style, so `--style detailed` replaced a site's regional style: at Catalina it drew 1,370 hedges (29 km) and 305 picket fences in the Sonoran desert, where `styles/sonoran.json` has walls and desert trees (found by flora, checked by review). **`--detail`** adds the preset's street detail to any style: what `styles/detailed.json` adds to `styles/default.json` is added where the chosen style has none of its own, so a regional style keeps its own barriers, trees and colours. `--style styles/sonoran.json --detail` gives the style `sonoran-detailed`. `--style detailed` is unchanged, and is the same as `--style default --detail`. The owner approved it (hub #65, 11:40Z, 31 December: "the style is part of the detail and we keep the region appropriate"), so a site with a regional style is built with it and `--detail`.
+
+## Update, 31 December 2026: the plant library's trees are in the preset (owner)
+
+The preset left out seasons, and with them the plant library's trees, because only `--season` turned instancing on. The ADR didn't say so, and the full-detail site builds of 31 December drew only the plain tree forms (found by flora). The owner then asked for the library trees and ground cover in `detailed`, and raised the opt-in target to 40% (ADR 0120, update).
+
+- **`tree.library_models: true`** in `styles/detailed.json` turns instancing on, as `--season` does. `--detail` carries it to a regional style. A build with it needs `3dgeo-tiles fetch-library`.
+- **Cost at Kaiapoi:** +29% over the detailed build so far (155.6 → 200.3 MB), +73 s.
+- **Ground cover** waits for flora's test of species from the land map at Kaiapoi and Zurich (ADR 0151). The Kaiapoi list used in the first test can't serve other sites, and the land map also changes the trees and needs the ecoregion source in every site's profile. The owner sees that test before it goes in.

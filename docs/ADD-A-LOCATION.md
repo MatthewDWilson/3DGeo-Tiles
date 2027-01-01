@@ -232,7 +232,7 @@ Where there is no LiDAR, the pipeline models the site from three global datasets
 - **Ground under forest** is usually too high, because the global models keep part of the canopy. Checked against LiDAR at ten forests, GEDTM30 was too high at eight, by up to 13.4 m (median, in the tall rainforest of Danum Valley). The RMSE was from 3.8 to 16.3 m ([the figures](METHODS.md#terrain-scored-against-lidar-ground)).
 - **Open ground** is closer. At 13 sites the median error was from 5.0 m too low to 2.1 m too high, and the RMSE from 1.2 to 4.4 m.
 - **Your QA report repeats these figures** under "Expected ground error". They come from other sites: they are what to expect, not a measurement of yours.
-- **Ground under large buildings:** a very large building leaves a mound in the ground under it, which can show through its roof: in the example below, the ground rises 11.6 m under a hall of 1.9 ha. In the default style, whose buildings are lower, it comes through the roof, and the stream that crosses the hall's site is drawn over the top ([issue 321](https://github.com/MatthewDWilson/3DGeo-Tiles/issues/321)).
+- **Ground under large buildings:** the global model takes part of a very large building for ground, so there is a mound under it. Since version 0.302.0 the build lowers the ground under buildings of 2,000 m² and more to fit the ground around them. Mounds under smaller buildings stay, but they are small.
 - **Trees:** tall forest comes out too low.
 - **Buildings:** a 30 m surface model can't show a building, so none of their heights or roof shapes is measured. They come from the building style pack, or are a standard 6 m block.
 - **Labels:** `height_source` is `procedural` for an estimated building, and `model` for a height measured on the modelled data, such as a tree's. A user of the product can tell them from surveyed heights.
@@ -297,7 +297,7 @@ Copy a shipped example: `de-emmendingen.yml` for a town, or `br-tapajos.yml` for
 
 *Left: the default style. Right: `--style auto`. Contains modified Copernicus Sentinel data (2025); ground from GEDTM30 (Ho and Hengl, 2026), CC BY 4.0; water levels produced using Copernicus WorldDEM-30 © DLR e.V. 2010–2014 and © Airbus Defence and Space GmbH 2014–2018, provided under COPERNICUS by the European Union and ESA, all rights reserved; canopy heights by Meta and World Resources Institute, CC BY 4.0; map data © OpenStreetMap contributors, Overture Maps Foundation.*
 
-These are typical heights for the region, not the real height of any building.
+These are typical heights for the region, not the real height of any building. The picture was made before version 0.302.0. The ground that comes through the large hall's roof on the left is fixed since then.
 
 ### The earlier ground model
 
@@ -327,6 +327,7 @@ Data gives the shapes. A style gives the look: wall and roof colours, windows, r
 | `--style styles/canterbury.json` | A regional style. The folder also has `switzerland`, `luxembourg`, `sonoran`, `eastern-ontario` and `amazon`. |
 | `--style auto` | Each building takes the building style pack for the place it stands in, found from OpenStreetMap boundaries ([ADR 0144](decisions/0144-style-auto.md)). Everything else is as in the default style. |
 | `--style auto-naturalearth` | The same, with Natural Earth boundaries |
+| `--style detailed` | The default style with street detail and `--style auto`. [detail.md](detail.md) explains it, and how to add the same detail to a regional style, the seasons and vehicles. |
 
 **Give `--style auto` to `acquire` as well as `build`,** because it needs the boundary data:
 

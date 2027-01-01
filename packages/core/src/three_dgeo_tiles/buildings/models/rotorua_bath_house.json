@@ -1,0 +1,210 @@
+{
+ "name": "rotorua_bath_house",
+ "title": "The Bath House (Rotorua Museum)",
+ "city": "Rotorua",
+ "country": "NZL",
+ "completed": 1908,
+ "ids": {
+  "osm": [
+   "w137197434"
+  ],
+  "wikidata": "Q7370609",
+  "overture": [
+   "918ac1b0-7017-4c89-9f1f-4cd056d6b988"
+  ]
+ },
+ "anchor": {
+  "lon": 176.2590841,
+  "lat": -38.1356024,
+  "region": "nz",
+  "horizontal_crs": "EPSG:2193",
+  "easting": 1885648.08,
+  "northing": 5774119.56,
+  "vertical_crs": "EPSG:7839",
+  "height_m": 284.75,
+  "height_reference": "NZVD2016; the paving in front of the entrance. The ground at the back is 2 to 3 m lower",
+  "method": "The middle of the tall block. Its position and the direction of the front come from LiDAR: the ridges of the tall block, the links and the end wings, and the paired gables, which lie at the same distances on both sides"
+ },
+ "height_m": 31.65,
+ "model_licence": "CC-BY-4.0",
+ "model_credit": "3DGeo-Tiles building models",
+ "capture_method": "Measured from LiDAR and modelled in code.",
+ "made_by": "Written as code by the project's docs agent (Claude Opus 5.6) from the inputs listed here, 1 January 2027. No other 3D model was used or opened.",
+ "inputs": [
+  {
+   "kind": "lidar",
+   "title": "Bay of Plenty, New Zealand 2019-2022 LiDAR (NZ20_BoP), tile CL2_BE37_2020_1000_3921",
+   "licence": "CC-BY-4.0",
+   "url": "https://doi.org/10.5069/G9W66J0Z",
+   "date": "2022-07-02 (from the time stamps of the points)",
+   "used_for": "position and direction; every roof, the turrets, the viewing platforms and the verandah roofs; the heights and distances from which the cameras of the photographs were worked out",
+   "author": "BOPLASS Limited (copyright), Toitū Te Whenua Land Information New Zealand; collected by Aerial Surveys; distributed by OpenTopography and LINZ"
+  },
+  {
+   "kind": "lidar",
+   "title": "Bay of Plenty, New Zealand 2018-2019 LiDAR (NZ18_BoP), tile CL2_BE37_2018_1000_3921",
+   "licence": "CC-BY-4.0",
+   "url": "https://doi.org/10.5069/G9J101B4",
+   "date": "2018-12-08 (from the time stamps of the points)",
+   "used_for": "the slopes and heights of the roofs, together with the survey of 2022, and a check of the positions",
+   "author": "BOPLASS Limited (copyright), Land Information New Zealand; collected by AAM New Zealand Limited; distributed by OpenTopography and LINZ"
+  },
+  {
+   "kind": "photograph",
+   "title": "Bath House Rotorua 1 (31764401342).jpg",
+   "author": "Tony Hisgett from Birmingham, UK",
+   "licence": "CC-BY-2.0",
+   "url": "https://commons.wikimedia.org/wiki/File:Bath_House_Rotorua_1_(31764401342).jpg",
+   "date": "2016-12-04",
+   "used_for": "measured, with its camera worked out from LiDAR: the whole front",
+   "sha1": "952412d31604c51b3489da7d1c576b64952fe3ea"
+  },
+  {
+   "kind": "photograph",
+   "title": "Bath House Rotorua 10 (31102921953).jpg",
+   "author": "Tony Hisgett from Birmingham, UK",
+   "licence": "CC-BY-2.0",
+   "url": "https://commons.wikimedia.org/wiki/File:Bath_House_Rotorua_10_(31102921953).jpg",
+   "date": "2016-12-04",
+   "used_for": "measured, with its camera worked out from LiDAR: the balcony, the bay window and the porch; colours",
+   "sha1": "ef95156917567dab884ab4fd89350be351b17393"
+  },
+  {
+   "kind": "photograph",
+   "title": "Bath House Rotorua 11 (31874819516).jpg",
+   "author": "Tony Hisgett from Birmingham, UK",
+   "licence": "CC-BY-2.0",
+   "url": "https://commons.wikimedia.org/wiki/File:Bath_House_Rotorua_11_(31874819516).jpg",
+   "date": "2016-12-04",
+   "used_for": "measured, with its camera worked out from LiDAR: the front of the north half",
+   "sha1": "b892a891987b5ba683ba54039b95b7cb28aa4da7"
+  },
+  {
+   "kind": "photograph",
+   "title": "Bath House Rotorua 5 (31912175875).jpg",
+   "author": "Tony Hisgett from Birmingham, UK",
+   "licence": "CC-BY-2.0",
+   "url": "https://commons.wikimedia.org/wiki/File:Bath_House_Rotorua_5_(31912175875).jpg",
+   "date": "2016-12-04",
+   "used_for": "measured, with its camera worked out from LiDAR: the front of the north half and its verandah",
+   "sha1": "272d8a3a134c34db9d4cc86cfee64d6a3fe7f929"
+  },
+  {
+   "kind": "photograph",
+   "title": "Bath House Rotorua 7 (31072066464).jpg",
+   "author": "Tony Hisgett from Birmingham, UK",
+   "licence": "CC-BY-2.0",
+   "url": "https://commons.wikimedia.org/wiki/File:Bath_House_Rotorua_7_(31072066464).jpg",
+   "date": "2016-12-04",
+   "used_for": "measured, with its camera worked out from LiDAR: the front of the south end",
+   "sha1": "4ed1998af7e8c5bade965274d57520ebcf44ee6e"
+  },
+  {
+   "kind": "photograph",
+   "title": "Bath House Rotorua 8 (31102913623).jpg",
+   "author": "Tony Hisgett from Birmingham, UK",
+   "licence": "CC-BY-2.0",
+   "url": "https://commons.wikimedia.org/wiki/File:Bath_House_Rotorua_8_(31102913623).jpg",
+   "date": "2016-12-04",
+   "used_for": "measured, with its camera worked out from LiDAR: the south end",
+   "sha1": "0f95cc1ea4d4ecec0f10d3d703164d66987ea2ad"
+  },
+  {
+   "kind": "photograph",
+   "title": "Bath House Rotorua 9 (31874811906).jpg",
+   "author": "Tony Hisgett from Birmingham, UK",
+   "licence": "CC-BY-2.0",
+   "url": "https://commons.wikimedia.org/wiki/File:Bath_House_Rotorua_9_(31874811906).jpg",
+   "date": "2016-12-04",
+   "used_for": "measured, with its camera worked out from LiDAR: the south half of the back, with its verandah, and the back of the tall block",
+   "sha1": "32363119e1a925548228f3651eac7f9ab5e3cf7e"
+  },
+  {
+   "kind": "photograph",
+   "title": "Roof of Rotorua Bath House from viewing platform.jpg",
+   "author": "Pseudopanax at en.wikipedia",
+   "licence": "public domain",
+   "url": "https://commons.wikimedia.org/wiki/File:Roof_of_Rotorua_Bath_House_from_viewing_platform.jpg",
+   "date": "2011-04-21",
+   "used_for": "a check of the shapes on the roof",
+   "sha1": "92ab58c4d2c7feef7c0d78ffd7aa7f248c22c68a"
+  },
+  {
+   "kind": "photograph",
+   "title": "Rotorua Museum - view from the top 2016-01-24.jpg",
+   "author": "Szilas",
+   "licence": "public domain",
+   "url": "https://commons.wikimedia.org/wiki/File:Rotorua_Museum_-_view_from_the_top_2016-01-24.jpg",
+   "date": "2016-01-24",
+   "used_for": "a check of the turrets and the rails of a viewing platform",
+   "sha1": "a6cb16102a64d99e836b967a3d91dddb4930d08b"
+  }
+ ],
+ "accuracy": [
+  "A median of 0.09 m from all 13,229 LiDAR points of 2022 above 288 m (3.25 m over the paving), measured in any direction, that the survey marks as building or leaves unmarked, within 0.5 m of the outline; 90% within 0.33 m, and an RMSE of 0.22 m. The model was shaped from the same points, so this isn't an independent test.",
+  "By part, as RMSE: 0.11 m on the roof of the tall block, 0.19 m on the paired gables, 0.22 m on the end wings, 0.30 m on the links, 0.18 m on the verandahs, 0.34 m on the turrets.",
+  "The survey of 2018 lies about 0.7 m further north along the building than that of 2022. The model follows the later one. Against the survey of 2018 its RMSE is 0.36 m, or 0.26 m once that survey is moved by 0.45 m.",
+  "In the seven measured photographs the known corners fall within an RMS of 1.4 to 5.7 pixels, in pictures of about 1,800 pixels.",
+  "The north end is the mirror of the south end, and the north half of the back is the mirror of the south half. The roofs of the two halves were measured one by one.",
+  "The back walls of the links, behind their verandahs, aren't in any photograph with a licence that we can use. Their windows are a guess.",
+  "The building's outline on the map is larger than the building: about 230 m² behind the tall block and 130 m² behind the south end are open ground in both surveys.",
+  "Simplified: the carved gable boards and small curved timbers are left out, the rings of the upper lattice are drawn as crosses, and the many-coloured small panes have one colour.",
+  "The model shows the building from 2011 until the strengthening of June 2024 to September 2026. We found no photograph or description of the outside after that work.",
+  "Colours: judged from the photographs of 2016."
+ ],
+ "rights": {
+  "architects": [
+   {
+    "name": "Benjamin Stott Corlett",
+    "died": null,
+    "note": "Inspector of Works at Rotorua, born in 1841 (Heritage New Zealand, List No. 141, which names Corlett as the designer). We didn't find the year of death. Life plus 70 years could run past 2026 only if Corlett lived to 115."
+   },
+   {
+    "name": "Arthur Stanley Wohlmann",
+    "died": 1944,
+    "note": "Government Balneologist, later Arthur Herbert, who shaped the plan of the building. Died on 3 March 1944 aged 77 (Rotorua Museum, \"Build a Bath House\")."
+   },
+   {
+    "name": "J. W. Wrigley",
+    "died": null,
+    "note": "A Rotorua architect who helped to complete the plans (the same page). Years not found."
+   },
+   {
+    "name": "W. J. Trigg",
+    "died": null,
+    "note": "Draughtsman (the same page). Years not found."
+   },
+   {
+    "name": "John Campbell",
+    "died": 1942,
+    "note": "Government Architect, who signed the plans off (the same page)."
+   }
+  ],
+  "design_copyright": "The design of 1908: expired by New Zealand's term (life plus 50 years) for Wohlmann and Campbell, and by the policy's test, life plus 70, which ended with 2014 for Wohlmann. Taken as expired for Corlett. Not settled for Wrigley and Trigg, whose years we didn't find. Later parts: the viewing platforms of 2006 replaced ones that were removed after 1931; the north wing was extended in 1985 to 1986 and in 2008, and the south wing in 1982 to 1983 and in 2011. The museum says that the work of 2006 to 2011 completed the building to its original design, but no page that we found names the designers or says how closely the outside follows the old drawings. If those parts hold a design of their own, it may still be in copyright.",
+  "panorama_table": "Wikimedia Commons, Freedom of panorama table, New Zealand, Buildings: yes (read 31 December 2026). By the owner's rule this table decides (hub #24, 02:03 UTC 27 December 2026; confirmed for our own models on hub #65, 16:00 UTC 30 December 2026). It is needed for the parts added from 1982 to 2011, and in case Wrigley or Trigg shaped the design.",
+  "heritage_law": "On the New Zealand Heritage List as No. 141, The Bath House (Former), Category 1. A listing covers work on the building, not models of it.",
+  "trademarks": "Not searched yet. The New Zealand register asks for a captcha, and we don't get round those. The project's owner makes the search by hand (row T31 of issue #361).",
+  "other": "The land was given by Ngāti Whakaue in 1880, \"for the benefit of the people of the world\" (Heritage New Zealand). The museum's name is Te Whare Taonga o Te Arawa, and it holds taonga of Te Arawa. None of the pages that we read calls the building or its ground wāhi tapu, so the rule of section 5.4 of the policy doesn't strictly apply. The letter asks Ngāti Whakaue all the same (see the open points). The model shows only the outside. It has no signs or logos.",
+  "owner_terms": "Rotorua Lakes Council runs the building, which it took over from the government in 1963. The council's own page refuses automated reading, so we haven't seen its terms. We didn't find who is registered as the owner.",
+  "archived": "Copies of the photographs' licence details, read on 1 January 2027, are kept by the docs agent outside the repository."
+ },
+ "decision": {
+  "outcome": "use with conditions",
+  "design": "freedom of panorama",
+  "opt_in": true,
+  "remove_on_request": true,
+  "release_alone": "after letters",
+  "conditions": [
+   "A letter goes to the building's owner before the model is released on its own, for example on Zenodo.",
+   "The building's name and shape are not used in the project's branding, product names, logos or thumbnails, and nothing suggests that its owner endorses the project."
+  ],
+  "filled_by": "docs agent, 1 January 2027",
+  "approved_by": "The project's owner, in general: 'I would like us to do a range of models for key buildings' (hub #65, 22:16 UTC 30 December 2026). After seeing the batch of ten models that this one is in: 'Please merge all, under the terms as recommended.' (hub #65, 16:48 UTC 31 December 2026).",
+  "second_check": "Passed. styles agent, 31 December 2026 (14:20 UTC). Rights and sources checked against the landmark policy (section 6.3); the licence, author and sha1 of its 9 Wikimedia Commons inputs confirmed on Commons the same day (CC BY 2.0, public domain; none share-alike). The 1908 design has expired for Wohlmann (d. 1944), Campbell (d. 1942) and, on any likely dates, Corlett (b. 1841). The parts of 1982–2011 and any share by Wrigley and Trigg rest on freedom of panorama under the owner's rule, as for the Ferry Building and the Parliamentary Library, with the owner's decision as an open point. The model shows the building before the strengthening that ended in 2026 (LiDAR of 2018–2022; photographs of 2011–2016).",
+  "open_points": [
+   "Ngāti Whakaue gave the land and the museum holds taonga of Te Arawa. The place is not recorded as wāhi tapu, but before the model is released on its own, the letter asks Ngāti Whakaue (through the museum) whether they object; the project's owner decides with their answer.",
+   "The search of New Zealand's trade mark register, which the project's owner makes (row T31 of issue #361)."
+  ]
+ },
+ "checked": "2027-01-01"
+}

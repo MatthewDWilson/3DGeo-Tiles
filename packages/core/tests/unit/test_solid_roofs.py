@@ -172,6 +172,26 @@ def test_summary(cleaned: tuple[solid.Cleaned, Any]) -> None:
     assert s["buildings"] == len(out.left_out)
 
 
+def test_what_a_laser_passes_through_is_not_only_trees(tmp_path: Path) -> None:
+    """A greenhouse and the open frame of a large hall look like leaves over ground (Tucson)."""
+    polys = {
+        "shed": _outline(0, 0, 10),
+        "greenhouse": _outline(30, 0, 10),
+        "hall": _outline(60, 0, 15),
+    }
+    parts: list[tuple[Any, int, Any]] = []
+    for x, size in ((0, 10), (30, 10), (60, 15)):
+        t = _tree(x, 0, size, 2, 9)
+        parts += [(t, 6, _tree_echoes(len(t))), (_tree(x, 0, size, 0.0, 0.05, n=2500), 2, True)]
+    kinds = {"shed": "shed", "greenhouse": "greenhouse", "hall": None}
+    laz = _write(tmp_path / "in.laz", parts)
+    out = solid.clean([laz], polys, CFG, tmp_path / "out.laz", kinds)
+    assert out.no_roof == {"shed": True}
+    assert out.structure == ["greenhouse", "hall"]
+    assert list(out.left_out) == ["shed"]
+    assert solid.clean([laz], polys, CFG, tmp_path / "o2.laz").no_roof["greenhouse"]
+
+
 def test_a_spire_stays_and_a_tree_goes(tmp_path: Path) -> None:
     """Both stand over a roof and neither has a solid surface. The spire's points are
     mostly single echoes, the tree's are not."""
@@ -237,3 +257,56 @@ def test_with_tree_classes_only_leaves_beside_a_marked_tree_go(tmp_path: Path) -
     assert out["house"] < 9
     assert solid.roofs_under_leaves(laz, polys, {}, CFG) == {}
     assert solid.roofs_under_leaves([], polys, {"house": 14.0}, CFG) == {}
+
+
+@pytest.mark.parametrize("tree_class", ["3", "4", "5"])
+def test_a_survey_with_tree_classes_turns_the_rule_off(tree_class: str) -> None:
+    """So no site in New Zealand or Switzerland changes."""
+    assert solid.for_survey(CFG, {"2": 500, "6": 80, tree_class: 1}) is None
+    assert solid.for_survey(CFG, {"1": 900, "2": 500, "6": 80}) is CFG
+
+
+@pytest.mark.parametrize(
+    ("cover", "mapped", "want"),
+    [
+        (2.1, None, 2.1),  # a shed at Tucson (5d5c6554): not 6 m
+        (9.0, None, 6.0),  # a tree over it says nothing about the shed
+        (4.0, 7.0, 4.0),  # nor can a mapped height stand above the tree
+        (9.0, 3.5, 3.5),
+        (0.4, None, 6.0),  # the DSM missed it
+    ],
+)
+def test_a_hidden_building_is_no_taller_than_what_covers_it(
+    tmp_path: Path, cover: float, mapped: float | None, want: float
+) -> None:
+    import rasterio
+    from rasterio.transform import from_origin
+
+    from three_dgeo_tiles.buildings.lod1 import below_cover, lod1_heights
+
+    def raster(name: str, z: float) -> Any:
+        path = tmp_path / f"{name}.tif"
+        with rasterio.open(
+            path, "w", driver="GTiff", width=20, height=20, count=1, dtype="float32",
+            transform=from_origin(X, Y + 20, 1, 1), nodata=-9999.0,
+        ) as ds:  # fmt: skip
+            ds.write(np.full((1, 20, 20), z, dtype=np.float32))
+        return rasterio.open(path)
+
+    shed = _outline(8, 8, 4)
+    dem, dsm = raster("dem", 100.0), raster("dsm", 99.9 + cover)
+    h = lod1_heights(shed, dem, None, np.zeros(0), mapped, None)
+    got = below_cover(h, shed, dsm)
+    assert got.roof - got.ground == pytest.approx(want, abs=1e-3)
+    assert (got.source, got.confidence) == (h.source, h.confidence)
+
+
+def test_a_default_height_is_no_neighbours_height() -> None:
+    from three_dgeo_tiles.buildings.stage import observed_heights
+
+    def record(source: str, height: float | None) -> dict[str, Any]:
+        return {"geometry": _outline(0, 0, 10), "height_source": source, "height_m": height}
+
+    rows = [record("lidar_roofer", 8.0), record("default", 6.0), record("dsm", 4.0)]
+    rows += [record("model", 3.0), record("not_observed", None), record("overture", 7.0)]
+    assert [h for _, _, h in observed_heights(rows)] == [8.0, 4.0, 7.0]

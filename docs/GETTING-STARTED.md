@@ -178,6 +178,7 @@ To remove the sample, delete `build/kaiapoi-small`, `~/3dgeo-data/work/kaiapoi-s
 
 - **A whole town:** the [README](../README.md) has the commands for the first full site, all of Kaiapoi. That one downloads its sources.
 - **Your own area:** [ADD-A-LOCATION.md](ADD-A-LOCATION.md).
+- **More detail:** [detail.md](detail.md) shows how to turn on street detail, the seasons and vehicles.
 - **How it works:** [METHODS.md](METHODS.md) describes every stage.
 
 ## If something goes wrong

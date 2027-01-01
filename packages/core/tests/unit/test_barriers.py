@@ -5,6 +5,7 @@ from __future__ import annotations
 
 import io
 import json
+import zlib
 from pathlib import Path
 
 import numpy as np
@@ -19,7 +20,7 @@ from three_dgeo_tiles.barriers.mesh import SINK_M, hedge_cards, wall_mesh
 from three_dgeo_tiles.barriers.stage import KINDS, _texture, _write_tile, barrier_evidence
 from three_dgeo_tiles.crs import Anchor, geodetic_to_ecef, vertical_transformer
 from three_dgeo_tiles.gltf.writer import MaterialSpec, TextureSpec
-from three_dgeo_tiles.style import load_style
+from three_dgeo_tiles.style import default_style_path, load_style
 from three_dgeo_tiles.textures import masonry, paling
 from three_dgeo_tiles.validator import run_validator, validator_main
 from three_dgeo_tiles.vegetation.instancing import leaf_texture
@@ -29,7 +30,8 @@ X0, Y0 = 1570000.0, 5190000.0
 
 
 def rng_for(key: str) -> np.random.Generator:
-    return np.random.Generator(np.random.PCG64(abs(hash(key)) % 2**32))
+    # Not hash(): Python salts it in every process, so each run would draw other fences
+    return np.random.Generator(np.random.PCG64(zlib.crc32(key.encode())))
 
 
 def test_mapped_barriers_lines_and_polygons() -> None:
@@ -144,6 +146,38 @@ def test_rule_boundaries_front_none_and_obstacles() -> None:
     assert not [b for b in got if b.role == "side"]
 
 
+def test_rule_lines_stop_at_a_stream_mapped_as_a_line() -> None:
+    """Register row 72: a line has no width, so fences crossed the stream drawn for it."""
+    from three_dgeo_tiles.barriers.stage import water_obstacles
+    from three_dgeo_tiles.water.stage import channels
+
+    block, cells, fps, street = _two_house_block()
+    line = shapely.LineString([(X0 - 20, Y0 + 24), (X0 + 60, Y0 + 24)])
+    pond = shapely.box(X0 + 100, Y0, X0 + 110, Y0 + 10)
+    recs = [
+        {"feature_id": "s", "class": "stream", "geometry": line},
+        {"feature_id": "p", "class": "pond", "geometry": pond},
+    ]
+    widths = {"stream": 3.0, "default": 2.0}
+    halo = block.buffer(200)
+    water = water_obstacles(recs, halo, widths)
+    drawn = channels({"s": recs[0]}, halo, widths)[0][1]
+    assert water == [pond, drawn]  # as mapped, and exactly what the water stage draws
+    assert drawn.bounds[3] - drawn.bounds[1] == pytest.approx(3.0)
+
+    def crossing(obstacles: list) -> tuple[float, list[float]]:
+        got = rules.rule_boundaries(
+            block, cells, fps, street, shapely.union_all(obstacles), SPEC, rng_for
+        )
+        side = sorted(b.line.length for b in got if b.role == "side")
+        return sum(b.line.intersection(drawn).length for b in got), side
+
+    assert crossing([line])[0] == pytest.approx(9.0, abs=0.1)  # two edges and the side line
+    over, side = crossing(water)
+    assert over == pytest.approx(0.0, abs=1e-6)
+    assert side == pytest.approx([4.5, 22.5])  # the side line stops at both banks
+
+
 def test_choose_type() -> None:
     line = shapely.LineString([(0, 0), (5, 0)])
     rng = np.random.Generator(np.random.PCG64(1))
@@ -155,6 +189,65 @@ def test_choose_type() -> None:
     assert rules.choose_type(front, rng, SPEC, True) == "hedge"
     assert rules.choose_type(side, rng, SPEC, True) == "hedge"
     assert rules.choose_type(side, rng, SPEC, False) in SPEC["rules"]["side_weights"]
+
+
+def test_a_dry_style_makes_no_hedge_from_green_along_a_plot_line() -> None:
+    """Register row 64: desert scrub beside a rule line at Catalina."""
+    line = shapely.LineString([(0, 0), (5, 0)])
+    side = rules.Boundary("barrier:rule:b", "", "side", line)
+    front = rules.Boundary("barrier:rule:a", "low_wall", "front", line)
+    mapped = rules.Boundary("barrier:overture:x", "hedge", "mapped", line)
+    sonoran = load_style(default_style_path().with_name("sonoran.json")).section("barrier")
+    assert sonoran["hedge_evidence"] is False
+    assert rules.hedge_seen(side, SPEC, 0.9, 0.6) and not rules.hedge_seen(side, SPEC, 0.5, 0.6)
+    assert not rules.hedge_seen(mapped, SPEC, 0.9, 0.6)
+    for seed in range(20):
+        rng = np.random.Generator(np.random.PCG64(seed))
+        seen = rules.hedge_seen(side, sonoran, 0.9, 0.6)
+        assert not seen
+        assert rules.choose_type(side, rng, sonoran, seen) in ("wall", "paling_fence")
+        assert rules.choose_type(front, rng, sonoran, seen) == "low_wall"
+        assert rules.choose_type(mapped, rng, sonoran, seen) == "hedge"
+
+
+def test_a_dry_style_keeps_plot_lines_near_the_house() -> None:
+    """Register row 64: the plots of Catalina's houses run into open desert."""
+    block = shapely.box(X0, Y0, X0 + 120, Y0 + 90)
+    house = shapely.box(X0 + 20, Y0 + 8, X0 + 32, Y0 + 18)
+    other = shapely.box(X0 + 90, Y0 + 8, X0 + 100, Y0 + 18)
+    fps = {"h0": house, "h1": other}
+    cells = rules.plots(block, list(fps.items()))
+    street = shapely.box(X0 - 10, Y0 - 12.5, X0 + 130, Y0 - 2.5)
+    homes = shapely.union_all(list(fps.values()))
+    far = {}
+    for style in ("default", "sonoran"):
+        spec = load_style(default_style_path().with_name(f"{style}.json")).section("barrier")
+        # Every front has a wall: where a style may leave fronts open, there can be no line
+        spec = {**spec, "rules": {**spec["rules"], "front_weights": {"wall": 1.0}}}
+        got = rules.rule_boundaries(block, cells, fps, street, homes.buffer(0.4), spec, rng_for)
+        assert got
+        ends = [shapely.Point(c) for b in got for c in shapely.get_coordinates(b.line)]
+        far[style] = max(homes.distance(p) for p in ends)
+    assert far["sonoran"] <= 15.0 + 0.1 < far["default"] <= 30.0 + 0.1
+
+
+def test_full_detail_keeps_the_dry_styles_barriers() -> None:
+    """Catalina and Tucson are built with the desert style and ``--detail``."""
+    sonoran = default_style_path().with_name("sonoran.json")
+    detailed = load_style(sonoran, detail=True).section("barrier")
+    assert detailed["hedge_evidence"] is False and detailed["rules"]["reach_m"] == 15
+    assert detailed == load_style(sonoran).section("barrier")
+
+
+def test_only_the_dry_style_sets_hedge_evidence() -> None:
+    """The other styles are as they were, so their products keep their fingerprints."""
+    styles = default_style_path().parent
+    found = [
+        p.stem
+        for p in sorted(styles.glob("*.json"))
+        if p.name != "schema.json" and "hedge_evidence" in json.loads(p.read_text())["barrier"]
+    ]
+    assert found == ["sonoran"]
 
 
 def test_wall_mesh_box_on_the_ground() -> None:
@@ -459,6 +552,7 @@ def test_gate_gap_enters_the_fingerprint_only_with_the_key(
 
     from three_dgeo_tiles.barriers import stage as bs
     from three_dgeo_tiles.style import default_style_path
+    from three_dgeo_tiles.water import stage as ws
 
     doc = json.loads(default_style_path().read_text())
 
@@ -468,6 +562,7 @@ def test_gate_gap_enters_the_fingerprint_only_with_the_key(
             self.config = {
                 "transport": {"bridges": {"station_m": 2.0}, "skip_subtypes": ["water"]},
                 "buildings": {},
+                "water": {"channel_width_m": {"stream": 3.0}},
             }
 
         def section(self, name: str) -> dict:
@@ -476,11 +571,19 @@ def test_gate_gap_enters_the_fingerprint_only_with_the_key(
     monkeypatch.setattr(bs, "style_of", lambda ctx: ctx)
     st = bs.BarriersStage()
     plain = st.extra_fingerprint(_Style(doc))  # type: ignore[arg-type]
-    # always: the settings of the decks that mapped barriers may stand on
+    # always: the decks that mapped barriers may stand on, and the widths of the channels
     assert plain == {
-        "bridges": {"profile": {"station_m": 2.0}, "skip_subtypes": ["water"], "roofs": {}}
+        "bridges": {"profile": {"station_m": 2.0}, "skip_subtypes": ["water"], "roofs": {}},
+        "channels": {"version": 1, "width_m": {"stream": 3.0}},
     }
     assert st.extra_fingerprint(_Style({})) is None  # type: ignore[arg-type]
+    # a change of the channels' shape rebuilds the water and the barriers
+    monkeypatch.setattr(bs, "CHANNELS_VERSION", 2)
+    monkeypatch.setattr(ws, "CHANNELS_VERSION", 2)
+    monkeypatch.setattr(ws, "style_of", lambda ctx: ctx)
+    assert st.extra_fingerprint(_Style(doc))["channels"]["version"] == 2  # type: ignore
+    assert ws.WaterStage().extra_fingerprint(_Style(doc))["channels"] == 2  # type: ignore
+    monkeypatch.setattr(bs, "CHANNELS_VERSION", 1)
     on = {**doc, "barrier": {**doc["barrier"], "gate_gap_m": 3.8}}
     fp = st.extra_fingerprint(_Style(on))  # type: ignore[arg-type]
     assert fp == {**plain, "gate_gap": rules.GATE_GAP_VERSION}

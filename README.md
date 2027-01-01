@@ -2,9 +2,9 @@
 
 An open, reproducible pipeline that generates geolocated 3D environments as **OGC 3D Tiles 1.1** (glTF 2.0 / GLB with per-feature metadata). It builds them from open geospatial data: LiDAR, aerial imagery, elevation models and vector footprints and roads. It is intended for digital-twin work, including an optional plugin for EDDIE v5.
 
-![version](https://img.shields.io/badge/version-0.295.0-blue) ![licence](https://img.shields.io/badge/licence-AGPL--3.0--or--later-green)
+![version](https://img.shields.io/badge/version-0.319.0-blue) ![licence](https://img.shields.io/badge/licence-AGPL--3.0--or--later-green)
 
-**Status:** version 0.295.0 (`VERSIONING.md`, `CHANGELOG.md`; 0.1.0 was the first public release). The full pipeline, the CLI, the standalone service API and the viewer work, and the EDDIE v5 plugin (M12, `packages/eddie-plugin/`) builds and serves products from an EDDIE instance. How every stage works, and where in the code, is in **`docs/METHODS.md`**.
+**Status:** version 0.319.0 (`VERSIONING.md`, `CHANGELOG.md`; 0.1.0 was the first public release). The full pipeline, the CLI, the standalone service API and the viewer work, and the EDDIE v5 plugin (M12, `packages/eddie-plugin/`) builds and serves products from an EDDIE instance. How every stage works, and where in the code, is in **`docs/METHODS.md`**.
 
 ## Quick start (WSL2 Ubuntu 24.04 or Linux x86-64)
 **New here? Follow [`docs/GETTING-STARTED.md`](docs/GETTING-STARTED.md).** It builds a small real sample in under a minute, with no source data to download, and opens it in the viewer.
@@ -53,6 +53,7 @@ pixi run 3dgeo-tiles serve build/kaiapoi-poc     # follows latest.json; open htt
 - To repeat a build exactly, pass `--lock <source_lock.json>` to both `acquire` and `build`. `3dgeo-tiles qa <product>` re-creates the QA report.
 
 ## Other sites and options
+- **More detail:** `build --style detailed` adds street detail and detailed trees, `--season time-slider` adds seasons, and `--vehicles` adds parked cars. All three are off by default. See [`docs/detail.md`](docs/detail.md).
 - **Sites:** each AOI in `aois/` has a source profile in `config/sources/profiles/` (Christchurch, Auckland, Northland rural, Franz Josef, Porirua, Zurich, Basel, Luxembourg, Tucson, Catalina Foothills, Ottawa, Burlington, and Tapajós and Mamirauá in Brazil). The profile names a region (`config/regions/<id>.yml`: CRS, height system, geoid grid, tile grid), so the same commands work in every region:
   ```bash
   pixi run fetch-geoid --region lu
@@ -76,6 +77,7 @@ See `docs/IMPLEMENTATION-PLAN.md` §9.
 | [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) | How the pipeline works: stages, caching, seeds, and where the code is |
 | `docs/METHODS.md` | Methods, parameters and the code that implements them |
 | `docs/ADD-A-LOCATION.md` | How to build for your own area |
+| [`docs/detail.md`](docs/detail.md) | How to turn on street detail, seasons and vehicles |
 | [`CONTRIBUTING.md`](CONTRIBUTING.md) | How to report a problem or send in a change |
 | [`docs/EXTENDING.md`](docs/EXTENDING.md) | How to add a data source, tree, small plant or street furniture |
 | [`docs/ADD-A-STYLE-PACK.md`](docs/ADD-A-STYLE-PACK.md) | How to add a building style pack |
