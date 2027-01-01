@@ -2,6 +2,13 @@
 
 All notable changes to 3DGeo-Tiles are recorded here. The format loosely follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions follow [Semantic Versioning](https://semver.org); see `VERSIONING.md` for the project's policy and why it starts at 0.1.0.
 
+## [0.319.0] — 2027-01-01
+
+### Fixed
+- **Stairs up to a footbridge climb all the way** (register row 79, #361). Bridge heights are smoothed over 10 m, which took off the top and the bottom of a climb: nine long stairs at Auckland got 67 to 87% of it, and short ones almost none. Stairs that the survey marks as a bridge are no longer smoothed. A spot without marks counts only if the stairs could reach it from every marked one.
+  - **Effect:** of the 25 stairs that the survey marks at Auckland, Zurich and Basel, 22 come closer to it, one stays the same and two get slightly worse (listed in #544).
+  - **Not fixed:** stairs that the survey doesn't mark (register row 78).
+
 ## [0.318.0] — 2027-01-01
 
 ### Fixed
