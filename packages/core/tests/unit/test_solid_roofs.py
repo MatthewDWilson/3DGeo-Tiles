@@ -5,6 +5,7 @@ from __future__ import annotations
 
 import json
 from pathlib import Path
+from types import SimpleNamespace
 from typing import Any
 
 import numpy as np
@@ -13,7 +14,7 @@ import pytest
 import shapely
 import yaml
 
-from three_dgeo_tiles.buildings import solid
+from three_dgeo_tiles.buildings import solid, stage
 from three_dgeo_tiles.prepare.lidar import survey_has_classes
 
 X, Y = 1_570_000.0, 5_180_000.0
@@ -160,7 +161,87 @@ def test_clean(cleaned: tuple[solid.Cleaned, Any]) -> None:
     assert top(30, 10) == pytest.approx(7.5, abs=0.15)
     assert top(60, 10) == 0.0
     assert top(120, 3) > 2.5
-    assert (points["Classification"] == 2).sum() == 800  # the ground is untouched
+    # The ground stays, apart from that under the tree, which stands on 7 x 7 m.
+    g = points[points["Classification"] == 2]
+    under = (g["X"] > X + 60) & (g["X"] < X + 67) & (g["Y"] > Y + 1) & (g["Y"] < Y + 8)
+    assert len(g) > 300 and not under.any()
+
+
+def test_the_ground_under_leaves_left_out_goes_too(tmp_path: Path) -> None:
+    """Roofer cuts an outline where there is ground and no building point, so a tree over a
+    corner would take the corner off the building."""
+    roof = _roof(0, 0, 10)
+    roof = roof[(roof[:, 0] < X + 6) | (roof[:, 1] < Y + 6)]  # the tree hides this corner
+    tree = _tree(6, 6, 4, 9.0, 15.0)
+    xs, ys = np.meshgrid(np.arange(X - 5, X + 15, 0.5) + 0.25, np.arange(Y - 5, Y + 15, 0.5) + 0.25)
+    ground = np.column_stack([xs.ravel(), ys.ravel(), np.zeros(xs.size)])
+    hidden = (ground[:, 0] > X + 6) & (ground[:, 1] > Y + 6)
+    hidden &= (ground[:, 0] < X + 10) & (ground[:, 1] < Y + 10)
+    outside = (ground[:, 0] < X) | (ground[:, 0] > X + 10) | (ground[:, 1] < Y)
+    outside |= ground[:, 1] > Y + 10
+    yard = (ground[:, 0] < X + 2) & (ground[:, 1] < Y + 2) & ~outside  # no tree over it
+    seen = ground[hidden | outside | yard]
+    echoes = _tree_echoes(len(tree))
+    laz = _write(
+        tmp_path / "in.laz",
+        [(roof, 6, True), (tree, 6, echoes), (seen, 2, True)],
+    )
+    out = solid.clean([laz], {"house": _outline(0, 0, 10)}, CFG, tmp_path / "out.laz")
+    assert out.left_out["house"] > 800
+    pipe = pdal.Pipeline(json.dumps([str(out.path)]))
+    pipe.execute()
+    a = pipe.arrays[0]
+    g = a[a["Classification"] == 2]
+    corner = (g["X"] > X + 6) & (g["Y"] > Y + 6) & (g["X"] < X + 10) & (g["Y"] < Y + 10)
+    assert corner.sum() <= 0.1 * hidden.sum()
+    assert len(g) - corner.sum() == outside.sum() + yard.sum()
+    assert out.ground_out == ["house"]
+
+    solid.ground_back(out.path, tmp_path / "back.laz")
+    pipe = pdal.Pipeline(json.dumps([str(tmp_path / "back.laz")]))
+    pipe.execute()
+    assert (pipe.arrays[0]["Classification"] == 2).sum() == len(seen)
+
+
+@pytest.mark.parametrize(
+    ("carried_on", "again", "want"),
+    [(9.9, 7.0, 9.9), (10.1, 7.0, 7.0), (10.1, 12.0, 10.1), (10.1, None, 10.1)],
+)
+def test_a_peak_above_all_roof_points_is_made_again(
+    tmp_path: Path,
+    monkeypatch: pytest.MonkeyPatch,
+    carried_on: float,
+    again: float | None,
+    want: float,
+) -> None:
+    """The roof points reach 7 m: a peak 3 m above them is too much, unless the other model
+    is higher still or there is none. A house that lost no ground isn't asked."""
+
+    def model(z: float) -> Any:
+        ok = {"rf_success": True, "rf_extrusion_mode": "standard"}
+        return SimpleNamespace(attributes=ok, vertices=np.array([[0.0, 0.0, z]]))
+
+    def rerun(job: Any, work: Path, features: Any, polys: Any, limits: Any) -> None:
+        assert list(polys) == ["house"] and limits == {"house": float("inf")}
+        del features["house"]
+        if again is not None:
+            features["house"] = model(again)
+
+    monkeypatch.setattr(stage, "roofer_again", rerun)
+    monkeypatch.setattr(solid, "ground_back", lambda laz, path: _touch(path))
+    features = {"house": model(carried_on), "other": model(30.0)}
+    points = {f: np.array([[0.0, 0.0, 7.0]]) for f in features}
+    trees = solid.Cleaned(tmp_path / "solid.laz", ground_out=["house"])
+    polys = {f: _outline(0, 0, 10) for f in features}
+    stage.check_peaks({"solid_roofs": CFG}, tmp_path, features, polys, points, trees)  # type: ignore[arg-type]
+    assert features["house"].vertices[0, 2] == want
+    assert features["other"].vertices[0, 2] == 30.0
+    assert trees.peaks == (["house"] if want == 7.0 else [])
+
+
+def _touch(path: Path) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.touch()
 
 
 def test_summary(cleaned: tuple[solid.Cleaned, Any]) -> None:

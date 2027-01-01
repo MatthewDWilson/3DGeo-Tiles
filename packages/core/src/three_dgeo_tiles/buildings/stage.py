@@ -1067,6 +1067,48 @@ def check_leaves(
     return removed
 
 
+def check_peaks(
+    job: Mapping[str, Any],
+    batch_dir: Path,
+    features: dict[str, Feature],
+    polys: Mapping[str, BaseGeometry],
+    class6: Mapping[str, FloatArray],
+    trees: solid.Cleaned,
+) -> None:
+    """Make the models again that roofer carried on, under leaves, to more than
+    ``max_peak_m`` above all their roof points (``solid_roofs``, ADR 0016): now with the
+    ground that was left out there. The lower of the two models stays."""
+
+    def top(fid: str) -> float:
+        f = features.get(fid)
+        return float(f.vertices[:, 2].max()) if f is not None and _has_model(f) else -math.inf
+
+    over = float(job["solid_roofs"]["max_peak_m"])
+    first = {
+        fid: features[fid]
+        for fid in trees.ground_out
+        if len(class6.get(fid, ())) and top(fid) > float(class6[fid][:, 2].max()) + over
+    }
+    if not first:
+        return
+    tops = {fid: top(fid) for fid in first}
+    laz = batch_dir / "peaks" / "ground.laz"
+    solid.ground_back(trees.path, laz)
+    roofer_again(
+        {**job, "laz": [str(laz)]},
+        batch_dir / "peaks",
+        features,
+        {fid: polys[fid] for fid in sorted(first)},
+        dict.fromkeys(first, math.inf),
+    )
+    laz.unlink()
+    for fid, feat in first.items():
+        if -math.inf < top(fid) < tops[fid]:
+            trees.peaks.append(fid)
+        else:
+            features[fid] = feat
+
+
 def observed_heights(records: Sequence[Mapping[str, Any]]) -> list[tuple[float, float, float]]:
     """(x, y, height) of the buildings whose height others near them may take. A height
     measured on a modelled surface is none (it is terrain noise or canopy: docs, 29 December
@@ -1105,6 +1147,8 @@ def process_batch(job: dict[str, Any]) -> dict[str, Any]:
         features = {f.feature_id: f for f in it}
 
     class6 = _class6_by_building(job["laz"], polys)
+    if trees is not None:
+        check_peaks(job, batch_dir, features, polys, class6, trees)
     dem = rasterio.open(job["dem"])
     dsm = rasterio.open(job["dsm"]) if job["dsm"] else None
     under_deck = (
@@ -2669,8 +2713,9 @@ class BuildingsStage:
     # 38: a short bridge from ground to ground stays out of the trees (ADR 0020)
     # 39: stairs that the survey marks climb all the way (ADR 0020)
     # 40: trees over a roof are left out where the survey has no tree classes (ADR 0016)
-    # 41: also over single roofs where it has them (ADR 0016)
-    algorithm_version = "41"
+    # 41: and the ground under them, so that roofer doesn't cut the building there
+    # 42: also over single roofs where it has them (ADR 0016)
+    algorithm_version = "42"
     writes_tileset = True  # tiles.version enters the fingerprint (ADR 0087)
     # context (ADR 0072): each building's context label selects its style rule
     upstream: tuple[str, ...] = ("prepare", "features", "terrain", "context")
@@ -3595,7 +3640,7 @@ class BuildingsStage:
                 "buildings": sum(c["buildings"] for c in cleaned),
                 **{
                     k: sorted(f for c in cleaned for f in c[k])
-                    for k in ("no_roof", "only_trees", "structure")
+                    for k in ("no_roof", "only_trees", "structure", "peaks")
                 },
             }
         if leaves_cfg and results:
