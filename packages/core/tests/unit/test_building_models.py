@@ -62,6 +62,7 @@ DIGESTS = {
     "hokitika_government_buildings": "34f086fe537755f4",
     "old_government_building_christchurch": "152a810e40393293",
     "alberton": "66834e8d138dc89a",
+    "st_pauls_auckland": "8c588ac36d74c8f6",
 }
 
 
@@ -1122,3 +1123,27 @@ def test_alberton_matches_its_measurements() -> None:
     assert v["iron"][:, 2].max() == pytest.approx(68.24, abs=0.02)
     assert v["brick"][:, 2].max() == pytest.approx(68.55, abs=0.02)
     assert v["ledge"][:, 2].max() == pytest.approx(61.43, abs=0.02), "the edge of the upper floor"
+
+
+def test_st_pauls_auckland_matches_its_measurements() -> None:
+    """The roofs, gables, crosses and pinnacles from LiDAR, and the rose window and the doors from
+    the photographs, in the church's own axes: x along the front, y to the back."""
+    m = models.build("st_pauls_auckland").placed(-230.96, (0, 0), 0).placed(0, (0, 0), -47.4)
+    v = {k: np.concatenate([q.vertices for q in m.solids if q.material == k]) for k in ("tile", "weathered", "glass", "door", "iron")}  # noqa: E501  # fmt: skip
+    nave = v["tile"][v["tile"][:, 1] < 9.0]
+    assert nave[:, 2].max() == pytest.approx(65.82, abs=0.02), "the ridge of the nave"
+    assert nave[:, 1].min() == pytest.approx(-17.95, abs=0.02)
+    chancel = v["tile"][(v["tile"][:, 1] > 20) & (abs(v["tile"][:, 0]) < 5)]
+    assert chancel[:, 2].max() == pytest.approx(64.95, abs=0.02), "the ridge of the chancel"
+    w = v["weathered"]
+    for y, z in ((-18.1, 68.79), (9.4, 68.72), (21.7, 67.07)):
+        cross = w[(abs(w[:, 0]) < 0.6) & (abs(w[:, 1] - y) < 0.3)]
+        assert cross[:, 2].max() == pytest.approx(z, abs=0.1), "a cross on the ridge"
+    spire = w[(abs(w[:, 0] - 6.0) < 0.4) & (abs(w[:, 1] + 18.12) < 0.4)]
+    assert spire[:, 2].max() == pytest.approx(64.95, abs=0.02), "the tall pinnacle"
+    g = v["glass"]
+    rose = g[(g[:, 1] < -18) & (abs(g[:, 0]) < 1.95) & (abs(g[:, 2] - 58.03) < 1.95)]
+    assert [rose[:, 2].min(), rose[:, 2].max()] == pytest.approx([56.13, 59.93], abs=0.03)
+    doors = sorted(float(q.vertices[:, 0].mean()) for q in m.solids if q.material == "door")
+    assert doors == pytest.approx([-8.75, -0.21, 10.67], abs=0.06), "the three doors"
+    assert v["iron"][v["iron"][:, 1] < -11][:, 2].max() == pytest.approx(57.87, abs=0.02)
