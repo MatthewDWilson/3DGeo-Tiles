@@ -2,6 +2,13 @@
 
 All notable changes to 3DGeo-Tiles are recorded here. The format loosely follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions follow [Semantic Versioning](https://semver.org); see `VERSIONING.md` for the project's policy and why it starts at 0.1.0.
 
+## [0.322.0] — 2027-01-01
+
+### Changed
+- **Ten grasses and flaxes look right close up** (tree library 1.50.0; the owner's yes on hub #65, 1 January 2027): red and silver tussock, toetoe, harakeke, cocksfoot, marram, hard spinifex, pampas, little bluestem and cogongrass. They stood as brown or green stumps, because their leaf pictures were still placeholders. Triangle counts don't change. Harakeke and hard spinifex also have a new shape.
+- Every grass keeps its height, width and brightness at a distance, where thin tips used to vanish or turn black.
+- Sites with ground cover or library trees build their vegetation once more, because the library version changes.
+
 ## [0.321.0] — 2027-01-01
 
 ### Changed

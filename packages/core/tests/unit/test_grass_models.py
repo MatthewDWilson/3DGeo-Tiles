@@ -2,8 +2,11 @@
 
 from __future__ import annotations
 
+import io
+
 import numpy as np
 import pytest
+from PIL import Image
 
 from three_dgeo_tiles.vegetation import grass_models as gm
 from three_dgeo_tiles.vegetation import phenology as ph
@@ -55,10 +58,19 @@ def test_flowering_variants_add_heads_only() -> None:
         assert set(base) < set(flo), name
 
 
-def test_triodia_has_a_top_card() -> None:
-    """A low dome seen from above: one card faces up (m12's target forms)."""
+def test_triodia_is_a_low_mound_from_the_side_and_from_above() -> None:
+    """A flat card on top of it stood as a table top from the side (1 January 2027)."""
     leaves = next(p for p in gm.tuft("triodia_hummock").parts if p.name.startswith("leaves"))
-    assert (np.abs(leaves.normals[:, 1]) > 0.99).any()
+    f = gm.FORMS["triodia_hummock"]
+    assert np.abs(leaves.normals[:, 1]).max() < 0.99  # no card lies flat
+    k = f.height_m / float(leaves.positions[:, 1].max())
+    size = np.ptp(leaves.positions, axis=0) * k
+    assert size[0] == pytest.approx(f.width_m, rel=0.2)
+    assert size[2] == pytest.approx(f.width_m, rel=0.2)
+    on = _pixels(gm.TEXTURES["leaf_grass_triodia_hummock.png"]())[..., 3] > 127
+    wide = on.sum(axis=1)
+    h = len(wide)
+    assert wide[h // 10] < 0.75 * wide[h // 2] < 0.95 * wide[-h // 8]  # round, not flat-topped
 
 
 def test_every_seasonal_head_has_a_window() -> None:
@@ -80,7 +92,7 @@ def test_fallback_textures_are_cut_out_pngs() -> None:
         img = Image.open(BytesIO(make()))
         assert img.mode == "RGBA", fname
         alpha = np.asarray(img)[..., 3]
-        assert 0.02 < (alpha > 0).mean() < 0.9, fname
+        assert 0.02 < (alpha > 127).mean() < 0.9, fname
 
 
 @pytest.mark.parametrize("name", NAMES)
@@ -101,15 +113,13 @@ def test_cards_stand_upright_in_gltf(name: str) -> None:
         assert vs.max() == pytest.approx(1.0) and vs.min() == pytest.approx(gm.TIP_INSET)
 
 
-def test_fallback_blades_rise_from_the_bottom_of_the_image() -> None:
-    """The generated fallback card has the same up as the photo cards: base at the bottom."""
-    import io
-
-    from PIL import Image
-
-    png = gm._blades((120, 110, 70), 3)
+@pytest.mark.parametrize("sp", sorted(set(gm.SPECIES.values())))
+def test_blades_rise_from_the_bottom_of_the_image(sp: str) -> None:
+    """The drawn card has the same up as a photo card: base at the bottom."""
+    png = gm.TEXTURES[f"leaf_grass_{sp}.png"]()
     alpha = np.asarray(Image.open(io.BytesIO(png)).convert("RGBA"))[:, :, 3] > 127
-    top, *_, bottom = np.array_split(alpha, 4, axis=0)
+    middle = alpha[:, alpha.shape[1] // 4 : alpha.shape[1] * 3 // 4]
+    top, *_, bottom = np.array_split(middle, 4, axis=0)
     assert bottom.mean() > top.mean()
 
 
@@ -242,3 +252,60 @@ def test_every_tuft_stops_short_of_the_card_tip() -> None:
     for name in NAMES:
         for p in gm.tuft(name).parts:
             assert float(p.uvs[:, 1].min()) == pytest.approx(gm.TIP_INSET), (name, p.name)
+
+
+def _pixels(png: bytes) -> np.ndarray:
+    from io import BytesIO
+
+    from PIL import Image
+
+    return np.asarray(Image.open(BytesIO(png)))
+
+
+def _from_afar(png: bytes, levels: int) -> list[np.ndarray]:
+    """The card as drawn (0 to 1), and at each of the graphics card's smaller copies."""
+    a = np.asarray(Image.open(io.BytesIO(png)).convert("RGBA")) / 255.0
+    out = [a]
+    for _ in range(levels):
+        h, w = a.shape[:2]
+        a = a.reshape(h // 2, 2, w // 2, 2, 4).mean(axis=(1, 3))
+        out.append(a)
+    return out
+
+
+@pytest.mark.parametrize("sp", sorted(set(gm.SPECIES.values())))
+def test_a_tuft_keeps_its_shape_and_colour_at_a_distance(sp: str) -> None:
+    """The first ten species had a card whose tips vanished a few metres away, on a black
+    ground: a tussock stood as a dark stump (Kaiapoi, 1 January 2027)."""
+    near, *far = _from_afar(gm.TEXTURES[f"leaf_grass_{sp}.png"](), 4)
+
+    def shape(a: np.ndarray) -> tuple[float, float, float]:
+        on = a[..., 3] > 0.5
+        rows = np.flatnonzero(on.any(axis=1))
+        columns = np.flatnonzero(on[: on.shape[0] * 3 // 4].any(axis=0))
+        return (
+            1.0 - rows[0] / on.shape[0],
+            (columns[-1] - columns[0] + 1) / on.shape[1],
+            float(a[on][:, :3].mean()),
+        )
+
+    height, width, bright = shape(near)
+    assert height > 0.8 and width > 0.5
+    for a in far:
+        h, w, b = shape(a)
+        assert h > 0.85 * height and w > 0.75 * width, sp
+        assert b == pytest.approx(bright, rel=0.15), sp
+
+
+@pytest.mark.parametrize(
+    "name", sorted(n for n, f in gm.FORMS.items() if f.heads and f.seasonal and not f.burst)
+)
+def test_a_seasonal_head_has_its_own_picture(name: str) -> None:
+    """Five grasses had the generic flower card, a blob of petals stretched up the stalk.
+    Pampas and toetoe have photos."""
+    sp = gm.SPECIES[name]
+    if sp not in ("pampas", "toetoe"):
+        on = _pixels(gm.TEXTURES[f"flower_{sp}.png"]())[..., 3] > 127
+        assert on[-1].any()  # its stalk starts at the foot
+        rows = np.flatnonzero(on.any(axis=1))
+        assert rows[0] < 0.1 * len(on)  # and it fills the card's height

@@ -18203,7 +18203,7 @@
    "status": "own",
    "seed": 919,
    "height_m": 0.9,
-   "version": "1.0.0"
+   "version": "1.0.1"
   },
   "kikuyu": {
    "scientific_name": "Cenchrus clandestinus",
@@ -18253,7 +18253,7 @@
    "status": "own",
    "seed": 920,
    "height_m": 0.25,
-   "version": "1.0.0"
+   "version": "1.0.1"
   },
   "paspalum": {
    "scientific_name": "Paspalum dilatatum",
@@ -18307,7 +18307,7 @@
    "status": "own",
    "seed": 921,
    "height_m": 0.3,
-   "version": "1.0.0"
+   "version": "1.0.1"
   },
   "pingao": {
    "scientific_name": "Ficinia spiralis",
@@ -18360,7 +18360,7 @@
    "status": "own",
    "seed": 915,
    "height_m": 0.6,
-   "version": "1.0.0"
+   "version": "1.0.1"
   },
   "pingao_flowering": {
    "scientific_name": "Ficinia spiralis",
@@ -18414,7 +18414,7 @@
    "status": "own",
    "seed": 916,
    "height_m": 0.6,
-   "version": "1.0.0"
+   "version": "1.0.1"
   },
   "spinifex": {
    "scientific_name": "Spinifex sericeus",
@@ -18467,7 +18467,7 @@
    "status": "own",
    "seed": 917,
    "height_m": 0.4,
-   "version": "1.0.0"
+   "version": "1.0.1"
   },
   "spinifex_flowering": {
    "scientific_name": "Spinifex sericeus",
@@ -18521,7 +18521,7 @@
    "status": "own",
    "seed": 918,
    "height_m": 0.4,
-   "version": "1.0.0"
+   "version": "1.0.1"
   },
   "raupo": {
    "scientific_name": "Typha orientalis",
@@ -19485,7 +19485,7 @@
    "status": "own",
    "seed": 900,
    "height_m": 0.9,
-   "version": "1.0.0"
+   "version": "1.0.1"
   },
   "alang_alang_flowering": {
    "scientific_name": "Imperata cylindrica",
@@ -19537,7 +19537,7 @@
    "status": "own",
    "seed": 901,
    "height_m": 0.9,
-   "version": "1.0.0"
+   "version": "1.0.1"
   },
   "bluestem_little": {
    "scientific_name": "Schizachyrium scoparium",
@@ -19587,7 +19587,7 @@
    "status": "own",
    "seed": 902,
    "height_m": 0.9,
-   "version": "1.0.0"
+   "version": "1.0.1"
   },
   "grass_rough": {
    "scientific_name": "Dactylis glomerata",
@@ -19635,13 +19635,14 @@
     "flower_grass_rough.png"
    ],
    "references": [
-    "docs/decisions/0132-grass-tufts.md"
+    "docs/decisions/0132-grass-tufts.md",
+    "https://www.nzflora.info/factsheet/taxon/Dactylis-glomerata.html"
    ],
    "added_in": "1.27.0",
    "status": "own",
    "seed": 903,
    "height_m": 0.6,
-   "version": "1.0.0"
+   "version": "1.0.1"
   },
   "harakeke": {
    "scientific_name": "Phormium tenax",
@@ -19696,7 +19697,7 @@
    "status": "own",
    "seed": 904,
    "height_m": 2.0,
-   "version": "1.0.0"
+   "version": "1.1.0"
   },
   "harakeke_flowering": {
    "scientific_name": "Phormium tenax",
@@ -19755,7 +19756,7 @@
    "status": "own",
    "seed": 905,
    "height_m": 2.0,
-   "version": "1.0.0"
+   "version": "1.1.0"
   },
   "marram": {
    "scientific_name": "Ammophila arenaria",
@@ -19801,13 +19802,14 @@
     "flower_marram.png"
    ],
    "references": [
-    "docs/decisions/0132-grass-tufts.md"
+    "docs/decisions/0132-grass-tufts.md",
+    "https://www.nzflora.info/factsheet/taxon/Ammophila-arenaria.html"
    ],
    "added_in": "1.27.0",
    "status": "own",
    "seed": 906,
    "height_m": 1.1,
-   "version": "1.0.0"
+   "version": "1.0.1"
   },
   "pampas": {
    "scientific_name": "Cortaderia selloana",
@@ -19860,7 +19862,7 @@
    "status": "own",
    "seed": 907,
    "height_m": 2.0,
-   "version": "1.0.0"
+   "version": "1.0.1"
   },
   "toetoe": {
    "scientific_name": "Austroderia richardii",
@@ -19918,7 +19920,7 @@
    "status": "own",
    "seed": 908,
    "height_m": 1.8,
-   "version": "1.0.0"
+   "version": "1.0.1"
   },
   "toetoe_flowering": {
    "scientific_name": "Austroderia richardii",
@@ -19978,7 +19980,7 @@
    "status": "own",
    "seed": 909,
    "height_m": 1.8,
-   "version": "1.0.0"
+   "version": "1.0.1"
   },
   "triodia_hummock": {
    "scientific_name": "Triodia basedowii",
@@ -20000,7 +20002,7 @@
     "Triodia pungens"
    ],
    "family": "Poaceae",
-   "form": "grass_star",
+   "form": "grass_dome",
    "size": "shrub",
    "habitats": [
     "scrub",
@@ -20028,7 +20030,7 @@
    "status": "own",
    "seed": 910,
    "height_m": 0.45,
-   "version": "1.0.0"
+   "version": "1.1.0"
   },
   "triodia_hummock_flowering": {
    "scientific_name": "Triodia basedowii",
@@ -20050,7 +20052,7 @@
     "Triodia pungens"
    ],
    "family": "Poaceae",
-   "form": "grass_star",
+   "form": "grass_dome",
    "size": "shrub",
    "habitats": [
     "scrub",
@@ -20079,7 +20081,7 @@
    "status": "own",
    "seed": 911,
    "height_m": 0.45,
-   "version": "1.0.0"
+   "version": "1.1.0"
   },
   "tussock_red": {
    "scientific_name": "Chionochloa rubra",
@@ -20130,7 +20132,7 @@
    "status": "own",
    "seed": 912,
    "height_m": 1.0,
-   "version": "1.0.0"
+   "version": "1.0.1"
   },
   "tussock_red_flowering": {
    "scientific_name": "Chionochloa rubra",
@@ -20182,7 +20184,7 @@
    "status": "own",
    "seed": 913,
    "height_m": 1.0,
-   "version": "1.0.0"
+   "version": "1.0.1"
   },
   "tussock_silver": {
    "scientific_name": "Poa cita",
@@ -20229,13 +20231,14 @@
     "flower_tussock_silver.png"
    ],
    "references": [
-    "docs/decisions/0132-grass-tufts.md"
+    "docs/decisions/0132-grass-tufts.md",
+    "https://www.nzflora.info/factsheet/taxon/Poa-cita.html"
    ],
    "added_in": "1.27.0",
    "status": "own",
    "seed": 914,
    "height_m": 0.6,
-   "version": "1.0.0"
+   "version": "1.0.1"
   },
   "agave_americana": {
    "scientific_name": "Agave americana",
@@ -24456,7 +24459,7 @@
    "status": "own",
    "seed": 922,
    "height_m": 0.3,
-   "version": "1.0.0"
+   "version": "1.0.1"
   },
   "organ_pipe_cactus": {
    "scientific_name": "Stenocereus thurberi",

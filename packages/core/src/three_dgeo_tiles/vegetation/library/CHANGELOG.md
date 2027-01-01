@@ -2,6 +2,27 @@
 
 The `trees` library's own versions (see `README.md`). Package versions are in the repository's `CHANGELOG.md`.
 
+## [1.50.0]
+### Changed
+- **Ten grasses drawn leaf by leaf** (`grass_models.py`; the owner's yes on hub #65, 1 January 2027). They still had a placeholder picture, and stood as brown or green stumps close up. Triangle counts don't change.
+
+| Model | Plant | Triangles |
+|---|---|---:|
+| tussock_red | *Chionochloa rubra*, red tussock | 12 |
+| tussock_silver | *Poa cita*, silver tussock, wī | 12 |
+| toetoe | *Austroderia richardii*, toetoe | 12 |
+| harakeke | *Phormium tenax*, harakeke, New Zealand flax | 84 |
+| grass_rough | *Dactylis glomerata*, cocksfoot | 20 |
+| marram | *Ammophila arenaria*, marram | 24 |
+| triodia_hummock | *Triodia basedowii*, hard spinifex | 20 |
+| pampas | *Cortaderia selloana*, pampas | 36 |
+| bluestem_little | *Schizachyrium scoparium*, little bluestem | 20 |
+| alang_alang | *Imperata cylindrica*, cogongrass | 12 |
+
+- **New shapes, model version 1.1.0:** harakeke has pointed sword leaves that bend evenly (radius 1.15 m, was 1.39; flowering form 0.44 m, was 0.50). Hard spinifex is a mound of leaning leaf cards, not a flat table (0.76 m, was 0.82; flowering form 0.49 m, was 0.56).
+- **Own flower heads for five:** cocksfoot, silver tussock and marram follow the Flora of New Zealand (nzflora.info, CC BY 3.0 NZ). Red tussock and little bluestem are estimates, because no source with a usable licence was found.
+- **Every grass card has a faint border round its blades,** just under the alpha cut-off, so tips no longer vanish or turn black at a distance. This changes the pictures of six later grasses too. Plants whose pictures change but not their shape become model version 1.0.1.
+
 ## [1.49.0]
 ### Added
 - **Ten plants of gardens and streets, generated models** (`shrub_models.py`, `town_models.py`; asked for by the owner on hub #65, 30 December 2026):
