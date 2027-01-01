@@ -83,6 +83,7 @@ DIGESTS = {
     "st_james_franz_josef": "487f9d391f22955a",
     "ewelme_cottage": "5b3cd047aebb68dc",
     "st_john_parnell": "cd454a4276dcdd8f",
+    "minniesdale_chapel": "2b1fc69127af34a4",
 }
 
 
@@ -1597,6 +1598,28 @@ def test_st_john_parnell_matches_its_measurements() -> None:
     top = np.concatenate([s.vertices for s in m.solids])
     top = top[top[:, 2] > 14.68]
     assert top[:, :2].mean(0) == pytest.approx([0.05, -14.27], abs=0.02)
+
+
+def test_minniesdale_chapel_matches_its_measurements() -> None:
+    """The roofs and walls from LiDAR and the openings from photographs, in the chapel's own
+    axes: x to the right as seen from the porch, y to the back."""
+    m = models.build("minniesdale_chapel").placed(-130.992, (0, 0)).placed(0, (0.345, 0))
+    roofs = np.concatenate([s.vertices for s in m.solids if s.material == "roof"])
+    for z, x, y0, y1 in ((6.96, 0.0, -5.05, 1.4), (6.5, 0.0, 1.3, 4.38), (5.64, 0.03, -6.56, -4.9)):
+        ridge = roofs[abs(roofs[:, 2] - z) < 0.001]
+        assert ridge[:, 0] == pytest.approx(x, abs=0.01)
+        assert (ridge[:, 1].min(), ridge[:, 1].max()) == (pytest.approx(y0, abs=0.01), pytest.approx(y1, abs=0.01))  # noqa: E501  # fmt: skip
+    walls = np.concatenate([s.vertices for s in m.solids if s.material == "wall"])
+    assert (walls[:, 0].min(), walls[:, 0].max()) == (pytest.approx(-2.315, abs=0.001), pytest.approx(2.315, abs=0.001))  # noqa: E501  # fmt: skip
+    # pointed windows: two in each side and two in the back wall, with three small lights above
+    glass = [s.vertices for s in m.solids if s.material == "glass"]
+    sides = [v for v in glass if abs(v[:, 0]).min() > 1.9]
+    assert len(glass) == 9
+    assert sorted(round(float(v[:, 1].min() + v[:, 1].max()) / 2, 2) for v in sides) == [-3.31, -3.31, -0.32, -0.32]  # noqa: E501  # fmt: skip
+    assert all(v[:, 2].max() == pytest.approx(4.83, abs=0.07) for v in sides)
+    # the spike of the belfry is the top
+    top = max((s.vertices for s in m.solids), key=lambda v: v[:, 2].max())
+    assert top[:, :2].mean(0) == pytest.approx([-0.05, -4.46], abs=0.01)
 
 
 def test_a_moulding_keeps_its_width_round_a_corner() -> None:

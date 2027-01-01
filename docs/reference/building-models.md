@@ -73,6 +73,7 @@ Models of well-known buildings that the project has made itself. [ADR 0156](../d
 | St James Church | Franz Josef | 0.08 m in any direction | 0.52 m | 4,620 | Design out of copyright: opt-in, removed on request |
 | Ewelme Cottage | Auckland | 0.06 m in any direction | 0.95 m | 8,572 | Design out of copyright: opt-in, removed on request |
 | Church of St John the Baptist | Auckland | 0.04 m in any direction | 0.26 m | 9,760 | Design out of copyright, with small later parts by unknown designers: opt-in, removed on request |
+| Minniesdale Chapel | Wharehine | 0.04 m in any direction | 0.45 m, a flat block: the survey calls this roof vegetation | 3,458 | Design out of copyright: opt-in, removed on request |
 | ChristChurch Cathedral, before the 2011 earthquakes (the default) | Christchurch | 0.18 m on the roofs that still stand | 0.21 m on the same roofs; no tower or west front, which are gone | 14,698 | Out of copyright; opt-in and removed on request |
 | ChristChurch Cathedral, as surveyed in December 2024 | Christchurch | 0.15 m (median, not RMSE) from a 1 m grid | 0.31 m (median) | 7,954 | As above |
 
@@ -1764,3 +1765,28 @@ Distance from the LiDAR points of 2024, in any direction, in metres:
 - **Not seen in an open photograph:** the back, and the far side of the low rooms. Heritage New Zealand mentions an entrance made in the east wall in the 1980s; we don't know where it is, so the model leaves it out.
 - **Partly hidden by a hedge and a tree:** the lower part of the right side. The door there is copied from the left side.
 - **Left out:** the signs, the year over the door, the pictures in the windows, the downpipes, the ramp, the fence and the plants.
+
+## Minniesdale Chapel, Wharehine
+
+![Left: a plain grey block with a flat top. Right: the model, a white board-and-batten chapel with blue roofs, a small belfry with a spike, a porch with a pointed door, and open rails below the floor](../evidence/building-models/minniesdale-chapel-current-code.jpg)
+
+*From the north. Left: what today's code makes from the map outline and LiDAR. Right: the model. Its base reaches below the ground, so that it also fits the slope. Drawn with a simple script, not in the viewer. LiDAR: Auckland Council and Toitū Te Whenua Land Information New Zealand, CC BY 4.0.*
+
+A small country chapel of 1867 in the north of the Auckland region. Its framework was made in England and came by ship with the family of the Reverend Edwin Brookes in 1865.
+
+Distance from the LiDAR points of 2024, in any direction, in metres:
+
+| Part | Points | The model, RMSE | Today's code, RMSE |
+|---|---:|---:|---:|
+| All roofs | 558 | **0.04** | **0.45** |
+| The nave | 342 | **0.03** | **0.38** |
+| The lower part at the back | 175 | **0.05** | **0.53** |
+| The porch | 33 | **0.05** | **0.37** |
+
+- **This isn't an independent test:** the model was shaped from the same points.
+- **Why today's code makes a flat block:** the survey of 2024 labels this roof as vegetation, as the survey of Christchurch does for the Sign of the Kiwi.
+- **The openings, the belfry and the timbers** come from four photographs of 2025, solved together. They are good to about 0.05 m along the building.
+- **Two of the photographs were taken inside.** They show the windows of the back wall and of the left side, which no open photograph shows from outside. They also settled the distance between the side walls.
+- **Rights:** nobody knows for certain who designed it. Heritage New Zealand names Brookes as a possibility; he died in 1889.
+- **Not seen:** the back and the left side from outside, and the door to the room under the chapel, which the model leaves out.
+- **Left out:** the sign, the coloured panes, the water tank, the solar panel, the fence and the graves.
