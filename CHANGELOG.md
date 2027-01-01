@@ -2,6 +2,11 @@
 
 All notable changes to 3DGeo-Tiles are recorded here. The format loosely follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions follow [Semantic Versioning](https://semver.org); see `VERSIONING.md` for the project's policy and why it starts at 0.1.0.
 
+## [0.324.0] — 2027-01-02
+
+### Added
+- **A glass roof for glasshouses (ADR 0161; the owner's request on hub #65, 1 January 2027).** The building style library gains the roof material `glass` (library 0.51.0): pale panes 0.6 m wide between thin glazing bars that run down the slope, smoother than any other roof. A building whose look has `glass` as its largest roof share is drawn with it on every roof face, and takes its roof colour from the look, never from the aerial photo, which sees what stands under the glass. The generic `glasshouse` look (greenhouses, glasshouses and conservatories) now uses it. Only builds with `--style` can change, and only their glasshouses: at the Auckland Domain the two Wintergardens houses change and the other 180 buildings do not (11 of 117 product files differ). Validator 0 errors and 0 warnings. Limits: the glass is not transparent, and a glasshouse's walls still carry ordinary windows.
+
 ## [0.323.0] — 2027-01-02
 
 ### Changed
