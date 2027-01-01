@@ -50,10 +50,13 @@ from three_dgeo_tiles.transport.bridges import (
 )
 from three_dgeo_tiles.transport.bridges import deck_lines as deck_lines
 from three_dgeo_tiles.transport.bridges import mapped_level as mapped_level
+from three_dgeo_tiles.transport.bridges import mark_crossings as mark_crossings
 
 FloatArray = npt.NDArray[np.float64]
 Heights = Callable[[FloatArray, FloatArray], FloatArray]
 
+#: The rasters are read this far around the decks (m): their profiles look past the ends.
+PAST_END_M = 12.0
 #: buildings.bridge_roof.mode.
 BRIDGE_ROOF_MODES = ("drop", "keep")
 
@@ -158,9 +161,9 @@ def roofs_on_bridges(
             d = lines[i]
             if not d.line.buffer(d.width_m / 2 + margin).covers(at):
                 continue
-            box = shapely.union_all([d.line, geom]).buffer(5.0).bounds
+            box = shapely.union_all([d.line, geom]).buffer(PAST_END_M).bounds
             dsm, dem = probes(box)
-            prof = deck_profile(d.line, d.width_m, dsm, dem, profile_cfg, d.stairs)
+            prof = deck_profile(d.line, d.width_m, dsm, dem, profile_cfg, d.stairs, d.crossing)
             deck = float(np.interp(d.line.project(at), prof.stations, prof.z))
             above = max(above, deck - float(dem(np.array([at.x]), np.array([at.y]))[0]))
         if above >= float(cfg["min_height_m"]):

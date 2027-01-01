@@ -55,7 +55,7 @@ from three_dgeo_tiles.tiles.tileset import (
     tiles_version,
     write_json,
 )
-from three_dgeo_tiles.transport.bridges import deck_lines, measured_decks
+from three_dgeo_tiles.transport.bridges import deck_lines, mark_crossings, measured_decks
 from three_dgeo_tiles.transport.stage import (
     UNPAVED,
     TransportStage,
@@ -144,7 +144,8 @@ def _span_row(span: wires.Span, style_ref: str) -> dict[str, Any]:
 class FurnitureStage:
     name = "furniture"
     writes_glb = True
-    algorithm_version = "3"
+    # 4: a short bridge from ground to ground stays out of the trees (ADR 0020)
+    algorithm_version = "4"
     writes_tileset = True
     upstream: tuple[str, ...] = ("prepare", "features", "terrain")
     #: ADR 0134: the bays of the kerbside parking strips, where the transport stage
@@ -588,7 +589,8 @@ class FurnitureStage:
             return z, {}
         margin, blend = float(cfg["margin_m"]), float(cfg["blend_m"])
         tcfg = style_config(ctx.config["transport"], style_of(ctx))
-        recs = [t for t in transport if skip_reason(t, tcfg) is None]
+        marked = mark_crossings(transport, tcfg, TransportStage.footprints(feats))
+        recs = [t for t in marked if skip_reason(t, tcfg) is None]
         widths, default_w = tcfg["width_by_class"], float(tcfg["default_width_m"])
         by_id = {str(r["feature_id"]): r for r in recs}
         # 1: the streets of the items that belong to one, where they have a bridge part

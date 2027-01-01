@@ -1415,6 +1415,14 @@ Deck height comes from the 1 m LiDAR DSM, or from the prepared **deck surface** 
 5. **Grade limit:** the profile is replaced by its lower envelope with slope `max_grade` (0.08), min_j(z_j + grade·|s − s_j|). This removes what the DSM sees above the deck, such as an overpass or trees, and keeps real ramps. Decks measured on the deck surface may be as steep as `max_grade_marked` (0.12), and stairs mapped as a bridge (class `steps` with the bridge flag) as steep as `max_grade_stairs` (0.8). Stations more than 0.5 m above the envelope (`OCCLUDED_M`), except pinned ends, are treated as occluded. They are re-interpolated from the other stations, and the envelope is taken again. The share of clipped stations is recorded as `grade_clipped_share`.
 6. **No DSM:** a deck with no DSM sample at all is flat between its ground heights at the two ends, and recorded as `fallback`.
 
+**Short bridges from ground to ground** (`mark_crossings`, `crossing_limit`; [ADR 0020](decisions/0020-m10-delivery-and-bridges.md), amendment of 1 January 2027; settings `transport.bridges.crossing`): under trees the DSM is the treetops over the whole deck. A bridge part of at most `max_length_m` (20 m), no stairway and no railway, whose two ends each lie within 0.5 m of a ground road and at least 1 m from any other bridge part, must start and end on the ground. One that ends within `building_clear_m` (2 m) of a building is left out, unless at least half of it lies inside a building. After step 6, unless the survey marks the deck:
+
+1. **Ground at an end:** g = the highest DEM value from 0 to `end_reach_m` (8 m) past the end, every 2 m along the direction of the deck.
+2. **Limit:** z(s) ≤ min over both ends of g + `end_clearance_m` (0.5 m) + `max_grade` · distance to that end, and never below the DEM.
+3. **Ends** within `end_pin_m` of the DEM are set to it.
+
+The limit only lowers. QA lists the decks and how much each came down (`bridges.crossings`). At 13 sites, 171 unmarked decks meet the conditions and 84 come down by more than 0.3 m (median 5.0 m). On 99 marked decks with their marks hidden, the mean error falls from 0.81 to 0.40 m.
+
 **Decks under an open roof** (`DeckHeights`): where a shelter covers a footpath on a bridge, the DSM shows the roof, not the deck. The roofs are the open roofs on mapped bridges of section 5.7 (`open_roofs_on_decks`: class, mapped level and share over the deck; the settings are `buildings.bridge_roof`), widened by 0.5 m. A DSM sample under one is replaced:
 
 1. **A deck beside it:** by the height of the nearest deck at the same level that touches this one along at least half its length (within the two half widths plus 2 m) and has no roof over its centreline.
