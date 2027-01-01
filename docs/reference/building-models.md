@@ -1841,4 +1841,4 @@ Distance from the LiDAR points of 2020, in any direction, in metres:
 - **As it was in January 2023:** a plan of 2016 would take down the back gable's parapet and cross for a time. Both still stand in the newest photograph we have. We found no later news.
 - **The right side** is seen only from a distance, so it copies the left side.
 - **Left out:** the inscription over the entrance, the notices, the lamps and the handrails.
-- **Rights:** the brothers died in 1924 and 1932.
+- **Rights:** the brothers died in 1924 and 1932. T. Watson of Greymouth made preliminary drawings that guided them in a general way; we don't know when he died.
