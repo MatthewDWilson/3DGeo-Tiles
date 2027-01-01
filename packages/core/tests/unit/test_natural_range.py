@@ -252,3 +252,16 @@ def test_westland_loses_its_beech_only_inside_the_gap() -> None:
                                   absent=absent[0] if absent else frozenset())  # fmt: skip
         assert any(n.startswith("Nothofagus") for n in f.weights) is beech, name
         assert {"Metrosideros", "Weinmannia", "Podocarpus"} <= set(f.weights), name
+
+
+def test_low_candidates_leave_out_variants_and_tall_grasses() -> None:
+    """A low plant's variants share its species and are not added on their own; only
+    short grasses count as pasture, so pampas is never added to a paddock."""
+    low = {c.name: c for c in rg_mod.candidates("low")}
+    assert "tussock_red" in low and "tussock_red_flowering" not in low
+    assert "toetoe" in low and "toetoe_flowering" not in low
+    sci = [c.scientific_name for c in low.values()]
+    assert len(sci) == len(set(sci))
+    assert low["paspalum"].grass and low["kikuyu"].grass
+    assert not low["pampas"].grass
+    assert all(c.grass is False for c in low.values() if "flowering" in c.name)

@@ -46,7 +46,7 @@ AREAS_PATH = LIBRARY_DIR / "areas.geojson"
 GAPS_PATH = LIBRARY_DIR / "gaps.geojson"
 CATALOGUE_PATH = LIBRARY_DIR / "catalogue.json"
 #: The rule's version, for the fingerprint (with the two files' digests).
-RULE_VERSION = "2"
+RULE_VERSION = "3"
 #: How far beyond the AOI the site's botanical countries are taken.
 MARGIN_M = 50_000.0
 #: The added models' share of the row's weight, when some entries were kept.
@@ -54,6 +54,8 @@ ADDED_SHARE = 0.25
 #: Land where introduced plants count when adding from the catalogue (pasture, field
 #: margins).
 OPEN_LAND = frozenset({"grassland", "cropland"})
+#: the tallest grass that may be added as pasture (a grazed sward, not a bunch grass)
+PASTURE_MAX_M = 0.6
 #: WCVP's climate to the RESOLVE biomes it suits (an estimate, generous on purpose).
 CLIMATE_BIOMES: dict[str, frozenset[int]] = {
     "wet tropical": frozenset({1, 3, 7, 9, 14}),
@@ -286,17 +288,20 @@ class Candidate:
     name: str
     scientific_name: str
     habitats: frozenset[str]
-    #: a true grass (Poaceae): on open land an introduced one may be added (pasture)
+    #: a short true grass (Poaceae, at most PASTURE_MAX_M tall): on open land an
+    #: introduced one may be added as pasture; tall bunch grasses such as pampas may not
     grass: bool = False
 
 
 @lru_cache(maxsize=2)
 def candidates(kind: Kind) -> tuple[Candidate, ...]:
-    """The catalogue's trees (by scientific name, once each) or low plants (by model
-    name), with a scientific name and habitats."""
+    """The catalogue's trees (by scientific name) or low plants (by model name), once per
+    species, with a scientific name and habitats. A low plant's variants (``_flowering``,
+    ``_low``) share its species and are left out: the stage that places it picks them, so
+    the shortest model name stands for the species."""
     doc = json.loads(CATALOGUE_PATH.read_text(encoding="utf-8"))
     seen: dict[str, Candidate] = {}
-    for name, e in sorted(doc["models"].items()):
+    for name, e in sorted(doc["models"].items(), key=lambda kv: (len(kv[0]), kv[0])):
         sci = str(e.get("scientific_name") or "")
         habitats = frozenset(e.get("habitats") or ())
         if not sci or not habitats:
@@ -304,13 +309,16 @@ def candidates(kind: Kind) -> tuple[Candidate, ...]:
         is_tree = e.get("size") in TREE_SIZES
         if (kind == "trees") != is_tree:
             continue
-        key = sci if kind == "trees" else name
-        grass = e.get("family") == "Poaceae"
-        if key in seen:
-            seen[key] = Candidate(key, sci, seen[key].habitats | habitats, grass)
+        height = e.get("height_m")
+        grass = e.get("family") == "Poaceae" and (
+            isinstance(height, int | float) and height <= PASTURE_MAX_M
+        )
+        if sci in seen:
+            c = seen[sci]
+            seen[sci] = Candidate(c.name, sci, c.habitats | habitats, c.grass)
         else:
-            seen[key] = Candidate(key, sci, habitats, grass)
-    return tuple(seen[k] for k in sorted(seen))
+            seen[sci] = Candidate(sci if kind == "trees" else name, sci, habitats, grass)
+    return tuple(sorted(seen.values(), key=lambda c: c.name))
 
 
 @lru_cache(maxsize=1)
