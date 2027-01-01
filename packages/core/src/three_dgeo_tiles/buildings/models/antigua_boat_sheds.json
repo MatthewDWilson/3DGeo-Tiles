@@ -1,0 +1,174 @@
+{
+ "name": "antigua_boat_sheds",
+ "title": "Antigua Boat Sheds",
+ "city": "Christchurch",
+ "country": "NZL",
+ "completed": 1883,
+ "ids": {
+  "osm": [
+   "w54035481"
+  ],
+  "wikidata": "Q575687",
+  "overture": [
+   "4a496ec1-af49-4a56-b406-a7eda4d5dbdb"
+  ]
+ },
+ "anchor": {
+  "lon": 172.627991,
+  "lat": -43.5338958,
+  "region": "nz",
+  "horizontal_crs": "EPSG:2193",
+  "easting": 1569942.0,
+  "northing": 5179827.0,
+  "vertical_crs": "EPSG:7839",
+  "height_m": 4.9,
+  "height_reference": "NZVD2016; the path on the street side. The deck on the river side is about 0.5 to 0.7 m lower",
+  "method": "A whole-metre point inside the third shed from the left. The direction comes from planes fitted to the twelve roof slopes in LiDAR"
+ },
+ "height_m": 13.0,
+ "model_licence": "CC-BY-4.0",
+ "model_credit": "3DGeo-Tiles building models",
+ "capture_method": "Measured from LiDAR and modelled in code.",
+ "made_by": "Written as code by the project's docs agent (Claude Opus 5.6) from the inputs listed here, 1 January 2027. No other 3D model was used or opened.",
+ "inputs": [
+  {
+   "kind": "lidar",
+   "title": "Christchurch, Canterbury, New Zealand 2020-2021 LiDAR (NZ20_Canterbury), tile CL2_BX24_2020_1000_1513",
+   "author": "Christchurch City Council and Environment Canterbury Regional Council (copyright), Toitū Te Whenua Land Information New Zealand; collected by Landpro; distributed by OpenTopography and LINZ",
+   "licence": "CC-BY-4.0",
+   "url": "https://doi.org/10.5069/G9KD1W3T",
+   "date": "2021-01-22 to 2021-01-24 UTC (from the time stamps of the points)",
+   "used_for": "position and direction; every roof with its sags, the lean-to, the canopy, the awning, the tall mast and the ground; the heights and distances from which the cameras of the photographs were worked out"
+  },
+  {
+   "kind": "lidar",
+   "title": "Canterbury - Christchurch LiDAR 1m DSM (2024-2025), tile BX24_10000_0202",
+   "author": "Toitū Te Whenua Land Information New Zealand, Aerial Surveys, Environment Canterbury",
+   "licence": "CC-BY-4.0",
+   "url": "https://nz-elevation.s3-ap-southeast-2.amazonaws.com/canterbury/christchurch_2024-2025/dsm_1m/2193/collection.json",
+   "date": "2024-12-09 to 2025-01-19",
+   "used_for": "a check of the roofs after the model was made"
+  },
+  {
+   "kind": "photograph",
+   "title": "Antigua Boat Sheds in Christchurch.jpg",
+   "author": "Francis Vallance (Heritage Warrior)",
+   "licence": "CC-BY-2.0",
+   "url": "https://commons.wikimedia.org/wiki/File:Antigua_Boat_Sheds_in_Christchurch.jpg",
+   "date": "2016-05-01",
+   "used_for": "measured, with its camera worked out from LiDAR: the front, the right end and the masts; colours",
+   "sha1": "720835b3195ea673172fa3b0d38ee94911ddc64a"
+  },
+  {
+   "kind": "photograph",
+   "title": "Antigua Boat Sheds. Christchurch NZ (30355962525).jpg",
+   "author": "Bernard Spragg. NZ from Christchurch, New Zealand",
+   "licence": "CC0-1.0",
+   "url": "https://commons.wikimedia.org/wiki/File:Antigua_Boat_Sheds._Christchurch_NZ_(30355962525).jpg",
+   "date": "2016-10-16",
+   "used_for": "measured, with its camera worked out from LiDAR: the front and the fan on the roof; colours",
+   "sha1": "4e5b33379f0b0b92ad72503fe388118cde6021cf"
+  },
+  {
+   "kind": "photograph",
+   "title": "Antigua Boat Sheds - Christchurch, NZ - DSC01023.jpg",
+   "author": "Daderot",
+   "licence": "CC0-1.0",
+   "url": "https://commons.wikimedia.org/wiki/File:Antigua_Boat_Sheds_-_Christchurch,_NZ_-_DSC01023.jpg",
+   "date": "2024-10-17",
+   "used_for": "measured, with its camera worked out from LiDAR: the left side with the cafe, the back of the lean-to, the awning and the canopy's upright sides",
+   "sha1": "ac77391bb0bd6e1974c3388726c7498886183176"
+  },
+  {
+   "kind": "photograph",
+   "title": "Antigua Boat Sheds - Christchurch, NZ - DSC01024.jpg",
+   "author": "Daderot",
+   "licence": "CC0-1.0",
+   "url": "https://commons.wikimedia.org/wiki/File:Antigua_Boat_Sheds_-_Christchurch,_NZ_-_DSC01024.jpg",
+   "date": "2024-10-17",
+   "used_for": "compared by eye: the back of the tall sheds, with its door and hatch",
+   "sha1": "790208a735ccd42bfe500e4e94c94835fe5a3b34"
+  },
+  {
+   "kind": "photograph",
+   "title": "The River Avon, Christchurch, NZ (4280023622).jpg",
+   "author": "Robert Cutts from Bristol, England, UK",
+   "licence": "CC-BY-2.0",
+   "url": "https://commons.wikimedia.org/wiki/File:The_River_Avon,_Christchurch,_NZ_(4280023622).jpg",
+   "date": "2007-01-16",
+   "used_for": "compared by eye: the right end with its hatch, and the end of the lean-to",
+   "sha1": "b46b41ee8db356a218ea3b42ad64d92117db04a0"
+  },
+  {
+   "kind": "photograph",
+   "title": "Boat Hire. Christchurch.NZ (21684773049).jpg",
+   "author": "Bernard Spragg. NZ from Christchurch, New Zealand",
+   "licence": "CC0-1.0",
+   "url": "https://commons.wikimedia.org/wiki/File:Boat_Hire._Christchurch.NZ_(21684773049).jpg",
+   "date": "2015-10-01",
+   "used_for": "compared by eye: the roofs, the terrace and the fan",
+   "sha1": "c4cdb05fe9addd3ce288533b87842ebb4dc58ead"
+  },
+  {
+   "kind": "photograph",
+   "title": "Afloat on the Avon NZ. (49196928776).jpg",
+   "author": "Bernard Spragg. NZ from Christchurch, New Zealand",
+   "licence": "CC0-1.0",
+   "url": "https://commons.wikimedia.org/wiki/File:Afloat_on_the_Avon_NZ._(49196928776).jpg",
+   "date": "2019-12-04",
+   "used_for": "compared by eye: the front and the deck",
+   "sha1": "5bc5adee4b962d43523bc97c244cefc47a2d1ee3"
+  }
+ ],
+ "accuracy": [
+  "All 6,802 LiDAR points of January 2021 that the survey marks as building, within 0.6 m of the outline: a median of 0.02 m and an RMSE of 0.05 m, measured in any direction; 90% are within 0.07 m. Almost all of them are on roofs. The model was shaped from the same points, so this isn't an independent test.",
+  "By part, as RMSE: 0.04 m on the low roofs (3,751 points), 0.06 m on the tall roofs (1,292 points), 0.03 m on the canopy (856 points) and 0.07 m on the lean-to (672 points).",
+  "A check with a survey that wasn't used for the shape (a 1 m grid of December 2024 and January 2025): on the 178 cells of the low sheds, the lean-to and the canopy that no tree covers, the grid is 0.04 m lower than the model at the median; 93% of the cells are within 0.25 m and 98% within 0.5 m. Trees hang over the tall sheds, so the check says little about those.",
+  "The roofs' edges: the points spread up to 0.5 m past the front edge in one direction of the scan. So the front edge (4.7 m in front of the anchor's line) comes from the photographs and is good to about 0.15 m.",
+  "In the two photographs of the front (3,840 pixels wide) the known points fall within about 6 pixels of where they should be, which is about 0.05 m, apart from one at 17 pixels. In the photograph of the left side it is about 15 pixels at worst, or 0.06 m. The photograph of October 2016 is a crop, which explains its longer focal length.",
+  "Doors, windows and shutters on the front and the left side: about 0.1 m, from the photographs. On the right end and at the back of the tall sheds: by eye, perhaps 0.3 m.",
+  "The battens have the measured spacing (0.21 m) and width (about 0.1 m), but not their exact places.",
+  "The canopy is the one of 2021 and 2024, flat with upright sides. The photographs of 2015 and 2016 show an older one that sloped. The railings and posts under it come from the photograph of May 2016, so they may have changed.",
+  "The tall mast's top (17.9 m) is the highest LiDAR point there, which may be on a flag. The second mast's top is from one photograph.",
+  "Not seen in any photograph that we could use: the back of the lean-to's right half and the back wall of the fourth shed. They are plain walls with battens. Whatever stands low behind the fourth shed, under the trees, is left out.",
+  "The only photograph from before the earthquakes of 2010 and 2011 (January 2007) shows just the right end, half behind a tree. So we can't tell whether repairs changed the outside. The model shows the sheds as the photographs of 2016 and 2024 do.",
+  "Left out: the signs, the holes in the gable boards, most pipes, the deck with its steps and ropes, the seats, the lamps, the cable of the mast, and the boats.",
+  "Colours: judged from the photographs of 2016 and 2024."
+ ],
+ "rights": {
+  "architects": [
+   {
+    "name": "Not known. Built by the boat builders Albert Shaw and T. J. Tidd",
+    "died": null,
+    "note": "Heritage New Zealand Pouhere Taonga (List No. 1825) names no architect and lists \"Shaw, A\" and \"Tidd, T.J\" as the builders. Wikipedia calls them two boat builders from Lyttelton. We found no dates of death for them."
+   }
+  ],
+  "design_copyright": "Taken as expired. The sheds were built in 1882 and 1883, and perhaps added to in 1883 or 1884. A fire on 14 May 1907 destroyed the eastern half, which was soon rebuilt, with two storeys at that end. No source that we read names a designer for either. Whoever planned the first sheds would have had to live past the age of about 90 to still be in copyright by the policy's test, life plus 70. A designer of the rebuilding of 1907 could, if young then, have died after 1956. The rebuilding follows the plain gabled form of the first sheds. The building stands in the open as a work of architecture, so freedom of panorama is the ground for the part of 1907, as the owner of the project accepted for other buildings. The canopy and the awning of the cafe are recent. They are plain shapes in the model, and freedom of panorama covers them too.",
+  "panorama_table": "Wikimedia Commons, Freedom of panorama table, New Zealand, Buildings: yes (read 31 December 2026). Needed only if the unnamed designer of the rebuilding of 1907, or of the canopy, died less than 70 years ago or is alive.",
+  "heritage_law": "On the New Zealand Heritage List as No. 1825, Antigua Boat Sheds, Historic Place Category 1, entered 10 September 2004. The entry mentions a conservation covenant with the Christchurch City Council of July 2006. Both cover work on the building, not models of it.",
+  "trademarks": "Not searched yet. The New Zealand register asks for a captcha, and we don't get round those. The project's owner makes the search by hand (row T49 of issue #361).",
+  "other": "The sheds are a working business: boat hire, punting and a cafe. The model leaves out their signs, names and logos. The building stands on the bank of the Avon River/Ōtākaro. Heritage New Zealand says that the river \"was highly regarded as a seasonal mahinga kai by Waitaha, Ngati Mamoe and Ngai Tahu\". Neither page that we read calls this site a wāhi tapu.",
+  "owner_terms": "Wikipedia names the Jones family as the owners of the business and of the building. Heritage New Zealand says that the land is a reserve. We found no terms about pictures of its outside.",
+  "archived": "Copies of the photographs' licence details, read on 1 January 2027, are kept by the docs agent outside the repository."
+ },
+ "decision": {
+  "outcome": "use with conditions",
+  "design": "expired",
+  "opt_in": true,
+  "remove_on_request": true,
+  "release_alone": "after letters",
+  "conditions": [
+   "A letter goes to the building's owner before the model is released on its own, for example on Zenodo.",
+   "The building's name and shape are not used in the project's branding, product names, logos or thumbnails, and nothing suggests that its owner endorses the project."
+  ],
+  "filled_by": "docs agent, 1 January 2027",
+  "approved_by": "The project's owner, in general: 'I would like us to do a range of models for key buildings' (hub #65, 22:16 UTC 30 December 2026). After seeing the batch of ten models that this one is in: 'Yes to all. They look good.' (hub #65, 07:05 UTC 1 January 2027).",
+  "second_check": "Passed. styles agent, 1 January 2027 (02:00 UTC). Rights and sources checked against the landmark policy (section 6.3); the licence, author and sha1 of its 7 Wikimedia Commons inputs confirmed on Commons the same day (CC0 five times, CC BY 2.0 twice; none share-alike); both elevation inputs CC BY 4.0. \"Expired\" is right for the sheds of 1882–1883: whoever planned them would have had to live past about 90. The 1907 rebuilding, with no named designer, follows the first plain gabled form, rests on freedom of panorama under the owner's rule, and keeps the open point. The cafe canopy and awning are plain shapes. The business's signs, names and logos are not in the model.",
+  "open_points": [
+   "Who designed the rebuilding of 1907 isn't known. The letter asks.",
+   "The river was a place of mahinga kai. We found no record of a wāhi tapu at the sheds. Before the model is released on its own, the letter goes to Ngāi Tahu too. It asks which hapū holds mana whenua here, and we ask them whether they object; the project's owner decides with their answer.",
+   "The search of New Zealand's trade mark register, which the project's owner makes (row T49 of issue #361)."
+  ]
+ },
+ "checked": "2027-01-01"
+}

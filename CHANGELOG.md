@@ -2,6 +2,11 @@
 
 All notable changes to 3DGeo-Tiles are recorded here. The format loosely follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions follow [Semantic Versioning](https://semver.org); see `VERSIONING.md` for the project's policy and why it starts at 0.1.0.
 
+## [0.314.1] — 2027-01-01
+
+### Added
+- **Ten more models of landmark buildings in New Zealand:** the Old Government Building, the Antigua Boat Sheds and McLean's Mansion in Christchurch, Alberton and St Paul's Church in Auckland, St Mary's Basilica in Invercargill, the Criterion Hotel in Oamaru, the Landing Service Building in Timaru, St Gerard's Church and Monastery in Wellington, and Mansion House on Kawau Island. They are made from open LiDAR and photographs, each with a record of its sources and rights (ADR 0156). No build uses them yet, so no product changes.
+
 ## [0.314.0] — 2027-01-01
 
 ### Changed
