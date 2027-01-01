@@ -75,6 +75,8 @@ LIBRARY_ID = "groundcover"
 #: Kept clear around a building, and half the width cleared along a path.
 BUILDING_CLEAR_M = 0.5
 PATH_HALF_M = 1.2
+#: Minor road classes that are drawn as carriageways, and so kept clear at their width.
+MINOR_DRAWN = frozenset({"living_street", "service"})
 #: Streams and drains mapped as lines: half the width taken as water.
 STREAM_HALF_M = 1.0
 
@@ -185,10 +187,7 @@ class GroundcoverStage:
     def _seasonal(ctx: BuildContext) -> bool:
         """Whether the product draws its seasons in the viewer (ADR 0092)."""
         cfg = style_of(ctx).section("tree").get("season")
-        if not cfg:
-            return False
-        state = season_mod.drawn_state(cfg, ctx.lock, float(ctx.aoi.crs84.centroid.y))
-        return bool(state["drawn"] == season_mod.TIME_SLIDER)
+        return season_mod.time_slider(cfg, ctx.lock, float(ctx.aoi.crs84.centroid.y))
 
     def run(
         self, ctx: BuildContext, upstream: Mapping[str, StageResult], ws: Workspace
@@ -241,7 +240,17 @@ class GroundcoverStage:
         widths, default_w = road["width_by_class"], float(road["default_width_m"])
         streets = street_surfaces(transport, widths, default_w, clip=aoi.buffer(30.0))
         water = self._water(feats, aoi)
-        blocked = self._blocked(feats, transport, streets, water, aoi, cfg["clear_m"])
+        # Living streets and service roads are drawn at their width too, so their whole
+        # carriageway is kept clear, not only a path's width along the centre line.
+        drawn = shapely.union_all(
+            [
+                streets,
+                street_surfaces(
+                    transport, widths, default_w, clip=aoi.buffer(30.0), also=MINOR_DRAWN
+                ),
+            ]
+        )
+        blocked = self._blocked(feats, transport, drawn, water, aoi, cfg["clear_m"])
         if site is not None and site.map_path is not None:
             zones = land_mod.zones(
                 site.map_path, set(cfg["by_land"]), aoi, water, blocked, cfg["water_edge_m"],
@@ -265,6 +274,24 @@ class GroundcoverStage:
             tall,
             tall_keep_out,
         )
+        # An understorey stands under trees: the map's forest cells also take in open
+        # ground. Without a surface model (no LiDAR) the map is all there is.
+        off_canopy: int | None = None
+        if by_map and "dsm" in prep.outputs:
+            before = sum(len(g) for g in groups)
+            groups = [
+                g.take(
+                    land_mod.under_canopy(
+                        g.x, g.y,
+                        prep.dir / prep.outputs["dsm"]["file"],
+                        prep.dir / prep.outputs["dem"]["file"],
+                    )
+                )
+                if g.land == land_mod.FOREST
+                else g
+                for g in groups
+            ]  # fmt: skip
+            off_canopy = before - sum(len(g) for g in groups)
         placed = sum(len(g) for g in groups)
         if not placed:
             log.info("groundcover: no tufts in the AOI")
@@ -487,6 +514,7 @@ class GroundcoverStage:
                     "from_land": {
                         "mixes": dict(sorted(mixes.items())),
                         "unknown_models": dict(sorted(unknown.items())),
+                        "forest_off_canopy": off_canopy,
                         "zone_area_m2": {
                             k: round(float(g.area), 1) for k, g in sorted(zones.items())
                         },

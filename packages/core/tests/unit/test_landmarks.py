@@ -278,8 +278,8 @@ def test_generic_landmarks_enter_the_pack_hash_only_when_present(tmp_path: Any) 
 # ---------------------------------------- the shipped generic landmark looks (ADR 0136)
 
 SHIPPED_GENERIC = [
-    "castle", "japanese-castle", "country-house", "church", "mosque", "temple", "stadium",
-    "glasshouse", "silo", "hangar",
+    "castle", "japanese-castle", "country-house", "church", "church-modern", "mosque", "temple",
+    "stadium", "glasshouse", "water-tower", "silo", "hangar",
 ]  # fmt: skip
 
 
@@ -313,7 +313,14 @@ def _generic_hit(tags: dict[str, str]) -> str | None:
         ({"building": "shrine"}, "temple"),
         ({"building": "grandstand"}, "stadium"),
         ({"building": "greenhouse"}, "glasshouse"),
+        ({"building": "conservatory"}, "glasshouse"),
         ({"building": "storage_tank"}, "silo"),
+        ({"building": "yes", "man_made": "storage_tank"}, "silo"),
+        ({"building": "industrial", "man_made": "silo"}, "silo"),
+        ({"building": "yes", "man_made": "water_tower"}, "water-tower"),
+        ({"building": "water_tower"}, "water-tower"),
+        ({"building": "storage_tank", "man_made": "water_tower"}, "water-tower"),
+        ({"building": "yes", "man_made": "chimney"}, None),
         ({"building": "hangar"}, "hangar"),
         ({"building": "house"}, None),
         ({"building": "yes", "name": "Castle Street Shops"}, None),

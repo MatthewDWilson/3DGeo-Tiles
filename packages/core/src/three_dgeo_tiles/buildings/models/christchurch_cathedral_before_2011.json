@@ -1,0 +1,248 @@
+{
+ "name": "christchurch_cathedral_before_2011",
+ "title": "ChristChurch Cathedral",
+ "city": "Christchurch",
+ "country": "NZL",
+ "completed": 1904,
+ "ids": {
+  "osm": [
+   "w30366472"
+  ],
+  "wikidata": "Q1077977",
+  "overture": [
+   "e6124c0d-ad5f-45cf-92a3-5ce09722ee3d"
+  ]
+ },
+ "state": {
+  "group": "christchurch-cathedral",
+  "label": "before the 2011 earthquakes",
+  "from": "1904",
+  "to": "2011-02-22",
+  "default": true
+ },
+ "anchor": {
+  "lon": 172.637224,
+  "lat": -43.5309426,
+  "region": "nz",
+  "horizontal_crs": "EPSG:2193",
+  "easting": 1570686.59,
+  "northing": 5180158.27,
+  "vertical_crs": "EPSG:7839",
+  "height_m": 5.25,
+  "height_reference": "NZVD2016; the ground round the church, which is nearly level (half of the ground points of 2020 within 30 m lie between 5.23 and 5.37 m)",
+  "method": "Where the ridges of the nave and the transepts cross, from LiDAR points on the four roofs"
+ },
+ "height_m": 63.0,
+ "model_licence": "CC-BY-4.0",
+ "model_credit": "3DGeo-Tiles building models",
+ "capture_method": "Roofs measured from LiDAR of 2015 and 2020; the lost tower and west front measured from photographs of 2004 to 2011. Modelled in code.",
+ "made_by": "Written as code by the project's docs agent (Claude Opus 5.6) from the inputs listed here, 31 December 2026. No other 3D model was used or opened.",
+ "inputs": [
+  {
+   "kind": "lidar",
+   "title": "Christchurch, Canterbury, New Zealand 2020-2021 LiDAR",
+   "author": "Christchurch City Council and Environment Canterbury Regional Council (copyright), Toitū Te Whenua Land Information New Zealand; collected by Landpro; distributed by OpenTopography and LINZ",
+   "licence": "CC-BY-4.0",
+   "url": "https://doi.org/10.5069/G9KD1W3T",
+   "date": "2020-12-18 to 2021-02-17",
+   "used_for": "position, direction and all roofs that still stood"
+  },
+  {
+   "kind": "lidar",
+   "title": "Christchurch and Selwyn, Canterbury, New Zealand 2015 LiDAR",
+   "author": "Environment Canterbury Regional Council (copyright); collected by AAM New Zealand Limited; distributed by OpenTopography and LINZ",
+   "licence": "CC-BY-3.0",
+   "url": "https://doi.org/10.5069/G9JQ0XZV",
+   "date": "2015-10-05 to 2015-11-07",
+   "used_for": "checking the direction, the ridges and which parts still stood (licence: Creative Commons Attribution 3.0 New Zealand)"
+  },
+  {
+   "kind": "photograph",
+   "title": "Christchurch Cathedral before earthquake.jpg",
+   "author": "eGuide Travel",
+   "licence": "CC-BY-2.0",
+   "url": "https://commons.wikimedia.org/wiki/File:Christchurch_Cathedral_before_earthquake.jpg",
+   "date": "2004-04-25",
+   "used_for": "measured: the west front, porch, tower and south turret; colours",
+   "sha1": "9c94590bf2e06d342e8c589adc4e64769f6264c3"
+  },
+  {
+   "kind": "photograph",
+   "title": "Christ ChurchCathedral1 gobeirne.jpg",
+   "author": "Greg O'Beirne",
+   "licence": "CC-BY-2.5",
+   "url": "https://commons.wikimedia.org/wiki/File:Christ_ChurchCathedral1_gobeirne.jpg",
+   "date": "2006-01-26",
+   "used_for": "measured: the spire, tower and south side",
+   "sha1": "d75b6dd18a35e76d27d474284abb0060704f5eaa"
+  },
+  {
+   "kind": "photograph",
+   "title": "Christchurch Cathedral front.jpg",
+   "author": "Pseudopanax at English Wikipedia",
+   "licence": "public domain",
+   "url": "https://commons.wikimedia.org/wiki/File:Christchurch_Cathedral_front.jpg",
+   "date": "2008-01-29",
+   "used_for": "measured: the tower's and porch's west sides",
+   "sha1": "90d3a5b3e31ef1f18dafda43bcd8972a66dcbf1d"
+  },
+  {
+   "kind": "photograph",
+   "title": "Christchurch Cathedral and Cathedral Square.jpg",
+   "author": "Pseudopanax at English Wikipedia",
+   "licence": "public domain",
+   "url": "https://commons.wikimedia.org/wiki/File:Christchurch_Cathedral_and_Cathedral_Square.jpg",
+   "date": "2008-01-29",
+   "used_for": "measured: the tower and spire",
+   "sha1": "646fa55174fb0aa3314e4ae3cab99aad95ed5a4d"
+  },
+  {
+   "kind": "photograph",
+   "title": "Christchurch - Cathedral Square - panoramio.jpg",
+   "author": "Pavel Špindler",
+   "licence": "CC-BY-3.0",
+   "url": "https://commons.wikimedia.org/wiki/File:Christchurch_-_Cathedral_Square_-_panoramio.jpg",
+   "date": "2007-02-09",
+   "used_for": "measured: the tower, spire and porch from the south-west",
+   "sha1": "e6d1653eb4618b620fd69a7fdca0e4c968199818"
+  },
+  {
+   "kind": "photograph",
+   "title": "Christ Church Cathedral in summer.jpg",
+   "author": "savannahgrandfather",
+   "licence": "CC-BY-2.0",
+   "url": "https://commons.wikimedia.org/wiki/File:Christ_Church_Cathedral_in_summer.jpg",
+   "date": "2011-02-05",
+   "used_for": "measured: the rose window, porch and tower",
+   "sha1": "7bba26b514a580ea081720bf18da8683a434a52b"
+  },
+  {
+   "kind": "photograph",
+   "title": "Damage to Christ Church Cathedral in Christchurch CBD - Flickr - NZ Defence Force.jpg",
+   "author": "New Zealand Defence Force",
+   "licence": "CC-BY-2.0",
+   "url": "https://commons.wikimedia.org/wiki/File:Damage_to_Christ_Church_Cathedral_in_Christchurch_CBD_-_Flickr_-_NZ_Defence_Force.jpg",
+   "date": "2011-02-23",
+   "used_for": "measured: the west front from the air; the patterned slates",
+   "sha1": "13be3369ea74a41bf8d69e014459a8ffd6e54d9e"
+  },
+  {
+   "kind": "photograph",
+   "title": "Christ Church Cathedral, 1880s.jpg",
+   "author": "Unidentified photographer",
+   "licence": "public domain",
+   "url": "https://commons.wikimedia.org/wiki/File:Christ_Church_Cathedral,_1880s.jpg",
+   "date": "1880s",
+   "used_for": "measured: the south porch and the turret beside it",
+   "sha1": "c2e78af7e773495627ba3b9bf85df97394490c3f"
+  },
+  {
+   "kind": "photograph",
+   "title": "Christ Church Cathedral from the side, 24 February 2011.jpg",
+   "author": "Gabriel",
+   "licence": "CC-BY-2.0",
+   "url": "https://commons.wikimedia.org/wiki/File:Christ_Church_Cathedral_from_the_side,_24_February_2011.jpg",
+   "date": "2011-02-24",
+   "used_for": "the tower's north side and the north porch",
+   "sha1": "547e44db5249b804eb5c181d0cd1fae30918413c"
+  },
+  {
+   "kind": "photograph",
+   "title": "Christ Church Cathedral, 2013.jpg",
+   "author": "karlnorling, Brooklyn, USA",
+   "licence": "CC-BY-2.0",
+   "url": "https://commons.wikimedia.org/wiki/File:Christ_Church_Cathedral,_2013.jpg",
+   "date": "2013-12-30",
+   "used_for": "measured: windows of the north side",
+   "sha1": "0682a4e1d2b8bde4ed4dbf1463c1cebfbeda2885"
+  },
+  {
+   "kind": "photograph",
+   "title": "Old Christchurch Cathedral 1 (31285838496).jpg",
+   "author": "Tony Hisgett, Birmingham, UK",
+   "licence": "CC-BY-2.0",
+   "url": "https://commons.wikimedia.org/wiki/File:Old_Christchurch_Cathedral_1_(31285838496).jpg",
+   "date": "2016-11-15",
+   "used_for": "windows of the south side",
+   "sha1": "4a9832ca54cbf06d51c1eae9509bdc838c9a5c17"
+  },
+  {
+   "kind": "dimension",
+   "title": "Christ Church Cathedral, Christchurch: spire 63 metres (207 ft) above Cathedral Square",
+   "author": "Wikipedia contributors",
+   "licence": "public domain (a single fact; no text was copied)",
+   "url": "https://en.wikipedia.org/wiki/Christ_Church_Cathedral,_Christchurch",
+   "date": "2026-12-31",
+   "used_for": "the height of the spire"
+  },
+  {
+   "kind": "dimension",
+   "title": "Christchurch, South Island, New Zealand: guide book 1950: spire 210 feet (64.0 m)",
+   "author": "Unnamed",
+   "licence": "public domain (a single fact; no text was copied)",
+   "url": "https://archive.org/details/christchurch-south-island-new-zealand-guide-book-1950",
+   "date": "1950",
+   "used_for": "a check on the height of the spire"
+  }
+ ],
+ "accuracy": [
+  "THE BUILDING DOESN'T LOOK LIKE THIS NOW. The tower and spire fell on 22 February 2011, the west front and rose window were lost later that year, and the rest of the tower was taken down in 2012. The repair was paused in 2024 for lack of money.",
+  "Roofs that still stood in 2020: a median of 0.04 m from a random 2,500 of the 80,741 LiDAR points of 2020 to 2021 on them, 90% within 0.13 m, and an RMSE of 0.18 m. The model was shaped from the same survey, so this isn't an independent test.",
+  "The tower, spire, west front and west porch: from seven photographs whose cameras were worked out together. Each photograph's points fit within 2 to 5 pixels at a width of 1,280, which is roughly 0.1 to 0.4 m on the building. No open survey from before the earthquakes covers the cathedral, so nothing else checks this part. OpenStreetMap's outline puts the tower's centre about 1.2 m further north-east.",
+  "The spire's height is the documented 63 m, and a guide book of 1950 gives 210 feet (64.0 m). The photographs alone give about 61.6 m, but fit any height from 60 to 65 m equally well.",
+  "A guess, because no open photograph shows them: the windows of the apse, the chancel and the lower transepts.",
+  "Left out: the vestries and chapter room of 1962 and the visitors' centre of 1994.",
+  "Colours and the slate pattern: judged from photographs.",
+  "On 31 December 2026 a fix in the shared code changed how some end faces are cut into triangles, so the model's checksum went from 3b4f5840d8843084 to 781f161de755ad12. The second check was made on the first of these. The points, the materials and the number of triangles are the same."
+ ],
+ "rights": {
+  "architects": [
+   {
+    "name": "Sir George Gilbert Scott",
+    "died": 1878,
+    "note": "Drew the first design, 1859 to 1864 (Heritage New Zealand, List No. 46, which gives all the years here)."
+   },
+   {
+    "name": "Robert Speechly",
+    "died": 1884,
+    "note": "Resident architect from 1864, supervised the foundations."
+   },
+   {
+    "name": "Benjamin Woolfield Mountfort",
+    "died": 1898,
+    "note": "Supervising architect from 1873. Changed the design: the stone spire, the tower's balconies and pinnacles, the turret by the south porch, the patterned slates."
+   },
+   {
+    "name": "Cyril Mountfort",
+    "died": 1920,
+    "note": "Supervised the chancel, transepts and apse, finished in 1904."
+   }
+  ],
+  "design_copyright": "Expired for everything modelled, by New Zealand's term (life plus 50 years) and by the policy's test, life plus 70. William Fitzjohn Crisp was Speechly's partner until 1868; no source read gives him a part in this design, and his year of death wasn't found. The vestries and chapter room were enlarged and built in 1960 to 1962 to a design by Paul Pascoe (1908 to 1976), and the visitors' centre dates from 1994. Both may still be in copyright, so both are left out.",
+  "panorama_table": "Not needed, because the design's copyright has expired. New Zealand, Buildings: yes (Wikimedia Commons, Freedom of panorama table, read 31 December 2026).",
+  "heritage_law": "Historic Place Category 1, List No. 46 (Heritage New Zealand). The listing states no limit on images of the building.",
+  "trademarks": "Not searched yet. New Zealand's register asks for a captcha before a search by words, so the project's owner makes the search, for 'ChristChurch Cathedral' and 'Christ Church Cathedral'. Other countries' registers were not searched.",
+  "owner_terms": "Owned by the Church Property Trustees for the Anglican Diocese of Christchurch. The reinstatement project's website (christchurchcathedral.org.nz, home and privacy pages) and the diocese's page on the trustees, read on 31 December 2026, have no rule about photographs, images or the name. Nothing from these websites was used.",
+  "other": "People, vehicles, signs, statues, the bells, and everything inside the building are not modelled.",
+  "archived": "Copies of the photographs' licence details and of the pages read on 31 December 2026 are kept by the docs agent outside the repository."
+ },
+ "decision": {
+  "outcome": "use",
+  "design": "expired",
+  "opt_in": true,
+  "remove_on_request": true,
+  "release_alone": "after letters",
+  "conditions": [
+   "Wherever the model is described, the text says that the building was badly damaged in 2011 and doesn't look like this now.",
+   "A letter goes to the Church Property Trustees before the model is released on its own, for example on Zenodo, as a courtesy.",
+   "The cathedral's name and shape are not used in the project's branding, product names, logos or thumbnails."
+  ],
+  "filled_by": "docs agent, 31 December 2026",
+  "approved_by": "The project's owner, in general, before seeing it: 'Great, yes, let's do both' (hub #65, 00:45 UTC 31 December 2026). After seeing both models: 'Both look good. Please merge' (hub #65, 02:10 UTC 31 December 2026).",
+  "second_check": "Passed. styles agent, 31 December 2026 (12:20 UTC). Rights and sources checked against the landmark policy (section 6.3) at #472 head 52d22c19; the licence, author and sha1 of its 11 Wikimedia Commons inputs confirmed on Commons the same day (all CC BY 2.0 to 4.0, CC0 or public domain; none share-alike).",
+  "open_points": [
+   "The search of New Zealand's trade mark register, which the project's owner makes."
+  ]
+ },
+ "checked": "2026-12-31"
+}

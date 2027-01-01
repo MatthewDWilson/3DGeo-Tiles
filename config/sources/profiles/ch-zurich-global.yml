@@ -30,3 +30,9 @@ pipeline:
     ortho: {res_m: 2.0}   # a 10 m source: no finer ortho
   buildings:
     unobserved: {mode: procedural}   # a 30 m surface cannot see buildings (ADR 0115)
+  vegetation:
+    # Trees from the smooth Meta/WRI canopy raster (no LiDAR): one watershed crown spans
+    # several street and garden trees, so a crown wider than allometric is refilled from
+    # a jittered 5 m lattice with crown radius 0.3 x height, +-30% per tree (ADR 0100,
+    # amendment of 1 January 2027; calibrated against swissSURFACE3D trees at Basel).
+    crown_fill: {radius_per_m: 0.3, spacing_m: 5.0, radius_spread: 0.3}

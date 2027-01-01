@@ -1,0 +1,100 @@
+{
+ "type": "FeatureCollection",
+ "features": [
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "westland-beech",
+    "genera": [
+     "Nothofagus",
+     "Fuscospora",
+     "Lophozonia"
+    ],
+    "source": "GBIF occurrence search, 1 January 2027 (CC0 and CC BY 4.0 records): 11 records of southern beech inside, 6 of them old specimens labelled Hokitika, against 1,487 of six other forest and scrub genera; 252 against 1,947 within about 25 km around it. The gap is usually given as the Taramakau to the Paringa; the boundary is our judgement, good to a few km."
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       171.14,
+       -42.57
+      ],
+      [
+       171.05,
+       -42.54
+      ],
+      [
+       170.95,
+       -42.6
+      ],
+      [
+       170.6,
+       -42.8
+      ],
+      [
+       170.0,
+       -43.15
+      ],
+      [
+       169.45,
+       -43.45
+      ],
+      [
+       169.5,
+       -43.6
+      ],
+      [
+       169.66,
+       -43.67
+      ],
+      [
+       169.88,
+       -43.67
+      ],
+      [
+       170.12,
+       -43.6
+      ],
+      [
+       170.3,
+       -43.53
+      ],
+      [
+       170.58,
+       -43.42
+      ],
+      [
+       170.85,
+       -43.25
+      ],
+      [
+       171.05,
+       -43.15
+      ],
+      [
+       171.28,
+       -43.0
+      ],
+      [
+       171.44,
+       -42.92
+      ],
+      [
+       171.46,
+       -42.8
+      ],
+      [
+       171.36,
+       -42.68
+      ],
+      [
+       171.14,
+       -42.57
+      ]
+     ]
+    ]
+   }
+  }
+ ]
+}

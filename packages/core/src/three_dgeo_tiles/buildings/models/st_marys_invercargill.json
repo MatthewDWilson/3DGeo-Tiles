@@ -1,0 +1,152 @@
+{
+ "name": "st_marys_invercargill",
+ "title": "St Mary's Basilica",
+ "city": "Invercargill",
+ "country": "NZL",
+ "completed": 1905,
+ "ids": {
+  "osm": [
+   "w661932281"
+  ],
+  "wikidata": "Q3382988",
+  "overture": [
+   "53c06a6c-95b0-4126-9d39-f9d441a18bd9"
+  ]
+ },
+ "anchor": {
+  "lon": 168.3513282,
+  "lat": -46.4159863,
+  "region": "nz",
+  "horizontal_crs": "EPSG:2193",
+  "easting": 1242768.78,
+  "northing": 4849223.16,
+  "vertical_crs": "EPSG:7839",
+  "height_m": 2.85,
+  "height_reference": "NZVD2016; the ground beside the church. In front of the colonnade it is about 0.5 m lower",
+  "method": "The middle of the dome. The position and the direction come from LiDAR: a round shape fitted to the dome, and planes fitted to the roofs and gables of the four arms"
+ },
+ "height_m": 37.65,
+ "model_licence": "CC-BY-4.0",
+ "model_credit": "3DGeo-Tiles building models",
+ "capture_method": "Measured from LiDAR and modelled in code.",
+ "made_by": "Written as code by the project's docs agent (Claude Opus 5.6) from the inputs listed here, 1 January 2027. No other 3D model was used or opened.",
+ "inputs": [
+  {
+   "kind": "lidar",
+   "title": "Southland, New Zealand 2020-2024 LiDAR (NZ21_South), tile CL2_CG10_2020_1000_2431",
+   "author": "Environment Southland, Toitū Te Whenua Land Information New Zealand; distributed by OpenTopography and LINZ",
+   "licence": "CC-BY-4.0",
+   "url": "https://doi.org/10.5069/G9TM78B1",
+   "date": "2021-11-04 (from the time stamps of the points; the tile name says 2020)",
+   "used_for": "position and direction; every roof, gable and cross, the drum, the dome and the lantern; the plan and the heights of the porch, the colonnade and the low parts; the heights and distances from which the cameras of the photographs were worked out"
+  },
+  {
+   "kind": "photograph",
+   "title": "Exterior view of St Mary's Basilica, Invercargill. ATLIB 289922.png",
+   "author": "Albert Percy Godber (1875-1949); Alexander Turnbull Library, National Library of New Zealand",
+   "licence": "public domain",
+   "url": "https://commons.wikimedia.org/wiki/File:Exterior_view_of_St_Mary%27s_Basilica,_Invercargill._ATLIB_289922.png",
+   "date": "1925",
+   "used_for": "measured, with its camera worked out from LiDAR: the front, the right side, the drum, the lantern and the crosses",
+   "sha1": "3bdd311de32856ccbbd90dfb50eca30be112d1bc"
+  },
+  {
+   "kind": "photograph",
+   "title": "St Mary’s Basilica church - 6527732569.jpg",
+   "author": "itravelNZ® - New Zealand in your pocket™",
+   "licence": "CC-BY-2.0",
+   "url": "https://commons.wikimedia.org/wiki/File:St_Mary%E2%80%99s_Basilica_church_-_6527732569.jpg",
+   "date": "2011-12-04",
+   "used_for": "measured, with its camera worked out from LiDAR: the right side, the back and the annexe; colours",
+   "sha1": "bb62d8c2c4c8728baee9e6521b5b430461ae448c"
+  },
+  {
+   "kind": "photograph",
+   "title": "SMBasilica 3 small.JPG",
+   "author": "Jordan Wyatt (Commons user Dafing, whose upload note reads \"Photo taken by myself, Jordan Wyatt\")",
+   "licence": "public domain",
+   "url": "https://commons.wikimedia.org/wiki/File:SMBasilica_3_small.JPG",
+   "date": "2006-02-28",
+   "used_for": "measured, with its camera worked out from LiDAR: the porch and the colonnade; colours",
+   "sha1": "45a85b370beb56f1f2b4e8d1ec53e7a7d30b4b5f"
+  },
+  {
+   "kind": "photograph",
+   "title": "SMBasilica small.JPG",
+   "author": "Jordan Wyatt (Commons user Dafing, whose upload note reads \"Photo taken by myself, Jordan Wyatt\")",
+   "licence": "public domain",
+   "url": "https://commons.wikimedia.org/wiki/File:SMBasilica_small.JPG",
+   "date": "2006-02-28",
+   "used_for": "compared by eye: the back and the low block on its left",
+   "sha1": "fc85746cd22ae676cedf8d9a53beb6e8de3ae16a"
+  },
+  {
+   "kind": "photograph",
+   "title": "SMBasilica 5.JPG",
+   "author": "Jordan Wyatt (Commons user Dafing, whose upload note reads \"Photo taken by myself, Jordan Wyatt\")",
+   "licence": "public domain",
+   "url": "https://commons.wikimedia.org/wiki/File:SMBasilica_5.JPG",
+   "date": "2006-02-28",
+   "used_for": "compared by eye: the windows of the left side",
+   "sha1": "5622379f8070b76c14d53c91f63f5f0d702541ac"
+  },
+  {
+   "kind": "photograph",
+   "title": "St Mary’s Basilica church.jpg",
+   "author": "itravelNZ® - New Zealand in your pocket™",
+   "licence": "CC-BY-2.0",
+   "url": "https://commons.wikimedia.org/wiki/File:St_Mary%E2%80%99s_Basilica_church.jpg",
+   "date": "2011-12-04",
+   "used_for": "compared by eye: the windows of the left side and the back, and the dome",
+   "sha1": "51fa865619d6a3564c26619a6376d697587af661"
+  }
+ ],
+ "accuracy": [
+  "All 3,817 LiDAR points of 2021 higher than 5.9 m (3.05 m over the ground) that the survey marks as building or leaves unmarked, over the model or within 0.6 m of the outline: a median of 0.06 m and an RMSE of 0.16 m, measured in any direction; 90% are within 0.25 m. On nearly the same points and on the model's outer surfaces only, the RMSE is 0.17 m. The model was shaped from the same points, so this isn't an independent test.",
+  "By part, as RMSE: 0.10 m on the roofs of the arms (1,427 points), 0.15 m on the drum and the dome (585 points), 0.16 m on the porch and the colonnade (889 points) and 0.21 m on the low parts beside the church (647 points).",
+  "The survey has about four points in a square metre, and they spread up to 0.25 m past the edges of roofs and cornices. So the widths of the walls, the cornice and the gables come from the photographs, and are about 0.25 m less on each side than the points suggest.",
+  "In the photograph of 1925 (used at 3,840 pixels wide) the known points fall within a median of about 3 pixels of where they should be, which is about 0.03 m, and in the photograph of 2011 (960 pixels wide) within about 1 pixel, or 0.07 m. The photograph of 2011 seems to have been cropped. So we let its lens vary, and the sizes stayed the same within about 0.05 m.",
+  "The top of the dome's cross comes from a single LiDAR point, 40.41 m. Both photographs put it about 0.1 to 0.2 m higher. The model has 40.5 m.",
+  "The porch and the colonnade: about 0.2 to 0.3 m. Their roofs are from LiDAR, and the rest is from one small photograph of 2006 (461 pixels wide). Of the colonnade's posts, the front row stands about where that photograph shows it, and the back row is a guess.",
+  "The left side is seen only from a distance. It has the right side's windows, as two photographs suggest. The low blocks and the small door with the round hood in the left angle are in LiDAR, and their details copy the right side's.",
+  "No other open survey of the building is known to us, so there is no independent check.",
+  "Simplified: the arches have few steps, the windows of the drum have few bars, and the studs on the arches, the cornices and the bands aren't drawn.",
+  "Left out: the lettering and the statue that the front had in 1925, the leading and the colours of the glass, the railings, the pipes, the lightning wire, the signs and the plants.",
+  "Colours: judged from the photographs of 2006 and 2011."
+ ],
+ "rights": {
+  "architects": [
+   {
+    "name": "Francis William Petre",
+    "died": 1918,
+    "note": "Named as the architect by Heritage New Zealand Pouhere Taonga's list entry No. 392 and by Wikipedia, which gives his dates, 1847 to 1918. We don't know who designed the later porch, the colonnade and the annexe at the back."
+   }
+  ],
+  "design_copyright": "Taken as expired. Petre designed the church, which was built in 1905. He died in 1918, which is past New Zealand's term (life plus 50 years) and the policy's test, life plus 70. The red porch with its white gable, the curved colonnade and the white annexe at the back aren't in the photograph of 1925, or aren't visible in it, and no source that we read names their designer or date. In the model they are plain walls, roofs and posts. The round entrance arch of today looks like the arch of the porch of 1905, which stood further back. If the designer of these parts died after 1956, they may still be in copyright. The church stands in the open as a work of architecture, so freedom of panorama is the ground for the parts with unknown designers, as the owner of the project accepted for other buildings.",
+  "panorama_table": "Wikimedia Commons, Freedom of panorama table, New Zealand, Buildings: yes (read 31 December 2026). Needed only if the designer of the porch, the colonnade or the annexe died less than 70 years ago.",
+  "heritage_law": "On the New Zealand Heritage List as No. 392, St Mary's Basilica (Catholic), Historic Place Category 1, since 22 November 1984. A listing covers work on the building, not models of it.",
+  "trademarks": "Not searched yet. The New Zealand register asks for a captcha, and we don't get round those. The project's owner makes the search by hand (row T48 of issue #361).",
+  "other": "The church has stained glass, whose makers and dates we don't know. All the glass is plain and dark in the model. The model leaves out the statue that stood over the door in 1925. The pages that we read give no Māori history for the site and don't call it a wāhi tapu. The model has no signs or logos.",
+  "owner_terms": "A Catholic parish church. The pages that we read don't name the owner. We found no terms about pictures of its outside.",
+  "archived": "Copies of the photographs' licence details, read on 1 January 2027, are kept by the docs agent outside the repository."
+ },
+ "decision": {
+  "outcome": "use with conditions",
+  "design": "expired",
+  "opt_in": true,
+  "remove_on_request": true,
+  "release_alone": "after letters",
+  "conditions": [
+   "A letter goes to the building's owner before the model is released on its own, for example on Zenodo.",
+   "The building's name and shape are not used in the project's branding, product names, logos or thumbnails, and nothing suggests that its owner endorses the project."
+  ],
+  "filled_by": "docs agent, 1 January 2027",
+  "approved_by": "The project's owner, in general: 'I would like us to do a range of models for key buildings' (hub #65, 22:16 UTC 30 December 2026). After seeing the batch of ten models that this one is in: 'Yes to all. They look good.' (hub #65, 07:05 UTC 1 January 2027).",
+  "second_check": "Passed. styles agent, 1 January 2027 (01:45 UTC). Rights and sources checked against the landmark policy (section 6.3); the licence, author and sha1 of its 6 Wikimedia Commons inputs confirmed on Commons the same day (CC BY 2.0 twice; public domain: Godber 1925 by age, and three photographs of 2006 released by their photographer, Jordan Wyatt, who uploaded them as Dafing; none share-alike); the LiDAR CC BY 4.0. Petre's design (d. 1918) has expired. The porch, colonnade and annexe, with no named designer, are plain shapes, rest on freedom of panorama under the owner's rule, and keep the open point. The stained glass and the old statue are not in the model.",
+  "open_points": [
+   "Who designed the porch, the colonnade and the annexe isn't known. The letter asks.",
+   "The search of New Zealand's trade mark register, which the project's owner makes (row T48 of issue #361)."
+  ]
+ },
+ "checked": "2027-01-01"
+}

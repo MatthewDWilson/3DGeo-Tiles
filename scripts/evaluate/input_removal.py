@@ -119,14 +119,20 @@ def variant_lock(doc: Mapping[str, Any], name: str) -> dict[str, Any]:
     }
 
 
+#: The crown fill of the sites without LiDAR (ADR 0100 amendment, 1 January 2027).
+TOWN_CROWN_FILL = {"radius_per_m": 0.3, "spacing_m": 5.0, "radius_spread": 0.3}
+
+
 def variant_config(base: Mapping[str, Any], name: str) -> dict[str, Any]:
     """The pipeline config with the settings a site with such inputs uses
     (``ch-zurich-global.yml``): typical buildings where no LiDAR can show one, and a
-    coarse ortho where the imagery is 10 m."""
+    coarse ortho where the imagery is 10 m, and crowns refilled where trees come from the
+    canopy raster (ADR 0100 amendment)."""
     v = VARIANTS[name]
     out: dict[str, Any] = copy.deepcopy(dict(base))
     if set(G_LIDAR) <= set(v.stand_ins):
         out["buildings"]["unobserved"]["mode"] = "procedural"
+        out["vegetation"]["crown_fill"] = dict(TOWN_CROWN_FILL)
     if set(G_IMAGERY) <= set(v.stand_ins):
         out["prepare"]["ortho"]["res_m"] = 2.0
     return out

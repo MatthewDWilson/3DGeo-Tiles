@@ -346,6 +346,10 @@
      "yes"
     ]
    },
+   "built_years": [
+    null,
+    1945
+   ],
    "look": {
     "id": "church",
     "label": "Stone or brick church",
@@ -469,6 +473,127 @@
      "depth_m": 30.0,
      "roof_form": "gable",
      "pitch_deg": 50.0
+    }
+   }
+  },
+  {
+   "id": "church-modern",
+   "match": {
+    "building": [
+     "church",
+     "chapel",
+     "cathedral"
+    ]
+   },
+   "exclude": {
+    "ruins": [
+     "yes"
+    ]
+   },
+   "built_years": [
+    1946,
+    null
+   ],
+   "look": {
+    "id": "church-modern",
+    "label": "Post-war church or parish hall",
+    "weight": 1.0,
+    "eras": "1946-now",
+    "note": "Churches, chapels and parish halls built from 1946, chosen by the building's known year (register row 47; built_years). Plain render, concrete and brick; tall plain windows; a lower roof than the old church. So a post-war church reads as a church or hall, not an office. Judgement, not yet checked against photographs (Commons paused, 31 Dec 2026).",
+    "wall": {
+     "material": "render_smooth",
+     "palette": [
+      {
+       "colour": "#e8e4dc",
+       "weight": 0.3
+      },
+      {
+       "colour": "#a9a7a1",
+       "weight": 0.25
+      },
+      {
+       "colour": "#cfccc4",
+       "weight": 0.15
+      },
+      {
+       "colour": "#c2a27c",
+       "weight": 0.15
+      },
+      {
+       "colour": "#8e4b38",
+       "weight": 0.15
+      }
+     ]
+    },
+    "trim": {
+     "lightness": 0.1
+    },
+    "windows": {
+     "shape": "portrait",
+     "bay_m": 3.5,
+     "storey_m": 6.0,
+     "width": 0.3,
+     "height": 0.7,
+     "sill_m": 1.2,
+     "frame_m": 0.06,
+     "panes": [
+      1,
+      4
+     ],
+     "shutters": 0.0
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#6b4a32",
+       "weight": 0.4
+      },
+      {
+       "colour": "#2b2a28",
+       "weight": 0.35
+      },
+      {
+       "colour": "#8a8780",
+       "weight": 0.25
+      }
+     ],
+     "kind": "double",
+     "width_m": 2.0,
+     "height_m": 2.6
+    },
+    "roof": {
+     "materials": {
+      "standing_seam": 0.35,
+      "concrete_tile": 0.3,
+      "membrane": 0.2,
+      "slate": 0.15
+     },
+     "fallback_palette": [
+      {
+       "colour": "#5c5e60",
+       "weight": 0.35
+      },
+      {
+       "colour": "#7a7d7f",
+       "weight": 0.25
+      },
+      {
+       "colour": "#6f7d74",
+       "weight": 0.2
+      },
+      {
+       "colour": "#8a5540",
+       "weight": 0.2
+      }
+     ],
+     "eaves_m": 0.4
+    },
+    "typical": {
+     "storeys": 1,
+     "width_m": 14.0,
+     "depth_m": 22.0,
+     "roof_form": "gable",
+     "pitch_deg": 30.0
     }
    }
   },
@@ -889,7 +1014,8 @@
    "match": {
     "building": [
      "greenhouse",
-     "glasshouse"
+     "glasshouse",
+     "conservatory"
     ]
    },
    "look": {
@@ -1009,9 +1135,122 @@
    }
   },
   {
+   "id": "water-tower",
+   "match": {
+    "building": [
+     "water_tower"
+    ],
+    "man_made": [
+     "water_tower"
+    ]
+   },
+   "look": {
+    "id": "water-tower",
+    "label": "Water tower",
+    "weight": 1.0,
+    "eras": "1900-now",
+    "note": "Concrete, with some brick and painted render; small windows lighting the stair shaft. Matched on building or man_made water_tower before the silo look, so a tower is not drawn as a tank. Generic look given by OSM tag (ADR 0136), never a model of one building; colours are judgement, not yet checked against photographs.",
+    "wall": {
+     "material": "concrete_panel",
+     "palette": [
+      {
+       "colour": "#c9c6bf",
+       "weight": 0.3
+      },
+      {
+       "colour": "#b3b0a9",
+       "weight": 0.2
+      },
+      {
+       "colour": "#dcd8cf",
+       "weight": 0.15
+      },
+      {
+       "colour": "#9c9992",
+       "weight": 0.1
+      },
+      {
+       "colour": "#a65c45",
+       "weight": 0.1
+      },
+      {
+       "colour": "#e8e4dc",
+       "weight": 0.1
+      },
+      {
+       "colour": "#8a8780",
+       "weight": 0.05
+      }
+     ]
+    },
+    "trim": {
+     "lightness": 0.05
+    },
+    "windows": {
+     "shape": "portrait",
+     "bay_m": 6.0,
+     "storey_m": 6.0,
+     "width": 0.12,
+     "height": 0.3,
+     "sill_m": 2.0,
+     "frame_m": 0.05,
+     "panes": [
+      1,
+      2
+     ],
+     "shutters": 0.0
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#5a5d61",
+       "weight": 0.6
+      },
+      {
+       "colour": "#8d9193",
+       "weight": 0.4
+      }
+     ],
+     "width_m": 1.0,
+     "height_m": 2.1
+    },
+    "roof": {
+     "materials": {
+      "concrete_slab": 0.6,
+      "standing_seam": 0.4
+     },
+     "fallback_palette": [
+      {
+       "colour": "#b3b0a9",
+       "weight": 0.5
+      },
+      {
+       "colour": "#8d9193",
+       "weight": 0.3
+      },
+      {
+       "colour": "#6e7d8c",
+       "weight": 0.2
+      }
+     ],
+     "eaves_m": 0.3
+    },
+    "typical": {
+     "storeys": 6,
+     "width_m": 10.0,
+     "depth_m": 10.0,
+     "roof_form": "flat"
+    }
+   }
+  },
+  {
    "id": "silo",
    "match": {
     "building": [
+     "silo",
+     "storage_tank"
+    ],
+    "man_made": [
      "silo",
      "storage_tank"
     ]

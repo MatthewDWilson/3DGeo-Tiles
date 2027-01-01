@@ -1049,6 +1049,12 @@ def test_trees_from_the_land_map_credit_its_sources(built: dict[str, Any]) -> No
     by_wc = {f for f, r in refs.items() if "esa.worldcover_2021" in r}
     by_eco = {f for f, r in refs.items() if "resolve.ecoregions_2017" in r}
     assert len(by_wc) == n_land and by_eco == by_wc  # biome 4's rows: by the ecoregions
+    # ADR 0151 amendment: the row was filtered by natural range, and WCVP is credited
+    nr = qa["species_from_land"]["natural_range"]
+    assert nr["areas"]["home"] == ["NZS"], nr["areas"]
+    assert sum(nr["trees"].values()) == n_land, nr
+    credits = res["vegetation"].outputs.get("asset_credits") or []
+    assert any(c["file"] == "ranges.json" for c in credits)
 
 
 def test_trees_whose_leaf_habit_the_forest_type_decided_credit_it(
@@ -1102,3 +1108,32 @@ def test_trees_whose_leaf_habit_a_species_area_decided_credit_it(
     ctx3 = dataclasses.replace(ctx, config={**ctx.config, "vegetation": veg})
     refs = _tree_refs(default_pipeline().run(ctx3, until="vegetation"))
     assert not any("test.areas" in r for r in refs.values())
+
+
+def test_trees_record_their_species_source_and_model_fields(built: dict[str, Any]) -> None:
+    """ADR 0150 part 2: every tree has a species source; without instancing no tree has a
+    library model, so the model fields are null; other features have none of the four.
+    The QA counts the sources, and the manifest lists no models."""
+    comp = built["companion"]
+    trees = comp[comp["feature_type"] == "tree"]
+    other = comp[comp["feature_type"] != "tree"]
+    assert len(trees) > 0
+    # the default style draws no species, and the switch is off
+    assert set(trees["species_source"]) == {"generic"}
+    for name in ("model_name", "model_version", "model_sha256"):
+        assert trees[name].isna().all(), name
+    for name in ("species_source", "model_name", "model_version", "model_sha256"):
+        assert other[name].isna().all(), name
+    q = built["vqa"]["species_source"]
+    assert q["trees"] == {"generic": len(trees)} and q["share"] == {"generic": 1.0}
+    assert q["no_shape_match"] == 0
+    manifest = json.loads((built["product"] / "manifest.json").read_text())
+    assert "models" not in manifest
+    # the vegetation tiles' tables carry the source
+    v = built["res"]["vegetation"]
+    seen = set()
+    for glb in sorted(v.dir.rglob("*.glb")):
+        table = read_property_table(glb)
+        if "species_source" in table:
+            seen |= set(table["species_source"])
+    assert "generic" in seen

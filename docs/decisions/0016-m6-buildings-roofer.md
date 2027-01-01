@@ -257,3 +257,91 @@ The mapped bridge only says where to look; every height still comes from the bui
 - **Why the height:** a roof of 110 m² at Zurich's main station is mapped above a "bridge" that lies at ground level. A block to the ground is right there, and it stays.
 - **The limits:** the bridge then has no shelters. A building without one of the three classes stays even if it stands on a bridge. Without a surface model the rule is off, and where the surface is modelled (sites without LiDAR) the deck is not seen, so nothing is left out.
 - **Later:** drawing the roof at its real height, on posts, replaces this rule.
+
+## Amendment: trees over a roof, in a survey without tree classes (1 January 2027)
+**The fault** (register row 57, issue #361). `prepare` gives the building class to the unclassified points more than 2 m up inside an outline. Some surveys have no tree classes: at Burlington the LiDAR has only ground, water, noise and "unclassified". A tree over a house then becomes part of its roof, and houses of 4 to 8 m were drawn 19 to 25 m tall.
+
+**The rule** (`buildings/solid.py`, config `buildings.solid_roofs`). It runs only where the survey has none of `tree_classes` (3, 4, 5) in the area. Of the building points, those on or just beside a solid surface are kept:
+1. A point is flat if it and its `neighbours` (16) nearest points lie within `flat_m` (0.08 m, RMS) of a plane.
+2. Flat points that touch (`link_m`, 0.8 m, along the plane) make a surface. It counts from `min_area_m2` (4 m²).
+3. Points within `reach_m` (0.6 m) of a surface that counts are kept: ridges, eaves, small roof parts.
+4. An outline left with fewer than 10 points is a small or rough roof and keeps all its points, unless at least `min_multi_share` (40%) of them come from pulses with several echoes, as leaves give. Then no roof can be seen. If the ground is seen under at least `min_ground_share` (half) of the outline as well, only trees stand there, and `buildings.unobserved` applies: by default there is no building. An outline larger than `only_trees_max_m2` (200 m²), or mapped as something a laser passes through (`see_through`: a greenhouse), keeps all its points instead.
+5. What would be left out must look like leaves. A building keeps all its points where fewer than `min_leaf_share` (15%) of those more than 1 m over its solid roof have several echoes: a spire, a cupola. With fewer than 10 points up there, the share is taken of all the points that would go. It is asked of those too where the solid surfaces hold less than half of the building's points: a rough roof.
+6. Where no roof can be seen and the outline stays, the height is the mapped one, else the default (6 m), but never more than the surface model shows over the building (if that is more than 1.5 m above the ground): it can't stand higher than the trees that hide it. A default height is no longer lent to neighbours that no survey covers.
+
+roofer, the plain blocks and the checks all work on the points that are kept. `buildings_qa.json` counts them under `solid_roofs`.
+
+**The evidence** (real builds, the rule being the only change):
+
+| | Burlington | Catalina Foothills | Tucson |
+|---|---|---|---|
+| Buildings | 1,424 → 1,407 | 1,966 → 1,965 | 3,976 → 3,940 |
+| Points left out | 227,458 of 2,900,020 | 1,097,437 of 11,417,188 | 2,087,262 of 17,641,446 |
+| Lower by more than 1 / 3 / 10 m | 151 / 121 / 34 | 465 / 202 / 6 | 815 / 383 / 23 |
+| Higher by more than 1 m | 3 | 3 | 5 |
+| Taller than 12 m, before and after | 101 → 14 | 33 → 8 | 222 → 134 |
+| Left out: only trees | 17 (up to 124 m²) | 1 (up to 18 m²) | 36 (up to 164 m²) |
+
+- **The buildings left out** at Burlington were each looked at on the aerial photo: trees, road or a car park. One (`08ad08ca`) has a roof in the photo, but the LiDAR saw the ground in 92% of it.
+- **At Tucson** 57 outlines would have been left out at first. All were looked at on the photo. Most are bare ground, parking, a sports court or trees. Nine are greenhouses and one is the open steel frame of a hall (`a1e15876`, 7,927 m²), and a laser passes through both. That is where the exceptions in step 4 come from. The 200 m² lie above the largest outline with only trees at Burlington (170 m²).
+- **No tall building was cut.** At Tucson 88 buildings fall below 12 m. All were looked at on the photo and in the LiDAR, with four taller ones: the new height is at the roof, the old one at leaves, palms or a neighbour's wall. 76 of them have a mapped height; the median difference to it falls from 9.0 to 1.9 m (73 closer, 3 further away).
+- **Hidden small buildings:** 13 at Tucson have no visible roof. Ten are under taller trees and get the default of 6 m (5.8 to 10.8 m before). For a shed that is still too tall; in most of them the LiDAR shows a small flat roof at about 2 m under the leaves, which register row 65 will use. Two sheds stay as low as the surface model shows: 2.1 m (`5d5c6554`) and 2.7 m (`c7f529ff`). One open canopy, which the laser mostly passes through, goes from 4.9 to 6.0 m (`468be172`).
+- **Sites with tree classes don't change:** at Zurich (5,121 buildings) and Kaiapoi every building tile is byte-identical.
+- **Why 15%:** 42 raised roofs with a low share were looked at on the photo and in the LiDAR. A spire and a cupola have 0 to 6%, two rough roofs 12 and 13%. From about 17% up nearly all have a tree at the roof's edge. With 45%, trees came back on three houses at Burlington, up to 8 m too high.
+
+**The limits:**
+- A flat patch of branches of 4 m² or more counts as a roof. Three houses at Burlington stay too tall (`7d7cfbf1` 18.3 m, `438cc9d9` 17.2 m, `3638925a` 15.2 m), and one outline with only trees stays (`ec756606`, 21.6 m). A rule that dropped every patch with a surface below it was tried and rejected: at Ottawa it lost 26 to 98 real roof parts for 2 to 3 patches of branches.
+- A roof part with a share above 15% can be lost: a turret at Catalina loses 1.3 m (`be9514bd`). At Tucson, four large buildings lose roof equipment of 1 to 4 m, and one a lattice mast of about 30 m (`0d8e75bd`).
+- Where an outline overlaps a taller neighbour, the neighbour's wall can count as a surface: one building at Tucson rises from 9.8 to 22.8 m (`f3ffb686`).
+- With fewer points roofer can draw a peak above all of them: three roofs rise by 1.7 to 2.1 m (`0d690252` and `a9695947` at Burlington, `5530f320` at Catalina).
+- Surveys that do have tree classes leave some branches unclassified too (register row 66). That is a separate change.
+
+## Amendment: trees over single roofs, in a survey with tree classes (1 January 2027)
+**The fault** (register row 66, issue #361). A survey with tree classes marks most of a tree, but not every branch. `prepare` gives the unmarked ones inside an outline the building class, and roofer makes them part of the roof. At Franz Josef two roofs of about 5 and 6 m were drawn as towers of 16.9 and 16.0 m.
+
+**The rule** (`buildings/solid.py`, `roofs_under_leaves`; config `buildings.solid_roofs`). After roofer, a building is looked at again when its model is more than `over_m` (2 m) taller than its solid roof, found as in the amendment above. The roof is made again without the points more than 1 m above the solid roof if both hold:
+1. **They look like leaves:** at least `min_over_leaf_share` (45%) of them come from pulses with several echoes.
+2. **They are next to a tree:** at least `min_near_tree_share` (20%) of them are within `near_tree_m` (2 m) of a point the survey itself marks as vegetation, higher than the roof.
+
+A building under a mapped bridge is left alone here; the deck check has already dealt with it. `buildings_qa.json` lists the buildings under `under_leaves`.
+
+**Why both.** With the first condition alone, chimneys and plant rooms went too: their edges also give several echoes, but no tree stands beside them.
+
+**What it can't change, by design:** a building whose model is less than 2 m above its solid roof. Branches lower than that stay in the roof.
+
+**The evidence** (real builds, the rule being the only change). It changes 15 of 671 buildings at Franz Josef, 3 of 2,628 at Ottawa, 9 of 4,643 at Kaiapoi and none of 2,013 at Basel. All become lower, one at Kaiapoi by only 0.1 m.
+
+| Site | Building | Before, m | After, m |
+|---|---|---|---|
+| Franz Josef | `ad26a285` | 16.9 | 5.0 |
+| Franz Josef | `ed1d9659` | 16.0 | 6.3 |
+| Franz Josef | `b13f3bbd` | 11.3 | 3.6 |
+| Franz Josef | `ec234e99` | 11.8 | 6.3 |
+| Franz Josef | `7a8d72d6` | 10.5 | 5.4 |
+| Franz Josef | `7e21bafc` | 7.4 | 2.5 |
+| Franz Josef | `a5dee43d` | 7.4 | 2.7 |
+| Franz Josef | `ee73f304` | 8.7 | 4.3 |
+| Franz Josef | `124b89c9` | 10.3 | 6.7 |
+| Franz Josef | `e775c402` | 6.1 | 3.1 |
+| Franz Josef | `b2014d98` | 7.3 | 4.4 |
+| Franz Josef | `8a16b3e4` | 5.8 | 2.8 |
+| Franz Josef | `780232ba` | 6.0 | 3.1 |
+| Franz Josef | `e44a721f` | 6.7 | 3.9 |
+| Franz Josef | `8dc21e08` | 6.7 | 4.7 |
+| Ottawa | `55b89337` | 15.5 | 3.7 |
+| Ottawa | `fece198a` | 12.9 | 6.5 |
+| Ottawa | `ce68760b` | 13.2 | 9.2 |
+| Kaiapoi | `9b5694d0` | 9.4 | 3.8 |
+| Kaiapoi | `e0356c11` | 8.5 | 3.0 |
+| Kaiapoi | `6f24c5cf` | 8.3 | 3.0 |
+| Kaiapoi | `34547a71` | 7.7 | 3.0 |
+| Kaiapoi | `e305c8a2` | 8.7 | 4.6 |
+| Kaiapoi | `8642e3de` | 7.2 | 3.4 |
+| Kaiapoi | `ed1fea7e` | 7.3 | 4.7 |
+| Kaiapoi | `4cc46624` | 5.2 | 3.0 |
+| Kaiapoi | `3bfc725c` | 5.3 | 5.2 |
+
+Each was looked at on the aerial photo and in the LiDAR.
+
+**The limits:**
+- A tree that the survey doesn't mark at all isn't recognised.
