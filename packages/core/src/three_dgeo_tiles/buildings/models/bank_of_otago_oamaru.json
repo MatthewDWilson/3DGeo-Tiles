@@ -1,0 +1,142 @@
+{
+ "name": "bank_of_otago_oamaru",
+ "title": "Bank of Otago (former), later the National Bank",
+ "city": "Oamaru",
+ "country": "NZL",
+ "completed": 1871,
+ "ids": {
+  "osm": [
+   "w411855557"
+  ],
+  "wikidata": "Q77024666",
+  "overture": [
+   "78db5c5c-1a2f-4805-9c4f-cae62120cdfe"
+  ]
+ },
+ "anchor": {
+  "lon": 170.9695785,
+  "lat": -45.1012904,
+  "region": "nz",
+  "horizontal_crs": "EPSG:2193",
+  "easting": 1440254.0,
+  "northing": 5003792.0,
+  "vertical_crs": "EPSG:7839",
+  "height_m": 7.6,
+  "height_reference": "NZVD2016; the footpath on Thames Street. At the back the ground is about 2.7 m lower",
+  "method": "A whole-metre point near the middle of the building. The direction comes from the gutters and edges of the roofs in LiDAR"
+ },
+ "height_m": 11.86,
+ "model_licence": "CC-BY-4.0",
+ "model_credit": "3DGeo-Tiles building models",
+ "capture_method": "Measured from LiDAR and modelled in code.",
+ "made_by": "Written as code by the project's docs agent (Claude Opus 5.6) from the inputs listed here, 1 January 2027. No other 3D model was used or opened.",
+ "inputs": [
+  {
+   "kind": "lidar",
+   "title": "Coastal Catchments, Otago, New Zealand 2021 (NZ21_OtagoCC), tile CL2_CC18_2021_1000_0943",
+   "author": "Otago Regional Council, Toitū Te Whenua Land Information New Zealand (2022); collected by AAM, distributed by OpenTopography and LINZ",
+   "licence": "CC-BY-4.0",
+   "url": "https://doi.org/10.5069/G9Q52MT4",
+   "date": "2021-09-28 UTC (from the time stamps of the points)",
+   "used_for": "position and direction; every roof, the gable, the parapets, the cornices and the ground; the heights and distances from which the cameras of the photographs were worked out"
+  },
+  {
+   "kind": "lidar",
+   "title": "Otago LiDAR 1m DSM (2016), tile CC18_10000_0105",
+   "author": "Aerial Surveys, Otago Regional Council, Toitū Te Whenua Land Information New Zealand",
+   "licence": "CC-BY-4.0",
+   "url": "https://nz-elevation.s3-ap-southeast-2.amazonaws.com/otago/otago_2016/dsm_1m/2193/collection.json",
+   "date": "2016-03-01 to 2016-04-09",
+   "used_for": "a check of the roofs after the model was made"
+  },
+  {
+   "kind": "photograph",
+   "title": "Waitaki 0.075m Urban Aerial Photos (2023-2024), tile CC18_500_018085",
+   "author": "Toitū Te Whenua Land Information New Zealand, Aerial Surveys, SKYCAN, Environment Canterbury",
+   "licence": "CC-BY-4.0",
+   "url": "https://nz-imagery.s3-ap-southeast-2.amazonaws.com/canterbury/waitaki_2023-2024_0.075m/rgb/2193/collection.json",
+   "date": "2023-12-13 to 2024-02-17 (UTC)",
+   "used_for": "viewed: the layout of the parapets, the roofs and the machines on them; colours of the roofs",
+   "sha1": "0d069d64dff45400dcd6acf3a3494ee4c4fc192e"
+  },
+  {
+   "kind": "photograph",
+   "title": "Old Banks, Oamaru - panoramio.jpg",
+   "author": "jokertrekker",
+   "licence": "CC-BY-3.0",
+   "url": "https://commons.wikimedia.org/wiki/File:Old_Banks,_Oamaru_-_panoramio.jpg",
+   "date": "2010-06-23",
+   "used_for": "measured, with its camera worked out from LiDAR: the columns, windows, door, mouldings and wall of the front",
+   "sha1": "9d6ac2553ee16a4f0a0698a9ce932e40b868d824"
+  },
+  {
+   "kind": "photograph",
+   "title": "Oamaru Victorian, Otago, New Zealand, 26 Jan. 2009.jpg",
+   "author": "Phillip Capper",
+   "licence": "CC-BY-2.0",
+   "url": "https://commons.wikimedia.org/wiki/File:Oamaru_Victorian,_Otago,_New_Zealand,_26_Jan._2009.jpg",
+   "date": "2009-01-26",
+   "used_for": "measured, with its camera worked out from LiDAR: the portico, the front corner and the first bay of the right side; colours",
+   "sha1": "0748eb6bd73a5bb388d1e693b8a12b75dca07c61"
+  },
+  {
+   "kind": "photograph",
+   "title": "Old Banks, Lower Thames St. Oamaru - panoramio.jpg",
+   "author": "jokertrekker",
+   "licence": "CC-BY-3.0",
+   "url": "https://commons.wikimedia.org/wiki/File:Old_Banks,_Lower_Thames_St._Oamaru_-_panoramio.jpg",
+   "date": "2010-06-23",
+   "used_for": "viewed: the right corner of the front and its wall",
+   "sha1": "b8e4730a9732e2cda848abe8126bb20fe950bbd1"
+  }
+ ],
+ "accuracy": [
+  "All 1,852 LiDAR points of 2021 on the building higher than 2 m above the footpath: a median of 0.02 m and an RMSE of 0.07 m, measured in any direction; 90% are within 0.07 m. We left out the points of the building next door, lamp posts and trees. The model was shaped from the same points, so this isn't an independent test. LiDAR has almost no points on the walls.",
+  "By part, as RMSE: 0.05 m on the front block (735 points), 0.05 m on the portico (127) and 0.08 m on the wing at the back (809).",
+  "A check with a survey that wasn't used for the shape (a 1 m grid of March and April 2016), on 345 cells of the roofs, after taking away the offset between the two surveys (0.05 m): 91% are within 0.25 m of the model, and 95% within 0.5 m.",
+  "The map outline lies about 1.7 m from the building, to the east and north. The model follows LiDAR.",
+  "The front: roughly 0.1 m, from two photographs whose cameras fit the LiDAR to about 2 pixels (0.03 m) at most points. The largest misfit is 12 pixels (0.16 m), where the cornice of the portico meets the wall in the photograph of 2009.",
+  "The right side: a photograph shows only its first bay. The rest is plain in the model. The left side and the back have no photograph, and are plain.",
+  "The step at the entrance and the ground behind the wall: the heights are from LiDAR. A parked car hides the step in the photographs, so its shape is an assumption. The pier of the wall at the left end is left out, because no photograph shows it.",
+  "Simplified: the leaves of the capitals are plain points, and the carved corner stones are plain blocks.",
+  "Left out: the signs, the flagpole, the iron railing on the wall and the lamp.",
+  "The height counts the top of the front gable, without the flagpole.",
+  "Colours: judged from the photograph of 2009 and the aerial photograph of 2023 to 2024."
+ ],
+ "rights": {
+  "architects": [
+   {
+    "name": "Robert Arthur Lawson",
+    "died": 1902,
+    "note": "The designer, by Heritage New Zealand Pouhere Taonga (List No. 363). Wikipedia gives 1 January 1833 to 3 December 1902. Louis Godfrey carved the capitals."
+   }
+  ],
+  "design_copyright": "Expired: Lawson died in 1902. The list says that the bank was built in 1870 and that an older building was used until 1871, so 1871 as the year of completion is our inference. The bank made a two-storey addition at the back in the 1980s. The list names no designer for it. In the model it is a plain block with a flat roof, which has nothing of a design to copy. If it were in copyright, the building stands in the open as a work of architecture, and freedom of panorama is the ground for that, as the owner of the project accepted for other buildings.",
+  "panorama_table": "Wikimedia Commons, Freedom of panorama table, New Zealand, Buildings: yes (read 31 December 2026). Needed only for the addition of the 1980s.",
+  "heritage_law": "On the New Zealand Heritage List as No. 363, Bank of Otago (Former), Historic Place Category 1, entered 2 July 1982. A listing covers work on the building, not models of it.",
+  "trademarks": "Not searched yet. The New Zealand register asks for a captcha, and we don't get round those. The project's owner makes the search by hand (row T57 of issue #361).",
+  "other": "A working bank, of ANZ when the list entry was last written (2015). The photographs show the signs and the horse of the National Bank. The model has no signs, names or logos. Heritage New Zealand's entry has a heading for associated iwi, hapū and whānau, with nothing under it, and doesn't call this site a pā, a burial ground or a wāhi tapu.",
+  "owner_terms": "Heritage New Zealand doesn't say who owns the building. We found no terms about pictures of its outside.",
+  "archived": "Copies of the photographs' licence details, read on 1 January 2027, are kept by the docs agent outside the repository."
+ },
+ "decision": {
+  "outcome": "use with conditions",
+  "design": "expired",
+  "opt_in": true,
+  "remove_on_request": true,
+  "release_alone": "after letters",
+  "conditions": [
+   "A letter goes to the building's owner before the model is released on its own, for example on Zenodo.",
+   "The building's name and shape are not used in the project's branding, product names, logos or thumbnails, and nothing suggests that its owner endorses the project."
+  ],
+  "filled_by": "docs agent, 1 January 2027",
+  "approved_by": null,
+  "second_check": null,
+  "open_points": [
+   "The project's owner has not seen this model yet.",
+   "Who designed the addition of the 1980s isn't known. The letter asks.",
+   "The search of New Zealand's trade mark register, which the project's owner makes (row T57 of issue #361)."
+  ]
+ },
+ "checked": "2027-01-01"
+}
