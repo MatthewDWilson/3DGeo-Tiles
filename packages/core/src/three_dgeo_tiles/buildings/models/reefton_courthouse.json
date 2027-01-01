@@ -1,0 +1,126 @@
+{
+ "name": "reefton_courthouse",
+ "title": "Courthouse, Reefton",
+ "city": "Reefton",
+ "country": "NZL",
+ "completed": 1872,
+ "ids": {
+  "osm": [
+   "w942503603"
+  ],
+  "wikidata": "Q79310370",
+  "overture": [
+   "5682ec5e-1f7a-4524-84c1-7d1ccc8189c8"
+  ]
+ },
+ "anchor": {
+  "lon": 171.8683323,
+  "lat": -42.1182035,
+  "region": "nz",
+  "horizontal_crs": "EPSG:2193",
+  "easting": 1506451.0,
+  "northing": 5336480.0,
+  "vertical_crs": "EPSG:7839",
+  "height_m": 196.81,
+  "height_reference": "NZVD2016; the ground at the front wall, by the LiDAR of 2022. The ground lies 0.3 m higher at the right and 0.7 m lower at the back",
+  "method": "A whole-metre point inside the building. The direction comes from the planes of the roofs in LiDAR"
+ },
+ "height_m": 7.11,
+ "model_licence": "CC-BY-4.0",
+ "model_credit": "3DGeo-Tiles building models",
+ "capture_method": "Measured from LiDAR and modelled in code.",
+ "made_by": "Written as code by the project's docs agent (Claude Opus 5.6) from the inputs listed here, 1 January 2027. No other 3D model was used or opened.",
+ "inputs": [
+  {
+   "kind": "lidar",
+   "title": "West Coast, New Zealand 2020-2025 LiDAR (NZ20_Westport), tile CL2_BS21_2020_1000_4731",
+   "author": "West Coast Regional Council (copyright), Toitū Te Whenua Land Information New Zealand; collected by Aerial Surveys; distributed by OpenTopography and LINZ",
+   "licence": "CC-BY-4.0",
+   "url": "https://doi.org/10.5069/G9Z31WV0",
+   "date": "2022-03-01 UTC (from the time stamps of the points)",
+   "used_for": "position and direction; every roof and the ground; the heights and distances from which the cameras of the photographs were worked out"
+  },
+  {
+   "kind": "photograph",
+   "title": "Reefton Courthouse MRD 02.jpg",
+   "author": "Mike Dickison",
+   "licence": "CC-BY-4.0",
+   "url": "https://commons.wikimedia.org/wiki/File:Reefton_Courthouse_MRD_02.jpg",
+   "date": "2020-10-23",
+   "used_for": "measured, with its camera worked out from LiDAR: the front, the right side and the rear corner; colours",
+   "sha1": "fd688d2dee59828b69b24bd7043ec75d3ede3575"
+  },
+  {
+   "kind": "photograph",
+   "title": "Reefton Courthouse MRD 01.jpg",
+   "author": "Mike Dickison",
+   "licence": "CC-BY-4.0",
+   "url": "https://commons.wikimedia.org/wiki/File:Reefton_Courthouse_MRD_01.jpg",
+   "date": "2020-10-23",
+   "used_for": "measured, with its camera worked out from LiDAR: the right side, its back door and the high window; colours",
+   "sha1": "8fc53282f195af098dd8a9720569ed28f4c01f54"
+  },
+  {
+   "kind": "photograph",
+   "title": "Reefton Courthouse MRD 04.jpg",
+   "author": "Mike Dickison",
+   "licence": "CC-BY-4.0",
+   "url": "https://commons.wikimedia.org/wiki/File:Reefton_Courthouse_MRD_04.jpg",
+   "date": "2020-10-23",
+   "used_for": "measured, with its camera worked out from LiDAR: the left side, the porch and the steps; colours",
+   "sha1": "d04c7d5e87d3c157fc71cac25314bb6e07b1e215"
+  },
+  {
+   "kind": "photograph",
+   "title": "Reefton Court House 002.JPG",
+   "author": "Mattinbgn",
+   "licence": "CC-BY-3.0",
+   "url": "https://commons.wikimedia.org/wiki/File:Reefton_Court_House_002.JPG",
+   "date": "2011-11-29",
+   "used_for": "measured, with its camera worked out from LiDAR: the front and its openings",
+   "sha1": "61002d3b662021d5067bf38c596653905305ea9f"
+  }
+ ],
+ "accuracy": [
+  "1,302 LiDAR points of 2022 on the roofs: a median of 0.03 m and an RMSE of 0.09 m, measured in any direction. For the 1,206 points that lie inside the model's outline the RMSE is 0.06 m. The other 96 hang up to 0.4 m outside the eaves, because a laser spot on an edge spreads outwards; the edges follow the photographs. The model was shaped from the same points, so this isn't an independent test.",
+  "The front and the sides: about 0.03 m across and up at the front, from four photographs solved together. Along the sides, towards the back, about 0.1 m.",
+  "The eaves and the walls of the rear block: about 0.1 m, from LiDAR and one photograph.",
+  "How far the steps and the cornices stand out is less sure, about 0.1 m.",
+  "The high window in the right side of the hall: only its top shows above the parapet, so its foot is a guess.",
+  "Not seen in an open photograph: the back, and the last 9 m of the left side. Only the front edge of the left side's second window shows; the rest of it is copied from the right side. Beyond it, and at the back, the walls are plain.",
+  "Left out: the words on the sign and the notices, the corrugations of the roof, the wooden stocks in front of the building, the fire sprinkler inlet, the alarm and the boxes on the left side, and the low wall and the fence at the right.",
+  "The height counts the cap of the ridge."
+ ],
+ "rights": {
+  "architects": [],
+  "design_copyright": "Expired. Heritage New Zealand says that the building was designed \"under the aegis of William Henry Clayton (1823-1877)\", the Colonial Architect, and that it is \"difficult at the moment to confidently assign the design of the Courthouse at Reefton to Clayton, although it was probably produced in his office\". It was \"reported as almost completed in September 1872\". A design made for the Crown is protected for 100 years in New Zealand, which ended with 1972, and Clayton died more than 140 years ago. The rooms at the back were added around 1897, and their designer isn't named. If that work was made for the Crown, its 100 years ended with about 1997. Later changes that the entry lists are small and have no named designer: corrugated iron instead of shingles, a partition inside after 1972, and chimneys cut down to the roofline in 1999. If any later part were in copyright, the building stands in the open as a work of architecture, and freedom of panorama is the ground for that, as the owner of the project accepted for other buildings.",
+  "panorama_table": "Wikimedia Commons, Freedom of panorama table, New Zealand, Buildings: yes (read 31 December 2026). Needed only for later parts.",
+  "heritage_law": "On the New Zealand Heritage List as No. 1685, Reefton Courthouse (Former), Historic Place Category 1, entered 27 August 1990. Its land was gazetted as a historic reserve in 1979. Both cover work on the building and its land, not models of it.",
+  "trademarks": "Not searched yet. The New Zealand register asks for a captcha, and we don't get round those. The project's owner makes the search by hand (row T63 of issue #361).",
+  "other": "The court closed on 30 June 1972. The main courtroom is used for community events and by a religious group. The model leaves out the words on the sign. Heritage New Zealand's entry has headings for associated iwi, hapū and whānau, with nothing under them, and doesn't call this site a pā, a burial ground or a wāhi tapu.",
+  "owner_terms": "Heritage New Zealand's entry says that the building came under the ownership of the Department of Conservation, and that the Reefton Historic Trust Board manages it. We didn't look for their terms about photographs. We took no photographs there; we used other people's open photographs, taken from the road and the open ground in front.",
+  "archived": "Copies of the photographs' licence details, read on 1 January 2027, are kept by the docs agent outside the repository."
+ },
+ "decision": {
+  "outcome": "use with conditions",
+  "design": "expired",
+  "opt_in": true,
+  "remove_on_request": true,
+  "release_alone": "after letters",
+  "conditions": [
+   "A letter goes to the building's owner before the model is released on its own, for example on Zenodo.",
+   "The building's name and shape are not used in the project's branding, product names, logos or thumbnails, and nothing suggests that its owner endorses the project."
+  ],
+  "filled_by": "docs agent, 1 January 2027",
+  "approved_by": null,
+  "second_check": null,
+  "open_points": [
+   "The project's owner has not seen this model yet.",
+   "The second check of rights and sources.",
+   "Who designed the rooms of about 1897 at the back isn't known. The letter asks.",
+   "Before the model is released on its own, the letter asks which iwi or hapū hold mana whenua here, and asks them whether they object; the project's owner decides with their answer.",
+   "The search of New Zealand's trade mark register, which the project's owner makes (row T63 of issue #361)."
+  ]
+ },
+ "checked": "2027-01-01"
+}

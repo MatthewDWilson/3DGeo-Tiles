@@ -68,6 +68,7 @@ Models of well-known buildings that the project has made itself. [ADR 0156](../d
 | Melanesian Mission House | Auckland | 0.03 m in any direction; 0.06 m from another survey, of 2016 | 0.57 m, mostly because the map outline lies about 3 m too far north | 13,802 | Design out of copyright; restored in 1928 and 2017: opt-in, removed on request |
 | Ophir Post Office | Ophir | 0.03 m in any direction | 0.30 m | 9,586 | Design out of copyright; a small extension of 1978 may not be: opt-in, removed on request |
 | Church of Saints Peter and Paul | Puhoi, Auckland | 0.04 m in any direction | 0.44 m | 11,470 | Design out of copyright: opt-in, removed on request |
+| Courthouse | Reefton | 0.09 m in any direction | 0.27 m | 4,576 | Design out of copyright: opt-in, removed on request |
 | ChristChurch Cathedral, before the 2011 earthquakes (the default) | Christchurch | 0.18 m on the roofs that still stand | 0.21 m on the same roofs; no tower or west front, which are gone | 14,698 | Out of copyright; opt-in and removed on request |
 | ChristChurch Cathedral, as surveyed in December 2024 | Christchurch | 0.15 m (median, not RMSE) from a 1 m grid | 0.31 m (median) | 7,954 | As above |
 
@@ -1632,3 +1633,28 @@ Distance from the LiDAR points of 2024, in any direction, in metres:
 - **Rights:** the architect died in 1882. A photograph of 1903 already shows the belfry, the porch and the left wing. The coloured windows of 1923 aren't copied: the glass is plain.
 - **Not seen in an open photograph:** the back, and most of the right wing. Their roofs are measured. The right wing's end window is copied from the left.
 - **Left out:** the small building beside the right wing, the words on the signs, the corrugations of the roof, and the walls and fences towards the road.
+
+## Courthouse, Reefton
+
+![Left: a plain grey block with a gabled hall and a low wing on each side. Right: the model, a light blue wooden courthouse with dark red trim and a red roof, three round-topped windows under a pediment, and a corner porch with steps on each side](../evidence/building-models/reefton-courthouse-current-code.jpg)
+
+*From the south-west. Left: what today's code makes from the map outline and LiDAR. Right: the model. Drawn with a simple script, not in the viewer. LiDAR: West Coast Regional Council and Toitū Te Whenua Land Information New Zealand, CC BY 4.0.*
+
+The wooden courthouse of 1872 in Bridge Street, Reefton, probably designed in the office of the Colonial Architect, William Henry Clayton.
+
+Distance from the LiDAR points of 2022, in any direction, in metres:
+
+| Part | Points | The model, RMSE | Today's code, RMSE |
+|---|---:|---:|---:|
+| All points | 1,302 | **0.09** | **0.27** |
+| The hall | 457 | **0.08** | **0.06** |
+| The rear block | 452 | **0.07** | **0.42** |
+| The left wing | 192 | **0.12** | **0.10** |
+| The right wing | 201 | **0.09** | **0.25** |
+
+- **The edges follow the photographs, not LiDAR.** A laser spot on an edge spreads outwards, and 96 of the points hang up to 0.4 m outside the eaves. Without them, the model's RMSE is 0.06 m and that of today's code 0.22 m. This is also why today's code is closer on the hall and the left wing: it puts the walls out at the edge of the roof.
+- **The walls, the openings and the trim** come from four photographs whose cameras we worked out together from LiDAR. They are good to about 0.03 m at the front, and to about 0.1 m towards the back.
+- **The outline on the map** lies about 1.3 m off.
+- **Rights:** the design was made for the Crown, whose copyright of 100 years ended with 1972. The rooms at the back date from about 1897, and their designer isn't named.
+- **Not seen in an open photograph:** the back, and the last 9 m of the left side. That side's second window is copied from the right, and the walls beyond it are plain.
+- **Left out:** the words on the sign, the wooden stocks in front of the building, the boxes on the left side, the corrugations of the roof, and the wall and fence at the right.
