@@ -8,7 +8,9 @@ into parts:
 - ``ground``: level 0, or level < 0 without ``is_tunnel`` (an underpass: its floor is
   the ground-class DEM). Draped as before.
 - ``deck``: level >= 1 or ``is_bridge``. The deck surface follows a profile measured
-  on the LiDAR DSM, its ends pinned to the ground drape, with a skirt and an underside.
+  on the prepared deck surface (:mod:`three_dgeo_tiles.prepare.deck_surface`: the
+  LiDAR DSM without trees, wires and sails over the deck), its ends pinned to the
+  ground drape, with a skirt and an underside.
 - ``tunnel``: ``is_tunnel``. Skipped and listed in QA.
 
 Deck profile: stations every ``station_m`` along the centreline; at each, the median
@@ -20,8 +22,9 @@ meets the draped road; an end higher than that (the Overture range starts or sto
 mid-span) keeps its measured height, and the step is recorded (``end_step_m``).
 Last, the profile is limited to ``max_grade``: it becomes its lower envelope with that
 slope, which removes anything the DSM sees *above* the deck (an overpass, trees) while
-keeping real ramps. Stations more than ``OCCLUDED_M`` above that envelope are treated
-as occluded and re-interpolated from the others before the envelope is taken again.
+keeping real ramps. Decks that the survey marks may be steeper (:func:`deck_source`).
+Stations more than ``OCCLUDED_M`` above that envelope are treated as occluded and
+re-interpolated from the others before the envelope is taken again.
 
 **Under an open roof** (a shelter over a footpath on the bridge) the DSM is the roof, not
 the deck: the footpaths of Grafton Bridge at Auckland were drawn up to 3 m above the road
@@ -45,6 +48,7 @@ import shapely
 from shapely.geometry.base import BaseGeometry
 from shapely.ops import substring
 
+from three_dgeo_tiles.pipeline.runner import StageResult
 from three_dgeo_tiles.surfaces import clamped_window
 
 FloatArray = npt.NDArray[np.float64]
@@ -207,25 +211,50 @@ def open_roofs_on_decks(
     return out
 
 
+def surface_files(prep: StageResult) -> tuple[str, str] | None:
+    """The rasters that deck heights are read from: the surface model, and the surface of
+    marked decks (``""`` from a prepare without one). None without a surface model."""
+    dsm, deck = prep.outputs.get("dsm"), prep.outputs.get("deck_surface")
+    if not dsm:
+        return None
+    return str(prep.dir / dsm["file"]), str(prep.dir / deck["file"]) if deck else ""
+
+
 class RasterProbe:
     """Nearest-pixel values of a GeoTIFF over a window; NaN for nodata or outside."""
 
-    def __init__(self, path: Path | str, bounds: tuple[float, float, float, float]) -> None:
+    def __init__(
+        self, path: Path | str, bounds: tuple[float, float, float, float], band: int = 1
+    ) -> None:
         with rasterio.open(path) as ds:
             self.res = float(ds.transform.a)
             win = clamped_window(ds, bounds, 2 * self.res)
-            z = ds.read(1, masked=True, window=win)
+            z = ds.read(band, masked=True, window=win)
             t = ds.window_transform(win)
         self.z = np.ma.filled(z.astype(np.float64), np.nan)
-        self.left, self.top = float(t.c), float(t.f)
+        self.left, self.upper = float(t.c), float(t.f)
 
     def __call__(self, x: FloatArray, y: FloatArray) -> FloatArray:
         c = np.floor((np.asarray(x) - self.left) / self.res).astype(np.int64)
-        r = np.floor((self.top - np.asarray(y)) / self.res).astype(np.int64)
+        r = np.floor((self.upper - np.asarray(y)) / self.res).astype(np.int64)
         ok = (r >= 0) & (r < self.z.shape[0]) & (c >= 0) & (c < self.z.shape[1])
         out = np.full(len(c), np.nan)
         out[ok] = self.z[r[ok], c[ok]]
         return out
+
+
+class DeckProbe(RasterProbe):
+    """The surface model, with the two bands of the deck surface
+    (:mod:`three_dgeo_tiles.prepare.deck_surface`) where the prepare has one."""
+
+    def __init__(self, files: Sequence[str], bounds: tuple[float, float, float, float]) -> None:
+        super().__init__(files[0], bounds)
+        self.marked = RasterProbe(files[1], bounds, 1) if files[1] else None
+        self.surface = RasterProbe(files[1], bounds, 2) if files[1] else None
+
+
+#: A deck with marked bridge points at this share of its stations is measured on them.
+MARKED_SHARE = 0.5
 
 
 def _rolling_median(v: FloatArray, window: int) -> FloatArray:
@@ -258,16 +287,11 @@ class DeckProfile:
         return float(np.max(self.z - self.ground)) if len(self.z) else 0.0
 
 
-def deck_profile(
-    line: BaseGeometry,
-    width_m: float,
-    dsm: Callable[[FloatArray, FloatArray], FloatArray],
-    dem: Callable[[Any, Any], FloatArray],
-    cfg: Mapping[str, Any],
-    stairs: bool = False,
-) -> DeckProfile:
-    """Measure the deck profile of one bridge part (module docstring). ``stairs`` may be as
-    steep as ``max_grade_stairs``."""
+def _stations(
+    line: BaseGeometry, width_m: float, cfg: Mapping[str, Any]
+) -> tuple[FloatArray, FloatArray, FloatArray, FloatArray, FloatArray]:
+    """Stations along the centreline, their positions, and the positions of the samples
+    across the deck at each."""
     step = float(cfg["station_m"])
     length = float(line.length)
     n = max(int(np.ceil(length / step)), 1)
@@ -285,6 +309,45 @@ def deck_profile(
     offs = np.linspace(-half, half, 5) if half > 0 else np.zeros(1)
     xs = cx[:, None] + nx[:, None] * offs[None, :]
     ys = cy[:, None] + ny[:, None] * offs[None, :]
+    return st, cx, cy, xs, ys
+
+
+def deck_source(
+    line: BaseGeometry,
+    width_m: float,
+    dsm: Callable[[Any, Any], FloatArray],
+    cfg: Mapping[str, Any],
+    stairs: bool = False,
+) -> tuple[Callable[[Any, Any], FloatArray], float]:
+    """The surface to measure a deck on, and how steep the deck may be.
+
+    Where the survey marks at least ``MARKED_SHARE`` of the stations as a bridge, that is
+    the surface of marked decks and ``max_grade_marked``: no tree is taken for the deck
+    there, so a real ramp is not flattened. Otherwise it is the surface model and
+    ``max_grade``. ``stairs`` may be as steep as ``max_grade_stairs`` on either."""
+    steep = slope_limit(cfg, "max_grade_stairs" if stairs else "max_grade")
+    if not isinstance(dsm, DeckProbe) or dsm.marked is None or dsm.surface is None:
+        return dsm, steep
+    *_, xs, ys = _stations(line, width_m, cfg)
+    marked = np.isfinite(dsm.marked(xs.ravel(), ys.ravel())).reshape(xs.shape).any(axis=1)
+    if marked.mean() < MARKED_SHARE:
+        return dsm, steep
+    return dsm.surface, steep if stairs else slope_limit(cfg, "max_grade_marked")
+
+
+def deck_profile(
+    line: BaseGeometry,
+    width_m: float,
+    dsm: Callable[[FloatArray, FloatArray], FloatArray],
+    dem: Callable[[Any, Any], FloatArray],
+    cfg: Mapping[str, Any],
+    stairs: bool = False,
+) -> DeckProfile:
+    """Measure the deck profile of one bridge part (module docstring). Its surface and its
+    steepest slope come from :func:`deck_source`."""
+    st, cx, cy, xs, ys = _stations(line, width_m, cfg)
+    dsm, grade = deck_source(line, width_m, dsm, cfg, stairs)
+    length = float(line.length)
     vals = dsm(xs.ravel(), ys.ravel()).reshape(xs.shape)
     with np.errstate(all="ignore"):
         good = np.isfinite(vals).any(axis=1)
@@ -306,7 +369,6 @@ def deck_profile(
         if z[k] - ground[k] <= pin:
             z[k] = ground[k]
             pinned[k] = True
-    grade = slope_limit(cfg, "max_grade_stairs" if stairs else "max_grade")
     limited = grade_envelope(st, z, grade)
     occluded = (z - limited > OCCLUDED_M) & ~pinned
     if occluded.any():
@@ -365,10 +427,11 @@ class DeckHeights:
         ):
             return plain, MEASURED
         beside = self._neighbours(deck)
+        source, grade = deck_source(deck.line, deck.width_m, self.dsm, self.cfg, deck.stairs)
         used = {"roof": False, "beside": False}
 
         def dsm(x: FloatArray, y: FloatArray) -> FloatArray:
-            v = np.array(self.dsm(x, y), dtype=np.float64)
+            v = np.array(source(x, y), dtype=np.float64)
             under = shapely.contains_xy(self.roofs, x, y)
             if not under.any():
                 return v
@@ -385,7 +448,8 @@ class DeckHeights:
             v[under] = z
             return v
 
-        prof = deck_profile(deck.line, deck.width_m, dsm, self.dem, self.cfg, deck.stairs)
+        cfg = {**self.cfg, "max_grade": grade}
+        prof = deck_profile(deck.line, deck.width_m, dsm, self.dem, cfg)
         if not used["roof"]:
             return plain, MEASURED
         if prof.source == "fallback":

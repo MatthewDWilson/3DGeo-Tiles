@@ -199,7 +199,7 @@ class BarriersStage:
     # 4: licence_refs as source IDs (#62); ground_elev_m is the ground
     # 5: hedge leaf cards (ADR 0102)
     # 6: mapped walls and fences on a bridge stand on its deck
-    algorithm_version = "7"
+    algorithm_version = "8"
     writes_tileset = True  # tiles.version enters the fingerprint (ADR 0087)
     upstream: tuple[str, ...] = ("prepare", "features", "terrain")
     # The porch footprints of the buildings stage (review on #327), only when it wrote

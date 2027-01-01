@@ -109,6 +109,7 @@ it as `false` when it is absent. Every other switch above is in the file or the 
 | `transport.bridges.end_pin_m` | `1.0` | a deck end this close to the DEM is joined to the ground |
 | `transport.bridges.max_extend_m` | `15.0` | a higher end is moved up to this far to the abutment |
 | `transport.bridges.max_grade` | `0.08` | deck slope limit: removes what the DSM sees above the deck |
+| `transport.bridges.max_grade_marked` | `0.12` | the same for decks that the survey marks as a bridge |
 | `transport.bridges.max_grade_stairs` | `0.8` | the same for stairs mapped as a bridge |
 | `transport.bridges.thickness_m` | `1.0` | skirt and underside depth below the deck top |
 | `transport.bridges.ground_cut_below_m` | `2.0` | ground roads are cut under deck parts lower than this |
@@ -225,6 +226,7 @@ it as `false` when it is absent. Every other switch above is in the file or the 
 | `prepare.reclass.from_classes` | `[1, 6]` | — |
 | `prepare.reclass.to_class` | `6` | — |
 | `prepare.reclass.noise_tops` | `{from_classes: [7, 18], cell_m: 1.5, over_m: 3.0, min_points: 50, min_share: 0.15, min_cover: 0.1}` | Tops of tall buildings that the survey marks as noise: taken back where they join the building's other points (touching cubes of cell_m) and those more than over_m above these are at least min_points, at least min_share of the building's other points, and over at least min_cover of its outline. {} turns it off. |
+| `prepare.deck_classes` | `{default: [17], act.lidar2024: [13]}` | LiDAR classes that hold bridge decks (ADR 0020): 17 in the ASPRS list. A survey that numbers them otherwise is listed by its source id. |
 | `features` | *(section)* | plan §6.3 |
 | `features.min_building_area_m2` | `4.0` | — |
 | `features.leave_out_route_flags` | `[is_abandoned, is_indoor, is_under_construction]` | Roads, paths and railways are left out where the map flags them as abandoned, not built yet or inside a building (ADR 0152). A disused railway is drawn. [] draws all. |

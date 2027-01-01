@@ -2,6 +2,14 @@
 
 All notable changes to 3DGeo-Tiles are recorded here. The format loosely follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions follow [Semantic Versioning](https://semver.org); see `VERSIONING.md` for the project's policy and why it starts at 0.1.0.
 
+## [0.317.0] — 2027-01-01
+
+### Fixed
+- **Bridge decks stay below the trees, wires and sails over them** (register row 69, #361). Where the survey marks the bridge points and they cover at least half of a deck, the deck's height now comes from those points, not from the highest thing above. Such a deck may be as steep as 12% (`transport.bridges.max_grade_marked`), because the points show the deck itself. Everywhere else the rule is as before.
+  - **Effect:** 234 decks at 7 of the 13 sites move by more than 0.3 m. The mean error of the 621 marked decks against their own points falls from 0.48 to 0.11 m; three decks get worse by more than 0.5 m (listed in #493).
+  - **Not fixed:** decks that the survey doesn't mark, such as those at Emmendingen (register row 71).
+- **Setting:** `prepare.deck_classes` gives the survey's bridge classes for each source: 17, and 13 at Luxembourg (ADR 0020 amendment).
+
 ## [0.316.0] — 2027-01-01
 
 ### Fixed

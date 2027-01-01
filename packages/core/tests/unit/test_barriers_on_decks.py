@@ -20,6 +20,7 @@ BCFG = {
     "median_window": 5,
     "max_extend_m": 15.0,
     "max_grade": 0.08,
+    "max_grade_marked": 0.12,
     "max_grade_stairs": 0.8,
     "end_pin_m": 1.0,
 }

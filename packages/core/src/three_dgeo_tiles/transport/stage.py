@@ -100,9 +100,9 @@ from three_dgeo_tiles.transport.bridges import (
     TUNNEL,
     DeckHeights,
     DeckLine,
+    DeckProbe,
     DeckProfile,
     Part,
-    RasterProbe,
     deck_lines,
     is_stairs,
     low_zone,
@@ -111,6 +111,7 @@ from three_dgeo_tiles.transport.bridges import (
     profile_sampler,
     skirt,
     split_parts,
+    surface_files,
 )
 from three_dgeo_tiles.transport.kerbs import (
     FOOTPATH_VERSION,
@@ -538,7 +539,7 @@ class TransportStage:
     # 10: licence_refs as source IDs (#62); give-way side per region
     # 11: every style roughness used, one primitive each (issue 5)
     # 12: a deck under an open roof takes the height of the deck beside it (ADR 0020)
-    algorithm_version = "13"
+    algorithm_version = "14"
     writes_tileset = True  # tiles.version enters the fingerprint (ADR 0087)
     upstream: tuple[str, ...] = ("prepare", "features", "terrain")
     lock_roles: tuple[str, ...] = ()
@@ -1267,12 +1268,12 @@ class TransportStage:
     def samplers(
         lines: list[BaseGeometry], prep: StageResult
     ) -> tuple[Callable[[Any, Any], Any], Callable[[Any, Any], Any]]:
-        """(DSM probe, DEM sampler) over the bounds of ``lines``."""
+        """(deck surface probe, DEM sampler) over the bounds of ``lines``."""
         bounds = tuple(shapely.total_bounds(lines))
         dem = DemSampler(prep.dir / prep.outputs["dem"]["file"], bounds)
-        dsm_out = prep.outputs.get("dsm")
-        if dsm_out:
-            return RasterProbe(prep.dir / dsm_out["file"], bounds), dem
+        files = surface_files(prep)
+        if files:
+            return DeckProbe(files, bounds), dem
 
         def nodsm(x: Any, y: Any) -> Any:
             return np.full(len(x), np.nan)
