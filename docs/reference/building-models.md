@@ -65,6 +65,7 @@ Models of well-known buildings that the project has made itself. [ADR 0156](../d
 | Bank of Otago (former) | Oamaru | 0.07 m in any direction; on an earlier survey, 91% of the cells of the roofs are within 0.25 m | 0.66 m, because the map outline is 1.7 m off; 73% of the cells | 9,122 | Design out of copyright; addition of the 1980s by an unknown designer: opt-in, removed on request |
 | Sign of the Kiwi | Christchurch | 0.03 m in any direction; 0.04 m from another survey, of 2019 | 0.62 m, a flat block: the survey calls this roof vegetation | 2,310 | Design out of copyright; changes of the 1950s and the repair of 2015 to 2017 by unknown designers: opt-in, removed on request |
 | Broadgreen Historic House | Nelson | 0.06 m in any direction; 0.07 m from another survey, of 2022 | 0.27 m | 7,436 | Design out of copyright: opt-in, removed on request |
+| Melanesian Mission House | Auckland | 0.03 m in any direction; 0.06 m from another survey, of 2016 | 0.57 m, mostly because the map outline lies about 3 m too far north | 13,802 | Design out of copyright; restored in 1928 and 2017: opt-in, removed on request |
 | ChristChurch Cathedral, before the 2011 earthquakes (the default) | Christchurch | 0.18 m on the roofs that still stand | 0.21 m on the same roofs; no tower or west front, which are gone | 14,698 | Out of copyright; opt-in and removed on request |
 | ChristChurch Cathedral, as surveyed in December 2024 | Christchurch | 0.15 m (median, not RMSE) from a 1 m grid | 0.31 m (median) | 7,954 | As above |
 
@@ -1549,3 +1550,29 @@ Distance from the LiDAR points of 2021, in any direction, in metres:
 - **The right-hand side is mostly a guess:** no open photograph shows it. Its dormer copies the left one, in the place LiDAR gives. The aerial photograph shows a white edge below it, perhaps of another bay window, which the model leaves out.
 - **The glasshouse is solid,** with its panes drawn on it, so you can't see in.
 - **Left out:** the garden, the urns and benches, the fence, the climbing plants, and the separate building behind the house.
+
+## Melanesian Mission House, Auckland
+
+![Left: a plain grey block with three roofs. Right: the model, a low house of dark stones in pale mortar, with steep shingled roofs, white diamond-paned windows and two brick chimneys](../evidence/building-models/melanesian-mission-current-code.jpg)
+
+*From the north-west. Left: what today's code makes from the map outline and LiDAR. Right: the model. Drawn with a simple script, not in the viewer. LiDAR: Ministry for the Environment, Regional Software Holdings Limited and Toitū Te Whenua Land Information New Zealand, CC BY 4.0.*
+
+The stone house of the Melanesian Mission at Mission Bay, built in 1859 of basalt from Rangitoto Island. The architect was Reader Wood. It was restored as a museum in 1928, and again in 2017. Today it is a restaurant.
+
+Distance from the LiDAR points of 2024, in any direction, in metres:
+
+| Part | Points | The model, RMSE | Today's code, RMSE |
+|---|---:|---:|---:|
+| All points | 5,830 | **0.03** | **0.57** |
+| The long part | 2,901 | **0.03** | **0.08** |
+| The cross wing at the back | 2,202 | **0.03** | **0.84** |
+| The small east wing | 628 | **0.03** | **0.22** |
+| The chimneys | 99 | **0.05** | **1.67** |
+
+- **An independent check:** on 1,797 points of a survey of December 2016, the model's RMSE is 0.06 m and that of today's code is 0.59 m.
+- **Most of today's error comes from the map:** the OpenStreetMap outline lies about 3 m too far north, so it cuts off part of the cross wing. Where the outline covers the house, today's roofs are good.
+- **The stones are a pattern.** The code makes dark stones in pale mortar, about twice as large as the real ones, so that the model stays small enough.
+- **The chimney of 1861** has a brick shaft that stands cornerwise on its stone foot. Three photographs show it.
+- **The photographs are older than the restoration of 2017,** which brought back some missing ornaments. We don't know which ones, so the model doesn't have them.
+- **Not seen in an open photograph:** the south side, which plants hide. It has stones and no openings in the model.
+- **Left out:** the fence, the signs, the plants, a metal pipe by the back chimney, and the separate buildings, among them the restaurant of 2017.

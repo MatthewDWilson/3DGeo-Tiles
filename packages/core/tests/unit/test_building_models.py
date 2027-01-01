@@ -75,6 +75,7 @@ DIGESTS = {
     "bank_of_otago_oamaru": "c08f498bb231e74e",
     "sign_of_the_kiwi": "9b0aa5d853c0d69d",
     "broadgreen_house": "f3714e9c717a239c",
+    "melanesian_mission": "39ee7ab226b96b7b",
 }
 
 
@@ -1385,6 +1386,27 @@ def test_broadgreen_house_matches_its_measurements() -> None:
     assert tops >= {20.87, 22.14, 22.68, 23.28}, "four chimneys"
     panes = [s.vertices for s in m.solids if s.material == "glass" and s.vertices[:, 1].min() < -10.8]  # noqa: E501  # fmt: skip
     assert [(round(float((v[:, 0].min() + v[:, 0].max()) / 2), 2), round(float(np.ptp(v[:, 0])), 2)) for v in panes] == [(-4.14, 0.94), (2.85, 0.94)]  # noqa: E501  # fmt: skip
+
+
+def test_melanesian_mission_matches_its_measurements() -> None:
+    """Three ridges, the walls and the chimneys from LiDAR, in the house's own axes: x to the
+    right seen from the sea (north), y into the building."""
+    m = models.build("melanesian_mission").placed(-167.59, (0, 0), 0).placed(0, (0, 0), -2.5)
+    roofs = np.concatenate([s.vertices for s in m.solids if s.material == "shingle"])
+    for axis, at, z, lo, hi in ((0, 0.09, 9.2, -8.22, 10.695), (1, 10.695, 9.21, -6.97, 3.84), (1, 5.79, 7.96, -6.97, -0.92)):  # noqa: E501  # fmt: skip
+        top = roofs[(abs(roofs[:, 2] - z) < 0.011) & (abs(roofs[:, axis] - at) < 0.01)]
+        ends = (top[:, 1 - axis].min(), top[:, 1 - axis].max())
+        assert ends == (pytest.approx(lo, abs=0.01), pytest.approx(hi, abs=0.01)), f"ridge at {z}"
+    walls = np.concatenate([s.vertices for s in m.solids if s.material == "mortar"])
+    assert walls[:, 1].min() == pytest.approx(-7.72, abs=0.01)
+    assert walls[:, 1].max() == pytest.approx(13.68, abs=0.01)
+    assert walls[:, 0].min() == pytest.approx(-6.31, abs=0.01)
+    # the brick shaft of the dining hall's chimney stands cornerwise on its foot
+    brick = [s.vertices for s in m.solids if s.material == "brick"]
+    cap = max(brick, key=lambda v: float(v[:, 2].max()))
+    assert cap[:, 2].max() == pytest.approx(9.71, abs=0.01)
+    corner = cap[cap[:, 1].argmin()]
+    assert corner[0] == pytest.approx((cap[:, 0].min() + cap[:, 0].max()) / 2, abs=0.01)
 
 
 def test_a_moulding_keeps_its_width_round_a_corner() -> None:
