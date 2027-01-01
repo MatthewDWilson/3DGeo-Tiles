@@ -346,3 +346,33 @@ Each was looked at on the aerial photo and in the LiDAR.
 
 **The limits:**
 - A tree that the survey doesn't mark at all isn't recognised.
+
+## Amendment: small buildings under trees (2 January 2027)
+**The fault** (register row 65, issue #361). A shed under a tree often has no point of the building class, so roofer makes no roof and the height came from the DSM. The DSM shows the top of the tree: a shed of 11 m² at Kaiapoi was drawn 11.0 m tall. In a survey without tree classes the height was the default of 6 m.
+
+**The rule** (`buildings/solid.py`, `under_trees`; `hidden_heights` in the stage; config `buildings.under_trees`). It looks at buildings without a roof from roofer, with too few building points, and with trees over at least `min_tree_share` (half) of the outline. Where the survey has no tree classes, it looks at those in which `solid_roofs` found no roof. Buildings under a mapped bridge are left out.
+1. **The roof under the leaves.** A laser pulse that gets through the leaves ends on the roof, so the last echoes are searched for a solid surface, as in the amendments above but from `min_area_m2` (2 m²). The lowest such surface gives the height if it covers at least `min_roof_share` (20%) of the outline. `height_source` is `lidar_percentile`.
+2. **No roof seen:** the mapped height or storeys count, and without those a default. For an outline under `small_m2` (50 m²) that is `small_height_m` (3 m), else 6 m.
+3. **Never above the trees.** A height from step 2 is never more than the DSM shows over the building.
+
+`buildings_qa.json` counts the buildings under `under_trees`, by the source of the height.
+
+**Why 3 m for small buildings:** where the survey sees them, buildings of under 10, 10 to 20, 20 to 30 and 30 to 50 m² have median heights of 2.6 to 4.6 m at all eight sites measured (groups of at least five buildings).
+
+**The evidence** (builds to the buildings stage, the rule being the only change):
+
+| | Kaiapoi | Basel | Tucson | Catalina Foothills | Burlington |
+|---|---|---|---|---|---|
+| Buildings | 4,643 | 2,013 | 3,940 | 1,965 | 1,407 |
+| Hidden under trees | 107 | 22 | 12 | 2 | 0 |
+| Roof found under the leaves | 81 | 9 | 12 | 1 | – |
+| Median height of those, before and after | 2.4 → 2.3 m | 5.6 → 3.1 m | 6.0 → 2.6 m | 6.0 → 3.3 m | – |
+| Tallest of those, before and after | 11.0 → 4.7 m | 15.5 → 6.1 m | 6.0 → 3.5 m | 6.0 → 3.3 m | – |
+| Lower by more than 1 m | 13 | 15 | 10 | 1 | 0 |
+
+- **Nothing else changes** at Kaiapoi, Tucson, Catalina and Burlington. At Basel, 68 buildings outside the survey change by up to 1.1 m, because their height is the median of the buildings around them.
+- **Two hidden sheds at Kaiapoi rise** by 0.6 and 0.8 m (`6ca648fe` and `9f68f1fe`).
+
+**The limits:**
+- A roof that no pulse reaches stays unknown: 26 buildings at Kaiapoi and 13 at Basel have a default height.
+- A flat layer of branches low in a tree can count as the roof.
