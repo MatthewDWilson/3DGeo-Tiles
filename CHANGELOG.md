@@ -2,6 +2,18 @@
 
 All notable changes to 3DGeo-Tiles are recorded here. The format loosely follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions follow [Semantic Versioning](https://semver.org); see `VERSIONING.md` for the project's policy and why it starts at 0.1.0.
 
+## [0.312.0] — 2027-01-01
+
+### Fixed
+- **One river has one colour, read from the water and not from the trees over it** (register rows 58 and 61, #361). For builds with a measured water colour (ADR 0097, amendment):
+  - Parts of a river that touch and have the same name share one colour.
+  - Trees, boats and bridges over the water are left out, where there is a surface model.
+  - A narrow river is measured closer to its banks, so that it no longer takes its colour from a few pixels under willows, as the Kaiapoi River did.
+- **The shore colour no longer follows the line between two water bodies.** It starts at the banks of all the connected water. This changes default builds too, wherever two water bodies touch; only the water layer changes.
+
+### Added
+- **Style key `min_share`** for the measured water colour (optional, default 0.1): the smallest share of a water body that the colour may be read from.
+
 ## [0.311.0] — 2027-01-01
 
 ### Changed
