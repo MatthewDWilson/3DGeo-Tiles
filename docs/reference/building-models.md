@@ -1760,7 +1760,7 @@ Distance from the LiDAR points of 2024, in any direction, in metres:
 - **This isn't an independent test:** the model was shaped from the same points. We left out one point in the air beside the belfry.
 - **Today's code does well here:** the outline on the map lies only about 0.3 m off, and the roofs are simple. The model adds the overhanging eaves, the small roofs, the openings and the timbers.
 - **The openings and the timbers** come from three photographs of 2025 whose cameras we worked out together from LiDAR. They are good to about 0.05 m.
-- **Rights:** Edward Mahoney died in 1895 and Thomas in 1923. Nobody is named for the belfry that replaced the spire after 1894, or for the two small lean-tos at the right.
+- **Rights:** Edward Mahoney died in 1895 and Thomas in 1923. Nobody is named for the belfry that replaced the spire in or soon after 1894, or for the two small lean-tos at the right. The one with the sacristy is probably from 1898.
 - **Not seen in an open photograph:** the back, and the far side of the low rooms. Heritage New Zealand mentions an entrance made in the east wall in the 1980s; we don't know where it is, so the model leaves it out.
 - **Partly hidden by a hedge and a tree:** the lower part of the right side. The door there is copied from the left side.
 - **Left out:** the signs, the year over the door, the pictures in the windows, the downpipes, the ramp, the fence and the plants.
