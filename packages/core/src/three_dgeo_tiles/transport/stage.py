@@ -104,6 +104,7 @@ from three_dgeo_tiles.transport.bridges import (
     Part,
     RasterProbe,
     deck_lines,
+    is_stairs,
     low_zone,
     mapped_level,
     open_roofs_on_decks,
@@ -537,7 +538,7 @@ class TransportStage:
     # 10: licence_refs as source IDs (#62); give-way side per region
     # 11: every style roughness used, one primitive each (issue 5)
     # 12: a deck under an open roof takes the height of the deck beside it (ADR 0020)
-    algorithm_version = "12"
+    algorithm_version = "13"
     writes_tileset = True  # tiles.version enters the fingerprint (ADR 0087)
     upstream: tuple[str, ...] = ("prepare", "features", "terrain")
     lock_roles: tuple[str, ...] = ()
@@ -1325,7 +1326,7 @@ class TransportStage:
         bcfg = cfg["bridges"]
         heights = DeckHeights(
             [
-                DeckLine(p.line, width_for(r, cfg), max(p.level, 1))
+                DeckLine(p.line, width_for(r, cfg), max(p.level, 1), is_stairs(r))
                 for r in (recs if roofs else [])
                 if r.get("subtype") != "rail"
                 for p in split_parts(r)
@@ -1335,7 +1336,7 @@ class TransportStage:
         )  # fmt: skip
 
         def run(rec: Mapping[str, Any], parts: list[Part]) -> list[Part]:
-            return heights.extended(rec["geometry"], parts, width_for(rec, cfg))
+            return heights.extended(rec["geometry"], parts, width_for(rec, cfg), is_stairs(rec))
 
         return run
 
@@ -1356,7 +1357,7 @@ class TransportStage:
         dsm, dem = TransportStage.samplers([r["geometry"] for r in deck_rows], prep)
         bcfg = cfg["bridges"]
         lines = {
-            r["_deck"]: DeckLine(r["geometry"], width_for(r, cfg), r["_level"])
+            r["_deck"]: DeckLine(r["geometry"], width_for(r, cfg), r["_level"], is_stairs(r))
             for r in deck_rows
             if r["feature_id"] not in rail_profiles
         }

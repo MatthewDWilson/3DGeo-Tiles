@@ -2,6 +2,19 @@
 
 All notable changes to 3DGeo-Tiles are recorded here. The format loosely follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions follow [Semantic Versioning](https://semver.org); see `VERSIONING.md` for the project's policy and why it starts at 0.1.0.
 
+## [0.316.0] — 2027-01-01
+
+### Fixed
+- **Stairs on footbridges keep their slope** (register row 70, #361). A bridge deck may not be steeper than 8%, a limit made for roads. Stairs mapped as bridges had it too, so they lay almost flat near the ground. They may now be as steep as 80% (`transport.bridges.max_grade_stairs`). Stairs without a bridge flag keep the road limit, because many of them are inside buildings, where the surface model shows the roof.
+  - **Effect:** 20 of the 62 stairs at the 13 sites change: 16 become right, one is unclear and three are still wrong (listed in #492).
+
+## [0.315.1] — 2027-01-01
+
+### Changed
+- **Natural-range filter, rule 3** (ADR 0151). This affects only `vegetation.species_from_land` and ground cover when switched on; default products don't change.
+  - A low plant's variants (`_flowering`, `_low`) are no longer added beside their base model. The stage that places the plant picks its variants itself, and before this their share was lost from the row.
+  - Only grasses 0.6 m or shorter are added to grassland and cropland as introduced pasture, so pampas and alang-alang no longer are.
+
 ## [0.315.0] — 2027-01-01
 
 ### Changed

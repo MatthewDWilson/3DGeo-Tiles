@@ -101,3 +101,15 @@ Screenshots: `docs/evidence/m10/bridges/before-after.jpg` (motorway river bridge
 **Alternatives measured at Grafton:** leaving the samples out alone puts the footpaths 2.2 m too low (nothing is left to measure, so the deck is flat between its ground ends); a low percentile of the samples gives jumps of 9 to 11 m.
 
 **Effect.** Of 1,788 decks at 18 sites, four move by more than 0.3 m, all at Auckland. Two are the Grafton footpaths. The other two are pavements at 46 to 47 m under bus-shelter canopies at 50 to 51 m, checked in the aerial photo and the LiDAR.
+
+## Amendment, 1 January 2027: stairs on bridges
+
+**Problem.** Stairs mapped as bridges had the slope limit made for roads (8%), so they were flattened. The two stairs of Onslow Footbridge at Auckland rise about 5.5 m over 13 to 14 m.
+
+**Decision.** A segment of class `steps` with the bridge flag may be as steep as `max_grade_stairs` (0.8). Everything else keeps `max_grade`. Overture carries no `step_count`, so the class and the flag are all there is to go by.
+
+**Why the bridge flag too.** Stairs that have a level but no flag are often inside a building, where the DSM is its roof: four of them, one at Auckland and three at Zurich, would have climbed onto it.
+
+**Evidence.** At Auckland, Christchurch, Luxembourg and Zurich, 62 decks of class `steps` are at least 4 m long. On a surface without trees, 28 of them lie more than 1 m too low at some point. With the new limit 20 change. Checked against the survey points and, where these were unclear, the aerial photo: 16 are right, one is unclear (`26e73660`, Luxembourg) and three follow a building beside or above them and are still wrong (`877f1256` and `dad553e2` at Auckland, `c0f2af87` at Zurich).
+
+**Limits.** Eight are left as they were: `6484bc79`, `5500dd1f`, `a37c8c15` and `e40b40ff` under a roof, where the old height is no better known, and `7064c61e`, `803cc9fc`, `873a7ad3` and `3b56b6d1`, which are real stairs without the flag.
