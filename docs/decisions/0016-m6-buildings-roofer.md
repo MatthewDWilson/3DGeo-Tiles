@@ -291,6 +291,7 @@ roofer, the plain blocks and the checks all work on the points that are kept. `b
 
 **The limits:**
 - A flat patch of branches of 4 m² or more counts as a roof. Three houses at Burlington stay too tall (`7d7cfbf1` 18.3 m, `438cc9d9` 17.2 m, `3638925a` 15.2 m), and one outline with only trees stays (`ec756606`, 21.6 m). A rule that dropped every patch with a surface below it was tried and rejected: at Ottawa it lost 26 to 98 real roof parts for 2 to 3 patches of branches.
-- A roof part with a share above 15% can be lost: one roof at Burlington is 1.4 m too low, and a turret at Catalina loses 1.9 m. At Tucson, four large buildings lose roof equipment of 1 to 4 m, and one a lattice mast of about 30 m (`0d8e75bd`).
+- A roof part with a share above 15% can be lost: a turret at Catalina loses 1.3 m (`be9514bd`). At Tucson, four large buildings lose roof equipment of 1 to 4 m, and one a lattice mast of about 30 m (`0d8e75bd`).
 - Where an outline overlaps a taller neighbour, the neighbour's wall can count as a surface: one building at Tucson rises from 9.8 to 22.8 m (`f3ffb686`).
+- With fewer points roofer can draw a peak above all of them: three roofs rise by 1.7 to 2.1 m (`0d690252` and `a9695947` at Burlington, `5530f320` at Catalina).
 - Surveys that do have tree classes leave some branches unclassified too (register row 66). That is a separate change.
