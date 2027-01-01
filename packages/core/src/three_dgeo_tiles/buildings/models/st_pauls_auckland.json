@@ -82,7 +82,7 @@
   {
    "kind": "photograph",
    "title": "St Paul's Church, Auckland, 1909 (4572423451).jpg",
-   "author": "Not named; National Library of New Zealand on The Commons (no known copyright restrictions)",
+   "author": "Photographer not named; National Library of New Zealand on The Commons, which states 'No known copyright restrictions'. Public domain by age: New Zealand's term for a photograph taken in 1909 was 50 years from when it was taken, so it ended long ago",
    "licence": "public domain",
    "url": "https://commons.wikimedia.org/wiki/File:St_Paul%27s_Church,_Auckland,_1909_(4572423451).jpg",
    "date": "1909",
@@ -149,10 +149,9 @@
   ],
   "filled_by": "docs agent, 1 January 2027",
   "approved_by": null,
-  "second_check": null,
+  "second_check": "Passed. styles agent, 1 January 2027 (01:00 UTC). Rights and sources checked against the landmark policy (section 6.3); the licence, author and sha1 of its 6 Wikimedia Commons inputs confirmed on Commons the same day (CC BY 4.0 five times; one photograph of 1909 public domain by age; none share-alike); both elevation inputs CC BY 4.0. Skinner's design (d. 1915) has expired, and Feldon's carving (d. 1945) is left out. The chancel of 1936, the left transept and the low rooms, with no named designer, are plain shapes, rest on freedom of panorama under the owner's rule, and keep the open point. The Lawrence Lee window is shown only as plain dark glass.",
   "open_points": [
    "The project's owner has not seen this model yet.",
-   "No second check yet. The styles agent makes it.",
    "Who designed the chancel of 1936, the left transept and the low rooms beside the chancel isn't known. The letter asks.",
    "Before the model is released on its own, the letter asks Ngāti Whātua Ōrākei whether they object; the project's owner decides with their answer.",
    "The search of New Zealand's trade mark register, which the project's owner makes (row T47 of issue #361)."
