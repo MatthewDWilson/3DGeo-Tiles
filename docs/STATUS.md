@@ -97,6 +97,8 @@ Each agent keeps its own section: what it is doing, what is parked, and what com
 - **Done:** desert plants (#396, 0.288.0), their distant shapes (#408, 0.289.0) and nine more plants of the forest floor (#413, 0.290.0, tree library 1.48.0), approved by the owner on hub #65, 30 December.
 - **Done:** the scientific, English and te reo Māori names of every plant in the library's catalogue (0.290.1; asked for by the owner on hub #65, 30 December). Names in other local languages follow.
 - **Done:** ten plants of gardens and streets (#440, 0.291.0, tree library 1.49.0), approved by the owner on hub #65, 31 December.
+- **Done:** natural ranges (#479 and #487, 0.305.4 and 0.306.1) and two crown colours per tree model at mid distance (#538, 0.315.0).
+- **Done:** ten grasses redrawn for close views (#480, 0.322.0, tree library 1.50.0), approved by the owner on hub #65, 1 January.
 - **Next:** checking the low plants in the pictures of each full-detail site. Shrubs join the scrub lists after #310. Then the tall mapped objects of V2b: pylons, wind turbines, masts, tanks.
 
 ### Documentation (`docs`)
