@@ -63,6 +63,7 @@ Models of well-known buildings that the project has made itself. [ADR 0156](../d
 | Chief Post Office (former) | Christchurch | 0.12 m in any direction; on a later survey, 89% of the cells of the roofs are within 0.25 m | 0.27 m; 73% of the cells | 13,022 | Design out of copyright; repair by an unknown designer: opt-in, removed on request |
 | Kemp House (Kerikeri Mission House) | Kerikeri | 0.06 m in any direction | 0.30 m; 1.58 m on the chimneys, which it loses | 4,262 | No known architect, and out of copyright by age; repairs by unknown designers: opt-in, removed on request |
 | Bank of Otago (former) | Oamaru | 0.07 m in any direction; on an earlier survey, 91% of the cells of the roofs are within 0.25 m | 0.66 m, because the map outline is 1.7 m off; 73% of the cells | 9,122 | Design out of copyright; addition of the 1980s by an unknown designer: opt-in, removed on request |
+| Sign of the Kiwi | Christchurch | 0.03 m in any direction; 0.04 m from another survey, of 2019 | 0.62 m, a flat block: the survey calls this roof vegetation | 2,310 | Design out of copyright; changes of the 1950s and the repair of 2015 to 2017 by unknown designers: opt-in, removed on request |
 | ChristChurch Cathedral, before the 2011 earthquakes (the default) | Christchurch | 0.18 m on the roofs that still stand | 0.21 m on the same roofs; no tower or west front, which are gone | 14,698 | Out of copyright; opt-in and removed on request |
 | ChristChurch Cathedral, as surveyed in December 2024 | Christchurch | 0.15 m (median, not RMSE) from a 1 m grid | 0.31 m (median) | 7,954 | As above |
 
@@ -1494,3 +1495,28 @@ Distance from the LiDAR points of 2021, in any direction, in metres:
 - **What it adds:** the columns and flat pillars with their capitals, the gable, the cornice with its blocks and brackets, the parapets, the windows, the door and the low wall on the street.
 - **The sides and the back are plain:** photographs show only the first bay of the right side, and the model has that one.
 - **Left out:** the signs, the flagpole, the iron railing and the lamp.
+
+## Sign of the Kiwi, Christchurch
+
+![Left: a plain grey block with a flat top. Right: the model, a long low stone house with a green roof, a wide gable over a glass-fronted porch, a chimney and steps between two sloping walls](../evidence/building-models/sign-of-the-kiwi-current-code.jpg)
+
+*From the north-east. Left: what today's code makes from the map outline and LiDAR. Right: the model. Drawn with a simple script, not in the viewer. LiDAR: Christchurch City Council, Environment Canterbury Regional Council and Toitū Te Whenua Land Information New Zealand, CC BY 4.0.*
+
+A rest house of volcanic stone at Dyers Pass on the Port Hills, designed by Samuel Hurst Seager and opened in 1917. It is a café today.
+
+Distance from the LiDAR points of 2021, in any direction, in metres:
+
+| Part | Points | The model, RMSE | Today's code, RMSE |
+|---|---:|---:|---:|
+| All points | 1,936 | **0.03** | **0.62** |
+| The long roof | 1,340 | **0.03** | **0.60** |
+| The front gable | 240 | **0.03** | **0.63** |
+| The back gable | 333 | **0.03** | **0.64** |
+| The chimney | 23 | **0.02** | **1.09** |
+
+- **Why today's shape is a flat block:** the survey calls this whole roof vegetation. The code takes building points only from classes 1 (unclassified) and 6 (building), so it finds none here and falls back to one height for the whole outline.
+- **An independent check:** on 2,474 points of a survey of 2019 the model's RMSE is 0.04 m, after taking away the 0.07 m between the two surveys.
+- **The front:** measured in four photographs, of about 1920, about 1922 and 2008. It shows the porch closed in with glass, as in 2008.
+- **After the repair:** no open photograph shows the front after the repair of 2015 to 2017. The LiDAR and the aerial photograph are from after it.
+- **The sides and the back are plain:** no photograph shows them well.
+- **Left out:** the verse on the beam, the signs, the tables and walls of the terrace, and the pillar at the road.
