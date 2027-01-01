@@ -333,6 +333,13 @@ def _pack_look(
     return facade, roof
 
 
+def roof_colour_seen(observed: bool, choices: Mapping[str, Any]) -> bool:
+    """Whether a building's roof colour is the aerial photo's: the photo gave one and
+    the look did not replace it (a glass roof takes the look's colour, ADR 0161). It is
+    what ``roof_colour_observed`` records, and so whether the photo is credited."""
+    return observed and choices.get("roof_material") not in textures.LOOK_ROOF_PATTERNS
+
+
 def look_roof_pattern(look: Mapping[str, Any]) -> str | None:
     """The roof pattern a look gives by itself: the material with the largest share of
     its ``roof.materials`` when that is one of :data:`textures.LOOK_ROOF_PATTERNS`
@@ -1242,7 +1249,7 @@ def process_batch(job: dict[str, Any]) -> dict[str, Any]:
                 "lod1_reach": h.reach,
                 "roof_rgba": list(rgba),
                 "facade_rgba": list(facade_rgba),
-                "roof_colour_observed": roof_observed,
+                "roof_colour_observed": roof_colour_seen(roof_observed, choices),
                 "style_profile": style.ref,
                 "style_seed": str(style.seed(fid)),
                 "style_choices": json.dumps(choices, sort_keys=True),

@@ -662,11 +662,13 @@ def test_glass_roof_look_keeps_its_own_colour(
         s, "bldg:g:1", "industrial", seen, True, None, None, {"building": "greenhouse"}
     )
     assert ch["roof_material"] == "glass" and ch["roof_fallback_colour"] == "#dfe6e4"
+    assert not stage_mod.roof_colour_seen(True, ch)  # the photo is not its source
     assert r == (0xDF, 0xE6, 0xE4, 255)
     _, r, ch = appearance(
         s, "bldg:c:1", "industrial", seen, True, None, None, {"historic": "castle"}
     )
     assert "roof_material" not in ch and "roof_fallback_colour" not in ch
+    assert stage_mod.roof_colour_seen(True, ch) and not stage_mod.roof_colour_seen(False, ch)
     assert (
         stage_mod.look_roof_pattern({"roof": {"materials": {"glass": 0.4, "slate": 0.6}}}) is None
     )

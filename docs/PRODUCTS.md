@@ -303,8 +303,9 @@ This column records what the style chose for each feature. Only keys that apply 
 | `facade_palette_colour` | The palette colour before random variation | The style varies colours |
 | `facade_variant` | Which of the group's wall textures | There is more than one |
 | `door_colour` | Door colour | The style draws doors |
-| `roof_pattern` | `corrugated`, `tile`, `membrane` or `gravel` | The style has roof textures |
-| `roof_fallback_colour` | Roof colour from the palette | None was measured |
+| `roof_pattern` | `corrugated`, `tile`, `membrane` or `gravel`; `glass` where the building's look has a glass roof | The style has roof textures |
+| `roof_material` | `glass` | The building's look has a glass roof (a glasshouse, with `--style`) |
+| `roof_fallback_colour` | Roof colour from the palette | None was measured, or the look has a glass roof (its colour is the look's, never the photo's, and `roof_colour_observed` is false) |
 | `roof_colour_rejected` | Why a measured colour was not used | A tall building's roof colour was unreliable |
 | `context` | Kind of neighbourhood, such as `open_lowrise` | It could be labelled |
 | `context_rule` | The style rule that the neighbourhood matched | A rule matched |
@@ -430,4 +431,4 @@ These are the places where the code at 0.297.4 differs from plan §5.4 to §5.6,
 | The product layout | Also `layers/<layer>/<stage>_qa.json`, `street_widths.parquet`, the `assets/` folders, and the `.patches` and `.mid` tiles of detailed trees |
 | `qa/screenshots/` | Not written |
 | `synthetic_appearance` is 1 for generated appearance | Terrain says 0, although its default texture is generated. So its `evidence_appearance` is `observed`. [#461](https://github.com/MatthewDWilson/3DGeo-Tiles/pull/461) corrects it |
-| `roof_material` follows in `style_choices` | Not written. Other keys from style packs are written and not listed. |
+| `roof_material` follows in `style_choices` | Written only as `glass`, for a look with a glass roof. Other keys from style packs are written and not listed. |
