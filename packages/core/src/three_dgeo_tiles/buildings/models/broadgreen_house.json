@@ -102,7 +102,7 @@
   {
    "kind": "photograph",
    "title": "Broadgreen, a fully restored old homestead in Nelson.jpg",
-   "author": "Archives New Zealand",
+   "author": "Archives New Zealand; photographer Anderson",
    "licence": "CC-BY-2.0",
    "url": "https://commons.wikimedia.org/wiki/File:Broadgreen,_a_fully_restored_old_homestead_in_Nelson.jpg",
    "date": "1974-03",
@@ -142,8 +142,8 @@
     "note": "Heritage New Zealand Pouhere Taonga (List No. 252) says that the house was \"designed by architect Mr Beatson\". We take this to be William Beatson, a Nelson architect of the time (1807 to 13 January 1870, by Wikipedia, which doesn't mention this house). A heritage report for the city council (Salmond Reed Architects, 2024) names no architect and says that the design \"may have come from England\"."
    }
   ],
-  "design_copyright": "Expired: Beatson died in 1870, more than 150 years ago. That is past New Zealand's term (life plus 50 years) and the policy's test, life plus 70. If the design came from somebody else in England, it is about 170 years old and its copyright has expired too. The bay windows, the verandah and the glasshouse were there by about 1890, as the photographs show, although Heritage New Zealand's list gives 1901 for some of them. The house was restored from 1965 to 1968; the architect Alex Bowman listed the repairs in 1967. By the report of 2024 the house \"has changed little\" since it opened in 1968. We treat that work as repair, not as a new design.",
-  "panorama_table": "Wikimedia Commons, Freedom of panorama table, New Zealand, Buildings: yes (read 31 December 2026). Not needed here: the design is out of copyright.",
+  "design_copyright": "Expired: Beatson died in 1870, more than 150 years ago. That is past New Zealand's term (life plus 50 years) and the policy's test, life plus 70. If the design came from somebody else in England, it is about 170 years old and its copyright has expired too. The bay windows, the verandah and the glasshouse were there by about 1890, as the photographs show, although Heritage New Zealand's list gives 1901 for some of them. The house was restored from 1965 to 1968; the architect Alex Bowman listed the repairs in 1967. By the report of 2024 the house \"has changed little\" since it opened in 1968. We treat that work as repair, not as a new design. If any of it were in copyright, the building stands in the open as a work of architecture, and freedom of panorama is the ground for that, as the owner of the project accepted for other buildings.",
+  "panorama_table": "Wikimedia Commons, Freedom of panorama table, New Zealand, Buildings: yes (read 31 December 2026). Needed only if the work of 1965 to 1968 held anything new.",
   "heritage_law": "On the New Zealand Heritage List as No. 252, Broadgreen, Historic Place Category 1, entered 2 April 1985. A listing covers work on the building, not models of it.",
   "trademarks": "Not searched yet. The New Zealand register asks for a captcha, and we don't get round those. The project's owner makes the search by hand (row T59 of issue #361).",
   "other": "The house is a museum, open to the public. The model has no signs or names. Heritage New Zealand's entry has a heading for associated iwi, hapū and whānau, with nothing under it, and doesn't call this site a pā, a burial ground or a wāhi tapu.",
@@ -162,10 +162,9 @@
   ],
   "filled_by": "docs agent, 1 January 2027",
   "approved_by": null,
-  "second_check": null,
+  "second_check": "Passed. styles agent, 1 January 2027. Rights and sources checked against the landmark policy (section 6.3); the licence, author and sha1 of its 6 Wikimedia Commons photographs confirmed on Commons the same day (four in the public domain, two CC BY 2.0; none share-alike). The design has expired, whether it is Beatson's (d. 1870) or came from England, and the work of 1965 to 1968 is repair.",
   "open_points": [
    "The project's owner has not seen this model yet.",
-   "A second check of the rights and sources by another agent.",
    "What stands under the dormer on the right isn't known. The letter asks.",
    "The search of New Zealand's trade mark register, which the project's owner makes (row T59 of issue #361)."
   ]
