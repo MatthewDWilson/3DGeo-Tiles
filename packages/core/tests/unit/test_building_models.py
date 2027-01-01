@@ -65,6 +65,7 @@ DIGESTS = {
     "st_pauls_auckland": "8c588ac36d74c8f6",
     "st_marys_invercargill": "f6a5145f8c2fa7f4",
     "antigua_boat_sheds": "c477c6420924173b",
+    "criterion_hotel_oamaru": "8f954e4158ab0f05",
 }
 
 
@@ -1189,6 +1190,25 @@ def test_antigua_boat_sheds_match_their_measurements() -> None:
     assert v["white"][:, 1].min() == pytest.approx(-4.45, abs=0.02), "the front wall"
     battens = [q for q in m.solids if q.material == "green" and np.ptp(q.vertices[:, 0]) < 0.12]
     assert len(battens) > 200, "the stripes are real battens"
+
+
+def test_criterion_hotel_matches_its_measurements() -> None:
+    """The roofs and the parapet from LiDAR, and the urns from three photographs, in the hotel's
+    own axes: x along Tyne Street, y into the building."""
+    m = models.build("criterion_hotel_oamaru").placed(99.7, (0, 0), 0).placed(0, (0, 0), -6.1)
+    v = np.concatenate([q.vertices for q in m.solids if q.material == "stone"])
+    roof = np.concatenate([q.vertices for q in m.solids if q.material == "roof"])
+    urns = [(-10.18, -7.21), (-6.81, -7.21), (3.8, -7.21), (-10.78, -6.84), (-12.21, -4.4), (-12.19, -3.71), (-8.32, 1.62), (-2.34, 9.86)]  # noqa: E501  # fmt: skip
+    for x, y in urns:
+        near = v[(np.hypot(v[:, 0] - x, v[:, 1] - y) < 0.12) & (v[:, 2] > 17.2)]
+        assert near[:, 2].max() == pytest.approx(17.32, abs=0.02), (x, y)
+    gable = v[(abs(v[:, 0] + 1.47) < 0.3) & (v[:, 1] < -6)]
+    assert gable[:, 2].max() == pytest.approx(18.36, abs=0.02)
+    assert roof[:, 2].max() == pytest.approx(16.5, abs=0.05), "the ridges"
+    yard = roof[(roof[:, 0] > 0.9) & (roof[:, 1] > 1) & (roof[:, 1] < 8.4)]
+    assert yard[:, 2].max() < 12.0, "the low roofs at the back"
+    rail = v[(abs(v[:, 2] - 16.02) < 0.01) & (v[:, 1] < -6.9) & (v[:, 0] > -10)]
+    assert rail[:, 1].mean() == pytest.approx(-7.215, abs=0.05), "the parapet on Tyne Street"
 
 
 def test_parliament_house_pavilion_has_its_roof_below_its_parapet() -> None:

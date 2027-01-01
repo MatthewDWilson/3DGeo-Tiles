@@ -55,6 +55,7 @@ Models of well-known buildings that the project has made itself. [ADR 0156](../d
 | St Paul's Church, Symonds Street | Auckland | 0.09 m in any direction, or 0.12 m on outer surfaces only; 0.13 m on the unfinished tower | 0.31 m; 0.28 m on the tower | 14,900 | The design is out of copyright, but the plain chancel of 1936 and the low rooms beside it may not be: opt-in, removed on request |
 | St Mary's Basilica | Invercargill | 0.16 m in any direction, or 0.17 m on outer surfaces only; 0.15 m on the drum and the dome | 0.48 m; 0.53 m on the drum and the dome | 14,902 | The design is out of copyright, but the later porch and colonnade may not be: opt-in, removed on request |
 | Antigua Boat Sheds | Christchurch | 0.05 m in any direction; on a later survey, 93% of the cells of the low roofs are within 0.25 m | 0.08 m, but with false walls up to 17 m high where a tree hangs over the roof; 87% of the cells | 8,376 | The design is out of copyright, but the part rebuilt in 1907 may not be: opt-in, removed on request |
+| Criterion Hotel | Oamaru | 0.10 m in any direction; on an earlier survey, 83% of the cells of the roofs are within 0.25 m | 0.45 m; 74% of the cells | 14,928 | The design is out of copyright: opt-in, removed on request |
 | ChristChurch Cathedral, before the 2011 earthquakes (the default) | Christchurch | 0.18 m on the roofs that still stand | 0.21 m on the same roofs; no tower or west front, which are gone | 14,698 | Out of copyright; opt-in and removed on request |
 | ChristChurch Cathedral, as surveyed in December 2024 | Christchurch | 0.15 m (median, not RMSE) from a 1 m grid | 0.31 m (median) | 7,954 | As above |
 
@@ -1278,3 +1279,28 @@ Distance from the LiDAR points of January 2021 that the survey marks as building
 - **Not seen in an open photograph:** the back of the fourth shed and half of the lean-to. They have plain battens.
 - **Left out:** the signs, the deck, the seats and the boats.
 - **Rights:** two boat builders, Albert Shaw and T. J. Tidd, built the sheds. We don't know who designed the part of 1907.
+
+## Criterion Hotel, Oamaru
+
+![Left: a plain grey block with a cut-off corner and hipped roofs. Right: the model, a cream stone hotel on a street corner with arched windows, a balustrade, urns and a round gable](../evidence/building-models/criterion-hotel-current-code.jpg)
+
+*Left: what the code makes today from the same LiDAR. Right: the model, from the corner of Tyne Street and Harbour Street. Drawn with a simple script, not in the viewer. LiDAR: Otago Regional Council and Toitū Te Whenua Land Information New Zealand, CC BY 4.0.*
+
+A hotel of 1877 in Oamaru stone, by Thomas Forrester and John Lemon. It stands in the town's Victorian quarter, on the corner of Tyne Street and Harbour Street.
+
+Distance from the LiDAR points of September 2021 that the survey marks as building, in any direction, in metres:
+
+| Part | Points | The model, RMSE | Today's code, RMSE |
+|---|---|---|---|
+| All building points | 1,712 | 0.10 | 0.45 |
+| The two main roofs | 558 | 0.07 | 0.28 |
+| The parapet and gable on Tyne Street | 76 | 0.05 | 1.14 |
+| The low roofs at the back | 556 | 0.07 | 0.35 |
+
+- **An independent check:** on a 1 m grid of 2016, which wasn't used for the shape, 83% of 277 cells of the roofs are within 0.25 m of the model, and 74% of today's shape.
+- **The fronts:** they come from three photographs of 2008, 2013 and 2019, whose cameras were worked out from LiDAR. The tips of 14 urns fall within 3.5 pixels (about 0.03 m) of their places in the photographs.
+- **What it adds:** the parapet with its balusters and urns, the round gable, the cornices, the pillars with their rough blocks, recessed windows and doors, and the lamp at the corner.
+- **Not seen in an open photograph:** the walls to the yard and the colour of the roofs. The walls are plain and the roofs are grey.
+- **A guess:** a block at the back that stands above the roof edge. It may be a chimney.
+- **Left out:** the lettering and signs, the leaves of the capitals and the joints between the stones.
+- **Next door:** the same style of front goes on to the right. That is another building, and it isn't in the model.
