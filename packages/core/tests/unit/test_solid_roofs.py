@@ -237,6 +237,13 @@ def test_only_where_the_survey_has_no_tree_classes() -> None:
     assert survey_has_classes({"1": 900, "2": 500, "5": 1}, trees)
 
 
+@pytest.mark.parametrize("tree_class", ["3", "4", "5"])
+def test_a_survey_with_tree_classes_turns_the_rule_off(tree_class: str) -> None:
+    """So no site in New Zealand or Switzerland changes."""
+    assert solid.for_survey(CFG, {"2": 500, "6": 80, tree_class: 1}) is None
+    assert solid.for_survey(CFG, {"1": 900, "2": 500, "6": 80}) is CFG
+
+
 @pytest.mark.parametrize(
     ("cover", "mapped", "want"),
     [

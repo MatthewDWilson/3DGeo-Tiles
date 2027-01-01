@@ -117,7 +117,6 @@ from three_dgeo_tiles.pipeline.runner import (
     Workspace,
     style_of,
 )
-from three_dgeo_tiles.prepare.lidar import survey_has_classes
 from three_dgeo_tiles.style import (
     Style,
     building_pack,
@@ -3022,8 +3021,7 @@ class BuildingsStage:
         solid_cfg = cfg.get("solid_roofs")
         if solid_cfg:
             hist = json.loads((prep.dir / lidar["histogram"]).read_text(encoding="utf-8"))
-            if survey_has_classes(hist["before_aoi"], solid_cfg["tree_classes"]):
-                solid_cfg = None
+            solid_cfg = solid.for_survey(solid_cfg, hist["before_aoi"])
         jobs: dict[str, dict[str, Any]] = {}
         for l2 in sorted(owned):
             bl = owned[l2]
