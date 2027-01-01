@@ -294,6 +294,20 @@ A style option inside `barrier`; without it a mapped fence runs through its gate
 - **Not opened:** generated (parcel-inferred) barriers, and anything at a block, bollard or cycle barrier.
 - **With `furniture.gates`:** keep the widths in step with the gate models (3.8 m and 1.2 m).
 
+## Hedges from the photo (ADR 0038)
+
+An optional key in `barrier`, true when it is absent:
+
+```json
+"barrier": {
+  "hedge_evidence": false
+}
+```
+
+- **What:** a generated line around a plot becomes a hedge where the aerial photo is green and the surface model is as high as a hedge. With `false` it never does, and keeps the type the style's `rules` give it.
+- **When:** for dry country, where the green along a plot line is wild scrub. `sonoran.json` sets it.
+- **Mapped hedges** are drawn either way.
+
 ## Overhead wires (workstream H, ADR 0123)
 
 A style option inside `furniture`; without it there are none.

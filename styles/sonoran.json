@@ -1,12 +1,12 @@
 {
   "id": "sonoran",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "scope": [
     "US",
     "US-AZ"
   ],
   "provisional": true,
-  "description": "Provisional Sonoran Desert profile (ADR 0068). Measured from NAIP 2023 and 3DEP LiDAR over central Tucson (following ADR 0027): roof fallback, road surface and tree crown colours. Arid tree forms (palm, desert broadleaf, desert shrub, columnar succulent) with a shape rule for palms, and desert yards (block and low walls; hedges only where the photo and nDSM show them). Facades are stucco, adobe and brick, set by hand (ADR 0070). Water is the default's: the measured water colour was the dry washes'.",
+  "description": "Provisional Sonoran Desert profile (ADR 0068). Measured from NAIP 2023 and 3DEP LiDAR over central Tucson (following ADR 0027): roof fallback, road surface and tree crown colours. Arid tree forms (palm, desert broadleaf, desert shrub, columnar succulent) with a shape rule for palms, and desert yards (block and low walls, no hedges but mapped ones). Facades are stucco, adobe and brick, set by hand (ADR 0070). Water is the default's: the measured water colour was the dry washes'.",
   "global_seed": 0,
   "building": {
     "facade_palette": {
@@ -1090,7 +1090,8 @@
     }
   },
   "barrier": {
-    "description": "Fences, hedges and walls (issue #31, ADR 0038). Mapped OSM barriers keep their class's type; elsewhere rule lines around the plots of houses in residential land use. Front lines take a type per plot from front_weights (none leaves the front open), side and edge lines from side_weights; the photo and nDSM can make any rule line a hedge.",
+    "description": "Fences, hedges and walls (issue #31, ADR 0038). Mapped OSM barriers keep their class's type; elsewhere rule lines around the plots of houses in residential land use. Front lines take a type per plot from front_weights (none leaves the front open), side and edge lines from side_weights. The photo and nDSM make no hedges here: at Catalina 910 rule lines passed that test, and in a sample of 24 one or two were planted. Rule lines stay within 15 m of a house, where the other styles have 30: the plots here run into open desert (register row 64).",
+    "hedge_evidence": false,
     "roughness": 0.9,
     "types": {
       "paling_fence": {
@@ -1259,7 +1260,7 @@
       ],
       "front_setback_m": 2.5,
       "front_max_m": 8.0,
-      "reach_m": 30,
+      "reach_m": 15,
       "clearance_m": 0.4,
       "mapped_clear_m": 1.5,
       "driveway_gap_m": 3.0,
