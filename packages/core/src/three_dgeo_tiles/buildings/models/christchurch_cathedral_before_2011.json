@@ -41,7 +41,7 @@
   {
    "kind": "lidar",
    "title": "Christchurch, Canterbury, New Zealand 2020-2021 LiDAR",
-   "author": "Toitū Te Whenua Land Information New Zealand and partners; distributed by OpenTopography and LINZ",
+   "author": "Christchurch City Council and Environment Canterbury Regional Council (copyright), Toitū Te Whenua Land Information New Zealand; collected by Landpro; distributed by OpenTopography and LINZ",
    "licence": "CC-BY-4.0",
    "url": "https://doi.org/10.5069/G9KD1W3T",
    "date": "2020-12-18 to 2021-02-17",
@@ -50,11 +50,11 @@
   {
    "kind": "lidar",
    "title": "Christchurch and Selwyn, Canterbury, New Zealand 2015 LiDAR",
-   "author": "Toitū Te Whenua Land Information New Zealand and partners; distributed by OpenTopography and LINZ",
-   "licence": "CC-BY-4.0",
+   "author": "Environment Canterbury Regional Council (copyright); collected by AAM New Zealand Limited; distributed by OpenTopography and LINZ",
+   "licence": "CC-BY-3.0",
    "url": "https://doi.org/10.5069/G9JQ0XZV",
    "date": "2015-10-05 to 2015-11-07",
-   "used_for": "checking the direction, the ridges and which parts still stood"
+   "used_for": "checking the direction, the ridges and which parts still stood (licence: Creative Commons Attribution 3.0 New Zealand)"
   },
   {
    "kind": "photograph",

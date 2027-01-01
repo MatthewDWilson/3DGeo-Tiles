@@ -135,6 +135,10 @@ transport:          # plan §6.7 roads; widths and colours come from the style p
 
 water:              # plan §6.7; colour, alpha and roughness come from the style profile
   min_class9_points: 20
+  # A body with fewer class-9 points per m2 than this takes the level of the denser water it
+  # touches (ADR 0017), if that is at least two bodies whose levels agree with each other
+  # within agree_m. Otherwise it keeps its own. null: off.
+  connected_level: {min_points_m2: 0.05, agree_m: 0.2}
   surface_offset_m: 0.05
   segment_m: 2.0         # vertex spacing where the surface follows the terrain (ADR 0017)
   steiner_m: 3.0
@@ -298,6 +302,12 @@ prepare:            # plan §6.2
     hag_min_m: 2.0
     from_classes: [1, 6]
     to_class: 6
+    # Tops of tall buildings that the survey marks as noise: taken back where they join the
+    # building's other points (touching cubes of cell_m) and those more than over_m above
+    # these are at least min_points, at least min_share of the building's other points, and
+    # over at least min_cover of its outline. {} turns it off.
+    noise_tops: {from_classes: [7, 18], cell_m: 1.5, over_m: 3.0, min_points: 50,
+                 min_share: 0.15, min_cover: 0.1}
 
 features:           # plan §6.3
   min_building_area_m2: 4.0

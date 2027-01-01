@@ -103,6 +103,37 @@ def build_context(
     aoi = load_aoi(aoi_path, lock.aoi_id)
     if aoi.sha256 != lock.aoi_sha256:
         raise StageError("the lock was made for a different AOI (sha256 mismatch)")
+    style = load_style(style_path, country=region.country, vehicles=vehicles, detail=detail)
+    # ADR 0142, 0144: a pack per building by OSM boundaries needs that source. Stop here,
+    # not hours later in the buildings stage (Christchurch, 1 January 2027: 8,220 s lost
+    # when a busy Overpass server left the optional source out of the lock).
+    if (
+        style.pack_auto
+        and style.pack_boundaries != "naturalearth"
+        and not any(e.role == "osm_boundaries" for e in lock.entries)
+    ):
+        raise StageError(
+            f"style {style.doc['id']!r} places building packs by OSM boundaries, but the "
+            "lock has no osm.boundaries source (ADR 0142); acquire it first, with the same "
+            "--style and --detail as the build (for example acquire --style detailed, or "
+            "acquire --style styles/sonoran.json --detail), or acquire --only osm.boundaries"
+        )
+    # The detailed preset's library trees (owner, hub #65, 31 December 2026): instancing
+    # on, as --season does, so close views draw the plant library's models
+    if (style.doc.get("tree") or {}).get("library_models"):
+        veg = dict(config["vegetation"])
+        veg["instancing"] = {**dict(veg.get("instancing") or {}), "enabled": True}
+        config = {**config, "vegetation": veg}
+    # Library trees need the fetched plant library: stop here, not after every stage before
+    # the trees (docs, 1 January 2027), as --season time-slider already does
+    inst_cfg = (config.get("vegetation") or {}).get("instancing") or {}
+    if inst_cfg.get("enabled"):
+        from three_dgeo_tiles.vegetation import flora
+
+        try:
+            flora.source_dirs(inst_cfg)
+        except flora.LibraryError as exc:
+            raise StageError(f"the library trees need the plant library: {exc}") from exc
     return BuildContext(
         aoi=aoi,
         halo_m=lock.halo_m,
@@ -111,5 +142,5 @@ def build_context(
         work_root=work_root or data_dir() / "work" / lock.aoi_id,
         config=config,
         grid=Grid.load(_repo_path(region.grid)),
-        style=load_style(style_path, country=region.country, vehicles=vehicles, detail=detail),
+        style=style,
     )

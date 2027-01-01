@@ -98,6 +98,13 @@ def drawn_state(cfg: Mapping[str, Any], lock: Any, lat: float) -> dict[str, Any]
     return {**out, "drawn": state}
 
 
+def time_slider(cfg: Mapping[str, Any] | None, lock: Any, lat: float) -> bool:
+    """Whether a style's ``tree.season`` gives the product the viewer's season slider
+    (ADR 0092). Every instanced tile of such a product carries the phenology feature-ID
+    set, since the viewer's season shader reads it on all of them (ADR 0092, update)."""
+    return bool(cfg) and drawn_state(cfg or {}, lock, lat)["drawn"] == TIME_SLIDER
+
+
 def is_deciduous(rng: np.random.Generator, kind: str, shares: Mapping[str, float]) -> bool:
     """Whether a tree of archetype ``kind`` is deciduous: a draw against the style's share
     for that archetype (0 where the style names none)."""

@@ -19,21 +19,52 @@ Models of well-known buildings that the project has made itself. [ADR 0156](../d
 | Old St Paul's | Wellington | 0.24 m | 0.24 m | 7,974 | Out of copyright, without the vestry of 1944; opt-in and removed on request |
 | St Mary of the Angels | Wellington | 0.20 m; 0.11 m (median) on a survey not used for the shape | 0.46 m | 14,596 | Perhaps in copyright, through one of its two architects: opt-in, removed on request |
 | Parliamentary Library | Wellington | 0.30 m; 0.16 m without the rooflights, which are left out | 0.55 m | 14,936 | Mostly out of copyright; the rear, rebuilt in the 1990s, may not be. A government building in use: opt-in, removed on request |
-| Parliament House | Wellington | 0.25 m; 0.22 m (median) on a survey not used for the shape | 0.29 m | 13,612 | Mostly out of copyright; the low storey of the 1990s behind the parapets may not be. A government building in use: opt-in, removed on request |
+| Parliament House | Wellington | 0.25 m, or 0.33 m on outer surfaces only; 0.22 m (median) on a survey not used for the shape | 0.29 m | 13,612 | Mostly out of copyright; the low storey of the 1990s behind the parapets may not be. A government building in use: opt-in, removed on request |
 | Public Trust Building | Wellington | 0.30 m; 0.15 m on the fronts and the tower | 0.43 m | 14,896 | Out of copyright; opt-in and removed on request |
 | Old Bank Arcade | Wellington | 0.24 m; 0.13 m on the fronts of No. 1 | 0.53 m | 14,884 | Out of copyright; the plain parts of the 1990s arcade may not be: opt-in, removed on request |
 | Auckland Town Hall | Auckland | 0.26 m; 0.17 m on the tower | 0.61 m | 14,908 | Out of copyright; opt-in and removed on request |
 | Clock tower building, University of Otago | Dunedin | 0.14 m; 0.10 m on the tower | 0.28 m; 2.58 m on the tower, which it loses | 14,976 | Out of copyright; opt-in and removed on request |
 | Knox Church | Dunedin | 0.14 m; 0.07 m on the spire | 0.92 m; the tower is missing | 14,020 | Out of copyright; opt-in and removed on request |
 | Victoria Clock Tower | Christchurch | 0.05 m; 0.15 m on a survey not used for the shape | 1.59 m; 1.36 m on the same second survey | 14,904 | Out of copyright; opt-in and removed on request |
-| Dunedin Law Courts | Dunedin | 0.21 m; 0.06 m on the tower | 0.22 m; 1.47 m on the tower, which becomes a wedge | 14,996 | Out of copyright; opt-in and removed on request |
+| Dunedin Law Courts | Dunedin | 0.21 m, or 0.32 m on outer surfaces only; 0.06 m on the tower | 0.22 m; 1.47 m on the tower, which becomes a wedge | 14,996 | Out of copyright; opt-in and removed on request |
 | Otago Boys' High School, main building | Dunedin | 0.13 m; 0.12 m on the front tower, 0.19 m on the back tower | 0.51 m; 2.40 m and 1.82 m on the towers, which lose their turrets | 14,988 | The design is out of copyright, but one later roof may not be: opt-in and removed on request |
 | Customhouse | Auckland | 0.18 m; 0.14 m on the tower, 0.34 m on the steep roofs | 0.35 m; 0.82 m on the tower and 2.40 m on the steep roofs, most of which it loses | 14,996 | Out of copyright; opt-in and removed on request |
 | Chief Post Office | Auckland | 0.21 m; 0.11 m on the front, 0.12 m on the towers | 0.51 m; 1.07 m on the front and 0.46 m on the towers | 14,992 | The design is out of copyright, but the later roofs and canopies may not be: opt-in, removed on request |
+| Olveston | Dunedin | 0.10 m; 0.12 m on the tower | 0.41 m; 0.82 m on the tower, and 1.42 m on the chimneys | 13,608 | Out of copyright; opt-in and removed on request |
+| Water Tower | Invercargill | 0.12 m; 0.16 m on the lower cornice | 1.06 m; 1.73 m on the lower cornice, where the square foot is missing | 14,888 | Taken as out of copyright (1889), but we didn't find when the engineer died; opt-in and removed on request |
+| Stone Store | Kerikeri | 0.05 m; 0.04 m on the dormers | 0.41 m; 0.77 m on the dormers, which it loses with the chimney | 13,428 | Out of copyright; opt-in and removed on request |
+| National Tobacco Company Building | Napier | 0.10 m; 0.06 m on the parapets | 0.58 m; 1.28 m on the parapets, which it loses | 8,124 | Out of copyright; opt-in and removed on request |
+| Hokitika Clock Tower | Hokitika | 0.15 m in any direction | Nothing: the map has it only as a point. The model has its own size, position and direction, for a build to add it there | 14,548 | Taken as out of copyright; opt-in and removed on request |
+| Basilica of the Sacred Heart | Timaru | 0.23 m in any direction; 0.19 m on the tops of the towers | 0.42 m; 0.52 m on the tops of the towers, which it breaks up | 14,996 | Out of copyright; opt-in and removed on request |
+| Bath House (Rotorua Museum) | Rotorua | 0.22 m in any direction; 0.34 m on the turrets | 0.57 m; 2.21 m on the turrets, most of which it loses | 14,990 | The parts added from 1982 to 2011 may be in copyright: opt-in, removed on request |
+| Riccarton House | Christchurch | 0.08 m in any direction; 0.11 m on the chimneys | 0.63 m; 1.74 m on the chimneys, which it loses | 9,336 | Taken as out of copyright; opt-in and removed on request |
+| Old Government House | Auckland | 0.16 m in any direction; 0.07 m on the cornice and parapets | 0.56 m; 0.49 m on the cornice and parapets, and no porch | 12,292 | Taken as out of copyright, but the small porch may not be: opt-in, removed on request |
+| Pah Homestead | Auckland | 0.19 m in any direction; 0.07 m on the slate roofs | 0.72 m, without the verandah and the porch; 0.61 m on the roofs of the main house | 14,958 | Taken as out of copyright, except a store of 2010; opt-in and removed on request |
+| Highwic | Auckland | 0.09 m in any direction; 0.07 m on the slate roofs | 0.36 m; 0.16 m on the slate roofs, and 1.78 m on the chimneys, which it loses | 11,612 | Taken as out of copyright; opt-in and removed on request |
+| St Mary's Church, Parnell | Auckland | 0.09 m in any direction | 0.18 m | 14,694 | Out of copyright; opt-in and removed on request |
+| St Patrick's Basilica | Oamaru | 0.08 m in any direction | 1.29 m | 14,938 | Out of copyright; opt-in and removed on request |
+| St Joseph's Cathedral | Dunedin | 0.11 m in any direction; 0.08 m on the towers | 0.23 m; 0.32 m on the towers | 14,962 | Out of copyright; opt-in and removed on request |
+| Mona Vale homestead | Christchurch | 0.11 m in any direction; 0.12 m on the chimneys | 1.15 m; 1.45 m on the chimneys, most of which it loses | 7,850 | Out of copyright; opt-in and removed on request |
+| Lyttelton Timeball Station, the tower | Lyttelton | 0.13 m in any direction, from the top of the tower | 0.87 m: a plain block without the ball and the mast | 5,066 | The design is out of copyright, but the plain concrete side of 2018 may not be: opt-in, removed on request |
+| Wharf Office Building (Shed 7) | Wellington | 0.34 m in any direction, or 0.48 m on outer surfaces only; 0.41 m on the walls | 0.49 m; 0.96 m on the walls | 14,936 | The design is out of copyright, but plain later parts on the roof may not be: opt-in, removed on request |
+| Head Office and Bond Store (Wellington Museum) | Wellington | 0.16 m in any direction, or 0.29 m on outer surfaces only; 0.09 m on the roof and its dormers | 0.57 m; 0.57 m on the same roof | 14,770 | The design is out of copyright, but the plain lift tower behind it may not be: opt-in, removed on request |
+| Our City Ōtautahi (former Municipal Chambers) | Christchurch | 0.16 m in any direction, on the main roofs | 0.19 m on the same roofs; no turret, gables or chimneys of the right shape | 11,544 | The design is out of copyright, but two plain boxes on the roof may not be: opt-in, removed on request |
+| Former Government Buildings (Seddon House) | Hokitika | 0.11 m in any direction, on the roofs and parapets | 0.37 m on the same points; no parapet, windows or columns | 14,224 | The design is out of copyright, but the plain parapet of unknown date may not be: opt-in, removed on request |
 | ChristChurch Cathedral, before the 2011 earthquakes (the default) | Christchurch | 0.18 m on the roofs that still stand | 0.21 m on the same roofs; no tower or west front, which are gone | 14,698 | Out of copyright; opt-in and removed on request |
 | ChristChurch Cathedral, as surveyed in December 2024 | Christchurch | 0.15 m (median, not RMSE) from a 1 m grid | 0.31 m (median) | 7,954 | As above |
 
 "What we draw today" is the shape the current code makes from the same LiDAR. Every model has a record beside its code, in `packages/core/src/three_dgeo_tiles/buildings/models/`, with its position, sources, credits, accuracy and rights.
+
+**The distances flatter some models.** Each distance runs to the nearest surface of the model, even one hidden inside it, such as a low roof under a plain block. On 1 January 2027 we measured 39 models again, counting outer surfaces only:
+
+| The RMSE rises by | Models |
+|---|---|
+| 0.02 m or less | 24 |
+| 0.03 to 0.06 m | 8: Customhouse, Chief Post Office, Knox Church, Ferry Building, Otago Boys' High School, Old Government Buildings, St Mary of the Angels, St Matthew-in-the-City |
+| 0.07 to 0.11 m | 5: Water Tower, Public Trust Building, Parliament House, Parliamentary Library, Dunedin Law Courts |
+| 0.13 to 0.15 m | 2: Head Office and Bond Store, Wharf Office (Shed 7) |
+
+For Parliament House and the Dunedin Law Courts this changes the result: over the whole building, today's shape is closer to LiDAR than the model is.
 
 ## Several models of one building
 
@@ -268,7 +299,7 @@ We have no Wellington site yet. For the comparison, we ran the project's roof re
 
 ![Left, the whole cathedral with its tall tower and copper-tipped spire, rose window and patterned slate roof. Right, the same church without tower, porch or west front, with a plain wall at its west end and a flat cover over the crossing](../evidence/building-models/christchurch-cathedral-states.jpg)
 
-*From the south-west. Left: before the earthquakes of 2011. Right: as surveyed in December 2024. Both are our models, drawn with a simple script, not in the viewer. Contains data sourced from Toitū Te Whenua Land Information New Zealand and partners, CC BY 4.0.*
+*From the south-west. Left: before the earthquakes of 2011. Right: as surveyed in December 2024. Both are our models, drawn with a simple script, not in the viewer. Copyright in the underlying datasets from which this work has been derived is owned by Christchurch City Council and Environment Canterbury Regional Council (LiDAR of 2020 to 2021, CC BY 4.0) and Environment Canterbury Regional Council (2015, CC BY 3.0 New Zealand). Contains data sourced from Toitū Te Whenua Land Information New Zealand (2024 to 2025), CC BY 4.0.*
 
 **The cathedral doesn't look like the left picture today.** The tower and spire fell on 22 February 2011. The west front and its rose window were lost later that year, and the rest of the tower was taken down in 2012. The repair was paused in 2024 for lack of money. Both models stand on the same anchor, so one can take the other's place.
 
@@ -359,7 +390,7 @@ Distance from the LiDAR points of 2019 to 2020, in metres:
 | Whole building | 94,566 | 0.05 | 0.35 | **0.25** | 0.04 | 0.40 | **0.29** |
 | Entrance side | 9,150 | 0.04 | 0.29 | **0.16** | 0.05 | 0.44 | **0.23** |
 
-- **The gain is in the fronts:** the porch, columns, steps, windows and glass. The roofs are already drawn well today.
+- **The gain is in the fronts:** the porch, columns, steps, windows and glass. The roofs are already drawn well today. Counting outer surfaces only, the model's RMSE is 0.33 m, so over the whole building today's shape is closer. The model covers some low inner roofs with plain blocks.
 - **Counted:** points at least 8 m above the anchor and within 0.6 m of the building's outline, without the flagpoles.
 - **Another survey agrees:** the median difference from the 1 m grid of 2025, which we didn't use for the shape, is 0.08 m, and the median size of the difference is 0.22 m.
 - **The entrance porch and the row of columns** are measured from three photographs whose cameras were worked out together. Depths there may be up to 0.5 m out.
@@ -493,7 +524,7 @@ Distance from the LiDAR points of 2021, in metres:
 
 ![Left, a plain grey block with a slanting top. Right, the model: a base of dark stone with pale edges and open arches, and above it an iron tower with coloured windows, clocks, louvres, a railing with gilt flowers and a small spire](../evidence/building-models/victoria-clock-tower-current-code.jpg)
 
-*From the south-west. Left: what today's code makes from the map outline and LiDAR. Right: the model. Drawn with a simple script, not in the viewer. Contains data sourced from Toitū Te Whenua Land Information New Zealand and partners, CC BY 4.0.*
+*From the south-west. Left: what today's code makes from the map outline and LiDAR. Right: the model. Drawn with a simple script, not in the viewer. Copyright in the underlying datasets from which this work has been derived is owned by Christchurch City Council and Environment Canterbury Regional Council, CC BY 4.0.*
 
 Benjamin Mountfort designed the iron tower for the provincial government's buildings in 1859, but it was too heavy for them. In 1897 it was put on a stone base for Queen Victoria's Diamond Jubilee. The tower moved to Victoria Street in 1930, and was restored after the earthquakes of 2010 and 2011. It is 22.5 m high.
 
@@ -530,7 +561,7 @@ Distance from the LiDAR points of 2021, in metres:
 | The later block, from that sample | 1,835 | 0.05 | 0.19 | **0.15** | 0.02 | 0.19 | **0.16** |
 | Tower, above the main parapet | 223 | 0.04 | 0.09 | **0.06** | 0.66 | 2.51 | **1.47** |
 
-- **What it adds:** the tower, the gables and the fronts. On the roofs, today's code is as close to the points as the model is, and its median is better. But it turns the tower into a wedge that rises 10 m above the real roof.
+- **What it adds:** the tower, the gables and the fronts. On the roofs, today's code is closer to the points. Counting outer surfaces only, the model's RMSE is 0.32 m, because plain blocks cover a low inner roof. But it turns the tower into a wedge that rises 10 m above the real roof.
 - **Measured in photographs:** three, of 2016, 2019 and 2023. We worked out where their cameras stood from points that LiDAR shows, then read off the windows, bands, turrets and porches.
 - **Not seen:** no open photograph that we found shows the south end or the yard side. They have no windows here.
 - **The block at the back is later.** We didn't find who designed it, so it is a plain box with heights from LiDAR.
@@ -603,3 +634,513 @@ Distance from the LiDAR points of 2024, in metres:
 - **Not seen:** no open photograph that we found shows the back. LiDAR shows window ledges there, and the model gives it the same windows as the sides.
 - **Left out:** the carving, the bars of the windows, half of the joints in the granite, signs, shop names and flags. The glass hall behind is another building.
 - **Rights:** John Campbell died in 1942 and Claude Paton in 1953, so the design is out of copyright. Later parts, such as the glass roof and the canopies, are plain shapes.
+
+## Olveston, Dunedin
+
+![Left, plain grey blocks with a few rough gables. Right, the model: a large brown house with white stone corners, red tiled roofs, curved gables, seven chimneys, a small tower, a round bay window and an open loggia with columns](../evidence/building-models/olveston-current-code.jpg)
+
+*From the south-west. Left: what today's code makes from the map outline and LiDAR. Right: the model. Drawn with a simple script, not in the viewer. Contains data sourced from the Otago Regional Council and Toitū Te Whenua Land Information New Zealand, CC BY 4.0.*
+
+Sir Ernest George designed this house in London, with his partner Alfred Yeates. It was built from 1904 to 1907 and is now a museum. The chimneys end about 13.7 m above the drive.
+
+Distance from the LiDAR points of 2021, in metres:
+
+| Part | Points | Model: median | 90% within | RMSE | Today: median | 90% within | RMSE |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| The whole house | 6,382 | 0.04 | 0.12 | **0.10** | 0.04 | 0.50 | **0.41** |
+| The tops of the chimneys | 222 | 0.02 | 0.12 | **0.10** | 0.10 | 2.76 | **1.42** |
+| The top of the tower | 331 | 0.05 | 0.19 | **0.12** | 0.44 | 1.44 | **0.82** |
+
+- **What it adds:** the tower, the curved gables, the bays, the loggia, the dormers, the battlements and the windows.
+- **Read from the building plans of 1905:** the windows of the entrance front's bays and tower, and those of the west side. The house was built within 0.2 to 0.4 m of these plans.
+- **Measured in photographs** of 2007, 2008 and 2026: the windows of the south side, the wing and the north gable, and the loggia.
+- **Not seen:** trees hide the lower windows of the north side. The model gives them the shape of the others.
+- **Left out:** the lead bars of the windows, the drain pipes, carving and the flag. The glasshouse and the garage are other buildings.
+- **Rights:** Ernest George died in 1922 and Alfred Yeates in 1944, so the design is out of copyright.
+
+## Water Tower, Invercargill
+
+![Left, a rough grey pillar with stepped, uneven sides. Right, the model: a tower of red and dark brick on a square stone foot, with rows of round-headed windows, an eight-sided upper part, a green iron balcony and a grey water tank under a dome](../evidence/building-models/invercargill-water-tower-current-code.jpg)
+
+*From the north-east. Left: what today's code makes from the map outline and LiDAR. Right: the model. Drawn with a simple script, not in the viewer. Contains data sourced from Environment Southland and Toitū Te Whenua Land Information New Zealand, CC BY 4.0.*
+
+William Sharp, a consulting engineer, designed this tower to give Invercargill its first water under pressure. It opened in 1889. The small dome at the top ends 38.9 m above the ground, and the edge of the tank's roof is at 32 m.
+
+Distance from the LiDAR points of 2021, in metres:
+
+| Part | Points | Model: median | 90% within | RMSE | Today: median | 90% within | RMSE |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| The whole tower | 1,308 | 0.06 | 0.20 | **0.12** | 0.38 | 1.92 | **1.06** |
+| The lower cornice | 199 | 0.08 | 0.29 | **0.16** | 1.28 | 2.89 | **1.73** |
+| The upper cornice | 224 | 0.07 | 0.22 | **0.15** | 0.52 | 2.09 | **1.19** |
+| The balcony | 236 | 0.03 | 0.10 | **0.07** | 0.32 | 1.39 | **0.77** |
+| The dome | 255 | 0.04 | 0.13 | **0.09** | 0.10 | 0.24 | **0.17** |
+
+- **What it adds:** the square foot, every ledge, the balcony, the lantern, the arches and the windows. The map outline is an octagon, so today's shape has no square foot.
+- **Measured in a photograph** of 2008, whose camera was worked out from LiDAR: the arches, windows, bands and brackets of the east and north sides. The other two sides copy them, apart from the door.
+- **Widths:** the LiDAR points spread 0.2 to 0.3 m past the edges on two sides. The widths come from the two sharper sides and the photograph.
+- **Published heights differ:** Heritage New Zealand gives 31.5 m, which fits the top of the tank, and travel guides give almost 43 m.
+- **Left out:** the lettering and the date over the door, the joints of the tank's plates, the wire of the railing and most of the curls in the brackets.
+- **May change:** the tower has been closed since 2012 because of the risk in earthquakes, and strengthening is planned.
+- **Rights:** we didn't find when William Sharp died. The design would still be protected by our test only if he had lived until 1957. The dome was taken down in 1934, and today's has the shape of the first one, as a photograph of about 1925 shows.
+
+## Stone Store, Kerikeri
+
+![Left, a plain grey block with a hipped roof and two cut corners. Right, the model: a two-storey store of dark stones and pale sandstone with small green windows, an arched door, three dormers and a tall brick chimney](../evidence/building-models/stone-store-kerikeri-current-code.jpg)
+
+*From the north-east. Left: what today's code makes from the map outline and LiDAR. Right: the model. Drawn with a simple script, not in the viewer. Contains data sourced from Northland Regional Council and Toitū Te Whenua Land Information New Zealand, CC BY 4.0.*
+
+New Zealand's oldest stone building, built from 1832 to 1836 as a mission's store. John Hobbs, a missionary, designed it.
+
+Distance from the LiDAR points of 2019, in metres:
+
+| Part | Points | Model: median | 90% within | RMSE | Today: median | 90% within | RMSE |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| All the roof | 1,178 | 0.03 | 0.09 | **0.05** | 0.04 | 0.70 | **0.41** |
+| The dormers | 81 | 0.02 | 0.06 | **0.04** | 0.54 | 1.22 | **0.77** |
+| The chimney | 13 | 0.03 | 0.15 | **0.08** | 2.48 | 3.07 | **2.40** |
+
+- **What it adds:** the overhanging eaves, the dormers, the chimney, the windows, the door and the terrace. The map outline is about 1 m off, so today's shape is too.
+- **Measured in two photographs** of 2018 and 2023: the windows and the door of the front, and the windows of the north side.
+- **Invented:** the pattern of the dark stones. Their size and colours follow the photographs, but no stone stands for a real one. Every build gives the same pattern.
+- **Not seen:** the south side, which copies the north side, and most of the back, where trees leave only three windows visible. The model shows those three.
+- **Left out:** the signs, the bars behind the windows, the drain pipes and the barrels.
+- **Rights:** John Hobbs died in 1883, so the design is out of copyright. The dormers and the chimney were rebuilt in restorations after 1978, as copies of the old ones.
+
+## National Tobacco Company Building, Napier
+
+![Left, a grey block with uneven roof planes and stepped sides. Right, the model: a low cream building with a rose-coloured base, a large round arch with pink panels and red flowers over wooden doors, tiled steps, windows with friezes above them, and three flagpoles](../evidence/building-models/national-tobacco-napier-current-code.jpg)
+
+*From the north-east. Left: what today's code makes from the map outline and LiDAR. Right: the model. Drawn with a simple script, not in the viewer. Contains data sourced from NIWA and Toitū Te Whenua Land Information New Zealand, CC BY 4.0.*
+
+Louis Hay designed these offices in Ahuriri in 1925, and the front that replaced the one lost in the earthquake of 1931. They are among the best-known Art Deco buildings in Napier.
+
+Distance from the LiDAR points of 2023, in metres:
+
+| Part | Points | Model: median | 90% within | RMSE | Today: median | 90% within | RMSE |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| The whole building | 11,379 | 0.06 | 0.15 | **0.10** | 0.12 | 1.13 | **0.58** |
+| The parapets | 980 | 0.04 | 0.10 | **0.06** | 1.28 | 1.45 | **1.28** |
+| The roofs behind them | 10,364 | 0.07 | 0.15 | **0.10** | 0.10 | 0.42 | **0.34** |
+
+- **What it adds:** the parapets, the arch and doors, the windows, friezes and mouldings, the steps and the flagpoles.
+- **Measured in photographs** whose cameras were worked out from LiDAR: the entrance front, the left wing and the stepped side to the right.
+- **Not seen:** the left side and the back, which have plain walls. A lamp post hides half of the second step on the right, where the model has one window by symmetry. The roof's colour is a guess.
+- **Left out:** the company's name over the door, the carving of the doors, the coloured glass and the leaves of the flowers and vines. The factory behind is another building.
+- **Rights:** Louis Hay died in 1948, so the design is out of copyright.
+
+## Hokitika Clock Tower
+
+![The model, from a corner and square to one side: a cream clock tower with red arches on four corner columns, plinths with black plaques, barred openings, the word Hokitika over each arch, and an open belfry with a copper roof](../evidence/building-models/hokitika-clock-tower-current-code.jpg)
+
+*Two views of the model. Drawn with a simple script, not in the viewer. Contains data sourced from West Coast Regional Council and Toitū Te Whenua Land Information New Zealand, CC BY 4.0.*
+
+William Parkinson & Co. of Auckland made this memorial for Hokitika in 1903. It stands in the middle of a roundabout in Weld Street.
+
+- **What it adds:** the whole tower. OpenStreetMap has it as a point with no outline, so today's code draws nothing here.
+- **Sizes:** from three photographs. The tower has four like sides, so its sizes and the three cameras were worked out together. Its corners fall within a few pixels in all three, typically 0.01 to 0.04 m and at most about 0.1 m.
+- **Position and scale:** from the 47 LiDAR points of 2020 on the tower. The model is a median of 0.07 m from them, with an RMSE of 0.15 m.
+- **Checks:** two published sizes that weren't used agree within 0.1 m. The LiDAR points alone put the tower within 1.3 degrees of the direction of the street.
+- **Left out:** the words on the plaques, and the paving and plants round the foot.
+- **Rights:** we didn't find when Parkinson died. He founded his firm in 1886, so the design is taken as out of copyright. The belfry was replaced in 1957, and follows the first one.
+- **Still to settle:** how a build adds a model that replaces no building.
+
+## Basilica of the Sacred Heart, Timaru
+
+![Left: grey blocks with broken towers and a rough dome. Right: the model, a church of red brick and cream stone with two towers under green copper domes, a columned porch, and a large ribbed dome on a square drum](../evidence/building-models/sacred-heart-timaru-current-code.jpg)
+
+*Left: what the code makes today from the same LiDAR. Right: the model. Drawn with a simple script, not in the viewer. Contains data sourced from Environment Canterbury Regional Council and Toitū Te Whenua Land Information New Zealand, CC BY 4.0.*
+
+Francis Petre designed this church, which opened in 1911.
+
+Distance from the LiDAR points of 2020, in any direction, in metres:
+
+| Part | Points | The model, RMSE | Today's code, RMSE |
+|---|---|---|---|
+| All, above 25 m | 9,437 | 0.23 | 0.42 |
+| Tops of the towers | 671 | 0.19 | 0.52 |
+| Dome | 566 | 0.10 | 0.17 |
+| Roof and balusters of the drum | 1,891 | 0.19 | 0.44 |
+| Roof of the nave | 1,275 | 0.14 | 0.11 |
+| Front porch | 152 | 0.11 | 0.23 |
+
+- **What it adds:** the towers with their open tops and domes, the round dome on its drum, the porches, every window, and the brick and stone. Today's code does slightly better on the plain roof of the nave.
+- **Sizes:** the roofs from LiDAR, and the walls from three photographs whose cameras were worked out from LiDAR. The photographs also gave the widths of the towers and the drum, which LiDAR makes too wide.
+- **By likeness:** the south side is the mirror of the north side. One photograph shows the same transept and porch there.
+- **Not seen:** the back. Its shape is from LiDAR, and its walls are plain brick, which is a guess.
+- **Simplified:** the courses of the stone are drawn only on the towers, and the drum has fewer brackets than the real one.
+- **Rights:** Petre died in 1918, so the design is out of copyright. The strengthening finished in 2020 added nothing to the outside that we could see.
+
+## Bath House (Rotorua Museum), Rotorua
+
+![Left: plain grey blocks with one steep roof. Right: the model, a long half-timbered building with orange tiled roofs, a tall middle block with a slender spire, and many small turrets](../evidence/building-models/rotorua-bath-house-current-code.jpg)
+
+*Left: what the code makes today from the same LiDAR. Right: the model. Drawn with a simple script, not in the viewer. Copyright in the underlying dataset from which this work has been derived is owned by BOPLASS Ltd, CC BY 4.0.*
+
+B. S. Corlett and Dr A. S. Wohlmann designed this building, which opened in 1908 as a government spa. The model shows it as it stood from 2011 until the strengthening of 2024 to 2026.
+
+Distance from the LiDAR points of 2022, in any direction, in metres:
+
+| Part | Points | The model, RMSE | Today's code, RMSE |
+|---|---|---|---|
+| All, above 288 m | 13,229 | 0.22 | 0.57 |
+| Roof of the tall block | 1,929 | 0.11 | 0.93 |
+| Paired gables | 4,455 | 0.19 | 0.59 |
+| Turrets | 276 | 0.34 | 2.21 |
+| End wings | 1,972 | 0.22 | 0.36 |
+| Links | 2,112 | 0.30 | 0.36 |
+| Verandahs | 2,024 | 0.18 | 0.40 |
+
+- **What it adds:** the spire, the turrets, the two viewing platforms, the dormers, the balcony and verandahs, every window, and the timber framing. Half of the points lie closer to today's shape (0.05 m) than to the model (0.09 m), because today's code fits each plain roof plane to the points.
+- **Sizes:** the roofs from LiDAR, and the walls from seven photographs whose cameras were worked out from LiDAR.
+- **By likeness:** the north end is the mirror of the south end, and the north half of the back is the mirror of the south half.
+- **Not seen:** the back walls behind the two verandahs next to the tall block. Their windows are a guess.
+- **Simplified:** the carved gable boards and small curved timbers are left out, and the round lattice at the front is drawn as crosses.
+- **The map's outline is too large:** it takes in about 360 m² of open ground at the back.
+- **Rights:** the design of 1908 is taken as out of copyright, though we didn't find when two people who helped with the plans died. The wings were extended between 1982 and 2011, and we didn't find who designed those parts.
+
+## Riccarton House, Christchurch
+
+![Left: plain grey blocks with some of the gables broken up. Right: the model, a large cream and red timber house with steep gables over a two-storey verandah, bay windows and seven brick chimneys](../evidence/building-models/riccarton-house-current-code.jpg)
+
+*Left: what the code makes today from the same LiDAR. Right: the model. Drawn with a simple script, not in the viewer. Copyright in the underlying dataset from which this work has been derived is owned by Christchurch City Council and Environment Canterbury Regional Council, CC BY 4.0.*
+
+The Deans family built this house in three stages, in 1856, 1874 and 1900. The verandah and most of the front date from 1900 and are by the England brothers.
+
+Distance from the LiDAR points of January 2021, in any direction, in metres:
+
+| Part | Points | The model, RMSE | Today's code, RMSE |
+|---|---|---|---|
+| All, above 13 m | 9,578 | 0.08 | 0.63 |
+| Roof of the main block | 1,649 | 0.08 | 0.31 |
+| Front gables and balcony | 474 | 0.08 | 0.60 |
+| Old range | 503 | 0.06 | 0.43 |
+| East wing | 991 | 0.08 | 0.73 |
+| Two back ranges | 3,430 | 0.08 | 0.19 |
+| South-west wing | 1,402 | 0.08 | 0.95 |
+| Chimneys | 95 | 0.11 | 1.74 |
+
+- **What it adds:** the verandah and balcony, the gables with their boards, the bays, the chimneys, the low wings, and the windows of the front and the west side.
+- **Sizes:** the roofs from LiDAR, and the walls from four photographs whose cameras were worked out from LiDAR.
+- **Not seen:** the south and east backs. Their roofs are measured, but their walls are plain.
+- **Placed roughly:** the openings in the front of the south-west wing, which the garden hides.
+- **The map's outline is simpler than the house:** 170 m² of the model lie outside it, mostly the front gables, the bays and parts of the wings.
+- **Rights:** the England brothers died in 1908 and about 1953, so their design is out of copyright. We didn't find when the designers of the older parts died, and take those parts as out of copyright too.
+
+## Old Government House, Auckland
+
+![Left: plain grey blocks. Right: the model, a long two-storey cream house with a balustrade, an arched gable in the middle over round-headed windows, a small porch, terraces at both ends and two wings under wide eaves](../evidence/building-models/old-government-house-auckland-current-code.jpg)
+
+*Left: what the code makes today from the same LiDAR. Right: the model. Drawn with a simple script, not in the viewer. LiDAR: Ministry for the Environment, Regional Software Holdings Limited and Toitū Te Whenua Land Information New Zealand, CC BY 4.0.*
+
+William Mason designed this house for the governor in 1855. Its front is timber, cut to look like stone. The University of Auckland uses it now.
+
+Distance from the LiDAR points of 2024, in any direction, in metres:
+
+| Part | Points | The model, RMSE | Today's code, RMSE |
+|---|---|---|---|
+| All, above 40 m | 14,101 | 0.16 | 0.56 |
+| Main roof | 1,951 | 0.11 | 0.18 |
+| Cornice and parapets | 412 | 0.07 | 0.49 |
+| Two wings | 2,541 | 0.07 | 0.23 |
+| Wing behind the middle | 358 | 0.07 | 0.16 |
+| Porch | 194 | 0.09 | 3.25 |
+| Long hall at the back | 2,641 | 0.14 | 0.13 |
+| Low rooms of the yard | 2,472 | 0.18 | 0.34 |
+| Low rooms at the left end | 941 | 0.26 | 0.20 |
+| Low part at the right end | 1,151 | 0.23 | 0.21 |
+| Chimneys | 128 | 0.24 | 0.64 |
+
+- **What it adds:** the front with its windows, arched gable and balustrade, the porch, the terraces, the wide eaves of the wings, and the chimneys.
+- **No better than today's code:** the plain roofs at the back and at the two ends, where the model is a little simpler.
+- **Sizes:** the roofs from LiDAR, and the walls from photographs of the 1860s, 1913, 2005 and 2008, whose cameras were worked out from LiDAR.
+- **May have changed since:** the windows in the side of the right wing and the door of its porch, which are as they were in 1913 or before. Trees hide them in the newer photographs.
+- **Not seen:** the side of the left wing, the yard and the back. Their roofs are measured, but their walls are plain.
+- **Rights:** Mason died in 1897. Nobody is named for the later parts. Those listed from 1868 to 1916 are more than 100 years old. The small porch in front is later than 1913, and may still be in copyright.
+- **The site:** the house stands on or close to the site of a pā, Te Reuroa (Heritage New Zealand). Before the model is released on its own, we ask the iwi or hapū concerned.
+
+## Pah Homestead, Auckland
+
+![Left: plain grey blocks. Right: the model, a cream two-storey house with slate roofs, a tower with arched windows, tall chimneys and a verandah that swells into two round bows with small balconies on top](../evidence/building-models/pah-homestead-current-code.jpg)
+
+*Left: what the code makes today from the same LiDAR and the main outline. The verandah has an outline of its own on the map, which isn't drawn here. Right: the model, from the garden side. Drawn with a simple script, not in the viewer. LiDAR: Ministry for the Environment, Regional Software Holdings Limited and Toitū Te Whenua Land Information New Zealand, CC BY 4.0.*
+
+Edward Mahoney designed this house in Hillsborough for James Williamson. It was built from 1877 to 1879, and is an arts centre now.
+
+Distance from the LiDAR points of 2024, in any direction, in metres:
+
+| Part | Points | The model, RMSE | Today's code, RMSE |
+|---|---|---|---|
+| All, above 86.5 m, without the verandah and the porch | 9,786 | 0.21 | 0.72 |
+| Roofs of the main house | 3,069 | 0.07 | 0.61 |
+| Wing | 1,058 | 0.07 | 0.55 |
+| Link between them | 260 | 0.07 | 0.58 |
+| Kitchen | 468 | 0.07 | 0.14 |
+| Tower | 464 | 0.12 | 1.36 |
+| Chimneys | 154 | 0.34 | 1.39 |
+| Long low range | 1,020 | 0.22 | 0.24 |
+| Stores at the north end | 2,723 | 0.21 | 0.53 |
+| Verandah | 2,028 | 0.09 | not compared |
+| Entrance porch | 304 | 0.19 | not compared |
+
+- **What it adds:** the tower, the verandah with its bows and balconies, the porch, the windows, the wide eaves with their brackets, and the chimneys.
+- **No better than today's code:** the roof of the long low range.
+- **Sizes:** the roofs and the verandah from LiDAR, and the walls from photographs of 1913, 1978, 2014, 2022 and 2026, whose cameras were worked out from LiDAR.
+- **May have changed since:** the upper windows of the south end (1913) and the openings of the north side (1913 and 1978).
+- **Not seen:** the backs of the kitchen and of the stores. Their roofs are measured, but their walls are plain.
+- **Three outlines:** the map has the verandah and the porch as separate roofs. A build must leave out all three outlines for this model.
+- **Rights:** Mahoney died in 1895. A store of 2010 at the north end has no named designer, and the model has it only as a plain shape.
+
+## Highwic, Auckland
+
+![Left: plain grey blocks with a tall false block at the right. Right: the model, a cream wooden house with steep slate gables, white scalloped boards, pink awnings over its bay windows, a small porch in the middle and a brick wing at the right](../evidence/building-models/highwic-current-code.jpg)
+
+*Left: what the code makes today from the same LiDAR. The tall block at the right is a tree. Right: the model, from the entrance side. Drawn with a simple script, not in the viewer. LiDAR: Ministry for the Environment, Regional Software Holdings Limited and Toitū Te Whenua Land Information New Zealand, CC BY 4.0.*
+
+Alfred Buckland had this wooden Gothic house built in Epsom from 1862, after a design in a pattern book of A. J. Downing. It grew in 1873 and by 1885, and is a museum now.
+
+Distance from the LiDAR points of 2024, in any direction, in metres:
+
+| Part | Points | The model, RMSE | Today's code, RMSE |
+|---|---|---|---|
+| All, above 76.2 m | 4,100 | 0.09 | 0.36 |
+| East block | 959 | 0.08 | 0.43 |
+| East porch and its block | 169 | 0.14 | 0.32 |
+| West block | 427 | 0.11 | 0.31 |
+| Low middle of the front | 235 | 0.11 | 0.61 |
+| Middle block | 321 | 0.07 | 0.14 |
+| Link to the south block | 202 | 0.15 | 0.43 |
+| South block | 892 | 0.07 | 0.23 |
+| Corridor along the yard | 250 | 0.10 | 0.68 |
+| Brick wing | 459 | 0.05 | 0.26 |
+
+- **What it adds:** the overhanging gables with their boards and finials, the bays with awnings and pierced parapets, both porches, the windows, and the chimneys.
+- **Sizes:** the roofs from LiDAR, and the walls from photographs of 2009 and 2025, whose cameras were worked out from LiDAR.
+- **Left out:** a lean-to west of the brick wing. The LiDAR of 2024 and the map have it, but a photograph of September 2025 shows a building site there instead.
+- **Not seen:** the south side, the west side and the back of the brick wing. Their roofs are measured, but their walls are plain. A tree hides the west slope of the wing's lower south end, so that slope copies the east one.
+- **Rights:** Downing died in 1852. No architect or builder is named for the house or its later parts.
+
+## St Mary's Church, Parnell, Auckland
+
+![Left: plain grey blocks with ragged gables. Right: the model, a long pale wooden church with a dark slate roof patterned in cream bands and zigzags, rows of small gables along its sides, two larger gables, iron crosses and a low porch with a red door](../evidence/building-models/st-marys-parnell-current-code.jpg)
+
+*Left: what the code makes today from the same LiDAR. Right: the model, from the north-west. Drawn with a simple script, not in the viewer. LiDAR: Ministry for the Environment, Regional Software Holdings Limited and Toitū Te Whenua Land Information New Zealand, CC BY 4.0.*
+
+Benjamin Mountfort designed this wooden church, now called St Mary's-in-Holy Trinity. Work began in 1886 and ended in 1898. In 1982 the whole church was moved across Parnell Road.
+
+Distance from the LiDAR points of 2024, in any direction, in metres:
+
+| Part | Points | The model, RMSE | Today's code, RMSE |
+|---|---|---|---|
+| All, above 69.2 m | 6,855 | 0.09 | 0.18 |
+| Nave | 3,030 | 0.06 | 0.12 |
+| East aisle | 1,438 | 0.13 | 0.20 |
+| West aisle | 566 | 0.10 | 0.13 |
+| North-west wing | 607 | 0.11 | 0.18 |
+| South-west wing | 340 | 0.07 | 0.14 |
+| End of the chancel | 429 | 0.13 | 0.32 |
+| Porch | 264 | 0.12 | 0.31 |
+
+- **What it adds:** the patterned slates, the gables with their boards, shingles and brackets, the windows and doors, the three-sided end of the chancel, the porch, and the crosses.
+- **Sizes:** the roofs and most walls from LiDAR, and the rest from photographs of 2006, 2024 and 2025, whose cameras were worked out from LiDAR.
+- **Partly hidden:** trees cover the lower half of both long sides, so some windows there follow the ones that can be seen.
+- **The windows' pictures aren't shown.** The glass over the entrance is a modern artist's work, so the model has plain dark glass.
+- **Rights:** Mountfort died in 1898. We don't know who designed the move of 1982.
+
+## St Patrick's Basilica, Oamaru
+
+![Left: plain grey blocks without columns or domes. Right: the model, a cream stone church with a broad flight of steps, a columned porch, two open towers with small domes, and a large dome with a green copper cross at the back](../evidence/building-models/st-patricks-oamaru-current-code.jpg)
+
+*Left: what the code makes today from the same LiDAR. Right: the model, from the north-east. Drawn with a simple script, not in the viewer. LiDAR: Otago Regional Council and Toitū Te Whenua Land Information New Zealand, CC BY 4.0.*
+
+Francis Petre designed this church of Oamaru stone. It was built in three stages from 1893 to 1918, and the large dome came last.
+
+Distance from the LiDAR points of 2021, in any direction, in metres:
+
+| Part | Points | The model, RMSE | Today's code, RMSE |
+|---|---|---|---|
+| All, above 18.2 m | 4,843 | 0.08 | 1.29 |
+| Nave | 1,498 | 0.06 | 0.14 |
+| Aisles | 700 | 0.06 | 2.28 |
+| Transept and back | 1,085 | 0.09 | 0.73 |
+| Block over the entrance | 387 | 0.08 | 0.28 |
+| Portico | 307 | 0.11 | 0.88 |
+| Main dome | 417 | 0.11 | 0.39 |
+| Towers | 449 | 0.12 | 2.78 |
+
+- **What it adds:** the three domes, the columns, the steps, the doors and windows, the stone courses of the towers, and both aisles, which the map's outline leaves out.
+- **Sizes:** the roofs and domes from LiDAR, and the rest from three photographs, whose cameras were worked out from LiDAR. One was taken soon after 1918, and the others in 2011 and 2012.
+- **Not seen in a photograph:** the south side, which mirrors the north side, and the walls at the back, which are plain.
+- **The two statues are plain shapes,** not copies of the sculptures.
+- **Rights:** Petre died in 1918. We don't know who designed the later small changes.
+
+## St Joseph's Cathedral, Dunedin
+
+![Left: plain grey blocks, with two flat-topped towers and a ragged roof. Right: the model, a dark stone church with cream dressings, two towers with pinnacles, a rose window, three porch arches and a long flight of steps](../evidence/building-models/st-josephs-dunedin-current-code.jpg)
+
+*Left: what the code makes today from the same LiDAR. Right: the model, from the south-east. Drawn with a simple script, not in the viewer. LiDAR: Otago Regional Council and Toitū Te Whenua Land Information New Zealand, CC BY 4.0.*
+
+Francis Petre designed this cathedral of dark volcanic stone and cream Oamaru stone. It was opened in 1886. The spire that he planned was never built.
+
+Distance from the LiDAR points of 2021, in any direction, in metres:
+
+| Part | Points | The model, RMSE | Today's code, RMSE |
+|---|---|---|---|
+| All, above 53.8 m | 5,084 | 0.11 | 0.23 |
+| Nave | 2,055 | 0.12 | 0.20 |
+| Aisles | 1,053 | 0.07 | 0.20 |
+| Low arms at the back | 810 | 0.12 | 0.34 |
+| Back | 375 | 0.07 | 0.06 |
+| Front between the towers | 293 | 0.11 | 0.16 |
+| Towers | 281 | 0.08 | 0.32 |
+
+- **What it adds:** the pinnacles, battlements and belfries of the towers, the stepped buttresses, the flying buttresses, the parapets, the windows, the porch and the steps.
+- **Where today's code does well:** on the plain roofs. Its median distance is 0.03 m, against 0.07 m for the model.
+- **Sizes:** the roofs, parapets and pinnacles from LiDAR, and the rest from four photographs of 1912, 2007 and 2023, whose cameras were worked out from LiDAR.
+- **Not seen in a photograph:** the walls at the back and the ends of the two low arms. They are plain.
+- **Rights:** Petre died in 1918. We don't know who designed the later renewals: the concrete pinnacles and flying buttresses, and the aisle roofs.
+
+## Mona Vale homestead, Christchurch
+
+![Left: grey blocks with half of the roofs, and a cluster of tall towers at the back that are really trees. Right: the model, a brick and half-timbered house with orange tiled gables, a balcony over three arches, a carriage porch and four chimneys](../evidence/building-models/mona-vale-current-code.jpg)
+
+*Left: what the code makes today from the same LiDAR. Right: the model, from the north. Drawn with a simple script, not in the viewer. LiDAR: Christchurch City Council, Environment Canterbury and Toitū Te Whenua Land Information New Zealand, CC BY 4.0.*
+
+Joseph Clarkson Maddison designed this house, first called Karewa. It was built in 1899 and 1900, damaged in the earthquakes of 2010 and 2011, and opened again in 2016. The LiDAR was flown after the repairs.
+
+Distance from the LiDAR points of 2021 that the survey marks as building, in any direction, in metres:
+
+| Part | Points | The model, RMSE | Today's code, RMSE |
+|---|---|---|---|
+| All, above 11.8 m | 12,404 | 0.11 | 1.15 |
+| Main house | 8,492 | 0.09 | 1.20 |
+| South wing | 1,926 | 0.11 | 0.47 |
+| Low parts on the east | 1,701 | 0.20 | 1.51 |
+| Carriage porch | 264 | 0.06 | 0.36 |
+| Chimneys (some points are also in the rows above) | 205 | 0.12 | 1.45 |
+
+- **Why today's shape is so far off:** OpenStreetMap's outline of the house lies about 5 m too far west. The code cuts off the eastern edge of the house, and it builds the trees at the south end as towers. The model takes its position from LiDAR.
+- **What it adds:** the timbers, the balcony, the arches, the windows, the carriage porch with its railing, and the chimneys.
+- **Sizes:** the roofs, chimneys and porch from LiDAR, and the walls from six photographs, from the 1900s to 2020, whose cameras were worked out from LiDAR.
+- **Not seen in a photograph:** the east side and the low parts there, which are plain. The south wing is about 5 m longer than in the photograph of the 1900s, so its end wall has the old wall's timbers, moved.
+- **Rights:** Maddison died in 1923. We don't know who designed the carriage porch and the other later parts.
+
+## Lyttelton Timeball Station, the tower
+
+![Left: a plain grey eight-sided block. Right: the model, a dark stone tower with pale corner stones, blind windows, grey doors in a concrete side, a red and yellow ball on its roof, and a mast with arms and a weather vane](../evidence/building-models/lyttelton-timeball-current-code.jpg)
+
+*Left: what the code makes today from the same LiDAR. Right: the model, from the east. Drawn with a simple script, not in the viewer. LiDAR: Christchurch City Council, Environment Canterbury and Toitū Te Whenua Land Information New Zealand, CC BY 4.0.*
+
+The ball drops down the mast to give the time to ships in the harbour. Thomas Cane designed the station, which was completed in 1876. The tower fell in the earthquake of 13 June 2011 and was built again by October 2018, without the station beside it.
+
+Distance from the 150 LiDAR points of 2021 on the top of the tower, in any direction, in metres:
+
+| Part | Points | The model, RMSE | Today's code, RMSE |
+|---|---|---|---|
+| All, above 98 m | 150 | 0.13 | 0.87 |
+| Roof | 38 | 0.07 | 0.68 |
+| Coping | 94 | 0.15 | 0.17 |
+| Ball, mast and arms | 18 | 0.12 | 2.28 |
+
+- **Why today's shape is a block:** the survey marks the tower as vegetation, so roofer finds no roof points and makes no roof. We made the block shown here from the map's outline and the code's rule for such a building, the height that 70% of the 1 m cells don't exceed.
+- **What it adds:** the ball, the mast with its arms and stays, the head on its brackets, the blind windows, the doors and the corner stones.
+- **Sizes:** the heights from LiDAR, and the widths from two photographs, because the LiDAR points spread about 0.2 m past the edges. A newspaper of 1876 gives the height as 42 feet (12.8 m). The model has 12.8 m to the outer edge of the coping and 13.1 m to its top.
+- **Not as it is today:** the sides that face west come from a photograph of 2009, before the tower fell. No open photograph shows them after the rebuilding.
+- **Left out:** the ruins, the pattern of the stones, the letters on the arms, and the artwork in the grounds.
+
+## Wharf Office Building (Shed 7), Wellington
+
+![Left: a plain grey wedge-shaped block with small boxes on its roof. Right: the model, a long red and cream building with three storeys of windows, a green base, pilasters, and a brown dome at each end](../evidence/building-models/wharf-office-current-code.jpg)
+
+*Left: what the code makes today from the same LiDAR. Right: the model, from the south-west. Drawn with a simple script, not in the viewer. LiDAR: Wellington City Council and Toitū Te Whenua Land Information New Zealand, CC BY 4.0.*
+
+The Wellington Harbour Board's offices at the entrance to Queens Wharf, designed by Frederick de Jersey Clere in the 1890s. The New Zealand Academy of Fine Arts is on the ground floor today. The building is a bent wedge about 80 m long, with a round north end and an eight-sided turret at the south-east corner.
+
+Distance from the 27,678 LiDAR points of 2019 on the building, in any direction, in metres:
+
+| Part | Points | The model, RMSE | Today's code, RMSE |
+|---|---|---|---|
+| All | 27,678 | 0.34 | 0.49 |
+| Roof and parapet, above 18.3 m | 22,458 | 0.32 | 0.31 |
+| Walls below them | 4,987 | 0.41 | 0.96 |
+| The two domes | 233 | 0.10 | 0.24 |
+
+These distances run to the nearest surface of the model, even one hidden inside it. Counting outer surfaces only, the model's RMSE is 0.48 m over the whole building, about the same as today's shape. The model covers the light wells and low parts between the roofs.
+
+- **What it adds:** the three bands round the building, 23 pilasters, the windows of three storeys, the gables over the long windows, the turret on its carved foot, both domes and the round awning. On the roof it is no closer to the LiDAR than today's shape. There, most of the difference is the railings and furniture of the terraces, which are left out.
+- **Sizes:** the plan and the roof from LiDAR. The heights and places of the bands and windows come from six photographs, from 2012 to 2024, whose cameras were worked out from LiDAR.
+- **Not seen in a photograph:** the northern half of the east side and most of its ground floor. They repeat the bays that are seen.
+- **Left out:** the lettering, the carving, and the joints between the blocks of the ground floor.
+- **Rights:** Clere died in 1952. We don't know who designed the parapet of 1936, the awning, or the terraces and boxes on the roof.
+
+## Head Office and Bond Store (Wellington Museum), Wellington
+
+![Left: a plain grey block with a ragged sloping top. Right: the model, a long pale blue building with two storeys of large windows, a steep grey roof with a row of dormer windows, seven squares of ironwork with flagpoles, and red doors](../evidence/building-models/bond-store-current-code.jpg)
+
+*Left: what the code makes today from the same LiDAR. Right: the model, from the north-west. Drawn with a simple script, not in the viewer. LiDAR: Wellington City Council and Toitū Te Whenua Land Information New Zealand, CC BY 4.0.*
+
+The Wellington Harbour Board's head office and its warehouse for goods waiting for customs duty, designed by Frederick de Jersey Clere and finished in 1892. It stands beside the Wharf Office Building and is the Wellington Museum today.
+
+Distance from the 21,831 LiDAR points of 2019 on the building, in any direction, in metres:
+
+| Part | Points | The model, RMSE | Today's code, RMSE |
+|---|---|---|---|
+| All | 21,831 | 0.16 | 0.57 |
+| Steep roof with its dormers, and the flat roof | 12,395 | 0.09 | 0.57 |
+| Walls and cornice | 2,646 | 0.14 | 0.65 |
+| Machinery and other things on the flat roof | 5,032 | 0.26 | 0.58 |
+| Lift tower and bridge | 1,758 | 0.23 | 0.47 |
+
+These distances run to the nearest surface of the model, even one hidden inside it. Counting outer surfaces only, the model's RMSE is 0.29 m over the whole building. The boxes for the machinery on the flat roof cover the gaps between the real machines.
+
+- **What it adds:** 32 dormer windows, the small tower on the west side, seven squares of ironwork with their flagpoles, the cornice and the string course, the pilasters and the windows, and the north door with its fanlight and balcony.
+- **Sizes:** the plan, the roof and the flagpoles from LiDAR. The windows, pilasters and doors come from three photographs whose cameras were worked out from LiDAR.
+- **Not seen in a photograph:** the south side, which repeats the north side without its door, and most of the east side, which repeats the bays of the west side.
+- **Left out:** the lettering, the signs and flags, and the picture on the main door. The machinery on the roof is plain boxes.
+- **Rights:** Clere died in 1952. We don't know who designed the lift tower behind the building or the bridge to it.
+
+## Our City Ōtautahi (former Municipal Chambers), Christchurch
+
+![Left: a plain grey block with sloping roofs and two ragged spikes. Right: the model, a dark red brick building with a stepped gable and a great window, a corner turret with a tall spire, an arched porch under a balcony, a white stone bay window and red tiled roofs with chimneys](../evidence/building-models/our-city-current-code.jpg)
+
+*Left: what the code makes today from the same LiDAR. Right: the model, from the south-east. Drawn with a simple script, not in the viewer. LiDAR: Christchurch City Council, Environment Canterbury and Toitū Te Whenua Land Information New Zealand, CC BY 4.0.*
+
+Christchurch's council offices of 1887, designed by Samuel Hurst Seager. The building was damaged in the earthquakes of 2010 and 2011, and its restoration was finished in 2024.
+
+Distance from the LiDAR points of January 2021, in any direction, in metres:
+
+| Part | Points | The model, RMSE | Today's code, RMSE |
+|---|---|---|---|
+| The main roofs | 24,536 | 0.16 | 0.19 |
+| All points above 5.5 m, with the scaffolding of 2021 | 30,655 | 0.32 | 0.54 |
+
+On the turret's stump, today's shape is closer to the survey of 2021 (0.24 m against 0.35 m), because the spire was off then. The model shows it as it is now.
+
+- **What it adds:** the turret with its spire, the gables, five chimneys, the porch and the balcony, both bay windows, the dormers, and the windows and doors. On the main roofs it is hardly closer to the LiDAR than today's shape.
+- **Sizes:** the main roofs and the ground from LiDAR. The rest comes from six photographs, from 2007 to 2025, whose cameras were worked out from LiDAR.
+- **Not seen in a photograph:** the west side, which is a plain wall in the model, and the middle of the roof after the restoration. The two grey boxes there come from a 1 m surface model of 2024, so their shape is a guess.
+- **Left out:** the carving, the iron gates and the notices. The two figures on the south front are plain shapes.
+- **Rights:** Seager died in 1933. We don't know who designed the boxes on the roof.
+
+## Former Government Buildings (Seddon House), Hokitika
+
+![Left: a plain grey block with sloping roofs and ragged corners. Right: the model, a long two-storey building of red brick with white bands, a white parapet, two storeys of windows in pairs under curved and pointed hoods, an arched window in each end pavilion, paired columns and a red door under a flagpole](../evidence/building-models/hokitika-government-current-code.jpg)
+
+*Left: what the code makes today from the same LiDAR. Right: the model, from the north-west. Drawn with a simple script, not in the viewer. LiDAR: West Coast Regional Council and Toitū Te Whenua Land Information New Zealand, CC BY 4.0.*
+
+Government offices designed by John Campbell, built in two parts: the first by 1909 and the south end in 1912 and 1913. Heritage New Zealand is restoring the building.
+
+Distance from the LiDAR points of May 2020, in any direction, in metres:
+
+| Part | Points | The model, RMSE | Today's code, RMSE |
+|---|---|---|---|
+| The roofs and parapets | 3,254 | 0.11 | 0.37 |
+| The parapets alone | 190 | 0.16 | 1.19 |
+| The walls | 282 | 0.38 | 0.67 |
+
+- **What it adds:** the parapet, the pavilions, the columns and piers, the white bands, and the windows and the door.
+- **Sizes:** the roofs, the parapets and the ground from LiDAR. The front and part of the left end come from three photographs of August 2021, whose cameras were worked out from LiDAR.
+- **The state shown is that of 2021.** Since then the building has a new roof and replica windows. We found no open photograph from after that work, and the colour of the roof is a guess.
+- **Not seen in a photograph:** the back, the right end and most of the left end. They are plain brick walls with white bands in the model.
+- **Left out:** the statue of Richard Seddon in front, and an annexe at the right end that was gone by August 2021.
+- **Rights:** Campbell died in 1942. We don't know who designed the plain parapet that replaced the first cornice and pediments, or when.
