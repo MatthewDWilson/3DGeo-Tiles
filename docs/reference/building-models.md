@@ -54,6 +54,7 @@ Models of well-known buildings that the project has made itself. [ADR 0156](../d
 | Alberton | Auckland | 0.13 m in any direction, or 0.17 m on outer surfaces only; 0.09 m on the towers | 0.45 m; 1.34 m on the towers | 14,802 | The design is out of copyright, but the plain back parts of 1910 to 1920 may not be: opt-in, removed on request |
 | St Paul's Church, Symonds Street | Auckland | 0.09 m in any direction, or 0.12 m on outer surfaces only; 0.13 m on the unfinished tower | 0.31 m; 0.28 m on the tower | 14,900 | The design is out of copyright, but the plain chancel of 1936 and the low rooms beside it may not be: opt-in, removed on request |
 | St Mary's Basilica | Invercargill | 0.16 m in any direction, or 0.17 m on outer surfaces only; 0.15 m on the drum and the dome | 0.48 m; 0.53 m on the drum and the dome | 14,902 | The design is out of copyright, but the later porch and colonnade may not be: opt-in, removed on request |
+| Antigua Boat Sheds | Christchurch | 0.05 m in any direction; on a later survey, 93% of the cells of the low roofs are within 0.25 m | 0.08 m, but with false walls up to 17 m high where a tree hangs over the roof; 87% of the cells | 8,376 | The design is out of copyright, but the part rebuilt in 1907 may not be: opt-in, removed on request |
 | ChristChurch Cathedral, before the 2011 earthquakes (the default) | Christchurch | 0.18 m on the roofs that still stand | 0.21 m on the same roofs; no tower or west front, which are gone | 14,698 | Out of copyright; opt-in and removed on request |
 | ChristChurch Cathedral, as surveyed in December 2024 | Christchurch | 0.15 m (median, not RMSE) from a 1 m grid | 0.31 m (median) | 7,954 | As above |
 
@@ -1250,3 +1251,30 @@ Distance from the LiDAR points of 2021, in any direction, in metres:
 - **Less exact:** the porch and the colonnade, which come from LiDAR and one small photograph of 2006. The colonnade's back row of posts is a guess.
 - **Left out:** the studs on the arches, the railings and the signs. The glass is plain and dark.
 - **Rights:** Francis William Petre, the architect, died in 1918. We don't know who designed the porch, the colonnade or the annexe at the back.
+
+## Antigua Boat Sheds, Christchurch
+
+![Left: grey sheds, with tall grey slabs standing up behind them where a tree hangs over the roof. Right: the model, green and white striped sheds with six gables, a striped canopy by the river and two thin masts](../evidence/building-models/antigua-boat-sheds-current-code.jpg)
+
+*Left: what the code makes today from the same LiDAR. Right: the model, from the river. Drawn with a simple script, not in the viewer. LiDAR: Christchurch City Council, Environment Canterbury and Toitū Te Whenua Land Information New Zealand, CC BY 4.0.*
+
+Timber boat sheds of 1882 and 1883 on the Avon River/Ōtākaro, with white boards and green battens. The two tall sheds were rebuilt after a fire in 1907.
+
+Distance from the LiDAR points of January 2021 that the survey marks as building, in any direction, in metres:
+
+| Part | Points | The model, RMSE | Today's code, RMSE |
+|---|---|---|---|
+| All building points | 6,802 | 0.05 | 0.08 |
+| The four low roofs | 3,751 | 0.04 | 0.06 |
+| The two tall roofs | 1,292 | 0.06 | 0.09 |
+| The canopy of the terrace | 856 | 0.03 | 0.04 |
+| The lean-to at the back | 672 | 0.07 | 0.12 |
+
+- **What the table hides:** it measures from the points to the shape. Today's shape is close to every roof, but it also has walls up to 17 m high that don't exist. The code takes the tree over the right end for part of the building.
+- **An independent check:** on a 1 m grid of December 2024 and January 2025, 93% of the 178 cells of the low sheds and the canopy are within 0.25 m of the model, and 87% of today's shape. Trees cover the tall sheds, so the check says little there.
+- **What it adds:** the battens, the doors, shutters and windows, the scalloped gable boards, the lean-to, the open terrace with its striped canopy, the awning and the masts.
+- **Sizes:** the roofs, with their sags, from LiDAR. The front and the left side come from photographs of 2016 and 2024, whose cameras were worked out from LiDAR.
+- **Less exact:** the right end and the back of the tall sheds, which are by eye from photographs. The battens have the right spacing, but not their exact places.
+- **Not seen in an open photograph:** the back of the fourth shed and half of the lean-to. They have plain battens.
+- **Left out:** the signs, the deck, the seats and the boats.
+- **Rights:** two boat builders, Albert Shaw and T. J. Tidd, built the sheds. We don't know who designed the part of 1907.

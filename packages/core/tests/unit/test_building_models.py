@@ -64,6 +64,7 @@ DIGESTS = {
     "alberton": "66834e8d138dc89a",
     "st_pauls_auckland": "8c588ac36d74c8f6",
     "st_marys_invercargill": "f6a5145f8c2fa7f4",
+    "antigua_boat_sheds": "c477c6420924173b",
 }
 
 
@@ -1169,6 +1170,25 @@ def test_st_marys_invercargill_matches_its_measurements() -> None:
     assert abs(brick[:, :2]).max() == pytest.approx(11.65, abs=0.02), "the walls of the gables"
     drum = [q for q in m.solids if q.material == "glass" and 22 < q.vertices[:, 2].mean() < 26]
     assert len(drum) == 16, "the windows of the drum"
+
+
+def test_antigua_boat_sheds_match_their_measurements() -> None:
+    """The roofs, the canopy and the mast from LiDAR, and the walls from the photographs, in the
+    sheds' own axes: x along the front, y to the street."""
+    m = models.build("antigua_boat_sheds").placed(29.63, (0, 0), 0).placed(0, (0, 0), -4.9)
+    v = {k: np.concatenate([q.vertices for q in m.solids if q.material == k]) for k in ("roof", "cloth", "mast", "white")}  # noqa: E501  # fmt: skip
+    roof = v["roof"]
+    for x, front, back in ((-9.3, 8.95, 9.14), (-4.8, 8.83, 9.14), (-0.3, 8.68, 9.03), (4.4, 8.67, 9.06), (9.0, 10.69, 11.13), (13.7, 10.66, 11.16)):  # noqa: E501  # fmt: skip
+        ridge = roof[abs(roof[:, 0] - x) < 0.3]
+        assert ridge[ridge[:, 1] < -4][:, 2].max() == pytest.approx(front, abs=0.02)
+        assert ridge[abs(ridge[:, 1] - 5.15) < 0.12][:, 2].max() == pytest.approx(back, abs=0.02)
+    assert roof[:, 0].min() == pytest.approx(-12.0, abs=0.02), "the left eaves"
+    assert roof[:, 0].max() == pytest.approx(16.15, abs=0.02), "the right eaves"
+    assert v["cloth"][:, 2].max() == pytest.approx(7.79, abs=0.02), "the canopy"
+    assert v["mast"][:, 2].max() == pytest.approx(17.9, abs=0.02), "the tall mast"
+    assert v["white"][:, 1].min() == pytest.approx(-4.45, abs=0.02), "the front wall"
+    battens = [q for q in m.solids if q.material == "green" and np.ptp(q.vertices[:, 0]) < 0.12]
+    assert len(battens) > 200, "the stripes are real battens"
 
 
 def test_parliament_house_pavilion_has_its_roof_below_its_parapet() -> None:
