@@ -1077,6 +1077,7 @@ def hidden_heights(
     dem: Any,
     dsm: Any,
     under_deck: Collection[str],
+    only: Collection[str] | None = None,
 ) -> tuple[dict[str, Heights], set[str]]:
     """The heights of the buildings that would be as tall as the trees over them (ADR 0016):
     those with neither a roof from roofer nor enough building points, whose height would
@@ -1084,7 +1085,10 @@ def hidden_heights(
 
     The roof found among the tree points gives the height. Without one, it is the mapped
     height or storeys, else the default, but never above the DSM: a building can't stand
-    higher than the trees that hide it. Also returns those that this limit lowered."""
+    higher than the trees that hide it. Also returns those that this limit lowered.
+
+    ``only``: at a survey without tree classes, the buildings whose roof can't be seen
+    (:func:`solid.clean`). No others are looked at there."""
     tall: dict[str, Heights] = {}
     for b in job["buildings"]:
         fid = b["feature_id"]
@@ -1093,6 +1097,8 @@ def hidden_heights(
         made = feat is not None and feat.attributes.get("rf_success", False)
         made = made and feat is not None and feat.attributes.get("rf_extrusion_mode") == "standard"
         if made or len(c6) >= MIN_LIDAR_POINTS or fid in under_deck:
+            continue
+        if only is not None and fid not in only:
             continue
         h = lod1_heights(polys[fid], dem, dsm, c6[:, 2], b["height_m"], b["num_floors"])
         if h.source == "dsm" and h.roof - h.ground > solid.MIN_ABOVE_M:
@@ -1141,6 +1147,7 @@ def process_batch(job: dict[str, Any]) -> dict[str, Any]:
     batch_dir = Path(job["dir"])
     polys = {b["feature_id"]: shapely.from_wkb(bytes.fromhex(b["wkb"])) for b in job["buildings"]}
     trees: solid.Cleaned | None = None
+    survey = job["laz"]
     if job.get("solid_roofs") and job["laz"]:
         # A survey without tree classes: everything below sees only the solid points.
         kinds = {b["feature_id"]: b["mapped_class"] for b in job["buildings"]}
@@ -1183,7 +1190,10 @@ def process_batch(job: dict[str, Any]) -> dict[str, Any]:
     hidden: dict[str, Heights] = {}
     capped: set[str] = set()
     if dsm is not None and job.get("under_trees"):
-        hidden, capped = hidden_heights(job, features, polys, class6, dem, dsm, under_deck)
+        only = None if trees is None else {f for f, gone in trees.no_roof.items() if not gone}
+        hidden, capped = hidden_heights(
+            {**job, "laz": survey}, features, polys, class6, dem, dsm, under_deck, only
+        )
     ortho = rasterio.open(job["ortho"]) if job["ortho"] else None
     terrain_at = TerrainAt(job["terrain_meshes"], job["l3_size"])
 
@@ -3125,8 +3135,13 @@ class BuildingsStage:
             solid_cfg = solid.for_survey(solid_cfg, hist["before_aoi"])
             if solid_cfg is None and cfg["solid_roofs"].get("over_m") is not None:
                 leaves_cfg = cfg["solid_roofs"]
-            if solid_cfg is None and cfg.get("under_trees"):
+            if cfg.get("under_trees"):
                 under_cfg = {**cfg["under_trees"], "solid": cfg["solid_roofs"]}
+                if solid_cfg is not None:
+                    # No tree classes: the trees are among the building points and, less
+                    # than 2 m up, the unclassified ones. ``clean`` has found them there.
+                    under_cfg["solid"] = {**solid_cfg, "tree_classes": [1, 6]}
+                    under_cfg["min_tree_share"] = 0.0
         jobs: dict[str, dict[str, Any]] = {}
         for l2 in sorted(owned):
             bl = owned[l2]

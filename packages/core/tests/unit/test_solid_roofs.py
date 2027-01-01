@@ -294,6 +294,48 @@ def test_the_roof_under_a_tree_is_found(woods: tuple[str, dict[str, Any]]) -> No
     assert solid.under_trees([], polys, dict.fromkeys(polys, 0.0), UNDER, CFG) == {}
 
 
+def _under_leaves(path: Path, tree_class: int) -> str:
+    """A flat roof 2 m up, of ``tree_class``, that only the last of three echoes reach."""
+    roof, tree = _roof(0, 0, 4), _tree(0, 0, 4, 4, 12, n=600)
+    roof[:, 2] -= 3.0
+    laz = _write(path, [(roof, tree_class, False), (tree, 6, _tree_echoes(len(tree)))])
+    pipe = pdal.Pipeline(
+        json.dumps(
+            [
+                {"type": "readers.las", "filename": laz},
+                {"type": "filters.assign", "value": "ReturnNumber = 3 WHERE Z < 3"},
+                {"type": "writers.las", "filename": str(path.with_suffix(".last.laz"))},
+            ]
+        )
+    )
+    pipe.execute()
+    return str(path.with_suffix(".last.laz"))
+
+
+def test_a_roof_that_only_last_echoes_reach_is_found(tmp_path: Path) -> None:
+    laz = _under_leaves(tmp_path / "a.laz", 5)
+    cfg = {**CFG, "tree_classes": [5, 6]}
+    got = solid.under_trees([laz], {"shed": _outline(0, 0, 4)}, {"shed": 0.0}, UNDER, cfg)
+    assert got["shed"].roof == pytest.approx(2.0, abs=0.1)
+
+
+def test_hidden_sheds_in_a_survey_without_tree_classes(tmp_path: Path) -> None:
+    """Only the buildings that ``clean`` found no roof for; the roof may be unclassified,
+    as ``prepare`` gives the building class from 2 m up."""
+    laz = _under_leaves(tmp_path / "a.laz", 1)
+    polys = {"shed": _outline(0, 0, 4)}
+    job = {
+        "laz": [laz],
+        "under_trees": {**UNDER, "min_tree_share": 0.0, "solid": {**CFG, "tree_classes": [1, 6]}},
+        "buildings": [{"feature_id": "shed", "height_m": None, "num_floors": None}],
+    }
+    dem, dsm = _Raster(tmp_path / "e.tif", 0.0).ds, _Raster(tmp_path / "d.tif", 12.0).ds
+    got, _ = stage.hidden_heights(job, {}, polys, {}, dem, dsm, {}, {"shed"})
+    assert got["shed"].source == "lidar_percentile"
+    assert got["shed"].roof == pytest.approx(2.0, abs=0.1)
+    assert stage.hidden_heights(job, {}, polys, {}, dem, dsm, {}, set())[0] == {}
+
+
 class _Raster:
     """What ``lod1_heights`` reads of a raster: one value everywhere."""
 

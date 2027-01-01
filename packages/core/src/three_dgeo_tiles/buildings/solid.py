@@ -388,7 +388,10 @@ def under_trees(
 ) -> dict[str, UnderTrees]:
     """The outlines of ``polys`` that lie mostly under trees (``min_tree_share``), and the
     roof below the trees where one can be seen: the lowest solid surface, over at least
-    ``min_roof_share`` of the outline. ``ground``: the ground height at each."""
+    ``min_roof_share`` of the outline. ``ground``: the ground height at each.
+
+    Under leaves the roof gives a pulse's last echo, seldom its only one, so here the last
+    echoes make a surface."""
     if not polys or not laz:
         return {}
     ids = sorted(polys)
@@ -404,14 +407,16 @@ def under_trees(
         if pipe.execute():
             a = pipe.arrays[0]
             xyz = np.column_stack([a[c].astype(np.float64) for c in ("X", "Y", "Z")])
-            parts.append((xyz, np.asarray(a["Classification"]), a["NumberOfReturns"] <= 1))
+            parts.append(
+                (xyz, np.asarray(a["Classification"]), a["ReturnNumber"] >= a["NumberOfReturns"])
+            )
     if not parts:
         return {}
     xyz = np.concatenate([p[0] for p in parts])
     cls = np.concatenate([p[1] for p in parts])
-    one = np.concatenate([p[2] for p in parts])
+    last = np.concatenate([p[2] for p in parts])
     order = np.lexsort((xyz[:, 2], xyz[:, 1], xyz[:, 0]))  # whatever the tiles' order
-    xyz, cls, one = xyz[order], cls[order], one[order]
+    xyz, cls, last = xyz[order], cls[order], last[order]
     pi, fi = shapely.STRtree(wide).query(shapely.points(xyz[:, :2]), predicate="within")
     own = {**solid_cfg, "min_area_m2": float(cfg["min_area_m2"])}
     out: dict[str, UnderTrees] = {}
@@ -428,7 +433,7 @@ def under_trees(
         if share < float(cfg["min_tree_share"]):
             continue
         up = above & ~np.isin(c, NOT_ABOVE)
-        roof = p[up][solid_points(p[up], one[mine][up], own) & inside[up]]
+        roof = p[up][solid_points(p[up], last[mine][up], own) & inside[up]]
         if len(roof):
             roof = roof[roof[:, 2] < np.percentile(roof[:, 2], 10) + ROOF_DEPTH_M]
         seen = (
