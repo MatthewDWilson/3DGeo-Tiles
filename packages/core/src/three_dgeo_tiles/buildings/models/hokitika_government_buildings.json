@@ -1,0 +1,130 @@
+{
+ "name": "hokitika_government_buildings",
+ "title": "Former Government Buildings (Seddon House), Hokitika",
+ "city": "Hokitika",
+ "country": "NZL",
+ "completed": 1913,
+ "ids": {
+  "osm": [
+   "w397731054"
+  ],
+  "wikidata": "Q79301720",
+  "overture": [
+   "d47c71c4-866e-4c83-a49a-de21cd883f74"
+  ]
+ },
+ "anchor": {
+  "lon": 170.9631483,
+  "lat": -42.719193,
+  "region": "nz",
+  "horizontal_crs": "EPSG:2193",
+  "easting": 1433222.699,
+  "northing": 5268356.036,
+  "vertical_crs": "EPSG:7839",
+  "height_m": 2.35,
+  "height_reference": "NZVD2016; the ground in front of the door",
+  "method": "Inside the building, behind the middle of the front. The direction, the roofs and the parapets come from LiDAR points. The walls come from three photographs whose cameras were worked out from the roofs, the parapets and the ground of the same survey. The outline in OpenStreetMap lies about 0.6 m from here along the front"
+ },
+ "height_m": 16.15,
+ "model_licence": "CC-BY-4.0",
+ "model_credit": "3DGeo-Tiles building models",
+ "capture_method": "Measured from LiDAR and modelled in code.",
+ "made_by": "Written as code by the project's docs agent (Claude Opus 5.6) from the inputs listed here, 1 January 2027. No other 3D model was used or opened.",
+ "inputs": [
+  {
+   "kind": "lidar",
+   "title": "West Coast, New Zealand 2020-2025 LiDAR (NZ20_Westport), tile CL2_BU18_2020_1000_4228",
+   "author": "West Coast Regional Council (copyright), Toitū Te Whenua Land Information New Zealand; collected by Aerial Surveys; distributed by OpenTopography and LINZ",
+   "licence": "CC-BY-4.0",
+   "url": "https://doi.org/10.5069/G9Z31WV0",
+   "date": "2020-05-15 UTC (from the time stamps of the points)",
+   "used_for": "position and direction; the roofs and their ridges; the parapets; the low rooms at the back; the ground; the heights and distances from which the cameras of the photographs were worked out"
+  },
+  {
+   "kind": "photograph",
+   "title": "Hokitika Lockdown MRD 07.jpg",
+   "author": "Mike Dickison",
+   "licence": "CC-BY-4.0",
+   "url": "https://commons.wikimedia.org/wiki/File:Hokitika_Lockdown_MRD_07.jpg",
+   "date": "2021-08-18",
+   "used_for": "measured, with its camera worked out together with the two others: the front from the left, the left end; colours",
+   "sha1": "5a4adb217a60cb53d4db75a69dc49ed8f914d1cb"
+  },
+  {
+   "kind": "photograph",
+   "title": "Hokitika Lockdown MRD 08.jpg",
+   "author": "Mike Dickison",
+   "licence": "CC-BY-4.0",
+   "url": "https://commons.wikimedia.org/wiki/File:Hokitika_Lockdown_MRD_08.jpg",
+   "date": "2021-08-18",
+   "used_for": "measured, with its camera worked out together with the two others: the middle of the front, nearly square on; colours",
+   "sha1": "7b6bd223da19fd474a5b5849ad1c43a7b4a66de6"
+  },
+  {
+   "kind": "photograph",
+   "title": "Hokitika Lockdown MRD 09.jpg",
+   "author": "Mike Dickison",
+   "licence": "CC-BY-4.0",
+   "url": "https://commons.wikimedia.org/wiki/File:Hokitika_Lockdown_MRD_09.jpg",
+   "date": "2021-08-18",
+   "used_for": "measured, with its camera worked out together with the two others: the left pavilion and its return; colours",
+   "sha1": "cef3947db2f2c87bac498768e69695be85745aa0"
+  },
+  {
+   "kind": "photograph",
+   "title": "Hokitika Courthouse.jpg",
+   "author": "Bob (Flickr)",
+   "licence": "CC-BY-2.0",
+   "url": "https://commons.wikimedia.org/wiki/File:Hokitika_Courthouse.jpg",
+   "date": "2010-10-12",
+   "used_for": "looked at, not measured: the front in 2010",
+   "sha1": "435eeea00fe327492b684c33e3a157a839de0a6f"
+  }
+ ],
+ "accuracy": [
+  "The roofs and parapets: a median of 0.07 m and an RMSE of 0.11 m from 3,254 LiDAR points of May 2020, measured in any direction; 90% are within 0.16 m. The parapets alone have an RMSE of 0.16 m (190 points). The model was shaped from the same points, so this isn't an independent test.",
+  "The walls and windows come from three photographs. The known points fall within 3.2 to 3.9 pixels (RMS) at a width of 4,032 pixels; the worst, on the far right pavilion, is 13 pixels off, or about 0.1 m. As a check that wasn't used for the cameras, the photographs put the ledge between the floors at 8.30 to 8.47 m and the eaves of the left end at 11.55 to 11.8 m; LiDAR has 8.4 to 8.5 m and 11.65 m.",
+  "The state shown is that of August 2021. The architects of the restoration wrote in June 2026 that its first stage was finished: a new roof, about 55 replica windows, and a parapet and facades made stronger. We found no open photograph from after that work.",
+  "Not seen in any open photograph: the back; the right end, which has no windows here; and most of the left end behind its first three windows. They are plain walls with the courses of the front. The colour of the roof is a guess. The low rooms at the back are known from LiDAR only.",
+  "The right pavilion copies the left one. Its arched window and one light of the front were boarded up in 2021 and are glazed here.",
+  "Left out: a flat-roofed annexe at the right end, which is in the LiDAR of May 2020 and gone in the photographs of August 2021; the low platform behind the middle; the statue of Richard Seddon in front, a separate work; plants growing on the walls.",
+  "Simplified: the capitals are plain blocks, and the carved drops and shields are plain shapes. Judged by eye: how deep the mouldings are.",
+  "Colours: judged from the photographs of 2021. The brick is one even colour here; the real brick is darker near the top."
+ ],
+ "rights": {
+  "architects": [
+   {
+    "name": "John Campbell",
+    "died": 1942,
+    "note": "Government Architect. Named as the architect by Heritage New Zealand (List No. 5011)."
+   }
+  ],
+  "design_copyright": "Expired for the design of 1907 and 1908. Campbell died in 1942, which is past New Zealand's term (life plus 50 years) and the policy's test, life plus 70. He designed it as Government Architect, so it may have been Crown copyright. The Intellectual Property Office says that this lasts 100 years from the end of the year in which a work was made, which ended by 2013 (we couldn't open the Act itself). The first half opened in June 1909 and the south end was added in 1912 and 1913, in the same design. The cornice and the pediments were later taken off, and a plain parapet replaced them (Heritage New Zealand). We found neither the date nor the designer. The model shows the plain parapet. We don't know who designed the low rooms at the back either. If the designer of any of these died after 1956, or worked for the government less than 100 years ago, that part may still be in copyright. These parts are plain shapes. They rest on New Zealand's freedom of panorama, under the project owner's general rule, and can be left out if someone objects. The restoration is by HMOA for Heritage New Zealand; its architects say that the new windows are replicas. They also plan a new stair on the south-east side, which isn't in the model.",
+  "panorama_table": "Wikimedia Commons, Freedom of panorama table, New Zealand, Buildings: yes (read 31 December 2026). Needed only if the designer of the plain parapet or of the low rooms at the back has rights in it.",
+  "heritage_law": "On the New Zealand Heritage List as No. 5011, Category 1, since 28 June 1990. A listing covers work on the building, not models of it.",
+  "trademarks": "Not searched yet. The New Zealand register asks for a captcha, and we don't get round those. The project's owner makes the search by hand (row T44 of issue #361).",
+  "other": "The foundation stone and the notices have no words in the model. The statue of Richard Seddon in front (List No. 4995) is a separate work and is not in the model. None of the pages that we read says anything about the Māori history of this site, or calls it a wāhi tapu. The town stands on land of the Arahura Deed of 1860, in the area of Poutini Ngāi Tahu.",
+  "owner_terms": "Wikipedia says that Heritage New Zealand acquired the building in 2020. The list's own text is older and says that private owners bought it in 1994. We found no terms about pictures of its outside.",
+  "archived": "Copies of the photographs' licence details, read on 1 January 2027, are kept by the docs agent outside the repository."
+ },
+ "decision": {
+  "outcome": "use with conditions",
+  "design": "expired",
+  "opt_in": true,
+  "remove_on_request": true,
+  "release_alone": "after letters",
+  "conditions": [
+   "A letter goes to the building's owner before the model is released on its own, for example on Zenodo.",
+   "The building's name and shape are not used in the project's branding, product names, logos or thumbnails, and nothing suggests that its owner endorses the project."
+  ],
+  "filled_by": "docs agent, 1 January 2027",
+  "approved_by": "The project's owner, in general: 'I would like us to do a range of models for key buildings' (hub #65, 22:16 UTC 30 December 2026). After seeing the batch of ten models that this one is in: 'All OK to include under the usual terms.' (hub #65, 00:09 UTC 1 January 2027).",
+  "second_check": "Passed. styles agent, 31 December 2026 (22:15 UTC). Rights and sources checked against the landmark policy (section 6.3); the licence, author and sha1 of its 4 Wikimedia Commons inputs confirmed on Commons the same day (CC BY 4.0 three times, CC BY 2.0 once; none share-alike). Campbell's design of 1907–1913 has expired, by his death (1942) and by the 100-year term for Crown works. The later plain parapet and the low rooms at the back, with no named designer, are plain shapes, rest on freedom of panorama under the owner's rule, and keep the open point. The model shows the building as photographed in August 2021, before the restoration.",
+  "open_points": [
+   "Who designed the plain parapet and the low rooms at the back, and when, isn't known. The letter asks. It also asks what the restoration has changed outside.",
+   "We found nothing about the Māori history of the site. Before the model is released on its own, the letter goes to Te Rūnanga o Ngāti Waewae too, and we ask them whether they object; the project's owner decides with their answer.",
+   "The search of New Zealand's trade mark register, which the project's owner makes (row T44 of issue #361)."
+  ]
+ },
+ "checked": "2027-01-01"
+}

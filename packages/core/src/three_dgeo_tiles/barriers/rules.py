@@ -599,6 +599,13 @@ def rule_boundaries(
     return out
 
 
+def hedge_seen(b: Boundary, spec: Mapping[str, Any], share: float, share_min: float) -> bool:
+    """Whether the photo and the nDSM make a rule line a hedge: at least ``share_min`` of it
+    is green and as high as a hedge. Never where the style sets ``hedge_evidence`` to false:
+    in dry country that is wild scrub (register row 64)."""
+    return b.role != "mapped" and spec.get("hedge_evidence", True) and share >= share_min
+
+
 def choose_type(
     b: Boundary, rng: np.random.Generator, spec: Mapping[str, Any], hedge_evidence: bool
 ) -> str:

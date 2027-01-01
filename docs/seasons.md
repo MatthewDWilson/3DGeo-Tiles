@@ -14,17 +14,17 @@ Add `--season time-slider` to the build (ADR 0103):
 pixi run 3dgeo-tiles build --aoi <aoi.geojson> --profile <profile.yml> --season time-slider
 ```
 
-The build needs the tree models, which are a separate download.
+The build needs the tree models, which are a separate download. A build with `--style detailed` or `--detail` needs them too.
 
 ### Get the tree models
 
-You need these only to *build* a product with the slider, not to view one.
+You need these only to *build* a product with the slider or with [detail](detail.md), not to view one.
 
 ```bash
 pixi run fetch-library
 ```
 
-It downloads the models and photo textures from the [3DGeo-Flora](https://github.com/MatthewDWilson/3DGeo-Flora) release that your version of 3DGeo-Tiles was tested with, about 240 MB, into `~/3dgeo-data/library/`. It checks every file. If it is interrupted, run it again: it carries on where it stopped.
+It downloads the models and photo textures from the [3DGeo-Flora](https://github.com/MatthewDWilson/3DGeo-Flora) release that your version of 3DGeo-Tiles was tested with, about 260 MB (400 MB on disk), into `~/3dgeo-data/library/`. It checks every file. If it is interrupted, run it again: it carries on where it stopped.
 
 Run it once, and again after an update that uses a newer release; the build tells you when it is needed. Nothing has to be set in the config.
 
@@ -32,7 +32,7 @@ Run it once, and again after an update that uses a newer release; the build tell
 
 **To use your own models instead,** for work on the library, copy `config/pipeline.yml`, set `vegetation.instancing.models_dir` and `textures_dir` in the copy, and pass it with `--config`. Pass the whole file: it replaces the standard settings.
 
-**What the product holds:** only the models and textures its trees use, in `layers/vegetation/assets/trees/<version>/`. The Kaiapoi sample is 12.5 MB, 10.2 MB of it the models and textures; with the whole library, as before 0.281.0, it was 409 MB.
+**What the product holds:** only the models and textures its trees use, in `layers/vegetation/assets/trees/<version>/`. The Kaiapoi sample is 9.7 MB, 7.4 MB of it the models and textures (version 0.309.1).
 
 **Credit:** the models and textures are CC BY 4.0. The product's `ATTRIBUTION.md` lists every source.
 

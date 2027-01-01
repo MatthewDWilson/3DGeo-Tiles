@@ -1009,7 +1009,8 @@
       "repeat_m": 2.0,
       "contrast": 0.45
     },
-    "roughness": 0.9
+    "roughness": 0.9,
+    "library_models": true
   },
   "water": {
     "colour": "#3d5f73",
