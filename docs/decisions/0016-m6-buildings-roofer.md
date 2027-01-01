@@ -278,14 +278,23 @@ roofer, the plain blocks and the checks all work on the points that are kept. `b
 |---|---|---|---|
 | Buildings | 1,424 → 1,407 | 1,966 → 1,965 | 3,976 → 3,940 |
 | Points left out | 227,458 of 2,900,020 | 1,097,437 of 11,417,188 | 2,087,262 of 17,641,446 |
-| Lower by more than 1 / 3 / 10 m | 151 / 121 / 34 | 465 / 202 / 6 | 815 / 383 / 23 |
-| Higher by more than 1 m | 3 | 3 | 5 |
-| Taller than 12 m, before and after | 101 → 14 | 33 → 8 | 222 → 134 |
+| Lower by more than 1 / 3 / 10 m | 151 / 121 / 34 | 457 / 198 / 6 | 815 / 377 / 20 |
+| Higher by more than 1 m | 8 | 5 | 11 |
+| Taller than 12 m, before and after | 101 → 14 | 33 → 9 | 222 → 135 |
 | Left out: only trees | 17 (up to 124 m²) | 1 (up to 18 m²) | 36 (up to 164 m²) |
+
+What step 7 changes, in the same three builds (buildings with a roof):
+
+| | Burlington | Catalina Foothills | Tucson |
+|---|---|---|---|
+| More than 10% of the roof lost, without step 7 and with it | 63 → 15 | 112 → 19 | 412 → 84 |
+| More than 25% lost | 10 → 3 | 18 → 5 | 80 → 12 |
+| Faces more than 2 m off the roof points over more than 2% of the outline | 24 → 12 | 40 → 13 | 57 → 22 |
+| Made again with the ground | 30 | 31 | 68 |
 
 - **The buildings left out** at Burlington were each looked at on the aerial photo: trees, road or a car park. One (`08ad08ca`) has a roof in the photo, but the LiDAR saw the ground in 92% of it.
 - **At Tucson** 57 outlines would have been left out at first. All were looked at on the photo. Most are bare ground, parking, a sports court or trees. Nine are greenhouses and one is the open steel frame of a hall (`a1e15876`, 7,927 m²), and a laser passes through both. That is where the exceptions in step 4 come from. The 200 m² lie above the largest outline with only trees at Burlington (170 m²).
-- **No tall building was cut.** At Tucson 88 buildings fall below 12 m. All were looked at on the photo and in the LiDAR, with four taller ones: the new height is at the roof, the old one at leaves, palms or a neighbour's wall. 76 of them have a mapped height; the median difference to it falls from 9.0 to 1.9 m (73 closer, 3 further away).
+- **No tall building was cut.** At Tucson 88 buildings fall below 12 m. All were looked at on the photo and in the LiDAR, with four taller ones: the new height is at the roof, the old one at leaves, palms or a neighbour's wall. 77 of them have a mapped height; the median difference to it falls from 8.9 to 1.9 m (73 closer, 4 further away).
 - **Hidden small buildings:** 13 at Tucson have no visible roof. Ten are under taller trees and get the default of 6 m (5.8 to 10.8 m before). For a shed that is still too tall; in most of them the LiDAR shows a small flat roof at about 2 m under the leaves, which register row 65 will use. Two sheds stay as low as the surface model shows: 2.1 m (`5d5c6554`) and 2.7 m (`c7f529ff`). One open canopy, which the laser mostly passes through, goes from 4.9 to 6.0 m (`468be172`).
 - **Sites with tree classes don't change:** at Zurich (5,121 buildings) and Kaiapoi every building tile is byte-identical.
 - **Why 15%:** 42 raised roofs with a low share were looked at on the photo and in the LiDAR. A spire and a cupola have 0 to 6%, two rough roofs 12 and 13%. From about 17% up nearly all have a tree at the roof's edge. With 45%, trees came back on three houses at Burlington, up to 8 m too high.
@@ -294,5 +303,6 @@ roofer, the plain blocks and the checks all work on the points that are kept. `b
 - A flat patch of branches of 4 m² or more counts as a roof. Three houses at Burlington stay too tall (`7d7cfbf1` 18.3 m, `438cc9d9` 17.2 m, `3638925a` 15.2 m), and one outline with only trees stays (`ec756606`, 21.6 m). A rule that dropped every patch with a surface below it was tried and rejected: at Ottawa it lost 26 to 98 real roof parts for 2 to 3 patches of branches.
 - A roof part with a share above 15% can be lost: a turret at Catalina loses 1.3 m (`be9514bd`). At Tucson, four large buildings lose roof equipment of 1 to 4 m, and one a lattice mast of about 30 m (`0d8e75bd`).
 - Where an outline overlaps a taller neighbour, the neighbour's wall can count as a surface: one building at Tucson rises from 9.8 to 22.8 m (`f3ffb686`).
-- With fewer points roofer can draw a peak above all of them: three roofs rise by 1.7 to 2.1 m (`0d690252` and `a9695947` at Burlington, `5530f320` at Catalina).
+- A face carried on under leaves can end too high. No roof ends more than 2.9 m above its highest point, but 24 buildings are more than 1 m taller than without the rule. Examples are `50d29a65` at Burlington (5.3 to 7.3 m), `7a12005b` at Catalina (4.0 to 5.5 m) and `bae3a837` at Tucson (7.3 to 8.9 m).
+- Twenty buildings have more than a quarter less roof than roofer gives without the cut at the ground. All were looked at on the photo. In five the roof is no smaller than before this change, and in four the outline lies beside the real roof. The clearest real losses are the grandstand at Catalina (`2653cdbc`) and an open shade house at Tucson (`41b2f339`).
 - Surveys that do have tree classes leave some branches unclassified too (register row 66). That is a separate change.
