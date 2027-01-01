@@ -67,6 +67,7 @@ Models of well-known buildings that the project has made itself. [ADR 0156](../d
 | Broadgreen Historic House | Nelson | 0.06 m in any direction; 0.07 m from another survey, of 2022 | 0.27 m | 7,436 | Design out of copyright: opt-in, removed on request |
 | Melanesian Mission House | Auckland | 0.03 m in any direction; 0.06 m from another survey, of 2016 | 0.57 m, mostly because the map outline lies about 3 m too far north | 13,802 | Design out of copyright; restored in 1928 and 2017: opt-in, removed on request |
 | Ophir Post Office | Ophir | 0.03 m in any direction | 0.30 m | 9,586 | Design out of copyright; a small extension of 1978 may not be: opt-in, removed on request |
+| Church of Saints Peter and Paul | Puhoi, Auckland | 0.04 m in any direction | 0.44 m | 11,470 | Design out of copyright: opt-in, removed on request |
 | ChristChurch Cathedral, before the 2011 earthquakes (the default) | Christchurch | 0.18 m on the roofs that still stand | 0.21 m on the same roofs; no tower or west front, which are gone | 14,698 | Out of copyright; opt-in and removed on request |
 | ChristChurch Cathedral, as surveyed in December 2024 | Christchurch | 0.15 m (median, not RMSE) from a 1 m grid | 0.31 m (median) | 7,954 | As above |
 
@@ -1605,3 +1606,29 @@ Distance from the LiDAR points of 2022, in any direction, in metres:
 - **Rights:** the design was made for the Crown, whose copyright of 100 years ended with 1986. Heritage New Zealand lists a small extension for a toilet in 1978, by a designer it doesn't name.
 - **Not seen in an open photograph:** the back and the left side. Their roofs are measured, but the walls of the two additions are plain.
 - **Left out:** the words and the year on the parapet, the signs, the corrugations of the roof and the fence.
+
+## Church of Saints Peter and Paul, Puhoi
+
+![Left: a plain grey block with a steep roof and one small wing. Right: the model, a white wooden church with a red roof, grey pointed windows, a porch, a side wing with a ramp, and an open belfry with a red spire and a cross](../evidence/building-models/puhoi-church-current-code.jpg)
+
+*From the south-east. Left: what today's code makes from the map outline and LiDAR. Right: the model. Drawn with a simple script, not in the viewer. LiDAR: Auckland Council and Toitū Te Whenua Land Information New Zealand, CC BY 4.0.*
+
+The wooden church of 1881 by James Wrigley, built by James Wenzlick in the village of Puhoi, north of Auckland.
+
+Distance from the LiDAR points of 2024, in any direction, in metres:
+
+| Part | Points | The model, RMSE | Today's code, RMSE |
+|---|---:|---:|---:|
+| All points | 3,879 | **0.04** | **0.44** |
+| The nave | 3,257 | **0.04** | **0.22** |
+| The right wing | 213 | **0.04** | **0.09** |
+| The left wing | 208 | **0.05** | **0.30** |
+| The porch | 114 | **0.05** | **0.64** |
+| The belfry and spire | 87 | **0.09** | **2.44** |
+
+- **Two surveys were used together.** The 2,119 points of January 2017 also give 0.04 m, after we raised them by 0.035 m. Neither is an independent test.
+- **The windows, the vents and the belfry** come from four photographs whose cameras we worked out from LiDAR. They are good to about 0.03 m.
+- **The ground falls 2 m** from the front door to the back. The model has a base that reaches below it.
+- **Rights:** the architect died in 1882. A photograph of 1903 already shows the belfry, the porch and the left wing. The coloured windows of 1923 aren't copied: the glass is plain.
+- **Not seen in an open photograph:** the back, and most of the right wing. Their roofs are measured. The right wing's end window is copied from the left.
+- **Left out:** the small building beside the right wing, the words on the signs, the corrugations of the roof, and the walls and fences towards the road.
