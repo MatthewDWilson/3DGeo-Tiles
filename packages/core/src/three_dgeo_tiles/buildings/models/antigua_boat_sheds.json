@@ -131,6 +131,7 @@
   "The canopy is the one of 2021 and 2024, flat with upright sides. The photographs of 2015 and 2016 show an older one that sloped. The railings and posts under it come from the photograph of May 2016, so they may have changed.",
   "The tall mast's top (17.9 m) is the highest LiDAR point there, which may be on a flag. The second mast's top is from one photograph.",
   "Not seen in any photograph that we could use: the back of the lean-to's right half and the back wall of the fourth shed. They are plain walls with battens. Whatever stands low behind the fourth shed, under the trees, is left out.",
+  "The only photograph from before the earthquakes of 2010 and 2011 (January 2007) shows just the right end, half behind a tree. So we can't tell whether repairs changed the outside. The model shows the sheds as the photographs of 2016 and 2024 do.",
   "Left out: the signs, the holes in the gable boards, most pipes, the deck with its steps and ropes, the seats, the lamps, the cable of the mast, and the boats.",
   "Colours: judged from the photographs of 2016 and 2024."
  ],
@@ -142,7 +143,7 @@
     "note": "Heritage New Zealand Pouhere Taonga (List No. 1825) names no architect and lists \"Shaw, A\" and \"Tidd, T.J\" as the builders. Wikipedia calls them two boat builders from Lyttelton. We found no dates of death for them."
    }
   ],
-  "design_copyright": "Taken as expired. The sheds were built in 1882 and 1883, and perhaps added to in 1883 or 1884. A fire on 14 May 1907 destroyed the eastern half, which was soon rebuilt, with two storeys at that end. No source that we read names a designer for either. Whoever planned the first sheds would have had to live past the age of about 90 to still be in copyright by the policy's test, life plus 70. A designer of the rebuilding of 1907 could, if young then, have died after 1956. The rebuilding follows the plain gabled form of the first sheds. The building stands in the open as a work of architecture, so freedom of panorama is the ground for the part of 1907, as the owner of the project accepted for other buildings. The canopy and the awning of the cafe are recent, and are plain shapes in the model.",
+  "design_copyright": "Taken as expired. The sheds were built in 1882 and 1883, and perhaps added to in 1883 or 1884. A fire on 14 May 1907 destroyed the eastern half, which was soon rebuilt, with two storeys at that end. No source that we read names a designer for either. Whoever planned the first sheds would have had to live past the age of about 90 to still be in copyright by the policy's test, life plus 70. A designer of the rebuilding of 1907 could, if young then, have died after 1956. The rebuilding follows the plain gabled form of the first sheds. The building stands in the open as a work of architecture, so freedom of panorama is the ground for the part of 1907, as the owner of the project accepted for other buildings. The canopy and the awning of the cafe are recent. They are plain shapes in the model, and freedom of panorama covers them too.",
   "panorama_table": "Wikimedia Commons, Freedom of panorama table, New Zealand, Buildings: yes (read 31 December 2026). Needed only if the unnamed designer of the rebuilding of 1907, or of the canopy, died less than 70 years ago or is alive.",
   "heritage_law": "On the New Zealand Heritage List as No. 1825, Antigua Boat Sheds, Historic Place Category 1, entered 10 September 2004. The entry mentions a conservation covenant with the Christchurch City Council of July 2006. Both cover work on the building, not models of it.",
   "trademarks": "Not searched yet. The New Zealand register asks for a captcha, and we don't get round those. The project's owner makes the search by hand (row T49 of issue #361).",
@@ -162,7 +163,7 @@
   ],
   "filled_by": "docs agent, 1 January 2027",
   "approved_by": null,
-  "second_check": null,
+  "second_check": "Passed. styles agent, 1 January 2027 (02:00 UTC). Rights and sources checked against the landmark policy (section 6.3); the licence, author and sha1 of its 7 Wikimedia Commons inputs confirmed on Commons the same day (CC0 five times, CC BY 2.0 twice; none share-alike); both elevation inputs CC BY 4.0. \"Expired\" is right for the sheds of 1882–1883: whoever planned them would have had to live past about 90. The 1907 rebuilding, with no named designer, follows the first plain gabled form, rests on freedom of panorama under the owner's rule, and keeps the open point. The cafe canopy and awning are plain shapes. The business's signs, names and logos are not in the model.",
   "open_points": [
    "The project's owner has not seen this model yet.",
    "Who designed the rebuilding of 1907 isn't known. The letter asks.",
