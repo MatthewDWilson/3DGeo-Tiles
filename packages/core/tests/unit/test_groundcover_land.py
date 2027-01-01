@@ -282,7 +282,7 @@ def test_a_grass_only_style_keeps_its_fingerprint_inputs(monkeypatch: pytest.Mon
         wet = keys({}, style("raupo"))  # a style that names a wetland plant
         assert sorted(wet) == sorted([*old, "generators_more"]) and wet["generator"] == own
         land_route = keys(on, {})
-        assert sorted(land_route) == sorted([*old, "generators_more", "land", "mixes"])
+        assert sorted(land_route) == sorted([*old, "generators_more", "land", "mixes", "ranges"])
         # a style's own modules only; the land route can use every tuft module
         assert wet["generators_more"] == models.other_generators_digest(["raupo"])
         assert land_route["generators_more"] == models.other_generators_digest(None)
@@ -431,3 +431,90 @@ def test_every_forest_floor_plant_has_its_own_spacing() -> None:
     es, unknown = land.entries({"bramble": 1, "bilberry": 1}, dict.fromkeys(names, ""), 0.45)
     assert not unknown and sum(e["weight"] for e in es) == pytest.approx(0.45)
     assert land.COVER["forest"] == 0.45
+
+
+def _eco_site(boxes: list[tuple[int, int, tuple[float, float, float, float]]]) -> Any:
+    """A site whose ecoregions are boxes: (eco_id, biome, bounds)."""
+    ecos = [(shapely.box(*b), {"eco_id": e, "biome": bm, "realm": "AA"}) for e, bm, b in boxes]
+
+    def at(x: Any, y: Any) -> tuple[Any, Any]:
+        eco, biome = np.zeros(len(x), dtype=np.int64), np.zeros(len(x), dtype=np.int64)
+        for geom, props in ecos:
+            hit = shapely.contains_xy(geom, x, y) & (eco == 0)
+            eco[hit], biome[hit] = props["eco_id"], props["biome"]
+        return eco, biome
+
+    return SimpleNamespace(ecoregions=ecos, ecoregion_at=at)
+
+
+def test_a_site_in_one_ecoregion_is_one_part_with_plain_keys() -> None:
+    """One ecoregion, or a second with under 2% of the site: the part has no ground of
+    its own, so the zone keys stay the land classes and nothing moves."""
+    aoi = shapely.box(0, 0, 100, 100)
+    for boxes in (
+        [(7, 4, (-10, -10, 200, 200))],
+        [(7, 4, (-10, -10, 99, 200)), (9, 8, (99, -10, 200, 200))],  # 1% of the site
+    ):
+        parts = land.site_parts(_eco_site(boxes), aoi)
+        assert [(p.eco_id, p.biome, p.ground, p.suffix) for p in parts] == [(7, 4, None, "")]
+    zones = {"forest": shapely.box(0, 0, 50, 50)}
+    assert land.split_zones(zones, parts) == zones
+
+
+def test_a_site_in_two_ecoregions_is_planted_part_by_part() -> None:
+    """Each ecoregion with at least 2% of the site is a part, largest first; its zones
+    are the land's ground inside it, keyed ``land@eco``; together they cover the site."""
+    aoi = shapely.box(0, 0, 100, 100)
+    site = _eco_site([(7, 4, (-10, -10, 30, 200)), (9, 8, (30, -10, 200, 200))])
+    parts = land.site_parts(site, aoi)
+    assert [(p.eco_id, p.biome, p.suffix) for p in parts] == [(9, 8, "@9"), (7, 4, "@7")]
+    assert parts[0].ground.area == pytest.approx(7000) and parts[1].ground.area == pytest.approx(
+        3000
+    )
+    zones = land.split_zones({"forest": shapely.box(20, 0, 40, 10)}, parts)
+    assert sorted(zones) == ["forest@7", "forest@9"]
+    assert zones["forest@7"].area == pytest.approx(100) and zones["forest@9"].area == pytest.approx(
+        100
+    )
+    assert land.base_land("forest@7") == "forest" and land.base_land("water_edge") == "water_edge"
+
+
+def test_grassland_of_unknown_origin_is_planted_in_a_grassland_biome(tmp_path: Path) -> None:
+    """The owner's rule (31 December 2026): in biomes 7, 8 and 10 grassland of unknown
+    origin is planted too; elsewhere it stays plain, part by part."""
+    path = tmp_path / "unknown.tif"
+    write_map(path, [["grassland", "scrub"]], origin="unknown")
+    read = land.read_zones(path, {"grassland", "scrub", land.GRASS_UNKNOWN})
+    assert sorted(read) == [land.GRASS_UNKNOWN, "scrub"]
+    assert land.GRASS_UNKNOWN not in land.read_zones(path, {"grassland", "scrub"})
+    steppe, wood = land.Part(1, 8), land.Part(2, 4)
+    assert sorted(land.split_zones(read, [steppe])) == ["grassland", "scrub"]
+    assert sorted(land.split_zones(read, [wood])) == ["scrub"]
+    west, east = shapely.box(0, 0, 5, 10), shapely.box(5, 0, 20, 10)
+    two = land.split_zones(read, [land.Part(1, 8, west), land.Part(2, 4, east)])
+    assert sorted(two) == ["grassland@1", "scrub@2"]  # scrub lies in the east half
+    assert two["grassland@1"].area == pytest.approx(
+        shapely.intersection(read[land.GRASS_UNKNOWN], west).area
+    )
+
+
+def test_the_low_list_is_filtered_by_range_as_unknown_origin(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    """The shared range filter is asked for low plants of unknown origin, on the land
+    class (the water edge as wetland), with the part's biome and the site's areas."""
+    asked: list[dict[str, Any]] = []
+
+    def filter_entries(entries: Any, **kw: Any) -> Any:
+        asked.append({"entries": dict(entries), **kw})
+        return SimpleNamespace(weights={"grass_rough": 1.0})
+
+    monkeypatch.setattr(land.ranges, "filter_entries", filter_entries)
+    out = land.ranged({"wiwi": 1.0}, place.WATER_EDGE, 8, "areas")
+    land.ranged({"tussock_red": 1.0}, "grassland", None, "areas")
+    assert out.weights == {"grass_rough": 1.0}
+    assert asked[0] == {
+        "entries": {"wiwi": 1.0}, "kind": "low", "land": "wetland", "origin": "unknown",
+        "biome": 8, "areas": "areas",
+    }  # fmt: skip
+    assert asked[1]["land"] == "grassland" and asked[1]["biome"] is None

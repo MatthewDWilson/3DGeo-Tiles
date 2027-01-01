@@ -20,6 +20,7 @@ from __future__ import annotations
 
 import hashlib
 from collections.abc import Callable, Mapping
+from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
 
@@ -34,10 +35,10 @@ from shapely.geometry.base import BaseGeometry
 from three_dgeo_tiles.groundcover import place
 from three_dgeo_tiles.landcover import mapping as lcm
 from three_dgeo_tiles.landcover import reader as lc_reader
-from three_dgeo_tiles.vegetation import mixes
+from three_dgeo_tiles.vegetation import mixes, ranges
 
 #: Bump when anything here changes what is placed, so that cached layers are rebuilt.
-LAND_VERSION = "9"
+LAND_VERSION = "10"
 #: The landcover stage's output that this stage reads: its site record, which carries
 #: the digests of the map and the ecoregions, and the country. The map's band of land
 #: classes.
@@ -49,6 +50,19 @@ BARE = "bare"
 #: unknown origin is mostly grazed pasture, and tufts scattered on a paddock look worse
 #: than plain ground: it is planted only where a source says it is native.
 ORIGIN_NEEDED: dict[str, tuple[str, ...]] = {"grassland": ("native",)}
+#: The exception (the owner, hub #65, 31 December 2026): in the grassland biomes
+#: (tropical, temperate and montane grasslands) grassland of unknown origin is planted
+#: too, from the grasses whose range takes in the site. :func:`read_zones` gives that
+#: ground under this key, and :func:`split_zones` joins it to the grassland.
+GRASS_BIOMES = frozenset({7, 8, 10})
+GRASS_UNKNOWN = "grassland_unknown"
+GRASSLAND = "grassland"
+#: A site that touches several ecoregions is planted part by part, each from its own
+#: mixes. The zone of a land class in the ecoregion ``e`` is keyed ``<land>@<e>``; a
+#: site in one ecoregion keeps the plain land class as its key.
+ZONE_SEP = "@"
+#: An ecoregion with less than this share of the site is planted as the largest one.
+MIN_PART_SHARE = 0.02
 #: The margin of wide water: a zone beside the water edge for the plants that grow in
 #: shallow water. Not a land class; a feature id carries it as the edge's is carried.
 WATER_MARGIN = "water_margin"
@@ -210,6 +224,15 @@ def read_zones(path: Path, wanted: set[str] | frozenset[str]) -> dict[str, BaseG
     names = lcm.PROPERTIES[LAND_BAND]
     origins = lcm.PROPERTIES[ORIGIN_BAND]
     zones: dict[str, BaseGeometry] = {}
+
+    def ground(mask: npt.NDArray[np.bool_]) -> BaseGeometry:
+        parts = [
+            shapely.geometry.shape(g).buffer(JOIN_M)
+            for g, v in features.shapes(mask.astype(np.uint8), mask=mask, transform=transform)
+            if v
+        ]
+        return shapely.union_all(parts)
+
     for code, name in enumerate(names):
         if name not in wanted:
             continue
@@ -218,12 +241,11 @@ def read_zones(path: Path, wanted: set[str] | frozenset[str]) -> dict[str, BaseG
             mask &= np.isin(origin, [origins.index(o) for o in ORIGIN_NEEDED[name]])
         if not mask.any():
             continue
-        parts = [
-            shapely.geometry.shape(g).buffer(JOIN_M)
-            for g, v in features.shapes(mask.astype(np.uint8), mask=mask, transform=transform)
-            if v
-        ]
-        zones[name] = shapely.union_all(parts)
+        zones[name] = ground(mask)
+    if GRASS_UNKNOWN in wanted and GRASSLAND in names and "unknown" in origins:
+        mask = (grid == names.index(GRASSLAND)) & (origin == origins.index("unknown"))
+        if mask.any():
+            zones[GRASS_UNKNOWN] = ground(mask)
     return zones
 
 
@@ -376,13 +398,108 @@ def open_site(landcover: Any) -> lc_reader.Site | None:
     return lc_reader.open_site(landcover)
 
 
+def base_land(key: str) -> str:
+    """The land class of a zone key (``forest@123`` -> ``forest``)."""
+    return key.split(ZONE_SEP, 1)[0]
+
+
+@dataclass(frozen=True)
+class Part:
+    """The part of a site in one ecoregion: its id, its biome, and its ground (None:
+    the whole site). ``suffix`` is what its zone keys end with."""
+
+    eco_id: int | None
+    biome: int | None
+    ground: BaseGeometry | None = None
+
+    @property
+    def suffix(self) -> str:
+        return "" if self.ground is None else f"{ZONE_SEP}{self.eco_id}"
+
+
+def site_parts(site: Any, aoi: BaseGeometry) -> list[Part]:
+    """The site's parts by ecoregion, largest first. One part, with no ground of its
+    own, when the site lies in one ecoregion (or every other takes less than
+    ``MIN_PART_SHARE`` of it): the ecoregion at the site's centre, as before there were
+    parts. Otherwise one part for each ecoregion with that share; ground in a smaller
+    one, or in none, goes to the largest. Where ecoregions overlap the first listed
+    wins, as in the land map's reader."""
+    centre = aoi.centroid
+    eco, biome = site.ecoregion_at(np.array([centre.x]), np.array([centre.y]))
+    whole = Part(int(eco[0]) or None, int(biome[0]) or None)
+    found: list[tuple[float, int, int, BaseGeometry]] = []
+    taken: list[BaseGeometry] = []
+    for geom, props in site.ecoregions:
+        g = shapely.intersection(geom, aoi)
+        if taken:
+            g = shapely.difference(g, shapely.union_all(taken))
+        taken.append(geom)
+        if g.area >= MIN_PART_SHARE * aoi.area:
+            found.append((float(g.area), int(props["eco_id"]), int(props["biome"]), g))
+    if len(found) < 2:
+        return [whole]
+    found.sort(key=lambda f: (-f[0], f[1]))
+    rest = shapely.union_all([f[3] for f in found[1:]])
+    out = [Part(found[0][1], found[0][2] or None, shapely.difference(aoi, rest))]
+    out += [Part(e, b or None, g) for _, e, b, g in found[1:]]
+    return out
+
+
+def split_zones(zones: Mapping[str, BaseGeometry], parts: list[Part]) -> dict[str, BaseGeometry]:
+    """The zones of :func:`zones` by part. Grassland of unknown origin
+    (``GRASS_UNKNOWN``) joins the grassland of the parts in a grassland biome and is
+    dropped elsewhere. With one part the keys stay the land classes."""
+    out: dict[str, BaseGeometry] = {}
+    unknown = zones.get(GRASS_UNKNOWN)
+    for part in parts:
+        for land, zone in zones.items():
+            if land == GRASS_UNKNOWN:
+                continue
+            if land == GRASSLAND and unknown is not None and part.biome in GRASS_BIOMES:
+                zone = shapely.union_all([zone, unknown])
+            if part.ground is not None:
+                zone = shapely.intersection(zone, part.ground)
+            if not zone.is_empty:
+                out[f"{land}{part.suffix}"] = zone
+    if unknown is not None and GRASSLAND not in zones:
+        for part in parts:
+            if part.biome in GRASS_BIOMES:
+                zone = (
+                    unknown if part.ground is None else shapely.intersection(unknown, part.ground)
+                )
+                if not zone.is_empty:
+                    out[f"{GRASSLAND}{part.suffix}"] = zone
+    return out
+
+
+def ranged(low: Mapping[str, float], land: str, biome: int | None, areas: Any) -> Any:
+    """A mix row's ``low`` list filtered by natural range (the shared filter of the
+    plant library, ADR 0151 amendment of 1 January 2027): entries out of range are
+    dropped, and in-range models of the land's habitat are added. Low plants have no
+    origin of their own, so the origin asked for is unknown: on grassland that lets
+    introduced pasture grasses in, and on forest, scrub and wetland the additions stay
+    native. The water edge is asked as wetland."""
+    return ranges.filter_entries(
+        low,
+        kind="low",
+        land="wetland" if land == place.WATER_EDGE else land,
+        origin="unknown",
+        biome=biome,
+        areas=areas,
+    )
+
+
 def mix_lookup(site: Any, x: float, y: float) -> Callable[[str], Any]:
     """``land class -> plant mix`` for a site, chosen at one point (its centre) in the
     order ecoregion, country, biome (the biome's row for the ecoregion's realm). Low
     plants have no origin of their own yet, so the mix for an unknown origin is asked
     for, which is the native one. The water edge takes the wetland mix."""
     eco, biome = site.ecoregion_at(np.array([x]), np.array([y]))
-    eco_id, biome_id = int(eco[0]) or None, int(biome[0]) or None
+    return mix_lookup_for(site, int(eco[0]) or None, int(biome[0]) or None)
+
+
+def mix_lookup_for(site: Any, eco_id: int | None, biome_id: int | None) -> Callable[[str], Any]:
+    """:func:`mix_lookup` for a known ecoregion and biome (a part of a site)."""
     realm = site.realm_of(eco_id) if eco_id is not None else None
     table = mixes.load()
 

@@ -63,7 +63,7 @@ from three_dgeo_tiles.tiles.tileset import (
     write_json,
 )
 from three_dgeo_tiles.transport.stage import terrain_meshes
-from three_dgeo_tiles.vegetation import flora, phenology
+from three_dgeo_tiles.vegetation import flora, phenology, ranges
 from three_dgeo_tiles.vegetation import instancing as inst
 from three_dgeo_tiles.vegetation import season as season_mod
 
@@ -168,6 +168,8 @@ class GroundcoverStage:
             "seasonal": self._seasonal(ctx),
             # ADR 0151: the land route's rules and the mixes, only when it is taken
             **({"land": land_mod.LAND_VERSION, "mixes": land_mod.mixes_digest()} if by_map else {}),
+            # the natural ranges that filter the mixes' low plants, on the same route
+            **({"ranges": {"rule": ranges.RULE_VERSION, **ranges.digests()}} if by_map else {}),
             # tufts that are not grasses: only where the land route or the style uses them
             **({"generators_more": more} if more is not None else {}),
         }
@@ -202,20 +204,40 @@ class GroundcoverStage:
         by_map = from_land(ctx)
         mixes: dict[str, str] = {}
         unknown: dict[str, list[str]] = {}
+        ranged: dict[str, dict[str, Any]] = {}
+        parts: list[land_mod.Part] = []
         site = land_mod.open_site(upstream.get("landcover")) if by_map else None
         if by_map:
             if site is None or site.map_path is None:
                 log.warning("groundcover: no land map, so no low plants")
                 return {"groundcover": 0}
-            centre = ctx.aoi.nztm.centroid
-            lookup = land_mod.mix_lookup(site, float(centre.x), float(centre.y))
-            lows, mixes = land_mod.site_lows(lookup, (*sorted(land_mod.COVER), place.WATER_EDGE))
             sizes_of = {
                 n: str(m.get("size") or "") for n, m in entries.items() if "variant_of" not in m
             }
-            cfg["by_land"], unknown = land_mod.by_land(lows, sizes_of)
-            if place.WATER_EDGE in mixes:
-                mixes[land_mod.WATER_MARGIN] = mixes[place.WATER_EDGE]
+            # One part for each ecoregion the site touches, each planted from its own
+            # mixes, filtered by natural range.
+            parts = land_mod.site_parts(site, ctx.aoi.nztm)
+            areas = ranges.site_areas(ctx.aoi.crs84)
+            lands = (*sorted(land_mod.COVER), place.WATER_EDGE)
+            cfg["by_land"] = {}
+            for part in parts:
+                lookup = land_mod.mix_lookup_for(site, part.eco_id, part.biome)
+                lows, ids = land_mod.site_lows(lookup, lands)
+                for ld in sorted(lows):
+                    f = land_mod.ranged(lows[ld], ld, part.biome, areas)
+                    lows[ld] = dict(f.weights)
+                    ranged[f"{ld}{part.suffix}"] = {
+                        "row": f.row_route,
+                        "routes": dict(sorted(f.routes.items())),
+                        "dropped": sorted(f.dropped),
+                        "no_climate": sorted(f.no_climate),
+                    }
+                chosen, missing = land_mod.by_land(lows, sizes_of)
+                if place.WATER_EDGE in ids:
+                    ids[land_mod.WATER_MARGIN] = ids[place.WATER_EDGE]
+                cfg["by_land"].update({f"{k}{part.suffix}": v for k, v in chosen.items()})
+                unknown.update({f"{k}{part.suffix}": v for k, v in missing.items()})
+                mixes.update({f"{k}{part.suffix}": v for k, v in ids.items()})
             # a model with a flowering form flowers by the default share, unless the
             # style sets one
             base = {e["model"] for es in cfg["by_land"].values() for e in es}
@@ -252,10 +274,16 @@ class GroundcoverStage:
         )
         blocked = self._blocked(feats, transport, drawn, water, aoi, cfg["clear_m"])
         if site is not None and site.map_path is not None:
-            zones = land_mod.zones(
-                site.map_path, set(cfg["by_land"]), aoi, water, blocked, cfg["water_edge_m"],
-                sea=self._sea(feats, aoi), kept_short=self._kept_short(feats, aoi),
-                **self._planted_water(feats, aoi),
+            wanted = {land_mod.base_land(k) for k in cfg["by_land"]}
+            if any(p.biome in land_mod.GRASS_BIOMES for p in parts):
+                wanted.add(land_mod.GRASS_UNKNOWN)
+            zones = land_mod.split_zones(
+                land_mod.zones(
+                    site.map_path, wanted, aoi, water, blocked, cfg["water_edge_m"],
+                    sea=self._sea(feats, aoi), kept_short=self._kept_short(feats, aoi),
+                    **self._planted_water(feats, aoi),
+                ),
+                parts,
             )  # fmt: skip
         else:
             zones = self._zones(feats, aoi, cfg, water, blocked)
@@ -287,7 +315,7 @@ class GroundcoverStage:
                         prep.dir / prep.outputs["dem"]["file"],
                     )
                 )
-                if g.land == land_mod.FOREST
+                if land_mod.base_land(g.land) == land_mod.FOREST
                 else g
                 for g in groups
             ]  # fmt: skip
@@ -300,7 +328,10 @@ class GroundcoverStage:
 
         # One flat table of tufts; a tuft takes its model's flowering variant by its own
         # number, never by a shared stream.
-        land = np.concatenate([np.full(len(g), g.land) for g in groups])
+        # ``zone`` is the key a tuft was placed by (a land class, with its ecoregion at
+        # a site of several); ``land`` is its land class, which names its feature.
+        zone = np.concatenate([np.full(len(g), g.land) for g in groups])
+        land = np.array([land_mod.base_land(k) for k in zone.tolist()])
         model = np.concatenate(
             [
                 np.where(
@@ -423,9 +454,16 @@ class GroundcoverStage:
             patches = sorted({(str(land[i]), str(model[i])) for i in idx.tolist()})
             row_of = {p: k for k, p in enumerate(patches)}
             tile = grid.tile_id(cell)
+
+            def mix_of(ld: str, md: str, idx: npt.NDArray[np.int64] = idx) -> str:
+                """The plant mix of a patch: its zone's, or each one's where a tile
+                holds the same plant from two ecoregions."""
+                keys = set(zone[idx[(land[idx] == ld) & (model[idx] == md)]].tolist())
+                return " + ".join(sorted({mixes[k] for k in keys if k in mixes}))
+
             fids = [f"groundcover:{ld}:{md}:{tile}" for ld, md in patches]
             rows = [
-                _row(fid, ld, md, heights[md], style.ref, mixes.get(ld, ""))
+                _row(fid, ld, md, heights[md], style.ref, mix_of(ld, md))
                 for fid, (ld, md) in zip(fids, patches, strict=True)
             ]
             xyz = np.column_stack([xs[idx], ys[idx], z[idx]])
@@ -464,7 +502,7 @@ class GroundcoverStage:
                 counts[f"{ld}/{md}"] = counts.get(f"{ld}/{md}", 0) + len(sel)
                 companion.append(
                     {
-                        **_row(fid, ld, md, heights[md], style.ref, mixes.get(ld, "")),
+                        **_row(fid, ld, md, heights[md], style.ref, mix_of(ld, md)),
                         "geometry": shapely.MultiPoint(
                             [(float(xs[i]), float(ys[i])) for i in sel.tolist()]
                         ),
@@ -482,7 +520,7 @@ class GroundcoverStage:
                                 "land": ld,
                                 "tufts": len(sel),
                                 "library": f"{inst.LIBRARY_ID}@{inst.LIBRARY_VERSION}",
-                                **({"mix": mixes[ld]} if ld in mixes else {}),
+                                **({"mix": mix_of(ld, md)} if mix_of(ld, md) else {}),
                             },
                             sort_keys=True,
                         ),
@@ -513,6 +551,21 @@ class GroundcoverStage:
                 {
                     "from_land": {
                         "mixes": dict(sorted(mixes.items())),
+                        # the site's parts by ecoregion (one, without an area, when it
+                        # lies in one), and what the range filter did to each row
+                        "ecoregions": [
+                            {
+                                "eco_id": p.eco_id,
+                                "biome": p.biome,
+                                **(
+                                    {"area_m2": round(float(p.ground.area), 1)}
+                                    if p.ground is not None
+                                    else {}
+                                ),
+                            }
+                            for p in parts
+                        ],
+                        "ranges": dict(sorted(ranged.items())),
                         "unknown_models": dict(sorted(unknown.items())),
                         "forest_off_canopy": off_canopy,
                         "zone_area_m2": {
