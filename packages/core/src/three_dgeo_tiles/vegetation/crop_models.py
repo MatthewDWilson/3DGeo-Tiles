@@ -23,8 +23,23 @@ its spacing (:data:`SPACING_M`). Posts and wires belong to the row, not to the p
   2 m, 3 m along rows 4 m apart (10.3390/plants14162580); trunk about 1.5 m with two leaders
   (10.3389/fpls.2023.1143525).
 
-**Judged by eye, no source yet:** the vine's height (2.0 m), the hop column's width and
-every leaf's size on its card.
+- vine: wire at 0.90 m, canopy to about 2.2 m (10.1038/s41598-023-44019-4); 6 to 16
+  bunches a vine (10.3390/plants10081675, 10.3389/fpls.2024.1427366).
+- hop cone: 3.5 cm long (10.3390/plants14223516).
+- kiwifruit, 'Hayward': 66 x 54 x 46 mm (10.3390/s16071012).
+
+**When the crop hangs** (northern days; for the season profiles): grapes coloured from
+about 22 July and picked from 31 August to mid-September (10.3390/plants15172631,
+10.3389/fpls.2026.1911234); hops cut from late August to early September
+(10.3390/ph15080976, 10.17113/ftb.57.04.19.6269); kiwifruit on the vine from June to
+October (10.1002/ps.8812).
+
+**Judged by eye, no source yet:** the hop column's width, every leaf's size on its card, a
+bunch of grapes' size (0.17 m), and how many cones and kiwifruit are drawn (fewer than a
+real plant carries, to keep the models light).
+
+The crop is a part of its own, drawn only in its season: ``fruit_grape``, ``fruit_kiwi``
+and, as hop cones are flower heads, ``flower_hop``.
 """
 
 from __future__ import annotations
@@ -38,6 +53,7 @@ import numpy as np
 import numpy.typing as npt
 
 from three_dgeo_tiles.vegetation import vecmath as vm
+from three_dgeo_tiles.vegetation.amazon_models import lobe
 from three_dgeo_tiles.vegetation.desert_models import UP, Builder
 from three_dgeo_tiles.vegetation.shrub_models import (
     Twig,
@@ -85,6 +101,23 @@ def _sheet(b: Builder, mat: str, grid: F, normal: F, tile_m: float, flip: bool =
             tris += [[a, a + 1, c], [a + 1, c + 1, c]]
     t = np.array(tris)
     b.add(mat, pos, np.tile(_unit(normal), (len(pos), 1)), uv, t[:, ::-1] if flip else t)
+
+
+def _bunch(b: Builder, top: F, length: float, sides: int) -> None:
+    """A bunch of grapes hanging from ``top``: broad shoulders, narrowing to its tip."""
+    down = np.array([0.0, 0.22, 0.62, 1.0]) * length
+    wide = np.array([0.12, 0.34, 0.25, 0.03]) * length
+    ring = [_out(2 * math.pi * k / sides) for k in range(sides + 1)]
+    pos = np.array([top - UP * y + o * w for y, w in zip(down, wide, strict=True) for o in ring])
+    tilt = np.array([0.9, 0.35, -0.3, -0.7])
+    nrm = np.array([_unit(o + UP * t) for t in tilt for o in ring])
+    uv = np.array([[2.0 * k / sides, y / length] for y in down for k in range(sides + 1)])
+    tris = []
+    for i in range(3):
+        for k in range(sides):
+            a0, b0 = i * (sides + 1) + k, (i + 1) * (sides + 1) + k
+            tris += [[a0, b0, a0 + 1], [a0 + 1, b0, b0 + 1]]
+    b.add("fruit_grape", pos, nrm, uv, np.array(tris))
 
 
 def _named(b: Builder, name: str, low: bool) -> Model:
@@ -146,6 +179,12 @@ def grape_vine(low: bool = False) -> Model:
             at, s = _v(x, top - rng.uniform(0.34, 0.46), z * 0.03), rng.uniform(0.40, 0.56)
             d = _v(rng.uniform(-0.45, 0.45), 1.0, z * rng.uniform(0.0, 0.35))
             _card(b, "leaves_grape_vine_shoot", at, d, _v(0, 0.2, z), (s, s * wide), _v(0, 0.7, z))
+    n = 4 if low else 10
+    for i in range(n):  # bunches at the foot of the wall, both sides in turn
+        x = (i + 0.5 + rng.uniform(-0.3, 0.3)) / n * span - span / 2
+        z = (1 if i % 2 else -1) * rng.uniform(0.11, 0.18)
+        size = rng.uniform(0.15, 0.19) * (1.3 if low else 1.0)
+        _bunch(b, _v(x, wire + rng.uniform(-0.06, 0.06), z), size, 3 if low else 5)
     return _named(b, "grape_vine", low)
 
 
@@ -187,6 +226,14 @@ def hop(low: bool = False) -> Model:
         d = _v(-o[2], 0, o[0]) * rng.uniform(-0.6, 0.6) + UP * up + o * rng.uniform(0.15, 0.6)
         at = o * r * 0.62 + UP * (min(t, 0.95) * height - up * size * 0.4)
         _card(b, "leaves_hop_shoot", at, d, o, (size, size), o + UP * 0.45, back=i % 2 == 0)
+    n = 12 if low else 30
+    for i in range(n):  # cones on the side shoots, most of them high up
+        t = 0.3 + 0.66 * ((i + rng.uniform(0, 1)) / n) ** 0.8
+        o = _out(i * 2.399963 + rng.uniform(-0.3, 0.3))
+        s = rng.uniform(0.38, 0.5) * (1.35 if low else 1.0)
+        at = o * (_hop_radius(t) + 0.06) + UP * t * height
+        d = -UP + o * 0.12 + _v(-o[2], 0, o[0]) * rng.uniform(-0.3, 0.3)
+        _card(b, "flower_hop", at, d, o, (s, s), o + UP * 0.5)
     return _named(b, "hop", low)
 
 
@@ -251,6 +298,13 @@ def kiwifruit(low: bool = False) -> Model:
                 _v(0, 0.6, side),
                 back=True,
             )
+    n = 6 if low else 24
+    for i in range(n):  # fruit hanging under the roof, each side of the leaders
+        x = ((i // 2 + rng.uniform(0.1, 0.9)) / (n / 2) - 0.5) * span
+        z = (1 if i % 2 else -1) * rng.uniform(0.12, 0.44) * wide
+        fat = 1.6 if low else 1.15  # a few flat faces fill less than an egg
+        at = _v(x, roof - rng.uniform(0.07, 0.2), z)
+        lobe(b, at, (0.025 * fat, 0.033 * fat, 0.025 * fat), nu=4, nv=3, mat="fruit_kiwi")
     return _named(b, "kiwifruit", low)
 
 
@@ -359,10 +413,73 @@ def _bark() -> bytes:
     return _png(np.concatenate([rgb, np.full((64, 64, 1), 255.0)], axis=2).astype(np.uint8))
 
 
+@cache
+def _grapes(size: int = 128) -> bytes:
+    """Dark berries with their bloom, packed close; repeats at all four edges."""
+    from PIL import Image, ImageDraw
+
+    rng = np.random.default_rng([SEEDS["grape_vine"], 23])
+    s, n = size * 4, 6
+    im = Image.new("RGBA", (s, s), (24, 17, 30, 255))
+    d = ImageDraw.Draw(im)
+    step = s / n
+    for j in range(n):
+        for i in range(n):
+            x = (i + 0.5 * (j % 2) + rng.uniform(-0.1, 0.1)) * step
+            y = (j + 0.5 + rng.uniform(-0.1, 0.1)) * step
+            c = _rgb(("#3f2f55", "#4a3560", "#35294b", "#54365c")[int(rng.integers(4))])
+            for dx in (-s, 0, s):
+                for dy in (-s, 0, s):
+                    for q, g, off in ((0.56, 0.8, 0.0), (0.44, 1.05, 0.05), (0.2, 1.5, 0.17)):
+                        r0, cx, cy = q * step, x + dx - off * step, y + dy - off * step
+                        d.ellipse([cx - r0, cy - r0, cx + r0, cy + r0], fill=_shade(c, g))
+    return _finish(im, size, size)
+
+
+@cache
+def _hop_cones(size: int = 512) -> bytes:
+    """Hop cones hanging in loose bunches from a shoot at the top of the card."""
+    from PIL import Image, ImageDraw
+
+    rng = np.random.default_rng([SEEDS["hop"], 24])
+    s = size * 2
+    im = Image.new("RGBA", (s, s), (0, 0, 0, 0))
+    d = ImageDraw.Draw(im)
+    for k in range(34):
+        x = s * (0.5 + rng.uniform(-0.36, 0.36))
+        y = s * rng.uniform(0.06, 0.84)
+        ln = s * rng.uniform(0.070, 0.092)  # 3.5 cm on a card of about 0.44 m
+        c = _rgb(("#a9b866", "#b6c274", "#9aae5c")[int(rng.integers(3))])
+        g = 0.82 + 0.26 * k / 33
+        d.line([(x, y - ln * 0.7), (x, y)], fill=_shade(_rgb("#7f9350"), 0.9), width=4)
+        for j in range(5):  # overlapping scales, from the tip up so the top ones cover
+            t = 1.0 - j / 4
+            w = ln * 0.34 * math.sin(math.pi * (0.2 + 0.68 * (1 - t))) + 2
+            cy = y + ln * (0.14 + 0.72 * t)
+            for sign in (-1, 1):
+                box = [x + sign * w * 0.45 - w * 0.62, cy - ln * 0.2,
+                       x + sign * w * 0.45 + w * 0.62, cy + ln * 0.14]  # fmt: skip
+                d.ellipse(box, fill=_shade(c, g * (0.86 if sign < 0 else 1.04)))
+    return _finish(im, size, size)
+
+
+def _kiwi_skin() -> bytes:
+    """Brown, finely haired skin."""
+    from three_dgeo_tiles.vegetation.instancing import fruit_texture
+
+    return fruit_texture("#7a6038", seed=1103)
+
+
+_OTHER: dict[str, Callable[[], bytes]] = {
+    "stem_crop.png": _bark,
+    "fruit_grape.png": _grapes,
+    "fruit_kiwi.png": _kiwi_skin,
+    "flower_hop.png": _hop_cones,
+}
 TEXTURES: dict[str, Callable[[], bytes]] = (
     {f"leaf_{sp}.png": partial(_leaf_card, sp) for sp in LEAVES}
     | {f"leaf_{sp}_shoot.png": partial(_shoot_card, sp) for sp in LEAVES}
-    | {"stem_crop.png": _bark}
+    | _OTHER
 )
 MATERIALS: dict[str, dict[str, Any]] = {
     f"leaves_{sp}{part}": {
@@ -373,7 +490,13 @@ MATERIALS: dict[str, dict[str, Any]] = {
     }
     for sp in LEAVES
     for part in ("", "_shoot")
-} | {_BARK: {"texture": "stem_crop.png", "alpha": False, "color": [1, 1, 1, 1]}}  # fmt: skip
+} | {
+    _BARK: {"texture": "stem_crop.png", "alpha": False, "color": [1, 1, 1, 1]},
+    "fruit_grape": {"texture": "fruit_grape.png", "alpha": False, "color": [1, 1, 1, 1]},
+    "fruit_kiwi": {"texture": "fruit_kiwi.png", "alpha": False, "color": [1, 1, 1, 1]},
+    "flower_hop": {"texture": "flower_hop.png", "alpha": True, "double_sided": True,
+                   "color": [1, 1, 1, 1]},
+}  # fmt: skip
 MODELS: dict[str, Callable[[], Model]] = {
     "grape_vine": grape_vine,
     "hop": hop,
