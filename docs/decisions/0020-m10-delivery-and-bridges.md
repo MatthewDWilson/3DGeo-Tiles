@@ -249,7 +249,7 @@ A tread is never lower than the ramp under it, so neither the ramp nor the groun
 
 **Why not evenly spaced steps:** 1,010 stairways were measured at 12 sites, 787 of them in Auckland. There the median length is 6.2 m and the median slope 0.23, less than half that of a normal flight (0.17 m up, 0.30 m along). The mapped line often takes in landings and level ends, and the survey shows where they are.
 
-**Why a limit on the height of a step:** a stairway cut into the quay wall at Basel (`73a18c92`) climbs most of its 3 m within about a metre of the ground model. Without the limit it got a few steps as tall as a person.
+**Why a limit on the height of a step:** a stairway cut into the quay wall at Basel (`73a18c92`) climbs its 3 m within less than 2 m of path in the ground model. Without the limit it got 3 steps, each 1.05 m high; now it has 13 of 0.24 m.
 
 **Measured on the ground model alone** (`transport/stairs.py` on every mapped stairway):
 
