@@ -1,0 +1,189 @@
+{
+ "name": "chief_post_office_christchurch",
+ "title": "Chief Post Office, Christchurch (former)",
+ "city": "Christchurch",
+ "country": "NZL",
+ "completed": 1879,
+ "ids": {
+  "osm": [
+   "w750782802"
+  ],
+  "wikidata": "Q5096889",
+  "overture": [
+   "5509254f-83ec-4f1a-9761-6ad0850069db"
+  ]
+ },
+ "anchor": {
+  "lon": 172.6355927,
+  "lat": -43.531408,
+  "region": "nz",
+  "horizontal_crs": "EPSG:2193",
+  "easting": 1570555.0,
+  "northing": 5180106.0,
+  "vertical_crs": "EPSG:7839",
+  "height_m": 4.8,
+  "height_reference": "NZVD2016; the paving of the Square beside the walls, which lies at about 4.8 m",
+  "method": "A whole-metre point near the middle of the building. The direction comes from the slopes of the roof planes in LiDAR"
+ },
+ "height_m": 23.52,
+ "model_licence": "CC-BY-4.0",
+ "model_credit": "3DGeo-Tiles building models",
+ "capture_method": "Measured from LiDAR and modelled in code.",
+ "made_by": "Written as code by the project's docs agent (Claude Opus 5.6) from the inputs listed here, 1 January 2027. No other 3D model was used or opened.",
+ "inputs": [
+  {
+   "kind": "lidar",
+   "title": "Christchurch, Canterbury, New Zealand 2020-2021 LiDAR (NZ20_Canterbury), tile CL2_BX24_2020_1000_1414",
+   "author": "Christchurch City Council and Environment Canterbury Regional Council (copyright), Toitū Te Whenua Land Information New Zealand; collected by Landpro; distributed by OpenTopography and LINZ",
+   "licence": "CC-BY-4.0",
+   "url": "https://doi.org/10.5069/G9KD1W3T",
+   "date": "2021-01-22 to 2021-01-24 UTC (from the time stamps of the points)",
+   "used_for": "position and direction; the roofs, except those of the south wing and the tower, which stood under scaffolding; the porch; the heights and distances from which the cameras of the photographs were worked out"
+  },
+  {
+   "kind": "lidar",
+   "title": "Christchurch and Selwyn, Canterbury, New Zealand 2015 (Chch_Selwn_2015), tile CL2_BX24_2015_1000_1414",
+   "author": "Environment Canterbury Regional Council (copyright), Land Information New Zealand; collected by AAM New Zealand Limited; distributed by OpenTopography. Copyright in the underlying dataset from which this work has been derived is owned by Environment Canterbury Regional Council",
+   "licence": "CC-BY-3.0-NZ",
+   "url": "https://doi.org/10.5069/G9JQ0XZV",
+   "date": "October and November 2015",
+   "used_for": "the tower and the roof of the south wing"
+  },
+  {
+   "kind": "lidar",
+   "title": "Canterbury - Christchurch LiDAR 1m DSM (2024-2025), tile BX24_10000_0202",
+   "author": "Toitū Te Whenua Land Information New Zealand, Aerial Surveys, Environment Canterbury",
+   "licence": "CC-BY-4.0",
+   "url": "https://nz-elevation.s3-ap-southeast-2.amazonaws.com/canterbury/christchurch_2024-2025/dsm_1m/2193/collection.json",
+   "date": "2024-12-09 to 2025-01-19",
+   "used_for": "viewed for what has gone or come since 2021 (two housings on the roofs, the canopy over the yard), and a check of the other roofs after the model was made"
+  },
+  {
+   "kind": "photograph",
+   "title": "Christchurch 0.075m Urban Aerial Photos (2025), tile BX24_500_028028",
+   "author": "Toitū Te Whenua Land Information New Zealand, Aerial Surveys, Environment Canterbury",
+   "licence": "CC-BY-4.0",
+   "url": "https://nz-imagery.s3-ap-southeast-2.amazonaws.com/canterbury/christchurch_2025_0.075m/rgb/2193/collection.json",
+   "date": "2025-03-14 to 2025-03-15 (UTC)",
+   "used_for": "viewed: the layout of the roofs and the canopy over the yard",
+   "sha1": "503c305d4e68b1bcb69b79df606856a81a9e357b"
+  },
+  {
+   "kind": "photograph",
+   "title": "2022-05-28 Chief Post Office, Christchurch.jpg",
+   "author": "Maxim75",
+   "licence": "CC-BY-4.0",
+   "url": "https://commons.wikimedia.org/wiki/File:2022-05-28_Chief_Post_Office,_Christchurch.jpg",
+   "date": "2022-05-28",
+   "used_for": "measured, with its camera worked out from LiDAR: the front to the Square and the tower; the colours",
+   "sha1": "d136c7e52f03741d4d2a79e5980e7a4ce6d41116"
+  },
+  {
+   "kind": "photograph",
+   "title": "Chief Post Office, Christchurch 01.jpg",
+   "author": "Superchilum",
+   "licence": "CC-BY-4.0",
+   "url": "https://commons.wikimedia.org/wiki/File:Chief_Post_Office,_Christchurch_01.jpg",
+   "date": "2020-02-19",
+   "used_for": "measured, with its camera worked out from LiDAR: the eastern part of the north front, and the north side of the tower",
+   "sha1": "da5395fd8605455c47bacfd682a0ff3b12af051a"
+  },
+  {
+   "kind": "photograph",
+   "title": "Chch Wikicon 2025 Friday Photowalk PA06.jpg",
+   "author": "Paora",
+   "licence": "CC0-1.0",
+   "url": "https://commons.wikimedia.org/wiki/File:Chch_Wikicon_2025_Friday_Photowalk_PA06.jpg",
+   "date": "2025-05-16",
+   "used_for": "measured, with its camera worked out from LiDAR: the western part of the north front",
+   "sha1": "b4387a6f898c65bb399cb82c030c70813a8298db"
+  },
+  {
+   "kind": "photograph",
+   "title": "Chief Post Office, Christchurch 2025.jpg",
+   "author": "Jakob (TheLoyalOrder)",
+   "licence": "CC-BY-4.0",
+   "url": "https://commons.wikimedia.org/wiki/File:Chief_Post_Office,_Christchurch_2025.jpg",
+   "date": "2025-05-19",
+   "used_for": "viewed: the building in 2025",
+   "sha1": "e870315c623597b89962c3558fe09fa26341bb3f"
+  },
+  {
+   "kind": "photograph",
+   "title": "Chief Post Office, Christchurch, 1905.jpg",
+   "author": "Steffano Francis Webb",
+   "licence": "public domain",
+   "url": "https://commons.wikimedia.org/wiki/File:Chief_Post_Office,_Christchurch,_1905.jpg",
+   "date": "1905",
+   "used_for": "viewed: the clock on the south side of the tower",
+   "sha1": "ca7f6fb000b397d8b03f43c9ac201983d807d06f"
+  },
+  {
+   "kind": "photograph",
+   "title": "Chief Post Office, Christchurch, 1920s.jpg",
+   "author": "Sydney Charles Smith",
+   "licence": "public domain",
+   "url": "https://commons.wikimedia.org/wiki/File:Chief_Post_Office,_Christchurch,_1920s.jpg",
+   "date": "between 1920 and 1926",
+   "used_for": "viewed: the clock on the south side of the tower",
+   "sha1": "0a3e09a300a2cadaa973ca2b12739f6dfe71fdd6"
+  }
+ ],
+ "accuracy": [
+  "30,033 LiDAR points: 26,746 of January 2021 that count as building, and 3,287 of October and November 2015 on the tower, the south wing and the roofs beside the tower, which stood under scaffolding in 2021. A median of 0.03 m and an RMSE of 0.12 m, measured in any direction; 90% are within 0.11 m. We lowered the points of 2015 by 0.04 m, the offset between the two surveys on roofs that hadn't changed. Measured only to surfaces that aren't inside another part, the RMSE is also 0.12 m. The model was shaped from the same points, so this isn't an independent test.",
+  "By part, as RMSE: 0.12 m on the main roofs (28,892 points), 0.05 m on the tower above the roofs (221), 0.07 m on the south wing (516) and 0.15 m on the walls and the rest (404).",
+  "Points left out of these figures: the yard, which was roofed over after 2021; two housings on the roofs that are gone in a survey of December 2024; and the edge of the office block behind.",
+  "A check with a survey of December 2024 and January 2025 (a 1 m grid), on 924 cells of the roofs: 89% of the cells are within 0.25 m of the model, and 92% within 0.5 m. We didn't measure the roofs from this grid, but we used it to decide which housings had gone and where the canopy is, so it isn't fully independent.",
+  "The openings: measured in three photographs of 2020, 2022 and 2025 whose cameras fit the LiDAR to 3 pixels or better.",
+  "An assumption: the spacing of the windows under the middle gable of the north front. Trees hide them in the photographs we measured.",
+  "An assumption: the clock on the west side of the tower. Photographs show clocks on the east and north sides, and old ones on the south side.",
+  "The back: no photograph shows it, and the office block hides most of it. Its walls are plain in the model.",
+  "The ground falls by about 0.1 m from north to south along the front to the Square, and the floors with it. The model is level.",
+  "The porch in the middle of the north front: its size comes from LiDAR of 2021, and its details from a photograph of 2020, before it was repaired.",
+  "Simplified: the interlaced rings on the tower are four plain rings, the worked corner stones are plain blocks, the capitals are plain, and the glass isn't set back into the wall. The royal arms are a plain gold shape.",
+  "Left out: the downpipes, the small openings in the plinth, the signs, and the steps beside the north doors.",
+  "Colours: judged from the photograph of May 2022, after the repair."
+ ],
+ "rights": {
+  "architects": [
+   {
+    "name": "William Henry Clayton",
+    "died": 1877,
+    "note": "Colonial Architect. He finished the design in January 1877 and died on 23 August 1877 (Wikipedia, William Clayton). Heritage New Zealand Pouhere Taonga (List No. 291) names him as the architect."
+   },
+   {
+    "name": "Pierre Finch Martineau Burrows",
+    "died": 1920,
+    "note": "Took over after Clayton's death, and designed the extension of 1907 with the third gable of the north front. Died on 21 April 1920 (Wikipedia, Pierre Burrows)."
+   }
+  ],
+  "design_copyright": "Expired. William Clayton died in 1877 and Pierre Burrows in 1920, both more than 70 years ago. They worked for the Crown, and the 100 years of Crown copyright are over too, for the building of 1879 and for the extension of 1907. The building was repaired and strengthened in the early 2020s, and a glazed canopy was put over the yard by December 2024. None of the pages we read names a designer for that. If that work holds anything new, the building stands in the open as a work of architecture, and freedom of panorama is the ground for that, as the owner of the project accepted for other buildings. The office block behind it, of 1989 to 1991, isn't part of the model.",
+  "panorama_table": "Wikimedia Commons, Freedom of panorama table, New Zealand, Buildings: yes (read 31 December 2026). Needed only for anything new in the repair.",
+  "heritage_law": "On the New Zealand Heritage List as No. 291, Historic Place Category 1. The list covers work on the building, not models of it.",
+  "trademarks": "Not searched yet. The New Zealand register asks for a captcha, and we don't get round those. The project's owner makes the search by hand (row T55 of issue #361).",
+  "other": "The royal arms on the tower are a plain gold shape in the model, without the arms themselves. We kept them plain as a caution. The two old photographs are marked as public domain on Commons. For a photograph of that age New Zealand's term, 50 years from the taking, is over. We only looked at them. None of the pages we read says anything about the Māori history of the site, and none calls it a wāhi tapu.",
+  "owner_terms": "Not known. A company planned a food and hospitality venue there in 2020, and was in voluntary administration in August 2024. The owner of the building is named in reports from 2011 and we don't know whether that is still right. We found no terms about pictures of the outside.",
+  "archived": "Copies of the photographs' licence details, read on 1 January 2027, are kept by the docs agent outside the repository."
+ },
+ "decision": {
+  "outcome": "use with conditions",
+  "design": "expired",
+  "opt_in": true,
+  "remove_on_request": true,
+  "release_alone": "after letters",
+  "conditions": [
+   "A letter goes to the building's owner before the model is released on its own, for example on Zenodo.",
+   "The building's name and shape are not used in the project's branding, product names, logos or thumbnails, and nothing suggests that its owner endorses the project."
+  ],
+  "filled_by": "docs agent, 1 January 2027",
+  "approved_by": null,
+  "second_check": "Passed. styles agent, 1 January 2027. Rights and sources checked against the landmark policy; the sha1, licence and author of its 6 Wikimedia Commons inputs confirmed on Commons the same day; the LiDAR of 2015 is released under CC BY 3.0 NZ in the acknowledgement on its page.",
+  "open_points": [
+   "The project's owner has not seen this model yet.",
+   "Who designed the repair and the canopy over the yard isn't known. The letter asks.",
+   "The clock on the west side of the tower, and the spacing of the windows under the middle gable of the north front, are assumptions. The letter asks for photographs.",
+   "The search of New Zealand's trade mark register, which the project's owner makes (row T55 of issue #361)."
+  ]
+ },
+ "checked": "2027-01-01"
+}

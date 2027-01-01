@@ -70,6 +70,7 @@ DIGESTS = {
     "st_gerards_wellington": "d88f871cef8f2389",
     "mansion_house_kawau": "fefcb4f08a8cd8ba",
     "mcleans_mansion": "eb1e521a17352dfc",
+    "chief_post_office_christchurch": "f40bcc61a15f6700",
 }
 
 
@@ -1287,6 +1288,23 @@ def test_mcleans_mansion_matches_its_measurements() -> None:
     assert sides[0] == pytest.approx(sides[1], abs=0.011), "the left side repeats the right"
     court = [q for q in m.solids if (q.vertices[:, :2].min(0) < (3.0, 10.0)).all() and (q.vertices[:, :2].max(0) > (3.0, 10.0)).all()]  # noqa: E501  # fmt: skip
     assert all(q.material in ("white", "stone") for q in court), "the court lies open"
+
+
+def test_chief_post_office_christchurch_matches_its_measurements() -> None:
+    """The ridges and the tower from LiDAR, the gables and the clocks, in the building's own axes: x
+    to the right seen from the Square (north), y into the building (west)."""
+    m = models.build("chief_post_office_christchurch").placed(-90.17, (0, 0), 0)
+    m = m.placed(0, (0, 0), -4.8)
+    v = {n: np.concatenate([q.vertices for q in m.solids if q.material == n]) for n in ("roof", "stone", "dial")}  # noqa: E501  # fmt: skip
+    for x, y, z in ((6.1, -17.4, 17.65), (-2.7, 19.53, 17.6), (-0.5, -10.2, 16.95), (-7.055, -21.035, 24.82)):  # noqa: E501  # fmt: skip
+        near = v["roof"][np.hypot(v["roof"][:, 0] - x, v["roof"][:, 1] - y) < 0.1]
+        assert near[:, 2].max() == pytest.approx(z, abs=0.02), (x, y)
+    for y in (-11.67, 6.05, 20.5):
+        gable = v["stone"][(np.abs(v["stone"][:, 1] - y) < 0.02) & (v["stone"][:, 0] > 11)]
+        assert gable[:, 2].max() == pytest.approx(17.7, abs=0.02), y
+    assert sum(q.material == "dial" for q in m.solids) == 4, "a clock on every side of the tower"
+    assert (v["dial"][:, 2].min() + v["dial"][:, 2].max()) / 2 == pytest.approx(20.92, abs=0.02)
+    assert sum(q.material == "glass" for q in m.solids) == 52, "26 openings on each storey"
 
 
 def test_parliament_house_pavilion_has_its_roof_below_its_parapet() -> None:
