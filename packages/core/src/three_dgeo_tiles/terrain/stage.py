@@ -616,7 +616,8 @@ def anchor_check(stage_dir: Path, dem: Path, anchor: Anchor, ctx: BuildContext) 
     npz = mesh_npz_path(stage_dir, cell)
     if not npz.is_file():
         return {"skipped": "anchor not inside an L3 terrain tile"}
-    mesh_h = float(MeshSampler(load_cell_mesh(npz))([anchor.x], [anchor.y])[0])
+    sampler = MeshSampler(load_cell_mesh(npz))
+    mesh_h = float(sampler([anchor.x], [anchor.y])[0])
     dem_h = dem_at(dem, anchor.x, anchor.y)
     _, _, h = vertical_transformer().transform(anchor.x, anchor.y, mesh_h)
     return {
@@ -626,6 +627,46 @@ def anchor_check(stage_dir: Path, dem: Path, anchor: Anchor, ctx: BuildContext) 
         "geoid_N_m": round(anchor.h, 4),
         "mesh_h_ellipsoidal_m": round(float(h), 4),
         "h_minus_dem_m": round(float(h) - dem_h, 4),
+        **disc_offset(sampler, dem, anchor.x, anchor.y),
+    }
+
+
+#: ADR 0160: the anchor check reads the vertical chain over a disc of this radius, so that
+#: one steep spot (a wall, steps, a bank) under the anchor cannot fail it.
+ANCHOR_DISC_M = 20.0
+
+
+def disc_offset(
+    sampler: MeshSampler, dem: Path, x: float, y: float, radius_m: float = ANCHOR_DISC_M
+) -> dict[str, Any]:
+    """The median of mesh minus DEM at the DEM's pixel centres within ``radius_m`` of
+    (x, y), and how many there were (ADR 0160). A datum error moves every one of them; the
+    mesh's own simplification error (up to ``martini_max_error_m`` at L3) does not move the
+    median."""
+    with rasterio.open(dem) as ds:
+        res = float(ds.res[0])
+        win = from_bounds(x - radius_m, y - radius_m, x + radius_m, y + radius_m, ds.transform)
+        win = win.round_offsets().round_lengths()
+        a = ds.read(1, window=win, boundless=True, fill_value=np.nan).astype(np.float64)
+        wt = ds.window_transform(win)
+        nodata = ds.nodata
+    rows, cols = np.indices(a.shape)
+    px = wt.c + (cols + 0.5) * res
+    py = wt.f - (rows + 0.5) * res
+    inside = np.hypot(px - x, py - y) <= radius_m
+    if nodata is not None:
+        inside &= a != nodata
+    inside &= np.isfinite(a)
+    if not inside.any():
+        return {"disc_radius_m": radius_m, "disc_points": 0}
+    d = sampler(px[inside], py[inside]) - a[inside]
+    d = d[np.isfinite(d)]
+    if not len(d):
+        return {"disc_radius_m": radius_m, "disc_points": 0}
+    return {
+        "disc_radius_m": radius_m,
+        "disc_points": len(d),
+        "disc_median_m": round(float(np.median(d)), 4),
     }
 
 
@@ -650,7 +691,9 @@ class TerrainStage:
     # 5: source_provider from the DEM source (was always "linz"; ADR 0040);
     # 6: neutral anchor name in terrain_qa.json (ADR 0041); 9: canopy hillshade on
     # woodland ground (#52)
-    algorithm_version = "10"  # 10: bus and lorry bays unsplit (#43)
+    # 11: the appearance is synthetic unless the tile is draped with the ortho (docs, #460)
+    # 12: the anchor check's disc median (ADR 0160)
+    algorithm_version = "12"  # 10: bus and lorry bays unsplit (#43)
     writes_tileset = True  # tiles.version enters the fingerprint (ADR 0087)
     #: Only this style section reaches the fingerprint: the mesh, which every draped
     #: layer depends on, is not rebuilt for other style changes (``ground.seed``, not
@@ -765,6 +808,9 @@ class TerrainStage:
         burns = water_burns(feats, dem, ctx.aoi.nztm)
         ortho = prep.dir / prep.outputs["ortho"]["file"] if "ortho" in prep.outputs else None
         ground = self._ground(ctx, cfg, feats, prep)
+        # Only a tile draped with the ortho shows what is there; ground drawn from the
+        # land map (even with the imagery as evidence) or no texture is synthetic (ADR 0150)
+        synthetic = 0 if ground is None and ortho is not None else 1
         if ground is not None:
             shapes, mask, tree = ground["shapes"], ground["mask"], ground["tree"]
         anchor = anchor_for(ctx)
@@ -815,7 +861,7 @@ class TerrainStage:
                         "source_record_id": dem_entry.source_id,
                         "lod": "n/a",
                         "reconstruction_method": "pymartini RTIN",
-                        "synthetic_appearance": 0,
+                        "synthetic_appearance": synthetic,
                     },
                 }
         results = ws.parallel_steps(jobs, terrain_cell, ctx.workers)

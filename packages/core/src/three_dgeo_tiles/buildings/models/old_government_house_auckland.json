@@ -1,0 +1,130 @@
+{
+ "name": "old_government_house_auckland",
+ "title": "Old Government House",
+ "city": "Auckland",
+ "country": "NZL",
+ "completed": 1856,
+ "ids": {
+  "osm": [
+   "r12509358"
+  ],
+  "wikidata": "Q7084118",
+  "overture": [
+   "cb97949e-af37-44b0-8f84-28ab5ea9874f"
+  ]
+ },
+ "anchor": {
+  "lon": 174.7705417,
+  "lat": -36.849811,
+  "region": "nz",
+  "horizontal_crs": "EPSG:2193",
+  "easting": 1757852.26,
+  "northing": 5920325.41,
+  "vertical_crs": "EPSG:7839",
+  "height_m": 38.1,
+  "height_reference": "NZVD2016; the drive in front of the house. The ground at the back of the left (south-east) end is about 1 m lower",
+  "method": "On the line of the front wall, at the middle of the bay. The position and the direction of the front come from LiDAR: the edges of the main cornice at both ends and along the front, and the eaves of the two wings, which mirror each other to within 0.05 m"
+ },
+ "height_m": 13.57,
+ "model_licence": "CC-BY-4.0",
+ "model_credit": "3DGeo-Tiles building models",
+ "capture_method": "Measured from LiDAR and modelled in code.",
+ "made_by": "Written as code by the project's docs agent (Claude Opus 5.6) from the inputs listed here, 1 January 2027. No other 3D model was used or opened.",
+ "inputs": [
+  {
+   "kind": "lidar",
+   "title": "Auckland Part 1, New Zealand 2024 LiDAR (NZ24_Auckland), tile CL2_BA32_2024_1000_3604",
+   "author": "Ministry for the Environment, Regional Software Holdings Limited, Toitū Te Whenua Land Information New Zealand (2025); collected by Woolpert, distributed by OpenTopography and LINZ",
+   "licence": "CC-BY-4.0",
+   "url": "https://doi.org/10.5069/G9HH6H8T",
+   "date": "2024",
+   "used_for": "position and direction; every roof, the chimneys, the cornices, the parapets, the terraces and the porch; the heights and distances from which the cameras of the photographs were worked out"
+  },
+  {
+   "kind": "photograph",
+   "title": "Old government house on campus.jpg",
+   "author": "Jodie Wilson",
+   "licence": "CC-BY-2.0",
+   "url": "https://commons.wikimedia.org/wiki/File:Old_government_house_on_campus.jpg",
+   "date": "2005-01-29",
+   "used_for": "measured, with its camera worked out from LiDAR: the left half of the front, the left terrace and the front of the left wing; colours",
+   "sha1": "e797fa44c8731ec696abebdd8a4becf59f152007"
+  },
+  {
+   "kind": "photograph",
+   "title": "Old Government House, University of Auckland.JPG",
+   "author": "Richard001 at Wikimedia Commons",
+   "licence": "public domain",
+   "url": "https://commons.wikimedia.org/wiki/File:Old_Government_House,_University_of_Auckland.JPG",
+   "date": "2008-11-29",
+   "used_for": "measured, with its camera worked out from LiDAR: the whole front and both terraces; colours",
+   "sha1": "74da5b86a9b1b2e156bc0c7589f9d7bf8b31639c"
+  },
+  {
+   "kind": "photograph",
+   "title": "Auckland Government House.jpg",
+   "author": "Not named; from the Alexander Turnbull Library, National Library of New Zealand",
+   "licence": "public domain",
+   "url": "https://commons.wikimedia.org/wiki/File:Auckland_Government_House.jpg",
+   "date": "estimated 1860 to 1870",
+   "used_for": "measured, with its camera worked out from LiDAR: the right (north-west) wing with its windows, the right terrace and the side porch",
+   "sha1": "2f7b91ea586786617785c91aaa8a2ddf18f4a2f5"
+  },
+  {
+   "kind": "photograph",
+   "title": "Picturesque New Zealand - Government House, Auckland.jpg",
+   "author": "Muir & Moodie",
+   "licence": "public domain",
+   "url": "https://commons.wikimedia.org/wiki/File:Picturesque_New_Zealand_-_Government_House,_Auckland.jpg",
+   "date": "1913",
+   "used_for": "measured, with its camera worked out from LiDAR: the upper windows in the side of the right wing",
+   "sha1": "b4a536d2459da5359db6dec6b3256642703acf29"
+  }
+ ],
+ "accuracy": [
+  "A median of 0.06 m from 14,101 LiDAR points of 2024 higher than 40 m (1.9 m over the drive), measured in any direction, that the survey marks as building or leaves unmarked, over the model or within 0.5 m of the outline. 90% are within 0.20 m, and the RMSE is 0.16 m. Points of the trees that stand against the house (556 of 14,657) were left out by hand. The model was shaped from the same points, so this isn't an independent test.",
+  "By part, as RMSE: 0.11 m on the main roof, 0.07 m on the cornice and parapets, 0.07 m on the two wings, 0.07 m on the wing behind the middle, 0.09 m on the porch, 0.14 m on the long hall, 0.18 m on the low rooms of the yard, 0.24 m on the chimneys, 0.26 m on the low rooms at the left end.",
+  "In the four measured photographs the known corners fall within an RMS of 1.7 to 3.3 pixels, in pictures of 1,280 to 3,840 pixels. The windows on the two sides of the bay were measured separately and mirror each other to within 0.06 m.",
+  "The openings in the side of the right wing, the front of that wing, and the door of the side porch are as they were in the 1860s and 1913. Trees hide most of that end in the newer photographs, so later changes would be missed.",
+  "The side of the left wing, the yard and the whole back aren't in any photograph with a licence that we can use. Their roofs are measured, and their walls are plain, without windows.",
+  "Hedges hide the lower part of the ground floor. The sills of its windows are from the picture of the 1860s, and the glazing inside the arches of the terraces is mostly assumed.",
+  "Part of the low building at the left end is under a tree. It has a flat roof here, at the height of the parts beside it.",
+  "Simplified: the weatherboards, the joints cut in the timber front, the turned shapes of the balusters and the joints of the fan-shaped window heads are left out, and so are the fire escape, the flagpole, lamps and gutters.",
+  "Colours: judged from the photographs of 2005 and 2008."
+ ],
+ "rights": {
+  "architects": [
+   {
+    "name": "William Mason",
+    "died": 1897,
+    "note": "Architect of the house of 1855 to 1856 (1810 to 22 June 1897; Heritage New Zealand, List No. 105, and Wikipedia, read for facts only)."
+   }
+  ],
+  "design_copyright": "Expired for Mason by New Zealand's term (life plus 50 years) and by the policy's test, life plus 70, which ended with 1967. Heritage New Zealand names no designer for the later work: a ballroom (1868 to 1869), a portico (1890), rooms for an aide-de-camp (1904), larger servants' quarters (1910 to 1913) and repairs after a fire (1916). All of it is more than 100 years old, and we take it as expired. It also lists a conservation programme from 1977 to 1990 \"with alterations to portico and other elements\". The front that the model shows has the arched gable and the round-headed windows of the 1860s picture. Photographs of 1934 and 1981 show a pointed gable and a balcony there, so those parts went back to Mason's design. The porch is different: the photograph of 1913 shows a flat-roofed portico there, and the photograph of 2008 and the LiDAR of 2024 show a small open porch with a low pitched roof. It is later than 1913, perhaps from that programme, and we didn't find who designed it, so it may still be in copyright. It rests on New Zealand's freedom of panorama under the project owner's general rule, and it can be left out if someone objects. We didn't find when the low rooms round the yard were built or by whom. The model has them only as plain shapes from LiDAR.",
+  "panorama_table": "Wikimedia Commons, Freedom of panorama table, New Zealand, Buildings: yes (read 31 December 2026). Needed only for the small porch. The rest of the design is taken as out of copyright.",
+  "heritage_law": "On the New Zealand Heritage List as No. 105, Government House (Former), Category 1. A listing covers work on the building, not models of it.",
+  "trademarks": "Not searched yet. The New Zealand register asks for a captcha, and we don't get round those. The project's owner makes the search by hand (row T33 of issue #361).",
+  "other": "Heritage New Zealand says that the house stands \"on or close to the site of a Maori pa - Te Reuroa - and other Maori activity\". None of the pages that we read calls the house or its ground wāhi tapu, so the rule of section 5.4 of the policy doesn't seem to apply. The letter asks all the same (see the open points). The model shows only the house, and nothing of the ground. It has no signs or logos.",
+  "owner_terms": "The University of Auckland has had the house since 1969 (Heritage New Zealand) and hires out its rooms. Its two pages about the house have no terms about pictures or models of the outside. We didn't read its general terms of use.",
+  "archived": "Copies of the photographs' licence details, read on 1 January 2027, are kept by the docs agent outside the repository."
+ },
+ "decision": {
+  "outcome": "use with conditions",
+  "design": "expired",
+  "opt_in": true,
+  "remove_on_request": true,
+  "release_alone": "after letters",
+  "conditions": [
+   "A letter goes to the building's owner before the model is released on its own, for example on Zenodo.",
+   "The building's name and shape are not used in the project's branding, product names, logos or thumbnails, and nothing suggests that its owner endorses the project."
+  ],
+  "filled_by": "docs agent, 1 January 2027",
+  "approved_by": "The project's owner, in general: 'I would like us to do a range of models for key buildings' (hub #65, 22:16 UTC 30 December 2026). After seeing the batch of ten models that this one is in: 'Please merge all, under the terms as recommended.' (hub #65, 16:48 UTC 31 December 2026).",
+  "second_check": "Passed. styles agent, 31 December 2026 (15:50 UTC). Rights and sources checked against the landmark policy (section 6.3); the licence, author and sha1 of its 4 Wikimedia Commons inputs confirmed on Commons the same day (CC BY 2.0, public domain; none share-alike). Mason's design has expired (d. 1897). Taking the unnamed work of 1868–1916 as expired is right, since each designer would have had to live past 1956. The 1977–1990 conservation returned the front to Mason's arched gable and round-headed windows, as the 1860s picture shows against those of 1934 and 1981, so it adds no design of its own. The low rooms round the yard are plain LiDAR shapes. The small porch is later than 1913; see design_copyright.",
+  "open_points": [
+   "The house stands on or close to the site of the pā Te Reuroa (Heritage New Zealand). It is not recorded as wāhi tapu, but before the model is released on its own, the letter asks which iwi or hapū hold mana whenua here, and asks them whether they object; the project's owner decides with their answer.",
+   "The search of New Zealand's trade mark register, which the project's owner makes (row T33 of issue #361)."
+  ]
+ },
+ "checked": "2027-01-01"
+}

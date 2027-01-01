@@ -22,7 +22,7 @@ rows:
     shapes_missing: {conifer: "no conifers in the dry deciduous forests of this realm"}
   - land: forest
     realm: Neotropic
-    trees: &r2 {Handroanthus: 0.20, Swietenia: 0.15, Cordia: 0.15, Lysiloma: 0.15, Ceiba: 0.10, Prosopis: 0.10, Albizia: 0.10, Erythrina: 0.05}
+    trees: &r2 {Handroanthus: 0.20, Swietenia: 0.15, Cordia: 0.15, Lysiloma: 0.15, Ceiba: 0.10, Neltuma: 0.10, Albizia: 0.10, Erythrina: 0.05}
     low: {deergrass: 0.60, wild_coffee: 0.40}
     evidence: estimate
     shapes_missing: {conifer: "no conifers in the dry forests of this realm"}

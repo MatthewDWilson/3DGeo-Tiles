@@ -28,10 +28,11 @@ import shapely
 from shapely.geometry.base import BaseGeometry
 
 from three_dgeo_tiles import crs, provenance
+from three_dgeo_tiles.barriers.on_decks import UNSURE_ABOVE_M, source_level
 from three_dgeo_tiles.crs import enu_to_gltf, nztm_to_enu, vertical_transformer
 from three_dgeo_tiles.features import overture as ov
 from three_dgeo_tiles.features.stage import geo_metadata
-from three_dgeo_tiles.furniture import cars, rules, wires
+from three_dgeo_tiles.furniture import cars, on_decks, rules, wires
 from three_dgeo_tiles.furniture import models as fm
 from three_dgeo_tiles.layout import (
     apply_street_widths,
@@ -54,8 +55,17 @@ from three_dgeo_tiles.tiles.tileset import (
     tiles_version,
     write_json,
 )
-from three_dgeo_tiles.transport.stage import UNPAVED, terrain_meshes
+from three_dgeo_tiles.transport.bridges import deck_lines, measured_decks
+from three_dgeo_tiles.transport.stage import (
+    UNPAVED,
+    TransportStage,
+    skip_reason,
+    style_config,
+    terrain_meshes,
+    width_for,
+)
 from three_dgeo_tiles.vegetation import instancing as inst
+from three_dgeo_tiles.vegetation import season as season_mod
 
 log = get_logger(__name__)
 
@@ -73,6 +83,14 @@ def _rows(path: Path) -> list[dict[str, Any]]:
 def enabled(ctx: BuildContext) -> bool:
     """Whether the build's style asks for furniture."""
     return SECTION in style_of(ctx).doc
+
+
+def _seasonal(ctx: BuildContext) -> bool:
+    """Whether the product has the viewer's season slider. Its season shader reads the
+    phenology set on every instanced tile, and fails to compile on a tile without it, so
+    furniture carries the set too, with code 0 (no seasons), as bark does (ADR 0092, update)."""
+    cfg = style_of(ctx).section("tree").get("season")
+    return season_mod.time_slider(cfg, ctx.lock, float(ctx.aoi.crs84.centroid.y))
 
 
 def _method(item: rules.Item) -> str:
@@ -165,6 +183,14 @@ class FurnitureStage:
         if not enabled(ctx):
             return None
         fp: dict[str, Any] = {"library": fm.LIBRARY_ID, "library_version": fm.LIBRARY_VERSION}
+        if ctx.config["barriers"].get("bridges"):  # items on a bridge stand on its deck
+            fp["on_decks"] = {
+                "version": on_decks.ON_DECKS_VERSION,
+                "rule": dict(ctx.config["barriers"]["bridges"]),
+                "profile": dict(ctx.config["transport"]["bridges"]),
+                "skip_subtypes": list(ctx.config["transport"]["skip_subtypes"]),
+                "roofs": dict(ctx.config["buildings"].get("bridge_roof") or {}),
+            }
         if style_of(ctx).section(SECTION).get("parked_cars") is not None:
             fp["parked_cars"] = cars.CARS_VERSION  # only with the key (ADR 0116)
         if style_of(ctx).section(SECTION).get("signs") is not None:
@@ -186,6 +212,8 @@ class FurnitureStage:
             }
         if style_of(ctx).section(SECTION).get("wires") is not None:
             fp["wires"] = wires.WIRES_VERSION  # only with the key (ADR 0123)
+        if _seasonal(ctx):
+            fp["seasonal"] = True  # the phenology set, only in season products (ADR 0092)
         return fp
 
     def run(
@@ -196,6 +224,7 @@ class FurnitureStage:
             return {}  # off: nothing is read or written
         spec = style.section(SECTION)
         road = style.section("road")
+        seasonal = _seasonal(ctx)
         prep, feats, terr = upstream["prepare"], upstream["features"], upstream["terrain"]
         grid, aoi = ctx.grid, ctx.aoi.nztm
         halo = aoi.buffer(float(spec.get("margin_m", 30.0)))
@@ -300,6 +329,10 @@ class FurnitureStage:
                     [(it.x, it.y) for it in items if it.cls == "bus_stop"],
                 )
             placed, car_kinds = cars.parked_cars(all_bays, car_spec, aoi)
+            if car_spec.get("kerbside") is not None:
+                # a car in a kerbside bay belongs to the bay's street (it follows its deck)
+                street_of = {f"furniture:rule:car:{k}": r.split("#")[0] for k, r in road_of.items()}
+                placed = [replace(c, road_id=street_of.get(c.feature_id, "")) for c in placed]
             items += placed
         # Wires between the mapped poles that are placed (ADR 0123). A pole that carries
         # wires turns its cross-arm across the line.
@@ -329,6 +362,12 @@ class FurnitureStage:
         ys = np.array([it.y for it in items])
         z: npt.NDArray[np.float64] = np.asarray(terrain(xs, ys), dtype=np.float64)
         z = np.where(np.isfinite(z), z, np.asarray(dem(xs, ys), dtype=np.float64))
+
+        def ground(x: Any, y: Any) -> npt.NDArray[np.float64]:
+            g = np.asarray(terrain(x, y), dtype=np.float64)
+            return np.where(np.isfinite(g), g, np.asarray(dem(x, y), dtype=np.float64))
+
+        z, on_bridges = self._on_decks(ctx, prep, feats, transport, records, items, z, ground)
 
         library = {m.name: m for m in fm.all_models()}
         heights = {n: round(float(m.bounds[1][1]), 2) for n, m in library.items()}
@@ -415,7 +454,7 @@ class FurnitureStage:
             box, size = inst.instanced_glb(
                 ws.path / uri, placements, rows, lib,
                 library_uri=up + lib_rel, roughness=roughness, materials=fm.MATERIALS,
-                plain=plain,
+                plain=plain, seasonal=seasonal,
             )  # fmt: skip
             contents[cell] = TileContent(uri, box)
             sizes[uri] = size
@@ -506,6 +545,7 @@ class FurnitureStage:
             "summary": summary,
             "by_source_and_model": dict(sorted(counts.items())),
             "infrastructure_source": entry.source_id if entry is not None else None,
+            "on_bridges": on_bridges,
             "library": {
                 "id": fm.LIBRARY_ID,
                 "version": fm.LIBRARY_VERSION,
@@ -528,6 +568,79 @@ class FurnitureStage:
             "qa": "furniture_qa.json",
             **summary,
         }
+
+    @staticmethod
+    def _on_decks(
+        ctx: BuildContext,
+        prep: StageResult,
+        feats: StageResult,
+        transport: list[dict[str, Any]],
+        records: list[dict[str, Any]],
+        items: list[rules.Item],
+        z: npt.NDArray[np.float64],
+        ground: Any,
+    ) -> tuple[npt.NDArray[np.float64], dict[str, Any]]:
+        """The items' heights with those on a bridge at its deck, and the QA entry: the
+        items raised, and the mapped ones over a high deck whose source does not say that
+        they stand on it (:mod:`~three_dgeo_tiles.furniture.on_decks`)."""
+        cfg = ctx.config["barriers"].get("bridges")
+        if not cfg:
+            return z, {}
+        margin, blend = float(cfg["margin_m"]), float(cfg["blend_m"])
+        tcfg = style_config(ctx.config["transport"], style_of(ctx))
+        recs = [t for t in transport if skip_reason(t, tcfg) is None]
+        widths, default_w = tcfg["width_by_class"], float(tcfg["default_width_m"])
+        by_id = {str(r["feature_id"]): r for r in recs}
+        # 1: the streets of the items that belong to one, where they have a bridge part
+        parts = {
+            rid: deck_lines([by_id[rid]], widths, default_w)
+            for rid in sorted({it.road_id for it in items if it.road_id in by_id})
+        }
+        parts = {rid: lines for rid, lines in parts.items() if lines}
+        # 2: the mapped items without a street, over a deck
+        rec_of = {str(r["id"]): r for r in records}
+        free = [i for i, it in enumerate(items) if it.source == rules.MAPPED and not it.road_id]
+        xs = np.array([items[i].x for i in free], dtype=np.float64)
+        ys = np.array([items[i].y for i in free], dtype=np.float64)
+        over = on_decks.over_decks(xs, ys, deck_lines(recs, widths, default_w), margin)
+        levels: dict[str, int] = {}
+        unsure: list[dict[str, Any]] = []
+        low = [i for i, o in zip(free, over, strict=True) if o]
+        for i in low:
+            levels[items[i].feature_id] = source_level(rec_of.get(items[i].source_record_id, {}))
+        low = [i for i in low if levels[items[i].feature_id] < 1]
+        if low:
+            lx, ly = np.array([items[i].x for i in low]), np.array([items[i].y for i in low])
+            dsm, dem = TransportStage.samplers(list(shapely.points(lx, ly)), prep)
+            above = np.asarray(dsm(lx, ly) - dem(lx, ly), dtype=np.float64)
+            unsure = [
+                {
+                    "feature_id": items[i].feature_id,
+                    "class": items[i].cls,
+                    "surface_above_ground_m": round(float(a), 1),
+                }
+                for i, a in zip(low, above, strict=True)
+                if np.isfinite(a) and a > UNSURE_ABOVE_M
+            ]
+        unsure.sort(key=lambda u: str(u["feature_id"]))
+        on = [it for it in items if levels.get(it.feature_id, 0) >= 1]
+        if not parts and not on:
+            return z, {"items": [], "left_on_the_ground": unsure}
+        # the decks under these items, and the ones beside them (heights under a roof)
+        zone = shapely.STRtree(
+            [by_id[rid]["geometry"] for rid in parts] + [shapely.Point(it.x, it.y) for it in on]
+        )
+        near = [r for r in recs if len(zone.query(r["geometry"], "dwithin", distance=30.0))]
+        near.sort(key=lambda r: str(r["feature_id"]))
+        roofs = TransportStage.open_roofs(ctx, feats, gpd.GeoDataFrame(recs), tcfg)
+        dsm, dem = TransportStage.samplers([r["geometry"] for r in near], prep)
+        decks = measured_decks(near, lambda r: width_for(r, tcfg), roofs, dsm, dem, tcfg["bridges"])
+        streets = {
+            rid: (by_id[rid]["geometry"], on_decks.decks_of(decks, lines))
+            for rid, lines in parts.items()
+        }
+        z, raised = on_decks.lift(items, z, levels, streets, decks, ground, margin, blend)
+        return z, {"items": raised, "left_on_the_ground": unsure}
 
     @staticmethod
     def _car_parks(

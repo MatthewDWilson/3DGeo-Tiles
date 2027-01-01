@@ -4,6 +4,7 @@
 readers.las -> filters.crop (AOI + halo) -> filters.ferry (keep the original class)
 -> filters.hag_dem (prepared DEM) -> filters.overlay (footprints + 0.5 m: class 6
 where class in {1, 6} and HAG > 2 m) -> writers.las (LAZ, HeightAboveGround kept).
+On the way, :class:`~.tall.TopFinder` looks for buildings whose top the survey marks as noise.
 
 ``filters.overlay`` tests every polygon of its datasource against the points, so each
 tile gets only the footprints whose bounding boxes meet the tile's bounds (a few
@@ -29,6 +30,8 @@ import geopandas as gpd
 import numpy as np
 import pdal
 import shapely
+
+from three_dgeo_tiles.prepare.tall import TopFinder
 
 ORIG = "OrigClassification"
 CHUNK = 1_000_000
@@ -208,19 +211,29 @@ def reclassify_tile(job: dict[str, Any]) -> dict[str, Any]:
     if job.get("reproject"):
         verify_pdal(job["reproject"][0], job["reproject"][1], job["probe_xy"])
     stats = _Stats(job["aoi_wkt"])
+    tops = None
     try:
-        p = pdal.Pipeline(json.dumps(pipeline_stages(job, tile_footprints(job, sub))))
+        near = tile_footprints(job, sub)
+        if near and job["reclass"].get("noise_tops"):
+            fp = gpd.read_file(near)
+            tops = TopFinder(fp["idx"].tolist(), fp.geometry.tolist(), job["reclass"])
+        p = pdal.Pipeline(json.dumps(pipeline_stages(job, near)))
         if p.streamable:
             for chunk in p.iterator(chunk_size=CHUNK):
                 stats.add(chunk)
+                if tops:
+                    tops.add(chunk)
         else:
             p.execute()
             for arr in p.arrays:
                 stats.add(arr)
+                if tops:
+                    tops.add(arr)
     finally:
         sub.unlink(missing_ok=True)
         unzipped.unlink(missing_ok=True)
     if stats.points == 0:
         Path(job["dest"]).unlink(missing_ok=True)
         return {"points": 0}
-    return stats.result()
+    found = tops.found() if tops else {}
+    return {**stats.result(), **({"noise_tops": found} if found else {})}

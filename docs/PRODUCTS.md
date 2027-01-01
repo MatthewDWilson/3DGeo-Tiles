@@ -44,8 +44,8 @@ A build writes `<output>/<aoi_id>/<fingerprint>/`. The fingerprint is 16 hexadec
 | `qa/validator-report.json` | Unless the build used `--no-validate` |
 | `metadata/features.gpkg` | With `--gpkg`. The same table as a GeoPackage, with lists as JSON text |
 | `citymodel/` | With `--citymodel`. See [CITYMODEL.md](CITYMODEL.md) |
-| `layers/furniture/`, `layers/groundcover/` | When the style has a section of that name. No shipped style does. |
-| `layers/vegetation/tiles/.../*.trees.glb`, `*.patches.glb`, `*.mid.trees.glb`, `*.mid.patches.glb` | With detailed trees: `vegetation.instancing.enabled`, or `--season time-slider` |
+| `layers/furniture/`, `layers/groundcover/` | When the style has a section of that name. Of the shipped styles, only `detailed` has furniture, and none has ground cover. |
+| `layers/vegetation/tiles/.../*.trees.glb`, `*.patches.glb`, `*.mid.trees.glb`, `*.mid.patches.glb` | With detailed trees: `--style detailed`, `--detail`, `--season time-slider`, or `vegetation.instancing.enabled` |
 | `layers/<layer>/assets/` | The shared models that furniture, ground cover and detailed trees point to |
 
 **To copy or host a product,** take the whole folder. With `vegetation.instancing.library.mode: shared`, the tree models are outside it, in `<output>/libraries/`, and must be copied too.
@@ -67,7 +67,7 @@ The tiles are 3D Tiles 1.1 with glTF 2.0 (GLB) content. Each layer is a quadtree
 
 **Position.** Each layer's root has a transform that places it on the globe. It is built at the centre of the area, the *anchor*, which `manifest.json` records. Inside a tile, coordinates are metres east, up and south of the anchor (glTF x, y and z).
 
-**Metadata.** Each feature has a feature ID, which is a row of the tile's property table (`EXT_mesh_features` and `EXT_structural_metadata`). The schema is `three_dgeo_tiles`, version 1.4.0; seasonal vegetation tiles use 1.5.0.
+**Metadata.** Each feature has a feature ID, which is a row of the tile's property table (`EXT_mesh_features` and `EXT_structural_metadata`). The schema is `three_dgeo_tiles`, version 1.6.0; seasonal vegetation tiles use 1.7.0. Products built before version 0.296.0 of the software have 1.4.0 and 1.5.0, without the evidence and tree model properties below.
 
 | Property | Type | Meaning |
 |---|---|---|
@@ -83,6 +83,9 @@ The tiles are 3D Tiles 1.1 with glTF 2.0 (GLB) content. Each layer is a quadtree
 | `reconstruction_method` | string | How the shape was made, in words |
 | `synthetic_appearance` | 0 or 1 | 1 when the colour or texture is generated |
 | `style_profile` | string | The style, as `<id>@<version>` |
+| `evidence_position`, `evidence_shape`, `evidence_height`, `evidence_appearance` | string | Whether each was observed, modelled or invented. See [Evidence](#evidence) |
+| `species_source` | string | Trees: how the species was chosen. See [Species sources](#species-sources) |
+| `model_name`, `model_version` | string | Trees: the library model drawn, and its version |
 | `product_version` | string | Declared, but not filled in. Only the synthetic test products have it |
 
 **Reading unknown values.** An unknown string is empty, and an unknown number is NaN. **A string property that is empty for every feature in a tile is left out of that tile,** so your code must accept a missing property.
@@ -168,6 +171,9 @@ The table has all the tile properties above except `product_version`, and these 
 | Column | Meaning |
 |---|---|
 | `crown_radius_m`, `crown_area_m2` | Size of the crown |
+| `model_sha256` | Checksum of the library model. Not in the tiles; `models` in the manifest has it too. Empty for a model that isn't released yet |
+
+`model_name`, `model_version` and `model_sha256` are null for a tree that no library model draws, for example in a build without detailed trees.
 
 **Barriers**
 
@@ -218,6 +224,37 @@ Ids from map data stay the same while the source keeps its id. Ids of trees and 
 | empty or null | The feature has no height: road, rail, water and terrain | |
 
 **Be careful with `height_confidence`** in three cases: `procedural`, `not_observed`, and `overture` where the footprint is newer than the LiDAR. There it is the confidence of the measurement that was replaced, not of the height given. Treat those heights as estimates. For `model`, the confidence doesn't allow for the error of the modelled data.
+
+### Evidence
+
+Four properties say how far you can trust each part of a feature: its position, its shape, its height, and its appearance (colour and material).
+
+| Value | Meaning |
+|---|---|
+| `observed` | Measured or mapped at this place: LiDAR, an official model, a mapped outline or point, a mapped height or number of storeys, or a colour from the imagery |
+| `modelled` | Worked out from such data by a rule, such as a road laid on the ground, or taken from a less accurate global product |
+| `invented` | Made by a rule or at random, with no measurement here, such as a parked car, a default height or a wall colour from the style |
+
+They are worked out from the other properties, by one table in the code (`three_dgeo_tiles/evidence.py`, [ADR 0150](decisions/0150-v1-output-fields.md)). Three cases need care:
+
+- **A building's appearance is about its roof.** `observed` means that the roof colour came from the imagery. The walls follow the style, unless the building is an official one with its own textures.
+- **A tree's shape is the size of its crown.** The branches and leaves you see are a generic form or a library model, even when the shape is `observed`.
+- **The ground's appearance** should be `observed` only when the imagery itself is laid on it (`terrain.texture: ortho`), and `invented` for the default ground, which is drawn from the land map and only tinted from the imagery. Products built before [#461](https://github.com/MatthewDWilson/3DGeo-Tiles/pull/461) say `observed` for both.
+
+`qa-report.json` gives the share of each value for each feature type, in `features.evidence`.
+
+### Species sources
+
+| `species_source` | How the tree's species was chosen |
+|---|---|
+| `user` | From an area that you drew, with its own species |
+| `recorded` | From a record of this tree, in a tree list or on the map |
+| `city` | From the mix of species for the city or region |
+| `global_land_cover` | From a mix for this kind of land, from global land cover |
+| `local_land_cover` | The same, from a national land map. No build writes this yet |
+| `generic` | No species: the tree has a general form |
+
+Only `recorded` says what the tree is. With the others, the species is a likely one for the place.
 
 ### Building detail
 
@@ -295,7 +332,7 @@ This column records what the style chose for each feature. Only keys that apply 
 | road, rail | `surface_colour`, `width_m` | Colour and width drawn |
 | water | `colour`, `alpha` | Colour and opacity |
 | | `shore_colour`, `gradient_m`, `far_colour`, `far_gradient_m` | Colours near and far from the shore, and how far they reach |
-| | `sediment`, `ripple`, `observed_colour` | Settings of these effects, where the style has them. `observed_colour` includes the colour measured in the imagery |
+| | `sediment`, `ripple`, `observed_colour` | Settings of these effects, where the style has them. `observed_colour` includes the colour measured in the imagery (`rgb`), the pixels used, how far inside the outline they are (`inset_used_m`) and the share of the water they cover (`share`). Parts of one river that are read together all give the same values, for all the parts together, so don't add them up |
 | | `dry_bed` | For a dry bed, in place of all the others |
 | tree | `archetype`, `detail`, `crown_colour` | Form, mesh detail (`high` or `low`) and colour |
 | | `vegetation_context` | `street_tree`, `garden`, `park`, `woodland`, `riparian`, `wetland`, `mangrove`, `shelterbelt` or `other` |
@@ -339,13 +376,14 @@ An empty `{}` means that there is nothing to record.
 | `generator`, `software_version` | The software version |
 | `software_commit` | The git commit of the software. `+dirty` means that it had changes that weren't committed, and `unknown` that it didn't run from a git checkout. An installed copy can give the commit in `$THREEDGEO_SOFTWARE_COMMIT` |
 | `licence` | The overall licence of the product, and in `reason` the sources that led to it. See [licences.md](licences.md) |
-| `schema` | The metadata schema, `three_dgeo_tiles@1.4.0` |
+| `schema` | The metadata schema, `three_dgeo_tiles@1.6.0` |
 | `style_profile` | The style's `ref` and `sha256` |
 | `grid` | The tiling grid |
-| `anchor` | The centre point: `projected`, `projected_crs`, `H` (height in the region's system), `vertical_crs`, `lon`, `lat` and `h_ellipsoidal` |
+| `anchor` | The centre point: `projected`, `projected_crs`, `H` (height in the region's system), `vertical_crs`, `lon`, `lat` and `h_ellipsoidal`. In North America also `ellipsoid_step_m`, the difference between the region's ellipsoid and the global one, which is taken off before placing the tiles ([ADR 0153](decisions/0153-global-ground-and-height-datums.md)) |
 | `layers` | The layers in the product |
 | `stages` | The fingerprint of each stage |
 | `files` | The sha256 of each file, except the manifest and `qa/` |
+| `models` | The library models that the trees use, each once: `name`, `scientific_name`, `version`, `sha256`, `licence` and `credit`. Left out when there are none |
 | `libraries`, `citymodel`, `output_licence` | Only with shared tree models, a city model, or a restricted licence |
 
 **`tileset.json`** at the top of the product repeats the main facts in `asset.extras`, so that a program that reads only the tiles has them: `licence` (the licence only, without the reason), `credits` (one line; the full credits are in `ATTRIBUTION.md`), `software_version`, `software_commit` and `product_id`.
@@ -361,7 +399,7 @@ An empty `{}` means that there is nothing to record.
 | Key | Content |
 |---|---|
 | `thresholds`, `budgets` | Each check, with its value, limit and status |
-| `features` | Counts by type, source of heights, level of detail, and fallbacks |
+| `features` | Counts by type, source of heights, level of detail, fallbacks, and [evidence](#evidence) |
 | `integrity` | Whether the tiles and the feature table match |
 | `attribution`, `sources`, `modelled_sources` | Credits, sources, and which sources are modelled |
 | `expected_ground_error` | For ground from GEDTM30: its error against LiDAR at other sites, by land class, as the lowest and highest site (median and RMSE, in metres). It is not a measurement of this product. Empty for other ground sources |
@@ -376,7 +414,7 @@ A blocked product is still written, but `latest.json` keeps naming the previous 
 
 ## Differences from the contract
 
-These are the places where the code at 0.246.0 differs from plan §5.4 to §5.6, or goes further than it says. Readers of the plan should know them.
+These are the places where the code at 0.297.4 differs from plan §5.4 to §5.6, or goes further than it says. Readers of the plan should know them.
 
 | Contract | Code |
 |---|---|
@@ -386,10 +424,10 @@ These are the places where the code at 0.246.0 differs from plan §5.4 to §5.6,
 | `height_source` may be `osm` | It is never written. A height tagged in OpenStreetMap is recorded as `overture`. |
 | Unknown strings are empty | A string property that is empty in a whole tile is left out |
 | Four property types | Seasonal vegetation tiles also have a second table, `phenology`, with an INT8 property |
-| One schema version for a product | A seasonal product's manifest says 1.4.0, and its vegetation tiles say 1.5.0 |
+| One schema version for a product | A seasonal product's manifest says 1.6.0, and its vegetation tiles say 1.7.0 |
 | Geometry in EPSG:2193, heights in EPSG:7839 | The region's own systems |
 | The list of id forms | Also wires, `bldg:act:` and `bldg:swisstopo:`, `water:worldcover:`, and canopy surfaces |
 | The product layout | Also `layers/<layer>/<stage>_qa.json`, `street_widths.parquet`, the `assets/` folders, and the `.patches` and `.mid` tiles of detailed trees |
 | `qa/screenshots/` | Not written |
-| `synthetic_appearance` is 1 for generated appearance | Terrain says 0, although its default texture is generated |
+| `synthetic_appearance` is 1 for generated appearance | Terrain says 0, although its default texture is generated. So its `evidence_appearance` is `observed`. [#461](https://github.com/MatthewDWilson/3DGeo-Tiles/pull/461) corrects it |
 | `roof_material` follows in `style_choices` | Not written. Other keys from style packs are written and not listed. |

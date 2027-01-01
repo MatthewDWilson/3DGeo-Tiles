@@ -2,6 +2,210 @@
 
 All notable changes to 3DGeo-Tiles are recorded here. The format loosely follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions follow [Semantic Versioning](https://semver.org); see `VERSIONING.md` for the project's policy and why it starts at 0.1.0.
 
+## [0.314.0] — 2027-01-01
+
+### Changed
+- **Tanks, silos, water towers and glasshouses get their own look** (landmark library 0.49.0, #464). A `building=conservatory` now takes the glasshouse look, with glass walls. `man_made=silo` and `man_made=storage_tank` take the silo look, so tanks lose their band of windows and get plain walls. A new `water-tower` look (concrete panels, a flat roof, portrait windows) matches `man_made=water_tower` before the silo look. Only styled products change. Conservatory roofs keep their observed colour until a glass roof material exists.
+
+## [0.313.2] — 2027-01-01
+
+### Fixed
+- **A test that failed at random in about 1 run in 10:** `test_a_dry_style_keeps_plot_lines_near_the_house` drew its random numbers from Python's `hash()`, which differs in every run, and sometimes had no fence to measure. The barrier tests now use fixed seeds. Only tests change, so builds are the same.
+
+## [0.313.1] — 2027-01-01
+
+### Fixed
+- **The terrain anchor check failed where the anchor sits on sharp relief,** and stopped an Auckland Domain build from publishing (0.22 m against 0.15 m), although its terrain matched LiDAR ground with RMSE 0.078 m. The check now takes the median of mesh minus DEM within 20 m of the anchor, with the same 0.15 m limit: a datum error still moves it by its full size, and one steep spot doesn't. The terrain rebuilds once (ADR 0160).
+
+## [0.313.0] — 2027-01-01
+
+### Fixed
+- **A water body with hardly any LiDAR water points takes the level of the water it touches** (register row 63, #361). It must touch at least two bodies with enough points, whose levels agree within 0.2 m; otherwise it keeps its own level and QA lists it. At Basel, the basin at the harbour mouth goes from 245.04 to 244.14 m, level with the Rhine. In the cached builds of all our sites, nothing else changes.
+- **Setting:** `water.connected_level`, with `min_points_m2` and `agree_m`; null turns it off (ADR 0017, amendment).
+
+## [0.312.0] — 2027-01-01
+
+### Fixed
+- **One river has one colour, read from the water and not from the trees over it** (register rows 58 and 61, #361). For builds with a measured water colour (ADR 0097, amendment):
+  - Parts of a river that touch and have the same name share one colour.
+  - Trees, boats and bridges over the water are left out, where there is a surface model.
+  - A narrow river is measured closer to its banks, so that it no longer takes its colour from a few pixels under willows, as the Kaiapoi River did.
+- **The shore colour no longer follows the line between two water bodies.** It starts at the banks of all the connected water. This changes default builds too, wherever two water bodies touch; only the water layer changes.
+
+### Added
+- **Style key `min_share`** for the measured water colour (optional, default 0.1): the smallest share of a water body that the colour may be read from.
+
+## [0.311.0] — 2027-01-01
+
+### Changed
+- **The desert style draws no hedges from scrub, and no fences in open desert** (register row 64, #361). `styles/sonoran.json` 0.3.0: plot lines no longer become hedges because the photo shows green on them, and they stay within 15 m of a house, where the other styles have 30 m. At Catalina Foothills, hedges go from 19.5 km to 0 and all plot lines from 67.2 to 48.9 km; the walls between houses stay. Other styles give the same result as before.
+  - **Trees and house details** in builds with this style are drawn again at random, because the style's version is part of every random draw. Nothing measured changes.
+
+### Added
+- **Style key `barrier.hedge_evidence`** (optional, default true): false keeps plot lines from becoming hedges from the photo. Hedges mapped in OpenStreetMap stay (ADR 0038, update).
+
+## [0.310.0] — 2027-01-01
+
+### Fixed
+- **Towers that a survey cut off get their tops back** (register row 68, #361). Some LiDAR surveys put every point above a set height in the noise class, so a tower ended at 40 or 74 m. The prepare stage now finds building outlines whose noise points carry on from the building's own points, and gives those points the building class. The decision is made once for each building, over all its tiles. Points over another building's own footprint stay noise.
+  - **Tucson:** Bank of America Plaza goes from 19.9 to 83.5 m, One South Church from 73.4 to 98.9 m, and the Pima County Legal Services Building from 74.4 to 79.0 m.
+  - **Other sites:** none of the other 12 changes.
+- **Setting:** `prepare.reclass.noise_tops` (ADR 0065 amendment).
+
+## [0.309.6] — 2027-01-01
+
+### Added
+- **Models of ten more landmark buildings** in New Zealand, each with its record of sources and rights: Highwic and St Mary's Church, Parnell (Auckland), St Patrick's Basilica (Oamaru), St Joseph's Cathedral (Dunedin), Mona Vale homestead and Our City Ōtautahi (Christchurch), the Lyttelton Timeball Station, the Wharf Office and the Head Office and Bond Store (Wellington), and the former Government Buildings (Hokitika). They are opt-in, and no build places them yet. The page about building models compares each one with LiDAR and lists what is simplified (#522).
+
+## [0.309.5] — 2027-01-01
+
+### Added
+- **A frame-time bench in the viewer** (`?bench=1`, `viewer/bench.js`): it times each viewpoint in the browser it runs in, with the median and 95th percentile per view and a mean, the graphics card's name, and the results as JSON to copy. This checks ADR 0120's 45 fps target outside WSL, whose graphics layer is in every figure measured so far. `viewer/README.md` gives the steps.
+
+## [0.309.4] — 2027-01-01
+
+### Fixed
+- **The model of Parliament House in Wellington:** a block covered the flat roof of the east pavilion, 0.65 m too high. It is now a parapet along the front.
+
+### Changed
+- **[Our models of single buildings](docs/reference/building-models.md) says where its distances flatter a model.** They ran to the nearest surface, even one hidden inside the model. We measured 29 models again on outer surfaces only. For Parliament House and the Dunedin Law Courts, today's shape is closer to LiDAR over the whole building.
+
+## [0.309.3] — 2027-01-01
+
+### Documentation
+- **The `detailed` preset with library trees:** what it costs in size and drawing time, the one-off download of 260 MB, and what the seasons add on top of it (`docs/detail.md` and the pages that mention it).
+- **Corrected in METHODS, PRODUCTS and ADD-A-LOCATION:** the metadata schema is 1.6.0 with its newer columns; modelled ground is lowered under large buildings; the choice of tree models by region also runs without the land map; the `detailed` style has street furniture (#516).
+
+## [0.309.2] — 2027-01-01
+
+### Fixed
+- **A build with library trees and no plant library stopped only at the trees,** after every stage before them (an hour or more on a large site). `build --style detailed`, `--detail`, or a config with instancing on now stop before the first stage with the same message `fetch-library` fixes, as `--season time-slider` already did (found by the docs agent).
+
+## [0.309.1] — 2027-01-01
+
+### Fixed
+- **`detailed` drew jacarandas and cabbage trees in Zurich.** 0.309.0 turned library trees on, but the choice of models that grow in the region ran only with `species_from_land`. It now runs wherever library trees are on, using the botanical countries alone when there is no land map: a tree with no species takes oak or ash at Zurich, and oak, ash or cabbage tree at Kaiapoi. Builds with library trees rebuild their vegetation once (ADR 0151, update).
+
+## [0.309.0] — 2027-01-01
+
+### Changed
+- **The `detailed` preset draws the plant library's trees** (owner, hub #65, 31 December 2026). Until now only `--season` turned them on, so `detailed` drew the plain tree forms. The style key `tree.library_models: true` turns instancing on, and `--detail` carries it to a regional style. A build with it needs `3dgeo-tiles fetch-library` once. At Kaiapoi it adds 29% to the detailed product (155.6 → 200.3 MB) and 73 s. The opt-in target is now 40% (ADR 0120, update). Ground cover follows after a test (ADR 0155, update). Against the plain build (144.1 MB) the preset with library trees is +39%, and a season build +50%: inside the targets of 40% and 55% (ADR 0120, update).
+
+## [0.308.4] — 2027-01-01
+
+### Fixed
+- **A product with the season slider and street furniture drew nothing in the viewer.** The viewer's season shader reads each instanced tile's phenology set, and the furniture tiles had none, so the shader failed to compile and Cesium stopped drawing. In a season product, street furniture now carries the set, with code 0 (no seasons), as tree bark does. Products without the slider are unchanged. Season products with furniture built earlier must be rebuilt (ADR 0092, update). The viewer tests also stop waiting as soon as Cesium reports an error (#501).
+
+## [0.308.3] — 2027-01-01
+- **`vegetation.instancing.mid_range.close_split`** (default 1, as before): 0 puts the close level's full models in the middle quarter's own 128 m tile, split only over budget, so there are a quarter as many close tiles. At Kaiapoi the 1,132 close tiles of 64 m held 36.6 MB, 30.6 MB of it their JSON (flora). Without `close_distance_m`, nothing changes.
+
+## [0.308.2] — 2027-01-01
+
+### Added
+- **Models of ten more landmark buildings** in New Zealand, each with its record of sources and rights: Olveston (Dunedin), the Water Tower (Invercargill), the Stone Store (Kerikeri), the National Tobacco Company Building (Napier), the Hokitika Clock Tower, the Basilica of the Sacred Heart (Timaru), the Bath House, now Rotorua Museum (Rotorua), Riccarton House (Christchurch), Old Government House and Pah Homestead (Auckland). They are opt-in, and no build places them yet. The page about building models compares each one with LiDAR and lists what is simplified (#498).
+
+## [0.308.1] — 2027-01-01
+
+### Added
+- **Plant lists for two New Zealand zones** (ADR 0151): the Southern Alps (RESOLVE ecoregion 194) and Westland's lowland (180). They replace general Australasian lists that named *Eucalyptus*, tawa and a New Guinea tree there. The plants come from open GBIF records; the weights are estimates. m12 reviewed them.
+- **The first natural gap** (`library/gaps.geojson`): southern beech is naturally missing from the West Coast between the Taramakau and the Paringa, so it isn't planted there on natural land.
+- ***Dracophyllum*** in `taxa.json` and the natural ranges.
+
+Nothing changes in a product unless `vegetation.species_from_land` is on (off by default).
+
+## [0.308.0] — 2027-01-01
+
+### Changed
+- **A tree with no species takes a model that grows in its region** (ADR 0151 natural range, rule 2). This applies only with `vegetation.species_from_land` on, which is off by default, so default products don't change. Among its shape's models, such a tree now keeps those whose species or genus grows within 50 km (native or introduced). Failing that, it keeps those whose climate suits the biome. Failing that, it takes any. Kaiapoi's round broadleaf street trees are then oak, ash and tī kōuka, no longer jacaranda.
+
+### Added
+- **Genus gaps:** an optional `library/gaps.geojson` lists areas where a genus is naturally missing, such as the beech gap of central Westland. A natural-land tree inside one loses that genus from its species mix. The file is in the fingerprint. None ships yet: flora adds the first with the New Zealand ecoregion lists (#494).
+
+## [0.307.0] — 2027-01-01
+- **A building height that Microsoft or Google estimated says `model`, so its evidence is modelled** (found by review on row 65). Overture's building `height` often comes from Microsoft ML Buildings: all 1,682 given heights at Ottawa do, none from OpenStreetMap. Where such a height is used (no LiDAR or surface model), `height_source` now says `model` and `evidence_height` says `modelled`, not `overture` and `observed`, by the record's `sources` entry for `/properties/height`. A mapped height (OpenStreetMap, Esri Community Maps) keeps `overture`. Under `unobserved: {mode: procedural}` such a height gives way to the pack's storeys or neighbours, as heights measured on a modelled surface already do (ADR 0108, update); no cached site build uses one today (buildings algorithm 35).
+
+## [0.306.1] — 2027-01-01
+
+### Changed
+- **Natural ranges cover every plant the mixes and `taxa.json` name** (ADR 0151 amendment): 1,173 species and 470 genera, from 1,140 and 274. Each genus also has `climates`, the climates that at least a fifth of its species grow in, for adding whole-genus models from the catalogue. Nothing changes in a product unless `vegetation.species_from_land` is on (off by default).
+- **American mesquite is *Neltuma*** in the catalogue and in three American mix rows, as in the World Checklist of Vascular Plants. The model still answers to *Prosopis*, which tree inventories use.
+
+### Fixed
+- **Genera that the checklist has split or sunk keep their old places.** New Zealand's *Cyathea* tree ferns, for example, are now *Alsophila* and *Sphaeropteris*, so the range filter would have dropped them there. 37 old names take the ranges of the species that once had them, never of the whole new genus.
+
+### Documentation
+- **ADR 0151:** why the USGS World Ecological Land Units 2015 aren't used for height belts (compared on seven mountains), and the forest limit from WorldCover and ground heights as the method to test instead.
+
+## [0.306.0] — 2027-01-01
+
+### Added
+- **Each plant's natural range chooses the species on natural land** (ADR 0151 amendment, step 2; the owner asked for it on hub #65 on 31 December 2026). This only applies with `vegetation.species_from_land` on, which is off by default, so default products don't change. A tree's mix row is filtered by the World Checklist of Vascular Plants (Kew, CC BY 4.0) before the draw:
+  - **Kept:** entries native within 50 km of the AOI; introduced ones, unless the land map says the cell is native; and species whose genus is native here, as stand-ins.
+  - **Added:** library models native where the AOI is, whose climate suits the biome and whose habitats include the land. On grassland and cropland, introduced grasses are added too. Together they take a quarter of the row's weight.
+  - **Fallback:** if nothing fits, the row is used as it was.
+- **New shared module:** `vegetation/ranges.py`, which the ground cover stage will also use.
+- **Records:** `vegetation_qa.json` gains `species_from_land.natural_range`. A stand-in's `reconstruction_method` says so. The product credits WCVP.
+- **Trial:**
+  - **Kaiapoi:** keeps its 8 forest genera and adds 11 natives (kānuka, mānuka, kōwhai, nīkau and others).
+  - **Wellington:** adds kauri and pōhutukawa.
+- **Limits:**
+  - **Basel:** because Kew counts France as one area, Basel also gets Mediterranean shrubs.
+  - **Tucson:** drops `Prosopis` until the American mesquites become *Neltuma* in the mixes (#487).
+
+## [0.305.5] — 2027-01-01
+- **A close level for the instanced trees** (owner, hub #65, 31 December 2026: display speed). With `vegetation.instancing.mid_range.close_distance_m` set (for example 40), each 128 m quarter draws the trees' middle versions, and its own 64 m quarters (split to 32 m over budget) draw the full models from that distance. The library version gains `-middle<MIDDLE_VERSION>`, and a middle version is made only for the models a site uses. `middle_model` is a placeholder until flora's reduction lands (about 2,000 triangles a tree, against 6,300 to 26,500), so for now every model is drawn whole at both levels. Middle versions are kept between builds in `$THREEDGEO_DATA_DIR/cache/middle`, by a digest of the model, the textures and `MIDDLE_VERSION`. Without the setting, nothing changes.
+
+## [0.305.4] — 2027-01-01
+
+### Added
+- **Each plant's natural range, as data** (ADR 0151, amendment; accepted by the owner). `library/ranges.json` holds the botanical areas where each of the library's species is native or introduced, from Kew's World Checklist of Vascular Plants (CC BY 4.0): 1,140 species and 274 genera. `library/areas.geojson` holds the outlines used to find a site's area, made from Natural Earth (public domain). `scripts/plant_ranges.py` rebuilds both.
+- **Habitats on every library model** (`habitats` in `catalogue.json`), such as forest, scrub, grassland, wetland and desert. Garden forms have none.
+- **The rules for using them** are in the amendment: how plants on natural land are chosen by range, zone and habitat, how one site can hold several ecological zones, and what grows on grassland of unknown origin in the grassland biomes. **No build uses them yet**, so no product changes.
+
+### Fixed
+- **Two misspelt names left the catalogue** ("Ginko", "Liriodendron tulipiferia"). Inventories that spell them that way still match.
+
+## [0.305.3] — 2027-01-01
+
+### Added
+- **[docs/detail.md](docs/detail.md):** how to turn on street detail, the seasons and vehicles, what each costs, and how to add street detail to a regional style. The settings table says which options the `detailed` preset leaves out.
+
+## [0.305.2] — 2027-01-01
+- **A build whose style places building packs by OpenStreetMap boundaries stops at once without that source** (`--style auto`, `detailed`, `--detail`). Before, the build ran every stage up to the buildings and stopped there: at Christchurch on 1 January 2027 that lost 8,220 s, after a busy Overpass server had left the optional `osm.boundaries` out of the lock. The error now comes when the build starts and says how to acquire the source. **`acquire --detail`** fetches the sources that `--detail`'s building packs need, so `acquire --style styles/sonoran.json --detail` matches `build --style styles/sonoran.json --detail` (docs, #477). Natural Earth boundaries (`auto-naturalearth`) and plain styles are unaffected.
+
+## [0.305.1] — 2027-01-01
+
+### Added
+- **25 more models of landmark buildings in New Zealand** (ADR 0156), each with a record of its sources, licences, rights and measured accuracy: six in Auckland, eight in Wellington, seven in Dunedin, three in Christchurch (two of them the cathedral, before and after the earthquakes) and one at Lake Tekapo. `docs/reference/building-models.md` lists them with pictures. The owner approved them and styles made the second checks. **No build uses them yet**, so no product changes. They will be opt-in, and a model is removed on request. The Beehive stays out of all builds until the owner has decided about it.
+- **Records can say which state of a building a model shows** (`state`), used for ChristChurch Cathedral before 2011 (the default) and as surveyed in December 2024.
+
+## [0.305.0] — 2027-01-01
+- **`--detail` adds the `detailed` preset's street detail to any style** (register row 64, found by flora at Catalina). `--style detailed` replaced a site's regional style, so the Sonoran desert got 29 km of hedges and picket fences. `--style styles/sonoran.json --detail` keeps the regional style's own barriers, trees and colours and adds the furniture, kerbs, footpaths, ground detail, waves and building packs; its id is `sonoran-detailed`. `--style detailed` is unchanged (ADR 0155, update; the owner approved it).
+- **ADR 0159, accepted:** the rules for V2b, the missing OpenStreetMap items. A new feature type, `structure` (piers, platforms, tanks, towers, masts, pylons, turbines), in an optional stage; statues, fountains and golf pins as furniture; airfield paving and bus stations as `road` classes; pitches by surface in the ground; and never drawing a thing twice. The owner approved the contract change; nothing is drawn yet.
+
+## [0.304.0] — 2026-12-31
+
+### Fixed
+- **Street furniture on a bridge stands on its deck** (ADR 0112, amendment; register #361 row 50). Lamps, signs, signals, gates and kerbside cars follow their street's deck; a mapped item with a bridge level over a deck takes the deck's height. Mapped items without a level over a high deck stay on the ground and are listed in `furniture_qa.json` (`on_bridges`). Only builds with a `furniture` section change, such as `--style detailed`.
+- **Kerbside cars record their street.** A parked car placed by rule now carries its street (`road_id`) in `style_choices`, at every site that draws them and also away from bridges. Their positions and heights do not change; the furniture rows of `features.parquet` do.
+
+## [0.303.0] — 2027-01-01
+- **Terrain says when its look is invented** (found by docs on #460). Each terrain tile now records `synthetic_appearance` 1, so `evidence_appearance` is `invented`, unless it is draped with the ortho. Before, every tile said 0 (`observed`), even where the ground is drawn from the land map (the default) or has no texture. Terrain tiles are rebuilt (terrain algorithm 11).
+
+## [0.302.1] — 2026-12-31
+
+### Changed
+- **PRODUCTS.md:** describes the evidence columns, the species sources, the tree model fields and the state of schema 1.6.0 as the code writes them now. It says that the ground's look counts as invented unless the aerial photograph is laid on it, and that #461 brings the products into line.
+
+## [0.302.0] — 2026-12-31
+- **Modelled ground no longer rises through large buildings** (#321, register row 59, found again in the full-detail Emmendingen build). Where the ground is modelled (no LiDAR: GEDTM30 or the corrected Copernicus model), the prepare stage replaces it inside each mapped outline of at least 2,000 m², widened by 30 m (one GEDTM30 cell), with a plane fitted to the ground in a 20 m ring around it, lowering only (`prepare/ground.py`). At Emmendingen 5 outlines change, by up to 11.0 m; under the 19,014 m² hall the median ground falls from 210.9 m to 204.8 m, against 205.3 m around it. Sites on observed ground keep their prepare fingerprints and their products; at sites that mix the two, outlines on mostly observed ground are left alone. Counts are in the prepare output (`dem.ground_under_buildings`).
+
+## [0.301.0] — 2026-12-31
+
+### Changed
+- **Trees from the canopy raster no longer merge into one wide crown** (register row 60; ADR 0100 amendment). At sites without LiDAR the smooth Meta/WRI canopy raster made one watershed crown of a row of street trees: at Emmendingen the median crown was 1.49 × as wide as tall, and the widest 39.7 m. Every shipped profile whose trees may come from a modelled point cloud (Emmendingen, Basel tripoint, the global-sources Zurich, with Tapajós and Mamirauá as before) now refills crowns wider than allometric from a jittered lattice: radius 0.3 × height, 5 m lattice, ±30% per tree (new `crown_fill.radius_spread`), calibrated against swissSURFACE3D trees at Basel (59 trees/ha against 55, median radius 2.8 m against 2.8 m). No crown is refilled inside the observed footprint (ADR 0145), where survey LiDAR resolves single crowns.
+- **About 5× as many trees at Emmendingen** (8 to 45 per ha on its canopy raster; median width 0.60 × height, none over twice as wide as tall). **Their positions are invented, not observed:** a filled tree's `reconstruction_method` starts `rule: crown-fill lattice`, so its evidence is an invented position and shape and a modelled height. Tapajós and Mamirauá change in these two fields only (`CROWN_FILL_ALGORITHM` 5).
+
 ## [0.300.0] — 2026-12-31
 
 ### Changed
