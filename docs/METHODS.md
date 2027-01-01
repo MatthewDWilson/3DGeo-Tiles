@@ -1005,6 +1005,8 @@ Plan §6.5 fixes only the `default` confidence; the others are the project's cho
 
 A survey without tree classes gives trees the building class where they stand over an outline. There, only the building points on or within `solid_roofs.reach_m` = 0.6 m of a smooth surface of at least `min_area_m2` = 4 m² are used, by roofer and by our own block. A building keeps all its points where what stands over that surface has few points with several echoes (under `min_leaf_share` = 15%): a spire, not a tree. An outline without such a surface, mostly several-echo points and ground seen under at least half of it, has only trees and counts as unobserved ([ADR 0016](decisions/0016-m6-buildings-roofer.md), amendment of 1 January 2027).
 
+In a survey with tree classes, some branches are still unclassified and get the building class. A building whose model stands more than `solid_roofs.over_m` = 2 m above its solid roof is made again without what is over that roof, if at least 45% of those points have several echoes and at least 20% are within 2 m of a point the survey marks as vegetation ([ADR 0016](decisions/0016-m6-buildings-roofer.md), amendment of 1 January 2027).
+
 **Fallback chain** (plan §6.6 step 5), per building:
 
 1. If the building is missing from roofer's output, `rf_success` is false, or `rf_extrusion_mode` is not `standard` (roofer's own `lod11_fallback` or `skip`): our LoD1 extrusion.

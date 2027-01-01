@@ -295,3 +295,53 @@ roofer, the plain blocks and the checks all work on the points that are kept. `b
 - Where an outline overlaps a taller neighbour, the neighbour's wall can count as a surface: one building at Tucson rises from 9.8 to 22.8 m (`f3ffb686`).
 - With fewer points roofer can draw a peak above all of them: three roofs rise by 1.7 to 2.1 m (`0d690252` and `a9695947` at Burlington, `5530f320` at Catalina).
 - Surveys that do have tree classes leave some branches unclassified too (register row 66). That is a separate change.
+
+## Amendment: trees over single roofs, in a survey with tree classes (1 January 2027)
+**The fault** (register row 66, issue #361). A survey with tree classes marks most of a tree, but not every branch. `prepare` gives the unmarked ones inside an outline the building class, and roofer makes them part of the roof. At Franz Josef two roofs of about 5 and 6 m were drawn as towers of 16.9 and 16.0 m.
+
+**The rule** (`buildings/solid.py`, `roofs_under_leaves`; config `buildings.solid_roofs`). After roofer, a building is looked at again when its model is more than `over_m` (2 m) taller than its solid roof, found as in the amendment above. The roof is made again without the points more than 1 m above the solid roof if both hold:
+1. **They look like leaves:** at least `min_over_leaf_share` (45%) of them come from pulses with several echoes.
+2. **They are next to a tree:** at least `min_near_tree_share` (20%) of them are within `near_tree_m` (2 m) of a point the survey itself marks as vegetation, higher than the roof.
+
+A building under a mapped bridge is left alone here; the deck check has already dealt with it. `buildings_qa.json` lists the buildings under `under_leaves`.
+
+**Why both.** With the first condition alone, chimneys and plant rooms went too: their edges also give several echoes, but no tree stands beside them.
+
+**What it can't change, by design:** a building whose model is less than 2 m above its solid roof. Branches lower than that stay in the roof.
+
+**The evidence** (real builds, the rule being the only change). It changes 15 of 671 buildings at Franz Josef, 3 of 2,628 at Ottawa, 9 of 4,643 at Kaiapoi and none of 2,013 at Basel. All become lower, one at Kaiapoi by only 0.1 m.
+
+| Site | Building | Before, m | After, m |
+|---|---|---|---|
+| Franz Josef | `ad26a285` | 16.9 | 5.0 |
+| Franz Josef | `ed1d9659` | 16.0 | 6.3 |
+| Franz Josef | `b13f3bbd` | 11.3 | 3.6 |
+| Franz Josef | `ec234e99` | 11.8 | 6.3 |
+| Franz Josef | `7a8d72d6` | 10.5 | 5.4 |
+| Franz Josef | `7e21bafc` | 7.4 | 2.5 |
+| Franz Josef | `a5dee43d` | 7.4 | 2.7 |
+| Franz Josef | `ee73f304` | 8.7 | 4.3 |
+| Franz Josef | `124b89c9` | 10.3 | 6.7 |
+| Franz Josef | `e775c402` | 6.1 | 3.1 |
+| Franz Josef | `b2014d98` | 7.3 | 4.4 |
+| Franz Josef | `8a16b3e4` | 5.8 | 2.8 |
+| Franz Josef | `780232ba` | 6.0 | 3.1 |
+| Franz Josef | `e44a721f` | 6.7 | 3.9 |
+| Franz Josef | `8dc21e08` | 6.7 | 4.7 |
+| Ottawa | `55b89337` | 15.5 | 3.7 |
+| Ottawa | `fece198a` | 12.9 | 6.5 |
+| Ottawa | `ce68760b` | 13.2 | 9.2 |
+| Kaiapoi | `9b5694d0` | 9.4 | 3.8 |
+| Kaiapoi | `e0356c11` | 8.5 | 3.0 |
+| Kaiapoi | `6f24c5cf` | 8.3 | 3.0 |
+| Kaiapoi | `34547a71` | 7.7 | 3.0 |
+| Kaiapoi | `e305c8a2` | 8.7 | 4.6 |
+| Kaiapoi | `8642e3de` | 7.2 | 3.4 |
+| Kaiapoi | `ed1fea7e` | 7.3 | 4.7 |
+| Kaiapoi | `4cc46624` | 5.2 | 3.0 |
+| Kaiapoi | `3bfc725c` | 5.3 | 5.2 |
+
+Each was looked at on the aerial photo and in the LiDAR.
+
+**The limits:**
+- A tree that the survey doesn't mark at all isn't recognised.
