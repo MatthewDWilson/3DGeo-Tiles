@@ -1,7 +1,7 @@
 {
  "format": 1,
  "id": "grc-country",
- "version": "0.5.0",
+ "version": "0.6.0",
  "region": "grc-country",
  "name": "Greece",
  "description": "Greece as a whole: single- and two-storey rendered houses under low tiled roofs or flat slab roofs, small concrete-frame apartment buildings of three to five flats, the city polykatoikia with continuous balconies (often on pilotis), neoclassical town houses, stone village houses and whitewashed island houses.",
@@ -3494,7 +3494,7 @@
      "lightness": 0.0
     },
     "windows": {
-     "shape": "portrait",
+     "shape": "arched",
      "bay_m": 3.0,
      "storey_m": 5.0,
      "width": 0.2,

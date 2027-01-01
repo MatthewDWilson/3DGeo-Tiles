@@ -94,6 +94,9 @@ SAMPLE_STEP_M = 1.0
 CONFIDENCE = {"lidar_class9_median": 0.8, "dem_p5": 0.4, "dem_drape": 0.3}
 #: Channel pieces smaller than this are dropped (slivers left by the polygons).
 MIN_CHANNEL_AREA_M2 = 2.0
+#: Raise this when ``channels`` gives another shape for the same input. It is in the
+#: fingerprint of every stage that calls it (water, and barriers for its rule lines).
+CHANNELS_VERSION = 1
 
 
 def channel_width(cls: Any, widths: Mapping[str, float]) -> float:
@@ -434,11 +437,13 @@ class WaterStage:
     consumes_style = True
 
     def extra_fingerprint(self, ctx: BuildContext) -> dict[str, Any] | None:
-        """The wave normal map's size, only when the style asks for waves (ADR 0117)."""
+        """The channels' version, and the wave normal map's size only when the style asks
+        for waves (ADR 0117)."""
         water = style_of(ctx).section("water")
-        if not (water.get("waves") and water.get("ripple")):
-            return None
-        return {"wave_px": WAVE_PX}
+        extra: dict[str, Any] = {"channels": CHANNELS_VERSION}
+        if water.get("waves") and water.get("ripple"):
+            extra["wave_px"] = WAVE_PX
+        return extra
 
     def run(
         self, ctx: BuildContext, upstream: Mapping[str, StageResult], ws: Workspace

@@ -1,8 +1,8 @@
 {
  "files": {
-  "VERSION": "1c7f777c218b03f67bee54115cff1b9ca2abf8c3d04605903cf0701dedd6cece",
+  "VERSION": "7f897019268dc93e942ade9ee8d9015bbc17f630e1a3de24bfee4ddc2dd53cc2",
   "geography.json": "ae83ae42a8bafac98307b2bec5fa9e920cf2ccdb1c4a7e42f6b1d3e471520e87",
-  "landmarks.json": "038ec3a9a4d39fb6adfbfff01447e3ce342e65c02a5f2a1d735b5050a0b8d9e9",
+  "landmarks.json": "47e26b1b44fcd6cb7ec57a5cd832341a197279b3973cfa86e43e4d4137ddb0a0",
   "materials.json": "71a56ec9fc6ab251200bf719489974c472b929760d2b484e1a29b7eb5bed65f5",
   "national/aus.json": "d381f0dffe31e0ed89d2816f3a1d669797aac42e86001c8e0ee34ccd05dc4862",
   "national/bra.json": "e9763836d1ad611232c905a9f433efb7dc234cf9b51519777531c135dec1540c",
@@ -118,8 +118,8 @@
   "packs/gbr-wales.json": "5c031750ccdb830487db1038dab61e3c6eca84708ff684e1ac1c703a7c249f9c",
   "packs/geo-country.json": "961e047ea25ba4a150123a5eba4f4b81442b985413bca688413faf2aa07b38c6",
   "packs/gha-country.json": "f22410f63b6f340f1c7df857f2111f5539aa54e3c9ad5a82df09527d1a74ff49",
-  "packs/grc-country.json": "275f389a65dc0d5f677f485e9132af8bc3c7ed23a75bd59587fa52f07844f6a9",
-  "packs/grc-south-aegean.json": "d096b4b6cb735ef9c5ce6edae596939be04bbeaaf298529fcb3614be2e70cc75",
+  "packs/grc-country.json": "76f65cb7687a9d8d5bdae618dcd94e6267ffe777b8e17f30004d121ae775c825",
+  "packs/grc-south-aegean.json": "b934b6980e45fd6bbf85f928e6bc3f147f0fcecf22de95edc79ba9c4ab846aff",
   "packs/gtm-country.json": "daaddb1c8f045fd171a98f3cf927f8eb39a16c280970a3b5b883c26de1be35f3",
   "packs/hnd-country.json": "2fc574f455067a2c3c9650bed6060691964013618a4d6189913ffe702d34ac08",
   "packs/hrv-country.json": "18b13b91b6e276525eafc29c293f8b9cc9529e4805299625425c62bdf4ef7025",
@@ -279,5 +279,5 @@
   "shared.json": "b3c4187ce78f699114467f1b5d483571053977d4ed18a60634659cd784327e6d"
  },
  "library": "building-styles",
- "version": "0.49.0"
+ "version": "0.50.0"
 }

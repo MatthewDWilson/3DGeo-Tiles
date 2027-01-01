@@ -27,7 +27,7 @@ All archetypes are generated in code (`vegetation/archetypes.py`, AGPL-3.0-or-la
 | **Desert shrub** (`desert_shrub`) | A mound from the ground. | `sonoran`: 0–4 m 45% | 40 / 80 | `creosote`, `prickly_pear`, `ocotillo` | ![desert_shrub](vegetation/tucson-archetype-desert_shrub.jpg)<br>tucson-central, 3.3 m |
 | **Columnar succulent** (`columnar_succulent`) | Saguaro: a green column with two arms, 0.035 × height wide (0.2–0.4 m). | `sonoran`: 0–4 m 10%, 4–10 m 5% | 124 / 160 | `saguaro` | ![columnar_succulent](vegetation/tucson-archetype-columnar_succulent.jpg)<br>tucson-central, 5.3 m |
 
-## The tree library's models (library 1.49.0)
+## The tree library's models (library 1.50.0)
 
 469 models of 251 genera in 87 families: 361 trees, 67 shrubs and 41 grasses and other tufts.
 
@@ -425,8 +425,8 @@ All archetypes are generated in code (`vegetation/archetypes.py`, AGPL-3.0-or-la
 | Poaceae | [*Spinifex sericeus*](https://en.wikipedia.org/wiki/Spinifex_sericeus)<br>beach spinifex, kōwhangatara | `spinifex` | grass | grass crossed | shrub | Oceania | generated | CC-BY-4.0 | 1.38.0 |
 | Poaceae | [*Spinifex sericeus*](https://en.wikipedia.org/wiki/Spinifex_sericeus)<br>beach spinifex, kōwhangatara | `spinifex_flowering` | grass | grass crossed | shrub | Oceania | generated | CC-BY-4.0 | 1.38.0 |
 | Poaceae | [*Stipagrostis spp.*](https://en.wikipedia.org/wiki/Stipagrostis)<br>bushman grasses | `desert_bunchgrass` | grass | grass crossed | shrub | Africa, Asia, North America | generated | CC-BY-4.0 | 1.47.0 |
-| Poaceae | [*Triodia basedowii*](https://en.wikipedia.org/wiki/Triodia_basedowii)<br>hard spinifex | `triodia_hummock` | grass | grass star | shrub | Oceania | generated | CC-BY-4.0 | 1.27.0 |
-| Poaceae | [*Triodia basedowii*](https://en.wikipedia.org/wiki/Triodia_basedowii)<br>hard spinifex | `triodia_hummock_flowering` | grass | grass star | shrub | Oceania | generated | CC-BY-4.0 | 1.27.0 |
+| Poaceae | [*Triodia basedowii*](https://en.wikipedia.org/wiki/Triodia_basedowii)<br>hard spinifex | `triodia_hummock` | grass | grass dome | shrub | Oceania | generated | CC-BY-4.0 | 1.27.0 |
+| Poaceae | [*Triodia basedowii*](https://en.wikipedia.org/wiki/Triodia_basedowii)<br>hard spinifex | `triodia_hummock_flowering` | grass | grass dome | shrub | Oceania | generated | CC-BY-4.0 | 1.27.0 |
 | Podocarpaceae | [*Dacrycarpus dacrydioides*](https://en.wikipedia.org/wiki/Dacrycarpus_dacrydioides)<br>white pine, kahikatea | `dacrycarpus_medium` | tree | conical conifer | medium | Oceania | exported | CC-BY-4.0 | 1.10.0 |
 | Podocarpaceae | [*Dacrycarpus dacrydioides*](https://en.wikipedia.org/wiki/Dacrycarpus_dacrydioides)<br>white pine, kahikatea | `dacrycarpus_small` | tree | conical conifer | small | Oceania | exported | CC-BY-4.0 | 1.10.0 |
 | Podocarpaceae | [*Dacrydium cupressinum*](https://en.wikipedia.org/wiki/Dacrydium_cupressinum)<br>red pine, rimu | `dacrydium_cupressinum` | tree | conical conifer | medium | Oceania | exported | CC-BY-4.0 | 1.18.0 |

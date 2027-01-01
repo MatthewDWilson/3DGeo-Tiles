@@ -156,6 +156,7 @@
       let doc = null;
       try {
         const m = await (await fetch(new URL("manifest.json", baseUrl))).json();
+        test.aoiId = m.aoi_id;
         const index = await (await fetch("viewpoints/index.json")).json();
         if ((index.aois || []).includes(m.aoi_id)) {
           doc = await (await fetch(`viewpoints/${m.aoi_id}.json`)).json();
@@ -163,6 +164,9 @@
       } catch (e) {
         /* fall back below */
       }
+      // The bench warns when it times these fallback views on another site (docs, 1 Jan).
+      // viewpoints.json is the POC's: a fallback only off Kaiapoi.
+      test.viewpointsFallback = !doc && !String(test.aoiId || "").startsWith("kaiapoi");
       if (!doc) doc = await (await fetch("viewpoints.json")).json();
       test.viewpoints = doc.viewpoints || [];
       for (const vp of test.viewpoints) {
