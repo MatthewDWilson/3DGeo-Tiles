@@ -476,12 +476,15 @@ def deck_profile(
     ground = np.asarray(dem(cx, cy), dtype=np.float64)
     share = float(good.mean())
     marks = dsm.marked if stairs and surface is not dsm and isinstance(dsm, DeckProbe) else None
+    on_marks = False
     if marks is not None:
-        marked = np.isfinite(marks(xs.ravel(), ys.ravel())).reshape(xs.shape).any(axis=1)
-        good &= reachable(st, raw, marked & good, grade)
+        marked = good & np.isfinite(marks(xs.ravel(), ys.ravel())).reshape(xs.shape).any(axis=1)
+        on_marks = bool(marked.any())  # without one there is nothing to go by: smoothed
+        if on_marks:
+            good &= reachable(st, raw, marked, grade)
     if good.sum() >= 1:
         z = np.interp(st, st[good], raw[good])
-        if marks is None:
+        if not on_marks:
             z = _rolling_median(z, int(cfg["median_window"]))
         source = "dsm_median"
     else:
