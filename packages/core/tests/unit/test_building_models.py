@@ -73,6 +73,7 @@ DIGESTS = {
     "chief_post_office_christchurch": "f40bcc61a15f6700",
     "kemp_house_kerikeri": "c583070e0b109a23",
     "bank_of_otago_oamaru": "c08f498bb231e74e",
+    "sign_of_the_kiwi": "9b0aa5d853c0d69d",
 }
 
 
@@ -1345,6 +1346,26 @@ def test_bank_of_otago_oamaru_matches_its_measurements() -> None:
     front = [q.vertices.mean(0) for q in m.solids if q.material == "glass" and q.vertices[:, 1].min() < -9.5]  # noqa: E501  # fmt: skip
     for low, high in ((8.5, 11.9), (12.5, 15.5)):
         assert sum(low < c[2] < high and c[0] < 9 for c in front) == 5, "five openings on a storey"
+
+
+def test_sign_of_the_kiwi_matches_its_measurements() -> None:
+    """Three level ridges and the chimney from LiDAR, and the pillars from photographs, in the
+    house's own axes: x to the right seen from the road (west), y into the building."""
+    m = models.build("sign_of_the_kiwi").placed(-167.9, (0, 0), 0).placed(0, (0, 0), -336.45)
+    iron = np.concatenate([s.vertices for s in m.solids if s.material == "iron"])
+    ridge = iron[iron[:, 2] > 341.61]
+    assert np.allclose(ridge[:, 2], 341.62), "all at one height"
+    assert sorted({(round(x, 2), round(y, 2)) for x, y, _ in ridge}) == [
+        (-8.95, -1.53), (-1.75, -7.75), (-1.75, -1.53), (2.4, -1.53), (2.4, 6.05), (7.87, -1.53)
+    ]  # fmt: skip
+    low = {side: iron[iron[:, 1] * side > 0][:, 1] for side in (-1, 1)}
+    assert (low[-1].min(), low[1].max()) == pytest.approx((-7.75, 6.05))
+    top = max((s.vertices for s in m.solids), key=lambda v: v[:, 2].max())
+    assert (np.ptp(top, axis=0)[:2].tolist(), top[:, 2].max()) == (
+        pytest.approx([1.19, 1.88]), pytest.approx(342.7)
+    ), "the chimney"  # fmt: skip
+    posts = [s.vertices for s in m.solids if abs(s.vertices[:, 1].min() + 6.94) < 0.05 and np.ptp(s.vertices[:, 1]) > 0.6 and np.ptp(s.vertices[:, 0]) < 0.8]  # noqa: E501  # fmt: skip
+    assert {round(float(v[:, 0].mean()), 1) for v in posts} == {-5.0, 1.6}, "two pillars"
 
 
 def test_a_moulding_keeps_its_width_round_a_corner() -> None:
