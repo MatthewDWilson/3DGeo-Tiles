@@ -87,12 +87,20 @@ def _sheet(b: Builder, mat: str, grid: F, normal: F, tile_m: float, flip: bool =
     b.add(mat, pos, np.tile(_unit(normal), (len(pos), 1)), uv, t[:, ::-1] if flip else t)
 
 
-def grape_vine() -> Model:
+def _named(b: Builder, name: str, low: bool) -> Model:
+    call = f"{name}(low=True)" if low else f"{name}()"
+    return b.model(
+        f"{name}_low" if low else name, f"three_dgeo_tiles.vegetation.crop_models.{call}"
+    )
+
+
+def grape_vine(low: bool = False) -> Model:
     rng = np.random.default_rng([SEEDS["grape_vine"], 1])
     b = Builder()
     span, wire, top = SPACING_M["grape_vine"][0], 0.96, 2.0
     foot = np.array([[0.02, 0, 0.01], [-0.03, 0.35, -0.02], [0.03, 0.70, 0.02], [0, wire, 0]])
-    b.tube(_BARK, foot, [0.036, 0.028, 0.026, 0.030], 5)
+    thick = [0.036, 0.028, 0.026, 0.030]
+    b.tube(_BARK, foot[::3] if low else foot, thick[::3] if low else thick, 3 if low else 5)
     for side in (-1.0, 1.0):
         arm = np.array(
             [
@@ -101,32 +109,44 @@ def grape_vine() -> Model:
                 [side * span / 2, wire, 0],
             ]
         )
-        b.tube(_BARK, arm, [0.024, 0.018, 0.012], 4)
+        thin = [0.024, 0.018, 0.012]
+        b.tube(_BARK, arm[::2] if low else arm, thin[::2] if low else thin, 3 if low else 4)
     # upright canes: what is left of the wall in winter
-    for x in np.linspace(-0.46, 0.46, 9) * span:
+    for x in np.linspace(-0.46, 0.46, 5 if low else 9) * span:
         lean, h = rng.uniform(-0.06, 0.06), rng.uniform(0.6, 0.95)
         path = np.array([[x, wire, 0], [x + lean, wire + h, rng.uniform(-0.05, 0.05)]])
-        b.tube(_BARK, path, [0.006, 0.004], 3)
+        b.tube(_BARK, path, [0.009, 0.006] if low else [0.006, 0.004], 3)
     # the wall: a leafy sheet down the middle, seen from both sides, and cards standing off it
-    xs = np.linspace(-span / 2, span / 2, 5)
+    xs = np.linspace(-span / 2, span / 2, 2 if low else 5)
+    wide = 1.5 if low else 1.0  # fewer shoots, each larger
     ys = np.array([wire - 0.08, wire + 0.45, top - 0.16])
     for z in (-1.0, 1.0):
         half = np.array([0.05, 0.10, 0.05])
         grid = np.array([[_v(x, y, z * h) for x in xs] for y, h in zip(ys, half, strict=True)])
         _sheet(b, "leaves_grape_vine", grid, _v(0, 0.35, z * 0.94), 0.8, flip=z < 0)
-        for i in range(20):
-            x = (i % 10 + 0.5 + rng.uniform(-0.3, 0.3)) / 10 * span - span / 2
-            y = (wire if i < 10 else wire + 0.46) + rng.uniform(-0.12, 0.12)
+        n = 4 if low else 10
+        for i in range(2 * n):
+            x = (i % n + 0.5 + rng.uniform(-0.3, 0.3)) / n * span - span / 2
+            y = (wire if i < n else wire + 0.46) + rng.uniform(-0.12, 0.12)
             d = _v(rng.uniform(-0.35, 0.35), 1.0, z * rng.uniform(0.05, 0.42))
-            size = rng.uniform(0.46, 0.58)
+            size = rng.uniform(0.46, 0.58) * (1.15 if low else 1.0)
             at = _v(x, y, z * rng.uniform(0.07, 0.15))
-            _card(b, "leaves_grape_vine_shoot", at, d, _v(0, 0.3, z), (size, size), _v(0, 0.5, z))
-        for i in range(5):  # shoots that have outgrown the top wire
-            x = (i + 0.5 + rng.uniform(-0.35, 0.35)) / 5 * span - span / 2
+            _card(
+                b,
+                "leaves_grape_vine_shoot",
+                at,
+                d,
+                _v(0, 0.3, z),
+                (size, size * wide),
+                _v(0, 0.5, z),
+            )
+        n = 2 if low else 5
+        for i in range(n):  # shoots that have outgrown the top wire
+            x = (i + 0.5 + rng.uniform(-0.35, 0.35)) / n * span - span / 2
             at, s = _v(x, top - rng.uniform(0.34, 0.46), z * 0.03), rng.uniform(0.40, 0.56)
             d = _v(rng.uniform(-0.45, 0.45), 1.0, z * rng.uniform(0.0, 0.35))
-            _card(b, "leaves_grape_vine_shoot", at, d, _v(0, 0.2, z), (s, s), _v(0, 0.7, z))
-    return b.model("grape_vine", "generated (crop_models)")
+            _card(b, "leaves_grape_vine_shoot", at, d, _v(0, 0.2, z), (s, s * wide), _v(0, 0.7, z))
+    return _named(b, "grape_vine", low)
 
 
 def _hop_radius(t: float) -> float:
@@ -136,15 +156,15 @@ def _hop_radius(t: float) -> float:
     )
 
 
-def hop() -> Model:
+def hop(low: bool = False) -> Model:
     rng = np.random.default_rng([SEEDS["hop"], 1])
     b = Builder()
     height = 6.0
-    for k in range(3):  # the stubs left at the foot
+    for k in range(1 if low else 3):  # the stubs left at the foot
         a = 2.1 * k + 0.4
         b.tube(_BARK, np.array([[0, 0, 0], _out(a) * 0.05 + UP * 0.18]), [0.012, 0.008], 3)
-    ts = np.array([0.0, 0.08, 0.22, 0.4, 0.58, 0.76, 0.9, 1.0])
-    sides = 6
+    ts = np.array([0.0, 0.2, 0.86, 1.0] if low else [0.0, 0.08, 0.22, 0.4, 0.58, 0.76, 0.9, 1.0])
+    sides = 5 if low else 6
     ring = [_out(2 * math.pi * k / sides) for k in range(sides + 1)]
     pos = np.array([o * 0.72 * _hop_radius(t) + UP * t * height for t in ts for o in ring])
     nrm = np.array([_unit(o * 0.9 + UP * 0.4) for _ in ts for o in ring])
@@ -155,39 +175,46 @@ def hop() -> Model:
             a0, b0 = i * (sides + 1) + k, (i + 1) * (sides + 1) + k
             tris += [[a0, b0, a0 + 1], [a0 + 1, b0, b0 + 1]]
     b.add("leaves_hop", pos, nrm, uv, np.array(tris))
-    n = 64
+    n = 22 if low else 64
     for i in range(n):
         t = 0.06 + 0.93 * (i + rng.uniform(0, 1)) / n
         az = i * 2.399963 + rng.uniform(-0.3, 0.3)
         r, o = _hop_radius(t), _out(az)
         size = float(np.interp(t, [0, 0.3, 1], [0.34, 0.55, 0.68])) * rng.uniform(0.85, 1.12)
+        size *= 1.5 if low else 1.0  # fewer, each larger
         # side shoots lie along the column, up or hanging, their tips standing off it
         up = -1.0 if i % 3 == 0 else 1.0
         d = _v(-o[2], 0, o[0]) * rng.uniform(-0.6, 0.6) + UP * up + o * rng.uniform(0.15, 0.6)
         at = o * r * 0.62 + UP * (min(t, 0.95) * height - up * size * 0.4)
         _card(b, "leaves_hop_shoot", at, d, o, (size, size), o + UP * 0.45, back=i % 2 == 0)
-    return b.model("hop", "generated (crop_models)")
+    return _named(b, "hop", low)
 
 
-def kiwifruit() -> Model:
+def kiwifruit(low: bool = False) -> Model:
     rng = np.random.default_rng([SEEDS["kiwifruit"], 1])
     b = Builder()
     (span, wide), roof = SPACING_M["kiwifruit"], 1.8
     trunk = np.array([[0, 0, 0], [0.04, 0.6, 0.03], [-0.02, 1.2, -0.02], [0, roof - 0.12, 0]])
-    b.tube(_BARK, trunk, [0.075, 0.058, 0.055, 0.05], 6)
+    thick = [0.075, 0.058, 0.055, 0.05]
+    b.tube(_BARK, trunk[::3] if low else trunk, thick[::3] if low else thick, 4 if low else 6)
     for side in (-1.0, 1.0):
         lead = np.array(
             [[0, roof - 0.14, 0], [side * span * 0.2, roof, 0.03], [side * span / 2, roof, 0]]
         )
-        b.tube(_BARK, lead, [0.042, 0.034, 0.024], 5)
-    for i, x in enumerate(np.linspace(-0.46, 0.46, 9) * span):  # canes tied across the wires
+        thin = [0.042, 0.034, 0.024]
+        b.tube(_BARK, lead[::2] if low else lead, thin[::2] if low else thin, 3 if low else 5)
+    for i, x in enumerate(
+        np.linspace(-0.46, 0.46, 4 if low else 9) * span
+    ):  # canes tied across the wires
         for side in (-1.0, 1.0):
             reach = wide * rng.uniform(0.38, 0.49)
             end = x + rng.uniform(-0.12, 0.12) + 0.08 * (i % 2)
             cane = np.array([[x, roof, 0], [(x + end) / 2, roof + 0.05, side * reach / 2],
                              [end, roof, side * reach]])  # fmt: skip
-            b.tube(_BARK, cane, [0.010, 0.008, 0.006], 3)
-    xs, zs = np.linspace(-span / 2, span / 2, 6), np.linspace(-wide / 2, wide / 2, 9)
+            fine = [0.014, 0.012, 0.009] if low else [0.010, 0.008, 0.006]
+            b.tube(_BARK, cane[::2] if low else cane, fine[::2] if low else fine, 3)
+    xs = np.linspace(-span / 2, span / 2, 3 if low else 6)
+    zs = np.linspace(-wide / 2, wide / 2, 5 if low else 9) * (1.04 if low else 1.0)
     wave = rng.uniform(-0.05, 0.05, size=(len(zs), len(xs)))
     wave[:, -1] = wave[:, 0]  # the next plant's roof carries on from this one's
     for up, y in ((1.0, roof + 0.16), (-1.0, roof + 0.02)):
@@ -197,30 +224,34 @@ def kiwifruit() -> Model:
              for i, z in enumerate(zs)]
         )  # fmt: skip
         _sheet(b, "leaves_kiwifruit", grid, _v(0, up, 0), 1.0, flip=up > 0)
-    for _ in range(46):  # shoots standing up from the roof
+    for _ in range(18 if low else 46):  # shoots standing up from the roof
         at = _v(rng.uniform(-0.5, 0.5) * span, roof + 0.1, rng.uniform(-0.48, 0.48) * wide)
         a = rng.uniform(0, 2 * math.pi)
         d = _out(a) + UP * rng.uniform(0.15, 0.7)
-        s = rng.uniform(0.5, 0.72)
+        s = rng.uniform(0.5, 0.72) * (1.25 if low else 1.0)
         _card(b, "leaves_kiwifruit_shoot", at, d, UP, (s, s), UP + _out(a) * 0.35)
     for side in (-1.0, 1.0):  # and hanging over the edge into the alley
-        for k in range(8):
+        n = 4 if low else 8
+        for k in range(n):
             at = _v(
-                (k + rng.uniform(0.2, 0.8)) / 8 * span - span / 2, roof + 0.12, side * wide * 0.47
+                (k + rng.uniform(0.2, 0.8)) / n * span - span / 2,
+                roof + 0.12,
+                side * wide * (0.45 if low else 0.47),
             )
             d = _v(rng.uniform(-0.3, 0.3), -rng.uniform(0.5, 1.1), side * 0.5)
             s = rng.uniform(0.45, 0.65)
+            across = s * (1.6 if low else 1.0)
             _card(
                 b,
                 "leaves_kiwifruit_shoot",
                 at,
                 d,
                 _v(0, 0.3, side),
-                (s, s),
+                (s, across),
                 _v(0, 0.6, side),
                 back=True,
             )
-    return b.model("kiwifruit", "generated (crop_models)")
+    return _named(b, "kiwifruit", low)
 
 
 # -- the cards -----------------------------------------------------------------------------
@@ -347,4 +378,10 @@ MODELS: dict[str, Callable[[], Model]] = {
     "grape_vine": grape_vine,
     "hop": hop,
     "kiwifruit": kiwifruit,
+}
+#: The low versions, for rows further off (``<name>_low``).
+MODELS |= {
+    "grape_vine_low": partial(grape_vine, low=True),
+    "hop_low": partial(hop, low=True),
+    "kiwifruit_low": partial(kiwifruit, low=True),
 }
