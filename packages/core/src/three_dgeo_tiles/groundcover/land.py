@@ -37,7 +37,7 @@ from three_dgeo_tiles.landcover import reader as lc_reader
 from three_dgeo_tiles.vegetation import mixes
 
 #: Bump when anything here changes what is placed, so that cached layers are rebuilt.
-LAND_VERSION = "8"
+LAND_VERSION = "9"
 #: The landcover stage's output that this stage reads: its site record, which carries
 #: the digests of the map and the ecoregions, and the country. The map's band of land
 #: classes.
@@ -63,10 +63,11 @@ KEPT_CLEAR = frozenset(
     {"ditch", "drain", "fountain", "reflecting_pool", "swimming_pool", "wastewater"}
 )
 #: The land classes that are planted, each with the share of its lattice cells that hold
-#: a plant when the mix's weights add to one. Forest is an understorey: a low share.
+#: a plant when the mix's weights add to one. Forest is an understorey: under half of
+#: the floor, which is in shade (0.2 before PR #542; the owner found that too thin).
 COVER: dict[str, float] = {
     "bare": 0.15,
-    "forest": 0.2,
+    "forest": 0.45,
     "grassland": 0.7,
     "scrub": 0.6,
     "wetland": 0.7,
@@ -81,6 +82,18 @@ FORM_OF: dict[str, tuple[str, float]] = {
     "purei": ("drift", 1.5),
     "bracken": ("drift", 2.0),
     "crown_fern": ("group", 1.0),
+    # The forest-floor plants: about one plant's width apart (twice the radius the flora
+    # agent gives). Plants that spread as a carpet or thicket are drifts, the others
+    # stand in groups.
+    "bilberry": ("drift", 0.6),
+    "bramble": ("drift", 2.4),
+    "cottongrass": ("drift", 0.6),
+    "prayer_plant": ("drift", 1.4),
+    "sword_fern": ("group", 1.4),
+    "understorey_palm": ("group", 2.0),
+    "vegetable_fern": ("drift", 1.8),
+    "wild_coffee": ("group", 1.2),
+    "woodland_sedge": ("drift", 1.0),
 }
 #: Mapped land uses that are mown, grazed, cropped, paved or built on. The land map can
 #: call such ground grassland (a lawn, a playing field), and knee-high grass there would
