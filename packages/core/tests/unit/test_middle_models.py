@@ -187,6 +187,27 @@ def test_cards_that_all_hang_one_way_keep_the_model_whole(textures: inst.Texture
     assert inst.middle_model(tree, textures) is None
 
 
+def test_tiers_that_blur_are_told_from_tiers_kept_and_from_even_crowns() -> None:
+    d = middle.TIER_DISTANCE_M
+    rows = int(10 / (d * middle._PIXEL))
+    y = np.arange(rows) * d * middle._PIXEL  # metres
+    even = np.ones((1, rows, 40)) * 0.5
+    tiered = even * (1 + np.sign(np.sin(2 * np.pi * y / 0.8)))[None, :, None]
+    assert middle.tiers_blur(tiered, even, d)
+    assert middle.tiers_blur(tiered, 0.5 * tiered + 0.5 * even, d)
+    assert not middle.tiers_blur(tiered, 0.8 * tiered + 0.2 * even, d)
+    assert not middle.tiers_blur(tiered, tiered, d)
+    assert not middle.tiers_blur(even, tiered, d)  # no tiers to lose
+
+
+def test_a_tree_that_loses_its_leaves_among_its_branches_stays_whole(
+    tree: inst.Model, textures: inst.TextureSet, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    assert inst.middle_model(tree, textures) is not None
+    monkeypatch.setattr(middle, "LEAVES_KEPT", 9.0)
+    assert inst.middle_model(tree, textures) is None
+
+
 def test_a_crown_too_thin_or_dense_near_or_far_keeps_the_model_whole(
     textures: inst.TextureSet, monkeypatch: pytest.MonkeyPatch
 ) -> None:

@@ -57,6 +57,13 @@ MOST_CROWN_ENLARGED = 2.5
 #: the same). Repeated on larger cards, such pictures line up in rows over the whole crown
 #: (jacaranda, in the viewer), so a model with them stays whole where a picture repeats.
 ONE_WAY = 0.8
+#: A crown stands in tiers (spruce, hemlock, terminalia) when its cover varies from row to row
+#: by this share of itself, seen from :data:`TIER_DISTANCE_M`. Enlarged cards fill the gaps
+#: between tiers: with less of the variation kept than ``TIERS_KEPT``, the model stays whole.
+TIERED, TIERS_KEPT, TIER_DISTANCE_M, TIER_M = 0.35, 0.65, 45.0, 1.6
+#: The leaves alone cover at least this share of the full ones' at the near distance, or the
+#: model stays whole: where branches make up most of the cover, the total hides lost leaves.
+LEAVES_KEPT = 0.7
 BRANCH_TRIANGLES = 1000
 #: Branches made of rings get more, step by step up to a most, until the bare tree stands
 #: where it did (:func:`moved` at most this) and covers at least this share of what it did.
@@ -420,6 +427,31 @@ def moved(full: F, light: F) -> float:
     return float(np.abs(full - light).sum() / max(full.sum(), 1e-9))
 
 
+def tiers(view: F, distance_m: float) -> list[tuple[F, F]]:
+    """Per half of each picture, the cover of each row, and how far it is from its mean over
+    the rows within :data:`TIER_M`: tiers of branches alternate from one side to the other."""
+    pixel = distance_m * _PIXEL
+    window = max(3, int(TIER_M / pixel) | 1)
+    out = []
+    for picture in view:
+        middle = picture.shape[1] // 2
+        for half in (picture[:, :middle], picture[:, middle:]):
+            row = half.sum(axis=1)
+            mean = np.convolve(row, np.ones(window) / window, "same")
+            out.append((np.asarray(row), np.asarray(row - mean)))
+    return out
+
+
+def tiers_blur(full: F, light: F, distance_m: float) -> bool:
+    """Whether the full crown stands in tiers and the light one loses them."""
+    a, b = tiers(full, distance_m), tiers(light, distance_m)
+    varies = sum(float((d * d).sum()) for _, d in a)
+    if varies <= TIERED**2 * sum(float((r * r).sum()) for r, _ in a):
+        return False
+    same = sum(float((d * e).sum()) for (_, d), (_, e) in zip(a, b, strict=True))
+    return same < TIERS_KEPT * varies
+
+
 def slim_until_still(q: Part, tubes: Sequence[tuple[F, F, F]], share: float) -> Part:
     """:func:`slim_tubes` with ``share`` of the branches' triangles, and more when the
     branches would stand elsewhere, or be too few, without."""
@@ -563,7 +595,8 @@ def middle_parts(
     """The parts of the middle version, in the model's order, or None when the model
     would hardly get lighter, its blades far too wide (:data:`WIDEST_BLADE`) or its cards
     far too large (:data:`MOST_CROWN_ENLARGED`, :data:`ONE_WAY`),
-    or its crown too thin or dense near or far.
+    its crown too thin or dense near or far, its leaves too few (:data:`LEAVES_KEPT`) or its
+    tiers blurred (:data:`TIERED`).
 
     Parts whose names start with ``seasonal`` (flowers, fruit) are thinned and enlarged as
     the leaves are, but don't count towards the crown."""
@@ -638,7 +671,13 @@ def middle_parts(
         best = min((lo, hi), key=lambda k: (abs(off(k)), k))
         return at(best), best, seen[best]
 
-    full = tree(parts)
+    def leaves(ps: Sequence[Part]) -> float:
+        """What the leaves cover without the branches, at the near distance."""
+        own = [q for q, wood in zip(ps, is_bark, strict=True) if not wood]
+        own = [q for q in own if not q.name.startswith(seasonal)]
+        return float(cover(own, cutout, CROWN_DISTANCES_M[0]).sum())
+
+    full, all_leaves = tree(parts), leaves(parts)
     out: list[Part] = []
     wide, uneven, scale = False, False, 1.0
     for most in range(CARD_TRIANGLES, MOST_CARD_TRIANGLES + 1, CARD_STEP):
@@ -646,12 +685,19 @@ def middle_parts(
         out, scale, views = with_crown(share)
         wide = bladed and scale**2 > WIDEST_BLADE
         uneven = not all(CROWN_COVER[0] <= k <= CROWN_COVER[1] for k in shares(views))
+        uneven = uneven or leaves(out) < LEAVES_KEPT * all_leaves
         elsewhere = [moved(a, b) for a, b in zip(full, views, strict=True)]
         still = sum(elsewhere) / len(elsewhere) <= CROWN_MOVED
         if share >= 1.0 or (still and scale <= CROWN_ENLARGED and not wide and not uneven):
             break
     most_enlarged = 1.5 if one_way else MOST_CROWN_ENLARGED  # from 1.5 a picture repeats
     if wide or uneven or (not bladed and scale >= most_enlarged):
+        return None
+    near = [
+        cover([q for q in ps if not q.name.startswith(seasonal)], cutout, TIER_DISTANCE_M)
+        for ps in (parts, out)
+    ]
+    if tiers_blur(near[0], near[1], TIER_DISTANCE_M):
         return None
     kept = sum(len(q.indices) for q in out) / sum(len(q.indices) for q in parts)
     return tuple(out) if kept <= MOST_KEPT else None
