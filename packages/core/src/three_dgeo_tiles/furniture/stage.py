@@ -145,7 +145,7 @@ class FurnitureStage:
     name = "furniture"
     writes_glb = True
     # 4: a short bridge from ground to ground stays out of the trees (ADR 0020)
-    algorithm_version = "4"
+    algorithm_version = "5"
     writes_tileset = True
     upstream: tuple[str, ...] = ("prepare", "features", "terrain")
     #: ADR 0134: the bays of the kerbside parking strips, where the transport stage

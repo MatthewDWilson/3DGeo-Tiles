@@ -213,7 +213,7 @@ class BarriersStage:
     # 6: mapped walls and fences on a bridge stand on its deck
     # 9: rule lines stop at the channels drawn for water lines
     # 10: a short bridge from ground to ground stays out of the trees (ADR 0020)
-    algorithm_version = "10"
+    algorithm_version = "11"
     writes_tileset = True  # tiles.version enters the fingerprint (ADR 0087)
     upstream: tuple[str, ...] = ("prepare", "features", "terrain")
     # The porch footprints of the buildings stage (review on #327), only when it wrote

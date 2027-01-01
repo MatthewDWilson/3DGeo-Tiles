@@ -175,6 +175,16 @@ Heights here are above the vertical datum. Over all moved decks, 131 ends moved 
 
 **Limits.** Three decks end up more than 0.5 m further from their points: `cf5cd9a6` (Jacobs Ladder Bridge, 4 m long, from 1.4 to 2.7 m) and `dbebfc4f` (7 m long, from 1.7 to 2.4 m), both at Auckland with points at two levels, and the stairs `803cc9fc` (Auckland), which have no bridge flag and so keep the 8% limit. The deck surface follows a mapped line, so where that line runs beside its bridge the height is that of the nearest bridge points.
 
+## Amendment, 1 January 2027: stairs that the survey marks are not smoothed
+
+**Problem** (register row 79, issue #361). Step 3 of the profile is a rolling median over five stations (10 m). It removes lamp posts and vehicles, and it also takes off the top and the bottom of a climb. Nine stairs at Auckland that climb 4.2 to 7.2 m got 67 to 87% of it. The stairs `a958c01d` at Basel, 5 m long, climb 3.5 m to a footbridge and were drawn with 0.8 m.
+
+**Decision.** Stairs whose height comes from the survey's own bridge points (`deck_source`) have no rolling median: there is nothing but the stairs in that surface. A station without marks counts only if it lies no steeper than `max_grade_stairs` from every marked station (`reachable`). The others are interpolated, or take the height of the nearest station that counts. Other decks, and stairs that the survey doesn't mark, stay as they were.
+
+**Why not only leave out the median.** At `5acc6e54` (Auckland) one station beside the marks has the ground 7 m below. Without the median, the slope limit then pulled the whole stairway down to the ground.
+
+**Evidence.** 25 stairs at Auckland, Zurich and Basel are marked at half of their stations or more. Against the marks, 22 come closer, one stays, and two long ones at Zurich get worse by 0.02 and 0.08 m on average (`62f6830a`, `5c2d1f07`: a second deck crosses or joins them). The median of their mean errors falls from 0.34 to 0.00 m. The marks are also what the new rule reads, so this shows that the profile keeps what was measured, not that the survey is right.
+
 ## Amendment, 1 January 2027: short bridges from ground to ground stay out of the trees
 
 **Problem** (register row 71, issue #361). Where the survey does not mark a bridge, its height comes from the surface model (DSM), and under trees that is the treetops. The grade limit does not help when trees cover the whole deck, because there is no lower station to start from. Five footbridges at Emmendingen, the first ones reported, were drawn 2 to 7 m up, and a footbridge in Christchurch 31 m up.

@@ -36,6 +36,7 @@ from three_dgeo_tiles.transport.bridges import (
     open_roofs_on_decks,
     profile_sampler,
     range_kind,
+    reachable,
     skirt,
     split_parts,
 )
@@ -591,6 +592,77 @@ def test_a_crossing_that_the_survey_marks_is_measured(tmp_path: Path) -> None:
     p = deck_profile(line, 2.0, probe, flat, TCFG["bridges"], crossing=True)
     assert p.z[2] == pytest.approx(12.0)
     assert p.lowered_m == 0.0
+
+
+def test_short_stairs_that_the_survey_marks_keep_their_whole_climb(tmp_path: Path) -> None:
+    """The stairs ``a958c01d`` at Basel climb 3.5 m over 5 m to a footbridge. The median over
+    five stations made them almost level (register row 79)."""
+    line = shapely.LineString([(10, 10), (15, 10)])
+    x = np.arange(30) + 0.5
+    climb = np.broadcast_to(20.0 + 0.7 * np.clip(x - 10, 0, 5), (20, 30)).astype(np.float32)
+    marks = np.stack([climb, climb])
+
+    def write(name: str, bands: np.ndarray) -> str:
+        path = tmp_path / f"{name}.tif"
+        with rasterio.open(
+            path, "w", driver="GTiff", width=30, height=20, count=len(bands), dtype="float32",
+            transform=from_origin(0, 20, 1, 1), nodata=-9999.0,
+        ) as ds:  # fmt: skip
+            ds.write(bands)
+        return str(path)
+
+    def flat(x: object, y: object) -> np.ndarray:
+        return np.full(len(np.asarray(x)), 10.0)
+
+    def heights(deck: np.ndarray, grade: float = 0.8) -> np.ndarray:
+        probe = DeckProbe([write("dsm", climb[None]), write("deck", deck)], (0, 0, 30, 20))
+        cfg = {**TCFG["bridges"], "max_grade_stairs": grade}
+        return deck_profile(line, 2.0, probe, flat, cfg, stairs=True).z
+
+    z = heights(marks)
+    assert z[-1] - z[0] > 2.7
+    # without marks the surface model may hold a tree or a railing: smoothed as before
+    bare = heights(np.full_like(marks, -9999.0))
+    assert bare[-1] - bare[0] < 1.5
+    # the ground beside the marks is not the stairs, and must not pull them down
+    beside = marks.copy()
+    beside[0, :, :12] = -9999.0
+    beside[1, :, :12] = 10.0
+    z = heights(beside)
+    assert z.min() > 21.0 and z[-1] > 23.0
+
+
+def test_stairs_without_a_usable_mark_are_still_smoothed(tmp_path: Path) -> None:
+    """Marks over half of the stairs, but none with a height: the rest is no better than the
+    surface model, so a railing of 1.5 m in it must not become a step."""
+    marked = np.full((20, 30), -9999.0, dtype=np.float32)
+    marked[:, :16] = 20.0
+    surface = np.full((20, 30), -9999.0, dtype=np.float32)
+    surface[:, 16:] = 20.0
+    surface[:, 21] = 21.5
+    files = []
+    for name, bands in (("dsm", surface[None]), ("deck", np.stack([marked, surface]))):
+        files.append(str(tmp_path / f"{name}.tif"))
+        with rasterio.open(
+            files[-1], "w", driver="GTiff", width=30, height=20, count=len(bands),
+            dtype="float32", transform=from_origin(0, 20, 1, 1), nodata=-9999.0,
+        ) as ds:  # fmt: skip
+            ds.write(bands)
+
+    def flat(x: object, y: object) -> np.ndarray:
+        return np.full(len(np.asarray(x)), 10.0)
+
+    line = shapely.LineString([(5, 10), (25, 10)])
+    probe = DeckProbe(files, (0, 0, 30, 20))
+    p = deck_profile(line, 2.0, probe, flat, TCFG["bridges"], stairs=True)
+    assert p.z == pytest.approx(20.0)
+
+
+def test_reachable_keeps_the_marks_and_what_the_stairs_can_reach() -> None:
+    st = np.arange(5) * 2.0
+    z = np.array([3.0, np.nan, 5.0, 6.0, 14.0])
+    marked = np.array([False, False, True, True, False])
+    assert reachable(st, z, marked, 0.8).tolist() == [True, False, True, True, False]
 
 
 def test_every_stage_measures_a_crossing_alike() -> None:

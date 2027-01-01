@@ -34,6 +34,10 @@ it in from the stations without a roof.
 **A short bridge under trees** has the same trouble over its whole length: the DSM is the
 treetops, and there is no lower station to limit it. Where the mapped roads say that both
 its ends are on the ground (:func:`mark_crossings`), the deck starts and ends there.
+
+**Stairs that the survey marks** are not smoothed: the rolling median takes off the top and
+the bottom of a climb, and stairs of 5 m came out almost level. :func:`reachable` leaves out
+the stations beside the marks that the stairs could not reach.
 """
 
 from __future__ import annotations
@@ -57,6 +61,7 @@ from three_dgeo_tiles.surfaces import clamped_window
 
 FloatArray = npt.NDArray[np.float64]
 IndexArray = npt.NDArray[np.int64]
+BoolArray = npt.NDArray[np.bool_]
 
 GROUND, DECK, TUNNEL = "ground", "deck", "tunnel"
 #: The key under which :func:`mark_crossings` leaves the start of each short bridge from
@@ -414,6 +419,15 @@ def deck_source(
     return dsm.surface, steep if stairs else slope_limit(cfg, "max_grade_marked")
 
 
+def reachable(st: FloatArray, z: FloatArray, marked: BoolArray, grade: float) -> BoolArray:
+    """Which stations of a stairway to measure: the ``marked`` ones, and of the others those
+    that lie no steeper than ``grade`` from every marked one. The rest saw the ground below
+    the stairs, or a tree or a roof above them."""
+    rise = np.abs(z[:, None] - z[marked][None, :])
+    near = rise <= grade * np.abs(st[:, None] - st[marked][None, :]) + 1e-6
+    return np.asarray(marked | (np.isfinite(z) & near.all(axis=1)), dtype=bool)
+
+
 def crossing_limit(
     line: BaseGeometry,
     st: FloatArray,
@@ -447,9 +461,9 @@ def deck_profile(
     crossing: bool = False,
 ) -> DeckProfile:
     """Measure the deck profile of one bridge part (module docstring). Its surface and its
-    steepest slope come from :func:`deck_source`. ``crossing``: a short bridge with both
-    ends on the ground, which :func:`crossing_limit` keeps out of the trees, unless the
-    survey marks it."""
+    steepest slope come from :func:`deck_source`. ``stairs`` that the survey marks are not
+    smoothed (:func:`reachable`). ``crossing``: a short bridge with both ends on the ground,
+    which :func:`crossing_limit` keeps out of the trees, unless the survey marks it."""
     st, cx, cy, xs, ys = _stations(line, width_m, cfg)
     surface, grade = deck_source(line, width_m, dsm, cfg, stairs)
     rule = cfg.get("crossing") if crossing and surface is dsm else None
@@ -461,9 +475,17 @@ def deck_profile(
         raw[good] = np.nanmedian(vals[good], axis=1)
     ground = np.asarray(dem(cx, cy), dtype=np.float64)
     share = float(good.mean())
+    marks = dsm.marked if stairs and surface is not dsm and isinstance(dsm, DeckProbe) else None
+    on_marks = False
+    if marks is not None:
+        marked = good & np.isfinite(marks(xs.ravel(), ys.ravel())).reshape(xs.shape).any(axis=1)
+        on_marks = bool(marked.any())  # without one there is nothing to go by: smoothed
+        if on_marks:
+            good &= reachable(st, raw, marked, grade)
     if good.sum() >= 1:
         z = np.interp(st, st[good], raw[good])
-        z = _rolling_median(z, int(cfg["median_window"]))
+        if not on_marks:
+            z = _rolling_median(z, int(cfg["median_window"]))
         source = "dsm_median"
     else:
         z = np.interp(st, [0.0, length], [ground[0], ground[-1]])
