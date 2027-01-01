@@ -2,6 +2,11 @@
 
 All notable changes to 3DGeo-Tiles are recorded here. The format loosely follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions follow [Semantic Versioning](https://semver.org); see `VERSIONING.md` for the project's policy and why it starts at 0.1.0.
 
+## [0.323.0] — 2027-01-02
+
+### Changed
+- **A denser forest understorey, and the other forest-floor plants placed by the land map (ADR 0135 amendment; follows #401).** With `vegetation.species_from_land` on, forest land now plants 45% of its lattice (20% before), as the owner asked for more ferns in the understorey, and the ground cover stage places the nine forest-floor plants of the plant library beside the two ferns, each with its own spacing: bilberry, bramble, cottongrass, woodland sedge and sword fern for temperate and boreal forest, and prayer plant, wild coffee, understorey palm and vegetable fern for tropical forest. Which plants a site gets is decided by its plant mix, so none of the nine appears at a New Zealand site. Kaiapoi: 7,939 forest ferns (4,094 before). Emmendingen: woodland sedge 322, crown fern 123, bracken 44, bramble 33, and no tropical plant. Tapajós: prayer plant 21,093, wild coffee 12,942, vegetable fern 7,225, understorey palm 3,621, and no temperate plant. Validator 0 errors and 0 warnings at the three sites. Limits: the budgets are unchanged, so a large forest is still planted thinly (Tapajós: 170,120 of 230,120 candidates dropped by the site limit of 60,000), and the canopy rule needs a surface model. With the switch off nothing changes.
+
 ## [0.322.0] — 2027-01-01
 
 ### Changed
