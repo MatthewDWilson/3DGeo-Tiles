@@ -1,0 +1,170 @@
+{
+ "name": "mcleans_mansion",
+ "title": "McLean's Mansion (Holly Lea)",
+ "city": "Christchurch",
+ "country": "NZL",
+ "completed": 1900,
+ "ids": {
+  "osm": [
+   "w101729601"
+  ],
+  "wikidata": "Q15252558",
+  "overture": [
+   "70aa018c-ab32-48b3-a82e-2270c9df64ad"
+  ]
+ },
+ "anchor": {
+  "lon": 172.6385923,
+  "lat": -43.5223323,
+  "region": "nz",
+  "horizontal_crs": "EPSG:2193",
+  "easting": 1570793.0,
+  "northing": 5181115.0,
+  "vertical_crs": "EPSG:7839",
+  "height_m": 5.8,
+  "height_reference": "NZVD2016; the ground at the foot of the front steps. Beside the walls the ground lies between about 5.2 m and 6.1 m",
+  "method": "A whole-metre point near the middle of the building. The direction comes from the slopes of 21 roof planes in LiDAR"
+ },
+ "height_m": 22.5,
+ "model_licence": "CC-BY-4.0",
+ "model_credit": "3DGeo-Tiles building models",
+ "capture_method": "Measured from LiDAR and modelled in code.",
+ "made_by": "Written as code by the project's docs agent (Claude Opus 5.6) from the inputs listed here, 1 January 2027. No other 3D model was used or opened.",
+ "inputs": [
+  {
+   "kind": "lidar",
+   "title": "Christchurch, Canterbury, New Zealand 2020-2021 LiDAR (NZ20_Canterbury), tile CL2_BX24_2020_1000_1315",
+   "author": "Christchurch City Council and Environment Canterbury Regional Council (copyright), Toitū Te Whenua Land Information New Zealand; collected by Landpro; distributed by OpenTopography and LINZ",
+   "licence": "CC-BY-4.0",
+   "url": "https://doi.org/10.5069/G9KD1W3T",
+   "date": "2021-01-23 to 2021-01-25 UTC (from the time stamps of the points)",
+   "used_for": "position and direction; every roof, the towers and domes, the gable, the parapets, the cornices, the porch, the steps; the heights and distances from which the cameras of the photographs were worked out"
+  },
+  {
+   "kind": "lidar",
+   "title": "Canterbury - Christchurch LiDAR 1m DSM (2024-2025), tile BX24_10000_0202",
+   "author": "Toitū Te Whenua Land Information New Zealand, Aerial Surveys, Environment Canterbury",
+   "licence": "CC-BY-4.0",
+   "url": "https://nz-elevation.s3-ap-southeast-2.amazonaws.com/canterbury/christchurch_2024-2025/dsm_1m/2193/collection.json",
+   "date": "2024-12-09 to 2025-01-19",
+   "used_for": "a check of the roofs after the model was made"
+  },
+  {
+   "kind": "photograph",
+   "title": "Christchurch 0.075m Urban Aerial Photos (2025), tile BX24_500_025029",
+   "author": "Toitū Te Whenua Land Information New Zealand, Aerial Surveys, Environment Canterbury",
+   "licence": "CC-BY-4.0",
+   "url": "https://nz-imagery.s3-ap-southeast-2.amazonaws.com/canterbury/christchurch_2025_0.075m/rgb/2193/collection.json",
+   "date": "2025-03-14 to 2025-03-15 (UTC)",
+   "used_for": "viewed: the colours, the skylights, the steps on both sides, and that there are no chimneys",
+   "sha1": "b2d5190ad8f8892fda6001c2adfa2db227d42e74"
+  },
+  {
+   "kind": "photograph",
+   "title": "Holly Lea, 1956.jpg",
+   "author": "Photographer unidentified",
+   "licence": "public domain",
+   "url": "https://commons.wikimedia.org/wiki/File:Holly_Lea,_1956.jpg",
+   "date": "1956",
+   "used_for": "measured, with its camera worked out from LiDAR: the front with its windows, gable and porch",
+   "sha1": "d92ccff43acd94d6a2ad08e25e6e3a3ce408ab04"
+  },
+  {
+   "kind": "photograph",
+   "title": "McLean's Mansion by Radcliffe.jpg",
+   "author": "Frederick George Radcliffe (1863–1923)",
+   "licence": "public domain",
+   "url": "https://commons.wikimedia.org/wiki/File:McLean%27s_Mansion_by_Radcliffe.jpg",
+   "date": "between 1910 and 1919",
+   "used_for": "measured, with its camera worked out from LiDAR: the windows of the right side and of the towers",
+   "sha1": "4e202abde7c2bf4da199c1bdfb97a1893b311b19"
+  },
+  {
+   "kind": "dimension",
+   "title": "McLean's Mansion - Holly Lea.jpg",
+   "author": "Archives New Zealand",
+   "licence": "CC-BY-2.0",
+   "url": "https://commons.wikimedia.org/wiki/File:McLean%27s_Mansion_-_Holly_Lea.jpg",
+   "date": "March 1899",
+   "used_for": "measured: the floors, the storey heights and the string courses, on the architect's own section of the house (sheet 4, scale 4 feet to an inch)",
+   "sha1": "53800806e6bee068d972ec7916be30ad713f0e8e"
+  },
+  {
+   "kind": "photograph",
+   "title": "McLean's Mansion - Holly Lea - 36550998826.jpg",
+   "author": "Archives New Zealand",
+   "licence": "CC-BY-2.0",
+   "url": "https://commons.wikimedia.org/wiki/File:McLean%27s_Mansion_-_Holly_Lea_-_36550998826.jpg",
+   "date": "about 1900",
+   "used_for": "viewed: the frame while the house was being built",
+   "sha1": "4d3df4761e03f142eaa4ca733f87c382c3e1ff9d"
+  },
+  {
+   "kind": "photograph",
+   "title": "McLean's Mansion by Radcliffe 02.jpg",
+   "author": "Frederick George Radcliffe (1863–1923)",
+   "licence": "public domain",
+   "url": "https://commons.wikimedia.org/wiki/File:McLean%27s_Mansion_by_Radcliffe_02.jpg",
+   "date": "between 1910 and 1919",
+   "used_for": "viewed: the front among its trees",
+   "sha1": "42b3f8eda6313115b44610405afc69b97438cfcb"
+  }
+ ],
+ "accuracy": [
+  "All 36,132 LiDAR points of January 2021 that count as building, within 0.6 m of the map outline: a median of 0.04 m and an RMSE of 0.07 m, measured in any direction; 90% are within 0.11 m. We left out 112 points of trees beside the back of the left side. Measured only to surfaces that aren't inside another part, the RMSE is 0.08 m. The model was shaped from the same points, so this isn't an independent test.",
+  "By part, as RMSE: 0.06 m on the towers and domes (5,113 points), 0.07 m on the parapets and cornices (15,264), 0.05 m on the porch (798) and 0.08 m on the low rooms at the back (3,584).",
+  "A check with a survey that wasn't used for the shape (a 1 m grid of December 2024 and January 2025), on 871 cells of the roofs, after taking away the offset between the two surveys (0.1 m). 85% of the cells are within 0.25 m of the model, and 93% within 0.5 m. The points of 2021 themselves reach 82% and 90% on the same cells, so the grid can't show much more than that.",
+  "The floors: the architect's section of 1899, scaled on the distance between its two ridges, puts the ground floor at 7.0 m and the first floor at 12.05 m. LiDAR has the deck of the porch at 12.0 m.",
+  "The openings: measured in two photographs whose cameras fit the LiDAR to about 1.5 pixels or better. Those on the front are of 1956, and those on the right side and the sides of the towers are of the 1910s. We found no recent open photograph of the walls.",
+  "The left side: no open photograph shows it. Its walls mirror the right side in LiDAR to within about 0.1 m, so it has the same windows. That is an assumption.",
+  "The back and the court: no open photograph shows them. Their walls are plain in the model, without windows and doors.",
+  "The steps on the two sides: from LiDAR and the aerial photograph of 2025. The door at the head of each is inferred from the steps.",
+  "The chimneys of the 1910s are gone in LiDAR and in the aerial photograph, so the model has none. The iron fire stairs of the old photographs are gone too. The finials on the domes reached about 27 m in 1956; LiDAR shows nothing above 25.9 m, so they are short here.",
+  "The map outline lies up to about 0.6 m too far to the south. The model follows LiDAR.",
+  "Simplified: the brackets are plain corners, and the balusters are three-sided and a little further apart than the real ones. The zigzag ribs on the domes, the weatherboards, the carved heads of some windows and the ornament in the gable are left out.",
+  "Left out: the downpipes, the garden and its walls, and the signs.",
+  "Colours: judged from the aerial photograph of March 2025, which shows white woodwork, grey roofs and grey domes. The restoration wasn't finished then, so the colours may have changed."
+ ],
+ "rights": {
+  "architects": [
+   {
+    "name": "Robert William England",
+    "died": 1908,
+    "note": "Signed the drawings of March 1899. Heritage New Zealand Pouhere Taonga (List No. 300) names the partnership of Robert William and Edward Herbert England."
+   },
+   {
+    "name": "Edward Herbert England",
+    "died": 1953,
+    "note": "Robert's brother and partner. Born in 1875, died about 1953, says Wikipedia's page on Robert England."
+   }
+  ],
+  "design_copyright": "Expired. Robert England died in 1908. If his brother Edward had a part, he died about 1953, also more than 70 years ago. The house was repaired and restored after the earthquake of 2011. The pages we read describe new foundations, a steel frame inside, a new roof and repaired windows, and none of them names a designer or a new part on the outside. If the restoration holds anything new, the building stands in the open as a work of architecture, and freedom of panorama is the ground for that, as the owner of the project accepted for other buildings.",
+  "panorama_table": "Wikimedia Commons, Freedom of panorama table, New Zealand, Buildings: yes (read 31 December 2026). Needed only for anything new in the restoration.",
+  "heritage_law": "On the New Zealand Heritage List as No. 300, Historic Place Category 1, entered 7 April 1983. The list covers work on the building, not models of it.",
+  "trademarks": "Not searched yet. The New Zealand register asks for a captcha, and we don't get round those. The project's owner makes the search by hand (row T54 of issue #361).",
+  "other": "The architect's drawing is public on Commons under CC BY 2.0, from Archives New Zealand, and its author died in 1908. The photograph of 1956 is by an unknown photographer. Commons marks it as public domain in New Zealand, where the term for such a photograph, 50 years, ended in 2006. It may still be in copyright in the United States; we only measured from it, and no part of it is in the model. F. G. Radcliffe, who took the two photographs of the 1910s, died in 1923. None of the pages we read says anything about the Māori history of the site, and none calls it a wāhi tapu.",
+  "owner_terms": "The McLean's Mansion Charitable Trust bought the house in 2018 and offered it for sale in May 2025 (RNZ, 23 May 2025). The agent's page shows a \"sold\" mark, and we don't know who owns it now. We found no terms about pictures of the outside.",
+  "archived": "Copies of the photographs' licence details, read on 1 January 2027, are kept by the docs agent outside the repository."
+ },
+ "decision": {
+  "outcome": "use with conditions",
+  "design": "expired",
+  "opt_in": true,
+  "remove_on_request": true,
+  "release_alone": "after letters",
+  "conditions": [
+   "A letter goes to the building's owner before the model is released on its own, for example on Zenodo.",
+   "The building's name and shape are not used in the project's branding, product names, logos or thumbnails, and nothing suggests that its owner endorses the project."
+  ],
+  "filled_by": "docs agent, 1 January 2027",
+  "approved_by": null,
+  "second_check": null,
+  "open_points": [
+   "The project's owner has not seen this model yet.",
+   "Who designed the restoration after the earthquake isn't known, nor whether it changed anything on the outside. The letter asks.",
+   "The left side's windows are an assumption, and the back has none. The letter asks for photographs.",
+   "The search of New Zealand's trade mark register, which the project's owner makes (row T54 of issue #361)."
+  ]
+ },
+ "checked": "2027-01-01"
+}

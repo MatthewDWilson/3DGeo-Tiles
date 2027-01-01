@@ -69,6 +69,7 @@ DIGESTS = {
     "landing_service_building_timaru": "e037b0b8229fa878",
     "st_gerards_wellington": "d88f871cef8f2389",
     "mansion_house_kawau": "fefcb4f08a8cd8ba",
+    "mcleans_mansion": "eb1e521a17352dfc",
 }
 
 
@@ -1266,6 +1267,26 @@ def test_mansion_house_matches_its_measurements() -> None:
     assert reach == pytest.approx(6.0 / np.cos(np.pi / 8), abs=0.15), "half an octagon, 6 m deep"
     court = [q.vertices for q in m.solids if (q.vertices[:, :2].min(0) < (3.0, 6.0)).all() and (q.vertices[:, :2].max(0) > (3.0, 6.0)).all()]  # noqa: E501  # fmt: skip
     assert not court, "the court lies open to the sky"
+
+
+def test_mcleans_mansion_matches_its_measurements() -> None:
+    """The ridges, the domes and the parapet from LiDAR, and the windows from photographs, in the
+    building's own axes: x to the right seen from the street, y into the house."""
+    m = models.build("mcleans_mansion").placed(-90.0, (0, 0), 0).placed(0, (0, 0), -5.8)
+    v = {n: np.concatenate([q.vertices for q in m.solids if q.material == n]) for n in ("roof", "lead", "white", "glass")}  # noqa: E501  # fmt: skip
+    for x, y, z in ((-6.4, 14.95, 19.8), (9.54, 11.25, 19.8), (-4.0, -13.85, 20.58), (1.57, -10.67, 20.0), (0.33, -3.49, 20.25), (-7.35, 21.72, 12.2)):  # noqa: E501  # fmt: skip
+        near = v["roof"][np.hypot(v["roof"][:, 0] - x, v["roof"][:, 1] - y) < 0.1]
+        assert near[:, 2].max() == pytest.approx(z, abs=0.02), (x, y)
+    for x in (-6.84, 9.98):
+        dome = v["lead"][np.abs(v["lead"][:, 0] - x) < 3]
+        assert dome[:, 2].max() == pytest.approx(25.38, abs=0.02)
+        assert np.ptp(dome[:, 1]) == pytest.approx(8.04, abs=0.05), "the eave from front to back"
+    top = v["white"][(v["white"][:, 1] > 15.5) & (v["white"][:, 0] < -2)]
+    assert top[:, 2].max() == pytest.approx(17.95, abs=0.02), "the balustrade of the left back part"
+    sides = [sorted(np.round(np.abs(v["glass"][s * (v["glass"][:, 0] - 1.57) > 10.3][:, 1]), 2)) for s in (-1, 1)]  # noqa: E501  # fmt: skip
+    assert sides[0] == pytest.approx(sides[1], abs=0.011), "the left side repeats the right"
+    court = [q for q in m.solids if (q.vertices[:, :2].min(0) < (3.0, 10.0)).all() and (q.vertices[:, :2].max(0) > (3.0, 10.0)).all()]  # noqa: E501  # fmt: skip
+    assert all(q.material in ("white", "stone") for q in court), "the court lies open"
 
 
 def test_parliament_house_pavilion_has_its_roof_below_its_parapet() -> None:

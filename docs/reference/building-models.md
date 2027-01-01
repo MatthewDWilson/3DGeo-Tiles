@@ -59,6 +59,7 @@ Models of well-known buildings that the project has made itself. [ADR 0156](../d
 | Landing Service Building | Timaru | 0.10 m in any direction; on an earlier survey, 75% of the cells of the roofs are within 0.25 m | 0.24 m; 69% of the cells | 4,312 | No designer known; the lantern and a small block may be recent: opt-in, removed on request |
 | St Gerard's Church and Monastery | Wellington | 0.11 m in any direction; on a later survey, 95% of the cells of the roofs are within 0.25 m | 0.29 m; 89% of the cells | 10,152 | Design out of copyright; later windows by an unknown designer: opt-in, removed on request |
 | Mansion House | Kawau Island | 0.10 m in any direction; on an earlier survey, 84% of the cells of the roofs are within 0.25 m | 0.30 m; 78% of the cells | 14,830 | Design out of copyright; restoration by an unknown designer: opt-in, removed on request |
+| McLean's Mansion (Holly Lea) | Christchurch | 0.07 m in any direction; on a later survey, 85% of the cells of the roofs are within 0.25 m | 0.30 m; 82% of the cells | 14,928 | Design out of copyright; restoration by an unknown designer: opt-in, removed on request |
 | ChristChurch Cathedral, before the 2011 earthquakes (the default) | Christchurch | 0.18 m on the roofs that still stand | 0.21 m on the same roofs; no tower or west front, which are gone | 14,698 | Out of copyright; opt-in and removed on request |
 | ChristChurch Cathedral, as surveyed in December 2024 | Christchurch | 0.15 m (median, not RMSE) from a 1 m grid | 0.31 m (median) | 7,954 | As above |
 
@@ -1387,3 +1388,31 @@ Distance from the LiDAR points of June and July 2024, without the ground and the
 - **What it adds:** the two verandahs, the bay with its tall windows, the vented chimneys, the small tower with its outside stair, the curved iron roof along the old wing, and the galleries.
 - **The map outline is off:** it is about 1 m too far to the west, and it still shows a small shed that is gone. The model follows LiDAR.
 - **Simplified:** the iron lace is plain brackets and bars, and the turned balusters are square.
+
+## McLean's Mansion, Christchurch
+
+![Left: a grey block with jagged lumps where the towers stand. Right: the model, a white wooden mansion with two domed towers, a shaped gable between them, a porch on columns, many-sided bays and a balustrade all round](../evidence/building-models/mcleans-mansion-current-code.jpg)
+
+*Left: what the code makes today from the same LiDAR. Right: the model, from Manchester Street. Drawn with a simple script, not in the viewer. LiDAR: Christchurch City Council, Environment Canterbury and Toitū Te Whenua Land Information New Zealand, CC BY 4.0.*
+
+A wooden house of 53 rooms, built in kauri in 1899 and 1900 for Allan McLean, to a design by Robert William England. It was called Holly Lea at first. The earthquake of 2011 damaged it. A trust bought it in 2018 and restored most of it.
+
+Distance from the LiDAR points of January 2021 that count as building, in any direction, in metres:
+
+| Part | Points | The model, RMSE | Today's code, RMSE |
+|---|---|---|---|
+| All points | 36,132 | 0.07 | 0.30 |
+| The towers and domes | 5,113 | 0.06 | 0.37 |
+| The parapets and cornices | 15,264 | 0.07 | 0.36 |
+| The porch | 798 | 0.05 | 0.36 |
+| The low rooms at the back | 3,584 | 0.08 | 0.34 |
+
+- **An independent check:** on a 1 m grid of December 2024 and January 2025, which wasn't used for the shape, 85% of 871 cells of the roofs are within 0.25 m of the model, and 82% of today's shape. The points of 2021 themselves reach 82% on the same cells, so the grid can't show much more than that.
+- **The architect's own drawing:** England's section of March 1899 gives the floors and the string courses. Scaled on its two ridges, it puts the first floor at 12.05 m, and LiDAR has the deck of the porch at 12.0 m.
+- **The windows:** the front comes from a photograph of 1956, and the right side from one of the 1910s. Their cameras were worked out from LiDAR. We found no recent open photograph of the walls.
+- **The left side is an assumption:** its walls mirror the right side in LiDAR, so it has the same windows. No open photograph shows it.
+- **The back and the court are plain:** no open photograph shows their windows and doors.
+- **What is gone:** the chimneys and the iron fire stairs of the old photographs. LiDAR and an aerial photograph of March 2025 show neither.
+- **What it adds:** the two towers with their domes, the shaped gable, the porch on its columns, the bays, the balustrade, the skylights, and three flights of steps.
+- **Colours:** from the aerial photograph of March 2025. The restoration wasn't finished then.
+- **Simplified:** the brackets are plain corners, the balusters are three-sided, and the zigzag ribs of the domes are left out.
