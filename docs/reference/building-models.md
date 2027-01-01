@@ -74,6 +74,7 @@ Models of well-known buildings that the project has made itself. [ADR 0156](../d
 | Ewelme Cottage | Auckland | 0.06 m in any direction | 0.95 m | 8,572 | Design out of copyright: opt-in, removed on request |
 | Church of St John the Baptist | Auckland | 0.04 m in any direction | 0.26 m | 9,760 | Design out of copyright, with small later parts by unknown designers: opt-in, removed on request |
 | Minniesdale Chapel | Wharehine | 0.04 m in any direction | 0.45 m, a flat block: the survey calls this roof vegetation | 3,458 | Design out of copyright: opt-in, removed on request |
+| Ponsonby Post Office (former) | Auckland | 0.12 m in any direction | 0.62 m | 14,964 | Design out of copyright: opt-in, removed on request |
 | ChristChurch Cathedral, before the 2011 earthquakes (the default) | Christchurch | 0.18 m on the roofs that still stand | 0.21 m on the same roofs; no tower or west front, which are gone | 14,698 | Out of copyright; opt-in and removed on request |
 | ChristChurch Cathedral, as surveyed in December 2024 | Christchurch | 0.15 m (median, not RMSE) from a 1 m grid | 0.31 m (median) | 7,954 | As above |
 
@@ -1790,3 +1791,28 @@ Distance from the LiDAR points of 2024, in any direction, in metres:
 - **Rights:** nobody knows for certain who designed it. Heritage New Zealand names Brookes as a possibility; he died in 1889.
 - **Not seen:** the back and the left side from outside, and the door to the room under the chapel, which the model leaves out.
 - **Left out:** the sign, the coloured panes, the water tank, the solar panel, the fence and the graves.
+
+## Former Ponsonby Post Office, Auckland
+
+![Left: a grey block with a plain upright slab for the tower. Right: the model, a white corner building with a domed clock tower, arched windows below, a row of tall windows above and a parapet with balusters](../evidence/building-models/ponsonby-post-office-current-code.jpg)
+
+*From the south-west. Left: what today's code makes from the map outline and LiDAR. Right: the model. Its base reaches below the ground, so that it also fits the slope. Drawn with a simple script, not in the viewer. LiDAR: Ministry for the Environment, Regional Software Holdings Limited and Toitū Te Whenua Land Information New Zealand, CC BY 4.0.*
+
+The corner building at Three Lamps, built in 1912 to a design by John Campbell, the first Government Architect. Its clock tower followed in 1913, and the residents of Ponsonby paid half the cost of the clock.
+
+Distance from the LiDAR points of 2024, in any direction, in metres:
+
+| Part | Points | The model, RMSE | Today's code, RMSE |
+|---|---:|---:|---:|
+| All parts | 3,213 | **0.12** | **0.62** |
+| The tower | 234 | **0.08** | **1.00** |
+| The gable over the entrance | 124 | **0.09** | **0.38** |
+| The parapets on the two long sides | 605 | **0.11** | **1.06** |
+| The roofs | 2,250 | **0.13** | **0.36** |
+
+- **This isn't an independent test:** the model was shaped from the same points.
+- **The openings and the ornament** come from two photographs of 2026 and one of 2012, solved together. The entrance front and the tower are good to about 0.05 m, and the north-west side to about 0.1 m.
+- **The south side needed a second look.** At first the photograph of 2012 put its far corner 2 m too far away, because nothing held that end. LiDAR now holds it, and the bays moved by up to 0.8 m. The two bays farthest from the entrance are good to about 0.3 m.
+- **Not seen:** the back, which is plain, and the tower's two far faces, which copy the others.
+- **Left out:** the royal arms over the entrance, all names and signs, the clocks' hands, the flag and the awnings.
+- **Rights:** Campbell died in 1942. If the design counts as the Crown's, its 100 years are over too.
