@@ -133,7 +133,7 @@
   "heritage_law": "On the New Zealand Heritage List as No. 84, Minniesdale Chapel, Historic Place Category 1, entered 16 November 1989. A listing covers work on the building, not models of it.",
   "trademarks": "Not searched yet. The New Zealand register asks for a captcha, and we don't get round those. The project's owner makes the search by hand (row T68 of issue #361).",
   "other": "The chapel stands in a churchyard where settlers are buried. The model shows no graves and leaves out the words over the door. The entry has a heading for associated iwi, hapū and whānau, with no name under it, and in the parts that we read it says nothing about Māori history here.",
-  "owner_terms": "The entry says that the chapel and its grounds were given to the Baptist Union on 1 June 1887, and later to the people of the Wharehine district, with a board of trustees. It doesn't name today's owner, and lists the access as private. It gives no rules about photographs. We took no photographs there; we used another person's open photographs. Three of them were taken inside.",
+  "owner_terms": "The entry says that the chapel and its grounds were given to the Baptist Union on 1 June 1887, and later to the people of the Wharehine district, as an \"interdenominational chapel administered by a Board of Trustees\". It doesn't name today's owner, and lists the access as private. It gives no rules about photographs. We took no photographs there; we used another person's open photographs. Three of them were taken inside.",
   "archived": "Copies of the photographs' licence details, read on 2 January 2027, are kept by the docs agent outside the repository."
  },
  "decision": {
@@ -148,10 +148,9 @@
   ],
   "filled_by": "docs agent, 2 January 2027",
   "approved_by": null,
-  "second_check": null,
+  "second_check": "Passed. styles agent, 2 January 2027. Rights and sources checked against Heritage New Zealand's entry, read word for word; the licence and sha1 of the seven Wikimedia Commons photographs confirmed on Commons (all CC BY 4.0).",
   "open_points": [
    "The project's owner has not seen this model yet.",
-   "The second check of rights and sources.",
    "Before the model is released on its own, the letter asks which iwi or hapū hold mana whenua here, and asks them whether they object; the project's owner decides with their answer.",
    "The search of New Zealand's trade mark register, which the project's owner makes (row T68 of issue #361)."
   ]
