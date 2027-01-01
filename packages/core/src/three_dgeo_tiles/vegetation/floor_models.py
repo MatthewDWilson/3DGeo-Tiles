@@ -66,7 +66,7 @@ FORMS: dict[str, FernForm] = {
                         smallest=0.62),
     "cottongrass": FernForm(0.42, 7, (0.13, 0.30), 0.05, (4, 26), (30, 74), 2, (4, 20), 952),
     "prayer_plant": FernForm(0.85, 8, (0.23, 1.14), 0.07, (4, 24), (50, 92), 3, (8, 26), 953,
-                             stalk=0.48, smallest=0.62),
+                             stalk=0.48, smallest=0.62, stalk_r=0.009),
     "sword_fern": FernForm(0.65, 10, (0.15, 1.00), 0.05, (10, 34), (60, 102), 3, (8, 20), 954),
     "understorey_palm": FernForm(1.0, 8, (0.62, 1.40), 0.05, (2, 24), (60, 104), 3, (6, 20), 955,
                                  stalk=0.45, smallest=0.62, stalk_r=0.008),
@@ -288,7 +288,7 @@ def _prayer_card() -> bytes:
     w = img.shape[1]
     _leaf(img, (w * 0.5, foot - 1.0), (w * 0.5, 4.0), w * 0.97, _rgb("#4f8a40"), 1.0, veins=17,
           blunt=0.75, rib=5.0 / mm)  # fmt: skip
-    return _done(img, f, foot, "#7f8f48")
+    return _done(img, f, foot, "#4d6a30")
 
 
 @cache
