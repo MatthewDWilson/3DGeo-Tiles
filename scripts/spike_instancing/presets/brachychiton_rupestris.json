@@ -1,0 +1,79 @@
+{
+  "_note": "Queensland bottle tree (Brachychiton rupestris), 6-15 m: EZ-Tree 'Oak Medium' with a short, very thick trunk (base radius 2.7, taper 0.95: a swollen cone) that forks at 55% of its height into 7 thin limbs at 45 deg, under a rounded, fairly open crown. EZ-Tree tapers linearly, so the trunk is a cone, not a true mid-height bulge; it reads as a bottle trunk from street distance. W/H 0.83, crown base 0.37 H. Seed 12345.",
+  "type": "deciduous",
+  "branch": {
+    "levels": 3,
+    "length": {
+      "0": 16,
+      "1": 11,
+      "2": 5,
+      "3": 2
+    },
+    "radius": {
+      "0": 2.7,
+      "1": 0.35,
+      "2": 0.6,
+      "3": 0.6
+    },
+    "angle": {
+      "1": 45,
+      "2": 45,
+      "3": 40
+    },
+    "children": {
+      "0": 7,
+      "1": 5,
+      "2": 3
+    },
+    "start": {
+      "1": 0.55,
+      "2": 0.2,
+      "3": 0.2
+    },
+    "gnarliness": {
+      "0": 0.0,
+      "1": 0.12,
+      "2": 0.15,
+      "3": 0.1
+    },
+    "force": {
+      "direction": {
+        "x": 0,
+        "y": 1,
+        "z": 0
+      },
+      "strength": 0.0
+    },
+    "sections": {
+      "0": 8,
+      "1": 5,
+      "2": 3,
+      "3": 2
+    },
+    "segments": {
+      "0": 10,
+      "1": 4,
+      "2": 3,
+      "3": 3
+    },
+    "taper": {
+      "0": 0.95,
+      "1": 0.7,
+      "2": 0.7,
+      "3": 0.7
+    },
+    "twist": {
+      "0": 0,
+      "1": 0,
+      "2": 0,
+      "3": 0
+    }
+  },
+  "leaves": {
+    "count": 7,
+    "size": 1.0,
+    "angle": 40,
+    "start": 0.1,
+    "sizeVariance": 0.35
+  }
+}

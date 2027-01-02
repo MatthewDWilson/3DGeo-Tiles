@@ -1,0 +1,12 @@
+# lka-country (Sri Lanka): revised from the survey, version 0.2.0
+- Looks: 46 (8 shared `intl-`, 38 own), none added or dropped: houses 7, attached 5, apartments 6, shops 6, mid-rise 6, towers 4, sheds 6, farm 6. Confidence: medium.
+- Survey: `LKA.md`, 22 sources, 4 statistics. Strongest: the 2024 census report on housing units by structure, wall and roof material for every district (lka-2), and its press release (lka-1).
+- Change 1, sheet over tile: the asbestos-sheet house rises 0.22 to 0.34 and the tile house falls 0.26 to 0.22; mixed roofs lean to sheet. The census has asbestos sheet on 53% of units and tile on 34%; the draft had them the other way round.
+- Change 2, fewer upper storeys: two-storey houses 0.26 to 0.15 in all (13% of single houses have two storeys, 1% more); mid-rise condominium 0.22 to 0.14 and rehousing block 0.16 to 0.09 (only 0.34% of units are on a fifth floor or above); walk-up flats up.
+- Change 3, line rooms lead the attached class: 0.20 to 0.38 (Nuwara Eliya alone holds three in ten of the country's ground-level attached units), with roofs half asbestos sheet, half metal.
+- Also: wattle-and-daub house 0.08 to 0.03 (mud walls 1.2%); farm houses lean to sheet; older office tower 0.15 to 0.12 and residential towers 0.60 to 0.63 (27 of 43 tall buildings are residential); `no_lidar` follows the new weights, with house storeys set to the census (86% one, 13% two).
+- Unchanged for lack of evidence: shops, mid-rise and sheds; every palette, roof form, pitch, size and window.
+- Still judgement: the unplastered share; which attached units are row houses; kinds of walk-up block; all colours. No photograph could be viewed.
+- Regions that need their own pack: Colombo district (two-storey houses, flats, concrete roofs, towers); the estate hill country (line rooms, metal roofs, stone walls, tea factories); the north and east (tile roofs, Jaffna block walls and courtyard houses); the dry zone (asbestos sheet).
+- Materials missing: plaited coconut leaf (cadjan) roofing; Calicut tile stands as `clay_pantile`, asbestos-cement sheet as `fibre_cement`; cabook (laterite) and pressed-soil-brick walls are shown as render.
+- Not expressible: fanlights and timber lattice over windows, verandas with a low wall, boundary walls and gates, parking floors, canopies along a whole shop row with a share, two wall finishes.

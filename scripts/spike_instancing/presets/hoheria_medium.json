@@ -1,0 +1,61 @@
+{
+  "_note": "Hoheria medium (narrow-leaved lacebark H. angustifolia, the commonest street lacebark, ~80% of Hoheria in Christchurch; also houhere H. populnea): EZ-Tree 'Ash Medium' with a straight trunk and leader, ten steeply ascending limbs (28 deg) from 0.22 H, an upright narrow-oval crown (W/H ~0.5) and small, dense leaves (genus model batch 5, ADR 0111).",
+  "branch": {
+    "levels": 3,
+    "length": {
+      "0": 22,
+      "1": 10,
+      "2": 6,
+      "3": 3
+    },
+    "start": {
+      "1": 0.22,
+      "2": 0.25,
+      "3": 0.2
+    },
+    "angle": {
+      "1": 28,
+      "2": 45,
+      "3": 40
+    },
+    "children": {
+      "0": 10,
+      "1": 4,
+      "2": 4
+    },
+    "radius": {
+      "0": 0.9
+    },
+    "gnarliness": {
+      "0": 0.04,
+      "1": 0.1,
+      "2": 0.15,
+      "3": 0.1
+    },
+    "force": {
+      "direction": {
+        "x": 0,
+        "y": 1,
+        "z": 0
+      },
+      "strength": 0.01
+    },
+    "sections": {
+      "0": 10,
+      "1": 7,
+      "2": 5,
+      "3": 3
+    },
+    "segments": {
+      "0": 8,
+      "1": 4,
+      "2": 4,
+      "3": 3
+    }
+  },
+  "leaves": {
+    "size": 0.95,
+    "count": 7,
+    "angle": 35
+  }
+}

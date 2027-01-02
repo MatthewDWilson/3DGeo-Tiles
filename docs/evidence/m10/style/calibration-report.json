@@ -1,0 +1,276 @@
+{
+  "layers": {
+    "road": {
+      "cycleway": {
+        "calibration_features": 48,
+        "held_out": {
+          "base": {
+            "median_de": 26.7,
+            "n": 55,
+            "p90_de": 42.6
+          },
+          "calibrated": {
+            "median_de": 5.7,
+            "n": 55,
+            "p90_de": 23.9
+          }
+        },
+        "measured": true
+      },
+      "footway": {
+        "calibration_features": 187,
+        "held_out": {
+          "base": {
+            "median_de": 13.7,
+            "n": 178,
+            "p90_de": 32.7
+          },
+          "calibrated": {
+            "median_de": 5.3,
+            "n": 178,
+            "p90_de": 21.1
+          }
+        },
+        "measured": true
+      },
+      "living_street": {
+        "calibration_features": 21,
+        "held_out": {
+          "base": {
+            "median_de": 24.2,
+            "n": 11,
+            "p90_de": 34.3
+          },
+          "calibrated": {
+            "median_de": 3.8,
+            "n": 11,
+            "p90_de": 8.4
+          }
+        },
+        "measured": true
+      },
+      "motorway": {
+        "calibration_features": 12,
+        "held_out": {
+          "base": {
+            "median_de": 32.7,
+            "n": 16,
+            "p90_de": 39.9
+          },
+          "calibrated": {
+            "median_de": 4.2,
+            "n": 16,
+            "p90_de": 16.8
+          }
+        },
+        "measured": true
+      },
+      "path": {
+        "calibration_features": 15,
+        "held_out": {
+          "base": {
+            "median_de": 22.0,
+            "n": 11,
+            "p90_de": 27.7
+          },
+          "calibrated": {
+            "median_de": 5.8,
+            "n": 11,
+            "p90_de": 14.2
+          }
+        },
+        "measured": true
+      },
+      "pedestrian": {
+        "calibration_features": 0,
+        "held_out": {
+          "base": null,
+          "calibrated": null
+        },
+        "measured": false
+      },
+      "primary": {
+        "calibration_features": 9,
+        "held_out": {
+          "base": {
+            "median_de": 31.8,
+            "n": 2,
+            "p90_de": 34.4
+          },
+          "calibrated": {
+            "median_de": 4.1,
+            "n": 2,
+            "p90_de": 6.6
+          }
+        },
+        "measured": true
+      },
+      "residential": {
+        "calibration_features": 114,
+        "held_out": {
+          "base": {
+            "median_de": 27.3,
+            "n": 88,
+            "p90_de": 32.0
+          },
+          "calibrated": {
+            "median_de": 2.9,
+            "n": 88,
+            "p90_de": 7.1
+          }
+        },
+        "measured": true
+      },
+      "secondary": {
+        "calibration_features": 33,
+        "held_out": {
+          "base": {
+            "median_de": 35.6,
+            "n": 31,
+            "p90_de": 39.1
+          },
+          "calibrated": {
+            "median_de": 2.4,
+            "n": 31,
+            "p90_de": 7.3
+          }
+        },
+        "measured": true
+      },
+      "service": {
+        "calibration_features": 115,
+        "held_out": {
+          "base": {
+            "median_de": 28.3,
+            "n": 96,
+            "p90_de": 37.8
+          },
+          "calibrated": {
+            "median_de": 4.9,
+            "n": 96,
+            "p90_de": 12.0
+          }
+        },
+        "measured": true
+      },
+      "steps": {
+        "calibration_features": 3,
+        "held_out": {
+          "base": {
+            "median_de": 28.7,
+            "n": 1,
+            "p90_de": 28.7
+          },
+          "calibrated": {
+            "median_de": 28.7,
+            "n": 1,
+            "p90_de": 28.7
+          }
+        },
+        "measured": false
+      },
+      "tertiary": {
+        "calibration_features": 12,
+        "held_out": {
+          "base": {
+            "median_de": 30.9,
+            "n": 11,
+            "p90_de": 38.8
+          },
+          "calibrated": {
+            "median_de": 1.8,
+            "n": 11,
+            "p90_de": 8.7
+          }
+        },
+        "measured": true
+      },
+      "track": {
+        "calibration_features": 2,
+        "held_out": {
+          "base": {
+            "median_de": 30.6,
+            "n": 11,
+            "p90_de": 33.7
+          },
+          "calibrated": {
+            "median_de": 30.6,
+            "n": 11,
+            "p90_de": 33.7
+          }
+        },
+        "measured": false
+      },
+      "trunk": {
+        "calibration_features": 0,
+        "held_out": {
+          "base": null,
+          "calibrated": null
+        },
+        "measured": false
+      },
+      "unclassified": {
+        "calibration_features": 28,
+        "held_out": {
+          "base": {
+            "median_de": 29.6,
+            "n": 32,
+            "p90_de": 36.1
+          },
+          "calibrated": {
+            "median_de": 3.6,
+            "n": 32,
+            "p90_de": 7.9
+          }
+        },
+        "measured": true
+      }
+    },
+    "roof": {
+      "calibration_features": 929,
+      "held_out": {
+        "base": {
+          "median_de": 22.7,
+          "n": 895,
+          "p90_de": 44.1
+        },
+        "calibrated": {
+          "median_de": 5.5,
+          "n": 895,
+          "p90_de": 10.3
+        }
+      }
+    },
+    "tree": {
+      "calibration_features": 847,
+      "held_out": {
+        "base": {
+          "median_de": 20.1,
+          "n": 913,
+          "p90_de": 30.3
+        },
+        "calibrated": {
+          "median_de": 4.2,
+          "n": 913,
+          "p90_de": 7.8
+        }
+      }
+    },
+    "water": {
+      "all": {
+        "base": {
+          "median_de": 15.5,
+          "n": 5,
+          "p90_de": 16.6
+        },
+        "calibrated": {
+          "median_de": 2.8,
+          "n": 5,
+          "p90_de": 4.6
+        }
+      },
+      "features": 5,
+      "note": "fitted on all water bodies (too few to hold out)"
+    }
+  }
+}

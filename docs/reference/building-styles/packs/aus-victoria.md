@@ -1,0 +1,11 @@
+# aus-victoria: batch 2 report
+- Looks: 48 in 8 classes (7, 7, 7, 7, 5, 4, 5, 6); shared `intl-` 13, plain copies of aus-new-south-wales 17, changed copies 12, new 6.
+- Plain copies: contemporary-render-house, dark-clad-contemporary-house, brick-semi-detached-pair, contemporary-townhouse-render, interwar-dark-brick-flats, rendered-balcony-block, high-street-brick-shop, high-street-rendered-shop, corner-pub-veranda-hotel, block-shop-or-office, rendered-concrete-office, fibro-factory-shed, corrugated-machinery-shed, corrugated-shearing-shed, weatherboard-homestead, brick-farmhouse, fibro-farm-cottage.
+- Changed copies: brick-veneer-tile-house, weatherboard-cottage, federation-brick-bungalow, two-storey-brick-project-home, brick-townhouse-row, brick-villa-units, stucco-terrace-iron-lace, brick-walk-up-flat-roof, brick-walk-up-tiled, brick-office-block, apartment-tower-balconies, brick-sawtooth-factory.
+- New: cream-brick-veneer-house, polychrome-brick-terrace, single-fronted-timber-cottage, victorian-shop-post-veranda, bluestone-and-freestone-building, bluestone-farmhouse.
+- Distinct: cream brick triple-fronted veneer as its own house look, weatherboard at 0.18, parapeted polychrome-brick and stuccoed terraces (roof hidden), single-fronted timber cottages, cream and brown brick 'six-pack' flats leading the apartment class, Victorian shops with post verandas, bluestone buildings and farmhouses, a glazed residential tower.
+- Dark variants: dark-clad-contemporary-house at 0.04 (judgement, slightly above New South Wales); dark shares in contemporary townhouse and rendered block palettes.
+- Confidence: low. Only the state wall-material figures (2008, 1993-94) and census dwelling shares are statistics; every look split, colour and non-residential weight is judgement. No web requests.
+- Materials missing: none needed; polychrome (patterned) brick is drawn as plain brick with a mixed palette.
+- Not expressible: two wall materials on one building, parapets in front of pitched roofs, cast-iron lace, bay windows, dormers, garages, patterned brickwork.
+- For the owner: `sydney-sandstone-building` is named for one city, so each state needed its own stone civic look; a national id (or a shared `intl-` stone civic building) would let these merge.

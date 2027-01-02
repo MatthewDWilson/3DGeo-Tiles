@@ -1,0 +1,2904 @@
+{
+ "version": "1.10.0",
+ "_note": "Autumn phenology by genus (ADR 0092), from the M12 agent's table of 21 Dec 2026 (scripts/phenology/build_profiles.py). Offsets are days: leafout from the spring base, the others from the site's peak. Colours run from first turning to peak to late; summer green is the renderer's own. Colour words are sourced; hex colours and offsets are estimates, marked [U] in the notes where unverified. A genus maps to its first group; species named in a group map to that group. Blossom (1.2.0, hub #47 level 1): an optional 'blossom' per profile, colour, window start and end in days from the site's blossom base (the spring base, or for mild sites without a 10 °C crossing the coldest day of the 31-day smoothed series plus 50; with \"anchor\": \"solstice\", the summer solstice), strength (how much of the crown it covers) and tint (\"distant\": the colour shows on the crown from beyond BLOOM_NEAR_M, for large trees whose flowers read from afar; \"none\": no tint, flower cards only, owner on hub #47, 24 Dec 2026). Evergreen profiles carry blossom only. Blossom values for prunus, the Prunus splits, jacaranda, magnolia, metrosideros, crataegus and sophora (hawthorn and kōwhai, both from the solstice: their dates do not follow spring warmth) checked against sources by the M12 agent (24 Dec 2026; [V-s] = verified against sources, still site-dependent). Dry-season leaf-off (1.3.0, ADR 0092 amendment): an optional 'dry' per profile, a leafless (or thinned) window, start and end in days from the site's summer solstice (a climatological stand-in for the dry season), cover (0 bare, 0.7 light thinning) and ramp (days at each end, default 21); no autumn colour. Baobabs (Adansonia), kapok (Ceiba), Dinizia and big-leaf mahogany (Swietenia macrophylla; length [judgement]) from the M12 agent's sourced reports (25 Dec 2026); [inferred] and [weak source] as marked. Dipteryx: no source on its leaf habit, so evergreen (no profile). Profiles 1.4.0: the dry-season windows above merged with the fruit windows (1.2.x on main); profile texture rows 9-10 in the viewer. Profiles 1.5.0: eight grass-<id> head windows (ADR 0132), solstice-anchored, up to 300 days (grass heads stand for months as seed heads). Profiles 1.7.0: four grass-<id> head windows for the second set of tufts (ADR 0132, second amendment). Leaf pieces (1.8.0): an optional 'leaf_piece_m' is the size in metres of the pieces the leaves fall in, for a shrub; a tree's are 0.25. Profiles 1.9.0: diospyros (persimmon), autumn colour and a fruit window (M12 agent, batch D, 29 Dec 2026); handroanthus (Handroanthus and Tabebuia), a dry-season bare spell.",
+ "profiles": {
+  "acer-red-orange": {
+   "genus": "Acer",
+   "group": "red-orange (A. rubrum; A. saccharum; A. palmatum; A. x freemanii)",
+   "habit": "deciduous",
+   "colours": [
+    "#D9A13B",
+    "#E0661F",
+    "#C0281E",
+    "#7A1F1F"
+   ],
+   "leafout": 0,
+   "colour_start": -14,
+   "peak": 0,
+   "fall_end": 14,
+   "colour_words": "red, orange, yellow (A. rubrum: Gold/Yellow, Red/Burgundy; A. saccharum: Gold/Yellow, Orange, Red/Burgundy; A. x freemanii: Orange, Red/Burgundy; A. palmatum: + Purple/Lavender)",
+   "colour_source": "NCSU Plant Toolbox [V]",
+   "notes": "base date P is this group's peak; A. rubrum often starts earliest (swamp/stressed trees from -21); A. palmatum ~+7",
+   "sources": [
+    "https://plants.ces.ncsu.edu/plants/acer-rubrum/",
+    "https://plants.ces.ncsu.edu/plants/acer-saccharum/",
+    "https://plants.ces.ncsu.edu/plants/acer-x-freemanii/",
+    "https://plants.ces.ncsu.edu/plants/acer-palmatum/"
+   ]
+  },
+  "acer-yellow": {
+   "genus": "Acer",
+   "group": "yellow (A. platanoides; A. saccharinum; A. negundo; A. pseudoplatanus)",
+   "habit": "deciduous",
+   "colours": [
+    "#B9B24A",
+    "#E2C23A",
+    "#B58A3A"
+   ],
+   "leafout": -3,
+   "colour_start": -7,
+   "peak": 5,
+   "fall_end": 21,
+   "colour_words": "yellow; A. platanoides 'an unremarkable yellow'; A. saccharinum 'yellow, brown, green combination'; A. negundo Brown/Copper, Gold/Yellow 'not showy'; A. pseudoplatanus 'Insignificant'",
+   "colour_source": "NCSU Plant Toolbox [V]",
+   "notes": "A. platanoides late (peak +7, holds leaves to +25); A. saccharinum and A. negundo earlier (peak -3, drop +10); A. pseudoplatanus dull yellow-brown, late (+10), often drops brown",
+   "sources": [
+    "https://plants.ces.ncsu.edu/plants/acer-platanoides/",
+    "https://plants.ces.ncsu.edu/plants/acer-saccharinum/",
+    "https://plants.ces.ncsu.edu/plants/acer-negundo/",
+    "https://plants.ces.ncsu.edu/plants/acer-pseudoplatanus/"
+   ]
+  },
+  "adansonia-digitata": {
+   "genus": "Adansonia",
+   "group": "African baobab (A. digitata)",
+   "habit": "deciduous",
+   "colours": [],
+   "leafout": null,
+   "colour_start": null,
+   "peak": null,
+   "fall_end": null,
+   "colour_words": "",
+   "colour_source": "",
+   "notes": "dry-season leaf-off only, no autumn colour: leafless about 6 ± 1.5 months in the local dry season. Southern Africa about May-Oct; the Sahel about Nov-May/Jun [inferred: from the rainy season and Wickens 1982, 'leafless during most of the dry season']. Window +130..+315 days from the summer solstice fits both (south: about 30 Apr-31 Oct; north: about 28 Oct-1 May). NW Ethiopia's offset window (about Oct-Apr, Abere et al. 2023) is not represented. Source facts from the M12 agent's report.",
+   "sources": [
+    "Baum 1995 (Adansonia revision): 'deciduous'",
+    "Venter & Witkowski 2019: southern Africa leafless about May-Oct",
+    "Abere et al. 2023: NW Ethiopia leafless about Oct-Apr (not represented)",
+    "Wickens 1982: 'leafless during most of the dry season' (Sahel timing inferred)"
+   ],
+   "dry": {
+    "start": 130,
+    "end": 315,
+    "cover": 0.0,
+    "words": "bare through the dry season",
+    "notes": "solstice anchoring approximates the dry season; a rainfall-based dry season would be better (ADR 0092 amendment, dry-season leaf-off)"
+   }
+  },
+  "adansonia-grandidieri": {
+   "genus": "Adansonia",
+   "group": "Madagascan baobabs (A. grandidieri; A. za, A. rubrostipa, A. madagascariensis, A. suarezensis by the same window)",
+   "habit": "deciduous",
+   "colours": [],
+   "leafout": null,
+   "colour_start": null,
+   "peak": null,
+   "fall_end": null,
+   "colour_words": "",
+   "colour_source": "",
+   "notes": "dry-season leaf-off only, no autumn colour: leafless Jun-Sep, about 4 months (southern hemisphere: 1 Jun-30 Sep = solstice +162..+283). The other species share the window as a group default. Source facts from the M12 agent's report.",
+   "sources": [
+    "Baum 1995: 'In leaf from October to May. Flowering May to August'"
+   ],
+   "dry": {
+    "start": 162,
+    "end": 283,
+    "cover": 0.0,
+    "words": "bare June to September",
+    "notes": "solstice-anchored (southern hemisphere)"
+   }
+  },
+  "adansonia-gregorii": {
+   "genus": "Adansonia",
+   "group": "Australian boab (A. gregorii)",
+   "habit": "deciduous",
+   "colours": [],
+   "leafout": null,
+   "colour_start": null,
+   "peak": null,
+   "fall_end": null,
+   "colour_words": "",
+   "colour_source": "",
+   "notes": "dry-season leaf-off only, no autumn colour: leafless about Apr/May-Nov, in leaf about Nov/Dec-Apr (window solstice +120..+320: about 20 Apr-5 Nov). Source facts from the M12 agent's report.",
+   "sources": [
+    "FloraBase (Western Australian Herbarium), Adansonia gregorii, per the M12 agent's report"
+   ],
+   "dry": {
+    "start": 120,
+    "end": 320,
+    "cover": 0.0,
+    "words": "bare through the dry season",
+    "notes": "solstice-anchored (southern hemisphere)"
+   }
+  },
+  "adansonia-perrieri": {
+   "genus": "Adansonia",
+   "group": "Perrier's baobab (A. perrieri)",
+   "habit": "deciduous",
+   "colours": [],
+   "leafout": null,
+   "colour_start": null,
+   "peak": null,
+   "fall_end": null,
+   "colour_words": "",
+   "colour_source": "",
+   "notes": "dry-season leaf-off only, no autumn colour: in leaf Dec-Apr, so leafless about May-Nov (southern hemisphere: 1 May-30 Nov = solstice +131..+344). Its own window, not the digitata one. Source facts from the M12 agent's report.",
+   "sources": [
+    "Baum 1995: in leaf December to April"
+   ],
+   "dry": {
+    "start": 131,
+    "end": 344,
+    "cover": 0.0,
+    "words": "bare May to November",
+    "notes": "solstice-anchored (southern hemisphere)"
+   }
+  },
+  "aesculus": {
+   "genus": "Aesculus",
+   "group": "",
+   "habit": "deciduous",
+   "colours": [
+    "#B8A848",
+    "#C89A38",
+    "#8E6436"
+   ],
+   "leafout": -7,
+   "colour_start": -21,
+   "peak": -5,
+   "fall_end": 10,
+   "colour_words": "Gold/Yellow; 'non-showy… yellow' (A. hippocastanum)",
+   "colour_source": "NCSU Plant Toolbox [V]",
+   "notes": "early browning in Europe from leaf-miner (Cameraria) damage — 'almost all horse chestnuts are affected' in Berlin (berlin.de, V-s) card_strength 0.8 (judgement, M12 agent's card render 25 Dec): in full flower the candles/racemes cover most of the outer crown; strength stays as set for the distant tint.",
+   "sources": [
+    "https://plants.ces.ncsu.edu/plants/aesculus-hippocastanum/"
+   ],
+   "blossom": {
+    "colour": "#F3EEE2",
+    "start": 16,
+    "end": 32,
+    "strength": 0.35,
+    "tint": "distant",
+    "words": "white candles over the leaves (A. hippocastanum); A. x carnea pink",
+    "notes": "[U] estimate: colour from the flower colour; dates from typical flowering relative to leaf-out",
+    "card_strength": 0.8
+   }
+  },
+  "alnus": {
+   "genus": "Alnus",
+   "group": "",
+   "habit": "deciduous",
+   "colours": [
+    "#6E7A3A",
+    "#7A6A3A",
+    "#6A5434"
+   ],
+   "leafout": -7,
+   "colour_start": 10,
+   "peak": 20,
+   "fall_end": 30,
+   "colour_words": "Brown/Copper; 'either remain green or turn brown' (A. glutinosa)",
+   "colour_source": "NCSU Plant Toolbox [V]",
+   "notes": "drops largely green — render as density loss, little hue shift",
+   "sources": [
+    "https://plants.ces.ncsu.edu/plants/alnus-glutinosa/"
+   ]
+  },
+  "artocarpus-altilis": {
+   "genus": "Artocarpus",
+   "group": "breadfruit (A. altilis)",
+   "habit": "evergreen",
+   "colours": [],
+   "leafout": null,
+   "colour_start": null,
+   "peak": null,
+   "fall_end": null,
+   "colour_words": "",
+   "colour_source": "",
+   "notes": "evergreen; fruit at the twig tips. Main crop in the hot, rainy summer months, with a smaller crop 3-4 months later; fruit matures in 15-19 weeks (Ragone 2006) or 60-110 days (PROSEA). Drawn as the main crop only, solstice -30..+120 (north about 22 May-19 Oct; south about 21 Nov-20 Apr): the season (summer, rainy) is sourced, the exact offsets are an ESTIMATE from the maturation times. The second crop (about +120..+210, ESTIMATE, varies by cultivar) is not drawn: a profile holds one fruit window. Near the equator one window per site is a compromise.",
+   "sources": [
+    "breadfruit crop seasons (Ragone 2006; PROSEA), the M12 agent's notes in its library genera folders (25 Dec 2026) (Artocarpus_altilis/notes.md)"
+   ],
+   "fruit": {
+    "start": -30,
+    "end": 120,
+    "anchor": "solstice"
+   }
+  },
+  "artocarpus-heterophyllus": {
+   "genus": "Artocarpus",
+   "group": "jackfruit (A. heterophyllus)",
+   "habit": "evergreen",
+   "colours": [],
+   "leafout": null,
+   "colour_start": null,
+   "peak": null,
+   "fall_end": null,
+   "colour_words": "",
+   "colour_source": "",
+   "notes": "evergreen; fruit hangs on the trunk and main limbs. Main season Mar-Sep in the northern hemisphere (E&M), Malaysia Apr-Aug or Sep-Dec and Thailand Jan-May (PROSEA), Hawaii May-Aug and Nov-Jan; fruit takes 90-180 days to mature, so some hangs most of the year in the tropics. Drawn as one long window, Mar-Sep north (solstice -112..+101); the southern hemisphere about six months later through the solstice anchor (UNSOURCED).",
+   "sources": [
+    "jackfruit fruiting seasons (E&M; PROSEA; Hawaii), per the M12 agent's notes in its library genera folders (25 Dec 2026)"
+   ],
+   "fruit": {
+    "start": -112,
+    "end": 101,
+    "anchor": "solstice"
+   }
+  },
+  "betula": {
+   "genus": "Betula",
+   "group": "",
+   "habit": "deciduous",
+   "colours": [
+    "#C9C24E",
+    "#E8C832",
+    "#C9A23A"
+   ],
+   "leafout": -7,
+   "colour_start": -10,
+   "peak": 0,
+   "fall_end": 14,
+   "colour_words": "Gold/Yellow; 'rich yellow to golden yellow' (B. papyrifera)",
+   "colour_source": "NCSU Plant Toolbox [V]",
+   "notes": "early leaf-out",
+   "sources": [
+    "https://plants.ces.ncsu.edu/plants/betula-papyrifera/"
+   ]
+  },
+  "carpinus": {
+   "genus": "Carpinus",
+   "group": "",
+   "habit": "deciduous",
+   "colours": [
+    "#BCB444",
+    "#E0C038",
+    "#A07A3A"
+   ],
+   "leafout": 0,
+   "colour_start": 0,
+   "peak": 10,
+   "fall_end": 28,
+   "colour_words": "Gold/Yellow; 'bright yellow' (C. betulus)",
+   "colour_source": "NCSU Plant Toolbox [V]",
+   "notes": "young trees/hedges marcescent [U]",
+   "sources": [
+    "https://plants.ces.ncsu.edu/plants/carpinus-betulus/"
+   ]
+  },
+  "cassia-fistula": {
+   "genus": "Cassia",
+   "group": "golden shower tree (C. fistula)",
+   "habit": "evergreen",
+   "colours": [],
+   "leafout": null,
+   "colour_start": null,
+   "peak": null,
+   "fall_end": null,
+   "colour_words": "",
+   "colour_source": "",
+   "notes": "brevideciduous (briefly part-bare before flowering), drawn as evergreen like sophora. Blossom: golden-yellow hanging racemes, India mid-April to late May, peak 3rd week Apr to last week May (Konyak & Wani 2019), April-June (Troup 1921), April-July (ICRAF): solstice -75..-10 (about 7 Apr-11 Jun); colour words sourced, #F2C200 an estimate. Thailand and Indochina flower earlier (-112..-21, secondary source); ever-wet climates flower a few times a year (NParks), no fixed window. Fruit: the dark ripe pods, which hang far longer than the green ones and hang among the racemes in flower: green from late Jul-Aug to about November, then dark brown to black (Konyak & Wani); ripe pods fall from April-May and old pods are often still on the tree in September or later (Troup). Drawn as solstice +163..+101, wrapping the year (about 1 Dec-30 Sep in India); start and end sourced, the day numbers a reading of them; the green-pod phase is not drawn (one texture per fruit). Southern hemisphere: the same offsets from the December solstice, UNSOURCED.",
+   "sources": [
+    "Cassia fistula flowering and pods (Konyak & Wani 2019; Troup 1921; ICRAF; NParks), the M12 agent's notes in its library genera folders (25 Dec 2026) (Cassia/notes.md and catalogue.json)"
+   ],
+   "blossom": {
+    "colour": "#F2C200",
+    "start": -75,
+    "end": -10,
+    "strength": 1.0,
+    "tint": "distant",
+    "anchor": "solstice",
+    "words": "long hanging racemes of bright golden-yellow flowers, the crown a mass of yellow, often on a thinned crown with new leaves",
+    "notes": "dates [V-s]: Konyak & Wani 2019 (Prayagraj) mid-Apr to late May, Troup 1921 Apr-Jun, ICRAF Apr-Jul; colour words [V-s] Flora Malesiana and ICRAF 'golden yellow', hex [U]; strength 1.0 (25 Dec 2026) so whole racemes show at the peak through the flower node's dither"
+   },
+   "fruit": {
+    "start": 163,
+    "end": 101,
+    "anchor": "solstice"
+   }
+  },
+  "ceiba": {
+   "genus": "Ceiba",
+   "group": "kapok (C. pentandra)",
+   "habit": "deciduous",
+   "colours": [],
+   "leafout": null,
+   "colour_start": null,
+   "peak": null,
+   "fall_end": null,
+   "colour_words": "",
+   "colour_source": "",
+   "notes": "dry-season leaf-off only, no autumn colour: 'obligately deciduous, losing its leaves for 10-14 weeks in the dry season', but leaf change is 'highly irregular' in wet areas, so the crown keeps a little cover (0.15). Window about 12 weeks, set for the Neotropical dry season north of the equator (Dec-Mar = solstice +165..+250). Flowers on leafless branches and pods hang in the late dry season (not drawn). Source facts from the M12 agent's report.",
+   "sources": [
+    "PROTA, Duvall 2011 (Ceiba pentandra): 'obligately deciduous, losing its leaves for 10-14 weeks in the dry season'; leaf change 'highly irregular' in wet areas"
+   ],
+   "dry": {
+    "start": 165,
+    "end": 250,
+    "cover": 0.15,
+    "words": "mostly bare in the dry season",
+    "notes": "solstice-anchored; timing for the northern Neotropics"
+   }
+  },
+  "ceiba-speciosa": {
+   "genus": "Ceiba",
+   "group": "silk floss tree (C. speciosa)",
+   "habit": "deciduous",
+   "colours": [],
+   "leafout": null,
+   "colour_start": null,
+   "peak": null,
+   "fall_end": null,
+   "colour_words": "",
+   "colour_source": "",
+   "notes": "dry-season leaf-off: bare about Jun-Sep (southern hemisphere, solstice +162..+283), INFERRED in the report from the flowering (Jan-May) and fruiting months. Source facts per the M12 agent's aus_samerica.md report.",
+   "sources": [
+    "Gibbs & Semir 2003; Carvalho 2003 (per the M12 agent's report): deciduous; bare period inferred"
+   ],
+   "dry": {
+    "start": 162,
+    "end": 283,
+    "cover": 0.0,
+    "words": "bare June to September (inferred)",
+    "notes": "solstice-anchored (southern hemisphere)"
+   }
+  },
+  "colophospermum": {
+   "genus": "Colophospermum",
+   "group": "mopane (C. mopane)",
+   "habit": "semi",
+   "colours": [],
+   "leafout": null,
+   "colour_start": null,
+   "peak": null,
+   "fall_end": null,
+   "colour_words": "",
+   "colour_source": "",
+   "notes": "facultatively deciduous: bare Aug-Oct, up to 5 months, holding leaves in wet years; drawn as cover 0.2 (judgement for the wet-year share).",
+   "sources": [
+    "mopane facultatively deciduous, bare Aug-Oct, up to 5 months, per the M12 agent's africa.md form report (25 Dec 2026)"
+   ],
+   "dry": {
+    "start": 223,
+    "end": 314,
+    "cover": 0.2,
+    "words": "mostly bare August to October",
+    "notes": "solstice-anchored (southern hemisphere)"
+   }
+  },
+  "combretum-imberbe": {
+   "genus": "Combretum",
+   "group": "leadwood (C. imberbe)",
+   "habit": "semi",
+   "colours": [],
+   "leafout": null,
+   "colour_start": null,
+   "peak": null,
+   "fall_end": null,
+   "colour_words": "",
+   "colour_source": "",
+   "notes": "semi-deciduous, bare about Aug-Oct (inferred in the report); cover 0.3 (judgement). Cover 0.45 (was 0.3): some Kruger reports call leadwood near-evergreen (the M12 agent's batch 15 notes); judgement.",
+   "sources": [
+    "leadwood semi-deciduous, bare about Aug-Oct (inferred), per the M12 agent's africa.md form report (25 Dec 2026)"
+   ],
+   "dry": {
+    "start": 223,
+    "end": 314,
+    "cover": 0.45,
+    "words": "thinned August to October",
+    "notes": "solstice-anchored (southern hemisphere)"
+   }
+  },
+  "cornus": {
+   "genus": "Cornus",
+   "group": "",
+   "habit": "deciduous",
+   "colours": [
+    "#A8402A",
+    "#8E2232",
+    "#5E1E36"
+   ],
+   "leafout": 0,
+   "colour_start": -14,
+   "peak": -3,
+   "fall_end": 10,
+   "colour_words": "Purple/Lavender, Red/Burgundy (C. florida)",
+   "colour_source": "NCSU Plant Toolbox [V]",
+   "notes": "",
+   "sources": [
+    "https://plants.ces.ncsu.edu/plants/cornus-florida/"
+   ],
+   "blossom": {
+    "colour": "#F5F2E6",
+    "start": 0,
+    "end": 18,
+    "strength": 0.7,
+    "tint": "none",
+    "words": "white bracts (C. florida, C. kousa later)",
+    "notes": "[U] estimate: colour from the flower colour; dates from typical flowering relative to leaf-out"
+   }
+  },
+  "crataegus": {
+   "genus": "Crataegus",
+   "group": "hawthorn (C. monogyna, C. laevigata, C. x media)",
+   "habit": "deciduous",
+   "colours": [
+    "#A89848",
+    "#A0703A",
+    "#7E4A32"
+   ],
+   "leafout": -35,
+   "colour_start": -14,
+   "peak": -3,
+   "fall_end": 10,
+   "colour_words": "yellow to brownish-red, often dull",
+   "colour_source": "[U] estimate; autumn timing copied from sorbus (also Rosaceae), not researched",
+   "notes": "leafout [V-s, low]: UK first leaf about 4-6 weeks before the blossom base (M12 agent's report, 25 Dec 2026). Autumn fields [U].",
+   "sources": [
+    "https://nzflora.info/factsheet/Taxon/Crataegus-monogyna.html",
+    "https://www.nzpcn.org.nz/flora/species/crataegus-monogyna/",
+    "https://naturescalendar.woodlandtrust.org.uk/media/2661/nc-spring-analysis-2023-v2.pdf",
+    "https://doi.org/10.1111/1365-2745.13554",
+    "https://api.inaturalist.org/v1/observations/histogram"
+   ],
+   "blossom": {
+    "colour": "#F2EEE4",
+    "start": -70,
+    "end": -30,
+    "strength": 0.85,
+    "tint": "none",
+    "anchor": "solstice",
+    "words": "creamy white corymbs over the leaves (pink anthers); flowers about six weeks after leaf-out",
+    "notes": "dates [V-s]: iNaturalist flowering annotations (NZ n=231 median 1 Nov; UK n=986 median 3 May; DE, IE) = solstice -50 +-10 d; Flora of NZ IV Oct-Nov; Nature's Calendar 2023 UK mean first flowering 1 May; Jeffree 1960 13 May +-8 (1891-1947). Base anchor fits worse (mild sites a month early). Colour [V-s] Webb et al. 1988 words + Commons photo samples"
+   }
+  },
+  "dinizia": {
+   "genus": "Dinizia",
+   "group": "angelim-vermelho (D. excelsa)",
+   "habit": "semi",
+   "colours": [],
+   "leafout": null,
+   "colour_start": null,
+   "peak": null,
+   "fall_end": null,
+   "colour_words": "",
+   "colour_source": "",
+   "notes": "dry-season thinning only, no autumn colour: semi-deciduous from one secondary source citing Lorenzi [weak source]: light thinning at most (cover 0.7) over about 6 weeks at the same timing as ceiba (solstice +186..+228).",
+   "sources": [
+    "one secondary source citing Lorenzi: semi-deciduous [weak source]"
+   ],
+   "dry": {
+    "start": 186,
+    "end": 228,
+    "cover": 0.7,
+    "ramp": 14,
+    "words": "light thinning in the dry season",
+    "notes": "weak source"
+   }
+  },
+  "durio-zibethinus": {
+   "genus": "Durio",
+   "group": "durian (D. zibethinus)",
+   "habit": "evergreen",
+   "colours": [],
+   "leafout": null,
+   "colour_start": null,
+   "peak": null,
+   "fall_end": null,
+   "colour_words": "",
+   "colour_source": "",
+   "notes": "evergreen; fruit hangs under the inner limbs and on the trunk. A 3-4 month phase that varies by district: Peninsular Malaysia Jun-Aug (a second crop Dec-Jan in some districts), Sarawak Nov-Feb, Thailand from about March, Singapore mainly May-Jun (PROSEA, NParks). Drawn as Jun-Aug north (solstice -20..+71): one window per site is a COMPROMISE near the equator, where districts differ.",
+   "sources": [
+    "durian fruiting by region (PROSEA; NParks), per the M12 agent's notes in its library genera folders (25 Dec 2026)"
+   ],
+   "fruit": {
+    "start": -20,
+    "end": 71,
+    "anchor": "solstice"
+   }
+  },
+  "fagus": {
+   "genus": "Fagus",
+   "group": "",
+   "habit": "deciduous",
+   "colours": [
+    "#B8A03A",
+    "#C08A30",
+    "#9A6A34",
+    "#8A6A44"
+   ],
+   "leafout": 3,
+   "colour_start": 3,
+   "peak": 14,
+   "fall_end": 30,
+   "colour_words": "Brown/Copper, Gold/Yellow (F. sylvatica; F. grandifolia)",
+   "colour_source": "NCSU Plant Toolbox [V]",
+   "notes": "late; marcescent juveniles/hedges keep tan leaves to spring (F. grandifolia 'leaves often last into winter')",
+   "sources": [
+    "https://plants.ces.ncsu.edu/plants/fagus-sylvatica/",
+    "https://plants.ces.ncsu.edu/plants/fagus-grandifolia/"
+   ]
+  },
+  "ficus-sycomorus": {
+   "genus": "Ficus",
+   "group": "sycamore fig (F. sycomorus)",
+   "habit": "semi",
+   "colours": [],
+   "leafout": null,
+   "colour_start": null,
+   "peak": null,
+   "fall_end": null,
+   "colour_words": "",
+   "colour_source": "",
+   "notes": "semi-deciduous (ICRAF, SANBI); no source gives the months. A light thinning at the end of the local dry season is INFERRED: southern Africa Aug-Oct, north of the equator Feb-Apr, both solstice +223..+314; cover 0.75 (judgement). Irrigated trees in Egypt and the Levant may not thin: not represented. Other figs stay evergreen. semi-deciduous; figs in clusters on the trunk and lower limbs. Fruits all year in southern Africa with a peak Jul-Dec (SANBI, ICRAF): drawn as Jul-Dec south (solstice -174..+9); about Jan-Jun north of the equator through the solstice anchor (UNSOURCED). The figs stay visible while the crown thins.",
+   "sources": [
+    "Ficus sycomorus semi-deciduous (ICRAF, SANBI), window inferred, per the M12 agent's batch 15 notes (25 Dec 2026)",
+    "sycamore fig fruiting peak Jul-Dec in southern Africa (SANBI, ICRAF), per the M12 agent's notes in its library genera folders (25 Dec 2026)"
+   ],
+   "fruit": {
+    "start": -174,
+    "end": 9,
+    "anchor": "solstice"
+   },
+   "dry": {
+    "start": 223,
+    "end": 314,
+    "cover": 0.75,
+    "words": "lightly thinned late in the dry season (inferred)",
+    "notes": "solstice-anchored; window inferred"
+   }
+  },
+  "fraxinus": {
+   "genus": "Fraxinus",
+   "group": "",
+   "habit": "deciduous",
+   "colours": [
+    "#C2B84A",
+    "#D9B43A",
+    "#7A3A5A"
+   ],
+   "leafout": 14,
+   "colour_start": -21,
+   "peak": -10,
+   "fall_end": 0,
+   "colour_words": "F. americana Gold/Yellow, Purple/Lavender, Red/Burgundy; F. pennsylvanica Brown/Copper, Gold/Yellow",
+   "colour_source": "NCSU Plant Toolbox [V]",
+   "notes": "late leaf-out, EARLY drop (leaflets fall green-yellow); white ash purple tint optional",
+   "sources": [
+    "https://plants.ces.ncsu.edu/plants/fraxinus-americana/",
+    "https://plants.ces.ncsu.edu/plants/fraxinus-pennsylvanica/"
+   ]
+  },
+  "ginkgo": {
+   "genus": "Ginkgo",
+   "group": "",
+   "habit": "deciduous",
+   "colours": [
+    "#F2C21A",
+    "#EEBE18",
+    "#E8B417"
+   ],
+   "leafout": 3,
+   "colour_start": 0,
+   "peak": 10,
+   "fall_end": 14,
+   "colour_words": "'turn golden yellow'",
+   "colour_source": "NCSU Plant Toolbox [V]",
+   "notes": "SUDDEN drop: whole canopy falls within ~3 days after first hard frost [U, widely reported]; set fall window peak+11..peak+14",
+   "sources": [
+    "https://plants.ces.ncsu.edu/plants/ginkgo-biloba/",
+    "https://www.purdue.edu/fnr/extension/?p=18626"
+   ]
+  },
+  "gleditsia": {
+   "genus": "Gleditsia",
+   "group": "",
+   "habit": "deciduous",
+   "colours": [
+    "#C8C050",
+    "#E4CC4A",
+    "#D8C08A"
+   ],
+   "leafout": 14,
+   "colour_start": -14,
+   "peak": -5,
+   "fall_end": 5,
+   "colour_words": "Cream/Tan, Gold/Yellow",
+   "colour_source": "NCSU Plant Toolbox [V]",
+   "notes": "late leaf-out, early drop; tiny leaflets so canopy thins fast",
+   "sources": [
+    "https://plants.ces.ncsu.edu/plants/gleditsia-triacanthos/"
+   ]
+  },
+  "grass-bluestem-little": {
+   "genus": "",
+   "group": "little bluestem (Schizachyrium scoparium) heads",
+   "habit": "evergreen",
+   "colours": [],
+   "leafout": null,
+   "colour_start": null,
+   "peak": null,
+   "fall_end": null,
+   "colour_words": "",
+   "colour_source": "",
+   "sources": [
+    "the M12 agent's grass target forms and sourced reports (Grasses/target_forms.md, nz_tussocks.md, world_grasses.md; 27 Dec 2026)"
+   ],
+   "blossom": {
+    "colour": "#B08A6A",
+    "start": 43,
+    "end": 192,
+    "strength": 1.0,
+    "tint": "none",
+    "anchor": "solstice",
+    "words": "fine fluffy heads",
+    "notes": "window from m12's table (day of year, southern hemisphere) counted from the summer solstice, so the northern window is the same six months on; colour ESTIMATE from photos"
+   },
+   "notes": "grass heads for close-view tufts (grass_models): the flower_<id> part is drawn only in this window"
+  },
+  "grass-grass-rough": {
+   "genus": "",
+   "group": "rough verge grass heads",
+   "habit": "evergreen",
+   "colours": [],
+   "leafout": null,
+   "colour_start": null,
+   "peak": null,
+   "fall_end": null,
+   "colour_words": "",
+   "colour_source": "",
+   "sources": [
+    "the M12 agent's grass target forms and sourced reports (Grasses/target_forms.md, nz_tussocks.md, world_grasses.md; 27 Dec 2026)"
+   ],
+   "blossom": {
+    "colour": "#C2AD7A",
+    "start": -49,
+    "end": 101,
+    "strength": 1.0,
+    "tint": "none",
+    "anchor": "solstice",
+    "words": "mixed seed heads, ageing to straw",
+    "notes": "window from m12's table (day of year, southern hemisphere) counted from the summer solstice, so the northern window is the same six months on; colour ESTIMATE from photos"
+   },
+   "notes": "grass heads for close-view tufts (grass_models): the flower_<id> part is drawn only in this window"
+  },
+  "grass-harakeke": {
+   "genus": "",
+   "group": "harakeke (Phormium tenax) flowers",
+   "habit": "evergreen",
+   "colours": [],
+   "leafout": null,
+   "colour_start": null,
+   "peak": null,
+   "fall_end": null,
+   "colour_words": "",
+   "colour_source": "",
+   "sources": [
+    "the M12 agent's grass target forms and sourced reports (Grasses/target_forms.md, nz_tussocks.md, world_grasses.md; 27 Dec 2026)"
+   ],
+   "blossom": {
+    "colour": "#C8102E",
+    "start": -80,
+    "end": 11,
+    "strength": 1.0,
+    "tint": "none",
+    "anchor": "solstice",
+    "words": "bright red tubular flowers on a black kōrari",
+    "notes": "window from m12's table (day of year, southern hemisphere) counted from the summer solstice, so the northern window is the same six months on; colour: bright red on a black stem (owner, hub #47, 01:50 UTC 27 Dec 2026); the hex is an estimate"
+   },
+   "notes": "grass heads for close-view tufts (grass_models): the flower_<id> part is drawn only in this window"
+  },
+  "grass-marram": {
+   "genus": "",
+   "group": "marram (Calamagrostis arenaria) spikes",
+   "habit": "evergreen",
+   "colours": [],
+   "leafout": null,
+   "colour_start": null,
+   "peak": null,
+   "fall_end": null,
+   "colour_words": "",
+   "colour_source": "",
+   "sources": [
+    "the M12 agent's grass target forms and sourced reports (Grasses/target_forms.md, nz_tussocks.md, world_grasses.md; 27 Dec 2026)"
+   ],
+   "blossom": {
+    "colour": "#D8C8A0",
+    "start": -49,
+    "end": 223,
+    "strength": 1.0,
+    "tint": "none",
+    "anchor": "solstice",
+    "words": "beige dense spikes",
+    "notes": "window from m12's table (day of year, southern hemisphere) counted from the summer solstice, so the northern window is the same six months on; colour ESTIMATE from photos"
+   },
+   "notes": "grass heads for close-view tufts (grass_models): the flower_<id> part is drawn only in this window"
+  },
+  "grass-pampas": {
+   "genus": "",
+   "group": "pampas (Cortaderia selloana) plumes",
+   "habit": "evergreen",
+   "colours": [],
+   "leafout": null,
+   "colour_start": null,
+   "peak": null,
+   "fall_end": null,
+   "colour_words": "",
+   "colour_source": "",
+   "sources": [
+    "the M12 agent's grass target forms and sourced reports (Grasses/target_forms.md, nz_tussocks.md, world_grasses.md; 27 Dec 2026)"
+   ],
+   "blossom": {
+    "colour": "#EFE6CF",
+    "start": 71,
+    "end": 254,
+    "strength": 1.0,
+    "tint": "none",
+    "anchor": "solstice",
+    "words": "erect cream plumes",
+    "notes": "window from m12's table (day of year, southern hemisphere) counted from the summer solstice, so the northern window is the same six months on; colour ESTIMATE from photos"
+   },
+   "notes": "grass heads for close-view tufts (grass_models): the flower_<id> part is drawn only in this window"
+  },
+  "grass-toetoe": {
+   "genus": "",
+   "group": "toetoe (Austroderia) plumes",
+   "habit": "evergreen",
+   "colours": [],
+   "leafout": null,
+   "colour_start": null,
+   "peak": null,
+   "fall_end": null,
+   "colour_words": "",
+   "colour_source": "",
+   "sources": [
+    "the M12 agent's grass target forms and sourced reports (Grasses/target_forms.md, nz_tussocks.md, world_grasses.md; 27 Dec 2026)"
+   ],
+   "blossom": {
+    "colour": "#DABB86",
+    "start": -110,
+    "end": 131,
+    "strength": 1.0,
+    "tint": "none",
+    "anchor": "solstice",
+    "words": "narrow drooping cream pennant plumes, ageing to straw",
+    "notes": "window from m12's table (day of year, southern hemisphere) counted from the summer solstice, so the northern window is the same six months on; colour ESTIMATE from photos"
+   },
+   "notes": "grass heads for close-view tufts (grass_models): the flower_<id> part is drawn only in this window"
+  },
+  "grass-tussock-red": {
+   "genus": "",
+   "group": "red tussock (Chionochloa rubra) heads",
+   "habit": "evergreen",
+   "colours": [],
+   "leafout": null,
+   "colour_start": null,
+   "peak": null,
+   "fall_end": null,
+   "colour_words": "",
+   "colour_source": "",
+   "sources": [
+    "the M12 agent's grass target forms and sourced reports (Grasses/target_forms.md, nz_tussocks.md, world_grasses.md; 27 Dec 2026)"
+   ],
+   "blossom": {
+    "colour": "#D3C29C",
+    "start": -49,
+    "end": 101,
+    "strength": 1.0,
+    "tint": "none",
+    "anchor": "solstice",
+    "words": "sparse straw panicles above the clump, in mast years",
+    "notes": "window from m12's table (day of year, southern hemisphere) counted from the summer solstice, so the northern window is the same six months on; colour ESTIMATE from photos"
+   },
+   "notes": "grass heads for close-view tufts (grass_models): the flower_<id> part is drawn only in this window"
+  },
+  "grass-tussock-silver": {
+   "genus": "",
+   "group": "silver tussock (Poa cita) heads",
+   "habit": "evergreen",
+   "colours": [],
+   "leafout": null,
+   "colour_start": null,
+   "peak": null,
+   "fall_end": null,
+   "colour_words": "",
+   "colour_source": "",
+   "sources": [
+    "the M12 agent's grass target forms and sourced reports (Grasses/target_forms.md, nz_tussocks.md, world_grasses.md; 27 Dec 2026)"
+   ],
+   "blossom": {
+    "colour": "#9A915A",
+    "start": -49,
+    "end": 101,
+    "strength": 1.0,
+    "tint": "none",
+    "anchor": "solstice",
+    "words": "faint panicles in the top of the clump",
+    "notes": "window from m12's table (day of year, southern hemisphere) counted from the summer solstice, so the northern window is the same six months on; colour ESTIMATE from photos"
+   },
+   "notes": "grass heads for close-view tufts (grass_models): the flower_<id> part is drawn only in this window"
+  },
+  "jacaranda": {
+   "genus": "Jacaranda",
+   "group": "",
+   "habit": "semi",
+   "colours": [
+    "#9AA048",
+    "#B0A858"
+   ],
+   "leafout": null,
+   "colour_start": null,
+   "peak": null,
+   "fall_end": null,
+   "colour_words": "none (UF 'fall color: none' V-s)",
+   "colour_source": "UF/IFAS Gardening Solutions [V] (deciduous)",
+   "notes": "NO autumn colour; leaf drop late winter–early spring: render thinning from L-45 to L-5 (Sep–Oct S / Mar–Apr N) then re-leafing during bloom [U]",
+   "sources": [
+    "https://gardeningsolutions.ifas.ufl.edu/plants/trees-and-shrubs/trees/jacaranda",
+    "https://plants.ces.ncsu.edu/plants/jacaranda-mimosifolia/"
+   ],
+   "blossom": {
+    "colour": "#8B7ECF",
+    "start": 25,
+    "end": 70,
+    "strength": 1.0,
+    "tint": "distant",
+    "words": "lavender-blue over the whole crown, while leafless",
+    "notes": "dates [V-s]: Sydney Nov peak, Grafton 27 Oct-4 Nov, NZ late Oct-early Dec, against the mild base; colour [U] from NCSU/Garden Clinic words"
+   }
+  },
+  "juglans": {
+   "genus": "Juglans",
+   "group": "",
+   "habit": "deciduous",
+   "colours": [
+    "#B8B048",
+    "#D0B83A"
+   ],
+   "leafout": 14,
+   "colour_start": -28,
+   "peak": -18,
+   "fall_end": -7,
+   "colour_words": "Gold/Yellow, Insignificant (J. nigra)",
+   "colour_source": "NCSU Plant Toolbox [V]",
+   "notes": "'Leaves emerge late and drop early' — earliest to bare",
+   "sources": [
+    "https://plants.ces.ncsu.edu/plants/juglans-nigra/"
+   ]
+  },
+  "khaya-senegalensis": {
+   "genus": "Khaya",
+   "group": "dry-zone mahogany (K. senegalensis)",
+   "habit": "semi",
+   "colours": [],
+   "leafout": null,
+   "colour_start": null,
+   "peak": null,
+   "fall_end": null,
+   "colour_words": "",
+   "colour_source": "",
+   "notes": "dry-season thinning only: leaves are lost gradually in the dry season and often replaced at once (PROTA), so the crown thins but rarely goes bare. Sudano-Sahel dry season about Nov-Mar = solstice +133..+283 north (months ESTIMATE); cover 0.75 (judgement).",
+   "sources": [
+    "Khaya senegalensis gradual dry-season leaf loss (PROTA), per the M12 agent's batch 15 notes (25 Dec 2026)"
+   ],
+   "dry": {
+    "start": 133,
+    "end": 283,
+    "cover": 0.75,
+    "ramp": 30,
+    "words": "crown thinned through the dry season, rarely bare",
+    "notes": "solstice-anchored; months and cover are estimates"
+   }
+  },
+  "kigelia": {
+   "genus": "Kigelia",
+   "group": "sausage tree (K. africana)",
+   "habit": "semi",
+   "colours": [],
+   "leafout": null,
+   "colour_start": null,
+   "peak": null,
+   "fall_end": null,
+   "colour_words": "",
+   "colour_source": "",
+   "notes": "semi-deciduous, thinning Jul-Sep (inferred, not from a phenology study); cover 0.6 (judgement).",
+   "sources": [
+    "Kigelia semi-deciduous, thinning Jul-Sep (inferred), per the M12 agent's africa.md form report (25 Dec 2026)"
+   ],
+   "dry": {
+    "start": 193,
+    "end": 283,
+    "cover": 0.6,
+    "words": "thinned July to September",
+    "notes": "solstice-anchored (southern hemisphere)"
+   }
+  },
+  "larix": {
+   "genus": "Larix",
+   "group": "",
+   "habit": "deciduous",
+   "colours": [
+    "#B8B040",
+    "#E0B030",
+    "#C08A30"
+   ],
+   "leafout": -10,
+   "colour_start": 7,
+   "peak": 14,
+   "fall_end": 28,
+   "colour_words": "Gold/Yellow; 'yellow-amber color in the fall' (L. decidua)",
+   "colour_source": "NCSU Plant Toolbox [V]",
+   "notes": "deciduous conifer; needles drop after gold peak",
+   "sources": [
+    "https://plants.ces.ncsu.edu/plants/larix-decidua/"
+   ]
+  },
+  "liquidambar": {
+   "genus": "Liquidambar",
+   "group": "",
+   "habit": "deciduous",
+   "colours": [
+    "#D8A03A",
+    "#C8402A",
+    "#7A2448",
+    "#5A2440"
+   ],
+   "leafout": 5,
+   "colour_start": 0,
+   "peak": 14,
+   "fall_end": 35,
+   "colour_words": "Gold/Yellow, Orange, Purple/Lavender, Red/Burgundy",
+   "colour_source": "NCSU Plant Toolbox [V]",
+   "notes": "late; mixed colours on one tree (per-instance random pick); semi-persistent in mild climates [U]",
+   "sources": [
+    "https://plants.ces.ncsu.edu/plants/liquidambar-styraciflua/"
+   ]
+  },
+  "liriodendron": {
+   "genus": "Liriodendron",
+   "group": "",
+   "habit": "deciduous",
+   "colours": [
+    "#C4C048",
+    "#E8C431",
+    "#C8A03A"
+   ],
+   "leafout": 3,
+   "colour_start": -10,
+   "peak": 0,
+   "fall_end": 14,
+   "colour_words": "Gold/Yellow",
+   "colour_source": "NCSU Plant Toolbox [V]",
+   "notes": "",
+   "sources": [
+    "https://plants.ces.ncsu.edu/plants/liriodendron-tulipifera/"
+   ]
+  },
+  "magnolia": {
+   "genus": "Magnolia",
+   "group": "deciduous magnolias (M. x soulangeana, M. stellata, M. kobus, M. denudata)",
+   "habit": "deciduous",
+   "colours": [
+    "#B8A848",
+    "#B8903A",
+    "#8A6A3A"
+   ],
+   "leafout": -4,
+   "colour_start": -7,
+   "peak": 3,
+   "fall_end": 18,
+   "colour_words": "Brown/Copper, Gold/Yellow; 'leaves turn yellow-brown before abscission' (M. x soulangeana)",
+   "colour_source": "NCSU Plant Toolbox [V]",
+   "notes": "autumn dates [U] (generic); flowers before the leaves",
+   "sources": [
+    "https://plants.ces.ncsu.edu/plants/magnolia-x-soulangeana/",
+    "https://mortonarb.org/plant-and-protect/trees-and-plants/saucer-magnolia/"
+   ],
+   "blossom": {
+    "colour": "#EED3DD",
+    "start": -26,
+    "end": -6,
+    "strength": 0.85,
+    "tint": "none",
+    "words": "saucer magnolia white flushed pink-purple, before the leaves",
+    "notes": "dates [V-s, low]: Smithsonian (DC full bloom 2-3 weeks before the Yoshino peak), Morton Arboretum mid-late April; colour [U] from NCSU/Morton words"
+   }
+  },
+  "malus": {
+   "genus": "Malus",
+   "group": "",
+   "habit": "deciduous",
+   "colours": [
+    "#B8B048",
+    "#D0B040",
+    "#A08A3A"
+   ],
+   "leafout": -5,
+   "colour_start": -7,
+   "peak": 5,
+   "fall_end": 20,
+   "colour_words": "'leaves turn yellow in autumn' (M. sargentii)",
+   "colour_source": "NCSU Plant Toolbox [V]",
+   "notes": "weak colour",
+   "sources": [
+    "https://plants.ces.ncsu.edu/plants/malus-sargentii/"
+   ],
+   "blossom": {
+    "colour": "#F4DCE4",
+    "start": 2,
+    "end": 16,
+    "strength": 0.9,
+    "tint": "none",
+    "words": "white flushed pink, with the young leaves",
+    "notes": "[U] estimate: colour from the flower colour; dates from typical flowering relative to leaf-out"
+   }
+  },
+  "melia": {
+   "genus": "Melia",
+   "group": "",
+   "habit": "deciduous",
+   "colours": [
+    "#C0B848",
+    "#E0C440",
+    "#C8A83A"
+   ],
+   "leafout": 14,
+   "colour_start": 7,
+   "peak": 20,
+   "fall_end": 35,
+   "colour_words": "Gold/Yellow; 'yellow fall color'",
+   "colour_source": "NCSU Plant Toolbox [V]",
+   "notes": "late; evergreen-ish in frost-free climates [U]",
+   "sources": [
+    "https://plants.ces.ncsu.edu/plants/melia-azedarach/"
+   ]
+  },
+  "metasequoia": {
+   "genus": "Metasequoia",
+   "group": "",
+   "habit": "deciduous",
+   "colours": [
+    "#B08A3A",
+    "#B0602E",
+    "#8A4630"
+   ],
+   "leafout": -3,
+   "colour_start": 7,
+   "peak": 18,
+   "fall_end": 30,
+   "colour_words": "Brown/Copper; 'turns red-bronze in fall'",
+   "colour_source": "NCSU Plant Toolbox [V]",
+   "notes": "deciduous conifer",
+   "sources": [
+    "https://plants.ces.ncsu.edu/plants/metasequoia-glyptostroboides/"
+   ]
+  },
+  "metrosideros": {
+   "genus": "Metrosideros",
+   "group": "pōhutukawa (M. excelsa), rātā",
+   "habit": "evergreen",
+   "colours": [],
+   "leafout": null,
+   "colour_start": null,
+   "peak": null,
+   "fall_end": null,
+   "colour_words": "",
+   "colour_source": "",
+   "notes": "evergreen: blossom only (the New Zealand Christmas tree, crimson in December and January)",
+   "sources": [],
+   "blossom": {
+    "colour": "#C41E3A",
+    "start": -23,
+    "end": 37,
+    "strength": 0.75,
+    "tint": "distant",
+    "anchor": "solstice",
+    "words": "crimson stamens over the crown, late November to January",
+    "notes": "dates [V-s]: RNZ (University of Auckland botanist) end Nov-end Jan, one tree ~1 month, intense ~2 weeks; NZPCN Nov-Dec; anchored on the summer solstice (flowers in summer, not with spring warmth)"
+   }
+  },
+  "nyssa": {
+   "genus": "Nyssa",
+   "group": "",
+   "habit": "deciduous",
+   "colours": [
+    "#C8502A",
+    "#B0202A",
+    "#6A1E3A"
+   ],
+   "leafout": 10,
+   "colour_start": -21,
+   "peak": -7,
+   "fall_end": 7,
+   "colour_words": "Gold/Yellow, Orange, Purple/Lavender, Red/Burgundy",
+   "colour_source": "NCSU Plant Toolbox [V]",
+   "notes": "one of the earliest to colour [U]",
+   "sources": [
+    "https://plants.ces.ncsu.edu/plants/nyssa-sylvatica/"
+   ]
+  },
+  "platanus": {
+   "genus": "Platanus",
+   "group": "",
+   "habit": "deciduous",
+   "colours": [
+    "#A8A040",
+    "#C29A3E",
+    "#8E6A3C"
+   ],
+   "leafout": 10,
+   "colour_start": 0,
+   "peak": 14,
+   "fall_end": 35,
+   "colour_words": "Brown/Copper, Gold/Yellow (P. x acerifolia)",
+   "colour_source": "NCSU Plant Toolbox [V]",
+   "notes": "dull; protracted piecemeal drop; London plane holds leaves into late Nov in maritime sites",
+   "sources": [
+    "https://plants.ces.ncsu.edu/plants/platanus-x-acerifolia/"
+   ]
+  },
+  "populus": {
+   "genus": "Populus",
+   "group": "",
+   "habit": "deciduous",
+   "colours": [
+    "#C8C84A",
+    "#F0C419",
+    "#D4A62A"
+   ],
+   "leafout": -5,
+   "colour_start": -10,
+   "peak": -2,
+   "fall_end": 10,
+   "colour_words": "Gold/Yellow (P. tremuloides)",
+   "colour_source": "NCSU Plant Toolbox [V]",
+   "notes": "aspen/cottonwood; colour fast, drop fairly quick",
+   "sources": [
+    "https://plants.ces.ncsu.edu/plants/populus-tremuloides/"
+   ]
+  },
+  "prunus": {
+   "genus": "Prunus",
+   "group": "",
+   "habit": "deciduous",
+   "colours": [
+    "#D0A040",
+    "#D2642A",
+    "#A8322A"
+   ],
+   "leafout": 2,
+   "colour_start": -18,
+   "peak": -5,
+   "fall_end": 10,
+   "colour_words": "Brown/Copper, Gold/Yellow, Red/Burgundy (P. serrulata)",
+   "colour_source": "NCSU Plant Toolbox [V]",
+   "notes": "early leaf-out and early colour (cherries among first to turn)",
+   "sources": [
+    "https://plants.ces.ncsu.edu/plants/prunus-serrulata/"
+   ],
+   "blossom": {
+    "colour": "#F5DCE4",
+    "start": -9,
+    "end": 9,
+    "strength": 1.0,
+    "tint": "none",
+    "words": "Yoshino cherry (P. x yedoensis) white to blush, before the leaves; wild cherries and plums white",
+    "notes": "dates [V-s]: JMA 1991-2020 Somei-yoshino normals (5 cities), NPS Washington, Cornwall Park and ChristchurchNZ against the ERA5 base: onset median -8 d (SD ~10), full bloom +7 d after onset; colour [U] from NPS/Clemson words"
+   }
+  },
+  "prunus-cerasifera": {
+   "genus": "Prunus",
+   "group": "cherry plum (P. cerasifera, P. x blireana)",
+   "habit": "deciduous",
+   "colours": [
+    "#B8A048",
+    "#C08040",
+    "#8A5A3A"
+   ],
+   "leafout": -36,
+   "colour_start": -14,
+   "peak": -3,
+   "fall_end": 12,
+   "colour_words": "[U] weak",
+   "colour_source": "",
+   "notes": "flowers with the leaves, about 4 weeks before Yoshino",
+   "sources": [
+    "https://nzpcn.org.nz/flora/species/prunus-cerasifera/",
+    "https://www.woodlandtrust.org.uk/trees-woods-and-wildlife/british-trees/a-z-of-british-trees/cherry-plum/"
+   ],
+   "blossom": {
+    "colour": "#F3E4E6",
+    "start": -38,
+    "end": -18,
+    "strength": 0.85,
+    "tint": "none",
+    "words": "cherry plum white (purple-leaved forms pale pink), with or just before the leaves",
+    "notes": "dates [V-s, low]: NZPCN/Flora of NZ Aug-Sep vs Yoshino mid Sep-Oct; Cambridge UBG bud burst 1-4 weeks before Yoshino; colour [U]"
+   }
+  },
+  "prunus-serrulata": {
+   "genus": "Prunus",
+   "group": "Japanese flowering cherry (P. serrulata, Kanzan type)",
+   "habit": "deciduous",
+   "colours": [
+    "#D0A040",
+    "#D2642A",
+    "#A8322A"
+   ],
+   "leafout": 5,
+   "colour_start": -18,
+   "peak": -5,
+   "fall_end": 10,
+   "colour_words": "Brown/Copper, Gold/Yellow, Red/Burgundy (P. serrulata)",
+   "colour_source": "NCSU Plant Toolbox [V]",
+   "notes": "as prunus; flowers two weeks after Yoshino",
+   "sources": [
+    "https://plants.ces.ncsu.edu/plants/prunus-serrulata/",
+    "https://www.nps.gov/subjects/cherryblossom/types-of-trees.htm"
+   ],
+   "blossom": {
+    "colour": "#EBA9C3",
+    "start": 5,
+    "end": 23,
+    "strength": 0.9,
+    "tint": "none",
+    "words": "Kanzan-type double clear pink, with bronze young leaves",
+    "notes": "dates [V-s]: NPS 'two weeks later than the Yoshino'; colour [U] from NPS/Clemson words"
+   }
+  },
+  "pyrus-callery": {
+   "genus": "Pyrus",
+   "group": "Callery pear (P. calleryana)",
+   "habit": "deciduous",
+   "colours": [
+    "#D0802A",
+    "#B0302A",
+    "#6E1E34"
+   ],
+   "leafout": -7,
+   "colour_start": 7,
+   "peak": 20,
+   "fall_end": 35,
+   "colour_words": "Gold/Yellow, Orange, Purple/Lavender, Red/Burgundy",
+   "colour_source": "NCSU Plant Toolbox [V]",
+   "notes": "late; holds leaves into early winter in mild climates [U]",
+   "sources": [
+    "https://plants.ces.ncsu.edu/plants/pyrus-calleryana/"
+   ],
+   "blossom": {
+    "colour": "#F4F3EC",
+    "start": -14,
+    "end": 2,
+    "strength": 1.0,
+    "tint": "none",
+    "words": "white, before the leaves",
+    "notes": "[U] estimate: colour from the flower colour; dates from typical flowering relative to leaf-out"
+   }
+  },
+  "quercus-red-oak": {
+   "genus": "Quercus",
+   "group": "red-oak group (Q. rubra; Q. coccinea; Q. palustris)",
+   "habit": "deciduous",
+   "colours": [
+    "#A86A3A",
+    "#B0352A",
+    "#7A2E22",
+    "#7A5A3A"
+   ],
+   "leafout": 10,
+   "colour_start": 0,
+   "peak": 14,
+   "fall_end": 40,
+   "colour_words": "Q. rubra 'brownish-red to scarlet'; Q. coccinea 'scarlet, showy and occurs late'",
+   "colour_source": "NCSU Plant Toolbox [V]",
+   "notes": "late; marcescent: young trees and lower crown keep brown leaves through winter (render 20-40% density of #7A5A3A until next leaf-out)",
+   "sources": [
+    "https://plants.ces.ncsu.edu/plants/quercus-rubra/",
+    "https://plants.ces.ncsu.edu/plants/quercus-coccinea/"
+   ]
+  },
+  "quercus-white": {
+   "genus": "Quercus",
+   "group": "white/English oak group (Q. alba; Q. robur; Q. petraea)",
+   "habit": "deciduous",
+   "colours": [
+    "#9A8A3E",
+    "#A0723A",
+    "#7E5A34",
+    "#6E5232"
+   ],
+   "leafout": 7,
+   "colour_start": 5,
+   "peak": 18,
+   "fall_end": 40,
+   "colour_words": "Q. alba 'purplish brown to reddish-brown'; Q. robur Brown/Copper, Gold/Yellow",
+   "colour_source": "NCSU Plant Toolbox [V]",
+   "notes": "latest colour; Q. robur 'persist through the winter months' (marcescent); DWD: Q. robur colours ~mid Oct, leaf fall ends ~7 Nov in Germany (~3 weeks)",
+   "sources": [
+    "https://plants.ces.ncsu.edu/plants/quercus-alba/",
+    "https://plants.ces.ncsu.edu/plants/quercus-robur/",
+    "https://www.wetterdienst.de/Deutschlandwetter/Thema_des_Tages/4340/laubfaerbung-und-laubfall"
+   ]
+  },
+  "robinia": {
+   "genus": "Robinia",
+   "group": "",
+   "habit": "deciduous",
+   "colours": [
+    "#B8B448",
+    "#D4C040",
+    "#B09A44"
+   ],
+   "leafout": 14,
+   "colour_start": -14,
+   "peak": -3,
+   "fall_end": 10,
+   "colour_words": "Gold/Yellow",
+   "colour_source": "NCSU Plant Toolbox [V]",
+   "notes": "late leaf-out card_strength 0.8 (judgement, M12 agent's card render 25 Dec): in full flower the candles/racemes cover most of the outer crown; strength stays as set for the distant tint.",
+   "sources": [
+    "https://plants.ces.ncsu.edu/plants/robinia-pseudoacacia/"
+   ],
+   "blossom": {
+    "colour": "#F2F0E2",
+    "start": 28,
+    "end": 42,
+    "strength": 0.5,
+    "tint": "distant",
+    "words": "hanging white racemes",
+    "notes": "[U] estimate: colour from the flower colour; dates from typical flowering relative to leaf-out",
+    "card_strength": 0.8
+   }
+  },
+  "salix": {
+   "genus": "Salix",
+   "group": "",
+   "habit": "deciduous",
+   "colours": [
+    "#A8B44A",
+    "#CCC03A",
+    "#C8A83A"
+   ],
+   "leafout": -14,
+   "colour_start": 0,
+   "peak": 14,
+   "fall_end": 35,
+   "colour_words": "Gold/Yellow; 'greenish-yellow or sometimes golden yellow' (S. babylonica)",
+   "colour_source": "NCSU Plant Toolbox [V]",
+   "notes": "earliest leaf-out, late drop",
+   "sources": [
+    "https://plants.ces.ncsu.edu/plants/salix-babylonica/"
+   ]
+  },
+  "sclerocarya": {
+   "genus": "Sclerocarya",
+   "group": "marula (S. birrea)",
+   "habit": "deciduous",
+   "colours": [],
+   "leafout": null,
+   "colour_start": null,
+   "peak": null,
+   "fall_end": null,
+   "colour_words": "",
+   "colour_source": "",
+   "notes": "dry-season leaf-off, southern Africa: bare about Jun-Sep (solstice +162..+283). In the Sahel marula is bare 3-4 months (7-8 under 600 mm rain): not represented by one window.",
+   "sources": [
+    "marula deciduous, bare about Jun-Sep, per the M12 agent's africa.md form report (25 Dec 2026)"
+   ],
+   "dry": {
+    "start": 162,
+    "end": 283,
+    "cover": 0.0,
+    "words": "bare June to September",
+    "notes": "solstice-anchored (southern hemisphere)"
+   }
+  },
+  "shorea-robusta": {
+   "genus": "Shorea",
+   "group": "sal (S. robusta)",
+   "habit": "semi",
+   "colours": [],
+   "leafout": null,
+   "colour_start": null,
+   "peak": null,
+   "fall_end": null,
+   "colour_words": "",
+   "colour_source": "",
+   "notes": "'seldom quite leafless' (Troup 1921): the crown thins Feb-Apr, bare only briefly on dry sites; drawn as cover 0.6 for about 4 weeks in mid-March (solstice +257..+284 north). The length is UNSOURCED (judgement). The reddish flush and the cream flowering are not drawn.",
+   "sources": [
+    "sal 'seldom quite leafless' (Troup 1921), crown thins Feb-Apr, per the M12 agent's tropics_asia_pacific.md report (25 Dec 2026)"
+   ],
+   "dry": {
+    "start": 257,
+    "end": 284,
+    "cover": 0.6,
+    "words": "crown thinned in March",
+    "notes": "solstice-anchored (both hemispheres)",
+    "ramp": 7
+   }
+  },
+  "kunzea": {
+   "genus": "Kunzea",
+   "group": "kānuka (K. robusta, K. ericoides and the other New Zealand species)",
+   "habit": "evergreen",
+   "colours": [],
+   "leafout": null,
+   "colour_start": null,
+   "peak": null,
+   "fall_end": null,
+   "colour_words": "",
+   "colour_source": "",
+   "notes": "evergreen: blossom only, drawn as the model's own flowers",
+   "sources": [
+    "https://api.inaturalist.org/v1/observations/histogram",
+    "https://keys.landcareresearch.co.nz/nzmyrtaceae/key/nzmyrtaceae/Media/Html/entities/Kunzea_robusta.htm"
+   ],
+   "blossom": {
+    "colour": "#F4F3EC",
+    "start": -38,
+    "end": 46,
+    "strength": 0.9,
+    "tint": "none",
+    "anchor": "solstice",
+    "words": "small white flowers in clusters, mid-November to early February in New Zealand",
+    "notes": "iNaturalist flowering annotations in New Zealand, read 30 Dec 2026: Kunzea n=714, median week 51 (p10-p90 weeks 44-7); K. robusta n=249 (p10-p90 weeks 46-4). NZ Myrtaceae Key: main flowering late spring to summer. The colour is an ESTIMATE"
+   }
+  },
+  "leptospermum": {
+   "genus": "Leptospermum",
+   "group": "mānuka (L. scoparium)",
+   "habit": "evergreen",
+   "colours": [],
+   "leafout": null,
+   "colour_start": null,
+   "peak": null,
+   "fall_end": null,
+   "colour_words": "",
+   "colour_source": "",
+   "notes": "evergreen: blossom only, drawn as the model's own flowers",
+   "sources": [
+    "https://api.inaturalist.org/v1/observations/histogram",
+    "https://floraseries.landcareresearch.co.nz/taxa/fce947ec-bbf0-459e-99c4-32da87f95376"
+   ],
+   "blossom": {
+    "colour": "#F4F3EC",
+    "start": -80,
+    "end": 35,
+    "strength": 0.9,
+    "tint": "none",
+    "anchor": "solstice",
+    "words": "white flowers with a red centre, October to late January in New Zealand",
+    "notes": "iNaturalist flowering annotations in New Zealand, read 30 Dec 2026: n=1659, median week 49 (p25-p75 weeks 43-3, p10-p90 weeks 35-17). It flowers over a longer time than drawn (Flora of New Zealand: September to March): a tree's window is at most 120 days. The colour is an ESTIMATE"
+   }
+  },
+  "sophora": {
+   "genus": "Sophora",
+   "group": "NZ tree kowhai (S. microphylla, S. tetraptera, S. chathamica, S. godleyi)",
+   "habit": "evergreen",
+   "colours": [],
+   "leafout": null,
+   "colour_start": null,
+   "peak": null,
+   "fall_end": null,
+   "colour_words": "",
+   "colour_source": "",
+   "notes": "evergreen here: blossom only. Kōwhai are brevideciduous (NZPCN) and often flower on a part-bare crown; the thinner crown is not drawn. Non-NZ S. davidii also takes this profile (minor error).",
+   "sources": [
+    "https://www.nzpcn.org.nz/flora/species/sophora-microphylla/",
+    "https://www.nzpcn.org.nz/flora/species/sophora-tetraptera/",
+    "https://www.nzpcn.org.nz/flora/species/sophora-chathamica/",
+    "https://www.nzflora.info/factsheet/taxon/Sophora-tetraptera.html",
+    "https://www.treesandshrubsonline.org/articles/sophora/sophora-microphylla/",
+    "https://api.inaturalist.org/v1/observations/histogram"
+   ],
+   "blossom": {
+    "colour": "#DCAE1E",
+    "start": -128,
+    "end": -68,
+    "strength": 0.8,
+    "tint": "none",
+    "anchor": "solstice",
+    "words": "golden-yellow pendulous racemes in late winter to spring, often on a part-bare crown (brevideciduous)",
+    "notes": "dates [V-s]: iNaturalist flowering annotations NZ n=420 median 20 Sep (p25-p75 30 Aug-4 Oct), regional medians 6-27 Sep with no warmth gradient; NZPCN microphylla (May-)Aug-Oct, chathamica Jul-Nov; tetraptera given Oct-Dec by NZPCN but iNat (n=12) Sep-Oct [U]; colour [V-s] Allan 1961 'golden yellow' + Commons photo samples"
+   }
+  },
+  "sorbus": {
+   "genus": "Sorbus",
+   "group": "",
+   "habit": "deciduous",
+   "colours": [
+    "#C8A040",
+    "#C8602A",
+    "#7A3046"
+   ],
+   "leafout": -5,
+   "colour_start": -14,
+   "peak": -3,
+   "fall_end": 10,
+   "colour_words": "Gold/Yellow, Purple/Lavender (S. aucuparia)",
+   "colour_source": "NCSU Plant Toolbox [V]",
+   "notes": "orange-red tint common in Europe [U]",
+   "sources": [
+    "https://plants.ces.ncsu.edu/plants/sorbus-aucuparia/"
+   ],
+   "blossom": {
+    "colour": "#F2EFE2",
+    "start": 20,
+    "end": 34,
+    "strength": 0.45,
+    "tint": "none",
+    "words": "flat white corymbs over the leaves",
+    "notes": "[U] estimate: colour from the flower colour; dates from typical flowering relative to leaf-out"
+   }
+  },
+  "swietenia": {
+   "genus": "Swietenia",
+   "group": "big-leaf mahogany (S. macrophylla only; S. mahagoni and S. humilis have no profile)",
+   "habit": "semi",
+   "colours": [],
+   "leafout": null,
+   "colour_start": null,
+   "peak": null,
+   "fall_end": null,
+   "colour_words": "",
+   "colour_source": "",
+   "notes": "dry-season leaf-off only, no autumn colour: deciduous, brief and variable. No source gives the length [judgement]: about 3-6 weeks, near-leafless (cover 0.3), in the mid to late dry season; for Pará (lat about -3, solstice 21 Dec, dry season about Jul-Nov) about 1 Sep to mid-Oct = solstice +254..+298. Source facts from the M12 agent's form report.",
+   "sources": [
+    "Pennington 1981 (Flora Neotropica 28): 'a very large deciduous timber tree'",
+    "Tropical Tree Seed Manual: 'deciduous or evergreen depending on water availability'",
+    "Grogan & Loveless 2013 (snippet only, ±): in Pará, a brief leafless period each dry season",
+    "Norghauer et al. 2011: in Pará, capsules show mid to late dry season 'when crowns are leafless or nearly so'"
+   ],
+   "dry": {
+    "start": 254,
+    "end": 298,
+    "cover": 0.3,
+    "ramp": 10,
+    "words": "near-leafless briefly in the mid to late dry season",
+    "notes": "length and timing are judgement"
+   }
+  },
+  "taxodium": {
+   "genus": "Taxodium",
+   "group": "",
+   "habit": "deciduous",
+   "colours": [
+    "#A87A3A",
+    "#B8642A",
+    "#8A4A2A"
+   ],
+   "leafout": 14,
+   "colour_start": 7,
+   "peak": 21,
+   "fall_end": 35,
+   "colour_words": "Brown/Copper; 'orange/cinnamon-brown in the fall'",
+   "colour_source": "NCSU Plant Toolbox [V]",
+   "notes": "deciduous conifer; late",
+   "sources": [
+    "https://plants.ces.ncsu.edu/plants/taxodium-distichum/"
+   ]
+  },
+  "taxodium-mucronatum": {
+   "genus": "Taxodium",
+   "group": "Montezuma cypress (T. mucronatum, now T. huegelii)",
+   "habit": "semi",
+   "colours": [],
+   "leafout": null,
+   "colour_start": null,
+   "peak": null,
+   "fall_end": null,
+   "colour_words": "",
+   "colour_source": "",
+   "notes": "semi-evergreen: the crown thins about 40 +/- 20% Jan-Mar at the end of the dry season, then flushes Mar-Apr (solstice +194..+283 north); an ESTIMATE, the weakest item in the report (sources disagree; no Mexican phenology study). At the cold end of its range it can be fully bare Dec-Mar: not represented. Source facts per the M12 agent's conifers.md report.",
+   "sources": [
+    "Montezuma cypress semi-evergreen, crown thinning Jan-Mar (estimate), per the M12 agent's conifers.md report (25 Dec 2026)"
+   ],
+   "dry": {
+    "start": 194,
+    "end": 283,
+    "cover": 0.6,
+    "ramp": 21,
+    "words": "thinned January to March (estimate)",
+    "notes": "solstice-anchored (northern hemisphere)"
+   }
+  },
+  "tectona": {
+   "genus": "Tectona",
+   "group": "teak (T. grandis)",
+   "habit": "deciduous",
+   "colours": [],
+   "leafout": null,
+   "colour_start": null,
+   "peak": null,
+   "fall_end": null,
+   "colour_words": "",
+   "colour_source": "",
+   "notes": "dry-season leaf-off: India/Thailand bare Feb-Apr/May (about 3 +/- 1 months; ICRAF 3-4) = solstice +225..+314 north; Java bare about Aug-Oct (inferred from litterfall Jun-Sep) = +223..+314 south: one solstice window fits both. The white flower panicles above the crown (wet season) are not drawn.",
+   "sources": [
+    "teak bare Feb-Apr/May, about 3 +/- 1 months (ICRAF: 3-4), per the M12 agent's tropics_asia_pacific.md report (25 Dec 2026)",
+    "Java leaf fall Jun-Sep (Purwanto & Tokuchi 2005), bare about Aug-Oct (inferred), per the M12 agent's tropics_asia_pacific.md report (25 Dec 2026)"
+   ],
+   "dry": {
+    "start": 225,
+    "end": 314,
+    "cover": 0.0,
+    "words": "bare about three months in the dry season",
+    "notes": "solstice-anchored (both hemispheres)"
+   }
+  },
+  "tilia": {
+   "genus": "Tilia",
+   "group": "",
+   "habit": "deciduous",
+   "colours": [
+    "#B4BC48",
+    "#D2C23E",
+    "#B89A3A"
+   ],
+   "leafout": 3,
+   "colour_start": -7,
+   "peak": 3,
+   "fall_end": 18,
+   "colour_words": "Gold/Yellow; 'chartreuse colored in the fall' (T. cordata)",
+   "colour_source": "NCSU Plant Toolbox [V]",
+   "notes": "",
+   "sources": [
+    "https://plants.ces.ncsu.edu/plants/tilia-cordata/"
+   ]
+  },
+  "ulmus": {
+   "genus": "Ulmus",
+   "group": "",
+   "habit": "deciduous",
+   "colours": [
+    "#B8B44A",
+    "#D8C040",
+    "#B89A3A"
+   ],
+   "leafout": 3,
+   "colour_start": -5,
+   "peak": 5,
+   "fall_end": 20,
+   "colour_words": "Gold/Yellow; 'an undistinguished yellow' (U. americana)",
+   "colour_source": "NCSU Plant Toolbox [V]",
+   "notes": "",
+   "sources": [
+    "https://plants.ces.ncsu.edu/plants/ulmus-americana/"
+   ]
+  },
+  "vachellia-tortilis": {
+   "genus": "Vachellia",
+   "group": "umbrella thorn (V. tortilis)",
+   "habit": "semi",
+   "colours": [],
+   "leafout": null,
+   "colour_start": null,
+   "peak": null,
+   "fall_end": null,
+   "colour_words": "",
+   "colour_source": "",
+   "notes": "semi-deciduous: in north Senegal (subsp. raddiana; Do 2005, 39 trees over 5.5 years) leaf fall Jan-Apr, low in April with up to 63% of trees bare but the stand never fully bare, flush Apr-Jun before the rains: drawn as a slow thinning to cover 0.5 from mid-January to June (solstice +208..+345 north, ramp 45). Sourced for subsp. raddiana only; the milder East and southern African thinning is unsourced and drawn the same.",
+   "sources": [
+    "Do 2005 (north Senegal, subsp. raddiana), per the M12 agent's drylands.md report (25 Dec 2026)"
+   ],
+   "dry": {
+    "start": 208,
+    "end": 345,
+    "cover": 0.5,
+    "ramp": 45,
+    "words": "thinned January to June",
+    "notes": "solstice-anchored"
+   }
+  },
+  "vachellia-xanthophloea": {
+   "genus": "Vachellia",
+   "group": "fever tree (V. xanthophloea)",
+   "habit": "semi",
+   "colours": [],
+   "leafout": null,
+   "colour_start": null,
+   "peak": null,
+   "fall_end": null,
+   "colour_words": "",
+   "colour_source": "",
+   "notes": "a short partial leaf-off about Aug-Oct: UNSOURCED in the report; cover 0.6 (judgement).",
+   "sources": [
+    "fever tree short partial leaf-off about Aug-Oct (unsourced), per the M12 agent's africa.md form report (25 Dec 2026)"
+   ],
+   "dry": {
+    "start": 223,
+    "end": 314,
+    "cover": 0.6,
+    "words": "partly thinned August to October",
+    "notes": "solstice-anchored (southern hemisphere)"
+   }
+  },
+  "metrosideros-polymorpha": {
+   "genus": "Metrosideros",
+   "group": "ʻōhiʻa lehua (M. polymorpha), Hawaiʻi",
+   "habit": "evergreen",
+   "colours": [],
+   "leafout": null,
+   "colour_start": null,
+   "peak": null,
+   "fall_end": null,
+   "colour_words": "",
+   "colour_source": "",
+   "notes": "evergreen: blossom only (lehua, orange-red to scarlet, sparser than the pōhutukawa's mass bloom)",
+   "sources": [
+    "the M12 agent's ʻōhiʻa form report (genera/Metrosideros/ohia_form.md, sections 8 and 9; 27 Dec 2026)"
+   ],
+   "blossom": {
+    "colour": "#C83C3A",
+    "start": -96,
+    "end": 10,
+    "strength": 0.5,
+    "tint": "distant",
+    "anchor": "solstice",
+    "words": "scarlet-red lehua pompoms on the outer shoot tips, mid-March to June (colour photo-sampled)",
+    "notes": "the strongest flowering, day 75-181 in Hawaiʻi, of the peak March to July (day 60-212; m12's table), counted from the northern summer solstice (0-based day 171); about 5% of crowns flower all year, not drawn; strength 0.5 for the sparser bloom; colour an ESTIMATE, lighter and more orange than the pōhutukawa (TTI); the rarer yellow, orange and pink forms are not drawn"
+   }
+  },
+  "grass-deergrass": {
+   "genus": "",
+   "group": "deergrass (Muhlenbergia rigens) spikes",
+   "habit": "evergreen",
+   "colours": [],
+   "leafout": null,
+   "colour_start": null,
+   "peak": null,
+   "fall_end": null,
+   "colour_words": "",
+   "colour_source": "",
+   "sources": [
+    "the small-plants agent's sourced report on five grasses (29 Dec 2026; ADR 0132, second amendment)"
+   ],
+   "blossom": {
+    "colour": "#C9B27A",
+    "start": 26,
+    "end": 254,
+    "strength": 1.0,
+    "tint": "none",
+    "anchor": "solstice",
+    "words": "pencil-thin spikes above the clump, straw-coloured until the late-winter cut",
+    "notes": "window from the report (day of year, southern hemisphere) counted from the summer solstice, so the northern window is the same six months on; colour ESTIMATE from photos"
+   },
+   "notes": "grass heads for close-view tufts (grass_models): the flower_<id> part is drawn only in this window"
+  },
+  "grass-paspalum": {
+   "genus": "",
+   "group": "paspalum (Paspalum dilatatum) heads",
+   "habit": "evergreen",
+   "colours": [],
+   "leafout": null,
+   "colour_start": null,
+   "peak": null,
+   "fall_end": null,
+   "colour_words": "",
+   "colour_source": "",
+   "sources": [
+    "the small-plants agent's sourced report on five grasses (29 Dec 2026; ADR 0132, second amendment)"
+   ],
+   "blossom": {
+    "colour": "#6F8440",
+    "start": -35,
+    "end": 162,
+    "strength": 1.0,
+    "tint": "none",
+    "anchor": "solstice",
+    "words": "nodding green heads of three to six fingers with dark anthers",
+    "notes": "window from the report (day of year, southern hemisphere) counted from the summer solstice, so the northern window is the same six months on; colour ESTIMATE from photos"
+   },
+   "notes": "grass heads for close-view tufts (grass_models): the flower_<id> part is drawn only in this window"
+  },
+  "grass-pingao": {
+   "genus": "",
+   "group": "pīngao (Ficinia spiralis) spikes",
+   "habit": "evergreen",
+   "colours": [],
+   "leafout": null,
+   "colour_start": null,
+   "peak": null,
+   "fall_end": null,
+   "colour_words": "",
+   "colour_source": "",
+   "sources": [
+    "the small-plants agent's sourced report on five grasses (29 Dec 2026; ADR 0132, second amendment)"
+   ],
+   "blossom": {
+    "colour": "#3A2416",
+    "start": -80,
+    "end": 101,
+    "strength": 1.0,
+    "tint": "none",
+    "anchor": "solstice",
+    "words": "dark red-brown spiral spikes with leafy bracts",
+    "notes": "window from the report (day of year, southern hemisphere) counted from the summer solstice, so the northern window is the same six months on; colour ESTIMATE from photos"
+   },
+   "notes": "grass heads for close-view tufts (grass_models): the flower_<id> part is drawn only in this window"
+  },
+  "grass-raupo": {
+   "genus": "",
+   "group": "raupō and other reedmaces (Typha) spikes",
+   "habit": "evergreen",
+   "colours": [],
+   "leafout": null,
+   "colour_start": null,
+   "peak": null,
+   "fall_end": null,
+   "colour_words": "",
+   "colour_source": "",
+   "sources": [
+    "https://www.nzpcn.org.nz/flora/species/typha-orientalis/ (flowers December to February, fruit March to June; read 30 Dec 2026)"
+   ],
+   "blossom": {
+    "colour": "#6A4326",
+    "start": -20,
+    "end": 191,
+    "strength": 1.0,
+    "tint": "none",
+    "anchor": "solstice",
+    "words": "brown, sausage-shaped spikes",
+    "notes": "from the first flowers (December) to the last fruit (June), counted from the summer solstice; the northern window is the same six months on; colour ESTIMATE"
+   },
+   "notes": "grass heads for close-view tufts (grass_models): the flower_<id> part is drawn only in this window"
+  },
+  "grass-spinifex": {
+   "genus": "",
+   "group": "kōwhangatara (Spinifex sericeus) female heads",
+   "habit": "evergreen",
+   "colours": [],
+   "leafout": null,
+   "colour_start": null,
+   "peak": null,
+   "fall_end": null,
+   "colour_words": "",
+   "colour_source": "",
+   "sources": [
+    "the small-plants agent's sourced report on five grasses (29 Dec 2026; ADR 0132, second amendment)"
+   ],
+   "blossom": {
+    "colour": "#8A8B5D",
+    "start": -49,
+    "end": 85,
+    "strength": 1.0,
+    "tint": "none",
+    "anchor": "solstice",
+    "words": "spiny globes on female plants, green-yellow then straw",
+    "notes": "window from the report (day of year, southern hemisphere) counted from the summer solstice, so the northern window is the same six months on; colour ESTIMATE from photos"
+   },
+   "notes": "grass heads for close-view tufts (grass_models): the flower_<id> part is drawn only in this window"
+  },
+  "shrub-bougainvillea": {
+   "genus": "",
+   "group": "Bougainvillea glabra flowers",
+   "habit": "evergreen",
+   "colours": [],
+   "leafout": null,
+   "colour_start": null,
+   "peak": null,
+   "fall_end": null,
+   "colour_words": "",
+   "colour_source": "",
+   "sources": [
+    "the small-plants agent's sourced report on warm-climate shrubs (29 Dec 2026)"
+   ],
+   "blossom": {
+    "colour": "#B5309A",
+    "start": -112,
+    "end": 162,
+    "strength": 1.0,
+    "tint": "none",
+    "anchor": "solstice",
+    "words": "magenta papery bracts in sprays at the cane ends",
+    "notes": "window from the report for Tucson and Phoenix, counted from the summer solstice; the report's New Zealand and Mediterranean windows are shorter; colour ESTIMATE from photos"
+   },
+   "notes": "flowers of a garden shrub (shrub_models): the flower_<id> part is drawn only in this window"
+  },
+  "shrub-hibiscus": {
+   "genus": "",
+   "group": "Hibiscus rosa-sinensis flowers",
+   "habit": "evergreen",
+   "colours": [],
+   "leafout": null,
+   "colour_start": null,
+   "peak": null,
+   "fall_end": null,
+   "colour_words": "",
+   "colour_source": "",
+   "sources": [
+    "the small-plants agent's sourced report on warm-climate shrubs (29 Dec 2026)"
+   ],
+   "blossom": {
+    "colour": "#CF1F2B",
+    "start": -112,
+    "end": 162,
+    "strength": 1.0,
+    "tint": "none",
+    "anchor": "solstice",
+    "words": "single red flowers with a long column",
+    "notes": "window from the report for Tucson and Phoenix, counted from the summer solstice; the report's New Zealand and Mediterranean windows are shorter; colour ESTIMATE from photos"
+   },
+   "notes": "flowers of a garden shrub (shrub_models): the flower_<id> part is drawn only in this window"
+  },
+  "shrub-oleander": {
+   "genus": "",
+   "group": "Nerium oleander flowers",
+   "habit": "evergreen",
+   "colours": [],
+   "leafout": null,
+   "colour_start": null,
+   "peak": null,
+   "fall_end": null,
+   "colour_words": "",
+   "colour_source": "",
+   "sources": [
+    "the small-plants agent's sourced report on warm-climate shrubs (29 Dec 2026)"
+   ],
+   "blossom": {
+    "colour": "#E889A6",
+    "start": -81,
+    "end": 71,
+    "strength": 1.0,
+    "tint": "none",
+    "anchor": "solstice",
+    "words": "pink clusters at the branch ends",
+    "notes": "window from the report for Tucson and Phoenix, counted from the summer solstice; the report's New Zealand and Mediterranean windows are shorter; colour ESTIMATE from photos"
+   },
+   "notes": "flowers of a garden shrub (shrub_models): the flower_<id> part is drawn only in this window"
+  },
+  "shrub-hydrangea": {
+   "genus": "",
+   "group": "Hydrangea macrophylla flowers",
+   "habit": "deciduous",
+   "colours": [
+    "#C9B04A",
+    "#A89A4E"
+   ],
+   "leafout": -7,
+   "colour_start": -4,
+   "peak": 6,
+   "fall_end": 16,
+   "leaf_piece_m": 0.0625,
+   "colour_words": "yellow, often poor",
+   "colour_source": "the small-plants agent's report on flowering garden shrubs (29 Dec 2026)",
+   "sources": [
+    "the small-plants agent's sourced report on flowering garden shrubs (29 Dec 2026)"
+   ],
+   "blossom": {
+    "colour": "#6C8FD0",
+    "start": -10,
+    "end": 102,
+    "strength": 1.0,
+    "tint": "none",
+    "anchor": "solstice",
+    "words": "blue mophead heads (pink on lime soils)",
+    "notes": "window from the report's northern days, counted from the summer solstice; exact days and the colour are ESTIMATES"
+   },
+   "notes": "a garden shrub (shrub_models): its flower_<id> part is drawn only in the blossom window; its leaves turn and fall like a tree's. The day offsets are ESTIMATES; leafless 10 Nov to 31 Mar in the north (report)"
+  },
+  "shrub-hydrangea-paniculata": {
+   "genus": "",
+   "group": "Hydrangea paniculata flowers",
+   "habit": "deciduous",
+   "colours": [
+    "#D6B54C",
+    "#C9A03E"
+   ],
+   "leafout": -7,
+   "colour_start": -6,
+   "peak": 4,
+   "fall_end": 16,
+   "leaf_piece_m": 0.0625,
+   "colour_words": "yellow",
+   "colour_source": "the small-plants agent's report on flowering garden shrubs (29 Dec 2026)",
+   "sources": [
+    "the small-plants agent's sourced report on flowering garden shrubs (29 Dec 2026)"
+   ],
+   "blossom": {
+    "colour": "#F4F2E0",
+    "start": -5,
+    "end": 133,
+    "strength": 1.0,
+    "tint": "none",
+    "anchor": "solstice",
+    "words": "blunt cream cones at the shoot ends",
+    "notes": "window from the report's northern days, counted from the summer solstice; exact days and the colour are ESTIMATES"
+   },
+   "notes": "a garden shrub (shrub_models): its flower_<id> part is drawn only in the blossom window; its leaves turn and fall like a tree's. The day offsets are ESTIMATES; leafless 10 Nov to 31 Mar in the north (report)"
+  },
+  "shrub-lavender": {
+   "genus": "",
+   "group": "Lavandula angustifolia flowers",
+   "habit": "evergreen",
+   "colours": [],
+   "leafout": null,
+   "colour_start": null,
+   "peak": null,
+   "fall_end": null,
+   "colour_words": "",
+   "colour_source": "",
+   "sources": [
+    "the small-plants agent's sourced report on flowering garden shrubs (29 Dec 2026)"
+   ],
+   "blossom": {
+    "colour": "#5A44A0",
+    "start": -5,
+    "end": 72,
+    "strength": 1.0,
+    "tint": "none",
+    "anchor": "solstice",
+    "words": "violet spikes on bare stems",
+    "notes": "window from the report's northern days, counted from the summer solstice; exact days and the colour are ESTIMATES"
+   },
+   "notes": "flowers of a garden shrub (shrub_models): the flower_<id> part is drawn only in this window"
+  },
+  "shrub-lavender-large": {
+   "genus": "",
+   "group": "Lavandula intermedia flowers",
+   "habit": "evergreen",
+   "colours": [],
+   "leafout": null,
+   "colour_start": null,
+   "peak": null,
+   "fall_end": null,
+   "colour_words": "",
+   "colour_source": "",
+   "sources": [
+    "the small-plants agent's sourced report on flowering garden shrubs (29 Dec 2026)"
+   ],
+   "blossom": {
+    "colour": "#6A55A8",
+    "start": 11,
+    "end": 87,
+    "strength": 1.0,
+    "tint": "none",
+    "anchor": "solstice",
+    "words": "violet spikes on long bare stems",
+    "notes": "window from the report's northern days, counted from the summer solstice; exact days and the colour are ESTIMATES"
+   },
+   "notes": "flowers of a garden shrub (shrub_models): the flower_<id> part is drawn only in this window"
+  },
+  "shrub-rose-bush": {
+   "genus": "",
+   "group": "Rosa flowers",
+   "habit": "deciduous",
+   "colours": [
+    "#B98A35",
+    "#8F7A3A"
+   ],
+   "leafout": -10,
+   "colour_start": -4,
+   "peak": 10,
+   "fall_end": 28,
+   "leaf_piece_m": 0.0625,
+   "colour_words": "patchy ochre; many leaves drop green or brown",
+   "colour_source": "the small-plants agent's report on flowering garden shrubs (29 Dec 2026)",
+   "sources": [
+    "the small-plants agent's sourced report on flowering garden shrubs (29 Dec 2026)"
+   ],
+   "blossom": {
+    "colour": "#E58AA5",
+    "start": -26,
+    "end": 133,
+    "strength": 1.0,
+    "tint": "none",
+    "anchor": "solstice",
+    "words": "clusters of full pink roses in flushes",
+    "notes": "window from the report's northern days, counted from the summer solstice; exact days and the colour are ESTIMATES"
+   },
+   "notes": "a garden shrub (shrub_models): its flower_<id> part is drawn only in the blossom window; its leaves turn and fall like a tree's. The day offsets are ESTIMATES"
+  },
+  "shrub-rose-rugosa": {
+   "genus": "",
+   "group": "Rosa rugosa flowers",
+   "habit": "deciduous",
+   "colours": [
+    "#D9A32E",
+    "#C4622A"
+   ],
+   "leafout": -5,
+   "colour_start": -8,
+   "peak": 2,
+   "fall_end": 18,
+   "leaf_piece_m": 0.0625,
+   "colour_words": "yellow to orange-red",
+   "colour_source": "the small-plants agent's report on flowering garden shrubs (29 Dec 2026)",
+   "sources": [
+    "the small-plants agent's sourced report on flowering garden shrubs (29 Dec 2026)"
+   ],
+   "blossom": {
+    "colour": "#D0509F",
+    "start": -26,
+    "end": 102,
+    "strength": 1.0,
+    "tint": "none",
+    "anchor": "solstice",
+    "words": "single magenta flowers with yellow stamens",
+    "notes": "window from the report's northern days, counted from the summer solstice; exact days and the colour are ESTIMATES"
+   },
+   "notes": "a garden shrub (shrub_models): its flower_<id> part is drawn only in the blossom window; its leaves turn and fall like a tree's. The day offsets are ESTIMATES"
+  },
+  "shrub-viburnum-opulus": {
+   "genus": "",
+   "group": "Viburnum opulus flowers",
+   "habit": "deciduous",
+   "colours": [
+    "#C98A3A",
+    "#A5402F",
+    "#7A3040"
+   ],
+   "leafout": -5,
+   "colour_start": -12,
+   "peak": 0,
+   "fall_end": 14,
+   "leaf_piece_m": 0.0625,
+   "colour_words": "yellow to red-purple, uneven",
+   "colour_source": "the small-plants agent's report on flowering garden shrubs (29 Dec 2026)",
+   "sources": [
+    "the small-plants agent's sourced report on flowering garden shrubs (29 Dec 2026)"
+   ],
+   "blossom": {
+    "colour": "#F6F6EE",
+    "start": -56,
+    "end": 0,
+    "strength": 1.0,
+    "tint": "none",
+    "anchor": "solstice",
+    "words": "white snowball heads",
+    "notes": "window from the report's northern days, counted from the summer solstice; exact days and the colour are ESTIMATES"
+   },
+   "notes": "a garden shrub (shrub_models): its flower_<id> part is drawn only in the blossom window; its leaves turn and fall like a tree's. The day offsets are ESTIMATES"
+  },
+  "shrub-viburnum-tinus": {
+   "genus": "",
+   "group": "Viburnum tinus flowers",
+   "habit": "evergreen",
+   "colours": [],
+   "leafout": null,
+   "colour_start": null,
+   "peak": null,
+   "fall_end": null,
+   "colour_words": "",
+   "colour_source": "",
+   "sources": [
+    "the small-plants agent's sourced report on flowering garden shrubs (29 Dec 2026)"
+   ],
+   "blossom": {
+    "colour": "#F4F1EA",
+    "start": -231,
+    "end": -51,
+    "strength": 1.0,
+    "tint": "none",
+    "anchor": "solstice",
+    "words": "flat white heads with pink buds, winter to spring",
+    "notes": "window from the report's northern days, counted from the summer solstice; exact days and the colour are ESTIMATES"
+   },
+   "notes": "flowers of a garden shrub (shrub_models): the flower_<id> part is drawn only in this window"
+  },
+  "shrub-photinia": {
+   "genus": "",
+   "group": "Photinia x fraseri young shoots",
+   "habit": "evergreen",
+   "colours": [],
+   "leafout": null,
+   "colour_start": null,
+   "peak": null,
+   "fall_end": null,
+   "colour_words": "",
+   "colour_source": "",
+   "sources": [
+    "the small-plants agent's sourced report on evergreen garden and hedge shrubs (29 Dec 2026)"
+   ],
+   "blossom": {
+    "colour": "#A73E36",
+    "start": -86,
+    "end": 0,
+    "strength": 1.0,
+    "tint": "none",
+    "anchor": "solstice",
+    "words": "red young shoots over the green leaves",
+    "notes": "window from the report's northern days, counted from the summer solstice; exact days and the colour are ESTIMATES; the main spring flush, late March to mid-June in the north; the smaller flush after summer trimming is not drawn"
+   },
+   "notes": "flowers of a garden shrub (shrub_models): the flower_<id> part is drawn only in this window"
+  },
+  "shrub-hebe": {
+   "genus": "",
+   "group": "Hebe (broad-leaved) flowers",
+   "habit": "evergreen",
+   "colours": [],
+   "leafout": null,
+   "colour_start": null,
+   "peak": null,
+   "fall_end": null,
+   "colour_words": "",
+   "colour_source": "",
+   "sources": [
+    "the small-plants agent's sourced report on evergreen garden and hedge shrubs (29 Dec 2026)"
+   ],
+   "blossom": {
+    "colour": "#6A4FA3",
+    "start": -20,
+    "end": 90,
+    "strength": 1.0,
+    "tint": "none",
+    "anchor": "solstice",
+    "words": "violet spikes fading to white",
+    "notes": "window from the report's northern days, counted from the summer solstice; exact days and the colour are ESTIMATES; the main summer flush; some plants flower a little all year"
+   },
+   "notes": "flowers of a garden shrub (shrub_models): the flower_<id> part is drawn only in this window"
+  },
+  "shrub-hebe-box": {
+   "genus": "",
+   "group": "Hebe topiaria flowers",
+   "habit": "evergreen",
+   "colours": [],
+   "leafout": null,
+   "colour_start": null,
+   "peak": null,
+   "fall_end": null,
+   "colour_words": "",
+   "colour_source": "",
+   "sources": [
+    "the small-plants agent's sourced report on evergreen garden and hedge shrubs (29 Dec 2026)"
+   ],
+   "blossom": {
+    "colour": "#F4F1EC",
+    "start": 0,
+    "end": 45,
+    "strength": 1.0,
+    "tint": "none",
+    "anchor": "solstice",
+    "words": "small white heads",
+    "notes": "window from the report's northern days, counted from the summer solstice; exact days and the colour are ESTIMATES"
+   },
+   "notes": "flowers of a garden shrub (shrub_models): the flower_<id> part is drawn only in this window"
+  },
+  "shrub-pittosporum-tobira": {
+   "genus": "",
+   "group": "Pittosporum tobira flowers",
+   "habit": "evergreen",
+   "colours": [],
+   "leafout": null,
+   "colour_start": null,
+   "peak": null,
+   "fall_end": null,
+   "colour_words": "",
+   "colour_source": "",
+   "sources": [
+    "the small-plants agent's sourced report on evergreen garden and hedge shrubs (29 Dec 2026)"
+   ],
+   "blossom": {
+    "colour": "#F0EED9",
+    "start": -95,
+    "end": -25,
+    "strength": 1.0,
+    "tint": "none",
+    "anchor": "solstice",
+    "words": "creamy white heads",
+    "notes": "window from the report's northern days, counted from the summer solstice; exact days and the colour are ESTIMATES"
+   },
+   "notes": "flowers of a garden shrub (shrub_models): the flower_<id> part is drawn only in this window"
+  },
+  "diospyros": {
+   "genus": "Diospyros",
+   "group": "persimmon (D. kaki)",
+   "habit": "deciduous",
+   "colours": [
+    "#E0A020",
+    "#D2601A",
+    "#B8301C"
+   ],
+   "leafout": 5,
+   "colour_start": -7,
+   "peak": 7,
+   "fall_end": 24,
+   "colour_words": "'yellow, orange and scarlet' autumn colour (D. kaki)",
+   "colour_source": "Morton, Fruits of Warm Climates; NC State Plant Toolbox [V]",
+   "notes": "[U] hex colours and offsets estimated. Fruit: orange persimmons hang on into early winter, often on the bare tree; ripening October to mid-December in the northern hemisphere (Morton), drawn as solstice +100 to +177. The model carries 30 fruit (a triangle-budget choice; an orchard tree holds 750-1,250). Fruit colour #D9731C: ripe persimmon orange [U].",
+   "sources": [
+    "https://hort.purdue.edu/newcrop/morton/japanese_persimmon.html",
+    "https://plants.ces.ncsu.edu/plants/diospyros-kaki/"
+   ],
+   "fruit": {
+    "start": 100,
+    "end": 177,
+    "anchor": "solstice",
+    "colour": "#D9731C"
+   }
+  },
+  "handroanthus": {
+   "genus": "Handroanthus",
+   "group": "ipê and pink poui (Handroanthus, Tabebuia)",
+   "habit": "deciduous",
+   "colours": [],
+   "leafout": null,
+   "colour_start": null,
+   "peak": null,
+   "fall_end": null,
+   "colour_words": "",
+   "colour_source": "",
+   "notes": "dry-season leaf-off only, no autumn colour: the main species drop their leaves in the dry season and flower on bare branches, with new leaves about 30 days after flowering starts. T. rosea Jan-Feb in Central America and Mexico, H. chrysanthus Feb-Apr (Venezuela), H. impetiginosus Jul-Sep and H. heptaphyllus from early September in Brazil and Paraguay; in subtropical cities the bare spell falls in the cool dry winter. Drawn as solstice +195..+265 with a little cover left (0.1). Flowers are not drawn yet. Source facts from the M12 agent's batch D notes.",
+   "sources": [
+    "Wikipedia species pages (Tabebuia rosea, Handroanthus chrysanthus, H. impetiginosus, H. heptaphyllus)",
+    "NParks Flora & Fauna Web (Tabebuia rosea)"
+   ],
+   "dry": {
+    "start": 195,
+    "end": 265,
+    "cover": 0.1,
+    "words": "mostly bare in the dry season, flowering on bare branches",
+    "notes": "solstice-anchored (both hemispheres); a rainfall-based dry season would be better"
+   }
+  },
+  "shrub-barrel-cactus": {
+   "genus": "",
+   "group": "Ferocactus flowers",
+   "habit": "evergreen",
+   "colours": [],
+   "leafout": null,
+   "colour_start": null,
+   "peak": null,
+   "fall_end": null,
+   "colour_words": "",
+   "colour_source": "",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Ferocactus_wislizeni"
+   ],
+   "blossom": {
+    "colour": "#E8A13A",
+    "start": 10,
+    "end": 80,
+    "strength": 1.0,
+    "tint": "none",
+    "anchor": "solstice",
+    "words": "yellow to orange flowers in a ring on top",
+    "notes": "counted from the summer solstice; summer in the source; exact days and the colour are ESTIMATES"
+   },
+   "notes": "flowers of a desert plant: the flower_<id> part is drawn only in this window"
+  },
+  "shrub-hedgehog-cactus": {
+   "genus": "",
+   "group": "Echinocereus flowers",
+   "habit": "evergreen",
+   "colours": [],
+   "leafout": null,
+   "colour_start": null,
+   "peak": null,
+   "fall_end": null,
+   "colour_words": "",
+   "colour_source": "",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Echinocereus_engelmannii"
+   ],
+   "blossom": {
+    "colour": "#CF3D92",
+    "start": -80,
+    "end": -30,
+    "strength": 1.0,
+    "tint": "none",
+    "anchor": "solstice",
+    "words": "magenta flowers near the stem tops",
+    "notes": "counted from the summer solstice; the months are a JUDGEMENT; exact days and the colour are ESTIMATES"
+   },
+   "notes": "flowers of a desert plant: the flower_<id> part is drawn only in this window"
+  },
+  "shrub-sotol": {
+   "genus": "",
+   "group": "Dasylirion flowers",
+   "habit": "evergreen",
+   "colours": [],
+   "leafout": null,
+   "colour_start": null,
+   "peak": null,
+   "fall_end": null,
+   "colour_words": "",
+   "colour_source": "",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Dasylirion_wheeleri"
+   ],
+   "blossom": {
+    "colour": "#D9C890",
+    "start": -50,
+    "end": 40,
+    "strength": 1.0,
+    "tint": "none",
+    "anchor": "solstice",
+    "words": "a tall straw-coloured plume",
+    "notes": "counted from the summer solstice; May to July in the source; exact days and the colour are ESTIMATES"
+   },
+   "notes": "flowers of a desert plant: the flower_<id> part is drawn only in this window"
+  },
+  "shrub-yucca-soaptree": {
+   "genus": "",
+   "group": "Yucca flowers",
+   "habit": "evergreen",
+   "colours": [],
+   "leafout": null,
+   "colour_start": null,
+   "peak": null,
+   "fall_end": null,
+   "colour_words": "",
+   "colour_source": "",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Yucca_elata"
+   ],
+   "blossom": {
+    "colour": "#F0EAD2",
+    "start": -45,
+    "end": 25,
+    "strength": 1.0,
+    "tint": "none",
+    "anchor": "solstice",
+    "words": "cream bells on a stalk above the leaves",
+    "notes": "counted from the summer solstice; the months are a JUDGEMENT; exact days and the colour are ESTIMATES"
+   },
+   "notes": "flowers of a desert plant: the flower_<id> part is drawn only in this window"
+  },
+  "shrub-sagebrush": {
+   "genus": "",
+   "group": "Artemisia flowers",
+   "habit": "evergreen",
+   "colours": [],
+   "leafout": null,
+   "colour_start": null,
+   "peak": null,
+   "fall_end": null,
+   "colour_words": "",
+   "colour_source": "",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Artemisia_tridentata"
+   ],
+   "blossom": {
+    "colour": "#C2B56C",
+    "start": 55,
+    "end": 115,
+    "strength": 1.0,
+    "tint": "none",
+    "anchor": "solstice",
+    "words": "small yellowish flower sprays",
+    "notes": "counted from the summer solstice; late summer to early autumn in the source; exact days and the colour are ESTIMATES"
+   },
+   "notes": "flowers of a desert plant: the flower_<id> part is drawn only in this window"
+  },
+  "shrub-brittlebush": {
+   "genus": "",
+   "group": "Encelia flowers",
+   "habit": "evergreen",
+   "colours": [],
+   "leafout": null,
+   "colour_start": null,
+   "peak": null,
+   "fall_end": null,
+   "colour_words": "",
+   "colour_source": "",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Encelia_farinosa",
+    "https://nrcs.usda.gov/plantmaterials/azpmcpg14222.pdf"
+   ],
+   "blossom": {
+    "colour": "#F0C22E",
+    "start": -115,
+    "end": -30,
+    "strength": 1.0,
+    "tint": "none",
+    "anchor": "solstice",
+    "words": "yellow daisies on stalks above the leaves",
+    "notes": "counted from the summer solstice; the months are a JUDGEMENT; exact days and the colour are ESTIMATES"
+   },
+   "notes": "flowers of a desert plant: the flower_<id> part is drawn only in this window"
+  },
+  "shrub-ruschia": {
+   "genus": "",
+   "group": "Ruschia flowers",
+   "habit": "evergreen",
+   "colours": [],
+   "leafout": null,
+   "colour_start": null,
+   "peak": null,
+   "fall_end": null,
+   "colour_words": "",
+   "colour_source": "",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Ruschia",
+    "https://pza.sanbi.org/ruschia"
+   ],
+   "blossom": {
+    "colour": "#B04A9C",
+    "start": -100,
+    "end": -20,
+    "strength": 1.0,
+    "tint": "none",
+    "anchor": "solstice",
+    "words": "small purple flowers",
+    "notes": "counted from the summer solstice; the months are a JUDGEMENT; exact days and the colour are ESTIMATES"
+   },
+   "notes": "flowers of a desert plant: the flower_<id> part is drawn only in this window"
+  },
+  "shrub-calotropis": {
+   "genus": "",
+   "group": "Calotropis flowers",
+   "habit": "evergreen",
+   "colours": [],
+   "leafout": null,
+   "colour_start": null,
+   "peak": null,
+   "fall_end": null,
+   "colour_words": "",
+   "colour_source": "",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Calotropis_procera",
+    "https://doi.org/10.1371/journal.pone.0341425"
+   ],
+   "blossom": {
+    "colour": "#E9E2EA",
+    "start": -149,
+    "end": 149,
+    "strength": 1.0,
+    "tint": "none",
+    "anchor": "solstice",
+    "words": "white flowers with purple tips",
+    "notes": "all year in the source; a window may not exceed 300 days, so the weeks round the winter solstice are left out; the colour is an ESTIMATE"
+   },
+   "notes": "flowers of a desert plant: the flower_<id> part is drawn only in this window"
+  },
+  "grass-desert-bunchgrass": {
+   "genus": "",
+   "group": "Stipagrostis flowers",
+   "habit": "evergreen",
+   "colours": [],
+   "leafout": null,
+   "colour_start": null,
+   "peak": null,
+   "fall_end": null,
+   "colour_words": "",
+   "colour_source": "",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Aristida_purpurea",
+    "https://www.kew.org/data/grasses-db/www/gen00612.htm"
+   ],
+   "blossom": {
+    "colour": "#E8DFC2",
+    "start": -20,
+    "end": 170,
+    "strength": 1.0,
+    "tint": "none",
+    "anchor": "solstice",
+    "words": "pale feathery awns, kept when dry",
+    "notes": "counted from the summer solstice; the months are a JUDGEMENT; exact days and the colour are ESTIMATES"
+   },
+   "notes": "flowers of a desert plant: the flower_<id> part is drawn only in this window"
+  },
+  "shrub-tamarisk": {
+   "genus": "",
+   "group": "Tamarix flowers",
+   "habit": "deciduous",
+   "colours": [
+    "#C9A24A",
+    "#B5793A"
+   ],
+   "leafout": -5,
+   "colour_start": -8,
+   "peak": 2,
+   "fall_end": 18,
+   "leaf_piece_m": 0.0625,
+   "colour_words": "yellow to orange-brown",
+   "colour_source": "JUDGEMENT",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Tamarix_ramosissima"
+   ],
+   "blossom": {
+    "colour": "#E3A9B8",
+    "start": 40,
+    "end": 105,
+    "strength": 1.0,
+    "tint": "none",
+    "anchor": "solstice",
+    "words": "pink plumes at the shoot ends",
+    "notes": "counted from the summer solstice; late summer to early autumn in the source; exact days and the colour are ESTIMATES"
+   },
+   "notes": "flowers of a desert plant: the flower_<id> part is drawn only in this window"
+  },
+  "shrub-ixora": {
+   "genus": "",
+   "group": "Ixora coccinea flowers",
+   "habit": "evergreen",
+   "colours": [],
+   "leafout": null,
+   "colour_start": null,
+   "peak": null,
+   "fall_end": null,
+   "colour_words": "",
+   "colour_source": "",
+   "sources": [
+    "https://archive.org/details/floraofmanila1912merr",
+    "https://archive.org/details/newyorkacademyof0000unse"
+   ],
+   "blossom": {
+    "colour": "#D8321F",
+    "start": -149,
+    "end": 150,
+    "strength": 1.0,
+    "tint": "none",
+    "anchor": "solstice",
+    "words": "balls of scarlet flowers",
+    "notes": "counted from the summer solstice; all the year in Manila (Merrill 1912); a window is under 300 days; exact days and the colour are ESTIMATES"
+   },
+   "notes": "flowers of a garden plant: the flower_<id> part is drawn only in this window"
+  },
+  "shrub-rosemary": {
+   "genus": "",
+   "group": "Salvia rosmarinus flowers",
+   "habit": "evergreen",
+   "colours": [],
+   "leafout": null,
+   "colour_start": null,
+   "peak": null,
+   "fall_end": null,
+   "colour_words": "",
+   "colour_source": "",
+   "sources": [
+    "https://www.gbif.org/species/224054653",
+    "https://archive.org/details/manualofcultiva00bail"
+   ],
+   "blossom": {
+    "colour": "#9FB0E0",
+    "start": -112,
+    "end": 116,
+    "strength": 1.0,
+    "tint": "none",
+    "anchor": "solstice",
+    "words": "small pale blue flowers",
+    "notes": "counted from the summer solstice; March to October (Flora Helvetica 2018); exact days and the colour are ESTIMATES"
+   },
+   "notes": "flowers of a garden plant: the flower_<id> part is drawn only in this window"
+  },
+  "shrub-lantana": {
+   "genus": "",
+   "group": "Lantana camara flowers",
+   "habit": "evergreen",
+   "colours": [],
+   "leafout": null,
+   "colour_start": null,
+   "peak": null,
+   "fall_end": null,
+   "colour_words": "",
+   "colour_source": "",
+   "sources": [
+    "https://archive.org/details/floraofmanila1912merr",
+    "https://archive.org/details/manualofcultiva00bail"
+   ],
+   "blossom": {
+    "colour": "#EE9A34",
+    "start": -110,
+    "end": 150,
+    "strength": 1.0,
+    "tint": "none",
+    "anchor": "solstice",
+    "words": "flat heads, yellow turning orange-red",
+    "notes": "counted from the summer solstice; nearly all the year (Standley 1920); shorter where winters are cold; exact days and the colour are ESTIMATES"
+   },
+   "notes": "flowers of a garden plant: the flower_<id> part is drawn only in this window"
+  },
+  "shrub-azalea": {
+   "genus": "",
+   "group": "Rhododendron indicum flowers",
+   "habit": "evergreen",
+   "colours": [],
+   "leafout": null,
+   "colour_start": null,
+   "peak": null,
+   "fall_end": null,
+   "colour_words": "",
+   "colour_source": "",
+   "sources": [
+    "https://archive.org/details/standardcycloped05bailrich",
+    "https://archive.org/details/monographofazale00wilsrich"
+   ],
+   "blossom": {
+    "colour": "#D9558F",
+    "start": -75,
+    "end": 5,
+    "strength": 1.0,
+    "tint": "none",
+    "anchor": "solstice",
+    "words": "pink flowers over the whole bush",
+    "notes": "counted from the summer solstice; April to June (Bailey 1914, Manual 1924); exact days and the colour are ESTIMATES"
+   },
+   "notes": "flowers of a garden plant: the flower_<id> part is drawn only in this window"
+  },
+  "shrub-camellia": {
+   "genus": "",
+   "group": "Camellia japonica flowers",
+   "habit": "evergreen",
+   "colours": [],
+   "leafout": null,
+   "colour_start": null,
+   "peak": null,
+   "fall_end": null,
+   "colour_words": "",
+   "colour_source": "",
+   "sources": [
+    "https://archive.org/details/standardcycloped02bailrich",
+    "https://archive.org/details/growingcamellias00unit"
+   ],
+   "blossom": {
+    "colour": "#C22F3E",
+    "start": -140,
+    "end": -50,
+    "strength": 1.0,
+    "tint": "none",
+    "anchor": "solstice",
+    "words": "single red flowers with yellow stamens",
+    "notes": "counted from the summer solstice; late winter through spring (USDA 1966); exact days and the colour are ESTIMATES"
+   },
+   "notes": "flowers of a garden plant: the flower_<id> part is drawn only in this window"
+  },
+  "shrub-bird-of-paradise": {
+   "genus": "",
+   "group": "Strelitzia reginae flowers",
+   "habit": "evergreen",
+   "colours": [],
+   "leafout": null,
+   "colour_start": null,
+   "peak": null,
+   "fall_end": null,
+   "colour_words": "",
+   "colour_source": "",
+   "sources": [
+    "https://archive.org/details/manualofcultiva00bail",
+    "https://archive.org/details/standardcycloped06bailrich",
+    "https://doi.org/10.1080/19420889.2024.2406754"
+   ],
+   "blossom": {
+    "colour": "#EF8A1D",
+    "start": -180,
+    "end": -50,
+    "strength": 1.0,
+    "tint": "none",
+    "anchor": "solstice",
+    "words": "orange and blue flowers like a crane",
+    "notes": "counted from the summer solstice; winter to April (Bailey 1914, Nicholson 1884); exact days and the colour are ESTIMATES"
+   },
+   "notes": "flowers of a garden plant: the flower_<id> part is drawn only in this window"
+  },
+  "shrub-agapanthus": {
+   "genus": "",
+   "group": "Agapanthus praecox flowers",
+   "habit": "evergreen",
+   "colours": [],
+   "leafout": null,
+   "colour_start": null,
+   "peak": null,
+   "fall_end": null,
+   "colour_words": "",
+   "colour_source": "",
+   "sources": [
+    "https://archive.org/details/standardcycloped01bailrich",
+    "https://archive.org/details/inhonolulugarden0000unse"
+   ],
+   "blossom": {
+    "colour": "#6F83D6",
+    "start": -20,
+    "end": 80,
+    "strength": 1.0,
+    "tint": "none",
+    "anchor": "solstice",
+    "words": "blue balls of flowers on bare stems",
+    "notes": "counted from the summer solstice; late spring to autumn, mostly summer (Bailey 1914); exact days and the colour are ESTIMATES"
+   },
+   "notes": "flowers of a garden plant: the flower_<id> part is drawn only in this window"
+  }
+ },
+ "genera": {
+  "Acer": "acer-red-orange",
+  "Adansonia": "adansonia-digitata",
+  "Aesculus": "aesculus",
+  "Alnus": "alnus",
+  "Betula": "betula",
+  "Carpinus": "carpinus",
+  "Ceiba": "ceiba",
+  "Colophospermum": "colophospermum",
+  "Cornus": "cornus",
+  "Crataegus": "crataegus",
+  "Dinizia": "dinizia",
+  "Fagus": "fagus",
+  "Fraxinus": "fraxinus",
+  "Ginkgo": "ginkgo",
+  "Gleditsia": "gleditsia",
+  "Jacaranda": "jacaranda",
+  "Juglans": "juglans",
+  "Kigelia": "kigelia",
+  "Larix": "larix",
+  "Liquidambar": "liquidambar",
+  "Liriodendron": "liriodendron",
+  "Magnolia": "magnolia",
+  "Malus": "malus",
+  "Melia": "melia",
+  "Metasequoia": "metasequoia",
+  "Metrosideros": "metrosideros",
+  "Nyssa": "nyssa",
+  "Platanus": "platanus",
+  "Populus": "populus",
+  "Prunus": "prunus",
+  "Pyrus": "pyrus-callery",
+  "Quercus": "quercus-red-oak",
+  "Robinia": "robinia",
+  "Salix": "salix",
+  "Sclerocarya": "sclerocarya",
+  "Sophora": "sophora",
+  "Sorbus": "sorbus",
+  "Taxodium": "taxodium",
+  "Tectona": "tectona",
+  "Tilia": "tilia",
+  "Ulmus": "ulmus",
+  "Diospyros": "diospyros",
+  "Handroanthus": "handroanthus",
+  "Tabebuia": "handroanthus",
+  "Kunzea": "kunzea"
+ },
+ "species": {
+  "Acacia raddiana": "vachellia-tortilis",
+  "Acacia tortilis": "vachellia-tortilis",
+  "Acacia xanthophloea": "vachellia-xanthophloea",
+  "Acer freemanii": "acer-red-orange",
+  "Acer negundo": "acer-yellow",
+  "Acer palmatum": "acer-red-orange",
+  "Acer platanoides": "acer-yellow",
+  "Acer pseudoplatanus": "acer-yellow",
+  "Acer rubrum": "acer-red-orange",
+  "Acer saccharinum": "acer-yellow",
+  "Acer saccharum": "acer-red-orange",
+  "Adansonia digitata": "adansonia-digitata",
+  "Adansonia grandidieri": "adansonia-grandidieri",
+  "Adansonia gregorii": "adansonia-gregorii",
+  "Adansonia madagascariensis": "adansonia-grandidieri",
+  "Adansonia perrieri": "adansonia-perrieri",
+  "Adansonia rubrostipa": "adansonia-grandidieri",
+  "Adansonia suarezensis": "adansonia-grandidieri",
+  "Adansonia za": "adansonia-grandidieri",
+  "Artocarpus altilis": "artocarpus-altilis",
+  "Artocarpus heterophyllus": "artocarpus-heterophyllus",
+  "Cassia fistula": "cassia-fistula",
+  "Ceiba pentandra": "ceiba",
+  "Ceiba speciosa": "ceiba-speciosa",
+  "Chorisia speciosa": "ceiba-speciosa",
+  "Combretum imberbe": "combretum-imberbe",
+  "Dinizia excelsa": "dinizia",
+  "Durio zibethinus": "durio-zibethinus",
+  "Ficus sycomorus": "ficus-sycomorus",
+  "Khaya senegalensis": "khaya-senegalensis",
+  "Leptospermum scoparium": "leptospermum",
+  "Metrosideros polymorpha": "metrosideros-polymorpha",
+  "Prunus cerasifera": "prunus-cerasifera",
+  "Prunus serrulata": "prunus-serrulata",
+  "Prunus x blireana": "prunus-cerasifera",
+  "Prunus x yedoensis": "prunus",
+  "Prunus yedoensis": "prunus",
+  "Prunus × blireana": "prunus-cerasifera",
+  "Prunus × yedoensis": "prunus",
+  "Pyrus calleryana": "pyrus-callery",
+  "Quercus alba": "quercus-white",
+  "Quercus coccinea": "quercus-red-oak",
+  "Quercus palustris": "quercus-red-oak",
+  "Quercus petraea": "quercus-white",
+  "Quercus robur": "quercus-white",
+  "Quercus rubra": "quercus-red-oak",
+  "Shorea robusta": "shorea-robusta",
+  "Swietenia macrophylla": "swietenia",
+  "Taxodium huegelii": "taxodium-mucronatum",
+  "Taxodium mucronatum": "taxodium-mucronatum",
+  "Vachellia tortilis": "vachellia-tortilis",
+  "Vachellia xanthophloea": "vachellia-xanthophloea"
+ }
+}

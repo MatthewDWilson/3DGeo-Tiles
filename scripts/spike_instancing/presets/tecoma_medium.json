@@ -1,0 +1,78 @@
+{
+  "_note": "Yellow bells / yellow elder (Tecoma stans) as a small street tree, about 4-8 m (the Buenos Aires street tree): EZ-Tree 'Ash Small' (deciduous growth mode, so no domed taper) with a short slim trunk (radius 0.55) with 8 upright limbs at 30 deg from a quarter of its length up, 5 and 5 children per level and 6 modest leaf cards (size 0.75, a pinnate leaf with serrate leaflets) per twig from 30% along it: an upright, open, irregular oval crown, taller than wide (W/H 0.78), crown base ~0.27 H. Evergreen in the tropics and subtropics (season leaf_on). Flowers are not modelled. Seed 12345 (genus batch 8, ADR 0111).",
+  "branch": {
+    "levels": 3,
+    "length": {
+      "0": 8,
+      "1": 13,
+      "2": 5,
+      "3": 1.8
+    },
+    "start": {
+      "1": 0.25,
+      "2": 0.25,
+      "3": 0.2
+    },
+    "angle": {
+      "1": 30,
+      "2": 42,
+      "3": 40
+    },
+    "children": {
+      "0": 8,
+      "1": 5,
+      "2": 5
+    },
+    "radius": {
+      "0": 0.55,
+      "1": 0.55,
+      "2": 0.6,
+      "3": 0.6
+    },
+    "gnarliness": {
+      "0": 0.06,
+      "1": 0.12,
+      "2": 0.15,
+      "3": 0.1
+    },
+    "twist": {
+      "0": 0,
+      "1": 0,
+      "2": 0,
+      "3": 0
+    },
+    "force": {
+      "direction": {
+        "x": 0,
+        "y": 1,
+        "z": 0
+      },
+      "strength": 0.01
+    },
+    "sections": {
+      "0": 6,
+      "1": 7,
+      "2": 3,
+      "3": 1
+    },
+    "segments": {
+      "0": 6,
+      "1": 4,
+      "2": 3,
+      "3": 3
+    },
+    "taper": {
+      "0": 0.7,
+      "1": 0.7,
+      "2": 0.7,
+      "3": 0.7
+    }
+  },
+  "leaves": {
+    "count": 6,
+    "size": 0.75,
+    "start": 0.3,
+    "angle": 45,
+    "sizeVariance": 0.3
+  }
+}

@@ -1,0 +1,62 @@
+{
+ "credits": [
+  "3DGeo-Tiles building style library"
+ ],
+ "licence": "CC-BY-4.0",
+ "looks": {
+  "black-and-white-timber-house": {
+   "description": "Box-framed house of Herefordshire, Worcestershire and Shropshire with blackened timbers and white infill panels, a hall range and a cross-wing, under a steep plain-tile roof.",
+   "evidence": "Survey text. Weight is the survey's timber_frame_infill share for houses (0.02), judgement. Colours are the survey's where it gives them (themselves judgement from photographs); windows, door and sizes are judgement. Written from the survey and general knowledge; no web sources were opened.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/GBR.md"
+  },
+  "georgian-red-brick-town-terrace": {
+   "description": "One house of a row. Three-storey Georgian town house in soft red-orange brick with stone lintels and a doorcase, in the county and market towns (Ludlow, Lichfield, Stamford's brick streets, Newark, Derby's Friar Gate).",
+   "evidence": "Judgement; weight taken out of the survey's brick share (0.88) and pre-1919 share. Colours are the survey's where it gives them (themselves judgement from photographs); windows, door and sizes are judgement. Written from the survey and general knowledge; no web sources were opened.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/GBR.md"
+  },
+  "ironstone-barn": {
+   "description": "Barn of the limestone and ironstone belt in golden-brown or cream rubble with dressed quoins, under Collyweston slates, Welsh slate or pantiles.",
+   "evidence": "Weight is the survey's stone share for farm buildings (0.10), judgement. Colours are the survey's where it gives them (themselves judgement from photographs); windows, door and sizes are judgement. Written from the survey and general knowledge; no web sources were opened.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/GBR.md"
+  },
+  "ironstone-cottage-row": {
+   "description": "One house of a row. Village and small-town cottage row in golden ironstone or cream limestone (Northamptonshire, Rutland, Stamford, the Lincolnshire limestone edge).",
+   "evidence": "Weight is the survey's stone share for terraces (0.02), judgement. Colours are the survey's where it gives them (themselves judgement from photographs); windows, door and sizes are judgement. Written from the survey and general knowledge; no web sources were opened.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/GBR.md"
+  },
+  "ironstone-limestone-house": {
+   "description": "House of the limestone and ironstone belt (Northamptonshire, Rutland, south Lincolnshire): coursed golden-brown or cream stone with stone-mullioned windows, under Collyweston stone slates, thatch or slate; also recent houses built to match.",
+   "evidence": "Survey text. Weight is the survey's stone share for houses (0.05); the thatch and stone-slab shares put its 0.01 of each on this look. All judgement. Colours are the survey's where it gives them (themselves judgement from photographs); windows, door and sizes are judgement. Written from the survey and general knowledge; no web sources were opened.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/GBR.md"
+  },
+  "limestone-market-town-shop": {
+   "description": "Stone-fronted shop with rooms over in the limestone and ironstone towns (Stamford, Oakham, Uppingham, Oundle), cream or golden-brown, under Collyweston slates or Welsh slate.",
+   "evidence": "Weight is the survey's stone share for shops (0.07), judgement. Colours are the survey's where it gives them (themselves judgement from photographs); windows, door and sizes are judgement. Written from the survey and general knowledge; no web sources were opened.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/GBR.md"
+  },
+  "red-brick-threshing-barn": {
+   "description": "Tall red-brick barn with a full-height cart door in the middle of the long side and patterned ventilation holes in the walls, under a plain-tile or slate roof.",
+   "evidence": "Literature (gbr-52, national overview; the Midlands farmstead statements were not opened). Weight is the rest of the brick share, judgement. Colours are the survey's where it gives them (themselves judgement from photographs); windows, door and sizes are judgement. Written from the survey and general knowledge; no web sources were opened.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/GBR.md"
+  },
+  "timber-framed-farmhouse": {
+   "description": "Box-framed farmhouse of the west Midlands with black timbers and white (or brick-nogged) panels, a hall range and cross-wing, under a steep plain-tile roof.",
+   "evidence": "Weight is the survey's timber_frame_infill (0.04) plus render (0.03) shares, judgement. Colours are the survey's where it gives them (themselves judgement from photographs); windows, door and sizes are judgement. Written from the survey and general knowledge; no web sources were opened.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/GBR.md"
+  },
+  "victorian-red-brick-villa": {
+   "description": "Detached or paired Victorian and Edwardian villa in hard red brick with stone or Staffordshire blue-brick bands, sash windows, a bay and a slate or plain-tile roof with a rear wing (Moseley, Edgbaston, The Park in Nottingham, Stoneygate).",
+   "evidence": "Weight is the survey's pre-1919 share (0.08) rounded up, judgement. The blue-brick palette share (0.15) is judgement and is this class's dark share. Colours are the survey's where it gives them (themselves judgement from photographs); windows, door and sizes are judgement. Written from the survey and general knowledge; no web sources were opened.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/GBR.md"
+  }
+ }
+}

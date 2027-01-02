@@ -1,0 +1,80 @@
+{
+ "credits": [
+  "3DGeo-Tiles building style library"
+ ],
+ "licence": "CC-BY-4.0",
+ "looks": {
+  "mes-adobe-farm-yard": {
+   "description": "Barns, stores and stables of adobe and rammed earth round a walled yard, with a cart door: the farm of the cereal plains.",
+   "evidence": "Literature (esp-30, esp-12); adobe 0.25 of farm walls is survey judgement (0.20 here, 0.05 to the dovecote). No web request was made: survey in the repository and the compiler's own knowledge.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/ESP.md"
+  },
+  "mes-adobe-house": {
+   "description": "A free-standing house of the plains (Tierra de Campos, the Duero lands): adobe or rammed-earth walls left bare or mud-rendered, with a yard wing, under pale curved tile.",
+   "evidence": "Literature (esp-30, esp-12) for earth building; adobe 0.05 of detached houses is survey judgement. The brick trim cannot be drawn (one wall material). No web request was made: survey in the repository and the compiler's own knowledge.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/ESP.md"
+  },
+  "mes-adobe-row-house": {
+   "description": "One house of a row. The village house of the plains: earth walls the colour of the ground, one or two small windows per floor, a wide yard door, pale curved tile.",
+   "evidence": "Literature (esp-30, esp-12); adobe 0.15 of row houses is survey judgement. Colours from the survey row (#c9a77a) and judgement. No web request was made: survey in the repository and the compiler's own knowledge.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/ESP.md"
+  },
+  "mes-arcade-block": {
+   "description": "A block of the old centre on a main square or street: stone or rendered front with iron balconies at every opening, carried over a ground-floor arcade.",
+   "evidence": "Stone 0.05 of apartment walls is survey judgement; the arcade is the compiler's knowledge of Castilian and Aragonese main squares. No source in the survey. No web request was made: survey in the repository and the compiler's own knowledge.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/ESP.md"
+  },
+  "mes-brick-farmhouse": {
+   "description": "A farmhouse of bare brick, often brick piers with earth panels between, with a store wing: the Ebro valley and the brick towns of the Duero.",
+   "evidence": "Brick 0.20 of farm walls is survey judgement. The earth panels cannot be drawn (one wall material). No web request was made: survey in the repository and the compiler's own knowledge.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/ESP.md"
+  },
+  "mes-brick-row-house": {
+   "description": "One house of a row. A three-storey house of bare brick with iron balconies and deep timber eaves; in Aragon the top floor is a low loft with a row of small arches.",
+   "evidence": "Census: 24% of Aragon's residential buildings have three storeys. Brick 0.25 of row houses is survey judgement (0.15 here, 0.10 to the modern adosado). The arched loft cannot be drawn. No web request was made: survey in the repository and the compiler's own knowledge.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/ESP.md"
+  },
+  "mes-brick-tiled-block": {
+   "description": "The usual block of Zaragoza, Valladolid, Burgos and Logroño: four or five storeys of red, brown or buff facing brick with small balconies and roller blinds, under a tiled hip or gable roof.",
+   "evidence": "Census: three and four storeys are the common heights; 35% of large buildings date from 1961-1980. Brick 0.60 and pitched 0.65 are survey judgement. The same look as Madrid's brick tiled block. No web request was made: survey in the repository and the compiler's own knowledge.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/ESP.md"
+  },
+  "mes-dovecote": {
+   "description": "A windowless earth-walled dovecote standing alone in the fields, square or round, with stepped tiled roofs: the mark of Tierra de Campos.",
+   "evidence": "Literature (esp-30, esp-12); the weight is judgement. Round plans and the stepped concentric roofs cannot be drawn; it is given as a square block with a hipped roof. No web request was made: survey in the repository and the compiler's own knowledge.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/ESP.md"
+  },
+  "mes-slate-row-house": {
+   "description": "One house of a row in the black villages: walls and roof of dark slate, near-black when wet. Also stands for the Pyrenean stone-slab roofs.",
+   "evidence": "Literature (esp-20); slate 0.08 and stone slab 0.02 of row-house roofs are survey judgement. No web request was made: survey in the repository and the compiler's own knowledge.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/ESP.md"
+  },
+  "mes-slate-stone-house": {
+   "description": "A house of the slate country (the Ayllón black villages, the mountains of León and Zamora): walls and roof both of dark slate stone, small timber-framed windows. The region's dark house.",
+   "evidence": "Literature (esp-20) for the slate villages; slate roofs 0.10 of detached houses is survey judgement, and 0.06 here is the compiler's. Colours are judgement. No web request was made: survey in the repository and the compiler's own knowledge.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/ESP.md"
+  },
+  "mes-stone-byre": {
+   "description": "A two-floor stone building with stock below and hay above: the Pyrenean borda and the herders' buildings of the Cantabrian and Iberian ranges, under tile, slate or stone slab.",
+   "evidence": "Literature (esp-11); stone 0.25 of farm walls is survey judgement. No web request was made: survey in the repository and the compiler's own knowledge.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/ESP.md"
+  },
+  "mes-stone-row-house": {
+   "description": "One house of a row. Rubble limestone, sandstone or granite left bare, dressed stone round the openings: the villages of the mountain edges and the west (Salamanca, Soria, the Pyrenean valleys).",
+   "evidence": "Stone 0.20 of row houses is survey judgement (0.14 here, 0.06 to the slate villages). Colours are the survey's grey (#b0a898) and the compiler's golden sandstone. No web request was made: survey in the repository and the compiler's own knowledge.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/ESP.md"
+  }
+ }
+}

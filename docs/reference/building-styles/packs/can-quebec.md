@@ -1,0 +1,11 @@
+# can-quebec: report (batch 2)
+- Looks: 48 in 8 classes (detached_house 7, attached_house 7, apartment_block 7, shop_office_lowrise 6, commercial_midrise 5, tower 5, industrial_shed 6, farm_building 5).
+- Shared (`intl-`): 14 distinct. Copies of can-ontario looks (same id and label): 13 unchanged but for weight, 10 changed. New: 11.
+- Unchanged copies: on-brick-front-industrial-unit, on-brick-loft-block, on-brick-strip-plaza, on-brick-townhouse-row, on-concrete-government-block, on-concrete-slab-block, on-dark-infill-house, on-dark-modern-townhouse, on-flat-roof-townhouse, on-glazed-midrise-condo, on-sawtooth-factory, on-tower-in-park-brick, on-tower-in-park-concrete.
+- Changed copies: on-brick-bungalow, on-brick-factory, on-brick-two-storey, on-brick-walk-up, on-gambrel-barn, on-limestone-office-block, on-main-street-brick-block, on-second-empire-row, on-siding-house, on-stone-farmhouse.
+- New: qc-duplex-plex, qc-farmhouse-gallery, qc-flat-roof-town-house, qc-greystone-plex, qc-greystone-row, qc-jumele-pair, qc-long-timber-barn, qc-mansard-house, qc-steep-roof-farmhouse, qc-stone-house, qc-triplex-outside-stair.
+- Distinct: plexes with outside stairs (0.58 of apartment_block), flat-roofed brick and greystone town houses, steep metal-roofed farmhouses (standing seam), mansard village house, long painted barn; mapped mansard roofs to `mansard`.
+- Confidence: low (survey has dwelling-type counts only; plex form is medium from literature). Dark looks kept low (0.03 house, 0.04 townhouse): dark houses are rare.
+- Materials missing: none needed; sheet-metal `tole` roofs use standing_seam, tin-tile roofs have no material (standing_seam meanwhile). Aluminium siding drawn as weatherboard.
+- Not expressible: outside (curved) stairs, cornices, bellcast eaves, ridge cupolas, round barns; and as before two wall materials on one building, dormers, bay windows, garages, parapets in front of pitched roofs, a share on `porch`.
+- Candidate shared look: none new. qc-jumele-pair is close to ca-siding-duplex-pair but in brick.

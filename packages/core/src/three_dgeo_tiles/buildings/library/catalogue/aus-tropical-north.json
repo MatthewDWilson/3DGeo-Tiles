@@ -1,0 +1,74 @@
+{
+ "credits": [
+  "3DGeo-Tiles building style library"
+ ],
+ "licence": "CC-BY-4.0",
+ "looks": {
+  "arcaded-shop-row": {
+   "description": "Single-storey row of shops in rendered block behind a deep shaded walkway under the main roof: the neighbourhood shopping strip of post-1974 Darwin and Palmerston.",
+   "evidence": "New regional look. The survey says shops are mostly post-1974 block and concrete and gives render 0.35 of shop walls (judgement); the form is the compiler's knowledge. No web request was made: this rests on the repository survey and the compiler's own knowledge.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/AUS.md (aus-tropical-north, shop_office_lowrise)"
+  },
+  "block-duplex-pair": {
+   "description": "Single-storey pair of dwellings in painted concrete block under one low hipped steel roof with wide eaves, drawn as the pair.",
+   "evidence": "New regional look. The survey gives block 0.55 of attached-house walls and metal 0.97 of roofs (judgement). No web request was made: this rests on the repository survey and the compiler's own knowledge.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/AUS.md (aus-tropical-north, attached_house)"
+  },
+  "block-station-house": {
+   "description": "Single-storey concrete block house on a station or rural block with a full-length veranda under a low hipped steel roof.",
+   "evidence": "New regional look (the farm version of 'cyclone-code-block-house'). The survey gives block 0.15 of farm walls (judgement). No web request was made: this rests on the repository survey and the compiler's own knowledge.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/AUS.md (aus-tropical-north, farm_building)"
+  },
+  "block-townhouse-row": {
+   "description": "Two-storey townhouse of a row in painted or rendered concrete block (one house of a row) with an upper balcony under a low steel roof.",
+   "evidence": "New regional look. 12.7% of Northern Territory dwellings are attached (aus-8); materials follow the survey's judgement shares; form is judgement. No web request was made: this rests on the repository survey and the compiler's own knowledge.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/AUS.md (aus-tropical-north, attached_house)"
+  },
+  "block-walk-up-open-stairs": {
+   "description": "Two- to four-storey block of flats in painted concrete block with open-air stairs, access galleries, deep balconies and a low hipped steel roof.",
+   "evidence": "New regional look. 17.9% of Northern Territory dwellings are flats (aus-8); the survey gives block 0.45 of apartment walls and describes open-air stairs and balconies (judgement). No web request was made: this rests on the repository survey and the compiler's own knowledge.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/AUS.md (aus-tropical-north, apartment_block)"
+  },
+  "brick-house-metal-roof": {
+   "description": "Single-storey brick veneer house under a corrugated steel roof, 1960 to now. Cream, grey and orange brick under a low light-coloured hip roof with wide eaves.",
+   "evidence": "New regional look with the same id and label in aus-tasmania, aus-tropical-north and aus-arid-interior (windows, door and base start from the national look 'brick-veneer-tile-house', whose label and windows fit but whose roof is tile). The survey gives brick 0.13 of house walls and metal 0.95 of roofs (judgement). No web request was made: this rests on the repository survey and the compiler's own knowledge.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/AUS.md (aus-tropical-north, detached_house)"
+  },
+  "cyclone-code-block-house": {
+   "description": "Single-storey house of painted concrete block on a slab, built to the post-1974 cyclone code, with banks of louvre or sliding windows, a low hipped steel roof and wide eaves.",
+   "evidence": "New regional look. Concrete block is the commonest wall and metal the commonest roof of new Northern Territory houses (aus-14), and 66% of new dwellings were masonry in 1993-94 (aus-12); the survey gives block 0.45 of house walls, part of which is the rendered look. Form, eaves and colours are judgement. No web request was made: this rests on the repository survey and the compiler's own knowledge.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/AUS.md (aus-tropical-north, detached_house)"
+  },
+  "elevated-fibro-duplex": {
+   "description": "Pair of fibro-clad dwellings raised a storey on piers under one low gabled steel roof, with louvre banks; drawn as the pair.",
+   "evidence": "New regional look; the attached version of 'elevated-fibro-louvre-house'. The survey gives fibro 0.10 of attached-house walls (judgement). No web request was made: this rests on the repository survey and the compiler's own knowledge.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/AUS.md (aus-tropical-north, attached_house)"
+  },
+  "elevated-fibro-louvre-house": {
+   "description": "Light framed house clad in fibro sheet, raised a full storey on steel or concrete piers, with continuous banks of louvres and a low gabled steel roof: the older Darwin house and its post-cyclone government successors.",
+   "evidence": "New regional look. The survey names elevated fibro houses with louvres as the older type (aus-21) and gives fibro 0.20 of house walls; how many survive is not known. Weight, sizes and colours are judgement. No web request was made: this rests on the repository survey and the compiler's own knowledge.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/AUS.md (aus-tropical-north, detached_house)"
+  },
+  "steel-clad-tropical-house": {
+   "description": "Light steel-framed house clad in corrugated steel with louvred openings, deep verandas and a skillion roof with very wide eaves; rural blocks and newer suburbs around Darwin and Katherine.",
+   "evidence": "New regional look. The survey gives metal cladding 0.12 of house walls (judgement); form and colours are the compiler's knowledge. No web request was made: this rests on the repository survey and the compiler's own knowledge.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/AUS.md (aus-tropical-north, detached_house)"
+  },
+  "steel-station-homestead": {
+   "description": "Single-storey pastoral station homestead on a light frame clad in corrugated steel, under a low hipped steel roof that runs out over verandas on every side.",
+   "evidence": "New regional look with the same id and label in aus-tropical-north and aus-arid-interior. The survey says station buildings are in steel and fibro and gives metal cladding 0.65 of farm walls (judgement). No web request was made: this rests on the repository survey and the compiler's own knowledge.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/AUS.md (aus-tropical-north, farm_building)"
+  }
+ }
+}

@@ -1,0 +1,27 @@
+<!doctype html><html><head><meta charset="utf-8">
+<script src="/cesium/Cesium.js"></script><link href="/cesium/Widgets/widgets.css" rel="stylesheet">
+<style>html,body,#c{margin:0;width:100%;height:100%;overflow:hidden}</style></head>
+<body><div id="c"></div><script>
+(async () => {
+  window.CESIUM_BASE_URL = "/cesium/";
+  const viewer = new Cesium.Viewer("c", {baseLayer: false, baseLayerPicker: false, geocoder: false, timeline: false, animation: false, terrain: undefined, skyBox: false, skyAtmosphere: false});
+  viewer.scene.globe.show = false;
+  viewer.scene.backgroundColor = Cesium.Color.WHITE;
+  const ts = await Cesium.Cesium3DTileset.fromUrl("/data/tileset.json");
+  ts.customShader = new Cesium.CustomShader({
+    lightingModel: Cesium.LightingModel.UNLIT,
+    fragmentShaderText: `void fragmentMain(FragmentInput fsInput, inout czm_modelMaterial material) {
+      #ifdef HAS_INSTANCING
+      float p = float(fsInput.featureIds.phenology);
+      material.diffuse = vec3(p / 30.0, 0.0, 0.0);
+      #endif
+    }`});
+  viewer.scene.primitives.add(ts);
+  window.__err = null;
+  ts.tileFailed.addEventListener(e => { window.__err = String(e.message); });
+  await viewer.zoomTo(ts, new Cesium.HeadingPitchRange(0, -0.6, 55));
+  const wait = () => new Promise(r => { const f = () => ts.tilesLoaded ? r() : setTimeout(f, 200); f(); });
+  await wait(); await new Promise(r => setTimeout(r, 1500));
+  window.__ready = true;
+})().catch(e => { window.__err = String(e); window.__ready = true; });
+</script></body></html>

@@ -1,0 +1,79 @@
+{
+  "_note": "Young Brachychiton (young kurrajong or flame tree, 3-6 m): EZ-Tree 'Oak Medium' with a straight trunk and central leader, 8 short limbs at 55 deg from 25% of it: an upright, ovoid young crown. W/H 0.74, crown base 0.25 H. Seed 12345.",
+  "type": "deciduous",
+  "branch": {
+    "levels": 3,
+    "length": {
+      "0": 22,
+      "1": 9,
+      "2": 5,
+      "3": 2
+    },
+    "radius": {
+      "0": 0.9,
+      "1": 0.6,
+      "2": 0.6,
+      "3": 0.6
+    },
+    "angle": {
+      "1": 55,
+      "2": 45,
+      "3": 40
+    },
+    "children": {
+      "0": 8,
+      "1": 4,
+      "2": 3
+    },
+    "start": {
+      "1": 0.25,
+      "2": 0.2,
+      "3": 0.2
+    },
+    "gnarliness": {
+      "0": 0.03,
+      "1": 0.1,
+      "2": 0.15,
+      "3": 0.1
+    },
+    "force": {
+      "direction": {
+        "x": 0,
+        "y": 1,
+        "z": 0
+      },
+      "strength": 0.0
+    },
+    "sections": {
+      "0": 7,
+      "1": 4,
+      "2": 3,
+      "3": 2
+    },
+    "segments": {
+      "0": 6,
+      "1": 4,
+      "2": 3,
+      "3": 3
+    },
+    "taper": {
+      "0": 0.8,
+      "1": 0.7,
+      "2": 0.7,
+      "3": 0.7
+    },
+    "twist": {
+      "0": 0.05,
+      "1": 0,
+      "2": 0,
+      "3": 0
+    }
+  },
+  "leaves": {
+    "count": 9,
+    "size": 1.1,
+    "angle": 40,
+    "start": 0.1,
+    "sizeVariance": 0.35
+  }
+}

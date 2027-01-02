@@ -1,0 +1,45 @@
+{
+  "_note": "Cedar, young tree (young deodar or Atlas cedar, the usual size in newer plantings): EZ-Tree 'Pine Medium' (evergreen, one branch level), 14 m trunk, 38 short branches angled slightly downward (100 deg) from 4% of the height with drooping tips, smaller leaf cards: a soft, regular pyramid to the ground. H/W 1.72. Seed 12345.",
+  "branch": {
+    "levels": 1,
+    "length": {
+      "0": 14,
+      "1": 4.8
+    },
+    "radius": {
+      "0": 0.4,
+      "1": 0.45
+    },
+    "angle": {
+      "1": 100
+    },
+    "children": {
+      "0": 38
+    },
+    "start": {
+      "1": 0.04
+    },
+    "gnarliness": {
+      "0": 0.03,
+      "1": 0.08
+    },
+    "force": {
+      "strength": -0.002
+    },
+    "sections": {
+      "0": 10,
+      "1": 6
+    },
+    "segments": {
+      "0": 8,
+      "1": 4
+    }
+  },
+  "leaves": {
+    "count": 54,
+    "size": 0.7,
+    "angle": 65,
+    "start": 0.04,
+    "sizeVariance": 0.3
+  }
+}

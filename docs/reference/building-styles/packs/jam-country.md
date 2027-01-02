@@ -1,0 +1,14 @@
+# jam-country (Jamaica): second draft 0.2.0, revised from the country-level survey of 25 December 2026
+- Looks: 44 (26 own, 18 shared), none added or dropped. Houses 7, attached 5, apartments 5 (2 shared), shops 7 (3 shared), mid-rise 5 (4 shared), towers 4 (3 shared), sheds 6 (5 shared), farm 5 (1 shared).
+- Change 1, board houses: the 2011 census has wood walls on 18% of housing units and wood with concrete on 8%, against 70% concrete block. The board house went from 0.10 to 0.20; the five block looks from 0.90 to 0.80.
+- Change 2, roofs: a 2011 household sample has concrete on 27% of roofs and metal sheet on 67%; the pack's houses under a slab went from 0.32 to 0.27. The block house is described with a gable roof at 20 to 30 degrees, so gable now leads hip in the fallback forms and on the main look, and shingles left the board house.
+- Change 3, farm dwellings: the ten country parishes are 66% block and 21% wood, so the draft had too many board houses there: block went from 0.30 to 0.38, board from 0.25 to 0.17.
+- Smaller: the residential tower went from 14 to 18 storeys and 0.30 to 0.35 (a 28-storey tower topped out in 2025; 20 storeys asked for in Kingston); the state housing block's era runs to 2008.
+- Strongest sources: census 2011 tables of housing units by type and by wall material, by parish (jam-1, jam-2); the 2011 and 1991 household samples for roofs (jam-5, jam-9); the housing encyclopedia report on the block house (jam-11).
+- Confidence stays low: the house and farm-dwelling weights rest on statistics, but attached units are one undivided census number (7.6%) and nothing counts or describes flats, shops, offices or sheds.
+- Still judgement: every colour, window and veranda (no photograph was viewed); hip against gable; the split of block houses between one storey, two storeys, scheme and large houses; all attached, apartment, shop, office, shed and farm-shed weights.
+- Out of date risk: the census is of 2011, and the 2025 hurricane destroyed about 24,000 buildings, many of them board houses in the west.
+- Regions that would need their own pack: the west (Westmoreland, Hanover: about half the houses wood); Kingston, St Andrew and Portmore (80% of attached units, the flats and towers); the north-coast resort strip; Mandeville and the plateau (88% block, large houses).
+- Dark variants: rare; a charcoal share of `jam-contemporary-house` only.
+- Materials missing: none essential; nog (timber frame with masonry infill, 1% of units), decorative breeze block and iron grillework have no material; "wood and concrete" houses are shared between the block and board looks.
+- Not expressible: louvre windows, burglar bars and veranda grilles, houses on piers, steel left for a future storey, unfinished upper floors, the piazza roof on posts, open-sided sheds, fretwork.

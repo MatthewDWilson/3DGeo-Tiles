@@ -1,0 +1,156 @@
+{
+ "note": "Fixed street-level views for workstream H (ADR 0109). Each view stands on a road's representative point and looks along it. ground_h is the road surface there, in ellipsoidal metres, from the product built at 0.56.0. Do not edit a view once evidence uses it; add a new one.",
+ "eye_heights": [
+  {
+   "eye_m": 1.7,
+   "pitch_deg": 0
+  },
+  {
+   "eye_m": 20,
+   "pitch_deg": -15
+  }
+ ],
+ "sites": {
+  "porirua": {
+   "aoi": "aois/porirua.geojson",
+   "aoi_id": "porirua",
+   "profile": "config/sources/profiles/nz-porirua.yml",
+   "views": [
+    {
+     "id": "parumoana",
+     "name": "Parumoana Street, city centre",
+     "road_feature_id": "road:overture:6208a7a0-28be-4fd7-a56b-bece3e5f53c1",
+     "lon": 174.841822,
+     "lat": -41.133269,
+     "ground_h": 16.24,
+     "heading_deg": 195,
+     "why": "commercial street: large buildings, car parks, road markings"
+    },
+    {
+     "id": "kahika",
+     "name": "Kahika Grove, houses",
+     "road_feature_id": "road:overture:e7b2b900-5c9f-4f20-bbbc-f08cd4e07577",
+     "lon": 174.832758,
+     "lat": -41.129632,
+     "ground_h": 18.78,
+     "heading_deg": 205,
+     "why": "the road with most buildings within 40 m: fences, driveways, gardens"
+    },
+    {
+     "id": "huanui",
+     "name": "Huanui Street, houses and trees",
+     "road_feature_id": "road:overture:8276b1fd-5c14-44d2-84a2-434d65c8ccdb",
+     "lon": 174.845369,
+     "lat": -41.141826,
+     "ground_h": 22.59,
+     "heading_deg": 3,
+     "why": "residential street with many trees: ground under canopy"
+    },
+    {
+     "id": "bullock",
+     "name": "Bullock Lane, by the stream",
+     "road_feature_id": "road:overture:64a45574-9f4f-4f55-a94a-82c03c833be8",
+     "lon": 174.842558,
+     "lat": -41.134173,
+     "ground_h": 16.57,
+     "heading_deg": 2,
+     "why": "water within 15 m of the road, in the centre"
+    }
+   ]
+  },
+  "christchurch": {
+   "aoi": "aois/christchurch-square.geojson",
+   "aoi_id": "christchurch-square",
+   "profile": "config/sources/profiles/nz-christchurch.yml",
+   "views": [
+    {
+     "id": "gloucester",
+     "name": "Gloucester Street, looking west",
+     "road_feature_id": "road:overture:c1d8cd84-cf64-4079-b821-21bf6acd18c6",
+     "lon": 172.638114,
+     "lat": -43.529855,
+     "ground_h": 16.36,
+     "heading_deg": 270,
+     "why": "city street between tall buildings"
+    },
+    {
+     "id": "colombo",
+     "name": "Colombo Street, looking north to the Square",
+     "road_feature_id": "road:overture:5c257077-7807-4c7a-b2b2-bd93dc84b7e4",
+     "lon": 172.636635,
+     "lat": -43.532631,
+     "ground_h": 17.8,
+     "heading_deg": 0,
+     "why": "main street with street trees"
+    },
+    {
+     "id": "square",
+     "name": "Cathedral Square",
+     "road_feature_id": "road:overture:29159e86-a489-4c88-a0dc-73f4576edf99",
+     "lon": 172.637391,
+     "lat": -43.53067,
+     "ground_h": 17.23,
+     "heading_deg": 306,
+     "why": "open paved square"
+    },
+    {
+     "id": "oxford",
+     "name": "Oxford Terrace, by the Avon",
+     "road_feature_id": "road:overture:9edb2b5d-8cc8-466e-acdb-ef8e0ae5596d",
+     "lon": 172.634818,
+     "lat": -43.529339,
+     "ground_h": 16.14,
+     "heading_deg": 206,
+     "why": "river bank, lawn and trees"
+    }
+   ]
+  },
+  "kaiapoi": {
+   "aoi": "aoi.geojson",
+   "aoi_id": "kaiapoi-poc",
+   "profile": "config/sources/profiles/nz-poc.yml",
+   "views": [
+    {
+     "id": "hills",
+     "name": "Hills Street, houses",
+     "road_feature_id": "road:overture:131e33d6-72d9-448d-acf6-2ce86d127afe",
+     "lon": 172.6536,
+     "lat": -43.386568,
+     "ground_h": 14.26,
+     "heading_deg": 19,
+     "why": "the road with most buildings within 40 m"
+    },
+    {
+     "id": "smith",
+     "name": "Smith Street, a main road with trees",
+     "road_feature_id": "road:overture:31b500b0-fc7e-48c0-bcfa-a09976de0978",
+     "lon": 172.660362,
+     "lat": -43.378483,
+     "ground_h": 15.4,
+     "heading_deg": 281,
+     "why": "wider road, verges and trees"
+    },
+    {
+     "id": "akaroa",
+     "name": "Akaroa Street, near the centre",
+     "road_feature_id": "road:overture:ac71c80c-d76b-4008-a1fc-1788e07f7756",
+     "lon": 172.651267,
+     "lat": -43.382023,
+     "ground_h": 13.71,
+     "heading_deg": 202,
+     "why": "houses and trees near the middle of the AOI"
+    },
+    {
+     "id": "bridge",
+     "name": "Bridge Street, by the river",
+     "road_feature_id": "road:overture:61f428a7-fed1-4ac0-950f-cf1ed25cfafa",
+     "lon": 172.653535,
+     "lat": -43.374286,
+     "ground_h": 14.62,
+     "heading_deg": 218,
+     "why": "river within 10 m, many trees"
+    }
+   ]
+  }
+ }
+}

@@ -1,0 +1,104 @@
+{
+  "aoi_id": "ottawa-rockcliffe",
+  "height_reference": "ellipsoidal (WGS84), metres",
+  "status": "proposed by the agent (ADR 0093); targets from the City of Ottawa inventory's maple clusters and landmarks, ground from the HRDEM DTM",
+  "version": 1,
+  "viewpoints": [
+    {
+      "id": "overview",
+      "name": "Rockcliffe Park and New Edinburgh, 3.9 km² (ADR 0093)",
+      "type": "overview",
+      "lon": -75.6775,
+      "lat": 45.429699,
+      "height": 1841.5,
+      "heading": 0,
+      "pitch": -40,
+      "target": {
+        "lon": -75.6775,
+        "lat": 45.449,
+        "h": 41.7
+      },
+      "note": "The village of Rockcliffe Park, New Edinburgh, the Rideau Hall grounds and the Ottawa River shore"
+    },
+    {
+      "id": "maple-streets",
+      "name": "Rockcliffe Park: maple-lined streets",
+      "type": "vegetation",
+      "lon": -75.684607,
+      "lat": 45.446435,
+      "height": 223.5,
+      "heading": 30,
+      "pitch": -30,
+      "target": {
+        "lon": -75.6825,
+        "lat": 45.449,
+        "h": 33.5
+      },
+      "note": "The densest cluster of inventoried sugar and red maples in the AOI; try the seasons slider in October"
+    },
+    {
+      "id": "rockcliffe-east",
+      "name": "Rockcliffe Park east: houses in woodland",
+      "type": "vegetation",
+      "lon": -75.662707,
+      "lat": 45.446686,
+      "height": 238.7,
+      "heading": 315,
+      "pitch": -30,
+      "target": {
+        "lon": -75.666,
+        "lat": 45.449,
+        "h": 28.7
+      },
+      "note": "Large lots under a closed canopy of maples, oaks and pines"
+    },
+    {
+      "id": "rideau-hall",
+      "name": "Rideau Hall grounds",
+      "type": "urban",
+      "lon": -75.686,
+      "lat": 45.439509,
+      "height": 407.5,
+      "heading": 0,
+      "pitch": -35,
+      "target": {
+        "lon": -75.686,
+        "lat": 45.4443,
+        "h": 34.7
+      },
+      "note": "The Governor General's residence and its parkland"
+    },
+    {
+      "id": "river-escarpment",
+      "name": "The escarpment woods and the Ottawa River",
+      "type": "landscape",
+      "lon": -75.673648,
+      "lat": 45.451203,
+      "height": 338.8,
+      "heading": 330,
+      "pitch": -25,
+      "target": {
+        "lon": -75.678,
+        "lat": 45.4565,
+        "h": 21.8
+      },
+      "note": "Rockcliffe Parkway along the wooded escarpment above the river; Gatineau across the water"
+    },
+    {
+      "id": "new-edinburgh",
+      "name": "New Edinburgh: a Victorian grid",
+      "type": "urban",
+      "lon": -75.692028,
+      "lat": 45.43952,
+      "height": 250.1,
+      "heading": 45,
+      "pitch": -30,
+      "target": {
+        "lon": -75.6885,
+        "lat": 45.442,
+        "h": 25.1
+      },
+      "note": "Brick and clapboard houses on a street grid by the Rideau River"
+    }
+  ]
+}

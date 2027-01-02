@@ -1,0 +1,17 @@
+# Region profile (ADR 0097): Brazil, UTM zone 21S (Santarém and the Tapajós National
+# Forest; the first site without LiDAR, plan M14). SIRGAS 2000, the datum of IBGE and of
+# the ORNL DAAC Sustainable Landscapes LiDAR; heights on EGM2008, the height system of
+# Copernicus GLO-30, from the PROJ-data grid composed onto the horizontal operation.
+id: br-utm21
+country: BR
+horizontal_crs: EPSG:31981
+horizontal_name: SIRGAS 2000 / UTM zone 21S
+vertical_crs: EPSG:3855   # EGM2008 height, the height system of Copernicus GLO-30
+vertical_name: EGM2008
+geoid_grid: us_nga_egm08_25.tif
+geoid_sha256: 4191d471eefebf24091b56dbc604353cb3b8cf8cc70e448bb9ae56a272bef17a
+geoid_operation: compose
+separation_range: [-19.0, -16.5]   # h - H: -17.81 m at the check point (ADR 0097)
+check_point: [727381.0, 9654424.0]   # Tapajós National Forest, TAP_A03
+grid: config/tiling/br-utm21s-quadtree.yml
+traffic_side: right

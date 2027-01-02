@@ -1,0 +1,55 @@
+# RESOLVE biome 11. Tundra.
+# Trees only in the forest-tundra at its southern edge (birch, willow, spruce, larch), and
+# in the southern rata belt of the Auckland Islands. The open ground has sedges, bilberry and
+# cottongrass (library 1.48.0).
+# Trees by m12; low plants by flora (all estimates).
+scope: biome
+id: "11"
+name: Tundra
+author: m12, flora
+date: "2026-12-31"
+status: reviewed
+rows:
+  - land: [forest, scrub, grassland]
+    realm: Nearctic
+    trees: &r1 {Picea: 0.45, Betula: 0.20, Salix: 0.20, Larix: 0.10, Alnus: 0.05}
+    low: {woodland_sedge: 0.40, bilberry: 0.35, cottongrass: 0.25}
+    evidence: estimate
+  - land: wetland
+    realm: Nearctic
+    trees: *r1
+    low: {cottongrass: 0.60, woodland_sedge: 0.40}
+    evidence: estimate
+  - land: [forest, scrub, grassland]
+    realm: Palearctic
+    trees: &r2 {Betula: 0.40, Larix: 0.25, Picea: 0.15, Salix: 0.15, Pinus: 0.05}
+    low: {woodland_sedge: 0.40, bilberry: 0.35, cottongrass: 0.25}
+    evidence: estimate
+  - land: wetland
+    realm: Palearctic
+    trees: *r2
+    low: {cottongrass: 0.60, woodland_sedge: 0.40}
+    evidence: estimate
+  - land: forest
+    realm: Australasia
+    trees: {Metrosideros: 1.00}
+    evidence: "estimate; southern rata forest on the Auckland Islands' coast, to about 50 m above the sea (Dawson, Forest Vines to Snow Tussocks)"
+    shapes_missing: {conifer: "no conifers on the subantarctic islands"}
+  - land: [scrub, grassland]
+    realm: Australasia
+    trees: {}
+    low: {tussock_red: 0.60, tussock_silver: 0.40}
+    evidence: estimate
+    shapes_missing: {round_broadleaf: "tussock and herbfield, no trees", conifer: "tussock and herbfield, no trees"}
+  - land: wetland
+    realm: Australasia
+    trees: {}
+    evidence: estimate
+    shapes_missing: {round_broadleaf: "no trees in the subantarctic bogs", conifer: "no trees in the subantarctic bogs"}
+  - land: [forest, scrub, grassland]
+    trees: &r3 {Betula: 0.40, Salix: 0.25, Larix: 0.20, Picea: 0.15}
+    evidence: estimate
+  - land: wetland
+    trees: *r3
+    low: {cottongrass: 0.60, woodland_sedge: 0.40}
+    evidence: estimate

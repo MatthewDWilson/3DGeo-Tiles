@@ -1,0 +1,74 @@
+{
+ "credits": [
+  "3DGeo-Tiles building style library"
+ ],
+ "licence": "CC-BY-4.0",
+ "looks": {
+  "gutland-mansard-flats": {
+   "description": "A town building of about 1900 to 1935 divided into flats: four storeys and a slate mansard, cream render with moulded window heads, French balconies in wrought iron and roller blinds.",
+   "evidence": "Changed copy of the lux-gutland-eislek look: weight, four storeys and a balcony share of 0.5. Weight: the survey's mansard share (0.20) less a little, judgement. Form, balconies (survey 0.5) and blinds: one photograph of Esch (lux-34), the photograph the first pack's look was taken from. Written without web requests, from the survey and the compiler's general knowledge.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/LUX.md"
+  },
+  "minett-brick-house": {
+   "description": "A detached or paired house of about 1900 to 1935 in exposed red brick with pale stone bands, sills and window heads, under a slate or tile roof.",
+   "evidence": "New look. Red brick with stone dressings in Esch: one photograph (lux-35). Weight: the survey's brick share for houses (0.10), judgement from three photographs. Windows, door and roof: judgement. Written without web requests, from the survey and the compiler's general knowledge.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/LUX.md"
+  },
+  "minett-brick-row-house": {
+   "description": "A row house of about 1895 to 1930 in exposed red brick with pale stone bands, sills and window heads, under a slate roof. Drawn as one house of a row.",
+   "evidence": "New look, the region's mark. Form and colours: one photograph of Esch (lux-35) and brick neighbours in another (lux-34). Weight: the survey's brick share for rows (0.18), which it calls judgement from three photographs. Windows and door: judgement. Written without web requests, from the survey and the compiler's general knowledge.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/LUX.md"
+  },
+  "minett-brick-shop-house": {
+   "description": "A shop on the ground floor of a three-storey town house in exposed red brick with pale stone bands, under a slate roof.",
+   "evidence": "New look. Brick neighbours on the shopping street: one photograph of Esch (lux-34). Weight: the survey's brick share for shops (0.15) less a little, judgement. Written without web requests, from the survey and the compiler's general knowledge.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/LUX.md"
+  },
+  "minett-brick-works-hall": {
+   "description": "A works hall, repair shop or depot of the steel era that is still standing: a long single-storey hall in dark red brick with tall many-paned windows and a low two-pitch roof in fibre cement or sheet metal. Much smaller than the steelworks halls themselves, which the pack does not describe.",
+   "evidence": "New look. The survey only says the remaining steelworks halls are far larger than ordinary sheds and are not described (lux-22). Weight and everything visual: judgement and general knowledge; no photograph was read. Written without web requests, from the survey and the compiler's general knowledge.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/LUX.md"
+  },
+  "minett-colony-house": {
+   "description": "A house of a steel-company colony or garden-suburb estate: a low two-storey pair under a broad half-hipped roof of dark brown tile or slate, plain render. Drawn as the pair.",
+   "evidence": "New look. That company colonies and garden-suburb estates exist and met a small part of the need: literature (lux-15, lux-16). Dark brown tile in one street of Kayl: literature (lux-11). Weight, the half-hipped form and everything visual: judgement and general knowledge; no photograph of a colony was read. Written without web requests, from the survey and the compiler's general knowledge.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/LUX.md"
+  },
+  "minett-dark-brick-residence": {
+   "description": "A flat-roofed block of after 2005 in dark grey brick, with dark window frames and glass balconies. The region's dark block.",
+   "evidence": "New look. One such block stands beside the older one in a photograph of Esch (lux-34). Weight: the survey's dark wall colour #55585c at 0.07, judgement. Everything else: as the first pack's dark residence, judgement. Written without web requests, from the survey and the compiler's general knowledge.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/LUX.md"
+  },
+  "minett-red-brick-flats": {
+   "description": "A building of flats of about 1900 to 1935 in exposed red brick with pale stone bands and window heads, three storeys under a slate roof.",
+   "evidence": "New look. Brick neighbours of the rendered block in one photograph of Esch (lux-34) and brick houses in another (lux-35). Weight: the survey's brick share for flats (0.15) split with the dark brick look, judgement. Written without web requests, from the survey and the compiler's general knowledge.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/LUX.md"
+  },
+  "minett-semi-detached-pair": {
+   "description": "Two houses under one roof, the common house of the steel towns outside the rows: two storeys and an attic, pale render, a gable roof in slate, fibre-cement slate or brown tile, roller blinds. Drawn as the pair.",
+   "evidence": "New look. That houses here are often semi-detached, from the company staff houses of about 1912 onwards: literature (lux-19) and the survey text; nationally 25% of residential buildings are semi-detached (census 2011, lux-3). Roof at 33-35 degrees: literature (Kayl, lux-11). Weight, colours, windows: judgement. Written without web requests, from the survey and the compiler's general knowledge.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/LUX.md"
+  },
+  "minett-staff-house": {
+   "description": "A house built by the steel company for its senior staff about 1912: a cellar, a raised ground floor, an upper floor and an attic, rendered, under a tall slate roof, drawn here as a mansard.",
+   "evidence": "New look. Storeys and the raised ground floor: literature (lux-19). Weight: the survey's mansard share for houses (0.07), judgement. That the roof is a mansard is the pack's judgement, not stated in the source; colours and windows: judgement. Written without web requests, from the survey and the compiler's general knowledge.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/LUX.md"
+  },
+  "minett-workers-row-house": {
+   "description": "The plain house of the long workers' rows of Esch, Differdange, Dudelange and Kayl: two storeys, two window axes, medium-grain render in cream or off-white, sandstone or brick mouldings, a slate roof, roller blinds and no shutters. Drawn as one house of a row.",
+   "evidence": "New look. Render grain, mouldings, slate and the absence of shutters: literature (Kayl's rules for its workers' quarters, lux-11). That most rows were built privately: literature (lux-15). Weight: the survey's render (0.75) and gable (0.65) shares split with the other looks, judgement; nationally 30% of terraced houses date from 1919-1945 (lux-3). Colours and windows: judgement. Written without web requests, from the survey and the compiler's general knowledge.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/LUX.md"
+  }
+ }
+}

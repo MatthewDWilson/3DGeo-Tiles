@@ -1,0 +1,45 @@
+{
+  "_note": "Blue spruce (Picea pungens, including the glaucous 'Glauca'/'Hoopsii' street and garden selections), street/park and garden tree: EZ-Tree 'Pine Small' (evergreen, one branch level), started from the library's picea_medium overrides. A dead-straight leader (trunk gnarliness 0) tapering to a spire, 104 stiff, level branches (90 deg from the trunk, branch gnarliness 0.02) from 4% of the height so the crown reaches the ground, a firm upward force (0.012) so the stiff branch tips turn up, branch length falling linearly with height (EZ-Tree evergreen rule) for a straight-sided, symmetrical cone, and 32 modest needle sprays (size 0.72) densely along each branch. Denser, more regular and stiffer than picea_medium (Norway spruce with drooping branchlets). H 18.8, W 9.6, H/W 1.95, crown base 5% of H. Foliage tint: blue-grey from the palette (see notes.md). Seed 12345.",
+  "branch": {
+    "levels": 1,
+    "length": {
+      "0": 18,
+      "1": 4.6
+    },
+    "radius": {
+      "0": 0.35,
+      "1": 0.45
+    },
+    "angle": {
+      "1": 90
+    },
+    "children": {
+      "0": 104
+    },
+    "start": {
+      "1": 0.04
+    },
+    "gnarliness": {
+      "0": 0,
+      "1": 0.02
+    },
+    "force": {
+      "strength": 0.012
+    },
+    "sections": {
+      "0": 12,
+      "1": 5
+    },
+    "segments": {
+      "0": 8,
+      "1": 4
+    }
+  },
+  "leaves": {
+    "count": 32,
+    "size": 0.72,
+    "angle": 35,
+    "start": 0.02,
+    "sizeVariance": 0.25
+  }
+}

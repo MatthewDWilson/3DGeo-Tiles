@@ -1,0 +1,64 @@
+{
+ "_note": "Corymbia, mature street/park tree (spotted gum C. maculata, lemon-scented gum C. citriodora, marri C. calophylla; 20-35 m): EZ-Tree 'Ash Medium' with a long, straight, smooth trunk (gnarliness 0, no twist, 10 radial segments) clear for over half the height (limbs from 50%, crown base ~58% of H), 7 limbs rising at 30 deg with little kinking (gnarliness 0.15), a downward force of -0.03 so the twig tips droop, and leaves only on the outer 55% of each twig (start 0.45) at 20 deg, in separate hanging clumps: a high, open, top-heavy crown on a pale bole (H/W 1.51). Distinct from eucalyptus_medium (crown base 43%, crooked limbs). Seed 12345.",
+ "branch": {
+  "levels": 3,
+  "length": {
+   "0": 56,
+   "1": 24,
+   "2": 9,
+   "3": 4.5
+  },
+  "start": {
+   "1": 0.5,
+   "2": 0.35,
+   "3": 0.3
+  },
+  "angle": {
+   "1": 30,
+   "2": 45,
+   "3": 40
+  },
+  "children": {
+   "0": 7,
+   "1": 4,
+   "2": 3
+  },
+  "gnarliness": {
+   "0": 0.0,
+   "1": 0.15,
+   "2": 0.2,
+   "3": 0.12
+  },
+  "force": {
+   "strength": -0.03
+  },
+  "radius": {
+   "0": 1.7
+  },
+  "taper": {
+   "0": 0.75
+  },
+  "sections": {
+   "0": 12,
+   "1": 8,
+   "2": 4,
+   "3": 3
+  },
+  "segments": {
+   "0": 10,
+   "1": 5,
+   "2": 3,
+   "3": 3
+  },
+  "twist": {
+   "0": 0,
+   "1": 0
+  }
+ },
+ "leaves": {
+  "count": 12,
+  "size": 2.0,
+  "angle": 20,
+  "start": 0.45
+ }
+}

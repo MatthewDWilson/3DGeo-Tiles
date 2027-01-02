@@ -1,0 +1,59 @@
+{
+  "_note": "Young or small-form holly (young I. aquifolium; I. x meserveae, I. cornuta, I. crenata): EZ-Tree 'Pine Medium' at 2 levels (evergreen type) with a shorter leader, 28 ascending limbs (55 deg) from 2% of the trunk: a bushy, broad cone. W/H 0.64, crown base 0.16 H. Seed 12345.",
+  "type": "evergreen",
+  "branch": {
+    "levels": 2,
+    "length": {
+      "0": 30,
+      "1": 17,
+      "2": 5.5
+    },
+    "radius": {
+      "0": 0.8,
+      "1": 0.45,
+      "2": 0.6
+    },
+    "angle": {
+      "1": 55,
+      "2": 55
+    },
+    "children": {
+      "0": 28,
+      "1": 6
+    },
+    "start": {
+      "1": 0.02,
+      "2": 0.0
+    },
+    "gnarliness": {
+      "0": 0.04,
+      "1": 0.1,
+      "2": 0.12
+    },
+    "force": {
+      "strength": 0.004
+    },
+    "sections": {
+      "0": 8,
+      "1": 5,
+      "2": 3
+    },
+    "segments": {
+      "0": 6,
+      "1": 4,
+      "2": 3
+    },
+    "taper": {
+      "0": 0.8,
+      "1": 0.7,
+      "2": 0.7
+    }
+  },
+  "leaves": {
+    "count": 10,
+    "size": 1.15,
+    "angle": 50,
+    "start": 0.0,
+    "sizeVariance": 0.35
+  }
+}

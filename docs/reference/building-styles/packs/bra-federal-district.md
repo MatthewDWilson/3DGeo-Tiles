@@ -1,0 +1,11 @@
+# bra-federal-district (batch 3)
+- **Looks:** 49 (houses 7, rows 5, apartment blocks 7, mid-rise 7, towers 5, shops 7, sheds 6, farm 5): 12 shared (`intl-`), 30 national (`bra.json`), 7 regional. Check: `OK bra-federal-district: 49 looks`.
+- **Regional (new ids):** `bloco-superquadra-pilotis`, `bloco-superquadra-pastilha`, `bloco-superquadra-400`, `bloco-administrativo-esplanada`, `comercio-local-superquadra`, `casa-modernista-lago`, `casa-geminada-terrea-satelite`.
+- **Distinct:** the superblock slabs on columns (0.44 of apartment blocks, seven and four levels), the long government office slab, the shop rows between superblocks, large flat-roofed lake-shore houses (L plan), more slab roofs than bra-centre-west (`casa-laje` 0.20, `autoconstrucao-laje` 0.26).
+- **Satellite towns:** national looks with the survey's Federal District wall colours; weights follow the survey's roof shares (clay tile 0.35, fibre cement 0.35, slab 0.25). Dark houses are rare: `casa-contemporanea-escura` at 0.04, houses only.
+- **Confidence: low.** Statistics: dwelling type, wall finish, roof structure (PNAD 2025). Literature: superblock storeys (bra-21). All else is judgement, including block sizes, colours, towers and every non-residential look. No web request was made.
+- **Materials missing:** none. Perforated-block screens (cobogó) and sun-breakers have no material or feature.
+- **Cannot be expressed:** the open ground floor on columns (drawn as a full-width arcade, depth 6 m, the schema's maximum); blank end walls with glazed long sides (two wall materials); parapets in front of sheet roofs.
+- **Proposed national looks:** `casa-geminada-popular` (regional in bra-centre-west; `casa-geminada-terrea-satelite` here is the same building) and `galpao-rural-fibrocimento` (regional in bra-centre-west, wanted here for the farm class, left out).
+- **No-LiDAR:** apartment storey height set to 3.0 m (the survey's "seven levels, about 21 m") instead of the row's 2.9 m; no `tower` entry, as in the other Brazilian packs.
+- **Owner should look first at:** the superblock weights (0.44 against 0.56 for ordinary blocks is a guess), and whether the government slab belongs in a pack or under the landmark policy.

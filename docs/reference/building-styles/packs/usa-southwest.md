@@ -1,0 +1,12 @@
+# usa-southwest: style pack 0.1.0 (batch 3). Check: `OK usa-southwest: 52 looks`
+- **Looks:** 52 (7/6/7/7/6/6/6/7 by class): shared `intl-` 17, national 17, regional 18. Written by `usa_a_gen.py`.
+- **Regional (new ids):** sw-stucco-tile-house (L), sw-block-ranch (L), sw-stucco-two-storey (L), pueblo-revival-house (L), territorial-adobe-house, sw-stucco-townhouse, sw-patio-home, pueblo-townhouse, sw-block-duplex, sw-block-court-apartments (U), pueblo-style-apartments, pueblo-style-shop, sw-tile-roof-shop, sw-stucco-office-block, casino-hotel-tower, sw-stucco-flex-unit, adobe-ranch-house (L), tin-roof-adobe-farmhouse.
+- **Distinct (survey: earth-coloured stucco, tile or flat roofs, small windows, adobe forms in New Mexico):** stucco in tan to brown on 0.59 of houses plus block ranches 0.24; tile roofs on the tract looks, flat roofs on 0.17 of houses and a fifth of rows; windows 0.2 to 0.3 of the bay against 0.4 elsewhere; Pueblo looks in five classes; `adobe` used for three looks; pitches 15 to 20 degrees.
+- **Non-rectangular houses:** four L plans in houses, a U apartment court, an L ranch house.
+- **Dark:** rare in the desert. dark-sided-modern 0.02 and panel-townhouse-dark 0.05 only; the brown end of the earth palette is the darkest common wall.
+- **Confidence: low.** Every weight is judgement; no RECS microdata figure is used or cited. Wall colours are the survey's (hand-set, like the `sonoran` style of our Tucson sites).
+- **Materials missing:** slump block and burnt adobe (drawn `concrete_block` in brown and red), split-face block, colour-washed plaster on adobe.
+- **Cannot express:** parapets, rounded corners, projecting beams, stepped massing, timber portals (drawn as veranda or arcade), yard walls, roof-top coolers, casino podiums and Y-shaped towers, tile skirts on flat roofs.
+- **Left out for room:** sided-ranch and brick-ranch (folded into sw-block-ranch), intl-lowrise-office, the pitched-roof mountain towns (Flagstaff, Reno) beyond two national sided looks.
+- **Proposed national looks:** the stucco tract house, townhouse and tile-roofed pad shop named in the usa-florida report; a block ranch house (`sw-block-ranch`, `fl-block-ranch`); a stucco business-park unit (with usa-california `stucco-industrial-unit`); `casino-hotel-tower` is local.
+- **Look at first:** the Pueblo share (0.13 of houses for three states) is far too low for Santa Fe and too high for Las Vegas: this region wants a sub-region or a city override; the Nevada side of Reno fits usa-mountain-west better.

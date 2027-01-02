@@ -1,0 +1,33 @@
+# Autumn spike, second site (ADR 0092, 0094): the New North End of Burlington, Vermont,
+# 3.5 km². USGS 3DEP LiDAR and DEM and USDA NAIP (public domain), Overture (no keys).
+# The City's tree layer has no licence: it informs the analysis only, and no trees derived
+# from it are published (no species weights from it in any committed style).
+id: us-burlington
+description: New North End, Burlington, Vermont, 3.5 km² AOI; USGS 3DEP and USDA NAIP (public domain) and Overture (no keys needed)
+aoi_id: burlington-new-north-end
+region: us-utm18
+halo_m: 50
+sources:
+  - usgs.3dep_vt_statewide_1_a23
+  - usgs.3dep_dem_1m_vt_statewide_a23
+  - usda.naip_vt
+  - overture.buildings
+  - overture.transportation
+  - overture.water
+  - overture.land_use
+  - overture.land_cover
+  - overture.infrastructure
+  - proj.geoid18
+  - esa.worldcover_2021   # optional: the context layer's land cover (ADR 0057)
+  - demuzere.lcz_v3   # optional: LCZ check on the context labels (ADR 0058)
+  - copernicus.cgls_lc100_forest_type_2019   # optional: forest type (ADR 0058)
+overrides: {}
+pipeline:
+  prepare:
+    # NAIP is red, green, blue, near-infrared (ADR 0065, 0066)
+    ortho: {nir_band: 4, green_band: 2}
+  vegetation:
+    # ADR 0092: the site's climate normals for the seasons time slider
+    phenology:
+      monthly_c: [-6.78, -5.74, -1.09, 5.73, 12.81, 18.06, 21.24, 20.72, 16.77, 9.96, 3.66, -2.24]
+      source: "ERA5 1991-2020 monthly means at 44.46 N, 73.16 W (Open-Meteo archive API, CC BY 4.0; Copernicus C3S)"

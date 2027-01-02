@@ -1,0 +1,53 @@
+{
+ "_note": "Japanese cedar 'Elegans' (the bushy juvenile-foliage cultivar) and young C. japonica, about 5 m: EZ-Tree 'Pine Small', a 5 m stem with 110 short branches (65 deg, length 1.5, 3 sections) from 5% of the trunk, furnished to the ground: a dense, broad, rounded cone, H/W 1.77 (leaf extent), widest at 0.25 H. 20 spray cards per branch at 0.37 (0.339 m at 5 m = true 0.253 m +34%; needles drawn about 1-2 cm, near the juvenile 'Elegans' needles of up to 2.5 cm). Winter bronze colour: spec in notes.md. Seed 12345: 10,900 triangles (2,100 + 8,800); corrected cover 0.99 (row envelope), 0.74 (+-0.5 m hull). Batch E, ADR 0111.",
+ "branch": {
+  "levels": 1,
+  "length": {
+   "0": 5,
+   "1": 1.5
+  },
+  "radius": {
+   "0": 0.15,
+   "1": 0.4
+  },
+  "angle": {
+   "1": 65
+  },
+  "children": {
+   "0": 110
+  },
+  "start": {
+   "1": 0.05
+  },
+  "taper": {
+   "0": 0.95
+  },
+  "gnarliness": {
+   "0": 0,
+   "1": 0.05
+  },
+  "force": {
+   "direction": {
+    "x": 0,
+    "y": 1,
+    "z": 0
+   },
+   "strength": 0.0003
+  },
+  "sections": {
+   "0": 10,
+   "1": 3
+  },
+  "segments": {
+   "0": 6,
+   "1": 3
+  }
+ },
+ "leaves": {
+  "count": 20,
+  "size": 0.37,
+  "angle": 40,
+  "start": 0.05,
+  "sizeVariance": 0.3
+ }
+}

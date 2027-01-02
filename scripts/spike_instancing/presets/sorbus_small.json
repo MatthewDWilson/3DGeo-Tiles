@@ -1,0 +1,63 @@
+{
+  "_note": "Sorbus small: a street rowan (S. aucuparia; also S. commixta, S. americana, S. decora), about 6-10 m: slender single stem with a clear trunk of ~2 m, about eight steeply ascending limbs (30 degrees), a light, open, upright-oval crown about 0.55 times as wide as tall, pinnate leaves in loose terminal clusters. EZ-Tree 'Ash Small' (a pinnate-leaved tree of similar habit) + overrides (genus model batch, ADR 0111).",
+  "branch": {
+    "levels": 3,
+    "angle": {
+      "1": 30,
+      "2": 40,
+      "3": 40
+    },
+    "children": {
+      "0": 8,
+      "1": 4,
+      "2": 2
+    },
+    "start": {
+      "1": 0.3,
+      "2": 0.2,
+      "3": 0.1
+    },
+    "length": {
+      "0": 14,
+      "1": 12,
+      "2": 5,
+      "3": 2
+    },
+    "radius": {
+      "0": 0.8,
+      "1": 0.55
+    },
+    "gnarliness": {
+      "0": 0.05,
+      "1": 0.1,
+      "2": 0.12,
+      "3": 0.08
+    },
+    "force": {
+      "direction": {
+        "x": 0,
+        "y": 1,
+        "z": 0
+      },
+      "strength": 0.005
+    },
+    "sections": {
+      "0": 6,
+      "1": 6,
+      "2": 4,
+      "3": 2
+    },
+    "segments": {
+      "0": 7,
+      "1": 5,
+      "2": 3,
+      "3": 3
+    }
+  },
+  "leaves": {
+    "count": 6,
+    "size": 1.6,
+    "angle": 45,
+    "start": 0.1
+  }
+}

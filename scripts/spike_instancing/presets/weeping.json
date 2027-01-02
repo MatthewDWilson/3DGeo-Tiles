@@ -1,0 +1,51 @@
+{
+  "_note": "Weeping (birch, willow, Agonis, pepper tree): EZ-Tree 'Ash Medium' with a downward growth force on the outer branches (model batch, ADR 0090).",
+  "branch": {
+    "levels": 3,
+    "length": {
+      "0": 20,
+      "1": 14,
+      "2": 16,
+      "3": 8
+    },
+    "start": {
+      "1": 0.35,
+      "2": 0.1,
+      "3": 0.1
+    },
+    "angle": {
+      "1": 70,
+      "2": 40,
+      "3": 30
+    },
+    "children": {
+      "0": 6,
+      "1": 5,
+      "2": 4
+    },
+    "force": {
+      "direction": {
+        "x": 0,
+        "y": -1,
+        "z": 0
+      },
+      "strength": 0.12
+    },
+    "sections": {
+      "0": 10,
+      "1": 8,
+      "2": 8,
+      "3": 6
+    },
+    "segments": {
+      "0": 6,
+      "1": 4,
+      "2": 3,
+      "3": 3
+    }
+  },
+  "leaves": {
+    "size": 1.2,
+    "count": 10
+  }
+}

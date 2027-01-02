@@ -1,0 +1,16 @@
+{
+  "note": "AOIs with their own viewpoints file here; others use ../viewpoints.json (ADR 0028)",
+  "aois": [
+    "auckland-central",
+    "burlington-new-north-end",
+    "catalina-foothills",
+    "christchurch-central",
+    "franz-josef",
+    "luxembourg-central",
+    "northland-rural",
+    "ottawa-rockcliffe",
+    "porirua",
+    "tucson-central",
+    "zurich-central"
+  ]
+}

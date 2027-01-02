@@ -1,0 +1,73 @@
+{
+  "_note": "Young mango (Mangifera indica), about 3-6 m (also grafted orchard and yard trees kept low): EZ-Tree 'Oak Medium' in evergreen growth mode, a short slim trunk (radius 0.5) branching low (crown base ~0.25 H), 13 limbs at 58 deg, 5 and 4 children per level and 8 small leaf cards (size 0.58) per twig: a dense, low, rounded evergreen crown a little wider than tall (W/H 1.15). Seed 12345 (genus batch 8, ADR 0111).",
+  "type": "evergreen",
+  "branch": {
+    "levels": 3,
+    "length": {
+      "0": 7,
+      "1": 9,
+      "2": 4.5,
+      "3": 2
+    },
+    "start": {
+      "1": 0.15,
+      "2": 0.1,
+      "3": 0.1
+    },
+    "angle": {
+      "1": 58,
+      "2": 48,
+      "3": 45
+    },
+    "children": {
+      "0": 13,
+      "1": 5,
+      "2": 4
+    },
+    "radius": {
+      "0": 0.5,
+      "1": 0.55,
+      "2": 0.6,
+      "3": 0.6
+    },
+    "sections": {
+      "0": 6,
+      "1": 4,
+      "2": 3,
+      "3": 1
+    },
+    "segments": {
+      "0": 6,
+      "1": 4,
+      "2": 3,
+      "3": 3
+    },
+    "gnarliness": {
+      "0": 0.08,
+      "1": 0.18,
+      "2": 0.18,
+      "3": 0.1
+    },
+    "twist": {
+      "0": 0,
+      "1": 0,
+      "2": 0,
+      "3": 0
+    },
+    "force": {
+      "direction": {
+        "x": 0,
+        "y": 1,
+        "z": 0
+      },
+      "strength": 0.003
+    }
+  },
+  "leaves": {
+    "count": 8,
+    "size": 0.58,
+    "start": 0.25,
+    "angle": 35,
+    "sizeVariance": 0.3
+  }
+}

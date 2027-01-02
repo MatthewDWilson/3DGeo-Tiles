@@ -1,0 +1,104 @@
+{
+  "aoi_id": "catalina-foothills",
+  "height_reference": "ellipsoidal (WGS84), metres",
+  "status": "proposed by the agent (ADR 0065); not yet reviewed",
+  "version": 1,
+  "viewpoints": [
+    {
+      "id": "overview",
+      "name": "Catalina Foothills, 7.3 km² (ADR 0065)",
+      "type": "overview",
+      "lon": -110.914,
+      "lat": 32.294276,
+      "height": 2727.6,
+      "heading": 0,
+      "pitch": -40,
+      "target": {
+        "lon": -110.914,
+        "lat": 32.315,
+        "h": 799.2
+      },
+      "note": "La Paloma Golf Club, the resort, hillside houses and the washes"
+    },
+    {
+      "id": "la-paloma-golf",
+      "name": "La Paloma Golf Club",
+      "type": "golf",
+      "lon": -110.910841,
+      "lat": 32.311242,
+      "height": 1087.7,
+      "heading": 330,
+      "pitch": -30,
+      "target": {
+        "lon": -110.9136,
+        "lat": 32.3153,
+        "h": 787.7
+      },
+      "note": "Desert golf: turf fairways between natural desert"
+    },
+    {
+      "id": "resort-pools",
+      "name": "The resort pools",
+      "type": "pools",
+      "lon": -110.916164,
+      "lat": 32.316468,
+      "height": 966.2,
+      "heading": 160,
+      "pitch": -50,
+      "target": {
+        "lon": -110.91565,
+        "lat": 32.31527,
+        "h": 797.6
+      },
+      "note": "The largest mapped pools, at the resort"
+    },
+    {
+      "id": "hillside-houses",
+      "name": "Hillside houses with pools",
+      "type": "residential",
+      "lon": -110.9222,
+      "lat": 32.321982,
+      "height": 913.1,
+      "heading": 0,
+      "pitch": -30,
+      "target": {
+        "lon": -110.9222,
+        "lat": 32.3237,
+        "h": 803.1
+      },
+      "note": "Large single-storey houses on the slope, most with a pool"
+    },
+    {
+      "id": "wash-east",
+      "name": "A wash on the east side",
+      "type": "water",
+      "lon": -110.900843,
+      "lat": 32.31556,
+      "height": 892.7,
+      "heading": 270,
+      "pitch": -25,
+      "target": {
+        "lon": -110.90296,
+        "lat": 32.31556,
+        "h": 799.7
+      },
+      "note": "A dry wash with riparian trees (mapped as a stream)"
+    },
+    {
+      "id": "wash-south",
+      "name": "A wash near the south edge",
+      "type": "water",
+      "lon": -110.917,
+      "lat": 32.309668,
+      "height": 856.9,
+      "heading": 180,
+      "pitch": -25,
+      "target": {
+        "lon": -110.917,
+        "lat": 32.30787,
+        "h": 763.9
+      },
+      "note": "A dry wash between houses"
+    }
+  ]
+}

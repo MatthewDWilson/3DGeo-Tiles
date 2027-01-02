@@ -1,0 +1,11 @@
+# che-ticino: batch 2 report
+- Looks: 47 (detached_house 7, attached_house 6, apartment_block 7, shop_office_lowrise 6, commercial_midrise 6, tower 4, industrial_shed 5, farm_building 6).
+- Shared `intl-` looks: 15. Copies of che-mittelland looks (same id and label): 8 unchanged apart from weight, 6 changed. New regional looks: 18.
+- Changed copies: che-ml-rendered-row-house, che-ml-semi-detached-pair, che-ml-postwar-gable-block, che-ml-old-town-shop-house, che-ml-new-residential-tower, che-ml-rendered-farmhouse.
+- New: che-ti-rendered-house, che-ti-hipped-villa, che-ti-house-l-plan, che-ti-stone-valley-house, che-ti-exposed-concrete-house, che-ti-nucleo-house, che-ti-stone-nucleo-house, che-ti-nucleo-shed-roof-house, che-ti-postwar-flat-block, che-ti-hipped-palazzina, che-ti-exposed-concrete-block, che-ti-old-town-palazzo, che-ti-arcaded-town-house, che-ti-grotto, che-ti-rustico, che-ti-stone-barn, che-ti-masseria-corte, che-ti-log-house-leventina.
+- Distinct: warm render (cream, ochre, pink), low barrel-tile roofs (15 to 30 degrees), hipped villas and palazzine, village-core (nucleo) houses, bare stone houses and rustici under stone-slab roofs, courtyard farmsteads (U plan), exposed concrete.
+- Confidence: low. Storeys and eras are GWS statistics; colours are the survey's judged columns; the farm pitch is a guess (the survey found none).
+- Dark: rare; one copied dark timber house at 0.02 and a dark log house among farm buildings (0.06).
+- Materials: the squared-log wall (`timber_log`) is now used on `che-ti-log-house-leventina`. `clay_barrel_tile` stands for Lombard coppi.
+- Not expressible: pyramid roofs (survey 0.03), outside stairs, pergolas, painted window surrounds, loggias as openings.
+- Candidate shared looks: none `intl-`. The nucleo, palazzina and masseria looks should be shared with a Lombardy pack (ITA).

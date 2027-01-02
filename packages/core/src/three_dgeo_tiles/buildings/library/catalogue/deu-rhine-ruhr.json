@@ -1,0 +1,50 @@
+{
+ "credits": [
+  "3DGeo-Tiles building style library"
+ ],
+ "licence": "CC-BY-4.0",
+ "looks": {
+  "bergisch-slate-hung-house": {
+   "description": "The Bergisches Haus of the Bergisches Land, Sauerland and Siegerland: a timber-framed house hung in dark grey slate, with white window surrounds, green shutters and a slate roof. Drawn with the hung-tile wall material in slate grey.",
+   "evidence": "Share: the survey row's judgement value (tile_hung 0.06, plus a little of the exposed timber frame 0.03). Colour scheme (slate grey, white surrounds, green shutters): literature (deu-28). Windows, size: judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/DEU.md"
+  },
+  "muensterland-brick-hall-farm": {
+   "description": "The Westphalian hall house in its brick form: dwelling and byre under one long, steep gable roof of red clay tile, the great door in the gable, small white windows at the dwelling end, often green-and-white doors.",
+   "evidence": "Gable roofs on hall houses: literature (deu-20). Wall share: the survey row's judgement (brick 0.45, here 0.45 over two looks). Size: survey footprint 200-600 m2. Colours: judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/DEU.md"
+  },
+  "rhenish-brick-courtyard-farm": {
+   "description": "Closed courtyard farms of the Lower Rhine and the Cologne-Aachen plain: house, barn and stables in red brick round a yard, entered by a gateway, under clay-tile gable roofs.",
+   "evidence": "Type: the survey's own judgement. Share, U plan, colours: judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/DEU.md"
+  },
+  "rhenish-three-window-house": {
+   "description": "The Rheinisches Dreifensterhaus of Cologne, Düsseldorf, Krefeld and Aachen: one house of a row, a narrow three-storey town house three windows wide, stuccoed or brick front with upright windows, the door to one side up a step or two.",
+   "evidence": "Type: named in the survey row's note. Share, colours, sizes: judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/DEU.md"
+  },
+  "ruhr-colliery-brick-house": {
+   "description": "Ruhr colliery housing (Zechensiedlung) from the 1840s to the 1920s: two-storey red-brick houses for several families, in rows or on a cross plan with a garden to each dwelling, segmental-arched upright windows and a tile roof.",
+   "evidence": "Type: literature (deu-38, the two-storey cross-plan house with four dwellings). Share, colours, sizes, windows: judgement (part of the survey row's brick 0.45).",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/DEU.md"
+  },
+  "sauerland-slate-hung-farmhouse": {
+   "description": "Timber-framed farmhouses of the Bergisches Land, Sauerland and Siegerland hung in dark grey slate on all or the weather sides, with white window surrounds, green shutters and a slate roof.",
+   "evidence": "Share: the survey row's judgement (tile_hung 0.06). Slate hanging, white surrounds, green shutters: literature (deu-28). Size, windows: judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/DEU.md"
+  },
+  "sauerland-stone-and-slate-farmhouse": {
+   "description": "Farmhouses of the Sauerland, Siegerland and Eifel edge: greywacke or slate rubble walls, partly rendered white, a half-hipped slate roof, an L-shaped house and barn.",
+   "evidence": "Share: the survey row's judgement (stone 0.07, render 0.08). Rubble walls: literature (deu-20). Half-hipped roofs: the row gives 0.12 of farm roofs. L plan, colours: judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/DEU.md"
+  }
+ }
+}

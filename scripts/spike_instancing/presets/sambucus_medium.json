@@ -1,0 +1,72 @@
+{
+  "_note": "Sambucus medium: elder grown as a small tree (S. nigra; also S. cerulea / S. nigra subsp. cerulea, blue elder, and S. canadensis), about 5-8 m: EZ-Tree 'Ash Medium' (deciduous) with a short trunk (crown base ~0.24 H) dividing at 20% into 10 limbs at 32 deg, a light downward force so the outer twigs arch, and modest leaf cards: a broad, rounded, dome-like crown wider than tall (W/H ~1.3). Flower umbels and berries not modelled. Seed 12345.",
+  "branch": {
+    "levels": 3,
+    "length": {
+      "0": 5,
+      "1": 10,
+      "2": 5.0,
+      "3": 2.0
+    },
+    "start": {
+      "1": 0.2,
+      "2": 0.2,
+      "3": 0.1
+    },
+    "angle": {
+      "1": 32,
+      "2": 50,
+      "3": 40
+    },
+    "children": {
+      "0": 10,
+      "1": 6,
+      "2": 4
+    },
+    "radius": {
+      "0": 0.7,
+      "1": 0.6,
+      "2": 0.6,
+      "3": 0.6
+    },
+    "sections": {
+      "0": 8,
+      "1": 6,
+      "2": 3,
+      "3": 1
+    },
+    "segments": {
+      "0": 7,
+      "1": 4,
+      "2": 3,
+      "3": 3
+    },
+    "gnarliness": {
+      "0": 0.08,
+      "1": 0.15,
+      "2": 0.2,
+      "3": 0.1
+    },
+    "twist": {
+      "0": 0,
+      "1": 0,
+      "2": 0,
+      "3": 0
+    },
+    "force": {
+      "direction": {
+        "x": 0,
+        "y": 1,
+        "z": 0
+      },
+      "strength": -0.004
+    }
+  },
+  "leaves": {
+    "count": 7,
+    "size": 1.1,
+    "start": 0.0,
+    "angle": 50,
+    "sizeVariance": 0.3
+  }
+}

@@ -1,0 +1,64 @@
+{
+  "_note": "Syringa small: common lilac (S. vulgaris; also S. josikaea, S. x prestoniae, S. x chinensis, S. x persica), a suckering multistem clump about 3-5 m: EZ-Tree 'Ash Small' with a very short base (2.5) and 8 stems from ground level rising at 23 deg, short twigs and leaf cards from ~0.2 H: a dense, upright, rounded clump about as wide as tall (W/H ~1.0). Flower panicles not modelled. Seed 12345.",
+  "branch": {
+    "levels": 3,
+    "length": {
+      "0": 2.5,
+      "1": 10,
+      "2": 4.5,
+      "3": 1.6
+    },
+    "radius": {
+      "0": 0.5,
+      "1": 0.65
+    },
+    "angle": {
+      "1": 23,
+      "2": 48,
+      "3": 40
+    },
+    "children": {
+      "0": 8,
+      "1": 5,
+      "2": 4
+    },
+    "start": {
+      "1": 0.0,
+      "2": 0.15,
+      "3": 0.1
+    },
+    "gnarliness": {
+      "0": 0.03,
+      "1": 0.1,
+      "2": 0.15,
+      "3": 0.1
+    },
+    "force": {
+      "direction": {
+        "x": 0,
+        "y": 1,
+        "z": 0
+      },
+      "strength": 0.004
+    },
+    "sections": {
+      "0": 6,
+      "1": 6,
+      "2": 3,
+      "3": 1
+    },
+    "segments": {
+      "0": 6,
+      "1": 4,
+      "2": 3,
+      "3": 3
+    }
+  },
+  "leaves": {
+    "count": 5,
+    "size": 0.95,
+    "angle": 45,
+    "start": 0.0,
+    "sizeVariance": 0.3
+  }
+}

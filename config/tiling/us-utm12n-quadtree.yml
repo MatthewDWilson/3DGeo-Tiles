@@ -1,0 +1,12 @@
+# Tiling grid for the us-utm12 region (ADR 0065): as nztm-q, in NAD83(2011) / UTM zone 12N
+# metres. Cell (level, ix, iy) covers [ix*s, (ix+1)*s) x [iy*s, (iy+1)*s) in EPSG:6341.
+# Prefix rule (ISO 3166-1 alpha-2, CRS name, q) approved by the human on #48.
+id: us-utm12n-q
+crs: EPSG:6341
+origin: [0.0, 0.0]
+levels:
+  - {level: 0, cell_size_m: 2048}
+  - {level: 1, cell_size_m: 1024}
+  - {level: 2, cell_size_m: 512}
+  - {level: 3, cell_size_m: 256}
+tile_id_format: "us-utm12n-q/{level}/{ix}/{iy}"

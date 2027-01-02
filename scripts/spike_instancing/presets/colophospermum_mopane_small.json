@@ -1,0 +1,72 @@
+{
+  "_note": "Woodland mopane (Colophospermum mopane), the usual tree of about 9 m +- 2 (6-12) in mopane woodland (form.md): EZ-Tree 'Ash Medium' (deciduous growth mode) with a slender bole (radius 0.5: DBH about 23 cm at 9 m, form 18 +- 8) forking at about 30% of the height into 4 ascending limbs at 30 degrees, 7 level-2 branches each, no up/down force; a narrow, irregular crown somewhat broader for its height than the cathedral tree (H:W 2.3), leaf cards 6 per twig, size 1.2. In group colophospermum. Facultatively deciduous: leaf habit from taxa/phenology.",
+  "type": "deciduous",
+  "branch": {
+    "levels": 3,
+    "angle": {
+      "1": 30,
+      "2": 45,
+      "3": 45
+    },
+    "children": {
+      "0": 4,
+      "1": 7,
+      "2": 5
+    },
+    "force": {
+      "direction": {
+        "x": 0,
+        "y": 1,
+        "z": 0
+      },
+      "strength": 0.0
+    },
+    "gnarliness": {
+      "0": 0.03,
+      "1": 0.12,
+      "2": 0.2,
+      "3": 0.12
+    },
+    "length": {
+      "0": 22,
+      "1": 13,
+      "2": 5,
+      "3": 2
+    },
+    "radius": {
+      "0": 0.5,
+      "1": 0.6,
+      "2": 0.6,
+      "3": 0.7
+    },
+    "sections": {
+      "0": 8,
+      "1": 6,
+      "2": 3,
+      "3": 2
+    },
+    "segments": {
+      "0": 8,
+      "1": 5,
+      "2": 3,
+      "3": 3
+    },
+    "start": {
+      "1": 0.3,
+      "2": 0.35,
+      "3": 0.1
+    },
+    "twist": {
+      "0": 0.02,
+      "1": 0,
+      "2": 0,
+      "3": 0
+    }
+  },
+  "leaves": {
+    "count": 6,
+    "size": 1.2,
+    "angle": 40,
+    "start": 0.0
+  }
+}

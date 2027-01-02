@@ -1,0 +1,60 @@
+{
+  "_note": "Ulmus medium (American elm, Ulmus americana; also the vase form of English/field elm U. minor and wych elm U. glabra): EZ-Tree 'Ash Medium' with a short trunk (crown base ~0.4 H) splitting into seven steeply ascending limbs (26 deg) that fan out into a vase, a broad flat-rounded top (crown about as wide as tall, widest in the upper half) and a slight downward force so the outer branchlets arch over; small dense leaves (genus model batch, ADR 0111).",
+  "branch": {
+    "levels": 3,
+    "length": {
+      "0": 12,
+      "1": 32,
+      "2": 12,
+      "3": 5
+    },
+    "start": {
+      "1": 0.55,
+      "2": 0.45,
+      "3": 0.2
+    },
+    "angle": {
+      "1": 26,
+      "2": 38,
+      "3": 45
+    },
+    "children": {
+      "0": 7,
+      "1": 4,
+      "2": 4
+    },
+    "radius": {
+      "0": 1.6
+    },
+    "gnarliness": {
+      "0": 0.02,
+      "1": 0.06,
+      "2": 0.18,
+      "3": 0.1
+    },
+    "force": {
+      "direction": {
+        "x": 0,
+        "y": 1,
+        "z": 0
+      },
+      "strength": -0.03
+    },
+    "sections": {
+      "0": 8,
+      "1": 10,
+      "2": 6,
+      "3": 3
+    },
+    "segments": {
+      "0": 10,
+      "1": 6,
+      "2": 4,
+      "3": 3
+    }
+  },
+  "leaves": {
+    "size": 1.4,
+    "count": 10
+  }
+}

@@ -1,0 +1,79 @@
+{
+  "_note": "Wingnut, young tree (P. fraxinifolia or P. stenoptera of 4-8 m): EZ-Tree 'Oak Medium' (deciduous growth mode) with a straight stem to about 0.16 of the height (DBH about 0.022 x H = 0.13 m at 6 m), 5 ascending limbs at 50 degrees, 4 branches per limb and 4 twigs per branch, and 3 spray cards per twig (size 6.2 = 0.60 m card at 6 m, leaflets drawn at about 9 cm): an irregular, upright-oval crown about 1.45 times as tall as wide (genus batch, top-100 batch B). Deciduous.",
+  "type": "deciduous",
+  "branch": {
+    "levels": 3,
+    "angle": {
+      "1": 50,
+      "2": 45,
+      "3": 40
+    },
+    "children": {
+      "0": 5,
+      "1": 4,
+      "2": 4
+    },
+    "force": {
+      "direction": {
+        "x": 0,
+        "y": 1,
+        "z": 0
+      },
+      "strength": 0.01
+    },
+    "gnarliness": {
+      "0": 0.03,
+      "1": 0.12,
+      "2": 0.15,
+      "3": 0.1
+    },
+    "length": {
+      "0": 26,
+      "1": 20,
+      "2": 8,
+      "3": 3
+    },
+    "radius": {
+      "0": 0.8,
+      "1": 0.65,
+      "2": 0.6,
+      "3": 0.6
+    },
+    "sections": {
+      "0": 6,
+      "1": 4,
+      "2": 2,
+      "3": 1
+    },
+    "segments": {
+      "0": 6,
+      "1": 4,
+      "2": 3,
+      "3": 3
+    },
+    "start": {
+      "1": 0.2,
+      "2": 0.2,
+      "3": 0.15
+    },
+    "twist": {
+      "0": 0.05,
+      "1": 0,
+      "2": 0,
+      "3": 0
+    },
+    "taper": {
+      "0": 0.7,
+      "1": 0.7,
+      "2": 0.7,
+      "3": 0.7
+    }
+  },
+  "leaves": {
+    "count": 3,
+    "size": 6.2,
+    "angle": 45,
+    "start": 0.2,
+    "sizeVariance": 0.3
+  }
+}

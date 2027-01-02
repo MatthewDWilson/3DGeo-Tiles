@@ -1,0 +1,64 @@
+{
+  "_note": "Amelanchier small: the multi-stemmed serviceberry (A. lamarckii and A. canadensis as planted in parks and streets, also A. ovalis, A. alnifolia), about 4-7 m: 7 stems from just above the ground rising at about 25 deg and spreading into a vase to rounded crown about as wide as tall, foliage from ~1 m up, small oval leaves on fine twigs. EZ-Tree 'Ash Small' + overrides (genus model batch 7, ADR 0111). Seed 12345.",
+  "branch": {
+    "levels": 3,
+    "angle": {
+      "1": 30,
+      "2": 42,
+      "3": 40
+    },
+    "children": {
+      "0": 7,
+      "1": 5,
+      "2": 3
+    },
+    "start": {
+      "1": 0.04,
+      "2": 0.25,
+      "3": 0.15
+    },
+    "length": {
+      "0": 4,
+      "1": 11,
+      "2": 4.5,
+      "3": 1.8
+    },
+    "radius": {
+      "0": 0.5,
+      "1": 0.5
+    },
+    "gnarliness": {
+      "0": 0.03,
+      "1": 0.1,
+      "2": 0.15,
+      "3": 0.1
+    },
+    "force": {
+      "direction": {
+        "x": 0,
+        "y": 1,
+        "z": 0
+      },
+      "strength": 0.0
+    },
+    "sections": {
+      "0": 6,
+      "1": 6,
+      "2": 4,
+      "3": 2
+    },
+    "segments": {
+      "0": 6,
+      "1": 5,
+      "2": 3,
+      "3": 3
+    }
+  },
+  "leaves": {
+    "count": 6,
+    "size": 1.0,
+    "angle": 40,
+    "start": 0.1,
+    "sizeVariance": 0.3
+  }
+}

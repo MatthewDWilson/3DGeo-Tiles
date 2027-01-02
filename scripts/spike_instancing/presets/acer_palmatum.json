@@ -1,0 +1,68 @@
+{
+  "_note": "Japanese maple (Acer palmatum and its cultivars; also full-moon maples A. japonicum, A. shirasawanum, A. pseudosieboldianum and vine maple A. circinatum): EZ-Tree 'Ash Small' in evergreen growth mode (geometry only: no terminal leader, so no spike through the crown; the tree stays deciduous in the catalogue) with a short trunk that forks low (7 limbs from ~20% of the stem), long limbs at 58 degrees bent outward and down by a slight negative force, many near-horizontal twigs (68 degrees) and small leaf cards (size 0.58) in fine sprays: a low, layered, spreading crown wider than tall (H/W 0.78, crown base ~11% of height). 11,394 triangles (small budget 12,000). Seed 12345.",
+  "branch": {
+    "levels": 3,
+    "length": {
+      "0": 7,
+      "1": 16,
+      "2": 6,
+      "3": 2.5
+    },
+    "start": {
+      "1": 0.2,
+      "2": 0.2,
+      "3": 0.2
+    },
+    "angle": {
+      "1": 58,
+      "2": 68,
+      "3": 45
+    },
+    "children": {
+      "0": 7,
+      "1": 9,
+      "2": 3
+    },
+    "gnarliness": {
+      "0": 0.04,
+      "1": 0.1,
+      "2": 0.12,
+      "3": 0.1
+    },
+    "force": {
+      "strength": -0.03
+    },
+    "twist": {
+      "0": 0,
+      "1": 0.15
+    },
+    "radius": {
+      "0": 0.6
+    },
+    "taper": {
+      "0": 0.7,
+      "1": 0.75,
+      "2": 0.7,
+      "3": 0.7
+    },
+    "sections": {
+      "0": 8,
+      "1": 6,
+      "2": 4,
+      "3": 3
+    },
+    "segments": {
+      "0": 6,
+      "1": 4,
+      "2": 3,
+      "3": 3
+    }
+  },
+  "leaves": {
+    "count": 8,
+    "size": 0.58,
+    "angle": 55,
+    "start": 0.1
+  },
+  "type": "evergreen"
+}

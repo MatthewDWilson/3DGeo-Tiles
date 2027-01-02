@@ -1,0 +1,77 @@
+{
+  "_note": "Birch, mature street/park tree (silver birch, Betula pendula; also downy birch B. pubescens and paper birch B. papyrifera): EZ-Tree 'Ash Medium' with a slender straight leader running to the top (trunk radius 0.85, taper 0.45), clear trunk to ~30% of height, 10 ascending scaffold limbs (38 deg) that arch outward, and thin twigs set back from their branch (100 deg) under a weak downward force (direction -y, strength 0.007; the force scales with 1/radius, so it bends the fine twigs and leaves the leader straight: the low-strength version of presets/weeping.json). Light, open crown of small leaves in loose clusters: a narrow oval about twice as tall as wide (H/W 2.2, widest at ~half height). Seed 12345.",
+  "branch": {
+    "levels": 3,
+    "length": {
+      "0": 48,
+      "1": 19,
+      "2": 9,
+      "3": 5
+    },
+    "radius": {
+      "0": 0.85,
+      "1": 0.5,
+      "2": 0.6,
+      "3": 0.6
+    },
+    "start": {
+      "1": 0.25,
+      "2": 0.25,
+      "3": 0.2
+    },
+    "angle": {
+      "1": 38,
+      "2": 60,
+      "3": 100
+    },
+    "children": {
+      "0": 10,
+      "1": 4,
+      "2": 4
+    },
+    "gnarliness": {
+      "0": 0.0,
+      "1": 0.08,
+      "2": 0.15,
+      "3": 0.1
+    },
+    "taper": {
+      "0": 0.45,
+      "1": 0.7,
+      "2": 0.7,
+      "3": 0.7
+    },
+    "twist": {
+      "0": 0.1,
+      "1": 0,
+      "2": 0,
+      "3": 0
+    },
+    "force": {
+      "direction": {
+        "x": 0,
+        "y": -1,
+        "z": 0
+      },
+      "strength": 0.007
+    },
+    "sections": {
+      "0": 10,
+      "1": 6,
+      "2": 4,
+      "3": 4
+    },
+    "segments": {
+      "0": 8,
+      "1": 5,
+      "2": 3,
+      "3": 3
+    }
+  },
+  "leaves": {
+    "size": 1.5,
+    "count": 6,
+    "angle": 40,
+    "start": 0.05
+  }
+}

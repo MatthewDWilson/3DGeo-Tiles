@@ -1,0 +1,79 @@
+{
+  "_note": "Japanese pagoda tree, mature street or park tree (Styphnolobium japonicum, syn. Sophora japonica, at about 15 m): EZ-Tree 'Oak Medium' (deciduous growth mode). Batch A rework (29 Dec, v2): form unchanged from v1 (short stout trunk, clear stem about 0.15 of the height, DBH about 0.027 x H, 9 ascending-spreading limbs at 52 degrees, 6 branches per limb, 5 twigs per branch, slight upward force; broad rounded dome, H : full crown width 1.08, widest at about 0.6 H). Density only: new leaf card leaf_styphnolobium.png (Loudon spray filling the card), 7 cards per twig (was 5) at size 2.38 = true 1.59 x 1.5 (the +50% limit; 0.60 m card at 15 m, sizeVariance 0.3); level-2 sections 3 -> 2 and trunk/limb segments 8/5 -> 6/4 to pay for the extra cards. Corrected cover 0.87 (row envelope), 0.74 (+-0.5 m hull). 18,756 triangles. Seed 12345. Deciduous.",
+  "type": "deciduous",
+  "branch": {
+    "levels": 3,
+    "angle": {
+      "1": 52,
+      "2": 50,
+      "3": 45
+    },
+    "children": {
+      "0": 9,
+      "1": 6,
+      "2": 5
+    },
+    "force": {
+      "direction": {
+        "x": 0,
+        "y": 1,
+        "z": 0
+      },
+      "strength": 0.015
+    },
+    "gnarliness": {
+      "0": 0.04,
+      "1": 0.15,
+      "2": 0.2,
+      "3": 0.12
+    },
+    "length": {
+      "0": 26,
+      "1": 22,
+      "2": 8,
+      "3": 4
+    },
+    "radius": {
+      "0": 0.9,
+      "1": 0.7,
+      "2": 0.7,
+      "3": 0.7
+    },
+    "sections": {
+      "0": 10,
+      "1": 6,
+      "2": 2,
+      "3": 1
+    },
+    "segments": {
+      "0": 6,
+      "1": 4,
+      "2": 3,
+      "3": 3
+    },
+    "start": {
+      "1": 0.26,
+      "2": 0.15,
+      "3": 0.1
+    },
+    "twist": {
+      "0": 0.05,
+      "1": -0.05,
+      "2": 0,
+      "3": 0
+    },
+    "taper": {
+      "0": 0.7,
+      "1": 0.7,
+      "2": 0.7,
+      "3": 0.7
+    }
+  },
+  "leaves": {
+    "count": 7,
+    "size": 2.38,
+    "angle": 50,
+    "start": 0.1,
+    "sizeVariance": 0.3
+  }
+}

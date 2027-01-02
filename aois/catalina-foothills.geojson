@@ -1,0 +1,11 @@
+{
+  "type": "FeatureCollection",
+  "name": "catalina-foothills",
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {"aoi_id": "catalina-foothills", "note": "Phase 2 F1 (ADR 0065), second US AOI: Catalina Foothills, Tucson, Arizona, 7.3 km2 (La Paloma Golf Club, hillside houses with pools, desert washes)"},
+      "geometry": {"type": "Polygon", "coordinates": [[[-110.930, 32.304], [-110.898, 32.304], [-110.898, 32.326], [-110.930, 32.326], [-110.930, 32.304]]]}
+    }
+  ]
+}

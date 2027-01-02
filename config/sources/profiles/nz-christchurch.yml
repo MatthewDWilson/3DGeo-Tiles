@@ -1,0 +1,24 @@
+# Second AOI (M10 item 9, ADR 0028): Christchurch central city, 20 km².
+# One LiDAR epoch (2020-21) for the point cloud, DEM and DSM; imagery of the same summer.
+id: nz-christchurch
+description: Christchurch central 20 km² AOI; anonymous sources only (no keys needed)
+aoi_id: christchurch-central
+region: nz
+halo_m: 50
+sources:
+  - opentopography.nz20_canterbury
+  - linz.elevation.christchurch_2020-2021_dem_1m
+  - linz.elevation.christchurch_2020-2021_dsm_1m
+  - linz.imagery.christchurch_2020-2021_0.075m
+  - overture.buildings
+  - overture.transportation
+  - overture.water
+  - overture.land_use
+  - overture.land_cover
+  - overture.infrastructure
+  - proj.nzgeoid2016
+  - linz.parcels   # optional (#46): needs LINZ_DATA_SERVICE_API_KEY
+  - esa.worldcover_2021   # optional: the context layer's land cover (ADR 0057)
+  - demuzere.lcz_v3   # optional: LCZ check on the context labels (ADR 0058)
+  - copernicus.cgls_lc100_forest_type_2019   # optional: forest type (ADR 0058)
+overrides: {}

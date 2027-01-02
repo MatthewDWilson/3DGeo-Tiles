@@ -1,0 +1,59 @@
+{
+  "_note": "English holly (Ilex aquifolium; also I. x altaclerensis, I. opaca), mature street/park tree: EZ-Tree 'Pine Medium' switched to 2 levels (evergreen type, so limbs shorten up the stem) with a straight central leader, 44 near-horizontal-ascending limbs (62 deg) from 4% of the trunk and dense short twigs (7 per limb) carrying many medium leaf cards from the twig base: a dense, broad-conical evergreen crown to near the ground. W/H 0.56, crown base 0.14 H. Seed 12345.",
+  "type": "evergreen",
+  "branch": {
+    "levels": 2,
+    "length": {
+      "0": 40,
+      "1": 17.5,
+      "2": 6
+    },
+    "radius": {
+      "0": 1.0,
+      "1": 0.45,
+      "2": 0.6
+    },
+    "angle": {
+      "1": 62,
+      "2": 55
+    },
+    "children": {
+      "0": 44,
+      "1": 7
+    },
+    "start": {
+      "1": 0.04,
+      "2": 0.0
+    },
+    "gnarliness": {
+      "0": 0.04,
+      "1": 0.1,
+      "2": 0.12
+    },
+    "force": {
+      "strength": 0.004
+    },
+    "sections": {
+      "0": 10,
+      "1": 5,
+      "2": 3
+    },
+    "segments": {
+      "0": 7,
+      "1": 4,
+      "2": 3
+    },
+    "taper": {
+      "0": 0.8,
+      "1": 0.7,
+      "2": 0.7
+    }
+  },
+  "leaves": {
+    "count": 9,
+    "size": 1.15,
+    "angle": 50,
+    "start": 0.0,
+    "sizeVariance": 0.35
+  }
+}

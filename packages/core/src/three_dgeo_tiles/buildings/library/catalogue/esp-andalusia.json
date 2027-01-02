@@ -1,0 +1,56 @@
+{
+ "credits": [
+  "3DGeo-Tiles building style library"
+ ],
+ "licence": "CC-BY-4.0",
+ "looks": {
+  "and-cubic-flat-roof-house": {
+   "description": "One house of a stepped hill village: a white cube with a flat roof of grey clay (launa) or slab, small square windows, the roof used as a terrace.",
+   "evidence": "Literature (esp-31) for the flat clay roofs of the Alpujarra and Almería; the weight is part of the survey's judged flat 0.30. The grey clay roof has no material: concrete_slab in grey stands in. No web request was made: survey in the repository and the compiler's own knowledge.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/ESP.md"
+  },
+  "and-flat-roof-cortijo": {
+   "description": "The farmhouse of Almería and the eastern mountains: white cubes with flat clay or slab roofs added room by room, a porch on the south side, very small windows.",
+   "evidence": "Literature (esp-16, esp-31); flat 0.20 and slab 0.15 of farm roofs are survey judgement. It is close to the first pack's ibiza-farmhouse, which was not reused because its id names another island; one storey and a grey roof here. No web request was made: survey in the repository and the compiler's own knowledge.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/ESP.md"
+  },
+  "and-old-town-white-block": {
+   "description": "A three-storey block of flats in an old centre (Sevilla, Cádiz, Córdoba): white front with ochre trim, tall balcony doors with iron balconies, grilles and closed glazed balconies (cierros) at street level.",
+   "evidence": "Census: 4% of units in buildings of five or more units predate 1941. The look itself is the compiler's knowledge. The ochre trim on white and the cierros cannot be expressed. No web request was made: survey in the repository and the compiler's own knowledge.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/ESP.md"
+  },
+  "and-patio-house": {
+   "description": "A larger white house whose rooms open onto a patio: two wings behind the street range make a U; almost blind to the outside.",
+   "evidence": "Judgement: the patio house is the compiler's knowledge of the region; the survey names it only for the cortijo. Weight is a small share by judgement. The patio's arcade cannot be drawn. No web request was made: survey in the repository and the compiler's own knowledge.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/ESP.md"
+  },
+  "and-stone-farm-building": {
+   "description": "A small unrendered rubble farm building or shepherd's house in the Sierra Morena or the Subbética hills.",
+   "evidence": "Survey judgement: stone 0.08 of farm walls. Everything else is judgement. No web request was made: survey in the repository and the compiler's own knowledge.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/ESP.md"
+  },
+  "and-whitewashed-house": {
+   "description": "A plain limewashed house on a town edge or in the country: thick walls, few upright windows behind iron grilles, a double door, a low gabled roof of barrel tile.",
+   "evidence": "Survey judgement: render 0.92 and white 0.75 of house walls, gable 0.50, clay tile 0.72. Grilles are named in the survey's row for rows and carried over by judgement; the format cannot draw them. Sizes: judgement. No web request was made: survey in the repository and the compiler's own knowledge.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/ESP.md"
+  },
+  "and-whitewashed-row-house": {
+   "description": "One house of a row in a white town: limewashed front, one or two grilled windows a floor, a balcony door above the entrance, barrel tiles running to the street.",
+   "evidence": "Census: whitewashed rows are about 70% of residential buildings (a census share times a judged row share). Render 0.93, white 0.80, gable 0.62 and clay tile 0.65 are survey judgement (esp-27, esp-44 photographs). Sizes: survey front of 5 to 8 m. No web request was made: survey in the repository and the compiler's own knowledge.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/ESP.md"
+  },
+  "cortijo": {
+   "description": "The estate farm of the Guadalquivir plain: low whitewashed ranges of dwelling, stores, stables and oil mill round a yard entered by a large gate; few small grilled openings to the outside.",
+   "evidence": "Literature (esp-16) for the type; render 0.80, white 0.80 and clay tile 0.60 are survey judgement. The closed yard is drawn as a U (the fourth side cannot be expressed). Sizes within the survey's 150-2000 m2. No web request was made: survey in the repository and the compiler's own knowledge.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/ESP.md"
+  }
+ }
+}

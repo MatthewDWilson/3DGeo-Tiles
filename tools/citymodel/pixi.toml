@@ -1,0 +1,22 @@
+# Build and runtime environment for the city-model QA tools (ADR 0053, ADR 0054):
+# val3dity and cjval are built from pinned sources, citygml-tools runs on this OpenJDK.
+# Kept apart from the main environment so the pipeline's own environment stays small.
+# Installed by scripts/install_citymodel_tools.sh (pixi run install-citymodel-tools).
+[workspace]
+name = "3dgeo-tiles-citymodel-tools"
+channels = ["conda-forge"]
+platforms = ["linux-64"]
+
+[dependencies]
+cmake = "3.*"
+make = "*"
+gxx_linux-64 = "13.*"
+gcc_linux-64 = "13.*"
+cgal-cpp = "6.*"
+eigen = "3.4.*"
+geos = "*"
+libboost-devel = "*"
+rust = "1.*"
+openssl = "3.*"
+pkg-config = "*"
+openjdk = "21.*"

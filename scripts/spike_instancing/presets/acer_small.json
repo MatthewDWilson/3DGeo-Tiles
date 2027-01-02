@@ -1,0 +1,49 @@
+{
+  "_note": "Small maple (field maple, Acer campestre; also young street maples): EZ-Tree 'Oak Medium' scaled down to 7 limbs from a short trunk, a slimmer stem, a slight downward force and smaller leaves: a compact, dense oval-rounded crown (H/W 1.15). Kept under 90% of the 12,000-triangle small budget. Seed 12345.",
+  "branch": {
+    "levels": 3,
+    "length": {
+      "0": 24,
+      "1": 16,
+      "2": 9,
+      "3": 5
+    },
+    "start": {
+      "1": 0.22,
+      "2": 0.15,
+      "3": 0.15
+    },
+    "angle": {
+      "1": 40,
+      "2": 50,
+      "3": 35
+    },
+    "children": {
+      "0": 7,
+      "1": 4,
+      "2": 3
+    },
+    "gnarliness": {
+      "0": 0.02,
+      "1": 0.06,
+      "2": 0.1,
+      "3": 0.08
+    },
+    "force": {
+      "strength": -0.015
+    },
+    "twist": {
+      "0": 0,
+      "1": 0.1
+    },
+    "radius": {
+      "0": 1.1
+    }
+  },
+  "leaves": {
+    "count": 10,
+    "size": 2.4,
+    "angle": 35,
+    "start": 0.1
+  }
+}

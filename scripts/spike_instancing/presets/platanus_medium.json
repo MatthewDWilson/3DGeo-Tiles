@@ -1,0 +1,49 @@
+{
+  "_note": "London plane (Platanus x acerifolia; also P. orientalis, P. occidentalis), mature street/park tree: EZ-Tree 'Oak Medium' with a tall straight clear trunk (~28% of height), 8 stout scaffold limbs ascending at ~46 deg from 30% up the trunk, long first-order limbs for a broad domed-ovoid crown (width:height ~0.75), little gnarl on the trunk and limbs (zigzag only in the twigs), and fewer, larger leaf cards for the plane's coarse, open foliage (Platanus batch, ADR 0111).",
+  "branch": {
+    "levels": 3,
+    "angle": {
+      "1": 46,
+      "2": 48,
+      "3": 40
+    },
+    "children": {
+      "0": 8,
+      "1": 5,
+      "2": 3
+    },
+    "length": {
+      "0": 40,
+      "1": 29,
+      "2": 12,
+      "3": 5
+    },
+    "radius": {
+      "0": 1.9,
+      "1": 0.75
+    },
+    "start": {
+      "1": 0.3,
+      "2": 0.2,
+      "3": 0.1
+    },
+    "taper": {
+      "1": 0.55
+    },
+    "gnarliness": {
+      "0": 0.0,
+      "1": 0.08,
+      "2": 0.15,
+      "3": 0.09
+    },
+    "force": {
+      "strength": 0.002
+    }
+  },
+  "leaves": {
+    "size": 3.4,
+    "count": 12,
+    "angle": 40,
+    "start": 0.1
+  }
+}

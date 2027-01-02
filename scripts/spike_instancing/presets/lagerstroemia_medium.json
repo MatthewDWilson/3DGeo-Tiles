@@ -1,0 +1,67 @@
+{
+  "_note": "Crape myrtle (Lagerstroemia indica and its hybrids with L. fauriei), mature street tree 5-8 m: EZ-Tree 'Ash Small' with a very short base (length 4) from which 6 near-straight stems rise at 20 deg (multi-stemmed vase, smooth bare stems over the lower 40% of the height), branching from 45% of each stem into a dense, rounded-to-flat top. W/H 0.89, crown base 0.41 H, widest at 0.6 H. Seed 12345.",
+  "branch": {
+    "levels": 3,
+    "length": {
+      "0": 4,
+      "1": 22,
+      "2": 8,
+      "3": 2.5
+    },
+    "radius": {
+      "0": 0.9,
+      "1": 0.55,
+      "2": 0.6,
+      "3": 0.6
+    },
+    "angle": {
+      "1": 20,
+      "2": 38,
+      "3": 40
+    },
+    "children": {
+      "0": 6,
+      "1": 6,
+      "2": 4
+    },
+    "start": {
+      "1": 0.05,
+      "2": 0.45,
+      "3": 0.2
+    },
+    "gnarliness": {
+      "0": 0.02,
+      "1": 0.04,
+      "2": 0.15,
+      "3": 0.12
+    },
+    "force": {
+      "strength": 0.0
+    },
+    "sections": {
+      "0": 4,
+      "1": 8,
+      "2": 4,
+      "3": 3
+    },
+    "segments": {
+      "0": 6,
+      "1": 5,
+      "2": 3,
+      "3": 3
+    },
+    "taper": {
+      "0": 0.9,
+      "1": 0.7,
+      "2": 0.7,
+      "3": 0.7
+    }
+  },
+  "leaves": {
+    "count": 7,
+    "size": 1.0,
+    "angle": 45,
+    "start": 0.0,
+    "sizeVariance": 0.35
+  }
+}

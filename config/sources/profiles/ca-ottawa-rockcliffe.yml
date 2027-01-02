@@ -1,0 +1,33 @@
+# Autumn spike, main site (ADR 0092, 0093): Rockcliffe Park and New Edinburgh, Ottawa,
+# 3.9 km². City of Ottawa LiDAR and NRCan HRDEM (OGL-Canada), DRAPE 2024 (OGL-Ontario),
+# Overture for footprints and streets (no keys). Sugar and red maples line the streets.
+id: ca-ottawa-rockcliffe
+description: Rockcliffe Park and New Edinburgh, Ottawa, 3.9 km² AOI; CanElevation LiDAR and HRDEM, Ontario DRAPE 2024, Overture (no keys needed)
+aoi_id: ottawa-rockcliffe
+region: ca-utm18
+halo_m: 50
+sources:
+  - nrcan.canelevation_ottawa_gatineau_2020
+  - nrcan.hrdem_ottawa_gatineau_2020_dtm
+  - nrcan.hrdem_ottawa_gatineau_2020_dsm
+  - ontario.drape_2024
+  - overture.buildings
+  - overture.transportation
+  - overture.water
+  - overture.land_use
+  - overture.land_cover
+  - overture.infrastructure
+  - proj.cgg2013
+  - esa.worldcover_2021   # optional: the context layer's land cover (ADR 0057)
+  - demuzere.lcz_v3   # optional: LCZ check on the context labels (ADR 0058)
+  - copernicus.cgls_lc100_forest_type_2019   # optional: forest type (ADR 0058)
+overrides: {}
+pipeline:
+  prepare:
+    # DRAPE is red, green, blue, near-infrared (NDVI and NDWI, as NAIP; ADR 0065, 0066)
+    ortho: {nir_band: 4, green_band: 2}
+  vegetation:
+    # ADR 0092: the site's climate normals for the seasons time slider
+    phenology:
+      monthly_c: [-9.49, -8.08, -2.44, 5.38, 13.14, 18.37, 21.02, 20.13, 16.04, 9.01, 2.22, -4.53]
+      source: "ERA5 1991-2020 monthly means at 45.45 N, 75.68 W (Open-Meteo archive API, CC BY 4.0; Copernicus C3S)"

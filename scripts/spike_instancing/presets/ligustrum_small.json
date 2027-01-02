@@ -1,0 +1,64 @@
+{
+  "_note": "Ligustrum small: Japanese privet (L. japonicum; also L. vulgare, L. ovalifolium, L. sinense grown as small trees, not hedges), about 3-5 m: EZ-Tree 'Ash Small' with 7 stems from just above the ground (start 5%) rising at 30 deg, short twigs and dense leaf cards almost to the ground: a multi-stemmed, dense, rounded small tree as wide as tall (W/H ~1.0). Seed 12345.",
+  "branch": {
+    "levels": 3,
+    "length": {
+      "0": 4,
+      "1": 10,
+      "2": 4.5,
+      "3": 1.6
+    },
+    "radius": {
+      "0": 0.6,
+      "1": 0.65
+    },
+    "angle": {
+      "1": 30,
+      "2": 48,
+      "3": 40
+    },
+    "children": {
+      "0": 7,
+      "1": 6,
+      "2": 4
+    },
+    "start": {
+      "1": 0.05,
+      "2": 0.2,
+      "3": 0.1
+    },
+    "gnarliness": {
+      "0": 0.03,
+      "1": 0.1,
+      "2": 0.15,
+      "3": 0.1
+    },
+    "force": {
+      "direction": {
+        "x": 0,
+        "y": 1,
+        "z": 0
+      },
+      "strength": 0.0
+    },
+    "sections": {
+      "0": 6,
+      "1": 6,
+      "2": 3,
+      "3": 1
+    },
+    "segments": {
+      "0": 6,
+      "1": 4,
+      "2": 3,
+      "3": 3
+    }
+  },
+  "leaves": {
+    "count": 5,
+    "size": 1.0,
+    "angle": 45,
+    "start": 0.0,
+    "sizeVariance": 0.3
+  }
+}

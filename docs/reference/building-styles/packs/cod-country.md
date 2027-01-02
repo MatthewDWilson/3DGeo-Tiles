@@ -1,0 +1,12 @@
+# Democratic Republic of the Congo (cod-country) 0.2.0: draft revised from the survey of 26 December 2026; confidence low
+- Looks: 47 (11 shared `intl-`, 36 own), ids unchanged; none added or dropped. Houses 7, attached 6, flats 6, shops 7, mid-rise 6, towers 4, sheds 5, farm 6.
+- Change 1, more pisé and thatch: `cod-wattle-daub-house` 0.14 to 0.20, adobe house 0.20 to 0.22 with its roof now 45% thatch (was 30%); villas down (`cod-villa-l` 0.12 to 0.07, colonial villa 0.08 to 0.05). Why: pisé 29% and adobe 28% of walls, thatch 47.5% of roofs, villas 0.1% of households (cod-1, 2024).
+- Change 2, rooms and studios on parcelles: `cod-parcelle-room-row` 0.38 to 0.44, mining-camp semi 0.14 to 0.10. Why: rooms and studios house 10% of households and 29% in Kinshasa, against 2.5% in row houses (cod-1).
+- Change 3, colonial estates: township flats 0.10 to 0.14; cité row houses keep their place but their roofs fall to 40% fibre-cement (was 60%). Why: the OCA built the first blocks of flats and two-storey houses (cod-7); fibre-cement on 3.5% of Kinshasa roofs (cod-1).
+- Smaller: block house 0.24 to 0.22 and plank house 0.08 to 0.10 (wood 11% of walls, cod-1; Goma, cod-5); farm buildings shift to pisé and thatch, plantation building 0.16 to 0.12.
+- Strongest sources: the ECVM 2024 tables of dwelling type and materials (cod-1); the Kinshasa 1-2-3 survey of 2004 (cod-2); the earth-construction thesis (cod-3).
+- Confidence low: house weights rest on the survey, apartment weights do not (no source splits the 0.7% of apartment households). Limits: households not buildings; no regional table outside Kinshasa.
+- Still judgement: every colour and size (no photograph could be viewed), roof forms, the tiled-frame blocks, and all weights for shops, mid-rise, towers and sheds.
+- Regions needing their own pack: Kinshasa (64% block walls, no thatch); Katanga (fired brick, mining towns); the Kivus and Ituri (planks, adobe, lava stone); Kasai (adobe towns); the forest basin (pisé and thatch).
+- Materials missing (from the draft): palm-leaf thatch (thatch), pole-and-mud (adobe), lava-stone masonry (stone_rubble), horizontal rough plank (timber_board_vertical).
+- Cannot be expressed (from the draft): tile front with bare block sides; unfinished frames with starter bars; plot walls and gates; open-sided shelters and markets; sun-breakers; painted advertising.

@@ -1,0 +1,12 @@
+# vut-country (Vanuatu): second draft 0.2.0, revised from the country-level survey of 26 December 2026
+- Looks: 42 (24 own, 18 shared), none added or dropped. Houses 7, attached 5, apartments 5 (2 shared), shops 7 (4 shared), mid-rise 5 (4 shared), tower 3 (all shared), sheds 5 (4 shared), farm 5 (1 shared).
+- Change 1, thatch houses up: the 2020 census gives traditional walls on 32% and thatch roofs on 40% of homes (vut-1, vut-2). The bamboo and thatch house went from 0.28 to 0.33 and its thatch share from 0.7 to 0.9; the iron house now carries 0.15 thatch.
+- Change 2, concrete down, iron up: concrete walls are 34% and metal 21%. The concrete looks went from 0.44 to 0.38, the iron house from 0.18 to 0.21, the sheet house (wood 7%) from 0.10 to 0.08.
+- Change 3, farm dwellings: half of rural houses are thatched (vut-8), so the garden thatch house rose from 0.34 to 0.38 and the plantation house fell to 0.12.
+- Found, not yet usable: 16% of households live in a house attached to others (vut-3), an unusual share no source describes; 45% of dwellings were under six years old in 2020 (vut-4).
+- Strongest sources: the 2020 census household variables (walls, roofs, living quarters, age; vut-1 to vut-4), which cover every household; a shelter survey after Cyclone Pam (vut-7).
+- Confidence stays low: flats and attached houses are counted but not described; nothing counts shops, offices or sheds; no urban and rural split of the census was reached.
+- Still judgement: every colour, window, roof form and pitch (no photograph was viewed); all attached, apartment, shop, office, shed and copra-drier weights; the U-plan villa.
+- Regions that would need their own pack: Port Vila and Luganville (iron roofs three quarters, concrete about half) against the rural islands (half thatched); island groups differ in house form beyond this draft.
+- Materials missing: woven bamboo walling (drawn as timber_board_vertical). Natangura leaf uses thatch.
+- Not expressible: woven wall patterns, Quonset huts (curved roofs), open-sided nakamal and sheds, louvres, parapets, awning posts.

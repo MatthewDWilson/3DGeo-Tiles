@@ -1,0 +1,21 @@
+# Build context for docker/eddie-plugin.Dockerfile (M12): only the files the core
+# environment and the plugin need. Never send secrets or local data to the daemon.
+**
+!pixi.toml
+!pixi.lock
+!aoi.geojson
+!VERSION
+!LICENSE
+!packages/core/
+!packages/eddie-plugin/
+!config/
+!styles/
+!tools/node/package.json
+!tools/node/package-lock.json
+!scripts/install_roofer.sh
+!docker/3dgeo-tiles-cli.sh
+**/__pycache__
+**/.pytest_cache
+**/*.egg-info
+**/.env
+**/.env.*

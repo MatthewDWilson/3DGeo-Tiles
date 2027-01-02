@@ -1,0 +1,146 @@
+{
+ "credits": [
+  "3DGeo-Tiles building style library"
+ ],
+ "licence": "CC-BY-4.0",
+ "looks": {
+  "fji-block-duplex-pair": {
+   "description": "Two rendered block dwellings under one low iron roof, drawn as the pair; housing authority estates and rental property.",
+   "evidence": "Survey: no source describes this type, and no statistics count it; the look and its weight are still the writer's judgement. The census leaves 23% of households outside detached houses without splitting them (fji-1).  Colours, windows, roof form and details are judgement: no statistics cover them and no photograph was viewed.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/FJI.md"
+  },
+  "fji-block-flats-row": {
+   "description": "One house of a row. A row of three to six small block flats under one long iron roof, each with its own door, built behind or beside the owner's house.",
+   "evidence": "Survey: no source describes this type, and no statistics count it; the look and its weight are still the writer's judgement. The census leaves 23% of households outside detached houses without splitting them (fji-1).  Colours, windows, roof form and details are judgement: no statistics cover them and no photograph was viewed.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/FJI.md"
+  },
+  "fji-block-walkup-flats": {
+   "description": "The ordinary block of flats in Suva, Nadi and Lautoka: two or three storeys of rendered block with open stairs and balconies under a hipped iron roof.",
+   "evidence": "Survey: central Suva is gaining multi-storey apartment blocks and multi-unit rental flats (fji-5) and the Public Rental Board lets 1,553 flats (fji-20); nothing gives storeys, form or share, so the look and its weight are still judgement.  Colours, windows, roof form and details are judgement: no statistics cover them and no photograph was viewed.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/FJI.md"
+  },
+  "fji-concrete-block-house": {
+   "description": "The standard permanent house of Suva, Lautoka, Nadi and the towns: one storey of plastered concrete block on a slab, banks of glass louvres, a low hipped or gabled corrugated iron roof tied down against cyclones, a small porch.",
+   "evidence": "Survey: the 2017 census counts of all households by wall material (concrete 37.1%, metal 36.4%, wood 23.9%; fji-1), checked against the 2021 household survey sample (fji-2), set the weight of this look's wall material among houses; 95.9% of roofs are metal (fji-1, fji-3). The three concrete looks together were 0.50 in the draft and are 0.38 now. Its size follows the 80 m2 median of concrete houses (fji-1).  Colours, windows, roof form and details are judgement: no statistics cover them and no photograph was viewed.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/FJI.md"
+  },
+  "fji-corrugated-iron-house": {
+   "description": "The tin house: a timber frame walled and roofed in corrugated iron, bare, rusted or painted, with timber shutters or a few louvres. Common in the cane belt, in villages and in the settlements round the towns.",
+   "evidence": "Survey: the 2017 census counts of all households by wall material (concrete 37.1%, metal 36.4%, wood 23.9%; fji-1), checked against the 2021 household survey sample (fji-2), set the weight of this look's wall material among houses; 95.9% of roofs are metal (fji-1, fji-3). The draft had this look at 0.22; metal walls are as common as concrete in the census, so it now leads at 0.36. Its size follows the 60 m2 median of timber-frame houses (fji-1).  Colours, windows, roof form and details are judgement: no statistics cover them and no photograph was viewed.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/FJI.md"
+  },
+  "fji-farm-block-house": {
+   "description": "The rebuilt farmhouse: a single-storey rendered block house with louvres and a hipped iron roof, as in the towns.",
+   "evidence": "Survey: the 2017 census counts of rural households by wall material (metal 45.2%, wood 28.6%, concrete 22.6%; fji-1) set the weight of this look's wall material among the farm dwellings; 97.2% of rural roofs are metal.  Colours, windows, roof form and details are judgement: no statistics cover them and no photograph was viewed.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/FJI.md"
+  },
+  "fji-farm-iron-house": {
+   "description": "The cane farmer's and villager's tin house: corrugated iron walls and roof on a timber frame, often with a lean-to kitchen.",
+   "evidence": "Survey: the 2017 census counts of rural households by wall material (metal 45.2%, wood 28.6%, concrete 22.6%; fji-1) set the weight of this look's wall material among the farm dwellings; 97.2% of rural roofs are metal.  Colours, windows, roof form and details are judgement: no statistics cover them and no photograph was viewed.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/FJI.md"
+  },
+  "fji-farm-timber-house": {
+   "description": "The village house of timber or fibre-cement sheet on short piles with an iron roof.",
+   "evidence": "Survey: the 2017 census counts of rural households by wall material (metal 45.2%, wood 28.6%, concrete 22.6%; fji-1) set the weight of this look's wall material among the farm dwellings; 97.2% of rural roofs are metal.  Colours, windows, roof form and details are judgement: no statistics cover them and no photograph was viewed.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/FJI.md"
+  },
+  "fji-high-set-timber-house": {
+   "description": "The older colonial-period and government timber house raised a full storey on posts, the space below later walled in block; verandas enclosed with louvres.",
+   "evidence": "Survey: the 2017 census counts of all households by wall material (concrete 37.1%, metal 36.4%, wood 23.9%; fji-1), checked against the 2021 household survey sample (fji-2), set the weight of this look's wall material among houses; 95.9% of roofs are metal (fji-1, fji-3). Its share of the timber houses is judgement: no source mentions raised houses.  Colours, windows, roof form and details are judgement: no statistics cover them and no photograph was viewed.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/FJI.md"
+  },
+  "fji-modern-rendered-house": {
+   "description": "The newer suburban and estate house around Suva, Nadi and Denarau: an L-shaped rendered block house with sliding aluminium windows and a broad low roof in coloured steel, sometimes dark.",
+   "evidence": "Survey: the 2017 census counts of all households by wall material (concrete 37.1%, metal 36.4%, wood 23.9%; fji-1), checked against the 2021 household survey sample (fji-2), set the weight of this look's wall material among houses; 95.9% of roofs are metal (fji-1, fji-3). Its share of the concrete houses is judgement.  Colours, windows, roof form and details are judgement: no statistics cover them and no photograph was viewed.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/FJI.md"
+  },
+  "fji-old-iron-shed": {
+   "description": "The older store or works shed of the ports and sugar towns: corrugated iron on a timber or light steel frame, weathered and rust-streaked, with a steeper roof than the modern portal shed.",
+   "evidence": "Survey: no source describes this type, and no statistics count it; the look and its weight are still the writer's judgement. Industrial areas are named in Suva and Lautoka (fji-10, fji-11).  Colours, windows, roof form and details are judgement: no statistics cover them and no photograph was viewed.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/FJI.md"
+  },
+  "fji-open-iron-shed": {
+   "description": "A post-and-iron shed for the tractor, the bullocks or drying crops, open on one or more sides.",
+   "evidence": "Survey: no source describes this type, and no statistics count it; the look and its weight are still the writer's judgement.  Colours, windows, roof form and details are judgement: no statistics cover them and no photograph was viewed.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/FJI.md"
+  },
+  "fji-public-rental-block": {
+   "description": "The public rental flats of Suva (Raiwai, Raiwaqa and the like): four-storey painted block slabs with open access balconies.",
+   "evidence": "Survey: central Suva is gaining multi-storey apartment blocks and multi-unit rental flats (fji-5) and the Public Rental Board lets 1,553 flats (fji-20); nothing gives storeys, form or share, so the look and its weight are still judgement.  Colours, windows, roof form and details are judgement: no statistics cover them and no photograph was viewed.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/FJI.md"
+  },
+  "fji-public-rental-row": {
+   "description": "One house of a row. A plain two-storey row of painted block units in the public rental and housing authority estates of Suva and Lautoka.",
+   "evidence": "Survey: no source describes this type, and no statistics count it; the look and its weight are still the writer's judgement. The census leaves 23% of households outside detached houses without splitting them (fji-1).  Colours, windows, roof form and details are judgement: no statistics cover them and no photograph was viewed.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/FJI.md"
+  },
+  "fji-rendered-concrete-office": {
+   "description": "The office and shop building of central Suva and Lautoka: three to six storeys of painted concrete with sun-shading fins or hoods over bands of windows.",
+   "evidence": "Survey: no source describes this type, and no statistics count it; the look and its weight are still the writer's judgement. Tall and mid-rise offices are all in central Suva (fji-17, fji-18, fji-19).  Colours, windows, roof form and details are judgement: no statistics cover them and no photograph was viewed.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/FJI.md"
+  },
+  "fji-roadside-canteen": {
+   "description": "The canteen: a small corrugated iron and timber store with a serving hatch, beside a road or in a village.",
+   "evidence": "Survey: no source describes this type, and no statistics count it; the look and its weight are still the writer's judgement. Town shopping streets are named but not described (fji-10, fji-11, fji-13).  Colours, windows, roof form and details are judgement: no statistics cover them and no photograph was viewed.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/FJI.md"
+  },
+  "fji-single-storey-shop": {
+   "description": "A single-storey block shop or small supermarket in a suburb or small town, roller doors and a shopfront under a post-supported awning.",
+   "evidence": "Survey: no source describes this type, and no statistics count it; the look and its weight are still the writer's judgement. Town shopping streets are named but not described (fji-10, fji-11, fji-13).  Colours, windows, roof form and details are judgement: no statistics cover them and no photograph was viewed.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/FJI.md"
+  },
+  "fji-timber-duplex-pair": {
+   "description": "Two timber or fibre-cement dwellings under one gable roof on short piles, drawn as the pair; older government and company quarters.",
+   "evidence": "Survey: no source describes this type, and no statistics count it; the look and its weight are still the writer's judgement. The census leaves 23% of households outside detached houses without splitting them (fji-1).  Colours, windows, roof form and details are judgement: no statistics cover them and no photograph was viewed.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/FJI.md"
+  },
+  "fji-timber-house-on-piles": {
+   "description": "A weatherboard or fibre-cement sheet house on short concrete or timber piles with louvre windows and steps up to a small porch; the common timber house of villages and older suburbs.",
+   "evidence": "Survey: the 2017 census counts of all households by wall material (concrete 37.1%, metal 36.4%, wood 23.9%; fji-1), checked against the 2021 household survey sample (fji-2), set the weight of this look's wall material among houses; 95.9% of roofs are metal (fji-1, fji-3).  Colours, windows, roof form and details are judgement: no statistics cover them and no photograph was viewed.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/FJI.md"
+  },
+  "fji-town-shop-with-awning": {
+   "description": "One shop of a row. The main-street shop of Suva, Lautoka, Ba, Nadi and Labasa: a deep two-storey concrete building, shop below and store or flat above, with an awning over the footpath and the iron roof behind a parapet.",
+   "evidence": "Survey: no source describes this type, and no statistics count it; the look and its weight are still the writer's judgement. Town shopping streets are named but not described (fji-10, fji-11, fji-13).  Colours, windows, roof form and details are judgement: no statistics cover them and no photograph was viewed.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/FJI.md"
+  },
+  "fji-two-storey-block-house": {
+   "description": "The two-storey family house, often with the ground floor let as a flat: rendered block, an outside stair and upper veranda, a hipped iron roof.",
+   "evidence": "Survey: the 2017 census counts of all households by wall material (concrete 37.1%, metal 36.4%, wood 23.9%; fji-1), checked against the 2021 household survey sample (fji-2), set the weight of this look's wall material among houses; 95.9% of roofs are metal (fji-1, fji-3). Its share of the concrete houses is judgement: no source counts storeys.  Colours, windows, roof form and details are judgement: no statistics cover them and no photograph was viewed.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/FJI.md"
+  },
+  "fji-two-storey-four-flat-block": {
+   "description": "A house-sized block of four flats, two up and two down, with an outside stair; built on ordinary suburban sections.",
+   "evidence": "Survey: central Suva is gaining multi-storey apartment blocks and multi-unit rental flats (fji-5) and the Public Rental Board lets 1,553 flats (fji-20); nothing gives storeys, form or share, so the look and its weight are still judgement.  Colours, windows, roof form and details are judgement: no statistics cover them and no photograph was viewed.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/FJI.md"
+  },
+  "fji-two-storey-townhouse-row": {
+   "description": "One house of a row. A short row of two-storey rendered townhouses in the Suva and Nadi suburbs.",
+   "evidence": "Survey: no source describes this type, and no statistics count it; the look and its weight are still the writer's judgement. The census leaves 23% of households outside detached houses without splitting them (fji-1).  Colours, windows, roof form and details are judgement: no statistics cover them and no photograph was viewed.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/FJI.md"
+  }
+ }
+}

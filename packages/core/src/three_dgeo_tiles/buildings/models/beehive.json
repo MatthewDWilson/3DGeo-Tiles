@@ -1,0 +1,164 @@
+{
+ "name": "beehive",
+ "title": "The Beehive (Executive Wing)",
+ "city": "Wellington",
+ "country": "NZL",
+ "completed": 1982,
+ "ids": {
+  "osm": [
+   "w26022581",
+   "w153924620",
+   "w943064046"
+  ],
+  "wikidata": "Q1794839",
+  "overture": []
+ },
+ "anchor": {
+  "lon": 174.7766243,
+  "lat": -41.2784414,
+  "region": "nz",
+  "horizontal_crs": "EPSG:2193",
+  "easting": 1748789.395,
+  "northing": 5428810.43,
+  "vertical_crs": "EPSG:7839",
+  "height_m": 10.6,
+  "height_reference": "NZVD2016; the ground along most of the podium's south and west sides. It is lower at two corners (4 to 8 m) and higher on the forecourt (11.8 m); the walls go down to 6.5 m",
+  "method": "The axis of the round part, from circles fitted to its floor edges in the LiDAR points (they agree within about 0.05 m)"
+ },
+ "height_m": 66.5,
+ "model_licence": "CC-BY-4.0",
+ "model_credit": "3DGeo-Tiles building models",
+ "capture_method": "Measured from LiDAR and modelled in code.",
+ "made_by": "Written as code by the project's docs agent (Claude Opus 5.6) from the inputs listed here, 31 December 2026. No other 3D model was used or opened.",
+ "inputs": [
+  {
+   "kind": "lidar",
+   "title": "Wellington City, New Zealand 2019-2020 LiDAR (NZ19_Wellington), tiles CL2_BQ31_2019_1000_1935 and _1936",
+   "author": "Wellington City Council, Toitū Te Whenua Land Information New Zealand (2020); collected by Aerial Surveys, distributed by OpenTopography and LINZ",
+   "licence": "CC-BY-4.0",
+   "url": "https://doi.org/10.5069/G9K935QX",
+   "date": "2019-03-20 to 2020-03-14",
+   "used_for": "position, direction, every floor edge and radius, roof, crown fins, columns, podium, rear block and bridge"
+  },
+  {
+   "kind": "photograph",
+   "title": "The Beehive, Wellington, 2018.jpg",
+   "author": "Nixinova",
+   "licence": "public domain",
+   "url": "https://commons.wikimedia.org/wiki/File:The_Beehive,_Wellington,_2018.jpg",
+   "date": "2018-04-18",
+   "used_for": "the storeys, sunshades, crown fins and the rear block's bands",
+   "sha1": "acc3b05c8add548eb99da804a893afd4c5270dda"
+  },
+  {
+   "kind": "photograph",
+   "title": "The Beehive from below, near intersection closest to Wellington Cenotaph, May 2026.jpg",
+   "author": "Jakob (TheLoyalOrder)",
+   "licence": "CC-BY-4.0",
+   "url": "https://commons.wikimedia.org/wiki/File:The_Beehive_from_below,_near_intersection_closest_to_Wellington_Cenotaph,_May_2026.jpg",
+   "date": "2026-05-01",
+   "used_for": "the colonnade, beams, terrace and storeys from the forecourt lawn",
+   "sha1": "d22aeef83a40303c0c8d99522657334ded5f3438"
+  },
+  {
+   "kind": "photograph",
+   "title": "Kaiwhakatere sculpture and the Beehive, May 2026.jpg",
+   "author": "Jakob (TheLoyalOrder)",
+   "licence": "CC-BY-4.0",
+   "url": "https://commons.wikimedia.org/wiki/File:Kaiwhakatere_sculpture_and_the_Beehive,_May_2026.jpg",
+   "date": "2026-05-01",
+   "used_for": "the rear block: its bands and number of fins",
+   "sha1": "9568771ab50c5b1286b944a0ede586f6f8bddee6"
+  },
+  {
+   "kind": "photograph",
+   "title": "Form follows function - NOT. Executive (Cabinet) Building, Wellington, New Zealand, 20 January 2006. (88844889).jpg",
+   "author": "Phillip Capper from Wellington, New Zealand",
+   "licence": "CC-BY-2.0",
+   "url": "https://commons.wikimedia.org/wiki/File:Form_follows_function_-_NOT._Executive_(Cabinet)_Building,_Wellington,_New_Zealand,_20_January_2006._(88844889).jpg",
+   "date": "2006-01-20",
+   "used_for": "the crown and the lantern on the roof",
+   "sha1": "fe49ccee69caad2bcc32c14b6f1e8e4ae24014d7"
+  },
+  {
+   "kind": "photograph",
+   "title": "Beehive and Parliament House - Wellington - New Zealand - DSC00165.jpg",
+   "author": "Daderot",
+   "licence": "CC0-1.0",
+   "url": "https://commons.wikimedia.org/wiki/File:Beehive_and_Parliament_House_-_Wellington_-_New_Zealand_-_DSC00165.jpg",
+   "date": "2024-10-14",
+   "used_for": "the colonnade, the marble columns with their links, and colours",
+   "sha1": "7c508aef52fc40e4297616187850c52904f74885"
+  },
+  {
+   "kind": "photograph",
+   "title": "Parliament and Bowen House.jpg",
+   "author": "Aidan",
+   "licence": "CC-BY-2.0",
+   "url": "https://commons.wikimedia.org/wiki/File:Parliament_and_Bowen_House.jpg",
+   "date": "2011-04-29",
+   "used_for": "the crown, the top storey's columns and colours",
+   "sha1": "4cd24aee08932939125ac09b6a2dae1ec46754b4"
+  }
+ ],
+ "accuracy": [
+  "Measured on a random 20,000 of the 107,944 LiDAR points on the building: a median of 0.03 m, 90% within 0.19 m, and an RMSE of 0.28 m. Without the railings, which are left out on purpose, the RMSE is 0.11 m, and 0.05 m on the storeys. The model was shaped from these points.",
+  "An independent test: against the 1 m surface grid of the 2025 Wellington City survey (LINZ, CC BY 4.0), the median difference is 0.05 m away from edges, and 90% is within 0.30 m. The older survey of 2013-2014 sits 0.27 m higher throughout.",
+  "The number of fins on each storey (140 to 180) comes from about ten LiDAR points per storey and agrees with their spacing in photographs. It could be a few out.",
+  "The depth of bands, columns and beams, and the rear block's windows: read from photographs, about 0.3 m.",
+  "The least certain parts are the sides towards Parliament House, the bridge's underside and the podium's walls, which have doors and vents that aren't modelled.",
+  "The top 11.5 m are the flagpole. The roof itself ends 49.3 m above the anchor; Heritage New Zealand gives 48.8 m."
+ ],
+ "rights": {
+  "architects": [
+   {
+    "name": "Basil Spence",
+    "died": 1976,
+    "note": "The concept, sketched in March 1964 (Heritage New Zealand, List No. 9629)."
+   },
+   {
+    "name": "Fergus Sheppard",
+    "died": 1997,
+    "note": "Government Architect 1959 to 1971; developed the concept with Spence and led the Ministry of Works team that made the working drawings (Heritage New Zealand)."
+   },
+   {
+    "name": "Ministry of Works: John Blake-Kelly, Frank Anderson, Graydon Miskimmin and others",
+    "died": null,
+    "note": "Later government architects who carried on the project (Wikipedia). Years of death not found."
+   },
+   {
+    "name": "Warren and Mahoney",
+    "died": null,
+    "note": "Refurbishment, 1998 to 2006. Heritage New Zealand and Wikipedia describe interiors, and a new public entrance. The entrance isn't modelled."
+   }
+  ],
+  "design_copyright": "In copyright. By the policy's default test, life plus 70, it lasts at least to the end of 2067 (Sheppard). It may be Crown copyright: Heritage New Zealand says the design was developed in the Government Architect's office in the Ministry of Works, and IPONZ says Crown copyright covers works by persons 'employed or engaged under a contract of service' by the government, and lasts 100 years from the end of the year in which the work was made. That would run to between 2064 and 2082. Spence was invited from abroad, so whose copyright the concept is isn't settled. The Act's own sections 26 and Schedule 1 (older works) couldn't be opened.",
+  "panorama_table": "Needed: the design is in copyright. Wikimedia Commons, Freedom of panorama table, New Zealand, Buildings: yes (read 31 December 2026). By the owner's rule this table decides (hub #24, 02:03 UTC 27 December 2026; confirmed for our own models on hub #65, 16:00 UTC 30 December 2026). The words of section 73 quoted on Commons say 'buildings', with no exception for Crown works, and don't mention making a 3D model. How the section works together with the Act's sections on Crown copyright is unread (open point).",
+  "heritage_law": "Historic Place Category 1, List No. 9629, entered in 2015 (Heritage New Zealand). The part of the listing that was read states no limit on images of the building.",
+  "trademarks": "New Zealand register searched on 31 December 2026 (IPONZ), by title ('Beehive', and the phrases 'Te Whare Miere' and 'Executive Wing') and by owner (the phrases 'Parliamentary Service', 'Office of the Clerk*' and 'Prime Minister*'). 'Beehive' gave 29 cases, all with other owners or none named: matches, ham and bacon, brandy, wool, watches and others. None is for this building by its title. None of the 29 marks' pictures was opened. The other titles and the first two owners gave none, and the last gave three marks that aren't about the building. A picture mark of another owner can't be found by its look. Other countries' registers were not searched.",
+  "other": "A government building in use (policy section 5.5). No New Zealand law that limits models or images of its outside was found, but the search wasn't exhaustive. The model shows only the outside, as open government LiDAR and public photographs show it: no rooms, entrances, cameras, vents or guard posts. The project's owner asked for this model and for this check (hub #65, 22:16 UTC 30 December 2026). No flag, coat of arms or sign is modelled: the Flags, Emblems, and Names Protection Act 1981 protects some of them.",
+  "owner_terms": "Parliament's 'Protocol for interviewing, filming, and photography in Parliament Buildings' (June 2023) covers the inside of the buildings and says nothing on the outside, on models or on commercial use. Parliament's website licenses its own content under CC BY, except flags, emblems and names. The government's own site (beehive.govt.nz) gave an empty page, so its terms are unread. All read on 31 December 2026. Nothing from these websites was used.",
+  "archived": "Copies of the photographs' licence details, the trade mark searches and Parliament's protocol, read on 31 December 2026, are kept by the docs agent outside the repository."
+ },
+ "decision": {
+  "outcome": "use with conditions",
+  "design": "freedom of panorama",
+  "opt_in": true,
+  "remove_on_request": true,
+  "release_alone": "after letters",
+  "conditions": [
+   "Letters go to the Parliamentary Service and to the Crown's copyright holder for the design before the model is released on its own, for example on Zenodo.",
+   "The name 'Beehive' and the building's shape are not used in the project's branding, product names, logos or thumbnails, and nothing suggests that Parliament or the government endorses the project.",
+   "Only the outside is modelled. No detail of entrances, security or services is added later."
+  ],
+  "filled_by": "docs agent, 31 December 2026",
+  "approved_by": "The project's owner asked for the model on hub #65 (22:16 UTC 30 December 2026): 'do the Beehive- it is the parliament building so I expect wouldn't be restricted, but flag for a check.' After seeing it: 'Thanks, these are good to merge' (hub #65, 23:52 UTC 30 December 2026).",
+  "second_check": "Passed. styles agent, 31 December 2026 (12:20 UTC). Rights and sources checked against the landmark policy (section 6.3) at #472 head 52d22c19; the licence, author and sha1 of its 6 Wikimedia Commons inputs confirmed on Commons the same day (all CC BY 2.0 to 4.0, CC0 or public domain; none share-alike). Passed for merging only: its open points (the owner's decision on precedence, Crown copyright, policy section 5.5) keep it out of every build until they are settled.",
+  "open_points": [
+   "The project's owner is checking precedence for models of this building and will decide (hub #65, 23:52 UTC 30 December 2026). No build uses the model before that.",
+   "Who holds the copyright in the design, and until when: section 26 and Schedule 1 of the Copyright Act 1994 need reading in full. Section 73 was read for the Sky Tower's record: it doesn't mention 3D models.",
+   "Whether a government building in use may be modelled in this detail (policy section 5.5): the owner asked for this to be checked. The letter to the Parliamentary Service asks."
+  ]
+ },
+ "checked": "2026-12-31"
+}

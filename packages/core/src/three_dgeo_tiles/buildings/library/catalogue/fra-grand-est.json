@@ -1,0 +1,164 @@
+{
+ "credits": [
+  "3DGeo-Tiles building style library"
+ ],
+ "licence": "CC-BY-4.0",
+ "looks": {
+  "fra-ges-commerce-enduit": {
+   "description": "A rendered shop house.",
+   "evidence": "Judgement, guided by the regional survey's census figures and sources (FRA.md); not yet checked against photographs.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/FRA.md"
+  },
+  "fra-ges-commerce-pierre": {
+   "description": "A sandstone shop house.",
+   "evidence": "Judgement, guided by the regional survey's census figures and sources (FRA.md); not yet checked against photographs.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/FRA.md"
+  },
+  "fra-ges-ferme-alsacienne": {
+   "description": "An Alsatian half-timbered farm under steep beaver-tail tile.",
+   "evidence": "Judgement, guided by the regional survey's census figures and sources (FRA.md); not yet checked against photographs.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/FRA.md"
+  },
+  "fra-ges-ferme-craie": {
+   "description": "A chalk and brick farm of Champagne.",
+   "evidence": "Judgement, guided by the regional survey's census figures and sources (FRA.md); not yet checked against photographs.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/FRA.md"
+  },
+  "fra-ges-ferme-lorraine": {
+   "description": "A Lorraine farmhouse: house, barn and byre in line under one low canal-tile roof.",
+   "evidence": "Judgement, guided by the regional survey's census figures and sources (FRA.md); not yet checked against photographs.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/FRA.md"
+  },
+  "fra-ges-grange": {
+   "description": "A stone or rendered barn.",
+   "evidence": "Judgement, guided by the regional survey's census figures and sources (FRA.md); not yet checked against photographs.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/FRA.md"
+  },
+  "fra-ges-hangar-bois": {
+   "description": "A timber-clad shed.",
+   "evidence": "Judgement, guided by the regional survey's census figures and sources (FRA.md); not yet checked against photographs.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/FRA.md"
+  },
+  "fra-ges-hbm": {
+   "description": "An interwar brick housing block.",
+   "evidence": "Judgement, guided by the regional survey's census figures and sources (FRA.md); not yet checked against photographs.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/FRA.md"
+  },
+  "fra-ges-immeuble-ancien": {
+   "description": "An older rendered town apartment building.",
+   "evidence": "Judgement, guided by the regional survey's census figures and sources (FRA.md); not yet checked against photographs.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/FRA.md"
+  },
+  "fra-ges-immeuble-commercial-pierre": {
+   "description": "Offices, banks and stores in the stone buildings of city centres: the Haussmann type with larger windows and a zinc mansard.",
+   "evidence": "Judgement, guided by the regional survey's census figures and sources (FRA.md); not yet checked against photographs.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/FRA.md"
+  },
+  "fra-ges-immeuble-wilhelmien": {
+   "description": "An apartment building of the imperial era (1871-1918) in sandstone, as in the Strasbourg Neustadt and the Metz imperial quarter.",
+   "evidence": "Judgement, guided by the regional survey's census figures and sources (FRA.md); not yet checked against photographs.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/FRA.md"
+  },
+  "fra-ges-maison-alsacienne": {
+   "description": "An Alsatian half-timbered house in pastel render under steep flat beaver-tail tile.",
+   "evidence": "Judgement, guided by the regional survey's census figures and sources (FRA.md); not yet checked against photographs.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/FRA.md"
+  },
+  "fra-ges-maison-alsacienne-ville": {
+   "description": "An Alsatian half-timbered town house of three storeys.",
+   "evidence": "Judgement, guided by the regional survey's census figures and sources (FRA.md); not yet checked against photographs.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/FRA.md"
+  },
+  "fra-ges-maison-ardennaise": {
+   "description": "A blue-stone house under slate, in the Ardennes.",
+   "evidence": "Judgement, guided by the regional survey's census figures and sources (FRA.md); not yet checked against photographs.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/FRA.md"
+  },
+  "fra-ges-maison-craie": {
+   "description": "A chalk and brick house of Champagne.",
+   "evidence": "Judgement, guided by the regional survey's census figures and sources (FRA.md); not yet checked against photographs.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/FRA.md"
+  },
+  "fra-ges-maison-de-ville": {
+   "description": "A rendered town house.",
+   "evidence": "Judgement, guided by the regional survey's census figures and sources (FRA.md); not yet checked against photographs.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/FRA.md"
+  },
+  "fra-ges-maison-gres": {
+   "description": "A pink sandstone house of the Vosges.",
+   "evidence": "Judgement, guided by the regional survey's census figures and sources (FRA.md); not yet checked against photographs.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/FRA.md"
+  },
+  "fra-ges-maison-lorraine": {
+   "description": "A Lorraine village house: deep plan, eaves to the street, low canal-tile roof.",
+   "evidence": "Judgement, guided by the regional survey's census figures and sources (FRA.md); not yet checked against photographs.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/FRA.md"
+  },
+  "fra-ges-maison-lorraine-rang": {
+   "description": "A Lorraine village row: houses wall to wall, eaves to the street, a low canal-tile roof and an open forecourt (usoir).",
+   "evidence": "Judgement, guided by the regional survey's census figures and sources (FRA.md); not yet checked against photographs.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/FRA.md"
+  },
+  "fra-ges-maison-pierre-ville": {
+   "description": "A town house in pink Vosges sandstone or yellow Jaumont stone, as in Strasbourg and Metz.",
+   "evidence": "Judgement, guided by the regional survey's census figures and sources (FRA.md); not yet checked against photographs.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/FRA.md"
+  },
+  "fra-ges-maisons-en-bande": {
+   "description": "An estate row house.",
+   "evidence": "Judgement, guided by the regional survey's census figures and sources (FRA.md); not yet checked against photographs.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/FRA.md"
+  },
+  "fra-ges-pavillon": {
+   "description": "A rendered house in pale beige, ochre or pink under clay tile.",
+   "evidence": "Judgement, guided by the regional survey's census figures and sources (FRA.md); not yet checked against photographs.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/FRA.md"
+  },
+  "fra-ges-pavillon-recent": {
+   "description": "A recent L-plan house.",
+   "evidence": "Judgement, guided by the regional survey's census figures and sources (FRA.md); not yet checked against photographs.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/FRA.md"
+  },
+  "fra-ges-residence-balcons": {
+   "description": "A rendered block with balconies under a flat roof.",
+   "evidence": "Judgement, guided by the regional survey's census figures and sources (FRA.md); not yet checked against photographs.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/FRA.md"
+  },
+  "fra-ges-residence-recente": {
+   "description": "A recent rendered block.",
+   "evidence": "Judgement, guided by the regional survey's census figures and sources (FRA.md); not yet checked against photographs.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/FRA.md"
+  },
+  "fra-ges-usine-brique-sheds": {
+   "description": "The older brick factory and workshop of the textile and metal towns (the north, Lyon, the east), under saw-tooth or tiled roofs.",
+   "evidence": "Judgement, guided by the regional survey's census figures and sources (FRA.md); not yet checked against photographs.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/FRA.md"
+  }
+ }
+}

@@ -1,0 +1,100 @@
+# RESOLVE biome 2. Tropical and subtropical dry broadleaf forests.
+# Trees lose their leaves in the dry season. Conifers are absent; palms are few.
+# Trees by m12; low plants by flora (all estimates).
+scope: biome
+id: "02"
+name: Tropical & Subtropical Dry Broadleaf Forests
+author: m12, flora
+date: "2026-12-31"
+status: reviewed
+rows:
+  - land: [forest, scrub, grassland]
+    realm: Indomalayan
+    trees: &r1 {Tectona: 0.25, Shorea: 0.20, Terminalia: 0.20, Dalbergia: 0.10, Diospyros: 0.10, Albizia: 0.10, Ficus: 0.05}
+    low: {alang_alang: 1.00}
+    evidence: estimate
+    shapes_missing: {conifer: "no conifers in the dry deciduous forests of this realm"}
+  - land: wetland
+    realm: Indomalayan
+    trees: *r1
+    low: {raupo: 0.70, kuawa: 0.30}
+    evidence: estimate
+    shapes_missing: {conifer: "no conifers in the dry deciduous forests of this realm"}
+  - land: forest
+    realm: Neotropic
+    trees: &r2 {Handroanthus: 0.20, Swietenia: 0.15, Cordia: 0.15, Lysiloma: 0.15, Ceiba: 0.10, Neltuma: 0.10, Albizia: 0.10, Erythrina: 0.05}
+    low: {deergrass: 0.60, wild_coffee: 0.40}
+    evidence: estimate
+    shapes_missing: {conifer: "no conifers in the dry forests of this realm"}
+  - land: [scrub, grassland]
+    realm: Neotropic
+    trees: *r2
+    low: {alang_alang: 0.50, deergrass: 0.50}
+    evidence: estimate
+    shapes_missing: {conifer: "no conifers in the dry forests of this realm"}
+  - land: wetland
+    realm: Neotropic
+    trees: *r2
+    low: {raupo: 0.70, kuawa: 0.30}
+    evidence: estimate
+    shapes_missing: {conifer: "no conifers in the dry forests of this realm"}
+  - land: forest
+    realm: Afrotropic
+    trees: &r3 {Dalbergia: 0.20, Terminalia: 0.20, Adansonia: 0.20, Diospyros: 0.15, Vachellia: 0.15, Ficus: 0.10}
+    evidence: estimate
+    shapes_missing: {conifer: "no conifers in the dry forests of Madagascar and Africa"}
+  - land: [scrub, grassland]
+    realm: Afrotropic
+    trees: *r3
+    low: {alang_alang: 1.00}
+    evidence: estimate
+    shapes_missing: {conifer: "no conifers in the dry forests of Madagascar and Africa"}
+  - land: wetland
+    realm: Afrotropic
+    trees: *r3
+    low: {raupo: 0.70, kuawa: 0.30}
+    evidence: estimate
+    shapes_missing: {conifer: "no conifers in the dry forests of Madagascar and Africa"}
+  - land: forest
+    realm: Australasia
+    trees: &r4 {Eucalyptus: 0.30, Terminalia: 0.20, Acacia: 0.20, Syzygium: 0.15, Ficus: 0.10, Livistona: 0.05}
+    evidence: estimate
+    shapes_missing: {conifer: "no conifers in the monsoon and dry forests of this realm"}
+  - land: [scrub, grassland]
+    realm: Australasia
+    trees: *r4
+    low: {alang_alang: 1.00}
+    evidence: estimate
+    shapes_missing: {conifer: "no conifers in the monsoon and dry forests of this realm"}
+  - land: wetland
+    realm: Australasia
+    trees: *r4
+    low: {raupo: 0.70, kuawa: 0.30}
+    evidence: estimate
+    shapes_missing: {conifer: "no conifers in the monsoon and dry forests of this realm"}
+  - land: forest
+    realm: Oceania
+    trees: &r5 {Diospyros: 0.30, Erythrina: 0.25, Acacia: 0.25, Metrosideros: 0.20}
+    evidence: estimate
+    shapes_missing: {conifer: "no conifers in the dry forests of the Pacific islands"}
+  - land: [scrub, grassland]
+    realm: Oceania
+    trees: *r5
+    low: {alang_alang: 1.00}
+    evidence: estimate
+    shapes_missing: {conifer: "no conifers in the dry forests of the Pacific islands"}
+  - land: wetland
+    realm: Oceania
+    trees: *r5
+    low: {raupo: 0.70, kuawa: 0.30}
+    evidence: estimate
+    shapes_missing: {conifer: "no conifers in the dry forests of the Pacific islands"}
+  - land: [forest, scrub, grassland]
+    trees: &r6 {Terminalia: 0.30, Dalbergia: 0.20, Ficus: 0.20, Diospyros: 0.15, Albizia: 0.15}
+    evidence: estimate
+    shapes_missing: {conifer: "no conifers in the tropical dry forests"}
+  - land: wetland
+    trees: *r6
+    low: {raupo: 0.70, kuawa: 0.30}
+    evidence: estimate
+    shapes_missing: {conifer: "no conifers in the tropical dry forests"}

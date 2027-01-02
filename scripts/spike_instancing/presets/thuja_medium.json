@@ -1,0 +1,45 @@
+{
+  "_note": "Arborvitae / thuja, mature street/park tree (northern white cedar Thuja occidentalis, western red cedar T. plicata): EZ-Tree 'Pine Small' (evergreen, one branch level) with a near-straight trunk, 84 short branches angled upward (75 deg from the trunk) from 3% of the height with a slight upward force, so the crown is a dense, narrow cone down to the ground; branch length falling with height (EZ-Tree evergreen rule); many leaf cards (38 x 0.85, angle 40) held close to the branches for the flat, scale-leaf sprays. H/W 2.28. Seed 12345.",
+  "branch": {
+    "levels": 1,
+    "length": {
+      "0": 24,
+      "1": 5.6
+    },
+    "radius": {
+      "0": 0.55,
+      "1": 0.45
+    },
+    "angle": {
+      "1": 75
+    },
+    "children": {
+      "0": 84
+    },
+    "start": {
+      "1": 0.03
+    },
+    "gnarliness": {
+      "0": 0.01,
+      "1": 0.05
+    },
+    "force": {
+      "strength": 0.006
+    },
+    "sections": {
+      "0": 12,
+      "1": 6
+    },
+    "segments": {
+      "0": 8,
+      "1": 4
+    }
+  },
+  "leaves": {
+    "count": 38,
+    "size": 0.85,
+    "angle": 40,
+    "start": 0.05,
+    "sizeVariance": 0.3
+  }
+}

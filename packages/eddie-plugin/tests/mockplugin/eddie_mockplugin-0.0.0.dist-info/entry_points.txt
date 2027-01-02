@@ -1,0 +1,2 @@
+[eddie.plugins]
+mockplugin = eddie_mockplugin

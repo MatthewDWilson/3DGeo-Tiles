@@ -1,0 +1,68 @@
+{
+ "credits": [
+  "3DGeo-Tiles building style library"
+ ],
+ "licence": "CC-BY-4.0",
+ "looks": {
+  "casa-de-madeira-palafita": {
+   "description": "House of sawn boards, on short stilts on dry land or tall stilts over water, with a two-pitch or single-pitch sheet roof; unpainted grey-brown, or painted blue, green, pink or lilac.",
+   "evidence": "Timber 0.19 of dwellings (statistics, PNAD 2025; Acre 0.34). Form and colours from three photographs (bra-33, bra-34, bra-35) and the survey text. Sizes and the roof split: judgement. No web request was made: this rests on the survey in the repository and the writer's own knowledge.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/BRA.md"
+  },
+  "casa-flutuante": {
+   "description": "Timber house built on a raft of logs, moored at the bank, with a veranda all round and a metal sheet roof; common on the creeks and lakes around Manaus.",
+   "evidence": "Literature (bra-20: floating houses on acacu logs). Weight, sizes and colours: judgement. No web request was made: this rests on the survey in the repository and the writer's own knowledge.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/BRA.md"
+  },
+  "casa-geminada-fibrocimento": {
+   "description": "One house of a row: a single-storey rendered block house built wall to wall in the drier self-built districts, an open two-pitch sheet roof with eaves to the street, a recessed entry.",
+   "evidence": "Survey text (wall-to-wall block houses, mostly one storey); gable 0.60 and fibre cement 0.60 of this class are the survey's judgement. No web request was made: this rests on the survey in the repository and the writer's own knowledge.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/BRA.md"
+  },
+  "casa-ribeirinha-palafita": {
+   "description": "The ribeirinho house: boards on stilts above flood level, a veranda facing the river, a steep two-pitch roof now mostly of fibre-cement or metal sheet.",
+   "evidence": "Survey text and two photographs (bra-18, bra-20, bra-35). Timber 0.70 of farm walls and the roof split are the survey's judgement. No web request was made: this rests on the survey in the repository and the writer's own knowledge.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/BRA.md"
+  },
+  "casa-ribeirinha-palha": {
+   "description": "The same house under its older roof of palm thatch, steeper and with deeper eaves; walls unpainted.",
+   "evidence": "Thatch 0.20 of farm roofs is the survey's judgement (it says thatch is giving way to sheet). Pitch and sizes: judgement. No web request was made: this rests on the survey in the repository and the writer's own knowledge.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/BRA.md"
+  },
+  "casa-terrea-fibrocimento": {
+   "description": "The ordinary formal house of the Amazon towns: one storey of rendered block on its own lot, a low two-pitch or hipped roof of fibre-cement or metal sheet on timber with deep eaves and no slab, a veranda in the angle of the L. White, cream or pastel.",
+   "evidence": "Walls: statistics (rendered masonry 0.70 of dwellings; tiles or sheets without a slab 0.77). Half of roofs fibre cement and a fifth metal is the survey's judgement. The L plan, veranda, pitch and colours: judgement. No web request was made: this rests on the survey in the repository and the writer's own knowledge.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/BRA.md"
+  },
+  "casa-terrea-telha": {
+   "description": "The ordinary formal and programme house: one storey of rendered hollow clay block on a narrow, deep lot, two-pitch clay-tile roof over a slab, a small covered entry, steel or aluminium sliding windows behind grilles. In this region: the Amazon's wall colours, deeper eaves (0.7 m) and clay tile only.",
+   "evidence": "Changed copy of the bra-southeast look of the same id. Changed here: the Amazon's wall colours, deeper eaves (0.7 m) and clay tile only. Evidence: a quarter of house roofs clay tile (survey judgement). Evidence of the original: Wall: statistics (PNAD 2025, rendered masonry 0.94 of Southeast dwellings). Roof: clay tile at about 35% slope is the programme-house specification (literature, bra-10, bra-24); the 0.45 clay share and the barrel/pantile split are judgement. Wall colours from the survey's colour column, which is itself judgement from photographs. Windows, door, porch, eaves: judgement. No web request was made: this rests on the survey in the repository and the writer's own knowledge.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/BRA.md"
+  },
+  "comercio-de-madeira": {
+   "description": "River-town shop of timber boards on stilts, one or two storeys, an open front under a canopy to the boardwalk, a sheet roof.",
+   "evidence": "One photograph of Afua (bra-32: yellow and brown walls, dark sheet roofs) and the survey text. Weight and sizes: judgement. No web request was made: this rests on the survey in the repository and the writer's own knowledge.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/BRA.md"
+  },
+  "palafita-em-fileira": {
+   "description": "One house of a row: a narrow timber house on stilts over a creek or floodplain (baixada), gable to the plank walkway that serves as the street, sheet roof. Belem, Manaus, Macapa, Altamira, Afua.",
+   "evidence": "Survey text and photographs (bra-18, bra-32, bra-33, bra-34). Timber 0.22 of row-house walls is the survey's judgement. No web request was made: this rests on the survey in the repository and the writer's own knowledge.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/BRA.md"
+  },
+  "sobrado-reassentamento": {
+   "description": "One house of a row: the two-storey rendered row house that replaced stilt districts in resettlement schemes such as Vila da Barca in Belem.",
+   "evidence": "Literature (bra-18, bra-19, abstract only). Form, weight and colours: judgement. No web request was made: this rests on the survey in the repository and the writer's own knowledge.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/BRA.md"
+  }
+ }
+}

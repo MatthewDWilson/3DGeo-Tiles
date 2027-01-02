@@ -1,0 +1,45 @@
+{
+  "_note": "Young or shrubby yew (young T. baccata, T. × media, T. cuspidata): EZ-Tree 'Pine Small' (evergreen, one branch level) with 55 ascending branches (55 deg) from 2% of the height and dense flat-needle cards: a dense, broad cone furnished to the ground. H/W 1.11. Seed 12345.",
+  "branch": {
+    "levels": 1,
+    "length": {
+      "0": 8,
+      "1": 5.0
+    },
+    "radius": {
+      "0": 0.4,
+      "1": 0.5
+    },
+    "angle": {
+      "1": 55
+    },
+    "children": {
+      "0": 55
+    },
+    "start": {
+      "1": 0.02
+    },
+    "gnarliness": {
+      "0": 0.04,
+      "1": 0.08
+    },
+    "force": {
+      "strength": 0.004
+    },
+    "sections": {
+      "0": 8,
+      "1": 5
+    },
+    "segments": {
+      "0": 7,
+      "1": 4
+    }
+  },
+  "leaves": {
+    "count": 34,
+    "size": 0.9,
+    "angle": 40,
+    "start": 0.05,
+    "sizeVariance": 0.35
+  }
+}

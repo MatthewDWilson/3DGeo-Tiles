@@ -1,0 +1,72 @@
+{
+  "_note": "Lime / linden, young or small-form street tree (young T. cordata, compact cultivars such as 'Greenspire' or 'Rancho', T. x euchlora when young): EZ-Tree 'Oak Medium' in evergreen growth mode, slimmer stem, 20 shorter limbs at 62 degrees from ~30% of the height (nursery standard clear stem): a narrow pyramidal-ovoid crown about 2.2 times as tall as wide (genus batch, ADR 0111). Deciduous in the library; 'type: evergreen' is EZ-Tree's branching mode only.",
+  "type": "evergreen",
+  "branch": {
+    "levels": 3,
+    "length": {
+      "0": 30,
+      "1": 18,
+      "2": 6,
+      "3": 3
+    },
+    "start": {
+      "1": 0.22,
+      "2": 0.25,
+      "3": 0.1
+    },
+    "angle": {
+      "1": 62,
+      "2": 45,
+      "3": 40
+    },
+    "children": {
+      "0": 20,
+      "1": 4,
+      "2": 3
+    },
+    "radius": {
+      "0": 0.8,
+      "1": 0.55,
+      "2": 0.6,
+      "3": 0.6
+    },
+    "sections": {
+      "0": 8,
+      "1": 5,
+      "2": 3,
+      "3": 1
+    },
+    "segments": {
+      "0": 7,
+      "1": 4,
+      "2": 3,
+      "3": 3
+    },
+    "gnarliness": {
+      "0": 0.03,
+      "1": 0.18,
+      "2": 0.2,
+      "3": 0.1
+    },
+    "twist": {
+      "0": 0,
+      "1": 0,
+      "2": 0,
+      "3": 0
+    },
+    "force": {
+      "direction": {
+        "x": 0,
+        "y": 1,
+        "z": 0
+      },
+      "strength": 0.004
+    }
+  },
+  "leaves": {
+    "count": 7,
+    "size": 1.4,
+    "start": 0.0,
+    "angle": 40
+  }
+}

@@ -1,0 +1,3082 @@
+{
+ "note": "Taxon to crown form to archetype (ADR 0091). A tree's taxon is resolved in this order: a cultivar rule here ('cultivars'); an exact species in a model's 'species' list in tree_models.json; a species rule here ('species'); a genus in a model's 'species' list; the genus's form here ('genera'). A form names its archetype and the models to choose among by crown shape (empty: every model of the archetype chosen by shape). A form with archetype null has no archetype yet: the tree keeps its shape-rule archetype. 'plants' names, for a species or a bare genus, the small-plant model (kind shrub, grass or groundcover in models.json) that an inventory record of it is drawn as: the only way a tree record reaches such a model (ADR 0132 amendment). 'leaf' is the leaf habit: E evergreen, D deciduous. Betula pendula (silver birch) is not 'weeping' here although its twigs hang: its crown is upright and round (4,015 Christchurch trees would otherwise become willows). A species rule may give its own 'leaf' where it differs from its genus (Fuchsia excorticata, tree fuchsia: deciduous, unlike garden fuchsias; ADR 0104).",
+ "source": "Adapted from the M12 agent's tree scan, 2026-12-20 (hub agents/3dgeo-tiles/outbox/tree-scan, scripts/archetypes.py): genus rules from CCC Tree layer, ALTO and City of Tempe genus lists, rule-based, not validated against imagery. Added here (ADR 0091 coverage check): subtropical street-tree genera from the Gold Coast and Taipei inventories (Acmena, Backhousia, Bischofia, Buckinghamia, Cupaniopsis, Flindersia, Harpullia, Hibiscus, Millettia, Pongamia, Waterhousea, Wodyetia, Xanthostemon). Added in 1.22.0 (OSM tree-tag survey, QLever osm-planet snapshot to 2026-12-26; owner, hub #41): crown forms for 21 tagged genera that resolved to nothing, and genus fixes for synonyms (Cerasus, Aria, Cormus, Camphora) and common names mapped as genus tags (Pear, Apple, Oak, Linde and others). Changed in 1.23.0 (with the genus-model step, ADR 0091 amendment): Agathis to tall_emergent (kauri are broad-leaved emergents, not cones), Vachellia to umbrella_spreading (mostly savanna umbrella thorns; the American V. farnesiana and V. constricta keep desert_broadleaf as species rules), and a Hesperocyparis entry as Cupressus. Changed in 1.24.0 (top-100 batch A): Koelreuteria small_round -> broad_round (mature trees 9-13 m, about as wide as tall), and name fixes for the six new genera (synonyms checked against the GBIF backbone). Changed in 1.25.0 (top-100 batch B): Tipuana leaf E (semi-evergreen; a short spring leaf drop is a phenology profile, not a bare winter), and name fixes for Larix, Metasequoia, Paulownia, Pterocarya, Azadirachta and Tipuana (synonyms checked against the GBIF backbone; Larix europaea DC. is an old name for L. decidua). Changed in 1.26.0 (top-100 batch C): deciduous southern beeches as species rules with leaf D (N. antarctica, obliqua, alpina, pumilio, glauca, alessandrii, gunnii and their Lophozonia and Fuscospora names), and name fixes for Casuarina and Allocasuarina, Lophostemon (old Tristania names), Nothofagus, Luma, Maytenus, Parrotia and Quillaja (synonyms checked against the GBIF backbone; names GBIF treats as separate or ambiguous, such as Myrtus luma and Casuarina stricta, are left alone). Changed in 1.27.0 (OSM tag survey, genera ranked to 300): genus fixes for common names tagged as a genus (Mango, Birch, Linden, Basswood, Ash, Elm, Walnut, Chestnut, Beech, Fir, Cottonwood, Poplar, Mulberry and Mullberry, German Apfel, French Chêne, Portuguese Coqueiro and Jambalão, Pindo), misspellings (Thuya, Cypressus) and segregate genera mapped to the library's genus (Hesperotropsis to Hesperocyparis; Hedlundia and Scandosorbus to Sorbus; Macromeles to Malus). Ambiguous names (Cedar, Kastanie, Palmera) are left alone. Changed in 1.28.0: the plants table (ADR 0132 amendment): the names an inventory record is drawn as a grass tuft for, which until now came from the tufts' own species lists; every name resolves as before. Changed in 1.29.0: seven more names in the plants table, for the second set of tufts (ADR 0132, second amendment); none of them resolved before. Changed in 1.30.0 (tree library batch D): species fixes for synonyms and inventory spellings of Diospyros, Lagunaria, Handroanthus/Tabebuia, Broussonetia, Angophora and Toona (GBIF Backbone); Lagunaria to broad_round; Handroanthus and Tabebuia evergreen with a dry-season bare spell in their phenology profile (the dry-season rule); Angophora hispida small_multistem. Changed in 1.31.0 (tree library batch E): species fixes for synonyms and inventory spellings of Platycladus, Calocedrus, Cercidiphyllum, Gymnocladus, Elaeagnus and Cryptomeria (GBIF Backbone).",
+ "version": "1.31.0",
+ "forms": {
+  "araucaria_tiered": {
+   "description": "Symmetric conifer with horizontal whorled tiers",
+   "archetype": "conifer",
+   "models": [
+    "norfolk_pine"
+   ]
+  },
+  "bamboo_clump": {
+   "description": "Dense clump of tall arching culms",
+   "archetype": null,
+   "models": []
+  },
+  "banyan": {
+   "description": "Massive spreading fig with aerial prop roots and buttressed, multi-stem trunk",
+   "archetype": "round_broadleaf",
+   "models": [
+    "banyan"
+   ]
+  },
+  "broad_round": {
+   "description": "Single trunk, broad rounded or oval crown (most street and park broadleaves)",
+   "archetype": "round_broadleaf",
+   "models": [
+    "oak_medium",
+    "ash_medium",
+    "jacaranda"
+   ]
+  },
+  "cabbage_tree": {
+   "description": "Forked trunk ending in rosettes of strap leaves",
+   "archetype": "round_broadleaf",
+   "models": [
+    "cabbage_tree"
+   ]
+  },
+  "candelabra_succulent": {
+   "description": "Short trunk under a rounded crown of upright leafless ridged branches (tree euphorbias)",
+   "archetype": "round_broadleaf",
+   "models": [
+    "candelabra_euphorbia"
+   ]
+  },
+  "cholla_opuntia": {
+   "description": "Jointed cacti: cholla (cylindrical joints, shrubby tree form) and prickly pear (flat pads)",
+   "archetype": "desert_shrub",
+   "models": [
+    "prickly_pear",
+    "cholla"
+   ]
+  },
+  "clustered_cactus": {
+   "description": "Many ribbed columns from one short foot (organ pipe cactus and kin)",
+   "archetype": "desert_shrub",
+   "models": [
+    "organ_pipe_cactus"
+   ]
+  },
+  "columnar": {
+   "description": "Narrow fastigiate crown, width under ~0.35 x height",
+   "archetype": "columnar",
+   "models": [
+    "aspen_medium",
+    "populus_nigra"
+   ]
+  },
+  "columnar_cactus": {
+   "description": "Saguaro and other columnar cacti: ribbed green column, with or without arms",
+   "archetype": "columnar_succulent",
+   "models": [
+    "saguaro"
+   ]
+  },
+  "columnar_conifer": {
+   "description": "Narrow evergreen column of scale or needle foliage (Italian and Leyland cypress, incense cedars)",
+   "archetype": "columnar",
+   "models": [
+    "cupressus_sempervirens"
+   ]
+  },
+  "conical_conifer": {
+   "description": "Conifer with a conical or narrow-pyramidal crown",
+   "archetype": "conifer",
+   "models": [
+    "pine_medium",
+    "pine_mature"
+   ]
+  },
+  "desert_broadleaf": {
+   "description": "Low multi-trunk tree with a wide, flat, open, fine-leaved crown",
+   "archetype": "desert_broadleaf",
+   "models": [
+    "palo_verde",
+    "mesquite"
+   ]
+  },
+  "desert_shrub": {
+   "description": "Rounded shrub mound from the ground",
+   "archetype": "desert_shrub",
+   "models": [
+    "creosote"
+   ]
+  },
+  "eucalypt_open": {
+   "description": "Tall open irregular crown, clumped pendulous foliage, pale trunk",
+   "archetype": "round_broadleaf",
+   "models": [
+    "ash_medium"
+   ]
+  },
+  "feathery_multistem": {
+   "description": "Arching stems from the ground with fine feathery sprays (tamarisks)",
+   "archetype": "round_broadleaf",
+   "models": [
+    "tamarisk"
+   ]
+  },
+  "flame_tree": {
+   "description": "Spreading flat umbrella crown, seasonal red/purple flowers",
+   "archetype": "round_broadleaf",
+   "models": [
+    "raintree",
+    "jacaranda"
+   ]
+  },
+  "frangipani": {
+   "description": "Thick succulent candelabra branches, leaf tufts at the tips",
+   "archetype": "round_broadleaf",
+   "models": [
+    "frangipani"
+   ]
+  },
+  "mangrove": {
+   "description": "Low wide crown in tidal areas (grey mangrove); stilt roots in tropical Rhizophora",
+   "archetype": "mangrove",
+   "models": []
+  },
+  "ocotillo": {
+   "description": "Clump of long unbranched whip-like canes from one base",
+   "archetype": "desert_shrub",
+   "models": [
+    "ocotillo"
+   ]
+  },
+  "palm_coconut": {
+   "description": "Tall slender curved trunk, feather crown, coconuts",
+   "archetype": "palm",
+   "models": [
+    "coconut_palm"
+   ]
+  },
+  "palm_crownshaft": {
+   "description": "Palm with a smooth ringed trunk and green crownshaft (nīkau, royal palm)",
+   "archetype": "palm",
+   "models": [
+    "crownshaft_palm"
+   ]
+  },
+  "palm_fan": {
+   "description": "Palm with palmate (fan) leaves",
+   "archetype": "palm",
+   "models": [
+    "fan_palm"
+   ]
+  },
+  "palm_feather": {
+   "description": "Palm with a crown of pinnate fronds (stout or slender trunk)",
+   "archetype": "palm",
+   "models": [
+    "feather_palm"
+   ]
+  },
+  "pinus_radiata": {
+   "description": "Pinus radiata: tall, broad, irregular flat-topped crown on a long bare trunk (NZ plantations, shelterbelts)",
+   "archetype": "conifer",
+   "models": [
+    "pine_mature"
+   ]
+  },
+  "rain_tree": {
+   "description": "Very wide flat-topped umbrella, crown 2-3x height, fine bipinnate leaves",
+   "archetype": "round_broadleaf",
+   "models": [
+    "raintree"
+   ]
+  },
+  "small_multistem": {
+   "description": "Shrubby small tree with several stems from low down",
+   "archetype": "round_broadleaf",
+   "models": [
+    "multistem"
+   ]
+  },
+  "small_round": {
+   "description": "Small flowering tree, short trunk, round to spreading crown under ~8 m",
+   "archetype": "round_broadleaf",
+   "models": [
+    "multistem",
+    "ash_medium",
+    "oak_medium"
+   ]
+  },
+  "tall_emergent": {
+   "description": "Very tall straight bole, buttresses, small high crown above the canopy",
+   "archetype": "round_broadleaf",
+   "models": []
+  },
+  "tiered_broadleaf": {
+   "description": "Broadleaf with horizontal tiers of branches (pagoda form)",
+   "archetype": "round_broadleaf",
+   "models": [
+    "terminalia"
+   ]
+  },
+  "tree_fern": {
+   "description": "Single fibrous trunk with a crown of large arching fronds",
+   "archetype": "palm",
+   "models": [
+    "tree_fern"
+   ]
+  },
+  "umbrella_pine": {
+   "description": "Stone-pine form: bare trunk under a flat umbrella crown",
+   "archetype": "conifer",
+   "models": [
+    "pinus_pinea",
+    "pinus_pinea_small"
+   ]
+  },
+  "umbrella_spreading": {
+   "description": "Wide spreading dome, often multi-trunked, wider than tall (pōhutukawa)",
+   "archetype": "round_broadleaf",
+   "models": [
+    "pohutukawa_dome"
+   ]
+  },
+  "vase_upright": {
+   "description": "Upright-spreading branches from a short trunk, vase or fan outline",
+   "archetype": "round_broadleaf",
+   "models": [
+    "ash_medium",
+    "oak_medium"
+   ]
+  },
+  "weeping": {
+   "description": "Pendulous branches hanging from the crown",
+   "archetype": "round_broadleaf",
+   "models": [
+    "weeping",
+    "salix_babylonica"
+   ]
+  },
+  "baobab": {
+   "description": "Massive swollen or bottle-shaped trunk, few heavy limbs, crown leafless in the dry season (baobabs)",
+   "archetype": "round_broadleaf",
+   "models": []
+  },
+  "yucca_tree": {
+   "description": "Few-branched trunk ending in heads of stiff narrow leaves (tree yuccas)",
+   "archetype": "round_broadleaf",
+   "models": [
+    "yucca_soaptree"
+   ]
+  }
+ },
+ "cultivars": {
+  "columnar": "fastig|italica|dawyck|columnar|amanogawa|upright|erect|stricta|pyramid|slender|obelisk",
+  "weeping": "pendul|camperdown|weep|sepulcral"
+ },
+ "species": {
+  "Acacia aneura": {
+   "form": "desert_broadleaf"
+  },
+  "Acacia berlandieri": {
+   "form": "desert_broadleaf"
+  },
+  "Acacia constricta": {
+   "form": "desert_broadleaf"
+  },
+  "Acacia craspedocarpa": {
+   "form": "desert_broadleaf"
+  },
+  "Acacia farnesiana": {
+   "form": "desert_broadleaf"
+  },
+  "Acacia greggii": {
+   "form": "desert_broadleaf"
+  },
+  "Acacia pendula": {
+   "form": "weeping"
+  },
+  "Acacia salicina": {
+   "form": "weeping"
+  },
+  "Acacia schaffneri": {
+   "form": "desert_broadleaf"
+  },
+  "Acacia stenophylla": {
+   "form": "weeping"
+  },
+  "Agonis flexuosa": {
+   "form": "weeping"
+  },
+  "Cupressocyparis leylandii": {
+   "form": "columnar_conifer"
+  },
+  "Cupressus sempervirens": {
+   "form": "columnar_conifer"
+  },
+  "Euphorbia abyssinica": {
+   "form": "candelabra_succulent",
+   "leaf": "E"
+  },
+  "Euphorbia ampliphylla": {
+   "form": "candelabra_succulent",
+   "leaf": "E"
+  },
+  "Euphorbia candelabrum": {
+   "form": "candelabra_succulent",
+   "leaf": "E"
+  },
+  "Euphorbia cooperi": {
+   "form": "candelabra_succulent",
+   "leaf": "E"
+  },
+  "Euphorbia ingens": {
+   "form": "candelabra_succulent",
+   "leaf": "E"
+  },
+  "Ficus benghalensis": {
+   "form": "banyan",
+   "leaf": "E"
+  },
+  "Ficus macrophylla": {
+   "form": "banyan",
+   "leaf": "E"
+  },
+  "Fuchsia excorticata": {
+   "form": "small_multistem",
+   "leaf": "D"
+  },
+  "Magnolia acuminata": {
+   "form": "broad_round",
+   "leaf": "D"
+  },
+  "Magnolia biondii": {
+   "form": "small_multistem",
+   "leaf": "D"
+  },
+  "Magnolia brooklynensis": {
+   "form": "small_multistem",
+   "leaf": "D"
+  },
+  "Magnolia campbellii": {
+   "form": "small_multistem",
+   "leaf": "D"
+  },
+  "Magnolia cylindrica": {
+   "form": "small_multistem",
+   "leaf": "D"
+  },
+  "Magnolia dawsoniana": {
+   "form": "small_multistem",
+   "leaf": "D"
+  },
+  "Magnolia denudata": {
+   "form": "small_multistem",
+   "leaf": "D"
+  },
+  "Magnolia fraseri": {
+   "form": "broad_round",
+   "leaf": "D"
+  },
+  "Magnolia kewensis": {
+   "form": "small_multistem",
+   "leaf": "D"
+  },
+  "Magnolia kobus": {
+   "form": "broad_round",
+   "leaf": "D"
+  },
+  "Magnolia liliiflora": {
+   "form": "small_multistem",
+   "leaf": "D"
+  },
+  "Magnolia loebneri": {
+   "form": "small_multistem",
+   "leaf": "D"
+  },
+  "Magnolia macrophylla": {
+   "form": "broad_round",
+   "leaf": "D"
+  },
+  "Magnolia obovata": {
+   "form": "broad_round",
+   "leaf": "D"
+  },
+  "Magnolia officinalis": {
+   "form": "broad_round",
+   "leaf": "D"
+  },
+  "Magnolia salicifolia": {
+   "form": "small_multistem",
+   "leaf": "D"
+  },
+  "Magnolia sargentiana": {
+   "form": "small_multistem",
+   "leaf": "D"
+  },
+  "Magnolia sieboldii": {
+   "form": "small_multistem",
+   "leaf": "D"
+  },
+  "Magnolia soulangeana": {
+   "form": "small_multistem",
+   "leaf": "D"
+  },
+  "Magnolia sprengeri": {
+   "form": "small_multistem",
+   "leaf": "D"
+  },
+  "Magnolia stellata": {
+   "form": "small_multistem",
+   "leaf": "D"
+  },
+  "Magnolia tripetala": {
+   "form": "broad_round",
+   "leaf": "D"
+  },
+  "Magnolia veitchii": {
+   "form": "small_multistem",
+   "leaf": "D"
+  },
+  "Magnolia virginiana": {
+   "form": "small_multistem",
+   "leaf": "D"
+  },
+  "Magnolia wilsonii": {
+   "form": "small_multistem",
+   "leaf": "D"
+  },
+  "Magnolia zenii": {
+   "form": "small_multistem",
+   "leaf": "D"
+  },
+  "Maytenus boaria": {
+   "form": "weeping"
+  },
+  "Metrosideros excelsa": {
+   "form": "umbrella_spreading"
+  },
+  "Metrosideros polymorpha": {
+   "form": "broad_round",
+   "leaf": "E"
+  },
+  "Pachycereus marginatus": {
+   "form": "clustered_cactus",
+   "leaf": "E"
+  },
+  "Pinus pinea": {
+   "form": "umbrella_pine"
+  },
+  "Pinus radiata": {
+   "form": "pinus_radiata"
+  },
+  "Plumeria obtusa": {
+   "form": "frangipani",
+   "leaf": "E"
+  },
+  "Quercus agrifolia": {
+   "form": "umbrella_spreading",
+   "leaf": "E"
+  },
+  "Quercus ballota": {
+   "form": "broad_round",
+   "leaf": "E"
+  },
+  "Quercus chrysolepis": {
+   "form": "broad_round",
+   "leaf": "E"
+  },
+  "Quercus coccifera": {
+   "form": "broad_round",
+   "leaf": "E"
+  },
+  "Quercus fusiformis": {
+   "form": "umbrella_spreading",
+   "leaf": "E"
+  },
+  "Quercus geminata": {
+   "form": "umbrella_spreading",
+   "leaf": "E"
+  },
+  "Quercus glauca": {
+   "form": "broad_round",
+   "leaf": "E"
+  },
+  "Quercus ilex": {
+   "form": "broad_round",
+   "leaf": "E"
+  },
+  "Quercus myrsinifolia": {
+   "form": "broad_round",
+   "leaf": "E"
+  },
+  "Quercus rotundifolia": {
+   "form": "broad_round",
+   "leaf": "E"
+  },
+  "Quercus suber": {
+   "form": "broad_round",
+   "leaf": "E"
+  },
+  "Quercus virginiana": {
+   "form": "umbrella_spreading",
+   "leaf": "E"
+  },
+  "Quercus warei": {
+   "form": "columnar"
+  },
+  "Quercus wislizeni": {
+   "form": "broad_round",
+   "leaf": "E"
+  },
+  "Salix babylonica": {
+   "form": "weeping"
+  },
+  "Salix caprea": {
+   "form": "small_round"
+  },
+  "Salix sepulcralis": {
+   "form": "weeping"
+  },
+  "Schinus molle": {
+   "form": "weeping"
+  },
+  "Swietenia mahagoni": {
+   "form": "broad_round",
+   "leaf": "E"
+  },
+  "Swietenia humilis": {
+   "form": "broad_round"
+  },
+  "Ceiba speciosa": {
+   "form": "broad_round",
+   "leaf": "D"
+  },
+  "Ceiba insignis": {
+   "form": "broad_round",
+   "leaf": "D"
+  },
+  "Ceiba chodatii": {
+   "form": "broad_round",
+   "leaf": "D"
+  },
+  "Eucalyptus regnans": {
+   "form": "tall_emergent",
+   "leaf": "E"
+  },
+  "Eucalyptus deglupta": {
+   "form": "eucalypt_open",
+   "leaf": "E"
+  },
+  "Ficus religiosa": {
+   "form": "broad_round",
+   "leaf": "E"
+  },
+  "Vachellia xanthophloea": {
+   "form": "vase_upright",
+   "leaf": "E"
+  },
+  "Combretum imberbe": {
+   "form": "broad_round",
+   "leaf": "E"
+  },
+  "Cassia fistula": {
+   "form": "broad_round",
+   "leaf": "E"
+  },
+  "Senna siamea": {
+   "form": "broad_round",
+   "leaf": "E"
+  },
+  "Senna spectabilis": {
+   "form": "broad_round",
+   "leaf": "E"
+  },
+  "Pterocarpus indicus": {
+   "form": "broad_round",
+   "leaf": "E"
+  },
+  "Artocarpus heterophyllus": {
+   "form": "broad_round",
+   "leaf": "E"
+  },
+  "Artocarpus altilis": {
+   "form": "broad_round",
+   "leaf": "E"
+  },
+  "Ficus sycomorus": {
+   "form": "umbrella_spreading",
+   "leaf": "E"
+  },
+  "Khaya ivorensis": {
+   "form": "tall_emergent"
+  },
+  "Khaya anthotheca": {
+   "form": "tall_emergent"
+  },
+  "Khaya nyasica": {
+   "form": "tall_emergent"
+  },
+  "Shorea robusta": {
+   "form": "broad_round",
+   "leaf": "E"
+  },
+  "Pinus thunbergii": {
+   "form": "pinus_radiata",
+   "leaf": "E"
+  },
+  "Vachellia farnesiana": {
+   "form": "desert_broadleaf",
+   "leaf": "D"
+  },
+  "Vachellia constricta": {
+   "form": "desert_broadleaf",
+   "leaf": "D"
+  },
+  "Nothofagus antarctica": {
+   "form": "small_multistem",
+   "leaf": "D"
+  },
+  "Nothofagus gunnii": {
+   "form": "small_multistem",
+   "leaf": "D"
+  },
+  "Fuscospora gunnii": {
+   "form": "small_multistem",
+   "leaf": "D"
+  },
+  "Nothofagus obliqua": {
+   "form": "broad_round",
+   "leaf": "D"
+  },
+  "Nothofagus alpina": {
+   "form": "broad_round",
+   "leaf": "D"
+  },
+  "Nothofagus pumilio": {
+   "form": "broad_round",
+   "leaf": "D"
+  },
+  "Nothofagus glauca": {
+   "form": "broad_round",
+   "leaf": "D"
+  },
+  "Nothofagus alessandrii": {
+   "form": "broad_round",
+   "leaf": "D"
+  },
+  "Lophozonia obliqua": {
+   "form": "broad_round",
+   "leaf": "D"
+  },
+  "Lophozonia alpina": {
+   "form": "broad_round",
+   "leaf": "D"
+  },
+  "Lophozonia glauca": {
+   "form": "broad_round",
+   "leaf": "D"
+  },
+  "Fuscospora alessandrii": {
+   "form": "broad_round",
+   "leaf": "D"
+  },
+  "Angophora hispida": {
+   "form": "small_multistem",
+   "leaf": "E"
+  }
+ },
+ "genera": {
+  "Abies": {
+   "form": "conical_conifer",
+   "leaf": "E"
+  },
+  "Acacia": {
+   "form": "broad_round",
+   "leaf": "E"
+  },
+  "Acer": {
+   "form": "broad_round",
+   "leaf": "D"
+  },
+  "Acmena": {
+   "form": "broad_round",
+   "leaf": "E"
+  },
+  "Adenium": {
+   "form": "frangipani",
+   "leaf": "D"
+  },
+  "Aesculus": {
+   "form": "broad_round",
+   "leaf": "D"
+  },
+  "Afrocarpus": {
+   "form": "conical_conifer",
+   "leaf": "E"
+  },
+  "Agathis": {
+   "form": "tall_emergent",
+   "leaf": "E"
+  },
+  "Agonis": {
+   "form": "weeping",
+   "leaf": "E"
+  },
+  "Ailanthus": {
+   "form": "broad_round",
+   "leaf": "D"
+  },
+  "Alangium": {
+   "form": "broad_round",
+   "leaf": "D"
+  },
+  "Albizia": {
+   "form": "rain_tree",
+   "leaf": "D"
+  },
+  "Alectryon": {
+   "form": "broad_round",
+   "leaf": "E"
+  },
+  "Alnus": {
+   "form": "broad_round",
+   "leaf": "D"
+  },
+  "Alsophila": {
+   "form": "tree_fern",
+   "leaf": "E"
+  },
+  "Alstonia": {
+   "form": "tiered_broadleaf",
+   "leaf": "E"
+  },
+  "Ambrosia": {
+   "form": "desert_shrub",
+   "leaf": "E"
+  },
+  "Amelanchier": {
+   "form": "small_round",
+   "leaf": "D"
+  },
+  "Angophora": {
+   "form": "eucalypt_open",
+   "leaf": "E"
+  },
+  "Araucaria": {
+   "form": "araucaria_tiered",
+   "leaf": "E"
+  },
+  "Arbutus": {
+   "form": "small_round",
+   "leaf": "E"
+  },
+  "Archontophoenix": {
+   "form": "palm_crownshaft",
+   "leaf": "E"
+  },
+  "Aristotelia": {
+   "form": "small_multistem",
+   "leaf": "E"
+  },
+  "Atherosperma": {
+   "form": "broad_round",
+   "leaf": "E"
+  },
+  "Atriplex": {
+   "form": "desert_shrub",
+   "leaf": "E"
+  },
+  "Attalea": {
+   "form": "palm_feather",
+   "leaf": "E"
+  },
+  "Avicennia": {
+   "form": "mangrove",
+   "leaf": "E"
+  },
+  "Azara": {
+   "form": "small_multistem",
+   "leaf": "E"
+  },
+  "Backhousia": {
+   "form": "small_round",
+   "leaf": "E"
+  },
+  "Bambusa": {
+   "form": "bamboo_clump",
+   "leaf": "E"
+  },
+  "Banksia": {
+   "form": "small_multistem",
+   "leaf": "E"
+  },
+  "Bauhinia": {
+   "form": "small_multistem",
+   "leaf": "E"
+  },
+  "Beilschmiedia": {
+   "form": "broad_round",
+   "leaf": "E"
+  },
+  "Bertholletia": {
+   "form": "tall_emergent",
+   "leaf": "E"
+  },
+  "Betula": {
+   "form": "broad_round",
+   "leaf": "D"
+  },
+  "Bischofia": {
+   "form": "broad_round",
+   "leaf": "E"
+  },
+  "Bismarckia": {
+   "form": "palm_fan",
+   "leaf": "E"
+  },
+  "Bombax": {
+   "form": "tiered_broadleaf",
+   "leaf": "E"
+  },
+  "Borassus": {
+   "form": "palm_fan",
+   "leaf": "E"
+  },
+  "Brachychiton": {
+   "form": "broad_round",
+   "leaf": "E"
+  },
+  "Brahea": {
+   "form": "palm_fan",
+   "leaf": "E"
+  },
+  "Broussonetia": {
+   "form": "broad_round",
+   "leaf": "D"
+  },
+  "Bruguiera": {
+   "form": "mangrove",
+   "leaf": "E"
+  },
+  "Buckinghamia": {
+   "form": "small_round",
+   "leaf": "E"
+  },
+  "Buddleja": {
+   "form": "small_multistem",
+   "leaf": "D"
+  },
+  "Butia": {
+   "form": "palm_feather",
+   "leaf": "E"
+  },
+  "Caesalpinia": {
+   "form": "small_multistem",
+   "leaf": "E"
+  },
+  "Callistemon": {
+   "form": "small_multistem",
+   "leaf": "E"
+  },
+  "Callitris": {
+   "form": "conical_conifer",
+   "leaf": "E"
+  },
+  "Calocedrus": {
+   "form": "columnar_conifer",
+   "leaf": "E"
+  },
+  "Camellia": {
+   "form": "small_multistem",
+   "leaf": "E"
+  },
+  "Camptotheca": {
+   "form": "broad_round",
+   "leaf": "D"
+  },
+  "Carmichaelia": {
+   "form": "small_multistem",
+   "leaf": "E"
+  },
+  "Carnegiea": {
+   "form": "columnar_cactus",
+   "leaf": "E"
+  },
+  "Carpinus": {
+   "form": "broad_round",
+   "leaf": "D"
+  },
+  "Carpodetus": {
+   "form": "small_multistem",
+   "leaf": "E"
+  },
+  "Carya": {
+   "form": "broad_round",
+   "leaf": "D"
+  },
+  "Cassia": {
+   "form": "broad_round",
+   "leaf": "E"
+  },
+  "Castanea": {
+   "form": "broad_round",
+   "leaf": "D"
+  },
+  "Casuarina": {
+   "form": "conical_conifer",
+   "leaf": "E"
+  },
+  "Catalpa": {
+   "form": "broad_round",
+   "leaf": "D"
+  },
+  "Cecropia": {
+   "form": "broad_round",
+   "leaf": "E"
+  },
+  "Cedrus": {
+   "form": "conical_conifer",
+   "leaf": "E"
+  },
+  "Ceiba": {
+   "form": "tall_emergent",
+   "leaf": "E"
+  },
+  "Celtis": {
+   "form": "vase_upright",
+   "leaf": "D"
+  },
+  "Cephalotaxus": {
+   "form": "conical_conifer",
+   "leaf": "E"
+  },
+  "Ceratonia": {
+   "form": "broad_round",
+   "leaf": "E"
+  },
+  "Ceratopetalum": {
+   "form": "small_round",
+   "leaf": "E"
+  },
+  "Cercidiphyllum": {
+   "form": "broad_round",
+   "leaf": "D"
+  },
+  "Cercis": {
+   "form": "small_round",
+   "leaf": "D"
+  },
+  "Cereus": {
+   "form": "columnar_cactus",
+   "leaf": "E"
+  },
+  "Chamaecyparis": {
+   "form": "conical_conifer",
+   "leaf": "E"
+  },
+  "Chamaecytisus": {
+   "form": "small_multistem",
+   "leaf": "D"
+  },
+  "Chamaerops": {
+   "form": "palm_fan",
+   "leaf": "E"
+  },
+  "Chilopsis": {
+   "form": "desert_broadleaf",
+   "leaf": "D"
+  },
+  "Chimonanthus": {
+   "form": "small_multistem",
+   "leaf": "D"
+  },
+  "Chordospartium": {
+   "form": "weeping",
+   "leaf": "E"
+  },
+  "Cinnamomum": {
+   "form": "broad_round",
+   "leaf": "E"
+  },
+  "Citrus": {
+   "form": "small_round",
+   "leaf": "E"
+  },
+  "Clethra": {
+   "form": "small_multistem",
+   "leaf": "E"
+  },
+  "Cocos": {
+   "form": "palm_coconut",
+   "leaf": "E"
+  },
+  "Copernicia": {
+   "form": "palm_fan",
+   "leaf": "E"
+  },
+  "Coprosma": {
+   "form": "small_multistem",
+   "leaf": "E"
+  },
+  "Cordia": {
+   "form": "small_multistem",
+   "leaf": "E"
+  },
+  "Cordyline": {
+   "form": "cabbage_tree",
+   "leaf": "E"
+  },
+  "Coriaria": {
+   "form": "small_multistem",
+   "leaf": "E"
+  },
+  "Cornus": {
+   "form": "small_round",
+   "leaf": "D"
+  },
+  "Corokia": {
+   "form": "small_multistem",
+   "leaf": "E"
+  },
+  "Corylus": {
+   "form": "broad_round",
+   "leaf": "D"
+  },
+  "Corymbia": {
+   "form": "eucalypt_open",
+   "leaf": "E"
+  },
+  "Corynocarpus": {
+   "form": "broad_round",
+   "leaf": "E"
+  },
+  "Crataegus": {
+   "form": "small_round",
+   "leaf": "D"
+  },
+  "Cryptomeria": {
+   "form": "conical_conifer",
+   "leaf": "E"
+  },
+  "Cunninghamia": {
+   "form": "conical_conifer",
+   "leaf": "E"
+  },
+  "Cupaniopsis": {
+   "form": "small_round",
+   "leaf": "E"
+  },
+  "Cupressocyparis": {
+   "form": "conical_conifer",
+   "leaf": "E"
+  },
+  "Cupressus": {
+   "form": "conical_conifer",
+   "leaf": "E"
+  },
+  "Cyathea": {
+   "form": "tree_fern",
+   "leaf": "E"
+  },
+  "Cydonia": {
+   "form": "small_round",
+   "leaf": "D"
+  },
+  "Cylindropuntia": {
+   "form": "cholla_opuntia",
+   "leaf": "E"
+  },
+  "Dacrycarpus": {
+   "form": "conical_conifer",
+   "leaf": "E"
+  },
+  "Dacrydium": {
+   "form": "conical_conifer",
+   "leaf": "E"
+  },
+  "Dalbergia": {
+   "form": "broad_round",
+   "leaf": "D"
+  },
+  "Davidia": {
+   "form": "broad_round",
+   "leaf": "D"
+  },
+  "Delonix": {
+   "form": "flame_tree",
+   "leaf": "D"
+  },
+  "Dendrocalamus": {
+   "form": "bamboo_clump",
+   "leaf": "E"
+  },
+  "Dichotomanthes": {
+   "form": "small_multistem",
+   "leaf": "E"
+  },
+  "Dicksonia": {
+   "form": "tree_fern",
+   "leaf": "E"
+  },
+  "Diospyros": {
+   "form": "broad_round",
+   "leaf": "D"
+  },
+  "Dipterocarpus": {
+   "form": "tall_emergent",
+   "leaf": "E"
+  },
+  "Dodonaea": {
+   "form": "small_multistem",
+   "leaf": "E"
+  },
+  "Drimys": {
+   "form": "small_multistem",
+   "leaf": "E"
+  },
+  "Dypsis": {
+   "form": "palm_crownshaft",
+   "leaf": "E"
+  },
+  "Dysoxylum": {
+   "form": "broad_round",
+   "leaf": "E"
+  },
+  "Ebenopsis": {
+   "form": "desert_broadleaf",
+   "leaf": "D"
+  },
+  "Elaeis": {
+   "form": "palm_feather",
+   "leaf": "E"
+  },
+  "Elaeocarpus": {
+   "form": "broad_round",
+   "leaf": "E"
+  },
+  "Emmenopterys": {
+   "form": "broad_round",
+   "leaf": "D"
+  },
+  "Encelia": {
+   "form": "desert_shrub",
+   "leaf": "E"
+  },
+  "Entelea": {
+   "form": "small_multistem",
+   "leaf": "E"
+  },
+  "Enterolobium": {
+   "form": "rain_tree",
+   "leaf": "D"
+  },
+  "Erica": {
+   "form": "small_multistem",
+   "leaf": "D"
+  },
+  "Eriobotrya": {
+   "form": "small_round",
+   "leaf": "E"
+  },
+  "Erythrina": {
+   "form": "broad_round",
+   "leaf": "D"
+  },
+  "Eschweilera": {
+   "form": "broad_round",
+   "leaf": "E"
+  },
+  "Eucalyptus": {
+   "form": "eucalypt_open",
+   "leaf": "E"
+  },
+  "Eucryphia": {
+   "form": "small_multistem",
+   "leaf": "E"
+  },
+  "Eugenia": {
+   "form": "small_round",
+   "leaf": "E"
+  },
+  "Eulychnia": {
+   "form": "clustered_cactus",
+   "leaf": "E"
+  },
+  "Euodia": {
+   "form": "small_multistem",
+   "leaf": "E"
+  },
+  "Euonymus": {
+   "form": "small_multistem",
+   "leaf": "E"
+  },
+  "Euterpe": {
+   "form": "palm_crownshaft",
+   "leaf": "E"
+  },
+  "Exbucklandia": {
+   "form": "broad_round",
+   "leaf": "E"
+  },
+  "Eysenhardtia": {
+   "form": "desert_broadleaf",
+   "leaf": "D"
+  },
+  "Fagus": {
+   "form": "broad_round",
+   "leaf": "D"
+  },
+  "Feijoa": {
+   "form": "small_multistem",
+   "leaf": "E"
+  },
+  "Ficus": {
+   "form": "broad_round",
+   "leaf": "E"
+  },
+  "Firmiana": {
+   "form": "broad_round",
+   "leaf": "D"
+  },
+  "Fitzroya": {
+   "form": "columnar_conifer",
+   "leaf": "E"
+  },
+  "Flindersia": {
+   "form": "broad_round",
+   "leaf": "E"
+  },
+  "Fokienia": {
+   "form": "conical_conifer",
+   "leaf": "E"
+  },
+  "Forestiera": {
+   "form": "small_multistem",
+   "leaf": "E"
+  },
+  "Fouquieria": {
+   "form": "ocotillo",
+   "leaf": "D"
+  },
+  "Fraxinus": {
+   "form": "broad_round",
+   "leaf": "D"
+  },
+  "Fuchsia": {
+   "form": "small_multistem",
+   "leaf": "E"
+  },
+  "Fuscospora": {
+   "form": "broad_round",
+   "leaf": "E"
+  },
+  "Garrya": {
+   "form": "small_multistem",
+   "leaf": "E"
+  },
+  "Geijera": {
+   "form": "broad_round",
+   "leaf": "E"
+  },
+  "Gigantochloa": {
+   "form": "bamboo_clump",
+   "leaf": "E"
+  },
+  "Ginkgo": {
+   "form": "broad_round",
+   "leaf": "D"
+  },
+  "Gleditsia": {
+   "form": "broad_round",
+   "leaf": "D"
+  },
+  "Glyptostrobus": {
+   "form": "conical_conifer",
+   "leaf": "D"
+  },
+  "Gordonia": {
+   "form": "small_round",
+   "leaf": "E"
+  },
+  "Grevillea": {
+   "form": "broad_round",
+   "leaf": "E"
+  },
+  "Griselinia": {
+   "form": "small_multistem",
+   "leaf": "E"
+  },
+  "Gymnocladus": {
+   "form": "broad_round",
+   "leaf": "D"
+  },
+  "Hagenia": {
+   "form": "broad_round",
+   "leaf": "E"
+  },
+  "Hakea": {
+   "form": "small_multistem",
+   "leaf": "E"
+  },
+  "Halesia": {
+   "form": "small_round",
+   "leaf": "D"
+  },
+  "Halocarpus": {
+   "form": "conical_conifer",
+   "leaf": "E"
+  },
+  "Hamamelis": {
+   "form": "small_multistem",
+   "leaf": "D"
+  },
+  "Handroanthus": {
+   "form": "flame_tree",
+   "leaf": "E"
+  },
+  "Harpullia": {
+   "form": "broad_round",
+   "leaf": "E"
+  },
+  "Hedycarya": {
+   "form": "small_multistem",
+   "leaf": "E"
+  },
+  "Heteromeles": {
+   "form": "small_multistem",
+   "leaf": "E"
+  },
+  "Hibiscus": {
+   "form": "small_multistem",
+   "leaf": "E"
+  },
+  "Hoheria": {
+   "form": "small_multistem",
+   "leaf": "E"
+  },
+  "Hovenia": {
+   "form": "broad_round",
+   "leaf": "D"
+  },
+  "Howea": {
+   "form": "palm_feather",
+   "leaf": "E"
+  },
+  "Hymenosporum": {
+   "form": "small_round",
+   "leaf": "E"
+  },
+  "Hyphaene": {
+   "form": "palm_fan",
+   "leaf": "E"
+  },
+  "Ilex": {
+   "form": "small_multistem",
+   "leaf": "E"
+  },
+  "Illicium": {
+   "form": "small_multistem",
+   "leaf": "E"
+  },
+  "Inga": {
+   "form": "broad_round",
+   "leaf": "E"
+  },
+  "Jacaranda": {
+   "form": "broad_round",
+   "leaf": "D"
+  },
+  "Jubaea": {
+   "form": "palm_feather",
+   "leaf": "E"
+  },
+  "Juglans": {
+   "form": "broad_round",
+   "leaf": "D"
+  },
+  "Juniperus": {
+   "form": "conical_conifer",
+   "leaf": "E"
+  },
+  "Keteleeria": {
+   "form": "conical_conifer",
+   "leaf": "E"
+  },
+  "Knightia": {
+   "form": "columnar",
+   "leaf": "E"
+  },
+  "Koelreuteria": {
+   "form": "broad_round",
+   "leaf": "D"
+  },
+  "Koompassia": {
+   "form": "tall_emergent",
+   "leaf": "E"
+  },
+  "Kunzea": {
+   "form": "small_multistem",
+   "leaf": "E"
+  },
+  "Laburnocytisus": {
+   "form": "small_round",
+   "leaf": "D"
+  },
+  "Laburnum": {
+   "form": "small_round",
+   "leaf": "D"
+  },
+  "Lagarostrobos": {
+   "form": "conical_conifer",
+   "leaf": "E"
+  },
+  "Lagerstroemia": {
+   "form": "small_round",
+   "leaf": "D"
+  },
+  "Lagunaria": {
+   "form": "broad_round",
+   "leaf": "E"
+  },
+  "Larix": {
+   "form": "conical_conifer",
+   "leaf": "D"
+  },
+  "Larrea": {
+   "form": "desert_shrub",
+   "leaf": "E"
+  },
+  "Laurelia": {
+   "form": "broad_round",
+   "leaf": "E"
+  },
+  "Laurus": {
+   "form": "small_multistem",
+   "leaf": "E"
+  },
+  "Lecythis": {
+   "form": "broad_round",
+   "leaf": "E"
+  },
+  "Leptospermum": {
+   "form": "small_multistem",
+   "leaf": "E"
+  },
+  "Leucaena": {
+   "form": "small_multistem",
+   "leaf": "E"
+  },
+  "Libocedrus": {
+   "form": "columnar_conifer",
+   "leaf": "E"
+  },
+  "Licania": {
+   "form": "broad_round",
+   "leaf": "E"
+  },
+  "Ligustrum": {
+   "form": "small_multistem",
+   "leaf": "E"
+  },
+  "Liquidambar": {
+   "form": "broad_round",
+   "leaf": "D"
+  },
+  "Liriodendron": {
+   "form": "broad_round",
+   "leaf": "D"
+  },
+  "Lithocarpus": {
+   "form": "broad_round",
+   "leaf": "E"
+  },
+  "Livistona": {
+   "form": "palm_fan",
+   "leaf": "E"
+  },
+  "Lomatia": {
+   "form": "small_multistem",
+   "leaf": "E"
+  },
+  "Lophocereus": {
+   "form": "clustered_cactus",
+   "leaf": "E"
+  },
+  "Lophomyrtus": {
+   "form": "small_multistem",
+   "leaf": "E"
+  },
+  "Lophostemon": {
+   "form": "broad_round",
+   "leaf": "E"
+  },
+  "Lophozonia": {
+   "form": "broad_round",
+   "leaf": "E"
+  },
+  "Luma": {
+   "form": "small_multistem",
+   "leaf": "E"
+  },
+  "Lysiloma": {
+   "form": "desert_broadleaf",
+   "leaf": "D"
+  },
+  "Maclura": {
+   "form": "broad_round",
+   "leaf": "D"
+  },
+  "Magnolia": {
+   "form": "broad_round",
+   "leaf": "E"
+  },
+  "Malus": {
+   "form": "small_round",
+   "leaf": "D"
+  },
+  "Mangifera": {
+   "form": "broad_round",
+   "leaf": "E"
+  },
+  "Mariosousa": {
+   "form": "desert_broadleaf",
+   "leaf": "D"
+  },
+  "Mauritia": {
+   "form": "palm_fan",
+   "leaf": "E"
+  },
+  "Maytenus": {
+   "form": "weeping",
+   "leaf": "E"
+  },
+  "Melaleuca": {
+   "form": "small_multistem",
+   "leaf": "E"
+  },
+  "Melia": {
+   "form": "broad_round",
+   "leaf": "D"
+  },
+  "Melicope": {
+   "form": "small_multistem",
+   "leaf": "E"
+  },
+  "Melicytus": {
+   "form": "small_multistem",
+   "leaf": "E"
+  },
+  "Metasequoia": {
+   "form": "conical_conifer",
+   "leaf": "D"
+  },
+  "Metrosideros": {
+   "form": "umbrella_spreading",
+   "leaf": "E"
+  },
+  "Michelia": {
+   "form": "small_multistem",
+   "leaf": "E"
+  },
+  "Micropholis": {
+   "form": "broad_round",
+   "leaf": "E"
+  },
+  "Millettia": {
+   "form": "broad_round",
+   "leaf": "E"
+  },
+  "Moringa": {
+   "form": "broad_round",
+   "leaf": "D"
+  },
+  "Morus": {
+   "form": "broad_round",
+   "leaf": "D"
+  },
+  "Myoporum": {
+   "form": "small_multistem",
+   "leaf": "E"
+  },
+  "Myrcia": {
+   "form": "small_round",
+   "leaf": "E"
+  },
+  "Myrsine": {
+   "form": "small_multistem",
+   "leaf": "E"
+  },
+  "Myrtus": {
+   "form": "small_multistem",
+   "leaf": "E"
+  },
+  "Neltuma": {
+   "form": "desert_broadleaf",
+   "leaf": "D"
+  },
+  "Neopanax": {
+   "form": "small_multistem",
+   "leaf": "E"
+  },
+  "Nerium": {
+   "form": "small_multistem",
+   "leaf": "E"
+  },
+  "Nestegis": {
+   "form": "small_multistem",
+   "leaf": "E"
+  },
+  "Notelaea": {
+   "form": "small_multistem",
+   "leaf": "E"
+  },
+  "Nothofagus": {
+   "form": "broad_round",
+   "leaf": "E"
+  },
+  "Nyssa": {
+   "form": "broad_round",
+   "leaf": "D"
+  },
+  "Oenocarpus": {
+   "form": "palm_feather",
+   "leaf": "E"
+  },
+  "Olea": {
+   "form": "small_round",
+   "leaf": "E"
+  },
+  "Olearia": {
+   "form": "small_multistem",
+   "leaf": "E"
+  },
+  "Olneya": {
+   "form": "desert_broadleaf",
+   "leaf": "D"
+  },
+  "Opuntia": {
+   "form": "cholla_opuntia",
+   "leaf": "E"
+  },
+  "Osmanthus": {
+   "form": "small_multistem",
+   "leaf": "E"
+  },
+  "Ostrya": {
+   "form": "broad_round",
+   "leaf": "D"
+  },
+  "Oxydendrum": {
+   "form": "small_round",
+   "leaf": "D"
+  },
+  "Pachycereus": {
+   "form": "columnar_cactus",
+   "leaf": "E"
+  },
+  "Papuacedrus": {
+   "form": "conical_conifer",
+   "leaf": "E"
+  },
+  "Paraserianthes": {
+   "form": "small_multistem",
+   "leaf": "E"
+  },
+  "Parkinsonia": {
+   "form": "desert_broadleaf",
+   "leaf": "D"
+  },
+  "Parrotia": {
+   "form": "broad_round",
+   "leaf": "D"
+  },
+  "Paulownia": {
+   "form": "broad_round",
+   "leaf": "D"
+  },
+  "Peltophorum": {
+   "form": "flame_tree",
+   "leaf": "D"
+  },
+  "Pennantia": {
+   "form": "small_multistem",
+   "leaf": "E"
+  },
+  "Persea": {
+   "form": "broad_round",
+   "leaf": "E"
+  },
+  "Phebalium": {
+   "form": "small_multistem",
+   "leaf": "E"
+  },
+  "Phellodendron": {
+   "form": "broad_round",
+   "leaf": "D"
+  },
+  "Phoenix": {
+   "form": "palm_feather",
+   "leaf": "E"
+  },
+  "Photinia": {
+   "form": "small_multistem",
+   "leaf": "E"
+  },
+  "Phyllocladus": {
+   "form": "conical_conifer",
+   "leaf": "E"
+  },
+  "Phyllostachys": {
+   "form": "bamboo_clump",
+   "leaf": "E"
+  },
+  "Picea": {
+   "form": "conical_conifer",
+   "leaf": "E"
+  },
+  "Pinus": {
+   "form": "conical_conifer",
+   "leaf": "E"
+  },
+  "Pistacia": {
+   "form": "broad_round",
+   "leaf": "D"
+  },
+  "Pithecellobium": {
+   "form": "rain_tree",
+   "leaf": "D"
+  },
+  "Pittosporum": {
+   "form": "small_multistem",
+   "leaf": "E"
+  },
+  "Plagianthus": {
+   "form": "broad_round",
+   "leaf": "D"
+  },
+  "Platanus": {
+   "form": "broad_round",
+   "leaf": "D"
+  },
+  "Platycladus": {
+   "form": "conical_conifer",
+   "leaf": "E"
+  },
+  "Plumeria": {
+   "form": "frangipani",
+   "leaf": "D"
+  },
+  "Podocarpus": {
+   "form": "conical_conifer",
+   "leaf": "E"
+  },
+  "Polylepis": {
+   "form": "small_multistem",
+   "leaf": "E"
+  },
+  "Pomaderris": {
+   "form": "small_multistem",
+   "leaf": "E"
+  },
+  "Pongamia": {
+   "form": "broad_round",
+   "leaf": "E"
+  },
+  "Populus": {
+   "form": "broad_round",
+   "leaf": "D"
+  },
+  "Pouteria": {
+   "form": "broad_round",
+   "leaf": "E"
+  },
+  "Prosopis": {
+   "form": "desert_broadleaf",
+   "leaf": "D"
+  },
+  "Protium": {
+   "form": "broad_round",
+   "leaf": "E"
+  },
+  "Prumnopitys": {
+   "form": "conical_conifer",
+   "leaf": "E"
+  },
+  "Prunus": {
+   "form": "small_round",
+   "leaf": "D"
+  },
+  "Pseudolarix": {
+   "form": "conical_conifer",
+   "leaf": "D"
+  },
+  "Pseudolmedia": {
+   "form": "broad_round",
+   "leaf": "E"
+  },
+  "Pseudopanax": {
+   "form": "small_multistem",
+   "leaf": "E"
+  },
+  "Pseudotsuga": {
+   "form": "conical_conifer",
+   "leaf": "E"
+  },
+  "Pseudowintera": {
+   "form": "small_multistem",
+   "leaf": "E"
+  },
+  "Pterocarya": {
+   "form": "broad_round",
+   "leaf": "D"
+  },
+  "Pterostyrax": {
+   "form": "small_round",
+   "leaf": "D"
+  },
+  "Punica": {
+   "form": "small_multistem",
+   "leaf": "E"
+  },
+  "Pyrus": {
+   "form": "broad_round",
+   "leaf": "D"
+  },
+  "Quercus": {
+   "form": "broad_round",
+   "leaf": "D"
+  },
+  "Quillaja": {
+   "form": "broad_round",
+   "leaf": "E"
+  },
+  "Radermachera": {
+   "form": "small_round",
+   "leaf": "E"
+  },
+  "Rhaphiolepis": {
+   "form": "small_multistem",
+   "leaf": "E"
+  },
+  "Rhizophora": {
+   "form": "mangrove",
+   "leaf": "E"
+  },
+  "Rhododendron": {
+   "form": "small_multistem",
+   "leaf": "E"
+  },
+  "Rhopalostylis": {
+   "form": "palm_crownshaft",
+   "leaf": "E"
+  },
+  "Rhus": {
+   "form": "small_multistem",
+   "leaf": "E"
+  },
+  "Robinia": {
+   "form": "broad_round",
+   "leaf": "D"
+  },
+  "Roystonea": {
+   "form": "palm_crownshaft",
+   "leaf": "E"
+  },
+  "Sabal": {
+   "form": "palm_fan",
+   "leaf": "E"
+  },
+  "Salix": {
+   "form": "broad_round",
+   "leaf": "D"
+  },
+  "Samanea": {
+   "form": "rain_tree",
+   "leaf": "D"
+  },
+  "Sambucus": {
+   "form": "small_multistem",
+   "leaf": "D"
+  },
+  "Schinus": {
+   "form": "weeping",
+   "leaf": "E"
+  },
+  "Sciadopitys": {
+   "form": "conical_conifer",
+   "leaf": "E"
+  },
+  "Sequoia": {
+   "form": "conical_conifer",
+   "leaf": "E"
+  },
+  "Sequoiadendron": {
+   "form": "conical_conifer",
+   "leaf": "E"
+  },
+  "Shorea": {
+   "form": "tall_emergent",
+   "leaf": "E"
+  },
+  "Simmondsia": {
+   "form": "desert_shrub",
+   "leaf": "E"
+  },
+  "Sonneratia": {
+   "form": "mangrove",
+   "leaf": "E"
+  },
+  "Sophora": {
+   "form": "small_multistem",
+   "leaf": "E"
+  },
+  "Sorbus": {
+   "form": "small_round",
+   "leaf": "D"
+  },
+  "Spathodea": {
+   "form": "flame_tree",
+   "leaf": "D"
+  },
+  "Sphaeropteris": {
+   "form": "tree_fern",
+   "leaf": "E"
+  },
+  "Stenocarpus": {
+   "form": "small_multistem",
+   "leaf": "E"
+  },
+  "Stenocereus": {
+   "form": "clustered_cactus",
+   "leaf": "E"
+  },
+  "Stewartia": {
+   "form": "small_round",
+   "leaf": "D"
+  },
+  "Styphnolobium": {
+   "form": "broad_round",
+   "leaf": "D"
+  },
+  "Styrax": {
+   "form": "small_round",
+   "leaf": "D"
+  },
+  "Swartzia": {
+   "form": "broad_round",
+   "leaf": "E"
+  },
+  "Syagrus": {
+   "form": "palm_feather",
+   "leaf": "E"
+  },
+  "Sycopsis": {
+   "form": "small_round",
+   "leaf": "E"
+  },
+  "Syringa": {
+   "form": "small_multistem",
+   "leaf": "D"
+  },
+  "Syzygium": {
+   "form": "broad_round",
+   "leaf": "E"
+  },
+  "Tabebuia": {
+   "form": "flame_tree",
+   "leaf": "E"
+  },
+  "Taiwania": {
+   "form": "conical_conifer",
+   "leaf": "E"
+  },
+  "Tamarix": {
+   "form": "feathery_multistem",
+   "leaf": "D"
+  },
+  "Taxodium": {
+   "form": "conical_conifer",
+   "leaf": "D"
+  },
+  "Taxus": {
+   "form": "conical_conifer",
+   "leaf": "E"
+  },
+  "Tecoma": {
+   "form": "small_multistem",
+   "leaf": "E"
+  },
+  "Terminalia": {
+   "form": "tiered_broadleaf",
+   "leaf": "E"
+  },
+  "Tetragastris": {
+   "form": "broad_round",
+   "leaf": "E"
+  },
+  "Thevetia": {
+   "form": "small_multistem",
+   "leaf": "E"
+  },
+  "Thuja": {
+   "form": "conical_conifer",
+   "leaf": "E"
+  },
+  "Thujopsis": {
+   "form": "conical_conifer",
+   "leaf": "E"
+  },
+  "Tilia": {
+   "form": "broad_round",
+   "leaf": "D"
+  },
+  "Tipuana": {
+   "form": "broad_round",
+   "leaf": "E"
+  },
+  "Toronia": {
+   "form": "small_multistem",
+   "leaf": "E"
+  },
+  "Trachycarpus": {
+   "form": "palm_fan",
+   "leaf": "E"
+  },
+  "Tristaniopsis": {
+   "form": "small_round",
+   "leaf": "E"
+  },
+  "Tsuga": {
+   "form": "conical_conifer",
+   "leaf": "E"
+  },
+  "Ulmus": {
+   "form": "vase_upright",
+   "leaf": "D"
+  },
+  "Umbellularia": {
+   "form": "broad_round",
+   "leaf": "E"
+  },
+  "Vachellia": {
+   "form": "umbrella_spreading",
+   "leaf": "D"
+  },
+  "Vauquelinia": {
+   "form": "small_multistem",
+   "leaf": "E"
+  },
+  "Veitchia": {
+   "form": "palm_crownshaft",
+   "leaf": "E"
+  },
+  "Viburnum": {
+   "form": "small_multistem",
+   "leaf": "E"
+  },
+  "Virgilia": {
+   "form": "small_round",
+   "leaf": "D"
+  },
+  "Virola": {
+   "form": "broad_round",
+   "leaf": "E"
+  },
+  "Vitex": {
+   "form": "broad_round",
+   "leaf": "E"
+  },
+  "Washingtonia": {
+   "form": "palm_fan",
+   "leaf": "E"
+  },
+  "Waterhousea": {
+   "form": "broad_round",
+   "leaf": "E"
+  },
+  "Weinmannia": {
+   "form": "small_multistem",
+   "leaf": "E"
+  },
+  "Wodyetia": {
+   "form": "palm_crownshaft",
+   "leaf": "E"
+  },
+  "Xanthostemon": {
+   "form": "small_round",
+   "leaf": "E"
+  },
+  "Yucca": {
+   "form": "yucca_tree",
+   "leaf": "E"
+  },
+  "Zanthoxylum": {
+   "form": "small_multistem",
+   "leaf": "E"
+  },
+  "Zelkova": {
+   "form": "vase_upright",
+   "leaf": "D"
+  },
+  "Ziziphus": {
+   "form": "small_round",
+   "leaf": "E"
+  },
+  "Dinizia": {
+   "form": "tall_emergent",
+   "leaf": "E"
+  },
+  "Dipteryx": {
+   "form": "tall_emergent",
+   "leaf": "E"
+  },
+  "Socratea": {
+   "form": "palm_crownshaft",
+   "leaf": "E"
+  },
+  "Iriartea": {
+   "form": "palm_crownshaft",
+   "leaf": "E"
+  },
+  "Adansonia": {
+   "form": "baobab",
+   "leaf": "E"
+  },
+  "Swietenia": {
+   "form": "tall_emergent",
+   "leaf": "E"
+  },
+  "Hevea": {
+   "form": "broad_round",
+   "leaf": "E"
+  },
+  "Carapa": {
+   "form": "broad_round",
+   "leaf": "E"
+  },
+  "Sclerocarya": {
+   "form": "broad_round",
+   "leaf": "E"
+  },
+  "Colophospermum": {
+   "form": "broad_round",
+   "leaf": "E"
+  },
+  "Tectona": {
+   "form": "broad_round",
+   "leaf": "E"
+  },
+  "Durio": {
+   "form": "tall_emergent",
+   "leaf": "E"
+  },
+  "Combretum": {
+   "form": "broad_round",
+   "leaf": "D"
+  },
+  "Embothrium": {
+   "form": "small_multistem",
+   "leaf": "E"
+  },
+  "Senna": {
+   "form": "small_multistem",
+   "leaf": "E"
+  },
+  "Paubrasilia": {
+   "form": "broad_round",
+   "leaf": "E"
+  },
+  "Macadamia": {
+   "form": "broad_round",
+   "leaf": "E"
+  },
+  "Pterocarpus": {
+   "form": "broad_round",
+   "leaf": "E"
+  },
+  "Cyrtophyllum": {
+   "form": "tiered_broadleaf",
+   "leaf": "E"
+  },
+  "Garcinia": {
+   "form": "broad_round",
+   "leaf": "E"
+  },
+  "Khaya": {
+   "form": "broad_round",
+   "leaf": "E"
+  },
+  "Artocarpus": {
+   "form": "broad_round",
+   "leaf": "E"
+  },
+  "Aloidendron": {
+   "form": "cabbage_tree",
+   "leaf": "E"
+  },
+  "Kigelia": {
+   "form": "broad_round",
+   "leaf": "D"
+  },
+  "Ceroxylon": {
+   "form": "palm_feather",
+   "leaf": "E"
+  },
+  "Phytolacca": {
+   "form": "umbrella_spreading",
+   "leaf": "E"
+  },
+  "Dracaena": {
+   "form": "cabbage_tree",
+   "leaf": "E"
+  },
+  "Pandanus": {
+   "form": "cabbage_tree",
+   "leaf": "E"
+  },
+  "Dryobalanops": {
+   "form": "tall_emergent",
+   "leaf": "E"
+  },
+  "Neobalanocarpus": {
+   "form": "tall_emergent",
+   "leaf": "E"
+  },
+  "Hopea": {
+   "form": "broad_round",
+   "leaf": "E"
+  },
+  "Parashorea": {
+   "form": "tall_emergent",
+   "leaf": "E"
+  },
+  "Anisoptera": {
+   "form": "tall_emergent",
+   "leaf": "E"
+  },
+  "Vatica": {
+   "form": "broad_round",
+   "leaf": "E"
+  },
+  "Cotylelobium": {
+   "form": "tall_emergent",
+   "leaf": "E"
+  },
+  "Azadirachta": {
+   "form": "broad_round",
+   "leaf": "E"
+  },
+  "Areca": {
+   "form": "palm_crownshaft",
+   "leaf": "E"
+  },
+  "Toona": {
+   "form": "broad_round",
+   "leaf": "D"
+  },
+  "Elaeagnus": {
+   "form": "small_round",
+   "leaf": "D"
+  },
+  "Averrhoa": {
+   "form": "small_round",
+   "leaf": "E"
+  },
+  "Chionanthus": {
+   "form": "small_round",
+   "leaf": "D"
+  },
+  "Gevuina": {
+   "form": "small_round",
+   "leaf": "E"
+  },
+  "Cedrela": {
+   "form": "broad_round",
+   "leaf": "D"
+  },
+  "Cotinus": {
+   "form": "small_multistem",
+   "leaf": "D"
+  },
+  "Litchi": {
+   "form": "broad_round",
+   "leaf": "E"
+  },
+  "Mespilus": {
+   "form": "small_round",
+   "leaf": "D"
+  },
+  "Tetradium": {
+   "form": "broad_round",
+   "leaf": "D"
+  },
+  "Spondias": {
+   "form": "broad_round",
+   "leaf": "D"
+  },
+  "Allocasuarina": {
+   "form": "conical_conifer",
+   "leaf": "E"
+  },
+  "Buxus": {
+   "form": "small_multistem",
+   "leaf": "E"
+  },
+  "Phillyrea": {
+   "form": "small_round",
+   "leaf": "E"
+  },
+  "Triadica": {
+   "form": "broad_round",
+   "leaf": "D"
+  },
+  "Cladrastis": {
+   "form": "broad_round",
+   "leaf": "D"
+  },
+  "Cananga": {
+   "form": "broad_round",
+   "leaf": "E"
+  },
+  "Myrica": {
+   "form": "small_round",
+   "leaf": "E"
+  },
+  "Psidium": {
+   "form": "small_multistem",
+   "leaf": "E"
+  },
+  "Hesperocyparis": {
+   "form": "conical_conifer",
+   "leaf": "E"
+  },
+  "Dracophyllum": {
+   "form": "small_multistem",
+   "leaf": "E"
+  }
+ },
+ "plants": {
+  "Agapanthus": "agapanthus",
+  "Agapanthus africanus": "agapanthus",
+  "Agapanthus praecox": "agapanthus",
+  "Ambrosia": "sagebrush",
+  "Ammophila arenaria": "marram",
+  "Andropogon gerardii": "bluestem_little",
+  "Apodasmia similis": "oioi",
+  "Aristida": "desert_bunchgrass",
+  "Artemisia": "sagebrush",
+  "Artemisia tridentata": "sagebrush",
+  "Atriplex": "sagebrush",
+  "Austroderia": "toetoe",
+  "Austroderia fulvida": "toetoe",
+  "Austroderia richardii": "toetoe",
+  "Austroderia splendens": "toetoe",
+  "Austroderia toetoe": "toetoe",
+  "Blechnum discolor": "crown_fern",
+  "Calamagrostis arenaria": "marram",
+  "Calathea": "prayer_plant",
+  "Calotropis": "calotropis",
+  "Calotropis procera": "calotropis",
+  "Carex": "woodland_sedge",
+  "Carex pensylvanica": "woodland_sedge",
+  "Carex secta": "purei",
+  "Carex sylvatica": "woodland_sedge",
+  "Cenchrus clandestinus": "kikuyu",
+  "Chamaedorea": "understorey_palm",
+  "Chionochloa": "tussock_red",
+  "Chionochloa flavescens": "tussock_red",
+  "Chionochloa rigida": "tussock_red",
+  "Chionochloa rubra": "tussock_red",
+  "Codiaeum": "croton",
+  "Codiaeum variegatum": "croton",
+  "Copiapoa": "hedgehog_cactus",
+  "Cortaderia fulvida": "toetoe",
+  "Cortaderia richardii": "toetoe",
+  "Cortaderia selloana": "pampas",
+  "Cortaderia toetoe": "toetoe",
+  "Cycas": "sago_cycad",
+  "Cycas revoluta": "sago_cycad",
+  "Dactylis glomerata": "grass_rough",
+  "Dasylirion": "sotol",
+  "Desmoschoenus spiralis": "pingao",
+  "Diplazium": "vegetable_fern",
+  "Diplazium esculentum": "vegetable_fern",
+  "Dracaena trifasciata": "snake_plant",
+  "Dryopteris": "crown_fern",
+  "Dryopteris filix-mas": "crown_fern",
+  "Echinocactus": "barrel_cactus",
+  "Echinocereus": "hedgehog_cactus",
+  "Encelia": "brittlebush",
+  "Encelia farinosa": "brittlebush",
+  "Eriophorum": "cottongrass",
+  "Eriophorum angustifolium": "cottongrass",
+  "Eriophorum vaginatum": "cottongrass",
+  "Euphorbia resinifera": "cushion_euphorbia",
+  "Ferocactus": "barrel_cactus",
+  "Festuca arundinacea": "grass_rough",
+  "Ficinia spiralis": "pingao",
+  "Geonoma": "understorey_palm",
+  "Goeppertia": "prayer_plant",
+  "Imperata": "alang_alang",
+  "Imperata cylindrica": "alang_alang",
+  "Ixora": "ixora",
+  "Ixora coccinea": "ixora",
+  "Juncus": "wiwi",
+  "Juncus edgariae": "wiwi",
+  "Kroenleinia": "barrel_cactus",
+  "Lantana": "lantana",
+  "Lantana camara": "lantana",
+  "Lolium arundinaceum": "grass_rough",
+  "Lomaria discolor": "crown_fern",
+  "Muhlenbergia rigens": "deergrass",
+  "Palicourea": "wild_coffee",
+  "Paspalum dilatatum": "paspalum",
+  "Pennisetum clandestinum": "kikuyu",
+  "Phormium": "harakeke",
+  "Phormium colensoi": "harakeke",
+  "Phormium cookianum": "harakeke",
+  "Phormium tenax": "harakeke",
+  "Poa cita": "tussock_silver",
+  "Polystichum": "sword_fern",
+  "Polystichum acrostichoides": "sword_fern",
+  "Polystichum munitum": "sword_fern",
+  "Psychotria": "wild_coffee",
+  "Pteridium": "bracken",
+  "Pteridium aquilinum": "bracken",
+  "Pteridium esculentum": "bracken",
+  "Rubus": "bramble",
+  "Rubus armeniacus": "bramble",
+  "Rubus fruticosus": "bramble",
+  "Rubus ursinus": "bramble",
+  "Ruschia": "ruschia",
+  "Ruschia spinosa": "ruschia",
+  "Salvia rosmarinus": "rosemary",
+  "Schizachyrium scoparium": "bluestem_little",
+  "Schoenoplectus": "kuawa",
+  "Schoenoplectus tabernaemontani": "kuawa",
+  "Spinifex sericeus": "spinifex",
+  "Stipagrostis": "desert_bunchgrass",
+  "Strelitzia reginae": "bird_of_paradise",
+  "Triodia": "triodia_hummock",
+  "Triodia basedowii": "triodia_hummock",
+  "Triodia pungens": "triodia_hummock",
+  "Typha": "raupo",
+  "Typha orientalis": "raupo",
+  "Vaccinium myrtillus": "bilberry"
+ },
+ "genus_fixes": {
+  "Beilschmedia": "Beilschmiedia",
+  "Buddleia": "Buddleja",
+  "Carnegia": "Carnegiea",
+  "Cercidium": "Parkinsonia",
+  "Copromsa": "Coprosma",
+  "Laburnocytissus": "Laburnocytisus",
+  "Lagerstromeria": "Lagerstroemia",
+  "Michelia": "Magnolia",
+  "Plantanus": "Platanus",
+  "Racosperma": "Acacia",
+  "Rhaphiolepsis": "Rhaphiolepis",
+  "Tecomaria": "Tecoma",
+  "Waterhousia": "Waterhousea",
+  "Dacridium": "Dacrydium",
+  "Colophospernum": "Colophospermum",
+  "Colophosperum": "Colophospermum",
+  "Embotrium": "Embothrium",
+  "Embothryum": "Embothrium",
+  "Rheedia": "Garcinia",
+  "Cerasus": "Prunus",
+  "Aria": "Sorbus",
+  "Cormus": "Sorbus",
+  "Camphora": "Cinnamomum",
+  "Pear": "Pyrus",
+  "Apple": "Malus",
+  "Crabapple": "Malus",
+  "Cherry": "Prunus",
+  "Olive": "Olea",
+  "Oak": "Quercus",
+  "Willow": "Salix",
+  "Maple": "Acer",
+  "Pine": "Pinus",
+  "Spruce": "Picea",
+  "Hackberry": "Celtis",
+  "Platane": "Platanus",
+  "Linde": "Tilia",
+  "Tilla": "Tilia",
+  "Mangueira": "Mangifera",
+  "Abacateiro": "Persea",
+  "Coconut": "Cocos",
+  "Koelreutaria": "Koelreuteria",
+  "Cinnamomun": "Cinnamomum",
+  "Cinnamonum": "Cinnamomum",
+  "Azadiracta": "Azadirachta",
+  "Mango": "Mangifera",
+  "Birch": "Betula",
+  "Linden": "Tilia",
+  "Basswood": "Tilia",
+  "Ash": "Fraxinus",
+  "Elm": "Ulmus",
+  "Walnut": "Juglans",
+  "Chestnut": "Castanea",
+  "Beech": "Fagus",
+  "Fir": "Abies",
+  "Cottonwood": "Populus",
+  "Poplar": "Populus",
+  "Mullberry": "Morus",
+  "Mulberry": "Morus",
+  "Apfel": "Malus",
+  "Chêne": "Quercus",
+  "Thuya": "Thuja",
+  "Cypressus": "Cupressus",
+  "Coqueiro": "Cocos",
+  "Jambalão": "Syzygium",
+  "Pindo": "Butia",
+  "Hesperotropsis": "Hesperocyparis",
+  "Hedlundia": "Sorbus",
+  "Scandosorbus": "Sorbus",
+  "Macromeles": "Malus"
+ },
+ "species_fixes": {
+  "Abies banksiana": "Pinus banksiana",
+  "Abies masjoani": "Abies masjoannis",
+  "Abies nephrolepsis": "Abies nephrolepis",
+  "Abies nobilis": "Abies procera",
+  "Abies nordmaniana": "Abies nordmanniana",
+  "Abies nordmanianna": "Abies nordmanniana",
+  "Acacia aroma": "Vachellia aroma",
+  "Acacia caven": "Vachellia caven",
+  "Acacia cultiformis": "Acacia cultriformis",
+  "Acacia cyanophylla": "Acacia saligna",
+  "Acacia decurens": "Acacia decurrens",
+  "Acacia farnesiana": "Vachellia farnesiana",
+  "Acacia floribuna": "Acacia floribunda",
+  "Acacia karroo": "Vachellia karroo",
+  "Acacia mearsnii": "Acacia mearnsii",
+  "Acacia negundo": "Acer negundo",
+  "Acacia podalyriaefolia": "Acacia podalyriifolia",
+  "Acacia podalyrifolia": "Acacia podalyriifolia",
+  "Acacia retinoides": "Acacia retinodes",
+  "Acacia robinia": "Robinia pseudoacacia",
+  "Acacia spectablis": "Acacia spectabilis",
+  "Acer japonica": "Acer japonicum",
+  "Acer negundo-box": "Acer negundo",
+  "Acmena ingens": "Syzygium ingens",
+  "Acmena smithii": "Syzygium smithii",
+  "Ailanthus glandulosa": "Ailanthus altissima",
+  "Albizia distachya": "Paraserianthes lophantha",
+  "Albizia lebbek": "Albizia lebbeck",
+  "Albizia lophantha": "Paraserianthes lophantha",
+  "Albizia saman": "Samanea saman",
+  "Amelanchier alniflora": "Amelanchier alnifolia",
+  "Amelanchier florida": "Amelanchier alnifolia",
+  "Amelanchier grandifolia": "Amelanchier grandiflora",
+  "Amelanchier lamarchii": "Amelanchier lamarckii",
+  "Amelanchier rotundifolia": "Amelanchier ovalis",
+  "Araucaria auraucana": "Araucaria araucana",
+  "Araucaria aurocana": "Araucaria araucana",
+  "Araucaria bidwilli": "Araucaria bidwillii",
+  "Araucaria cunninghamiana": "Araucaria cunninghamii",
+  "Araucaria excelsa": "Araucaria heterophylla",
+  "Araucaria heterophyla": "Araucaria heterophylla",
+  "Araucaria imbricata": "Araucaria araucana",
+  "Arbutus xandrachnoides": "Arbutus andrachnoides",
+  "Banksia intergifolia": "Banksia integrifolia",
+  "Bauhinia candicans": "Bauhinia forficata",
+  "Bauhinia forticata": "Bauhinia forficata",
+  "Bauhinia purpuera": "Bauhinia purpurea",
+  "Brachychiton acerifolia": "Brachychiton acerifolius",
+  "Brachychiton acerifolium": "Brachychiton acerifolius",
+  "Brachychiton gregori": "Brachychiton gregorii",
+  "Brachychiton populneum": "Brachychiton populneus",
+  "Brachychiton rosea": "Brachychiton roseus",
+  "Brachychiton rupestre": "Brachychiton rupestris",
+  "Callistemon citrinus": "Melaleuca citrina",
+  "Callistemon glaucus": "Melaleuca glauca",
+  "Callistemon linearis": "Melaleuca linearis",
+  "Callistemon pallidus": "Melaleuca pallida",
+  "Callistemon phoeniceus": "Melaleuca phoenicea",
+  "Callistemon rigidus": "Melaleuca linearis",
+  "Callistemon rugulosus": "Melaleuca rugulosa",
+  "Callistemon saligna": "Melaleuca salicina",
+  "Callistemon salignus": "Melaleuca salicina",
+  "Callistemon salingus": "Melaleuca salicina",
+  "Callistemon sieberi": "Melaleuca pityoides",
+  "Callistemon sierbi": "Melaleuca pityoides",
+  "Callistemon subulatus": "Melaleuca subulata",
+  "Callistemon viminalis": "Melaleuca viminalis",
+  "Callistemon viminallis": "Melaleuca viminalis",
+  "Carpinus caroliana": "Carpinus caroliniana",
+  "Carpinus turczaninovii": "Carpinus turczaninowii",
+  "Carya alba": "Carya tomentosa",
+  "Carya ilinoensis": "Carya illinoinensis",
+  "Carya illinionensis": "Carya illinoinensis",
+  "Carya illinoensis": "Carya illinoinensis",
+  "Carya illinoiensis": "Carya illinoinensis",
+  "Carya illioinensis": "Carya illinoinensis",
+  "Carya lacininiosa": "Carya laciniosa",
+  "Castanea vesca": "Castanea sativa",
+  "Castanea vulgaris": "Castanea sativa",
+  "Catalpa bignioides": "Catalpa bignonioides",
+  "Catalpa bignoniodes": "Catalpa bignonioides",
+  "Catalpa bignonoides": "Catalpa bignonioides",
+  "Catalpa cordifolia": "Catalpa bignonioides",
+  "Catalpa hybrida": "Catalpa erubescens",
+  "Cedrus deodora": "Cedrus deodara",
+  "Cedrus libanii": "Cedrus libani",
+  "Cercis canadersis": "Cercis canadensis",
+  "Cercis canandensis": "Cercis canadensis",
+  "Cercis reniformis": "Cercis canadensis",
+  "Cercis silliquastrum": "Cercis siliquastrum",
+  "Citrus aurantifolia": "Citrus aurantiifolia",
+  "Citrus citrinus": "Melaleuca citrina",
+  "Citrus grandis": "Citrus maxima",
+  "Citrus reshnii": "Citrus reshni",
+  "Cornus circinata": "Cornus rugosa",
+  "Cornus kausa": "Cornus kousa",
+  "Cornus kusa": "Cornus kousa",
+  "Cornus stolonifera": "Cornus sericea",
+  "Cornus venus": "Cornus kousa",
+  "Corylus avelana": "Corylus avellana",
+  "Corylus colorna": "Corylus colurna",
+  "Crataegus crusgalli": "Crataegus crus-galli",
+  "Crataegus lavallei": "Crataegus lavalleei",
+  "Erythrina indica": "Erythrina variegata",
+  "Eugenia aquea": "Syzygium aqueum",
+  "Eugenia aromatica": "Syzygium aromaticum",
+  "Eugenia australis": "Syzygium australe",
+  "Eugenia caryophyllata": "Syzygium aromaticum",
+  "Eugenia cumini": "Syzygium cumini",
+  "Eugenia jambolana": "Syzygium cumini",
+  "Eugenia jambos": "Syzygium jambos",
+  "Eugenia javanica": "Syzygium samarangense",
+  "Eugenia luehmannii": "Syzygium luehmannii",
+  "Eugenia malaccensis": "Syzygium malaccense",
+  "Eugenia michelii": "Eugenia uniflora",
+  "Eugenia myrtifolia": "Syzygium paniculatum",
+  "Eugenia oleosa": "Syzygium oleosum",
+  "Eugenia paniculata": "Syzygium paniculatum",
+  "Eugenia smithii": "Syzygium smithii",
+  "Eugenia ventenatii": "Syzygium floribundum",
+  "Fagus grandiflora": "Fagus grandifolia",
+  "Fagus sylvaticia": "Fagus sylvatica",
+  "Ficus hillii": "Ficus microcarpa",
+  "Ficus nitida": "Ficus microcarpa",
+  "Grevillea rosemarinifolia": "Grevillea rosmarinifolia",
+  "Ilex altaclarensis": "Ilex altaclerensis",
+  "Ilex alterclerensis": "Ilex altaclerensis",
+  "Juniperus media": "Juniperus pfitzeriana",
+  "Juniperus salicicola": "Juniperus silicicola",
+  "Juniperus sinensis": "Juniperus chinensis",
+  "Ligustrum japonicus": "Ligustrum japonicum",
+  "Ligustrum luciden": "Ligustrum lucidum",
+  "Ligustrum sinensis": "Ligustrum sinense",
+  "Ligustrum sinese": "Ligustrum sinense",
+  "Magnolia hypoleuca": "Magnolia obovata",
+  "Magnolia kobu": "Magnolia kobus",
+  "Magnolia liliflora": "Magnolia liliiflora",
+  "Magnolia loebnerii": "Magnolia loebneri",
+  "Magnolia quinquepeta": "Magnolia liliiflora",
+  "Magnolia soulangea": "Magnolia soulangeana",
+  "Magnolia soulangiana": "Magnolia soulangeana",
+  "Magnolia tripetale": "Magnolia tripetala",
+  "Magnolia xsoulangeana": "Magnolia soulangeana",
+  "Melaleuca disosmifolia": "Melaleuca diosmifolia",
+  "Melaleuca lanceolota": "Melaleuca lanceolata",
+  "Melaleuca leucodendra": "Melaleuca leucadendra",
+  "Melaleuca linarifolia": "Melaleuca linariifolia",
+  "Melaleuca nessophila": "Melaleuca nesophila",
+  "Melaleuca pallidus": "Melaleuca pallida",
+  "Melaleuca quarosa": "Melaleuca squarrosa",
+  "Melaleuca quinquinervia": "Melaleuca quinquenervia",
+  "Melaleuca rugulosus": "Melaleuca rugulosa",
+  "Melaleuca salignus": "Melaleuca salicina",
+  "Melaleuca stypheliodes": "Melaleuca styphelioides",
+  "Melaleuca styphelliodes": "Melaleuca styphelioides",
+  "Melaleuca stypheloides": "Melaleuca styphelioides",
+  "Melia azaderach": "Melia azedarach",
+  "Melia azederach": "Melia azedarach",
+  "Melia azeradach": "Melia azedarach",
+  "Melia azerdarach": "Melia azedarach",
+  "Michelia alba": "Magnolia alba",
+  "Michelia champaca": "Magnolia champaca",
+  "Michelia doltsapa": "Magnolia doltsopa",
+  "Michelia doltsopa": "Magnolia doltsopa",
+  "Michelia figo": "Magnolia figo",
+  "Michelia maudiae": "Magnolia maudiae",
+  "Michelia platypetala": "Magnolia platypetala",
+  "Morus bombycis": "Morus australis",
+  "Morus platanifolia": "Morus alba",
+  "Myrcia fallax": "Myrcia splendens",
+  "Myrcia laruotteana": "Myrcia selloi",
+  "Myrcia neotomentosa": "Myrcia strigipes",
+  "Myrcia recurvata": "Myrcia ovata",
+  "Myrcia rostrata": "Myrcia splendens",
+  "Myrcia rotundifolia": "Myrcia guianensis",
+  "Myrcia subverticillaris": "Myrcia subalpestris",
+  "Olea europea": "Olea europaea",
+  "Oreodaphne californica": "Umbellularia californica",
+  "Picea omorica": "Picea omorika",
+  "Picea pugens": "Picea pungens",
+  "Picea punges": "Picea pungens",
+  "Pinus austriaca": "Pinus nigra",
+  "Pinus laricio": "Pinus nigra",
+  "Pinus nigricans": "Pinus nigra",
+  "Pinus pallasiana": "Pinus nigra",
+  "Pinus salzmannii": "Pinus nigra",
+  "Pinus silvestris": "Pinus sylvestris",
+  "Pinus sylvatica": "Pinus sylvestris",
+  "Poinciana regia": "Delonix regia",
+  "Populus canadiensis": "Populus canadensis",
+  "Populus xcanadensis": "Populus canadensis",
+  "Prunus accolade": "Prunus sargentii",
+  "Prunus atropurpurea": "Prunus cerasifera",
+  "Prunus blierana": "Prunus blireana",
+  "Prunus blireiana": "Prunus blireana",
+  "Prunus kanzan": "Prunus serrulata",
+  "Prunus kwanzan": "Prunus serrulata",
+  "Prunus lannesiana": "Prunus serrulata",
+  "Prunus pisardii": "Prunus cerasifera",
+  "Prunus pissardi": "Prunus cerasifera",
+  "Prunus pissardii": "Prunus cerasifera",
+  "Prunus sato-zakura": "Prunus serrulata",
+  "Prunus subhertilla": "Prunus subhirtella",
+  "Prunus subhirthella": "Prunus subhirtella",
+  "Prunus xblireana": "Prunus blireana",
+  "Pseudotsuga douglasii": "Pseudotsuga menziesii",
+  "Pseudotsuga mensziesii": "Pseudotsuga menziesii",
+  "Pseudotsuga taxifolia": "Pseudotsuga menziesii",
+  "Pyrus betulaefolia": "Pyrus betulifolia",
+  "Pyrus callerana": "Pyrus calleryana",
+  "Pyrus calleriana": "Pyrus calleryana",
+  "Pyrus calleryanna": "Pyrus calleryana",
+  "Pyrus usseriensis": "Pyrus ussuriensis",
+  "Quercus biicolor": "Quercus bicolor",
+  "Quercus bimondorum": "Quercus bimundorum",
+  "Quercus bivoviana": "Quercus bivoniana",
+  "Quercus borealis": "Quercus rubra",
+  "Quercus castaenifolia": "Quercus castaneifolia",
+  "Quercus castneifolia": "Quercus castaneifolia",
+  "Quercus comptonae": "Quercus comptoniae",
+  "Quercus engelmanii": "Quercus engelmannii",
+  "Quercus leucotichophora": "Quercus leucotrichophora",
+  "Quercus macrolepsis": "Quercus macrolepis",
+  "Quercus palustrus": "Quercus palustris",
+  "Quercus pedunculata": "Quercus robur",
+  "Quercus petrea": "Quercus petraea",
+  "Quercus phillyraeoides": "Quercus phillyreoides",
+  "Quercus phylleroides": "Quercus phillyreoides",
+  "Quercus prinus": "Quercus montana",
+  "Quercus rhysophylla": "Quercus rysophylla",
+  "Quercus rubrum": "Quercus rubra",
+  "Quercus rysophyllla": "Quercus rysophylla",
+  "Quercus sargenti": "Quercus sargentii",
+  "Quercus warrei": "Quercus warei",
+  "Salix appenticulata": "Salix appendiculata",
+  "Salix chrysocoma": "Salix sepulcralis",
+  "Salix eleagnos": "Salix elaeagnos",
+  "Salix pentendra": "Salix pentandra",
+  "Salix tortuosa": "Salix matsudana",
+  "Salix xreichardtii": "Salix reichardtii",
+  "Sambucus caerulea": "Sambucus cerulea",
+  "Sambucus glauca": "Sambucus cerulea",
+  "Sambucus nigrum": "Sambucus nigra",
+  "Sambucus peruvianus": "Sambucus peruviana",
+  "Schinus dependans": "Schinus polygama",
+  "Schinus dependens": "Schinus polygama",
+  "Schinus latifolius": "Schinus latifolia",
+  "Schinus lentiscifolius": "Schinus lentiscifolia",
+  "Schinus polygamus": "Schinus polygama",
+  "Schinus terebinthifolius": "Schinus terebinthifolia",
+  "Schinus terebintifolius": "Schinus terebinthifolia",
+  "Sequoia gigantea": "Sequoiadendron giganteum",
+  "Sequoia giganteum": "Sequoiadendron giganteum",
+  "Sequoia wellingtonia": "Sequoiadendron giganteum",
+  "Sophora japonica": "Styphnolobium japonicum",
+  "Sophora microhylla": "Sophora microphylla",
+  "Syringa amurense": "Syringa amurensis",
+  "Syringa japonica": "Syringa reticulata",
+  "Syringa japonicum": "Syringa reticulata",
+  "Syringa pekinense": "Syringa pekinensis",
+  "Syringa vulgare": "Syringa vulgaris",
+  "Syzygium jambolanum": "Syzygium cumini",
+  "Syzygium leuhmannii": "Syzygium luehmannii",
+  "Syzygium paniculata": "Syzygium paniculatum",
+  "Tecoma capense": "Tecoma capensis",
+  "Tecomaria capensis": "Tecoma capensis",
+  "Tetranthera californica": "Umbellularia californica",
+  "Thuja gigantea": "Thuja plicata",
+  "Thuja orientalis": "Platycladus orientalis",
+  "Thuja plicatum": "Thuja plicata",
+  "Tsuga candensis": "Tsuga canadensis",
+  "Waterhousea floribunda": "Syzygium floribundum",
+  "Swietenia macrophilla": "Swietenia macrophylla",
+  "Swietenia mahogani": "Swietenia mahagoni",
+  "Hevea braziliensis": "Hevea brasiliensis",
+  "Carapa guyanensis": "Carapa guianensis",
+  "Dacrydium cupressimum": "Dacrydium cupressinum",
+  "Dacrydium cupressium": "Dacrydium cupressinum",
+  "Fitzroya cupresoides": "Fitzroya cupressoides",
+  "Fitzroya cupressiodes": "Fitzroya cupressoides",
+  "Eucalyptus regans": "Eucalyptus regnans",
+  "Eucalyptus regnens": "Eucalyptus regnans",
+  "Eucalyptus deglupa": "Eucalyptus deglupta",
+  "Eucalyptus degulpta": "Eucalyptus deglupta",
+  "Acacia xanthophloea": "Vachellia xanthophloea",
+  "Ficus religiousa": "Ficus religiosa",
+  "Ficus religosa": "Ficus religiosa",
+  "Ficus religiosum": "Ficus religiosa",
+  "Ficus religeosa": "Ficus religiosa",
+  "Acacia xanthoploaea": "Vachellia xanthophloea",
+  "Acacia xanthophlaea": "Vachellia xanthophloea",
+  "Vachellia xanthophlaea": "Vachellia xanthophloea",
+  "Vachellia xanthophlea": "Vachellia xanthophloea",
+  "Sclerocarya caffra": "Sclerocarya birrea",
+  "Poupartia caffra": "Sclerocarya birrea",
+  "Spondias birrea": "Sclerocarya birrea",
+  "Sclerocarya birea": "Sclerocarya birrea",
+  "Sclerocarya birrae": "Sclerocarya birrea",
+  "Copaifera mopane": "Colophospermum mopane",
+  "Hardwickia mopane": "Colophospermum mopane",
+  "Colophospermum mopani": "Colophospermum mopane",
+  "Colophospermum mopanie": "Colophospermum mopane",
+  "Durio zibethina": "Durio zibethinus",
+  "Durio zibethicus": "Durio zibethinus",
+  "Durio zibathinus": "Durio zibethinus",
+  "Durio zibenthinus": "Durio zibethinus",
+  "Sequoiadendron giganteus": "Sequoiadendron giganteum",
+  "Sequoiadendron gigantea": "Sequoiadendron giganteum",
+  "Sequoiadendron gigantium": "Sequoiadendron giganteum",
+  "Sequoiadendron giganteaum": "Sequoiadendron giganteum",
+  "Wellingtonia gigantea": "Sequoiadendron giganteum",
+  "Sequoiadendron wellingtonia": "Sequoiadendron giganteum",
+  "Quercus occidentalis": "Quercus suber",
+  "Combretum primigenum": "Combretum imberbe",
+  "Embothrium coccinium": "Embothrium coccineum",
+  "Embothrium coccinea": "Embothrium coccineum",
+  "Embothrium coccineus": "Embothrium coccineum",
+  "Cathartocarpus fistula": "Cassia fistula",
+  "Bactyrilobium fistula": "Cassia fistula",
+  "Cassia fistola": "Cassia fistula",
+  "Cassia fistulosa": "Cassia fistula",
+  "Cassia renigera": "Cassia javanica",
+  "Cassia siamea": "Senna siamea",
+  "Cassia spectabilis": "Senna spectabilis",
+  "Cassia excelsa": "Senna spectabilis",
+  "Cassia sophera": "Senna sophera",
+  "Cassia surattensis": "Senna surattensis",
+  "Cassia didymobotrya": "Senna didymobotrya",
+  "Cassia corymbosa": "Senna corymbosa",
+  "Cassia bicapsularis": "Senna bicapsularis",
+  "Cassia artemisioides": "Senna artemisioides",
+  "Cassia multiglandulosa": "Senna multiglandulosa",
+  "Cassia candolleana": "Senna candolleana",
+  "Cassia alata": "Senna alata",
+  "Cassia occidentalis": "Senna occidentalis",
+  "Cassia pendula": "Senna pendula",
+  "Caesalpinia echinata": "Paubrasilia echinata",
+  "Macadamia integrafolia": "Macadamia integrifolia",
+  "Macadamia tetraphyla": "Macadamia tetraphylla",
+  "Macadamia tetraphilla": "Macadamia tetraphylla",
+  "Pterocarpus indica": "Pterocarpus indicus",
+  "Pterocarpus indicum": "Pterocarpus indicus",
+  "Pterocarpus echinatus": "Pterocarpus indicus",
+  "Pterocarpus blancoi": "Pterocarpus indicus",
+  "Pterocarpus carolinensis": "Pterocarpus indicus",
+  "Pterocarpus flavus": "Pterocarpus indicus",
+  "Pterocarpus klemmei": "Pterocarpus indicus",
+  "Pterocarpus luteus": "Pterocarpus indicus",
+  "Pterocarpus obtusatus": "Pterocarpus indicus",
+  "Pterocarpus pallidus": "Pterocarpus indicus",
+  "Pterocarpus papuana": "Pterocarpus indicus",
+  "Pterocarpus papuanus": "Pterocarpus indicus",
+  "Pterocarpus pubescens": "Pterocarpus indicus",
+  "Pterocarpus saxatilis": "Pterocarpus indicus",
+  "Pterocarpus wallichii": "Pterocarpus indicus",
+  "Pterocarpus zollingeri": "Pterocarpus indicus",
+  "Fagraea fragrans": "Cyrtophyllum fragrans",
+  "Fagraea peregrina": "Cyrtophyllum fragrans",
+  "Fagraea ridleyi": "Cyrtophyllum fragrans",
+  "Cyrtophyllum peregrinum": "Cyrtophyllum fragrans",
+  "Fagrea fragrans": "Cyrtophyllum fragrans",
+  "Fagraea fragans": "Cyrtophyllum fragrans",
+  "Cyrtophyllum fragans": "Cyrtophyllum fragrans",
+  "Garcinia mangostena": "Garcinia mangostana",
+  "Garcinia mangostiana": "Garcinia mangostana",
+  "Garcinia mangosteen": "Garcinia mangostana",
+  "Carcinia mangostiana": "Garcinia mangostana",
+  "Rheedia madruno": "Garcinia madruno",
+  "Rheedia brasiliensis": "Garcinia brasiliensis",
+  "Rheedia macrophylla": "Garcinia macrophylla",
+  "Garcinia mestoni": "Garcinia mestonii",
+  "Garcinia tinctoria": "Garcinia xanthochymus",
+  "Artocarpus heterophylla": "Artocarpus heterophyllus",
+  "Artocarpus heterophylus": "Artocarpus heterophyllus",
+  "Artocarpus heterophyllous": "Artocarpus heterophyllus",
+  "Artocarpus hetrophyllus": "Artocarpus heterophyllus",
+  "Artocarpus jaca": "Artocarpus heterophyllus",
+  "Artocarpus integra": "Artocarpus heterophyllus",
+  "Artocarpus brasiliensis": "Artocarpus heterophyllus",
+  "Artocarpus philippensis": "Artocarpus heterophyllus",
+  "Artocarpus nanca": "Artocarpus heterophyllus",
+  "Artocarpus maximus": "Artocarpus heterophyllus",
+  "Artocarpus communis": "Artocarpus altilis",
+  "Artocarpus incisus": "Artocarpus altilis",
+  "Artocarpus incisa": "Artocarpus altilis",
+  "Artocarpus incisifolius": "Artocarpus altilis",
+  "Artocarpus altillis": "Artocarpus altilis",
+  "Artocarpus altiles": "Artocarpus altilis",
+  "Artocarpus atilis": "Artocarpus altilis",
+  "Pinus thunbergiana": "Pinus thunbergii",
+  "Pinus thunbergi": "Pinus thunbergii",
+  "Ficus sycamorus": "Ficus sycomorus",
+  "Ficus sycamores": "Ficus sycomorus",
+  "Ficus sycomora": "Ficus sycomorus",
+  "Ficus sycomorous": "Ficus sycomorus",
+  "Ficus sycamore": "Ficus sycomorus",
+  "Ficus gnaphalocarpa": "Ficus sycomorus",
+  "Ficus trachyphylla": "Ficus sycomorus",
+  "Sycomorus antiquorum": "Ficus sycomorus",
+  "Swietenia senegalensis": "Khaya senegalensis",
+  "Khaya senegalenses": "Khaya senegalensis",
+  "Khaya senegalansis": "Khaya senegalensis",
+  "Khaya senegalensi": "Khaya senegalensis",
+  "Khaya ivoriensis": "Khaya ivorensis",
+  "Vatica robusta": "Shorea robusta",
+  "Dryobalanops robusta": "Shorea robusta",
+  "Shorea robustra": "Shorea robusta",
+  "Shoria robusta": "Shorea robusta",
+  "Aloe dichotoma": "Aloidendron dichotomum",
+  "Chorisia speciosa": "Ceiba speciosa",
+  "Acacia tortilis": "Vachellia tortilis",
+  "Styphnolobium japonica": "Styphnolobium japonicum",
+  "Koelreuteria paniculatum": "Koelreuteria paniculata",
+  "Koelreuteria henryi": "Koelreuteria elegans",
+  "Koelreuteria formosana": "Koelreuteria elegans",
+  "Cinnamomum camphorum": "Cinnamomum camphora",
+  "Cinnamomum officinarum": "Cinnamomum camphora",
+  "Cinnamomum zeylanicum": "Cinnamomum verum",
+  "Persea gratissima": "Persea americana",
+  "Persea drymifolia": "Persea americana",
+  "Zelkova crenata": "Zelkova carpinifolia",
+  "Zelkova serrulata": "Zelkova serrata",
+  "Zelkova seratta": "Zelkova serrata",
+  "Chamaecyparis nootkensis": "Chamaecyparis nootkatensis",
+  "Chamaecyparis psifera": "Chamaecyparis pisifera",
+  "Chamaecyparis squarrosa": "Chamaecyparis pisifera",
+  "Chamaecyparis lawsonia": "Chamaecyparis lawsoniana",
+  "Chamaecyparis funebris": "Cupressus funebris",
+  "Larix leptolepis": "Larix kaempferi",
+  "Larix eurolepsis": "Larix eurolepis",
+  "Larix russica": "Larix sibirica",
+  "Larix europaea": "Larix decidua",
+  "Larix dahurica": "Larix gmelinii",
+  "Metasequoia glyplostroboides": "Metasequoia glyptostroboides",
+  "Metasequoia glypotostroboides": "Metasequoia glyptostroboides",
+  "Metasequoia glyptostoboides": "Metasequoia glyptostroboides",
+  "Metasequoia glyptostrobioides": "Metasequoia glyptostroboides",
+  "Metasequoia glyptostroboide": "Metasequoia glyptostroboides",
+  "Paulownia imperialis": "Paulownia tomentosa",
+  "Paulownia fortunie": "Paulownia fortunei",
+  "Pterocarya caucasica": "Pterocarya fraxinifolia",
+  "Pterocarya frassinifolia": "Pterocarya fraxinifolia",
+  "Pterocarya stepnotera": "Pterocarya stenoptera",
+  "Pterocarya rehderana": "Pterocarya rehderiana",
+  "Melia azadirachta": "Azadirachta indica",
+  "Antelaea azadirachta": "Azadirachta indica",
+  "Tipuana speciosa": "Tipuana tipu",
+  "Machaerium tipa": "Tipuana tipu",
+  "Azadirachta indika": "Azadirachta indica",
+  "Tipuana tipa": "Tipuana tipu",
+  "Tipuana tippu": "Tipuana tipu",
+  "Allocasuarina verticulata": "Allocasuarina verticillata",
+  "Casuarina verticillata": "Allocasuarina verticillata",
+  "Casuarina quadrivalvis": "Allocasuarina verticillata",
+  "Allocasuarina stricta": "Allocasuarina verticillata",
+  "Casuarina littoralis": "Allocasuarina littoralis",
+  "Casuarina torulosa": "Allocasuarina torulosa",
+  "Allocasuarina leuhmannii": "Allocasuarina luehmannii",
+  "Allocasuarina luehannii": "Allocasuarina luehmannii",
+  "Casuarina luehmannii": "Allocasuarina luehmannii",
+  "Allocasuarina cunninghamiana": "Casuarina cunninghamiana",
+  "Allocasuarina cunninghami": "Casuarina cunninghamiana",
+  "Allocasuarina cunninghamii": "Casuarina cunninghamiana",
+  "Casuarina cunninghamii": "Casuarina cunninghamiana",
+  "Allocasuarina glauca": "Casuarina glauca",
+  "Tristania conferta": "Lophostemon confertus",
+  "Tristania suaveolens": "Lophostemon suaveolens",
+  "Lophostemon confertusersica": "Lophostemon confertus",
+  "Lophostemon confertusting": "Lophostemon confertus",
+  "Lophostemon conferta": "Lophostemon confertus",
+  "Lophostemon confertis": "Lophostemon confertus",
+  "Nothofagus antartica": "Nothofagus antarctica",
+  "Nothofagus nervosa": "Nothofagus alpina",
+  "Nothofagus procera": "Nothofagus alpina",
+  "Nothofagus dombeyii": "Nothofagus dombeyi",
+  "Nothofagus obliquua": "Nothofagus obliqua",
+  "Myrceugenella apiculata": "Luma apiculata",
+  "Luma apiculatum": "Luma apiculata",
+  "Maytenus chilensis": "Maytenus boaria",
+  "Parrotia persicaum": "Parrotia persica",
+  "Quillaja smegmadermos": "Quillaja saponaria",
+  "Quillaja molinae": "Quillaja saponaria",
+  "Ailanthus flavescens": "Toona sinensis",
+  "Angophora cordifolia": "Angophora hispida",
+  "Angophora intermedia": "Angophora floribunda",
+  "Angophora lanceolata": "Angophora costata",
+  "Broussonetia papirifera": "Broussonetia papyrifera",
+  "Cedrela sinensis": "Toona sinensis",
+  "Diospyros chinensis": "Diospyros kaki",
+  "Diospyros kaempferi": "Diospyros kaki",
+  "Diospyros roxburghii": "Diospyros kaki",
+  "Diospyros schi-tse": "Diospyros kaki",
+  "Diospyros schitze": "Diospyros kaki",
+  "Diospyros sinensis": "Diospyros kaki",
+  "Diospyros virginiaca": "Diospyros virginiana",
+  "Handroanthus impetiginosum": "Handroanthus impetiginosus",
+  "Hibiscus patersonii": "Lagunaria patersonia",
+  "Hibiscus patersonius": "Lagunaria patersonia",
+  "Laguna patersonia": "Lagunaria patersonia",
+  "Lagunaea patersonia": "Lagunaria patersonia",
+  "Lagunaria partesonii": "Lagunaria patersonia",
+  "Lagunaria patersonii": "Lagunaria patersonia",
+  "Lagunaria pattersonia": "Lagunaria patersonia",
+  "Lagunaria pattersonii": "Lagunaria patersonia",
+  "Lagunaria petersonii": "Lagunaria patersonia",
+  "Metrosideros hispida": "Angophora hispida",
+  "Morus papyrifera": "Broussonetia papyrifera",
+  "Papyrius papyrifera": "Broussonetia papyrifera",
+  "Tabebuia alba": "Handroanthus albus",
+  "Tabebuia argentea": "Tabebuia aurea",
+  "Tabebuia avellanedae": "Handroanthus impetiginosus",
+  "Tabebuia caraiba": "Tabebuia aurea",
+  "Tabebuia chrysantha": "Handroanthus chrysanthus",
+  "Tabebuia chrysotricha": "Handroanthus chrysotrichus",
+  "Tabebuia guayacan": "Handroanthus guayacan",
+  "Tabebuia heptaphylla": "Handroanthus heptaphyllus",
+  "Tabebuia impetiginosa": "Handroanthus impetiginosus",
+  "Tabebuia ipe": "Handroanthus heptaphyllus",
+  "Tabebuia ochracea": "Handroanthus ochraceus",
+  "Tabebuia serratifolia": "Handroanthus serratifolius",
+  "Tabebuia umbellata": "Handroanthus umbellatus",
+  "Tecoma rosea": "Tabebuia rosea",
+  "Toona serrata": "Toona sinensis",
+  "Biota orientalis": "Platycladus orientalis",
+  "Platycladus stricta": "Platycladus orientalis",
+  "Thuja chengii": "Platycladus orientalis",
+  "Platycladus orientale": "Platycladus orientalis",
+  "Libocedrus decurrens": "Calocedrus decurrens",
+  "Heyderia decurrens": "Calocedrus decurrens",
+  "Thuja decurrens": "Calocedrus decurrens",
+  "Calocedrus decurens": "Calocedrus decurrens",
+  "Cercidiphyllum japonica": "Cercidiphyllum japonicum",
+  "Cercidiphyllum japonicus": "Cercidiphyllum japonicum",
+  "Cercidiphyllum sinense": "Cercidiphyllum japonicum",
+  "Gymnocladus dioica": "Gymnocladus dioicus",
+  "Gymnocladus dioicum": "Gymnocladus dioicus",
+  "Gymnocladus canadensis": "Gymnocladus dioicus",
+  "Guilandina dioica": "Gymnocladus dioicus",
+  "Elaeagnus angustifolius": "Elaeagnus angustifolia",
+  "Elaeagnus angustifolium": "Elaeagnus angustifolia",
+  "Elaeagnus orientalis": "Elaeagnus angustifolia",
+  "Cryptomeria japonicum": "Cryptomeria japonica",
+  "Cryptomeria japonika": "Cryptomeria japonica",
+  "Cupressus japonica": "Cryptomeria japonica"
+ }
+}

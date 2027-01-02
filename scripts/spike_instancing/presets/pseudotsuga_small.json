@@ -1,0 +1,50 @@
+{
+  "_note": "Young Douglas fir (Pseudotsuga menziesii) 3-12 m, as planted in parks and gardens: EZ-Tree 'Pine Small' with a straight trunk, 64 near-horizontal branches at 100 deg from 4% of the height so the crown reaches the ground, shorter branches (6.2 on a 20 trunk) and smaller needle cards (30 x 0.8): a dense, regular 'Christmas tree' cone. H/W 1.74. Seed 12345 (genus batch 7, ADR 0111).",
+  "branch": {
+    "levels": 1,
+    "length": {
+      "0": 20,
+      "1": 6.2
+    },
+    "radius": {
+      "0": 0.45,
+      "1": 0.45
+    },
+    "angle": {
+      "1": 100
+    },
+    "children": {
+      "0": 64
+    },
+    "start": {
+      "1": 0.04
+    },
+    "gnarliness": {
+      "0": 0.0,
+      "1": 0.05
+    },
+    "force": {
+      "direction": {
+        "x": 0,
+        "y": 1,
+        "z": 0
+      },
+      "strength": 0.006
+    },
+    "sections": {
+      "0": 10,
+      "1": 5
+    },
+    "segments": {
+      "0": 6,
+      "1": 4
+    }
+  },
+  "leaves": {
+    "count": 30,
+    "size": 0.8,
+    "angle": 40,
+    "start": 0.03,
+    "sizeVariance": 0.3
+  }
+}

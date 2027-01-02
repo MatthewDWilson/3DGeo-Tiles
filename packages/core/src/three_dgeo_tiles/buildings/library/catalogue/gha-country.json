@@ -1,0 +1,182 @@
+{
+ "credits": [
+  "3DGeo-Tiles building style library"
+ ],
+ "licence": "CC-BY-4.0",
+ "looks": {
+  "gha-apartment-tower": {
+   "description": "The twelve- to twenty-storey apartment towers of central Accra: rendered concrete with glazed balconies.",
+   "evidence": "Writer's general knowledge: modern towers and apartment blocks are mentioned for Accra (gha-14) and not described. Unchanged from the first draft.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/GHA.md: gha-14"
+  },
+  "gha-block-bungalow": {
+   "description": "The owner-built family bungalow: rendered and painted sandcrete block, sliding or louvre windows behind grilles, a hipped or gabled aluminium-sheet roof and a front porch.",
+   "evidence": "Detached houses are 63.3% of dwellings and cement block or concrete 64.1% of walls (gha-1); 73.9% of structures are detached with a ground floor only (gha-2). Weight raised from 0.22 to 0.27. Asbestos sheet added to the roof (8.8% of roofs, 24% in Greater Accra). Painted render and coloured sheet on new houses from gha-4; sliding glass windows from gha-6. The hipped form is judgement. Sizes, windows and every colour are judgement; no photograph could be viewed.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/GHA.md: gha-1, gha-2, gha-4, gha-6, gha-9"
+  },
+  "gha-block-warehouse": {
+   "description": "The usual warehouse or small factory: rendered or bare block walls with high-level vent blocks, steel trusses and a sheet roof, big steel doors.",
+   "evidence": "Writer's general knowledge: the survey found a count of industrial buildings (gha-7) and a list of Tema's industries (gha-13), no description. Unchanged from the first draft.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/GHA.md: gha-7, gha-13"
+  },
+  "gha-commercial-block": {
+   "description": "The four- to six-storey town-centre block of shops and offices: a rendered concrete frame with wide windows of blue or bronze tinted glass and signboards.",
+   "evidence": "Writer's general knowledge: the survey found no source that describes offices. Unchanged from the first draft.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/GHA.md: gha-14"
+  },
+  "gha-compound-house": {
+   "description": "The compound house, home to several households: rows of single rooms with a veranda facing a shared courtyard on three sides, sandcrete block or rendered mud, louvre windows, low rusted sheet roofs.",
+   "evidence": "Compound rooms are 20.9% of dwelling units in 2021, down from 44.5% in 2000 and 51.5% in 2010, and hardly built now (gha-1, gha-3). Weight cut from 0.27 to 0.18; a compound holds many units, so its share of buildings is lower still. Form from gha-3 and gha-5. Asbestos sheet added to the roof (gha-1, gha-4). Sizes, windows and every colour are judgement; no photograph could be viewed.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/GHA.md: gha-1, gha-3, gha-4, gha-5"
+  },
+  "gha-container-shop": {
+   "description": "A shop in a converted shipping container or a welded metal box on the road verge or a pavement, singly or in rows.",
+   "evidence": "Metal containers are 785,986 structures, 8.0% of the total and 13.0% in towns; about 14% of containers, kiosks and wooden structures are lived in (gha-2). Siting from gha-10 and gha-11. Weight raised from 0.18 to 0.28. Sizes, windows and every colour are judgement; no photograph could be viewed.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/GHA.md: gha-2, gha-10, gha-11"
+  },
+  "gha-estate-flats": {
+   "description": "Four-storey walk-up blocks built in groups by the pension fund and the state from the 1970s on, with open stair wells and a low-pitched sheet roof.",
+   "evidence": "Flats are 3.1% of dwellings, 4.6% in towns (gha-1); 45,539 detached structures have two or more upper floors (gha-2). The weight among apartment looks is judgement. Sizes, windows and every colour are judgement; no photograph could be viewed.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/GHA.md: gha-1, gha-2"
+  },
+  "gha-estate-house": {
+   "description": "The repeated two- and three-bedroom bungalow of the state and private housing estates.",
+   "evidence": "State-built housing is described for Tema (gha-13); estate developers own 0.3% of occupied dwellings (gha-1). Weight 0.07 to 0.06 on judgement. Sizes, windows and every colour are judgement; no photograph could be viewed.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/GHA.md: gha-1, gha-13"
+  },
+  "gha-estate-semi": {
+   "description": "The pair: semi-detached bungalows of the state, company and pension-fund estates.",
+   "evidence": "Semi-detached houses are 8.0% of dwellings, and 89% of semi-detached structures have a ground floor only (gha-1, gha-2). Weight raised from 0.18 to 0.35. Sizes, windows and every colour are judgement; no photograph could be viewed.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/GHA.md: gha-1, gha-2"
+  },
+  "gha-modern-apartments": {
+   "description": "The five- to eight-storey apartment block of the better-off districts of Accra: white and grey render, large sliding windows and glass balustrades.",
+   "evidence": "Modern apartment blocks are mentioned for Accra (gha-14); 11,252 detached structures in the country have three or more upper floors (gha-2). Weight cut from 0.20 to 0.12. Sizes, windows and every colour are judgement; no photograph could be viewed.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/GHA.md: gha-2, gha-14"
+  },
+  "gha-mud-house-zinc": {
+   "description": "The village and old-quarter house of the forest and coastal belt: coursed mud (atakpame) or mud brick, the base often cement-plastered, timber shutters, a rusted two-pitch sheet roof.",
+   "evidence": "Mud brick or earth walls are 29.6% of dwellings and 56.4% of rural ones, under metal sheet (gha-1); building methods from gha-4. Weight raised from 0.14 to 0.22. Sizes, windows and every colour are judgement; no photograph could be viewed.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/GHA.md: gha-1, gha-4"
+  },
+  "gha-mud-thatch-house": {
+   "description": "The rectangular mud or wattle-and-daub house under grass or palm thatch, of remoter forest, Volta and savanna villages.",
+   "evidence": "Thatch is 6.8% of rural roofs, most in Savannah, North East, Northern and Bono East (gha-1). Weight cut from 0.15 to 0.08. Steep pitch from gha-15. Sizes, windows and every colour are judgement; no photograph could be viewed.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/GHA.md: gha-1, gha-15"
+  },
+  "gha-multi-storey-compound": {
+   "description": "Three- and four-storey rooming blocks of Kumasi and central Accra with rooms opening on continuous verandas at every floor and shops at street level.",
+   "evidence": "The multi-storey compound house with many rooms, Kumasi's tenement type (gha-4). Weight 0.20 to 0.23 on judgement. Sizes, windows and every colour are judgement; no photograph could be viewed.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/GHA.md: gha-2, gha-4"
+  },
+  "gha-northern-compound": {
+   "description": "The savanna compound of the northern regions: mud-walled rooms round a yard, now mostly under low metal sheet roofs, with some thatch and a few flat mud roofs left.",
+   "evidence": "Mud walls are 55 to 85% of dwellings in the five northern regions; their roofs are 67 to 88% metal sheet, 3 to 21% thatch and at most 5% mud (gha-1). Weight raised from 0.05 to 0.09 and the roof changed from flat to a low sheet roof. Sizes, windows and every colour are judgement; no photograph could be viewed.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/GHA.md: gha-1"
+  },
+  "gha-northern-farm-compound": {
+   "description": "Rectangular rooms of a savanna farm compound in the northern regions, mud-walled, with flat mud or low sheet roofs.",
+   "evidence": "As the northern compound house: mud walls, now mostly under metal sheet (gha-1). Roof changed from flat to a low sheet roof. Sizes, windows and every colour are judgement; no photograph could be viewed.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/GHA.md: gha-1"
+  },
+  "gha-old-town-row": {
+   "description": "One house of a run: the close-built plastered mud and block houses of the old coastal and market quarters, wall to wall under rusted roofs.",
+   "evidence": "Semi-detached houses are 8.0% of dwellings and terraces 0.1% of structures (gha-1, gha-2). The weight of this look among them is judgement. Sizes, windows and every colour are judgement; no photograph could be viewed.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/GHA.md: gha-1, gha-2"
+  },
+  "gha-poultry-house": {
+   "description": "A long, low poultry house: a block dwarf wall with wire mesh above, under a sheet roof with deep eaves.",
+   "evidence": "Open-sided, gabled, mesh above low walls, no wider than 8 m (gha-16): width cut from 9 m to 8 m. That poultry houses are common is the writer's general knowledge. Sizes, windows and every colour are judgement; no photograph could be viewed.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/GHA.md: gha-16"
+  },
+  "gha-row-of-rooms": {
+   "description": "The whole row: single rooms and chamber-and-hall units for rent, side by side with a narrow veranda, under a mono-pitch sheet roof.",
+   "evidence": "48.3% of occupied dwelling units have one room (gha-1); rows of rooms are not counted apart from compounds. Weight kept at 0.30 on judgement. Sizes, windows and every colour are judgement; no photograph could be viewed.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/GHA.md: gha-1"
+  },
+  "gha-store-row": {
+   "description": "A row of stores along a road or the edge of a house plot: block cells closed by steel double doors under an overhanging sheet roof, painted with a paint or telecom brand's colours.",
+   "evidence": "Writer's general knowledge: no source counts or describes block-built shops. Weight, sizes and every colour are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/GHA.md: no source describes this type"
+  },
+  "gha-storey-compound": {
+   "description": "The storey family house of Kumasi and the older towns: two floors of rooms behind continuous verandas with moulded balustrades, shops often let into the street side, a rusted hipped roof.",
+   "evidence": "Multi-storey compound houses are Kumasi's tenement sector (gha-4); structures with upper floors are few (gha-2). Weight cut from 0.22 to 0.12. Sizes, windows and every colour are judgement; no photograph could be viewed.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/GHA.md: gha-2, gha-4"
+  },
+  "gha-storey-house": {
+   "description": "The two-storey family house of the newer suburbs: rendered block, a columned porch with a balcony above, balustrades, a hipped coloured-sheet or stone-coated roof.",
+   "evidence": "Weight cut from 0.12 to 0.05: only 3.6% of conventional detached and semi-detached structures have one upper floor and 0.7% more than one (gha-2). Sizes, windows and every colour are judgement; no photograph could be viewed.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/GHA.md: gha-2"
+  },
+  "gha-storey-shop-building": {
+   "description": "A two- to four-storey commercial building on a main road with shops below and offices or rooms off balconies above.",
+   "evidence": "Writer's general knowledge: no source counts or describes block-built shops. Weight, sizes and every colour are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/GHA.md: no source describes this type"
+  },
+  "gha-timber-kiosk": {
+   "description": "A small shop or store of timber boards under a low sheet roof, painted or bare, on a road edge or in a yard.",
+   "evidence": "New look: wooden structures are 950,057 (9.7% of structures) and kiosks 273,372 (2.8%) in 2021 (gha-2); the first draft drew them as metal containers. Weight 0.14, lower than their count because many are too small to be mapped. Sizes, windows and every colour are judgement; no photograph could be viewed.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/GHA.md: gha-2"
+  },
+  "gha-townhouse": {
+   "description": "One house of a row: the two-storey townhouses of the gated communities of Accra and Tema.",
+   "evidence": "Terraces are 7,542 structures, 0.1% of the total (gha-2). Weight cut from 0.18 to 0.08. Sizes, windows and every colour are judgement; no photograph could be viewed.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/GHA.md: gha-2"
+  },
+  "gha-unrendered-block-house": {
+   "description": "A block house lived in before it is rendered, common on the growing edges of every town.",
+   "evidence": "About 12% of structures in residential use are roofed but not completed, and 10.0% of all structures (gha-2). Weight kept at 0.13. Sizes, windows and every colour are judgement; no photograph could be viewed.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/GHA.md: gha-2"
+  },
+  "gha-unrendered-flats": {
+   "description": "A block of flats occupied in bare sandcrete block, often with the top floor unfinished.",
+   "evidence": "Flats are 3.1% of dwellings, 4.6% in towns (gha-1); 45,539 detached structures have two or more upper floors (gha-2). The weight among apartment looks is judgement. Sizes, windows and every colour are judgement; no photograph could be viewed.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/GHA.md: gha-1, gha-2"
+  },
+  "gha-village-block-house": {
+   "description": "The newer village house in sandcrete block, rendered or not, under a sheet roof.",
+   "evidence": "Rural walls are 38.3% cement block or concrete (gha-1). Weight raised from 0.20 to 0.30. Sizes, windows and every colour are judgement; no photograph could be viewed.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/GHA.md: gha-1"
+  },
+  "gha-village-mud-house": {
+   "description": "The farming family's house in the forest belt: ranges of mud rooms round a swept yard under rusted two-pitch roofs.",
+   "evidence": "Rural walls are 56.4% mud brick or earth and rural roofs 84.7% metal sheet (gha-1). Weight 0.30 to 0.28. Sizes, windows and every colour are judgement; no photograph could be viewed.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/GHA.md: gha-1, gha-4"
+  },
+  "gha-walkup-flats": {
+   "description": "The owner-built block of flats on two to four floors: rendered block, sliding windows, balconies with balustrades, an open stair and a hipped sheet roof.",
+   "evidence": "Flats are 3.1% of dwellings, 4.6% in towns (gha-1); 45,539 detached structures have two or more upper floors (gha-2). The weight among apartment looks is judgement. Sizes, windows and every colour are judgement; no photograph could be viewed.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/GHA.md: gha-1, gha-2"
+  }
+ }
+}

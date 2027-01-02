@@ -1,0 +1,12 @@
+# bgr-country (Bulgaria): version 0.2.0, revised from the survey (BGR.md); draft, not checked by a person
+- Looks: 48 (23 shared `intl-`, 25 own). Own: 7 detached, 6 attached, 4 apartment, 1 shop, 1 mid-rise, 2 industrial, 4 farm. Confidence stays low.
+- Change 1, houses are lower: the 2021 census has 55.3% of residential buildings at one floor and 37.2% at two (bgr-1). A new look, `bgr-single-storey-brick-house` (.31), stands for the older brick house with timber floors (41.7% of buildings); single-storey looks go from 25% to 52% of houses; `no_lidar` storeys now 1: .55, 2: .40, 3: .05.
+- Change 2, fewer panel blocks by count: large-panel buildings are 0.7% of residential buildings, about a sixth of the 83,382 blocks (bgr-1). The two panel looks go from .44 to .24 and the brick cooperative block from .20 to .36; blocks of six floors or more go from 62% to 34% in `no_lidar`.
+- Change 3, fewer recent buildings: buildings of 2000 to 2021 are 8.3% of the stock (bgr-1). The recent house goes from .16 to .09, recent row houses from .24 to .15, and `bgr-dark-modern-house` is dropped (no evidence, a guess in the draft).
+- Smaller changes: old village house .15 to .13 (12.7% of buildings are of stone, adobe or timber); villa-zone house .10 to .08 (villas are 5.2%); Revival house .06 to .03.
+- Strongest sources: NSI census 2021, residential buildings (bgr-1) and dwellings (bgr-2); NSI new buildings, Q1 2026 (bgr-4); one article on the old houses of the Devetaki plateau (bgr-9).
+- Still judgement: every roof form and covering, render against bare brick, all colours, windows and sizes; the whole of the row-house, shop, office, industrial and farm classes; the share of dwellings in panel blocks (not found). No photograph could be viewed.
+- A caution on weights: 45.7% of residential buildings are not lived in (52.4% in villages). The pack weights buildings as they stand, so empty village houses count.
+- Regions that would need their own pack: Sofia; the Black Sea coast (resort blocks); the Rhodopes and Balkan range (stone walls, stone-slab roofs, Revival houses); the north-west and the Danube plain (old adobe villages).
+- Materials missing: none essential. Old hand-made barrel tiles use `clay_barrel_tile`; patchwork insulation of single flats on a panel block cannot be given as a material.
+- The format cannot express: outside stairs to the upper floor; grey concrete floor bands across bare brick; a jettied upper storey; balconies glazed in flat by flat; a wall whose flats differ in colour.

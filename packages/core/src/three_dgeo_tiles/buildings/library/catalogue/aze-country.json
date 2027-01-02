@@ -1,0 +1,212 @@
+{
+ "credits": [
+  "3DGeo-Tiles building style library"
+ ],
+ "licence": "CC-BY-4.0",
+ "looks": {
+  "aze-absheron-flat-roof-house": {
+   "description": "An older village and summer house of the Absheron peninsula: a plain limestone box with a flat roof sealed with bitumen, low parapets and a shaded yard.",
+   "evidence": "Bitumen felt and tar is in the 2006 survey's list of roof materials (aze-6), so the roof occurs; no share was available. The weight is judgement, lowered from 0.10. The bitumen-sealed flat roof is drawn with the nearest roof materials. Colours and anything not named here are the writer's judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/AZE.md (aze-6)"
+  },
+  "aze-baku-courtyard-house": {
+   "description": "One house of a row in the older quarters of Baku, Ganja and the oil settlements: one or two storeys of limestone built wall to wall on the street, an arched passage to an inner yard ringed by glazed timber galleries.",
+   "evidence": "Literature: pre-1920 housing stands in the historic town centres, in poor condition (aze-2); a street of such houses fills the Commons category read, one dated 1911 (aze-21, aze-24; images not viewed). The weight is judgement, lowered from 0.30. Colours and anything not named here are the writer's judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/AZE.md (aze-2, aze-21, aze-24)"
+  },
+  "aze-brick-town-house": {
+   "description": "One house of a street in the old parts of Ganja, Sheki and Guba: thin red brick with patterned brickwork, a timber balcony over the street, a tin or tiled roof.",
+   "evidence": "Red brick is named as the old building material of Ganja (aze-13). The form and the weight are judgement. Colours and anything not named here are the writer's judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/AZE.md (aze-13)"
+  },
+  "aze-collective-livestock-shed": {
+   "description": "A long, low cattle or poultry shed of limestone block or precast panel under fibre-cement sheet.",
+   "evidence": "No source in the survey describes this look. It is the writer's general knowledge of ordinary buildings in Azerbaijan; its weight, sizes and colours are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/AZE.md (no source for this look)"
+  },
+  "aze-dark-modern-house": {
+   "description": "A new architect-designed house with dark panels or dark stone and large windows, in the costlier suburbs and seaside settlements of Baku. Rare.",
+   "evidence": "No source in the survey describes this look. It is the writer's general knowledge of ordinary buildings in Azerbaijan; its weight, sizes and colours are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/AZE.md (no source for this look)"
+  },
+  "aze-farm-household": {
+   "description": "A village household: the house with its veranda on posts and a wing holding the kitchen, store and byre along the side of the yard.",
+   "evidence": "Statistics: 94.3% of rural households live in an individual house (aze-1). Nothing was found on farm buildings; the form and the weight are judgement. Colours and anything not named here are the writer's judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/AZE.md (aze-1)"
+  },
+  "aze-hay-loft-barn": {
+   "description": "A two-level barn of the wooded foothills: a stone or timber byre below and an open boarded hay loft under a wide roof.",
+   "evidence": "No source in the survey describes this look. It is the writer's general knowledge of ordinary buildings in Azerbaijan; its weight, sizes and colours are judgement. The open sides of the loft cannot be drawn.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/AZE.md (no source for this look)"
+  },
+  "aze-limestone-block-house": {
+   "description": "The ordinary house of the Absheron settlements, Sumgait and many lowland towns: one storey of sawn limestone blocks left bare or thinly rendered, a low hipped roof of fibre-cement or metal, a glazed veranda, a stone yard wall with a metal gate.",
+   "evidence": "Statistics: 68.5% of households live in an individual house (aze-1). Literature: old houses of one and two floors with thick stone walls in two regional cities (aze-7); stone in mortar is in the 2006 survey's list of wall materials (aze-5). The weight against the other house looks and the roof are judgement. Colours and anything not named here are the writer's judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/AZE.md (aze-1, aze-5, aze-7)"
+  },
+  "aze-limestone-five-storey-block": {
+   "description": "A five-storey walk-up block of the 1960s to 1980s built of sawn limestone blocks left bare, its balconies glazed in or built out by the residents; the commonest flat in Baku, Sumgait, Ganja and Mingachevir.",
+   "evidence": "Statistics: 29.2% of households live in flats, and 71% of Baku's dwellings date from 1961-1990 (aze-1); only 7,500 residential buildings had more than five storeys in 2009 (aze-2). Literature: five-storey blocks of Absheron limestone of the late 1960s (aze-7). The split with the panel block is judgement. Colours and anything not named here are the writer's judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/AZE.md (aze-1, aze-2, aze-7)"
+  },
+  "aze-new-residential-tower": {
+   "description": "The tower of new Baku: a concrete frame of sixteen to twenty-five storeys faced in pale limestone or beige render, brown or blue tinted glass in the loggias, often a cornice or small dome on top.",
+   "evidence": "Literature: about 500 towers of 15 to 25 storeys were built in Baku in 2000-2005 (aze-2); high-rise building has gone on since (aze-10). The stone facing is judgement. Roof-top domes and cornices cannot be drawn. Colours and anything not named here are the writer's judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/AZE.md (aze-2, aze-10)"
+  },
+  "aze-new-stone-faced-block": {
+   "description": "A new block of seven to twelve storeys: a concrete frame faced in pale limestone or beige render with cornices and brown-tinted glazing, shops on the ground floor.",
+   "evidence": "Statistics: 8% of Baku's dwellings date from after 2000 (aze-1). Literature: multifamily building since 2000, mainly in Baku, Sumgait and Ganja (aze-2). The weight was lowered from 0.24 on this; the stone facing is judgement. Colours and anything not named here are the writer's judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/AZE.md (aze-1, aze-2)"
+  },
+  "aze-new-townhouse": {
+   "description": "One house of a row in a new gated estate on the edge of Baku, faced in pale stone.",
+   "evidence": "No source in the survey describes this look. It is the writer's general knowledge of ordinary buildings in Azerbaijan; its weight, sizes and colours are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/AZE.md (no source for this look)"
+  },
+  "aze-new-two-storey-house": {
+   "description": "A new house of two tall storeys faced in pale limestone or beige render with a hipped metal-tile roof, a columned entrance and an upper balcony, behind a high wall.",
+   "evidence": "Literature: new private houses of two to four floors, mostly of limestone (aze-7); individual houses were 60% of housing output in 2008 (aze-2). Statistics: about a third of dwellings date from after 1990 (aze-1). The weight was raised from 0.16 on this; the form is judgement. Colours and anything not named here are the writer's judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/AZE.md (aze-1, aze-2, aze-7)"
+  },
+  "aze-oil-boom-commercial-building": {
+   "description": "A bank, office or hotel of carved limestone from about 1900 in central Baku, three to five tall storeys with shopfronts on the ground floor.",
+   "evidence": "No source in the survey describes this look. It is the writer's general knowledge of ordinary buildings in Azerbaijan; its weight, sizes and colours are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/AZE.md (no source for this look)"
+  },
+  "aze-oil-boom-stone-block": {
+   "description": "A three or four-storey apartment house of carved limestone from the first oil boom in central Baku: tall windows, stone balconies, shops below.",
+   "evidence": "Literature: early twentieth-century buildings of the oil boom in central Baku (aze-10). Statistics: 3% of Baku's dwellings date from before 1946 (aze-1). The weight is judgement. Colours and anything not named here are the writer's judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/AZE.md (aze-1, aze-10)"
+  },
+  "aze-panel-five-storey-block": {
+   "description": "A five-storey walk-up block of the late 1950s to 1970s built of large reinforced-concrete panels, the prefabricated counterpart of the limestone block, in the microdistricts of Baku, Sumgait and Ganja.",
+   "evidence": "Added from the survey. Literature: prefabricated blocks of the 1950s and 1960s are 18% of the housing stock (aze-2); five-storey blocks of reinforced-concrete panels of the late 1960s (aze-7); five-storey blocks in the microdistricts from 1957 (aze-19, aze-16). Colours and anything not named here are the writer's judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/AZE.md (aze-2, aze-7, aze-16, aze-19)"
+  },
+  "aze-rendered-veranda-house": {
+   "description": "A lowland and steppe village house (Kura and Araz plains, Mil, Mugan, Shirvan): one raised storey of rendered brick, stone or mud brick, a long veranda (eyvan) on posts along the front, a hipped fibre-cement or tin roof.",
+   "evidence": "Statistics: 94.3% of rural households live in an individual house (aze-1). No source describes the house itself; the form, the veranda and the weight are judgement. Colours and anything not named here are the writer's judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/AZE.md (aze-1)"
+  },
+  "aze-river-stone-brick-house": {
+   "description": "The house of the north-west (Sheki, Gakh, Zagatala, Balakan): walls of river cobbles laid in bands with courses of red brick, brick window arches, a tiled hip roof with wide eaves.",
+   "evidence": "River-stone houses are attested at Khinalug (aze-14) and red roofs at Shaki (aze-12). The banded wall, the weight and the form are judgement. The brick bands in the stone wall cannot be drawn. Colours and anything not named here are the writer's judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/AZE.md (aze-12, aze-14)"
+  },
+  "aze-settlement-street-house": {
+   "description": "One house of a row in an Absheron or lowland settlement: limestone houses joined along the lane, a wide metal gate and few street windows, the rooms opening on the yard.",
+   "evidence": "Literature: about 500,000 buildings were put up without permits round Baku, nine tenths of them low-rise (aze-2). The weight was raised from 0.22 on this; the form is judgement. Colours and anything not named here are the writer's judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/AZE.md (aze-2)"
+  },
+  "aze-shop": {
+   "description": "A single-storey market, pharmacy, bakery or teahouse of limestone block with a front of composite panel and plastic glazing.",
+   "evidence": "No source in the survey describes this look. It is the writer's general knowledge of ordinary buildings in Azerbaijan; its weight, sizes and colours are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/AZE.md (no source for this look)"
+  },
+  "aze-shop-house": {
+   "description": "One building of a main-street row in a regional town: a shop or workshop below, the family's rooms above.",
+   "evidence": "No source in the survey describes this look. It is the writer's general knowledge of ordinary buildings in Azerbaijan; its weight, sizes and colours are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/AZE.md (no source for this look)"
+  },
+  "aze-shop-row": {
+   "description": "A long single-storey row of lock-up shops, car-repair bays and building-material stores along a main road, each bay with a roller shutter.",
+   "evidence": "No source in the survey describes this look. It is the writer's general knowledge of ordinary buildings in Azerbaijan; its weight, sizes and colours are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/AZE.md (no source for this look)"
+  },
+  "aze-soviet-admin-block": {
+   "description": "An administration, institute or design-office slab of the 1960s to 1980s faced in limestone slabs with a regular grid of windows and concrete sun-fins.",
+   "evidence": "No source in the survey describes this look. It is the writer's general knowledge of ordinary buildings in Azerbaijan; its weight, sizes and colours are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/AZE.md (no source for this look)"
+  },
+  "aze-soviet-panel-hall": {
+   "description": "A standard factory, oil-equipment works or depot hall of precast columns and wall panels with bands of glazing and a flat roof.",
+   "evidence": "No source in the survey describes this look. It is the writer's general knowledge of ordinary buildings in Azerbaijan; its weight, sizes and colours are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/AZE.md (no source for this look)"
+  },
+  "aze-stalin-era-stone-block": {
+   "description": "A four to six-storey block of dressed limestone with tall storeys, pointed-arch loggias and carved ornament, on the main avenues of Baku, Sumgait and Ganja.",
+   "evidence": "Literature: blocks of 1948-1954 with rusticated limestone, pointed arches, arcaded loggias, cornices and parapets (aze-17, aze-18). Statistics: 7% of Baku's dwellings date from 1946-1960 (aze-1). Colours and anything not named here are the writer's judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/AZE.md (aze-1, aze-17, aze-18)"
+  },
+  "aze-stone-byre": {
+   "description": "A low byre, hen house and fodder store of rough stone, limestone block or mud brick at the back of a household plot.",
+   "evidence": "No source in the survey describes this look. It is the writer's general knowledge of ordinary buildings in Azerbaijan; its weight, sizes and colours are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/AZE.md (no source for this look)"
+  },
+  "aze-stone-faced-office": {
+   "description": "A ministry, bank, court, college or business centre of the years since 2000: pale limestone facing with cornices and pilasters, dark-tinted glass, a tall entrance.",
+   "evidence": "No source in the survey describes this look. It is the writer's general knowledge of ordinary buildings in Azerbaijan; its weight, sizes and colours are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/AZE.md (no source for this look)"
+  },
+  "aze-stone-shop-office": {
+   "description": "A two-storey building of limestone or stone facing on a town's main street: shops and a bank branch below, offices, a clinic or a restaurant above.",
+   "evidence": "No source in the survey describes this look. It is the writer's general knowledge of ordinary buildings in Azerbaijan; its weight, sizes and colours are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/AZE.md (no source for this look)"
+  },
+  "aze-stone-workshop": {
+   "description": "A single-storey workshop, store or garage of bare sawn limestone blocks with metal gates.",
+   "evidence": "No source in the survey describes this look. It is the writer's general knowledge of ordinary buildings in Azerbaijan; its weight, sizes and colours are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/AZE.md (no source for this look)"
+  },
+  "aze-two-family-house": {
+   "description": "A single-storey pair of dwellings under one roof in state-farm, oil-field and factory settlements. Drawn as the pair.",
+   "evidence": "No source in the survey describes this look. It is the writer's general knowledge of ordinary buildings in Azerbaijan; its weight, sizes and colours are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/AZE.md (no source for this look)"
+  },
+  "aze-two-storey-balcony-house": {
+   "description": "A house of the wetter foothills and the south (Sheki, Zagatala, Guba, Ismayilli, Lankaran): stores below, living rooms above reached by an outside stair, a long timber balcony across the front, a broad hipped roof of tin or clay tile.",
+   "evidence": "Only the red roofs of Shaki are attested (aze-12). The house form, the balcony and the weight are judgement. Colours and anything not named here are the writer's judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/AZE.md (aze-12)"
+  },
+  "aze-two-storey-flats": {
+   "description": "A two-storey rendered or stone block of eight to sixteen flats with a hipped roof, in the industrial towns laid out after the war (Sumgait, Mingachevir, Dashkasan, Shirvan).",
+   "evidence": "Literature: nearly all of Barda's 538 blocks of flats have one or two floors (aze-7). The weight was raised from 0.08 on this; the form is judgement. Colours and anything not named here are the writer's judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/AZE.md (aze-7)"
+  },
+  "aze-wedding-palace": {
+   "description": "A hall for weddings and feasts (şadlıq sarayı) or a large restaurant: two tall storeys faced in pale stone with columns, arched windows and a wide entrance stair, found in every town and along the main roads.",
+   "evidence": "No source in the survey describes this look. It is the writer's general knowledge of ordinary buildings in Azerbaijan; its weight, sizes and colours are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/AZE.md (no source for this look)"
+  },
+  "aze-winter-sheepfold": {
+   "description": "A long, low sheep shed with a herders' room at one end on the winter pastures of the Kura-Araz lowland, Gobustan and the Jeyranchol steppe.",
+   "evidence": "No source in the survey describes this look. It is the writer's general knowledge of ordinary buildings in Azerbaijan; its weight, sizes and colours are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/AZE.md (no source for this look)"
+  }
+ }
+}

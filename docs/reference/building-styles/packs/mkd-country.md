@@ -1,0 +1,13 @@
+# mkd-country (North Macedonia): version 0.2.0, revised from the survey (MKD.md); draft, not checked by a person
+- Looks: 48 (22 shared `intl-`, 26 own). Own: 7 detached, 5 attached, 4 apartment, 2 shop, 1 mid-rise, 2 industrial, 5 farm. Confidence stays low.
+- The survey found little: the 2021 census tables give no split by type of building, floors, period or material (mkd-2). The changes below are therefore small.
+- Change 1, an old village house added: `mkd-old-village-house` (.12), one floor of earth-filled timber frame or sun-dried brick (mkd-14, mkd-17); an expert estimate puts 25% of rural people in stone, mud or mud-mortared houses (mkd-11). The draft had no such look.
+- Change 2, fewer recent blocks and less bare concrete: Skopje's dwelling stock grew 22.5% in 20 years (mkd-5), so `mkd-developer-block` goes from .30 to .24; the one estate described, Aerodrom, has plastered and painted fronts (mkd-13), so `mkd-concrete-block-seventies` goes from .12 to .10 and the panel looks from .28 to .34.
+- Change 3, two guessed looks dropped: `mkd-dark-modern-house` and `mkd-dark-row-house` had no evidence; flat roofs leave the `no_lidar` house forms.
+- Kept with new evidence: the tied-masonry family house at .30 (mkd-11, mkd-12); the house with a stone base and timber-framed upper floor at .08 (mkd-14, mkd-15).
+- Strongest sources: the 2021 census figures as reported (mkd-4, mkd-5); the earthquake institute's inventory estimate (mkd-11); Apostolska and others on structure by period (mkd-12); Dimkov and others on Aerodrom (mkd-13); Namičev and others on old houses (mkd-14).
+- Still judgement: every weight, storey count, roof, colour, window and size; the share of unrendered houses; the row-house, shop, office, industrial and farm classes. No photograph could be viewed.
+- A caution on weights: 36.6% of dwellings are vacant, 50.8% in the south-west (mkd-5). The pack weights buildings as they stand.
+- Regions that would need their own pack: Skopje; the north-west (Polog: Tetovo, Gostivar) with Struga; Ohrid and the mountain west (stone, stone-slab roofs); Pelagonia and the east could share one.
+- Materials missing: in-situ exposed concrete (`concrete_panel` stands in); painted aerated-concrete block (given as render).
+- The format cannot express: the jettied upper floor and open gallery of the old houses; the grey concrete ties across bare block; an unfinished top floor; open-sided barns; the classical fronts added to central Skopje's blocks in the 2010s.

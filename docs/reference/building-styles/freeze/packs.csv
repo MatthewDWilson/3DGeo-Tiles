@@ -1,0 +1,263 @@
+pack,kind,name,version,confidence,looks,own_looks,photo_check,sha256
+afg-country,country,Afghanistan,0.3.2,low,42,31,AFG.md;AFG-2.md,58c15797e3bf7d8a60a043033d3679bba2a95ac98c56c45a6ea9cf4b947bbd20
+ago-country,country,Angola,0.3.1,low,48,34,AGO.md,6c60e4ff02cbacee50df9fd4fbf07dcc4d4820eef0fb6deb29f84424b71e0a8e
+alb-country,country,Albania,0.4.0,medium,47,25,ALB.md,0c86450d305348e7fa1a06d596b71e6b40e8667195bf218723011e76fdc03904
+are-country,country,United Arab Emirates,0.3.1,low,49,23,ARE.md,251ff1b2a3c18f64fc7d17165421b0732a8f7567bb381c54bc3d3b724f89ba44
+arg-country,country,Argentina,0.3.1,low,49,32,ARG.md,ab46eb09f8e097c72a93879de0ac8d8d35b36bdaa4b099524e044b2b88d1298a
+arm-country,country,Armenia,0.3.1,low,49,31,ARM.md,a131cdbd41f4fc077c4f2a829a1b847c4f38de3ada9dd6ccfb75d83c9f01c3c7
+aus-arid-interior,regional,Arid interior,0.1.1,low,46,12,,cf5cd2006298f39e616fa2aa367f99eacf45ead5ca04ccfe7120596ddd641430
+aus-new-south-wales,regional,New South Wales and the Australian Capital Territory,0.1.1,medium,42,2,,7b64a3b1cc27539cb21e8914edcc692e4581788451d6df6b391b586ea59200ab
+aus-queensland,regional,Queensland,0.1.1,low,44,10,,bfd788563239a1e324d22ee01a32a73c63a3bb18cbd1e7000a20f8197cbd1d9b
+aus-south-australia,regional,South Australia,0.1.1,low,46,11,,8735ef01fc5e54a5b92ed403cb6810caf3f0e62fc4330ea4c02e0ed16cf6b212
+aus-tasmania,regional,Tasmania,0.1.1,low,47,9,,221b7b05a66dd8ecd752497bc9d5c4238d0532d7a81946026f883f185cc69f89
+aus-tropical-north,regional,Tropical north (Northern Territory),0.1.1,low,45,11,,c3da6517b6c21cdc6cad7514be291a0de1ab59baac15d4e91db835363a3416b8
+aus-victoria,regional,Victoria,0.1.1,low,48,8,,d3aae9f96e061167569c874691acaf6fbb093a2a32f648cd73934eb7111dd825
+aus-western-australia,regional,Western Australia,0.1.1,low,47,8,,0517ca9ea01f4c1f4c7f14b4a951f68e820ccf922f0120c899bd92dd7a82712b
+aut-country,country,Austria,0.3.1,low,48,26,AUT.md,a518458922de3e6e2704d8e259f456c605e0fee12b83e00199eb19df60c577a6
+aze-country,country,Azerbaijan,0.3.1,low,50,34,AZE.md,4a6894f8c78fd8f61d4ec0ff10b9f18d56a90caa3847f306aae0261119da3c00
+bel-country,country,Belgium,0.3.1,medium,47,26,BEL.md,03cc6fcf39cbac714b86c90b599a6d9ecbca0def8b016ad80a6a3058bcb983c7
+bfa-country,country,Burkina Faso,0.4.0,low,43,33,BFA.md;BFA-2.md,3eaf7885ff993167d570b6a63b865851e5bc54477db4aa772e7f3bc2ee740414
+bgd-country,country,Bangladesh,0.3.1,low,46,38,BGD.md,d831b508c5931a5f47382d73e753bc7f5317c9af1a181c995c56f056d264b408
+bgr-country,country,Bulgaria,0.4.0,low,48,25,BGR.md,f6a84cfc9760f73ca9b740b4cb164f6fa961e337a324b58a39f84aec41bacdbd
+bih-country,country,Bosnia and Herzegovina,0.4.0,low,48,26,BIH.md,36d017dbde11f6074daece475bd8dfa2197660316b435ea479b082028ba4c592
+blr-country,country,Belarus,0.3.2,low,50,32,BLR.md,071c1c62b4c2f7ea00d324afc0669953b6ff7f25e880c50319b1a33662cb6f45
+bol-country,country,Bolivia,0.3.1,low,50,30,BOL.md,2ed775a5379dc5c7968981f2a7fc796287bfe94b22763d9bb76e0856a397a8b9
+bra-amazon-north,regional,Amazon North Brazil,0.1.1,low,49,10,,43ff2f08846d7fb778eb3d949d89326bed3ca47426d36755da0988a81894818e
+bra-centre-west,regional,Centre-West Brazil and Tocantins,0.1.1,low,48,5,,989b541b3598096b10a9866d7467550ddb9148b48bb1c8a0a917e903fbc0ea6b
+bra-federal-district,regional,Federal District (Brasília),0.1.1,low,49,7,,f8158a944c6a8756b2aaa446810eda4f9a2f7a687003a8c20dd3da805f4ab7bf
+bra-northeast,regional,Northeast Brazil,0.1.1,low,47,9,,8763052d138c3c867af28c0814150ef5cc7d2d461336fd8198882ab8003e4156
+bra-south,regional,Southern Brazil,0.1.1,low,48,5,,df27ee693f60f3503714aaf1b7645d4563a495628ef87b4d7873b110aedebe67
+bra-southeast,regional,Southeast Brazil,0.1.1,low,42,0,,a3226deea1bcd2d8d75136abee4b14581f76b0cd9231bac0cb362b1e98ecc332
+bwa-country,country,Botswana,0.3.1,low,45,27,BWA.md,7c02f41472f7ce11f887ca1479e772212555ff31ae9057aa77044857ae207474
+can-atlantic,regional,Atlantic Canada,0.1.1,low,47,14,,cb84114706b138deb1d003270d58ca334e22928444ae4be80ad5b1df99d25da5
+can-british-columbia,regional,"British Columbia, Canada",0.1.1,low,49,12,,140a85772f5d65d009b71e8ce00bda3c838dd38194574d4220f1e54c0bbeb376
+can-north,regional,The North (Canada),0.1.1,low,44,11,,ccadcc5355df9a388689d48bb3b8624691187f7b84b01f6c35a75356abf6bc22
+can-ontario,regional,"Ontario, Canada",0.1.1,medium,46,9,,48181aa32372f4af13baf299af5119a9f9bdcfb74922c5fcb5a5819c3bd1b797
+can-prairies,regional,"Prairies, Canada",0.1.2,low,49,10,,131ee8fda99bb090344b41df02ce368f31bb52102fffd21eb72a958db0c447cf
+can-quebec,regional,"Quebec, Canada",0.1.1,low,48,14,,bb2410dc5b501ccdb8bcf3616f07c55b4e42051b22df9a48f385a3a3194da642
+che-graubunden,regional,"Graubünden, Switzerland",0.1.2,low,48,22,CHE-GRAUBUNDEN.md;CHE-NATIONAL.md,cc504c147e1b77c3d441ed49aa9f4381d974778a7a618e2ad0bfc9011a6123dd
+che-jura,regional,"Jura arc, Switzerland",0.1.2,low,47,10,CHE-JURA.md;CHE-NATIONAL.md,df7f8c1320c83f5c93358ca644210c8d7e29cf6e911cec714a12a048e4178c85
+che-mittelland,regional,"Mittelland, Basel and the northern lowlands, Switzerland",0.2.1,low,47,9,CHE-MITTELLAND.md;CHE-NATIONAL.md,d74eb9748b547f463131645801d184404e8318cb6372bc1c110474308c638f35
+che-prealps,regional,"Central and north-eastern Pre-Alps, Switzerland",0.1.2,low,51,17,CHE-PREALPS.md;CHE-NATIONAL.md,68f701f2fcdbe9484d9ca0a46dd2aadc626fc910f2633411025553cfba3948b5
+che-romandie,regional,"Lake Geneva and Vaud, Switzerland",0.1.2,low,47,9,CHE-ROMANDIE.md;CHE-NATIONAL.md,37fdaff66e58ed2711fef85decd1f4a755797e06e1814f324029b1968f39b862
+che-ticino,regional,"Ticino, Switzerland",0.1.2,low,47,21,CHE-TICINO.md;CHE-NATIONAL.md,96ebfc4ede1e5e95daeeeeb97e05fe182ebcfa6b185f53dc99e60ab870f8b218
+che-valais,regional,"Valais, Switzerland",0.1.2,low,48,21,CHE-VALAIS.md;CHE-NATIONAL.md,f82f153428208d4e54ce721ff2db28d2fcae9bd71afe76bb377ece6315386f99
+chl-country,country,Chile,0.3.1,low,47,28,CHL.md,8759aa270109939319af650ec34cb41511a819c831d850c416adf62d71c29e2f
+chn-country,country,China,0.4.0,medium,48,33,CHN.md,3e8303f54be78114b97116304b6e1745d0773ced1fe158a45e85f86ad5480eeb
+chn-north-east,regional,North-east China,0.2.0,medium,49,34,CHN-NORTH-EAST.md,6a3b3b15a31b8ae8066c6e597010b99b5952e2cb9d601558389cb85a2d5f0510
+chn-north-west,regional,North-west China,0.2.0,low,48,33,CHN-NORTH-WEST.md,7e5abc0ae7b8c641ac0fc8d75058187db44387909d3cbca14e52336a2cd5a6e0
+chn-north,regional,North China,0.2.0,medium,48,33,CHN-NORTH.md,e6d20029d76e402bc0af5514a2bb13b25ac16e127e861faa857431c21fc1fe08
+chn-south-coast,regional,"South coast, Hong Kong and Macao, China",0.2.0,medium,49,34,CHN-SOUTH-COAST.md,49812a98afdeb7faec1d9017111244ab4f7e96727e2b7cc6c5705f413d6e5421
+chn-south-west,regional,South-west China,0.2.0,low,48,33,CHN-SOUTH-WEST.md,49123f0433dfb9722f99cbd1d8907a657f6f344b8a7ddfee1e99a4033f32cba4
+chn-tibet,regional,"Tibet, China",0.2.0,low,46,31,CHN-TIBET.md,b78b10d87de0411e2449ef988b87da5a163a61261faa78e0f1bf7f77f6229eb9
+chn-yangtze,regional,"Yangtze basin and delta, China",0.2.0,medium,48,33,CHN-YANGTZE.md,9e8ba771449c84e010728093c793e256712dd9a89136661baaa1deae20eab08d
+civ-country,country,Côte d'Ivoire,0.3.2,low,47,35,CIV.md;CIV-2.md,11ad2051eacf23c3df9f29afb761a8724ffb33e22ad5d8a51b5d9a4103d135ac
+cmr-country,country,Cameroon,0.3.1,low,46,33,CMR.md,7dcafb8b9fd1951bb1a383d835e44856833b1de7a6fc0f4f15122c8de637bb6a
+cod-country,country,Democratic Republic of the Congo,0.3.1,low,47,36,COD.md,756866e59b3d78ecbcb0378e954112622f78c629190412774e36ceb8f33a76c5
+col-country,country,Colombia,0.3.1,low,49,29,COL.md,c7b0c43715b712bc40c79832cf9f72bcddb10dfc39b19e9eb9554be6a4d71b7b
+cri-country,country,Costa Rica,0.3.1,low,46,27,CRI.md,49358b4c7d5eaf447253f3885c00ac4542ea359b16197ee4a6045058824389ad
+cub-country,country,Cuba,0.3.1,low,44,30,CUB.md,c96b5dcb34debd8b3cf85f43603e7be230af5bce78c48a5f6215d3d775d1bfa0
+cyp-country,country,Cyprus,0.3.1,low,45,27,CYP.md,08770a0fea52895000e1d0ed9c5daf6b96046ccce9dfa46fd870ba057e43fa4c
+cze-country,country,Czechia,0.3.1,medium,48,26,CZE.md,94d244722bf5c93166a6c7e2265d588fe6c30ac42261c84bfa8c17e9c0ae47a4
+deu-bavaria,regional,"Bavaria, Germany",0.1.1,low,50,21,,20d05fc57eb0c274711c06bd32649cc70e625861475b0d4309154a1f4494b8c2
+deu-berlin,regional,"Berlin, Germany",0.1.2,low,51,8,,546579ad1ae7794d9386b82861a49aaf26c81c64b830f2248110d351a8a9140c
+deu-central-west,regional,"Hesse, Rhineland-Palatinate and Saarland, Germany",0.1.1,low,53,16,,82f5046d29ea02090b9c6b746bfd3760193aebfb6fa3f1fb2fcf066ce3e1e8de
+deu-east,regional,"Eastern Länder, Germany",0.1.1,low,50,9,,8e18c0f70690c5ddf4b6fcbcdb69fc7c6fad59132dfdac8f0146c4ca94a898ec
+deu-north,regional,"North German coast and plain, Germany",0.1.2,low,52,14,,3d754027c6880ae269964a3ba6708eb77c7a1677ca6080bb873bf9523f313039
+deu-rhine-ruhr,regional,"Rhineland, Ruhr and Westphalia, Germany",0.1.1,low,46,7,,6ae8fe4e8cf749ae050951fc8385d715dc3b0897817f0eb68fae0a3b11f4dc36
+deu-southwest,regional,"Baden-Württemberg, Germany",0.2.0,low,50,18,,75b60aa8d267d512775b9766767b9e2345459c6428eb1f56e9d2fce180156c66
+dnk-country,country,Denmark,0.3.1,low,48,29,DNK.md,ccdd8bb32ae79d0fa09384afa0dde04e1904c0aa62df781dbe0bac08ef285f80
+dom-country,country,Dominican Republic,0.3.2,low,48,28,DOM.md,2162984c9505faad0c23798d9f5f1dbf1a488375051b1ae9880b223d2c6b2bd9
+dza-country,country,Algeria,0.3.1,low,50,33,DZA.md,6cabf481e352262252f39e8962f8b8469242d5508b9a3cf4936537a1f22cbb55
+ecu-country,country,Ecuador,0.3.1,low,49,29,ECU.md,739ddfc43ce05155e3203be7b8aabcf29ff9bbffa85b1d0cbf22778e16fc23f1
+egy-country,country,Egypt,0.3.1,low,50,30,EGY.md,6bc5db54d8bfe2f557463895d54d70a6c6c6bacf470c16981ff2cf768023979b
+esp-andalusia,regional,"Andalusia, Ceuta and Melilla, Spain",0.1.1,low,46,8,,d93448407cdb8581491d9c0423bcc0d8f5f6630f0b8eb4ecf34c340301252317
+esp-canaries,regional,"Canary Islands, Spain",0.1.1,low,47,14,,9601271bb57f444ee1ac55669a9e6b42ba79bc765f85fc16a1b0ea0a842aa5c6
+esp-cantabrian-north,regional,"Cantabrian north and Basque-Navarrese country, Spain",0.1.1,low,48,18,,f3e6f679a485dbe6f8458c4c120335cff9a6c705e71011ca5655bfa3b47d8bfa
+esp-galicia,regional,"Galicia, Spain",0.1.1,low,46,20,,947f06e9c5b62eef18ec3c9d679d647f7f84c814e3ba4b9d55542a72199c2a03
+esp-interior-north,regional,"Northern Meseta and Ebro valley, Spain",0.1.1,low,48,12,,ccf4356cc38d7fd3ec6b0c504accc9f7b8bbfd683a30b69edcb2762529ad5ac2
+esp-interior-south,regional,"Southern Meseta: La Mancha and Extremadura, Spain",0.1.1,low,44,8,,4a52b679cddc138326d647cef5c6afcccd91fc5acb6020088541e478218d150c
+esp-madrid,regional,"Madrid, Spain",0.1.1,low,49,11,,cd7407e30898bd1b1f00944a48fed9bf09312edf7363055dd921545155294fec
+esp-mediterranean,regional,"Mediterranean coast and Balearic Islands, Spain",0.1.1,low,43,4,,fc2bd278d56cec8a4645846bc519b646dde7320805e40f011269167781810027
+est-country,country,Estonia,0.3.1,low,48,27,EST.md,d985c0916da901d978dee2786e9b64bf680e2d05e23161d7f3e3d162ce60cd4e
+eth-country,country,Ethiopia,0.3.2,low,48,36,ETH.md;ETH-2.md,e40adab92a3226719efe214eee48179ec334e8b0bd6be827ce9332397ecc1a28
+fin-country,country,Finland,0.3.1,medium,49,31,FIN.md,7d08dd4ffc48c95e57bcdeea6cfaae527842c453782816f0db0aa6750d1747e9
+fji-country,country,Fiji,0.3.2,low,42,23,FJI.md;FJI-2.md,58dc33bc3fa5874b777b671669ef34f81c964e3485195ac4fefb009ae18394ab
+fra-auvergne-rhone-alpes,regional,Auvergne-Rhône-Alpes,0.1.0,medium,46,26,,df0d2ca36c6f6c7e1efe79a2dadd4cd225e94a0812f356e2e8d797786f60748d
+fra-brittany,regional,Brittany (Bretagne),0.1.0,medium,44,24,,e84598cad461e202447e73787dc4846d52d7c15d824a05bd001f4254c8b89a79
+fra-country,country,France,0.3.1,medium,49,28,FRA.md,e611815e55f3eec4c08818defea24cee0576fab62e4b32f4ac91e372c3b0d9a2
+fra-grand-est,regional,"Grand Est (Alsace, Lorraine, Champagne-Ardenne)",0.1.0,medium,46,26,,8d651608f1a96da28ad00efa988fb779ec0bda73bb0e40d6ba69895e3e86c762
+fra-hauts-de-france,regional,Hauts-de-France,0.1.0,medium,44,24,,f623256dda9a1b255065f71c0b44e285b8d17586e14c0e7b14bf352f59a708f3
+fra-ile-de-france,regional,Île-de-France,0.1.0,medium,45,25,,8fe3ca1ba645dbd705dd6ab04935d816888811bb55161ab1f6c962f285bc8927
+fra-normandy,regional,Normandy (Normandie),0.1.0,medium,48,28,,4e52e31dbd342dc9e5bc0972b095f35b3989e10b87fad662a0c36940d3206849
+fra-nouvelle-aquitaine,regional,Nouvelle-Aquitaine,0.1.0,medium,45,25,,be274b313063767b5e9271b1a61479b5b786fe13e151eefec1e718317c1e7057
+fra-occitanie,regional,Occitanie,0.1.0,medium,44,24,,dd1825e073c59df0c315cdf4ce76e952f49f08eed7c51f6d3aa9029190bb3bae
+fra-provence,regional,Provence-Alpes-Côte d'Azur,0.1.0,medium,43,23,,ebbf2ff0a8f5fa123d6d5d44a1c70c9692950344720986ae26e4d998f98ffbfe
+gbr-london,regional,London,0.1.1,low,52,12,,b3b8b484f30ff2fceca5bee9410bb9b858f98473d359f2e08e46cbf5057db353
+gbr-midlands,regional,Midlands,0.1.1,low,48,9,,c434c92d3cd6cc90b546f23e233ba7c3104417cad6a8af96c7979f32fe2ea98c
+gbr-northern-england,regional,Northern England,0.2.1,low,52,15,,098ec95f709bab2ce3ee3f832addba5853a5fdc8838fecf99540008cec79736a
+gbr-northern-ireland,regional,Northern Ireland,0.1.1,low,49,13,,61a106c22cad5e2791c141732a7571c2e7957313f2eb80682ce3bc5eb908976c
+gbr-scotland,regional,Scotland,0.1.1,low,49,22,,6639dcabe967637530e5c0a99f44ade6122f7ac0ce558c6109b7b8024a21116a
+gbr-south-east-east,regional,South East and East of England,0.1.1,low,45,7,,9053f9dd3ce2e37d4efe4ecdd11b05870b255cd466b2c4e8f68d1a54bf0fab54
+gbr-south-west,regional,South West England,0.1.1,low,50,15,,4697f6a3f94105951182f52a767dedee27f6cbe5dbe39d2529c35d08f6fb5e4d
+gbr-wales,regional,Wales,0.1.1,low,50,16,,5c031750ccdb830487db1038dab61e3c6eca84708ff684e1ac1c703a7c249f9c
+geo-country,country,Georgia,0.3.1,low,49,31,GEO.md,961e047ea25ba4a150123a5eba4f4b81442b985413bca688413faf2aa07b38c6
+gha-country,country,Ghana,0.3.1,low,46,29,GHA.md,f22410f63b6f340f1c7df857f2111f5539aa54e3c9ad5a82df09527d1a74ff49
+grc-country,country,Greece,0.6.0,medium,47,30,GRC.md,76f65cb7687a9d8d5bdae618dcd94e6267ffe777b8e17f30004d121ae775c825
+grc-south-aegean,regional,South Aegean islands (Cyclades and Dodecanese),0.2.0,medium,39,28,GRC-SA.md,b934b6980e45fd6bbf85f928e6bc3f147f0fcecf22de95edc79ba9c4ab846aff
+gtm-country,country,Guatemala,0.3.2,low,47,28,GTM.md,daaddb1c8f045fd171a98f3cf927f8eb39a16c280970a3b5b883c26de1be35f3
+hnd-country,country,Honduras,0.3.1,low,47,28,HND.md,2fc574f455067a2c3c9650bed6060691964013618a4d6189913ffe702d34ac08
+hrv-country,country,Croatia,0.3.1,low,47,28,HRV.md,18b13b91b6e276525eafc29c293f8b9cc9529e4805299625425c62bdf4ef7025
+hti-country,country,Haiti,0.3.1,low,46,29,HTI.md,4c855055a3fd78b81903c2098541dff706c3ec04f4aea321ff02af89008fcc95
+hun-country,country,Hungary,0.3.1,medium,47,24,HUN.md,78865b00db0f14d64caee1d00fbc8cf82f46923d62d682550a85894d5a26471b
+idn-country,country,Indonesia,0.4.0,low,45,31,IDN.md,663b7044b3a9cc595522ebc4885ea011dd26759b555d9e276ce923e47dffd1e5
+ind-central,regional,Central India,0.2.0,low,47,37,IND-CENTRAL.md,84aa436e55e0d772d4639327d90552d1b2cb7022e86b8aa99c096aa787ae934e
+ind-country,country,India,0.4.0,low,49,39,IND.md,fecb5f1d4a16b2aed0abf79316014fcc0c498680ccde47ae90c29b28aa4f3cdc
+ind-east,regional,"East India: Bengal, Odisha and the Chota Nagpur plateau",0.2.0,low,46,36,IND-EAST.md,31cacb03424e38060e55826eb3edfc1eb66e4ffa58ac8169382ff68c7d4dc0b3
+ind-gangetic,regional,"Middle Gangetic plain, India",0.2.0,low,46,36,IND-GANGETIC.md,865ff51585026f82fff6aeb2744fdb73422f5bb73e18a9b632b0070322818e7b
+ind-himalaya,regional,"Western Himalaya, India",0.2.0,low,44,34,IND-HIMALAYA.md,31fe431e7a4719acc9c6040a4463b4267484299008326beb171ad2404aace437
+ind-north-east,regional,North-east India,0.2.0,low,45,35,IND-NORTH-EAST.md,dcc6d2ee9334e9fdb7f221e7ebd5ff2f383236725ff496579dae463f455df7c2
+ind-north,regional,"North-western plains and Thar, India",0.2.0,low,45,35,IND-NORTH.md,16bcc2c7c754bc24b4bd3660fc08750844a2a2c37bd2a971f50156ed5481c271
+ind-south,regional,South India and the west coast,0.2.0,low,47,37,IND-SOUTH.md,f6e5d25e676504ba7b5d32d3ee424e0af6addb688c493209bc2d27b93dbed0c0
+ind-west,regional,West India: Gujarat and Maharashtra,0.2.0,low,49,39,IND-WEST.md,87fc5da657babd66f80224766b31abd7fc1736854da527f4cd99789beaf2d0b5
+irl-country,country,Ireland,0.3.1,low,46,23,IRL.md,c58b2cb2eb32244ba5d8f7da4bd746a0f989a793b7ce5ef5053f2577d0e6671f
+irn-country,country,Iran,0.3.1,low,49,32,IRN.md,da61f059c6ce508078a870982c1d5f1b90371943c4fd375255a76ca9663b47b5
+irq-country,country,Iraq,0.3.1,low,48,29,IRQ.md,2c273559e2c449a9ef434598c0118a740962a318a2c3d26fca36c542547eeb6e
+isl-country,country,Iceland,0.3.1,medium,47,25,ISL.md,5e28e81f4ad194b208c2c7586f1d24d04ecf6ace5cdd3caf876707cb67353ebc
+isr-country,country,Israel,0.3.1,low,50,27,ISR.md,097f3d01aa68e08647d7118e48fe4ec3451233183d98191dc050187ef3edffc1
+ita-adriatic-centre,regional,"Marche, Abruzzo and Molise",0.1.0,medium,48,32,,de689fd94bb1baca9eabd814c952a4ab472b42e11daaf74270855c082c0073fe
+ita-apulia,regional,Puglia,0.1.0,medium,47,30,,c31c6d37d1af8a36d1bf2b7dc0ebeb97dee45236071bda18992b88848b80a582
+ita-calabria-basilicata,regional,Calabria and Basilicata,0.1.0,medium,48,31,,1cb79da66a392e88c1d48a6538bdcbf668b100191cfa4f780888d65eb84f957c
+ita-campania,regional,Campania,0.1.0,medium,48,31,,0fc23cdc8c66fade2db7871f4c064bd9f754ac9b00f0319c5f800241813fdf28
+ita-country,country,Italy,0.3.1,low,49,32,ITA.md,16e499cc9766a99fc8531eb928ddde86bff220d62456a0594f3febc8ffe71381
+ita-emilia-romagna,regional,Emilia-Romagna,0.1.0,medium,49,32,,76de721b4696a57172f60d6903c780515599b8e4aa6f24f32a1ada0912881117
+ita-lazio,regional,Lazio,0.1.0,medium,48,31,,d810ad5dd935963678fc87f3cbe59d7e7bb2e79dbad6758c47200b3b3a0550b1
+ita-liguria,regional,Liguria,0.1.0,medium,48,31,,af5016f2a1caac9ec9b8c815517e0958d10fb93118d77413d024025fe55f2c2e
+ita-lombardy,regional,Lombardy,0.1.0,medium,48,32,,dea231f8b4c3c3302cd4b1f3c6a2de10f4b88d8bb8a9ad3194c487c619b4de43
+ita-piedmont-aosta,regional,Piedmont and the Aosta Valley,0.1.0,medium,48,32,,891f05ad04b446c2b4ccc9a33138c5542d37cdc64033adabca2a275d5679fbf2
+ita-sardinia,regional,Sardinia,0.1.0,medium,48,31,,ab7718d1a90878134aa8633b120a9d8d8bc05a3813ed5c42cc82284a772661bd
+ita-sicily,regional,Sicily,0.1.0,medium,49,32,,73df121c63f6226960989536c24a7efc86bca3259187f8f43330e358aa857d0a
+ita-trentino-alto-adige,regional,Trentino-Alto Adige / Südtirol,0.1.0,medium,48,31,,5d703604b04351748946072d811769e8fba8671f3d1ffc6e04e83849677e4b28
+ita-tuscany-umbria,regional,Tuscany and Umbria,0.1.0,medium,47,30,,4b301a9334946a2d7f9a2ea01c42932b060966fd05aeb88ce4a81d0c4635089e
+ita-veneto-friuli,regional,Veneto and Friuli-Venezia Giulia,0.1.0,medium,50,33,,e30186ebb5883003795466021b6a630ffe8b2a72a6fd4229781b44119211f6f9
+jam-country,country,Jamaica,0.3.1,low,44,26,JAM.md,590180b55333c8596bc31b1a020d1bbb215d1f3f30f0d40ddfc46b787dfc73eb
+jor-country,country,Jordan,0.3.1,medium,45,28,JOR.md,3f8726998db9743102f10843bf316e5f46ba1643e50c7161f10842b45399dd55
+jpn-chubu,regional,"Chubu (Hokuriku, the central highlands, Tokai)",0.1.0,medium,47,33,,e3d78a4b456f4eddce6d22da5993d9a9a82580ad42eff8d44d89a8890ca857b0
+jpn-chugoku-shikoku,regional,Chugoku and Shikoku,0.1.0,medium,47,33,,832efb95aa25a067e7bab47a1c2131c5d5a7ce9cce21f2d6fb2b08288fac2d42
+jpn-country,country,Japan,0.4.0,medium,46,32,JPN.md,39a6599c8b48d15dd3258078881785af333517381fa134a9812cc14c890e8b89
+jpn-hokkaido,regional,Hokkaido,0.1.0,medium,45,31,,1146a20c1acd92fa1a4716a284f7718d2726f009d5ff254fc0f878ad3b940074
+jpn-kanto,regional,Kanto,0.1.0,medium,46,32,,d2b2cbac3ee9c5e5bba75d7ebbc920a28a3dbe24b3fd2c7bcd5b84c16cf1a253
+jpn-kinki,regional,Kinki (Kansai),0.1.0,medium,47,33,,fe91a41a939c620e0c7d1af19799b53eb984b5480135582ea121bcbc97a2dc1a
+jpn-kyushu,regional,Kyushu,0.1.0,medium,46,32,,2fd69943239d256b69c8074eacabc5c76a8f4d03287f5a947c1ebf3d248f3704
+jpn-okinawa,regional,Okinawa,0.1.0,medium,45,31,,5b2d7e48bc92adfb3b033757f1c90c9cfccafb5fa0f1c419fb3809bc963511c5
+jpn-tohoku,regional,Tohoku,0.1.0,medium,47,33,,9777dfa9c4d2ffc31082e3a64b96d02df7422af399bed5003d2f185c2f197aab
+kaz-country,country,Kazakhstan,0.3.1,medium,49,29,KAZ.md,d83932a6d5d01452fe1d9a9b08c05711cd42a523ea8882abf6d92160d6f4b617
+ken-country,country,Kenya,0.3.1,low,49,32,KEN.md,971a5961f33df5e953e659c5b1e35142b13b5b24b5aae476b4b8f0dd98c35c12
+kgz-country,country,Kyrgyzstan,0.3.2,low,49,32,KGZ.md,63d63d9263513959ff58ac4e04bcc80548f849cdb3775766b75b2e9af8c7073d
+khm-country,country,Cambodia,0.4.0,low,48,37,KHM.md,83084c2696e57373693401b0a42dd8ef1d8c42939d515789619b09344a94357b
+kor-country,country,South Korea,0.4.0,low,48,32,KOR.md,511f6ed81393a224795f5ca1df395231040bbf82538d62d20f95025793387e84
+kwt-country,country,Kuwait,0.3.2,low,47,27,KWT.md;KWT-2.md,0547a2f059916b56605fef22ba400c90650e2cc23a3287181e3ee7a9880d3fe4
+lao-country,country,Laos,0.4.0,low,46,35,LAO.md,0c3d25e1e49995fcf738a937ee8de63d3c67eee3651eccd839621c2df4dd8699
+lbn-country,country,Lebanon,0.3.2,low,46,29,LBN.md;LBN-2.md,1d4b4706b3347afb187155e8c364c8b12850397adb143b51b9017212146b1e4f
+lby-country,country,Libya,0.3.1,low,46,28,LBY.md,fe52ef4be070e5743cc3fad090d3d49d7a110593b6b16c65b8e18716b178c60e
+lka-country,country,Sri Lanka,0.4.0,medium,46,37,LKA.md,26f3613cd60b7ab233d03c8314f8be834aa979cf323c926eeb8a87d1f59260bc
+ltu-country,country,Lithuania,0.3.1,low,49,26,LTU.md,cc462fa5a3cb49797a39a614e1d7a0cd9238e162526c6d14dedbab2bb674dd98
+lux-capital,regional,Luxembourg City and its canton,0.1.2,low,52,7,LUX-CAPITAL.md;LUX-NATIONAL.md,436a33e2beac1d94b76409743831fa6019c45f669a0b6da201753e9fc680ead6
+lux-gutland-eislek,regional,"Gutland, Moselle and Éislek, Luxembourg",0.1.2,low,44,7,LUX-GUTLAND-EISLEK.md;LUX-NATIONAL.md,804e8dd322a972c89aa135e3d801b9141b5805399ec301ab6388782146af5f8d
+lux-minett,regional,"Minett (Red Lands) industrial south, Luxembourg",0.1.2,low,49,11,LUX-MINETT.md;LUX-NATIONAL.md,488e086cc6451015559a7b4ad8e0b483fc62db3a0e155a533717257a1cd68f87
+lva-country,country,Latvia,0.3.1,medium,49,27,LVA.md,8715eeaca908a842b85e38d59efe190006aa9357ee86e07099b2496dc616a57c
+mar-country,country,Morocco,0.3.1,low,49,30,MAR.md,ac91e577574c1f1a21f6e29f66dc7a3f4f97cf4b22705a34359f9cc0d15d4987
+mda-country,country,Moldova,0.3.1,low,49,29,MDA.md,151d829281d4ac94e0902bcf85c4f3e10b344ca22d307f127d690487936959cb
+mdg-country,country,Madagascar,0.3.2,low,47,30,MDG.md,e582edc64c48f5844a0279df30e0b0d8fb2cdec6cf23b0b54e356136359c9962
+mex-centre,regional,"Central Mexico (Puebla, Tlaxcala, Hidalgo, Morelos)",0.1.0,medium,50,32,,65a85889243603970654d3d0d913a3b74b73738fabcec3257547a98f915e4d3f
+mex-country,country,Mexico,0.3.1,low,49,31,MEX.md,753b81fac1ab47ad05dab845af9e3e17d28fed0c5ec63c6b46243eec911dc7ed
+mex-gulf,regional,The Gulf coast (Veracruz and Tabasco),0.1.0,medium,50,32,,efab50bd5e481496d64075d2d76cb952e3ebf0de232ba2ae5996c3396bdfff50
+mex-north,regional,"Northern Mexico (the border states, Sinaloa and Durango)",0.1.0,medium,49,31,,dd2d6c74095648faa38b83793b4413216ca15da73dc13c5553fa534d1fa1ff90
+mex-south-pacific,regional,"The south Pacific (Guerrero, Oaxaca, Chiapas)",0.1.0,medium,50,32,,117d07f293196d8843a1089e165570b3461f3c5cead780edff41bead97f94cc8
+mex-valley-of-mexico,regional,Valley of Mexico (Mexico City and the State of Mexico),0.1.0,medium,50,32,,c8ec60a0d4e45cde36fbec7a62b2149d56b39c4bcdff09df70e2f30c29884d0c
+mex-west-bajio,regional,Western Mexico and the Bajío,0.1.0,medium,50,32,,f149d8244590371b623d4fe70f69f835d12940167fb945de10d4bcdc8134ce89
+mex-yucatan,regional,"The Yucatán peninsula (Yucatán, Campeche, Quintana Roo)",0.1.0,medium,50,32,,280c5d099a84e3a231b5d48b09c364b0d7d21bf0c7c836298784cbc4abdca481
+mkd-country,country,North Macedonia,0.4.0,low,48,26,MKD.md,9b6b0425645185c524e13ae76229da7685b23baa052d53cf2d6bbcc00648c74a
+mli-country,country,Mali,0.4.0,medium,42,32,MLI.md;MLI-2.md,b3b221d46d9bb2e97bfaf4cc7961b5fb3c61039b535aa9633be0a54bea584fc7
+mlt-country,country,Malta,0.3.2,low,44,27,MLT.md;MLT-balconies.md,2b7712fc5d18e3a501322a3671e618d98bf0832f339640475eedfabc35921b7c
+mmr-country,country,Myanmar,0.4.0,low,47,37,MMR.md,a47a6c91542915851157c7c5c821d1c2d6403858c9170bea8d0cd8feff2eb073
+mne-country,country,Montenegro,0.3.1,low,49,27,MNE.md,25899c326ac675f5e1cde120f052d9e08e751a92b2dfaf4fed26f964cc0c1c5a
+mng-country,country,Mongolia,0.3.1,low,47,33,MNG.md,48f0b0526f68a940ed5b8fba0b239c11baf0a468fa8cbc3828cc1b79ad8dccac
+moz-country,country,Mozambique,0.3.1,low,46,29,MOZ.md,c3e5a333418a32038f8cc185813f438f1cdae0a0b6c6dad1c2f2382922ff6af3
+mwi-country,country,Malawi,0.3.2,low,45,34,MWI.md;MWI-2.md,eb0a47884b4182b60ee798e05026043396665e0675b2b1c17166c2155573f634
+mys-country,country,Malaysia,0.4.0,medium,46,31,MYS.md,48430903c7173b2236f7439e1457372c9ad4a8817d863507d4452c46a4a6de5b
+nam-country,country,Namibia,0.3.1,low,47,32,NAM.md,8f68064b34c8422f8e3c44742c4845aa5e1bfbe3af909566f8b5044e420eabb2
+nga-country,country,Nigeria,0.3.1,low,46,31,NGA.md,ae4e1ef93ef9dda73658323cf967393850c60c75a4e8a598429e4a967049418d
+nic-country,country,Nicaragua,0.3.1,low,45,27,NIC.md,ac2883d348987e2867221a058fc5209edfd955aa1251b38a31aa84ecef0e390e
+nld-country,country,Netherlands,0.3.1,medium,50,27,NLD.md,f3d37172781d3c4da3ddf1209ef50b8925e4db4d7e11835d9f654e236ddde23f
+nor-country,country,Norway,0.3.1,medium,48,28,NOR.md,6d17a89e3acf2d9cf69592edda24151c090059c9410c4d1c64c2fe95a4f907a7
+npl-country,country,Nepal,0.4.0,low,43,37,NPL.md,07e2a9254b79e73f7ab9fda9b168720896f44ce8301a65a915d447a530f96b47
+nzl-auckland,regional,"Auckland, New Zealand",0.3.1,medium,51,2,NZL-AUCKLAND.md,1f65ec182133517c594412ddc61ba81a37cf770324855bf698a81cffe4a45ff4
+nzl-canterbury,regional,"Canterbury, New Zealand",0.4.0,medium,45,0,NZL-CANTERBURY.md,b9bf087732efd15d24b2c9c67213c0192766dcf56a839dd8cb064d215af2af79
+nzl-otago-southland,regional,"Otago and Southland, New Zealand",0.3.2,low,47,6,NZL-OTAGO-SOUTHLAND.md;NZL-SOUTHLAND-2.md,4242991d8007684b6d31ee545522849b88a6e0f162ede10874e699f1cf1011b7
+nzl-provincial-north,regional,"Provincial North Island and upper South Island, New Zealand",0.3.2,medium,46,2,NZL-PROVINCIAL-NORTH.md;NZL-NORTHLAND-2.md;NZL-GISBORNE-2.md;NZL-HAWKES-BAY-2.md,edae05b6513f600529330e8418d52ab2a9e72d1186881ea623521a1e08b1535e
+nzl-wellington,regional,"Wellington, New Zealand",0.3.1,low,50,3,NZL-WELLINGTON.md,d2296b511273f87d08efe2776d6041423e3a72e7f0e7801965647fb6d28eb42b
+nzl-west-coast,regional,"West Coast, New Zealand",0.3.1,low,43,6,NZL-WEST-COAST.md,24460dcb6bff1fbe400accaa103c487da0d3c53484d970e7d30da3ab691fddb2
+omn-country,country,Oman,0.3.2,low,45,27,OMN.md;OMN-2.md,aa972c393863323658e932cfe19d6bab06a87af7de348d9a0aeb8f4450e273e8
+pak-country,country,Pakistan,0.3.1,low,49,31,PAK.md,279039a669528d28e1669ff0e3e071c4af7037d905f811d44ba5456f54e430ae
+pan-country,country,Panama,0.3.1,low,48,27,PAN.md,af9ca85517faa741771d6a7df6d746a244187a53a3d2caee635c8e2e010c7917
+per-country,country,Peru,0.3.1,low,50,30,PER.md,6073efad3ebc70533114df60f300fb4659067a8603931eeb4777e26a40752759
+phl-country,country,Philippines,0.3.1,low,49,28,PHL.md,829074206b7147d2ce8930fdbd8121a0200c0fbb5615fd0c4dc0e075994ea780
+png-country,country,Papua New Guinea,0.3.2,low,46,24,PNG.md;PNG-2.md,f8fa69a2d44fa33a1a014d46a25c43dde39c4294717b24f9d6a890bc6c1e920b
+pol-country,country,Poland,0.3.1,low,50,25,POL.md,a906ee35a3d9ec2fe83b836cd33c2f5e8d8678157e435f3c223c58a26f255fcc
+prt-country,country,Portugal,0.3.1,medium,48,30,PRT.md,6c63d3e219ef279fd918a3068191c438512e7429e621468b6c7ae83d8090497a
+pry-country,country,Paraguay,0.3.1,low,44,24,PRY.md,b3c43eeafc16af5e754381836fa401c145be9b5fbb5597a2ace132b562f5b8e6
+qat-country,country,Qatar,0.3.1,low,47,27,QAT.md,b63f01b5e02f04a621f2a3ee53652ec72e53c92dd747a34fba04e6035083af56
+rou-country,country,Romania,0.3.1,low,51,30,ROU.md,ce7148eadda80e58743ac4f3819e788c41f8d3a9ec347d1663b4e84c9352110f
+rus-country,country,Russia,0.3.1,low,50,28,RUS.md,282b8b6fb0dc28c2a0f3dff3cf47aee480aaf95e974bfb67b49c9ab8e296b958
+rwa-country,country,Rwanda,0.3.1,low,46,29,RWA.md,61624dd776c4158e61325946e0e4555dc7dc55e81b977778413a2b19e7c35915
+sau-country,country,Saudi Arabia,0.3.1,low,48,28,SAU.md,224e6b0632fd1c2df814ecdb3d2c64e635532396cff4430ec045e57f3ff12856
+sdn-country,country,Sudan,0.3.2,low,46,29,SDN.md;SDN-2.md,7a60ea323ea77a48745e149ab1e2af5e1805efdd6ec9b9a1f09af32b19bda9f9
+sen-country,country,Senegal,0.3.1,low,48,36,SEN.md,91c23028622aa4ddd2334b42d3ec970341d4329db0269141eaa0910734f29a2a
+sgp-country,country,Singapore,0.3.1,low,47,33,SGP.md,c4f75203a50144a9e0f634081cca557410cf451c6e8101a5295c0ab1f38eb472
+slb-country,country,Solomon Islands,0.3.2,low,42,24,SLB.md;SLB-2.md,9d5a7931eff38045b5b74fcfb9449cbd08a698be3c45a7c5269273fc1820fbb0
+slv-country,country,El Salvador,0.3.2,low,46,27,SLV.md,d331de08eb903b8ae90f99dad30f9f2eff64755464ff63d8c6ed07fb3f8362a8
+srb-country,country,Serbia,0.3.1,low,49,26,SRB.md,fae4263ff4965e10aba2bc8a1f9271a1d03810f0fad0fd2fc474060dbb013796
+svk-country,country,Slovakia,0.3.1,medium,48,24,SVK.md,288413aad08d13006240d6fca09df7fd9b4e749a7bacedfda420f68d13787d17
+svn-country,country,Slovenia,0.3.1,medium,48,26,SVN.md,020313c332bb0a602fc5d10cc6a9aec942e614be165fdb37f4ae40e1b45f90ad
+swe-country,country,Sweden,0.3.1,medium,49,30,SWE.md,907e8259115272d5dd77b8b70a3327caa8c897c47decea4a1759dd07c0d0062e
+tha-country,country,Thailand,0.4.0,low,47,33,THA.md,b664e5f827bb641e40e25272e5560b9b2545a26b3dbdf131ffbd20985debd5d6
+tjk-country,country,Tajikistan,0.3.2,low,48,31,TJK.md;TJK-2.md,be2336c13e842f63731e655680011417ebae7530fefef6b9b532e606572f514e
+ton-country,country,Tonga,0.3.1,low,42,24,TON.md;TON-2.md,5fd6796a9d07d9d44962a9994094c3fcf624ac6adf027b78f35a8310e9c66ff7
+tun-country,country,Tunisia,0.3.1,medium,48,35,TUN.md,e850e40661ffe4a56732d38241a66244e6460d7cf9f98d65f2843008b360d332
+tur-aegean,regional,Aegean,0.1.0,medium,51,30,,116877065fa27b489ad366976668f6f2b757cd634f03823bfca2699138121092
+tur-central-anatolia,regional,Central Anatolia,0.1.0,medium,50,29,,af935bbce36d73609f22782af9eb903d4588471b2db32e39c813661f44c1689b
+tur-country,country,Türkiye,0.4.0,low,51,30,TUR.md,60a7f867c0d3c2a494e8500e7e891d6a07c75f7d97b27baa60cc649e4e957c88
+tur-east-anatolia,regional,Eastern Anatolia,0.1.0,medium,51,30,,636da0467de142819ed10b8fe72be370962d4d8c94b7d15db8c2ffd1b2b1970f
+tur-east-black-sea,regional,Eastern Black Sea,0.1.0,medium,51,30,,09c8735d0c09f14133fe09d2a02563673f5564b704bc6ffe9b6ce616e54f052b
+tur-istanbul,regional,Istanbul,0.1.0,medium,50,29,,7c3386514869bdb7e0b45f728be8f328b5a7f77b1064f2f35efe5963551f1456
+tur-marmara,regional,Marmara and Thrace (outside Istanbul),0.1.0,medium,51,30,,cb03903c436419833a74853cfde3403eff0f5c0de6a03425ca6a2c7f45b35e1f
+tur-mediterranean,regional,Mediterranean,0.1.0,low,52,31,,73641d8b244efdce68b1b691d9477cacbec188af1161f4c25a5bf526cda2e1c2
+tur-southeast,regional,South-eastern Anatolia,0.1.1,low,51,30,,a093cc3056deff9ad4ddcda7586f6f880e8d267b61e2e4fe5d5e7713ffb6cbae
+tur-west-black-sea,regional,Western and central Black Sea,0.1.0,medium,51,30,,ef70f6e3115cf13621f59ba5da7cb0ea1e1ddf08bd2aa788faee7065d5ed5470
+twn-country,country,Taiwan,0.4.0,low,47,31,TWN.md,6c8138393caf2db50b539f30f50238a9c4c9f0ff99b77e2d91798ab6009d7d64
+tza-country,country,Tanzania,0.3.1,low,49,35,TZA.md,1e1ed779872fc9b6c60e5b70e82fd9630ed9d11c2e0b88616a0b20a686b74484
+uga-country,country,Uganda,0.3.1,low,49,31,UGA.md,5de3f55df56bbb333d047df7530d7332f61e4630c74c57d80aaf6069801595ef
+ukr-country,country,Ukraine,0.3.1,low,49,31,UKR.md,9e40b4913c975b5ab6090306a1fad3aff2c71d4ae43a2429513c45a11d55f73c
+ury-country,country,Uruguay,0.3.1,medium,49,28,URY.md,b3a009bba4d13132add698bec76eaf7f1f097eea87c31cf123c7b08c21eed2d9
+usa-alaska,regional,"Alaska, United States",0.1.2,low,48,10,USA-ALASKA.md;USA-NATIONAL-WEST.md,cfa4f77f7b0682f67350c21d391d18ccf878b947099d5729a5522f5f8d64b03b
+usa-california,regional,"California, United States",0.1.2,low,50,22,USA-CALIFORNIA.md;USA-NATIONAL-WEST.md,7b396c3937f71c88e4ab0f672373301ba866fc0b402e1decb7693c5903a2afd6
+usa-florida,regional,"Florida, United States",0.1.2,low,53,19,USA-FLORIDA.md;USA-NATIONAL.md,4a04e3613142d11a9b0b292d7753a4252d95e79fae15c464c7c77b8a7f884d2d
+usa-hawaii,regional,"Hawaii, United States",0.1.2,low,51,14,USA-HAWAII.md;USA-NATIONAL-WEST.md,62967eaf34fe19280a919a938ff27aa719f066916f958cb6a0a50b65e72751e3
+usa-mid-atlantic,regional,"Mid-Atlantic, United States",0.1.2,low,55,15,USA-MID-ATLANTIC.md;USA-NATIONAL.md,caff9be044505f459ed328e3816a365ad20384b3a0226bfdb73a5d7527c96e49
+usa-midwest,regional,"Midwest and Great Plains, United States",0.1.2,low,46,6,USA-MIDWEST.md;USA-NATIONAL.md,5cc36023055ed638180675dac6b708bd96a3027d48ae7ea2da127715f3d570f4
+usa-mountain-west,regional,"Mountain West, United States",0.1.2,low,54,8,USA-MOUNTAIN-WEST.md;USA-NATIONAL-WEST.md,1ce74cd9df030245e05a80e58865a6e4c2e6fc2bb2babb7bb6962aa13b3cbd98
+usa-new-england,regional,"New England, United States",0.1.2,low,52,12,USA-NEW-ENGLAND.md;USA-NATIONAL.md,2b69b3ad73024044e10b814b8f20962b600fb2d4963b60a12c335c006847ba65
+usa-pacific-northwest,regional,"Pacific Northwest, United States",0.1.2,low,53,9,USA-PACIFIC-NORTHWEST.md;USA-NATIONAL-WEST.md,f4a7e70178d39f415124e4f3518c215b42ce03cdb2dcc78f551522899f3e9267
+usa-south-central,regional,"Texas and the South Central states, United States",0.1.2,low,50,10,USA-SOUTH-CENTRAL.md;USA-NATIONAL.md,bd7f99048e9dac23ce907ad20d14268109679eadcfb4cebb25b40a27be82a2f0
+usa-southeast,regional,"Southeast, United States",0.1.2,low,50,8,USA-SOUTHEAST.md;USA-NATIONAL.md,0a7fcceb2fa3657af967a7ec957df8f849ef3dde3f0e180227fcfe8416483ea6
+usa-southwest,regional,"Southwest, United States",0.1.2,low,52,18,USA-SOUTHWEST.md;USA-NATIONAL-WEST.md,199d7cc4165761cbd359733fed0b94634fec16ade28f03e0d79ebca734367071
+uzb-country,country,Uzbekistan,0.3.1,medium,49,31,UZB.md,d7bc8a77e9f6915b356cef256526baec77a954e3322496eabd216661d8565071
+ven-country,country,Venezuela,0.3.1,low,49,29,VEN.md,bb890efc4998c967414a8a1c2794968f7a128d8d4704693fc1e021178c7aadbf
+vnm-country,country,Vietnam,0.4.0,low,50,28,VNM.md,e417d029c835c4ee118bd685088c49d6d8626ad35ecfa0cc2235ab5856bb7dc6
+vut-country,country,Vanuatu,0.3.2,low,42,24,VUT.md;VUT-2.md,0ccf913ad25273ee84734fc3d67aee1c10ff62c743e4191ccd5770ac01e01cc3
+wsm-country,country,Samoa,0.3.2,low,42,24,WSM.md;WSM-2.md,8d7e967e9ba22dc15e0abf3ef603ab4847cc422518c91be6ef4e3b938639b8a7
+yem-country,country,Yemen,0.3.2,low,41,28,YEM.md,8f9570ec3fd2b9c37e36d4166f8bc9828d8c9dd682e6177fe73d4e19db1e0d56
+zaf-country,country,South Africa,0.3.1,low,49,29,ZAF.md,85786bf3fd2ce4f488f2b7dc5291e0223c306ffe058fa766f3684509d98ffbbc
+zmb-country,country,Zambia,0.3.1,low,46,28,ZMB.md,eb67408ca573b9b489a6e56d89be82bdac1cb4c5a84e2e1e2e3715d02c160c04
+zwe-country,country,Zimbabwe,0.3.2,low,47,30,ZWE.md;ZWE-2.md,3d9658b0b7d8898351e0662257e6116eb370f35b724764d085c1b62b19176956

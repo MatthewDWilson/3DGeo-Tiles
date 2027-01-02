@@ -1,0 +1,59 @@
+{
+  "_note": "Lombardy poplar (Populus nigra 'Italica'), mature street/avenue tree: EZ-Tree 'Aspen Medium' with type 'evergreen' (geometry growth rule only: branch length falls with height, length x (1 - start), so the crown tapers to a point; season stays deciduous in the catalogue). Trunk 26 with 50 short limbs from 8% of it, rising at only 14 deg from the trunk with an upward force, each with 6 twigs (32 deg) carrying small leaf cards: a dense narrow spindle widest in the lower third, pointed top, foliage nearly to the ground. H/W 5.3, crown base 24% of H. Seed 12345.",
+  "type": "evergreen",
+  "branch": {
+    "levels": 2,
+    "length": {
+      "0": 26,
+      "1": 10,
+      "2": 2.2
+    },
+    "radius": {
+      "0": 0.8,
+      "1": 0.35,
+      "2": 0.6
+    },
+    "angle": {
+      "1": 14,
+      "2": 32
+    },
+    "children": {
+      "0": 50,
+      "1": 6
+    },
+    "start": {
+      "1": 0.08,
+      "2": 0.1
+    },
+    "gnarliness": {
+      "0": 0.03,
+      "1": 0.03,
+      "2": 0.1
+    },
+    "force": {
+      "strength": 0.025
+    },
+    "sections": {
+      "0": 12,
+      "1": 5,
+      "2": 3
+    },
+    "segments": {
+      "0": 8,
+      "1": 4,
+      "2": 3
+    },
+    "taper": {
+      "0": 0.7,
+      "1": 0.7,
+      "2": 0.7
+    }
+  },
+  "leaves": {
+    "count": 7,
+    "size": 0.95,
+    "angle": 30,
+    "start": 0.1,
+    "sizeVariance": 0.3
+  }
+}

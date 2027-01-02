@@ -1,0 +1,2 @@
+region_id,iso3,name,units,climate,distinct_because,example_places,built_sites,confidence,source_ids,note
+cze-country,CZE,Czechia,,Cfb;Dfb,"One country-level region: rendered brick houses and panel estates everywhere, with Prague (a third of its houses are apartment houses), the northern borderland (timber and half-timber) and south Moravia (low village rows) differing most.",Prague; Brno; Ostrava; Plzeň; Liberec; Zlín; Havířov; Most,,medium,cze-1;cze-4;cze-5;cze-9;cze-10,"whole country. Climate classes are the compiler's reading, not from a source opened."

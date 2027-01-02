@@ -1,0 +1,62 @@
+{
+  "_note": "Crataegus small: a street hawthorn (C. laevigata 'Paul's Scarlet', C. x lavallei 'Carrierei', C. x persimilis 'Prunifolia', C. crus-galli, C. phaenopyrum, C. viridis 'Winter King'), about 4-7 m: clear stem ~1.8 m (~0.3 H), several ascending then spreading scaffold limbs, a compact rounded to slightly flat-topped crown a little wider than tall (C. crus-galli's wide horizontal habit as a reference), dense twigs, small leaves. EZ-Tree 'Oak Small' + overrides (genus model batch, ADR 0111).",
+  "branch": {
+    "levels": 3,
+    "angle": {
+      "1": 58,
+      "2": 42,
+      "3": 40
+    },
+    "children": {
+      "0": 6,
+      "1": 5,
+      "2": 3
+    },
+    "start": {
+      "1": 0.68,
+      "2": 0.15,
+      "3": 0.1
+    },
+    "length": {
+      "0": 11,
+      "1": 12.5,
+      "2": 6.5,
+      "3": 2.5
+    },
+    "radius": {
+      "0": 0.9,
+      "1": 0.6
+    },
+    "gnarliness": {
+      "0": 0.04,
+      "1": 0.1,
+      "2": 0.15,
+      "3": 0.12
+    },
+    "force": {
+      "direction": {
+        "x": 0,
+        "y": 1,
+        "z": 0
+      },
+      "strength": -0.003
+    },
+    "sections": {
+      "0": 6,
+      "1": 6,
+      "2": 4,
+      "3": 2
+    },
+    "segments": {
+      "0": 7,
+      "1": 5,
+      "2": 3,
+      "3": 3
+    }
+  },
+  "leaves": {
+    "count": 8,
+    "size": 1.35,
+    "angle": 45
+  }
+}

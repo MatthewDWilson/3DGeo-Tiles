@@ -1,0 +1,78 @@
+{
+  "_note": "Walnut, young or small tree (young Juglans regia of 6-10 m in streets, gardens and parks; the small-tree species J. microcarpa and J. californica): EZ-Tree 'Oak Medium' (deciduous growth mode) with a slim straight stem, 8 first-order limbs at 45 degrees from ~25% of the height, moderately long laterals and large, tip-clustered leaves (leaves from 30% along each twig): an open, rounded-ovoid crown about 1.2 times as tall as wide, clear stem ~28% of the height (genus batch 5, ADR 0111). Deciduous.",
+  "type": "deciduous",
+  "branch": {
+    "levels": 3,
+    "length": {
+      "0": 22,
+      "1": 15,
+      "2": 8,
+      "3": 4
+    },
+    "radius": {
+      "0": 1.0,
+      "1": 0.6,
+      "2": 0.6,
+      "3": 0.7
+    },
+    "start": {
+      "1": 0.25,
+      "2": 0.15,
+      "3": 0.1
+    },
+    "angle": {
+      "1": 45,
+      "2": 48,
+      "3": 38
+    },
+    "children": {
+      "0": 8,
+      "1": 4,
+      "2": 3
+    },
+    "gnarliness": {
+      "0": 0.04,
+      "1": 0.18,
+      "2": 0.15,
+      "3": 0.1
+    },
+    "force": {
+      "direction": {
+        "x": 0,
+        "y": 1,
+        "z": 0
+      },
+      "strength": -0.01
+    },
+    "sections": {
+      "0": 8,
+      "1": 6,
+      "2": 3,
+      "3": 1
+    },
+    "segments": {
+      "0": 7,
+      "1": 4,
+      "2": 3,
+      "3": 3
+    },
+    "taper": {
+      "0": 0.7,
+      "1": 0.5,
+      "2": 0.69,
+      "3": 0.75
+    },
+    "twist": {
+      "0": 0,
+      "1": 0.1,
+      "2": 0,
+      "3": 0
+    }
+  },
+  "leaves": {
+    "count": 8,
+    "size": 2.6,
+    "angle": 45,
+    "start": 0.3
+  }
+}

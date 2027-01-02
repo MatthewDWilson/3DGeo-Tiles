@@ -1,0 +1,12 @@
+# gbr-scotland: style pack report (0.1.0, draft, batch 2)
+- Looks: 49 in 8 classes; shared `intl-` 19; copied unchanged from gbr-south-east-east 1; changed copies 7; new 22.
+- Copies (weight only): north-light-brick-works.
+- Changed copies: estate-red-brick-house, post-war-brick-terrace, new-brick-apartment-block, flat-roofed-brick-parade, stone-faced-town-office, brick-business-park-office, brick-factory.
+- New: roughcast-estate-house, stone-villa, harled-bungalow, four-in-a-block, white-render-rural-house, timber-clad-house, roughcast-council-terrace, monopitch-new-town-terrace, sandstone-town-terrace, harled-cottage-row, stone-cottage-row, sandstone-tenement, roughcast-tenement-block, rendered-modern-flats, granite-tenement, tenement-with-shops, harled-burgh-shop, stone-burgh-shop, stone-steading, harled-farmhouse, boarded-farm-shed, pantiled-east-coast-steading.
+- Distinct (survey: sandstone and granite tenements; roughcast where England uses facing brick; flats 36%): every house and terrace look except the two brick copies is roughcast, render or stone; sandstone and granite tenements and tenement high streets; four-in-a-block; single-storey cottage rows; U-plan steadings; slate, and pantiles only on the east-coast looks.
+- Dark: rare on houses (about 2%): `timber-clad-house` 0.06 with a 0.40 black share; soot-dark sandstone is a 0.10 palette share on tenements.
+- Confidence low: nothing measured; dwelling-type and SHCS counts set class context only, material and colour shares are the survey's judgement; no web sources opened. Industrial looks are the first pack's (the survey row is a copy).
+- Materials missing: harling and dry-dash (used `render_rough`); squared snecked rubble and rock-faced granite (used `stone_ashlar` or `stone_rubble`).
+- Format cannot express: two wall materials on one building (brick below, render or pebbledash above; stone fronts on brick), bay windows, dormers, parapets hiding pitched roofs, chimney stacks, a share on `porch`.
+- Also: crow-stepped gables, painted window margins, canted tenement bays, one-and-a-half-storey houses with dormers (drawn as two storeys), basements. Blonde, red and granite fronts are palette shares, though really split east, west and north-east.
+- Would suit sharing: `roughcast-estate-house`, `harled-bungalow`, `roughcast-council-terrace` for gbr-northern-ireland and IRL; `boarded-farm-shed` is the same id as in the other batch-2 packs.

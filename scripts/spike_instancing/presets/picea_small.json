@@ -1,0 +1,45 @@
+{
+  "_note": "Spruce, young or narrow (young blue spruce Picea pungens, Serbian spruce P. omorika): EZ-Tree 'Pine Small' (evergreen, one branch level) with a straight leader and spire, 72 short branches angled slightly downward (100 deg) with upturned tips from 3% of the height, small needle sprays: a narrow, dense, regular cone to the ground. H/W 2.59. Seed 12345.",
+  "branch": {
+    "levels": 1,
+    "length": {
+      "0": 20,
+      "1": 4.0
+    },
+    "radius": {
+      "0": 0.35,
+      "1": 0.45
+    },
+    "angle": {
+      "1": 100
+    },
+    "children": {
+      "0": 72
+    },
+    "start": {
+      "1": 0.03
+    },
+    "gnarliness": {
+      "0": 0,
+      "1": 0.03
+    },
+    "force": {
+      "strength": 0.006
+    },
+    "sections": {
+      "0": 10,
+      "1": 5
+    },
+    "segments": {
+      "0": 8,
+      "1": 4
+    }
+  },
+  "leaves": {
+    "count": 26,
+    "size": 0.6,
+    "angle": 35,
+    "start": 0.05,
+    "sizeVariance": 0.3
+  }
+}

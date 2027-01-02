@@ -1,0 +1,79 @@
+{
+  "_note": "Mangosteen (Garcinia mangostana), the mature open-grown orchard or village tree (form report: open 8 +/- 2 m tall, crown 8 +/- 1.5 m [derived from orchard spacing]; shaded 12 +/- 3 m, crown 7 +/- 1.5 m; DBH 0.3 +/- 0.1 m [unsourced; TPD: bole to 37 cm]): EZ-Tree 'Oak Medium' in evergreen growth mode (one monopodial leader, child length falling with height) for Attims's model (PROSEA: straight trunk, symmetrically branched, regular pyramidal crown). Two levels: a straight trunk (length 8.8, radius 0.2: DBH ~3.4% of H, ~0.34 m on a 10 m tree) with 30 near-horizontal laterals at 72 degrees from the trunk (report 60-80, unsourced) from 8% up, length 7.6, each clothed end to end by 20 short leafy shoots (length 1.9, 68 degrees) so no limb is bare (batch 7 lesson). EZ-Tree cannot draw opposite-decussate pairs; the laterals are spread at random azimuths. Leaf cards true scale: size 0.42 m, 4 per shoot from the shoot base; the card (Naturalis L.0939721) is about 2.3 leaves across, so each leaf is drawn ~0.18 m (real 15-25 cm, PROSEA). Measured: H 10.1 m, W 7.6 m, H:W 1.33, crown base 0.15 H, widest at 0.37 H: a dense broad pyramid. Not modelled: the purple fruit (spec in notes.md), the rosy flush, crown colour (crown_palette proposal). Seed 12345 (batch 15b, iconic species, ADR 0111).",
+  "type": "evergreen",
+  "branch": {
+    "levels": 2,
+    "length": {
+      "0": 8.8,
+      "1": 7.6,
+      "2": 1.9,
+      "3": 0.55
+    },
+    "start": {
+      "1": 0.08,
+      "2": 0.04,
+      "3": 0.1
+    },
+    "angle": {
+      "1": 72,
+      "2": 68,
+      "3": 40
+    },
+    "children": {
+      "0": 30,
+      "1": 20,
+      "2": 3
+    },
+    "radius": {
+      "0": 0.2,
+      "1": 0.35,
+      "2": 0.5,
+      "3": 0.6
+    },
+    "sections": {
+      "0": 10,
+      "1": 6,
+      "2": 2,
+      "3": 1
+    },
+    "segments": {
+      "0": 7,
+      "1": 5,
+      "2": 3,
+      "3": 3
+    },
+    "gnarliness": {
+      "0": 0.02,
+      "1": 0.06,
+      "2": 0.12,
+      "3": 0.1
+    },
+    "taper": {
+      "0": 0.75,
+      "1": 0.7,
+      "2": 0.7,
+      "3": 0.7
+    },
+    "twist": {
+      "0": 0,
+      "1": 0,
+      "2": 0,
+      "3": 0
+    },
+    "force": {
+      "direction": {
+        "x": 0,
+        "y": 1,
+        "z": 0
+      },
+      "strength": 0.0
+    }
+  },
+  "leaves": {
+    "count": 4,
+    "start": 0.0,
+    "size": 0.42,
+    "sizeVariance": 0.2,
+    "angle": 35
+  }
+}

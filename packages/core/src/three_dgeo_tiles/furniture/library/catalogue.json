@@ -1,0 +1,1038 @@
+{
+ "_note": "The furniture models, described for people (ADR 0112). Measured values (size, triangles) are checked against the generated models by a unit test.",
+ "models": {
+  "barrier_block": {
+   "description": "A concrete block that closes a way to vehicles: 1 m wide (along x), 0.6 m tall, its top narrower than its foot.",
+   "class": "block",
+   "variant": "default",
+   "height_m": 0.6,
+   "width_m": 1.0,
+   "depth_m": 0.6,
+   "triangles": 10,
+   "materials": [
+    "concrete"
+   ],
+   "source": "generator",
+   "licence": "CC-BY-4.0",
+   "added_in": "0.6.0"
+  },
+  "bench": {
+   "description": "A 1.8 m bench with a timber seat and back on two steel frames.",
+   "class": "bench",
+   "variant": "default",
+   "height_m": 0.9,
+   "width_m": 1.8,
+   "depth_m": 0.5,
+   "triangles": 96,
+   "materials": [
+    "steel",
+    "timber"
+   ],
+   "source": "generator",
+   "licence": "CC-BY-4.0",
+   "added_in": "0.1.0"
+  },
+  "bike_rack": {
+   "description": "Three bicycle stands in a row, for six bicycles.",
+   "class": "bicycle_parking",
+   "variant": "default",
+   "height_m": 0.8,
+   "width_m": 0.75,
+   "depth_m": 1.85,
+   "triangles": 168,
+   "materials": [
+    "steel"
+   ],
+   "source": "generator",
+   "licence": "CC-BY-4.0",
+   "added_in": "0.3.0"
+  },
+  "bike_stand": {
+   "description": "One bicycle stand: a steel hoop for two bicycles.",
+   "class": "bicycle_parking",
+   "variant": "single",
+   "height_m": 0.8,
+   "width_m": 0.75,
+   "depth_m": 0.05,
+   "triangles": 56,
+   "materials": [
+    "steel"
+   ],
+   "source": "generator",
+   "licence": "CC-BY-4.0",
+   "added_in": "0.3.0"
+  },
+  "bollard": {
+   "description": "A 0.9 m dark post, slightly tapered.",
+   "class": "bollard",
+   "variant": "default",
+   "height_m": 0.9,
+   "width_m": 0.17,
+   "depth_m": 0.17,
+   "triangles": 22,
+   "materials": [
+    "dark"
+   ],
+   "source": "generator",
+   "licence": "CC-BY-4.0",
+   "added_in": "0.1.0"
+  },
+  "bus_shelter": {
+   "description": "A three-sided bus shelter, 3.2 m by 1.5 m, with a roof, panels and a bench.",
+   "class": "bus_stop",
+   "variant": "shelter",
+   "height_m": 2.48,
+   "width_m": 3.4,
+   "depth_m": 1.75,
+   "triangles": 132,
+   "materials": [
+    "dark",
+    "panel",
+    "steel",
+    "timber"
+   ],
+   "source": "generator",
+   "licence": "CC-BY-4.0",
+   "added_in": "0.1.0"
+  },
+  "bus_stop": {
+   "description": "A bus-stop pole with a yellow flag sign.",
+   "class": "bus_stop",
+   "variant": "default",
+   "height_m": 2.7,
+   "width_m": 0.52,
+   "depth_m": 0.07,
+   "triangles": 34,
+   "materials": [
+    "sign",
+    "steel"
+   ],
+   "source": "generator",
+   "licence": "CC-BY-4.0",
+   "added_in": "0.1.0"
+  },
+  "car_hatch_black": {
+   "description": "A parked hatchback, black: 3.9 m long, a sloped bonnet, windows between painted pillars, a chamfered roof and four round wheels in dark arches. Generic, of no make.",
+   "class": "parked_car",
+   "variant": "hatch-black",
+   "height_m": 1.48,
+   "width_m": 1.74,
+   "depth_m": 3.9,
+   "triangles": 182,
+   "materials": [
+    "glass",
+    "paint_black"
+   ],
+   "source": "generator",
+   "licence": "CC-BY-4.0",
+   "added_in": "0.2.0"
+  },
+  "car_hatch_blue": {
+   "description": "A parked hatchback, blue: 3.9 m long, a sloped bonnet, windows between painted pillars, a chamfered roof and four round wheels in dark arches. Generic, of no make.",
+   "class": "parked_car",
+   "variant": "hatch-blue",
+   "height_m": 1.48,
+   "width_m": 1.74,
+   "depth_m": 3.9,
+   "triangles": 182,
+   "materials": [
+    "glass",
+    "paint_blue"
+   ],
+   "source": "generator",
+   "licence": "CC-BY-4.0",
+   "added_in": "0.2.0"
+  },
+  "car_hatch_grey": {
+   "description": "A parked hatchback, grey: 3.9 m long, a sloped bonnet, windows between painted pillars, a chamfered roof and four round wheels in dark arches. Generic, of no make.",
+   "class": "parked_car",
+   "variant": "hatch-grey",
+   "height_m": 1.48,
+   "width_m": 1.74,
+   "depth_m": 3.9,
+   "triangles": 182,
+   "materials": [
+    "glass",
+    "paint_grey"
+   ],
+   "source": "generator",
+   "licence": "CC-BY-4.0",
+   "added_in": "0.2.0"
+  },
+  "car_hatch_red": {
+   "description": "A parked hatchback, red: 3.9 m long, a sloped bonnet, windows between painted pillars, a chamfered roof and four round wheels in dark arches. Generic, of no make.",
+   "class": "parked_car",
+   "variant": "hatch-red",
+   "height_m": 1.48,
+   "width_m": 1.74,
+   "depth_m": 3.9,
+   "triangles": 182,
+   "materials": [
+    "glass",
+    "paint_red"
+   ],
+   "source": "generator",
+   "licence": "CC-BY-4.0",
+   "added_in": "0.2.0"
+  },
+  "car_hatch_silver": {
+   "description": "A parked hatchback, silver: 3.9 m long, a sloped bonnet, windows between painted pillars, a chamfered roof and four round wheels in dark arches. Generic, of no make.",
+   "class": "parked_car",
+   "variant": "hatch-silver",
+   "height_m": 1.48,
+   "width_m": 1.74,
+   "depth_m": 3.9,
+   "triangles": 182,
+   "materials": [
+    "glass",
+    "paint_silver"
+   ],
+   "source": "generator",
+   "licence": "CC-BY-4.0",
+   "added_in": "0.2.0"
+  },
+  "car_hatch_white": {
+   "description": "A parked hatchback, white: 3.9 m long, a sloped bonnet, windows between painted pillars, a chamfered roof and four round wheels in dark arches. Generic, of no make.",
+   "class": "parked_car",
+   "variant": "default",
+   "height_m": 1.48,
+   "width_m": 1.74,
+   "depth_m": 3.9,
+   "triangles": 182,
+   "materials": [
+    "glass",
+    "paint_white"
+   ],
+   "source": "generator",
+   "licence": "CC-BY-4.0",
+   "added_in": "0.2.0"
+  },
+  "car_sedan_black": {
+   "description": "A parked saloon, black: 4.6 m long, a sloped bonnet, windows between painted pillars, a chamfered roof and four round wheels in dark arches. Generic, of no make.",
+   "class": "parked_car",
+   "variant": "sedan-black",
+   "height_m": 1.45,
+   "width_m": 1.82,
+   "depth_m": 4.6,
+   "triangles": 186,
+   "materials": [
+    "glass",
+    "paint_black"
+   ],
+   "source": "generator",
+   "licence": "CC-BY-4.0",
+   "added_in": "0.2.0"
+  },
+  "car_sedan_blue": {
+   "description": "A parked saloon, blue: 4.6 m long, a sloped bonnet, windows between painted pillars, a chamfered roof and four round wheels in dark arches. Generic, of no make.",
+   "class": "parked_car",
+   "variant": "sedan-blue",
+   "height_m": 1.45,
+   "width_m": 1.82,
+   "depth_m": 4.6,
+   "triangles": 186,
+   "materials": [
+    "glass",
+    "paint_blue"
+   ],
+   "source": "generator",
+   "licence": "CC-BY-4.0",
+   "added_in": "0.2.0"
+  },
+  "car_sedan_grey": {
+   "description": "A parked saloon, grey: 4.6 m long, a sloped bonnet, windows between painted pillars, a chamfered roof and four round wheels in dark arches. Generic, of no make.",
+   "class": "parked_car",
+   "variant": "sedan-grey",
+   "height_m": 1.45,
+   "width_m": 1.82,
+   "depth_m": 4.6,
+   "triangles": 186,
+   "materials": [
+    "glass",
+    "paint_grey"
+   ],
+   "source": "generator",
+   "licence": "CC-BY-4.0",
+   "added_in": "0.2.0"
+  },
+  "car_sedan_red": {
+   "description": "A parked saloon, red: 4.6 m long, a sloped bonnet, windows between painted pillars, a chamfered roof and four round wheels in dark arches. Generic, of no make.",
+   "class": "parked_car",
+   "variant": "sedan-red",
+   "height_m": 1.45,
+   "width_m": 1.82,
+   "depth_m": 4.6,
+   "triangles": 186,
+   "materials": [
+    "glass",
+    "paint_red"
+   ],
+   "source": "generator",
+   "licence": "CC-BY-4.0",
+   "added_in": "0.2.0"
+  },
+  "car_sedan_silver": {
+   "description": "A parked saloon, silver: 4.6 m long, a sloped bonnet, windows between painted pillars, a chamfered roof and four round wheels in dark arches. Generic, of no make.",
+   "class": "parked_car",
+   "variant": "sedan-silver",
+   "height_m": 1.45,
+   "width_m": 1.82,
+   "depth_m": 4.6,
+   "triangles": 186,
+   "materials": [
+    "glass",
+    "paint_silver"
+   ],
+   "source": "generator",
+   "licence": "CC-BY-4.0",
+   "added_in": "0.2.0"
+  },
+  "car_sedan_white": {
+   "description": "A parked saloon, white: 4.6 m long, a sloped bonnet, windows between painted pillars, a chamfered roof and four round wheels in dark arches. Generic, of no make.",
+   "class": "parked_car",
+   "variant": "sedan-white",
+   "height_m": 1.45,
+   "width_m": 1.82,
+   "depth_m": 4.6,
+   "triangles": 186,
+   "materials": [
+    "glass",
+    "paint_white"
+   ],
+   "source": "generator",
+   "licence": "CC-BY-4.0",
+   "added_in": "0.2.0"
+  },
+  "car_suv_black": {
+   "description": "A parked SUV, black: 4.6 m long, a sloped bonnet, windows between painted pillars, a chamfered roof and four round wheels in dark arches. Generic, of no make.",
+   "class": "parked_car",
+   "variant": "suv-black",
+   "height_m": 1.7,
+   "width_m": 1.87,
+   "depth_m": 4.6,
+   "triangles": 182,
+   "materials": [
+    "glass",
+    "paint_black"
+   ],
+   "source": "generator",
+   "licence": "CC-BY-4.0",
+   "added_in": "0.2.0"
+  },
+  "car_suv_blue": {
+   "description": "A parked SUV, blue: 4.6 m long, a sloped bonnet, windows between painted pillars, a chamfered roof and four round wheels in dark arches. Generic, of no make.",
+   "class": "parked_car",
+   "variant": "suv-blue",
+   "height_m": 1.7,
+   "width_m": 1.87,
+   "depth_m": 4.6,
+   "triangles": 182,
+   "materials": [
+    "glass",
+    "paint_blue"
+   ],
+   "source": "generator",
+   "licence": "CC-BY-4.0",
+   "added_in": "0.2.0"
+  },
+  "car_suv_grey": {
+   "description": "A parked SUV, grey: 4.6 m long, a sloped bonnet, windows between painted pillars, a chamfered roof and four round wheels in dark arches. Generic, of no make.",
+   "class": "parked_car",
+   "variant": "suv-grey",
+   "height_m": 1.7,
+   "width_m": 1.87,
+   "depth_m": 4.6,
+   "triangles": 182,
+   "materials": [
+    "glass",
+    "paint_grey"
+   ],
+   "source": "generator",
+   "licence": "CC-BY-4.0",
+   "added_in": "0.2.0"
+  },
+  "car_suv_red": {
+   "description": "A parked SUV, red: 4.6 m long, a sloped bonnet, windows between painted pillars, a chamfered roof and four round wheels in dark arches. Generic, of no make.",
+   "class": "parked_car",
+   "variant": "suv-red",
+   "height_m": 1.7,
+   "width_m": 1.87,
+   "depth_m": 4.6,
+   "triangles": 182,
+   "materials": [
+    "glass",
+    "paint_red"
+   ],
+   "source": "generator",
+   "licence": "CC-BY-4.0",
+   "added_in": "0.2.0"
+  },
+  "car_suv_silver": {
+   "description": "A parked SUV, silver: 4.6 m long, a sloped bonnet, windows between painted pillars, a chamfered roof and four round wheels in dark arches. Generic, of no make.",
+   "class": "parked_car",
+   "variant": "suv-silver",
+   "height_m": 1.7,
+   "width_m": 1.87,
+   "depth_m": 4.6,
+   "triangles": 182,
+   "materials": [
+    "glass",
+    "paint_silver"
+   ],
+   "source": "generator",
+   "licence": "CC-BY-4.0",
+   "added_in": "0.2.0"
+  },
+  "car_suv_white": {
+   "description": "A parked SUV, white: 4.6 m long, a sloped bonnet, windows between painted pillars, a chamfered roof and four round wheels in dark arches. Generic, of no make.",
+   "class": "parked_car",
+   "variant": "suv-white",
+   "height_m": 1.7,
+   "width_m": 1.87,
+   "depth_m": 4.6,
+   "triangles": 182,
+   "materials": [
+    "glass",
+    "paint_white"
+   ],
+   "source": "generator",
+   "licence": "CC-BY-4.0",
+   "added_in": "0.2.0"
+  },
+  "car_ute_black": {
+   "description": "A parked ute, black: 5.3 m long, a sloped bonnet, windows between painted pillars, a chamfered roof and four round wheels in dark arches. Generic, of no make.",
+   "class": "parked_car",
+   "variant": "ute-black",
+   "height_m": 1.8,
+   "width_m": 1.87,
+   "depth_m": 5.3,
+   "triangles": 186,
+   "materials": [
+    "glass",
+    "paint_black"
+   ],
+   "source": "generator",
+   "licence": "CC-BY-4.0",
+   "added_in": "0.2.0"
+  },
+  "car_ute_blue": {
+   "description": "A parked ute, blue: 5.3 m long, a sloped bonnet, windows between painted pillars, a chamfered roof and four round wheels in dark arches. Generic, of no make.",
+   "class": "parked_car",
+   "variant": "ute-blue",
+   "height_m": 1.8,
+   "width_m": 1.87,
+   "depth_m": 5.3,
+   "triangles": 186,
+   "materials": [
+    "glass",
+    "paint_blue"
+   ],
+   "source": "generator",
+   "licence": "CC-BY-4.0",
+   "added_in": "0.2.0"
+  },
+  "car_ute_grey": {
+   "description": "A parked ute, grey: 5.3 m long, a sloped bonnet, windows between painted pillars, a chamfered roof and four round wheels in dark arches. Generic, of no make.",
+   "class": "parked_car",
+   "variant": "ute-grey",
+   "height_m": 1.8,
+   "width_m": 1.87,
+   "depth_m": 5.3,
+   "triangles": 186,
+   "materials": [
+    "glass",
+    "paint_grey"
+   ],
+   "source": "generator",
+   "licence": "CC-BY-4.0",
+   "added_in": "0.2.0"
+  },
+  "car_ute_red": {
+   "description": "A parked ute, red: 5.3 m long, a sloped bonnet, windows between painted pillars, a chamfered roof and four round wheels in dark arches. Generic, of no make.",
+   "class": "parked_car",
+   "variant": "ute-red",
+   "height_m": 1.8,
+   "width_m": 1.87,
+   "depth_m": 5.3,
+   "triangles": 186,
+   "materials": [
+    "glass",
+    "paint_red"
+   ],
+   "source": "generator",
+   "licence": "CC-BY-4.0",
+   "added_in": "0.2.0"
+  },
+  "car_ute_silver": {
+   "description": "A parked ute, silver: 5.3 m long, a sloped bonnet, windows between painted pillars, a chamfered roof and four round wheels in dark arches. Generic, of no make.",
+   "class": "parked_car",
+   "variant": "ute-silver",
+   "height_m": 1.8,
+   "width_m": 1.87,
+   "depth_m": 5.3,
+   "triangles": 186,
+   "materials": [
+    "glass",
+    "paint_silver"
+   ],
+   "source": "generator",
+   "licence": "CC-BY-4.0",
+   "added_in": "0.2.0"
+  },
+  "car_ute_white": {
+   "description": "A parked ute, white: 5.3 m long, a sloped bonnet, windows between painted pillars, a chamfered roof and four round wheels in dark arches. Generic, of no make.",
+   "class": "parked_car",
+   "variant": "ute-white",
+   "height_m": 1.8,
+   "width_m": 1.87,
+   "depth_m": 5.3,
+   "triangles": 186,
+   "materials": [
+    "glass",
+    "paint_white"
+   ],
+   "source": "generator",
+   "licence": "CC-BY-4.0",
+   "added_in": "0.2.0"
+  },
+  "car_van_black": {
+   "description": "A parked van, black: 5.0 m long, a sloped bonnet, windows between painted pillars, a chamfered roof and four round wheels in dark arches. Generic, of no make.",
+   "class": "parked_car",
+   "variant": "van-black",
+   "height_m": 1.95,
+   "width_m": 1.92,
+   "depth_m": 5.0,
+   "triangles": 182,
+   "materials": [
+    "glass",
+    "paint_black"
+   ],
+   "source": "generator",
+   "licence": "CC-BY-4.0",
+   "added_in": "0.2.0"
+  },
+  "car_van_blue": {
+   "description": "A parked van, blue: 5.0 m long, a sloped bonnet, windows between painted pillars, a chamfered roof and four round wheels in dark arches. Generic, of no make.",
+   "class": "parked_car",
+   "variant": "van-blue",
+   "height_m": 1.95,
+   "width_m": 1.92,
+   "depth_m": 5.0,
+   "triangles": 182,
+   "materials": [
+    "glass",
+    "paint_blue"
+   ],
+   "source": "generator",
+   "licence": "CC-BY-4.0",
+   "added_in": "0.2.0"
+  },
+  "car_van_grey": {
+   "description": "A parked van, grey: 5.0 m long, a sloped bonnet, windows between painted pillars, a chamfered roof and four round wheels in dark arches. Generic, of no make.",
+   "class": "parked_car",
+   "variant": "van-grey",
+   "height_m": 1.95,
+   "width_m": 1.92,
+   "depth_m": 5.0,
+   "triangles": 182,
+   "materials": [
+    "glass",
+    "paint_grey"
+   ],
+   "source": "generator",
+   "licence": "CC-BY-4.0",
+   "added_in": "0.2.0"
+  },
+  "car_van_red": {
+   "description": "A parked van, red: 5.0 m long, a sloped bonnet, windows between painted pillars, a chamfered roof and four round wheels in dark arches. Generic, of no make.",
+   "class": "parked_car",
+   "variant": "van-red",
+   "height_m": 1.95,
+   "width_m": 1.92,
+   "depth_m": 5.0,
+   "triangles": 182,
+   "materials": [
+    "glass",
+    "paint_red"
+   ],
+   "source": "generator",
+   "licence": "CC-BY-4.0",
+   "added_in": "0.2.0"
+  },
+  "car_van_silver": {
+   "description": "A parked van, silver: 5.0 m long, a sloped bonnet, windows between painted pillars, a chamfered roof and four round wheels in dark arches. Generic, of no make.",
+   "class": "parked_car",
+   "variant": "van-silver",
+   "height_m": 1.95,
+   "width_m": 1.92,
+   "depth_m": 5.0,
+   "triangles": 182,
+   "materials": [
+    "glass",
+    "paint_silver"
+   ],
+   "source": "generator",
+   "licence": "CC-BY-4.0",
+   "added_in": "0.2.0"
+  },
+  "car_van_white": {
+   "description": "A parked van, white: 5.0 m long, a sloped bonnet, windows between painted pillars, a chamfered roof and four round wheels in dark arches. Generic, of no make.",
+   "class": "parked_car",
+   "variant": "van-white",
+   "height_m": 1.95,
+   "width_m": 1.92,
+   "depth_m": 5.0,
+   "triangles": 182,
+   "materials": [
+    "glass",
+    "paint_white"
+   ],
+   "source": "generator",
+   "licence": "CC-BY-4.0",
+   "added_in": "0.2.0"
+  },
+  "charging_station": {
+   "description": "A charging post for electric cars: a slim white pedestal with a dark screen, 1.45 m tall.",
+   "class": "charging_station",
+   "variant": "default",
+   "height_m": 1.45,
+   "width_m": 0.24,
+   "depth_m": 0.21,
+   "triangles": 24,
+   "materials": [
+    "glass",
+    "paint_white"
+   ],
+   "source": "generator",
+   "licence": "CC-BY-4.0",
+   "added_in": "0.5.0"
+  },
+  "cycle_barrier": {
+   "description": "A staggered cycle barrier across a path (along x): two steel hoops 0.95 m wide and 1 m tall, one from each side, 1 m apart along the path.",
+   "class": "cycle_barrier",
+   "variant": "default",
+   "height_m": 1.03,
+   "width_m": 1.86,
+   "depth_m": 1.06,
+   "triangles": 112,
+   "materials": [
+    "steel"
+   ],
+   "source": "generator",
+   "licence": "CC-BY-4.0",
+   "added_in": "0.6.0"
+  },
+  "drinking_fountain": {
+   "description": "A steel drinking fountain: a pedestal with a bowl, 0.95 m tall.",
+   "class": "drinking_water",
+   "variant": "default",
+   "height_m": 0.95,
+   "width_m": 0.34,
+   "depth_m": 0.34,
+   "triangles": 50,
+   "materials": [
+    "steel"
+   ],
+   "source": "generator",
+   "licence": "CC-BY-4.0",
+   "added_in": "0.5.0"
+  },
+  "fire_hydrant": {
+   "description": "A red pillar hydrant, 0.72 m tall, with two side outlets and one at the front.",
+   "class": "fire_hydrant",
+   "variant": "default",
+   "height_m": 0.72,
+   "width_m": 0.32,
+   "depth_m": 0.3,
+   "triangles": 96,
+   "materials": [
+    "sign_red"
+   ],
+   "source": "generator",
+   "licence": "CC-BY-4.0",
+   "added_in": "0.5.0"
+  },
+  "fire_hydrant_plate": {
+   "description": "An underground hydrant as it shows at the surface: a yellow cover plate, 0.4 m square (New Zealand, Britain, Ireland, Australia).",
+   "class": "fire_hydrant",
+   "variant": "plate",
+   "height_m": 0.02,
+   "width_m": 0.4,
+   "depth_m": 0.4,
+   "triangles": 12,
+   "materials": [
+    "sign"
+   ],
+   "source": "generator",
+   "licence": "CC-BY-4.0",
+   "added_in": "0.5.0"
+  },
+  "gate": {
+   "description": "A closed pedestrian gate across a path (along x): two timber posts 1.1 m apart and a steel leaf of two rails and four bars, 1.2 m tall.",
+   "class": "gate",
+   "variant": "default",
+   "height_m": 1.25,
+   "width_m": 1.2,
+   "depth_m": 0.1,
+   "triangles": 96,
+   "materials": [
+    "steel",
+    "timber"
+   ],
+   "source": "generator",
+   "licence": "CC-BY-4.0",
+   "added_in": "0.6.0"
+  },
+  "gate_wide": {
+   "description": "A closed vehicle gate across a way (along x): two timber posts 3.6 m apart and a steel leaf of five rails and three stiles, 1.2 m tall.",
+   "class": "gate",
+   "variant": "wide",
+   "height_m": 1.3,
+   "width_m": 3.8,
+   "depth_m": 0.12,
+   "triangles": 120,
+   "materials": [
+    "steel",
+    "timber"
+   ],
+   "source": "generator",
+   "licence": "CC-BY-4.0",
+   "added_in": "0.6.0"
+  },
+  "give_way_sign": {
+   "description": "A give-way sign: a red triangle with a white centre, point down, on a 2.6 m post.",
+   "class": "give_way",
+   "variant": "default",
+   "height_m": 2.6,
+   "width_m": 0.9,
+   "depth_m": 0.07,
+   "triangles": 25,
+   "materials": [
+    "sign_red",
+    "sign_white",
+    "steel"
+   ],
+   "source": "generator",
+   "licence": "CC-BY-4.0",
+   "added_in": "0.3.0"
+  },
+  "information_board": {
+   "description": "An information board: a white panel between two timber posts, 1.9 m tall.",
+   "class": "information",
+   "variant": "default",
+   "height_m": 1.9,
+   "width_m": 1.24,
+   "depth_m": 0.08,
+   "triangles": 36,
+   "materials": [
+    "sign_white",
+    "timber"
+   ],
+   "source": "generator",
+   "licence": "CC-BY-4.0",
+   "added_in": "0.5.0"
+  },
+  "lift_gate": {
+   "description": "A lowered barrier arm across a way (along x): a grey cabinet, a white arm 3.6 m long at 1 m with three red bands, and a rest post at its tip.",
+   "class": "lift_gate",
+   "variant": "default",
+   "height_m": 1.1,
+   "width_m": 3.95,
+   "depth_m": 0.34,
+   "triangles": 72,
+   "materials": [
+    "paint_white",
+    "sign_red",
+    "steel"
+   ],
+   "source": "generator",
+   "licence": "CC-BY-4.0",
+   "added_in": "0.6.0"
+  },
+  "path_lamp": {
+   "description": "A 5 m post-top lamp for paths and squares.",
+   "class": "street_lamp",
+   "variant": "path",
+   "height_m": 5.0,
+   "width_m": 0.48,
+   "depth_m": 0.48,
+   "triangles": 78,
+   "materials": [
+    "dark",
+    "lamp"
+   ],
+   "source": "generator",
+   "licence": "CC-BY-4.0",
+   "added_in": "0.1.0"
+  },
+  "post_box": {
+   "description": "A red post box on a post, 1.45 m tall.",
+   "class": "post_box",
+   "variant": "default",
+   "height_m": 1.45,
+   "width_m": 0.44,
+   "depth_m": 0.33,
+   "triangles": 46,
+   "materials": [
+    "dark",
+    "sign_red"
+   ],
+   "source": "generator",
+   "licence": "CC-BY-4.0",
+   "added_in": "0.5.0"
+  },
+  "post_box_pillar": {
+   "description": "A red pillar box as in Britain: a round pillar with a domed cap, 1.6 m tall.",
+   "class": "post_box",
+   "variant": "pillar",
+   "height_m": 1.6,
+   "width_m": 0.46,
+   "depth_m": 0.46,
+   "triangles": 84,
+   "materials": [
+    "dark",
+    "sign_red"
+   ],
+   "source": "generator",
+   "licence": "CC-BY-4.0",
+   "added_in": "0.5.0"
+  },
+  "post_box_us": {
+   "description": "A blue collection box as in the USA: a wide body on four legs with a stepped, rounded top.",
+   "class": "post_box",
+   "variant": "us",
+   "height_m": 1.18,
+   "width_m": 0.56,
+   "depth_m": 0.51,
+   "triangles": 96,
+   "materials": [
+    "dark",
+    "paint_blue"
+   ],
+   "source": "generator",
+   "licence": "CC-BY-4.0",
+   "added_in": "0.5.0"
+  },
+  "post_box_yellow": {
+   "description": "A yellow post box on a pedestal, as in France, Germany and much of Europe.",
+   "class": "post_box",
+   "variant": "yellow",
+   "height_m": 1.35,
+   "width_m": 0.48,
+   "depth_m": 0.35,
+   "triangles": 36,
+   "materials": [
+    "dark",
+    "sign"
+   ],
+   "source": "generator",
+   "licence": "CC-BY-4.0",
+   "added_in": "0.5.0"
+  },
+  "power_pole": {
+   "description": "A 9 m timber pole with one cross-arm and three insulators. No wires.",
+   "class": "power_pole",
+   "variant": "default",
+   "height_m": 9.0,
+   "width_m": 2.2,
+   "depth_m": 0.28,
+   "triangles": 70,
+   "materials": [
+    "steel",
+    "timber"
+   ],
+   "source": "generator",
+   "licence": "CC-BY-4.0",
+   "added_in": "0.1.0"
+  },
+  "recycling_bin": {
+   "description": "A green recycling bin with a yellow lid, 1.05 m tall.",
+   "class": "recycling",
+   "variant": "default",
+   "height_m": 1.05,
+   "width_m": 0.64,
+   "depth_m": 0.74,
+   "triangles": 24,
+   "materials": [
+    "bin_green",
+    "sign"
+   ],
+   "source": "generator",
+   "licence": "CC-BY-4.0",
+   "added_in": "0.5.0"
+  },
+  "stop_sign": {
+   "description": "A stop sign: a red octagon with a white rim on a 2.7 m post. No lettering.",
+   "class": "stop",
+   "variant": "default",
+   "height_m": 2.7,
+   "width_m": 0.75,
+   "depth_m": 0.07,
+   "triangles": 40,
+   "materials": [
+    "sign_red",
+    "sign_white",
+    "steel"
+   ],
+   "source": "generator",
+   "licence": "CC-BY-4.0",
+   "added_in": "0.3.0"
+  },
+  "street_cabinet": {
+   "description": "A grey street cabinet on a dark plinth, 1.1 m wide and 1.15 m tall.",
+   "class": "street_cabinet",
+   "variant": "default",
+   "height_m": 1.15,
+   "width_m": 1.14,
+   "depth_m": 0.44,
+   "triangles": 24,
+   "materials": [
+    "dark",
+    "steel"
+   ],
+   "source": "generator",
+   "licence": "CC-BY-4.0",
+   "added_in": "0.5.0"
+  },
+  "street_lamp": {
+   "description": "An 8 m road lamp: a tapered steel post, a 1.5 m arm and a lantern.",
+   "class": "street_lamp",
+   "variant": "default",
+   "height_m": 8.0,
+   "width_m": 0.28,
+   "depth_m": 1.79,
+   "triangles": 58,
+   "materials": [
+    "dark",
+    "lamp",
+    "steel"
+   ],
+   "source": "generator",
+   "licence": "CC-BY-4.0",
+   "added_in": "0.1.0"
+  },
+  "traffic_signal": {
+   "description": "A generic traffic signal: a 3.4 m dark post with one three-lens head.",
+   "class": "traffic_signals",
+   "variant": "default",
+   "height_m": 3.44,
+   "width_m": 0.3,
+   "depth_m": 0.18,
+   "triangles": 52,
+   "materials": [
+    "dark",
+    "lens_amber",
+    "lens_green",
+    "lens_red"
+   ],
+   "source": "generator",
+   "licence": "CC-BY-4.0",
+   "added_in": "0.4.0"
+  },
+  "traffic_signal_fr": {
+   "description": "A signal as in France: a 3.4 m post, the main head on a black backboard with a white edge, and a small repeater head at eye height.",
+   "class": "traffic_signals",
+   "variant": "fr",
+   "height_m": 3.4,
+   "width_m": 0.6,
+   "depth_m": 0.33,
+   "triangles": 106,
+   "materials": [
+    "dark",
+    "lens_amber",
+    "lens_green",
+    "lens_red",
+    "sign_white"
+   ],
+   "source": "generator",
+   "licence": "CC-BY-4.0",
+   "added_in": "0.4.0"
+  },
+  "traffic_signal_us": {
+   "description": "A signal as in the USA: a 6 m pole with a 7 m mast arm over the road and two yellow heads.",
+   "class": "traffic_signals",
+   "variant": "us",
+   "height_m": 6.0,
+   "width_m": 7.13,
+   "depth_m": 0.26,
+   "triangles": 94,
+   "materials": [
+    "lens_amber",
+    "lens_green",
+    "lens_red",
+    "signal_yellow",
+    "steel"
+   ],
+   "source": "generator",
+   "licence": "CC-BY-4.0",
+   "added_in": "0.4.0"
+  },
+  "traffic_signal_us_left": {
+   "description": "The US signal mirrored, for regions that keep left: the mast arm reaches to the driver's right.",
+   "class": "traffic_signals",
+   "variant": "us_left",
+   "height_m": 6.0,
+   "width_m": 7.13,
+   "depth_m": 0.26,
+   "triangles": 94,
+   "materials": [
+    "lens_amber",
+    "lens_green",
+    "lens_red",
+    "signal_yellow",
+    "steel"
+   ],
+   "source": "generator",
+   "licence": "CC-BY-4.0",
+   "added_in": "0.4.0"
+  },
+  "vending_machine": {
+   "description": "A white vending machine with a dark window, 1 m wide and 1.83 m tall.",
+   "class": "vending_machine",
+   "variant": "default",
+   "height_m": 1.83,
+   "width_m": 1.0,
+   "depth_m": 0.81,
+   "triangles": 24,
+   "materials": [
+    "glass",
+    "paint_white"
+   ],
+   "source": "generator",
+   "licence": "CC-BY-4.0",
+   "added_in": "0.5.0"
+  },
+  "waste_basket": {
+   "description": "A round litter bin, 0.9 m tall.",
+   "class": "waste_basket",
+   "variant": "default",
+   "height_m": 0.9,
+   "width_m": 0.54,
+   "depth_m": 0.54,
+   "triangles": 56,
+   "materials": [
+    "dark",
+    "steel"
+   ],
+   "source": "generator",
+   "licence": "CC-BY-4.0",
+   "added_in": "0.1.0"
+  },
+  "waste_container": {
+   "description": "A large green waste container on wheels with a dark lid, 1.8 m long.",
+   "class": "waste_disposal",
+   "variant": "default",
+   "height_m": 1.25,
+   "width_m": 1.84,
+   "depth_m": 1.14,
+   "triangles": 72,
+   "materials": [
+    "bin_green",
+    "dark"
+   ],
+   "source": "generator",
+   "licence": "CC-BY-4.0",
+   "added_in": "0.5.0"
+  }
+ }
+}

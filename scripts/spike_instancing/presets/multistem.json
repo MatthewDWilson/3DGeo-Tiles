@@ -1,0 +1,49 @@
+{
+  "_note": "Small multi-stem tree (kōwhai, pittosporum, magnolia): EZ-Tree 'Ash Small' with stems from the base (model batch, ADR 0090).",
+  "branch": {
+    "levels": 3,
+    "length": {
+      "0": 5,
+      "1": 14,
+      "2": 5,
+      "3": 1.5
+    },
+    "start": {
+      "1": 0.03,
+      "2": 0.3,
+      "3": 0.3
+    },
+    "angle": {
+      "1": 24,
+      "2": 45,
+      "3": 40
+    },
+    "children": {
+      "0": 6,
+      "1": 5,
+      "2": 3
+    },
+    "radius": {
+      "0": 0.7
+    },
+    "force": {
+      "strength": 0.01
+    },
+    "sections": {
+      "0": 8,
+      "1": 6,
+      "2": 4,
+      "3": 3
+    },
+    "segments": {
+      "0": 6,
+      "1": 4,
+      "2": 3,
+      "3": 3
+    }
+  },
+  "leaves": {
+    "size": 0.8,
+    "count": 10
+  }
+}

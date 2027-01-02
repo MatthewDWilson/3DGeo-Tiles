@@ -1,0 +1,77 @@
+{
+  "_note": "Young oak (Quercus robur and the other broad oaks, before the limbs spread), 6-12 m: EZ-Tree 'Oak Medium' with a straight central leader (length 28, radius 1.3) carrying 12 short side branches (length 12) at 52 deg from 22% of its height, 3 sub-branches each at 45 deg, slightly crooked (gnarliness 0.15), and small leaf clusters (5 per twig, size 2.0): an irregular ovoid crown about 1.3:1 tall to wide (geom.py H/W 1.63 on the 2-98% leaf spread), crown base ~23%. Seed 12345.",
+  "branch": {
+    "levels": 3,
+    "length": {
+      "0": 28,
+      "1": 12,
+      "2": 7,
+      "3": 4
+    },
+    "radius": {
+      "0": 1.3,
+      "1": 0.7,
+      "2": 0.6,
+      "3": 0.8
+    },
+    "start": {
+      "1": 0.22,
+      "2": 0.15,
+      "3": 0.1
+    },
+    "angle": {
+      "1": 52,
+      "2": 45,
+      "3": 35
+    },
+    "children": {
+      "0": 12,
+      "1": 3,
+      "2": 3
+    },
+    "gnarliness": {
+      "0": 0.04,
+      "1": 0.15,
+      "2": 0.12,
+      "3": 0.1
+    },
+    "force": {
+      "direction": {
+        "x": 0,
+        "y": 1,
+        "z": 0
+      },
+      "strength": -0.005
+    },
+    "sections": {
+      "0": 10,
+      "1": 5,
+      "2": 3,
+      "3": 2
+    },
+    "segments": {
+      "0": 8,
+      "1": 4,
+      "2": 3,
+      "3": 3
+    },
+    "taper": {
+      "0": 0.75,
+      "1": 0.55,
+      "2": 0.69,
+      "3": 0.75
+    },
+    "twist": {
+      "0": 0.1,
+      "1": 0.2,
+      "2": 0,
+      "3": 0
+    }
+  },
+  "leaves": {
+    "count": 5,
+    "size": 2.0,
+    "angle": 40,
+    "start": 0.1
+  }
+}

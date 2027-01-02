@@ -1,0 +1,181 @@
+{
+ "name": "mansion_house_kawau",
+ "title": "Mansion House",
+ "city": "Kawau Island",
+ "country": "NZL",
+ "completed": 1845,
+ "ids": {
+  "osm": [
+   "w338904451"
+  ],
+  "wikidata": "Q24190011",
+  "overture": [
+   "dd726a8e-0c34-4905-9bbe-e60d155b98b9"
+  ]
+ },
+ "anchor": {
+  "lon": 174.8187019,
+  "lat": -36.4304571,
+  "region": "nz",
+  "horizontal_crs": "EPSG:2193",
+  "easting": 1763028.0,
+  "northing": 5966769.0,
+  "vertical_crs": "EPSG:7839",
+  "height_m": 2.2,
+  "height_reference": "NZVD2016; the nearly level ground round the house, which lies between about 2.1 m at the front and 2.35 m in the court",
+  "method": "A whole-metre point near the middle of the building. The direction comes from the slopes of 24 roof planes in LiDAR"
+ },
+ "height_m": 11.72,
+ "model_licence": "CC-BY-4.0",
+ "model_credit": "3DGeo-Tiles building models",
+ "capture_method": "Measured from LiDAR and modelled in code.",
+ "made_by": "Written as code by the project's docs agent (Claude Opus 5.6) from the inputs listed here, 1 January 2027. No other 3D model was used or opened.",
+ "inputs": [
+  {
+   "kind": "lidar",
+   "title": "Auckland Part 2, New Zealand 2024 LiDAR (NZ24_Auckland2), tile CL2_AZ32_2024_1000_2215",
+   "author": "Copyright in the underlying dataset from which this work has been derived is owned by Auckland Council. Auckland Council, Toitū Te Whenua Land Information New Zealand (2025); collected by Woolpert, distributed by OpenTopography and LINZ",
+   "licence": "CC-BY-4.0",
+   "url": "https://doi.org/10.5069/G9M906V9",
+   "date": "2024-06-28 to 2024-07-12 UTC (from the time stamps of the points)",
+   "used_for": "position and direction; every roof, the chimneys, the edges of the verandahs, the galleries and most walls; the heights and distances from which the cameras of the photographs were worked out"
+  },
+  {
+   "kind": "lidar",
+   "title": "Auckland North LiDAR 1m DSM (2016-2018), tile AZ32_10000_0302",
+   "author": "Aerial Surveys, Auckland Council, Toitū Te Whenua Land Information New Zealand",
+   "licence": "CC-BY-4.0",
+   "url": "https://nz-elevation.s3-ap-southeast-2.amazonaws.com/auckland/auckland-north_2016-2018/dsm_1m/2193/collection.json",
+   "date": "2016-08-15 to 2018-08-08",
+   "used_for": "a check of the roofs after the model was made"
+  },
+  {
+   "kind": "photograph",
+   "title": "Mansion House, Kawau Island.jpg",
+   "author": "Pseudopanax at English Wikipedia",
+   "licence": "public domain",
+   "url": "https://commons.wikimedia.org/wiki/File:Mansion_House,_Kawau_Island.jpg",
+   "date": "2024-02-14",
+   "used_for": "measured, with its camera worked out from LiDAR: the many-sided front, both verandahs, the front of the old wing; colours",
+   "sha1": "1cf132579ada90e828b0df6b82d59f87bb081e75"
+  },
+  {
+   "kind": "photograph",
+   "title": "Mansion House, Kawau Island, New Zealand.jpg",
+   "author": "PhillipC",
+   "licence": "CC-BY-2.0",
+   "url": "https://commons.wikimedia.org/wiki/File:Mansion_House,_Kawau_Island,_New_Zealand.jpg",
+   "date": "2006-07-24 (the date on Commons; the picture itself may be older)",
+   "used_for": "measured, with its camera worked out from LiDAR: the side towards the garden with its bay, porch and round-headed windows",
+   "sha1": "6b8f22ff5e38f29964abe030b3d7a4988c679e11"
+  },
+  {
+   "kind": "photograph",
+   "title": "Side view of Mansion House, 49698-a.jpg",
+   "author": "Henry Winkelmann",
+   "licence": "public domain",
+   "url": "https://commons.wikimedia.org/wiki/File:Side_view_of_Mansion_House,_49698-a.jpg",
+   "date": "about 1898",
+   "used_for": "measured, with its camera worked out from LiDAR: the many-sided end of the old wing and the small tower",
+   "sha1": "153287e5899358302b0134207bc5e33f86f3f89b"
+  },
+  {
+   "kind": "photograph",
+   "title": "South side of Mansion House, 49708-a.jpg",
+   "author": "Henry Winkelmann",
+   "licence": "public domain",
+   "url": "https://commons.wikimedia.org/wiki/File:South_side_of_Mansion_House,_49708-a.jpg",
+   "date": "1901",
+   "used_for": "measured, with its camera worked out from LiDAR: the small tower with its stair, the chimneys and the balcony towards the court",
+   "sha1": "cd6f2deb6472a2be5295311f81a3dec1ef1b7000"
+  },
+  {
+   "kind": "photograph",
+   "title": "North side of Mansion House, 49701-a.jpg",
+   "author": "Henry Winkelmann",
+   "licence": "public domain",
+   "url": "https://commons.wikimedia.org/wiki/File:North_side_of_Mansion_House,_49701-a.jpg",
+   "date": "1899",
+   "used_for": "viewed: the whole from the north",
+   "sha1": "de648951d6b8fdac35a1f7a2403bcb9758fd9c6f"
+  },
+  {
+   "kind": "photograph",
+   "title": "Kawau Island. Courtyard of Mansion House, 2056.jpg",
+   "author": "Henry Winkelmann",
+   "licence": "public domain",
+   "url": "https://commons.wikimedia.org/wiki/File:Kawau_Island._Courtyard_of_Mansion_House,_2056.jpg",
+   "date": "1901",
+   "used_for": "viewed: the court, the balcony and its piers",
+   "sha1": "17268c2f7640afa9a347913a6f6933424f77882f"
+  },
+  {
+   "kind": "photograph",
+   "title": "Mansion House, balcony in quadrangle, 49727-a.jpg",
+   "author": "Henry Winkelmann",
+   "licence": "public domain",
+   "url": "https://commons.wikimedia.org/wiki/File:Mansion_House,_balcony_in_quadrangle,_49727-a.jpg",
+   "date": "1901",
+   "used_for": "viewed: the balcony and the gallery that goes on from it",
+   "sha1": "8d8646df99bcffd654536d884114eed9ef8c8bd7"
+  }
+ ],
+ "accuracy": [
+  "All 18,883 LiDAR points of June and July 2024 within 0.6 m of the map outline, without the ground and the plants: a median of 0.04 m and an RMSE of 0.10 m, measured in any direction; 90% are within 0.12 m. Measured only to surfaces that aren't inside another part, on the 18,275 points that the survey marks as building or couldn't class, the RMSE is 0.09 m. The model was shaped from the same points, so this isn't an independent test.",
+  "By part, as RMSE: 0.06 m on the roofs of the main block and its bay (4,717 points), 0.06 m on the upper verandah (1,319), 0.10 m on the old wing (4,821), 0.10 m on the back wing and the passage (3,451) and 0.12 m on the low stores (2,145).",
+  "A check with a survey that wasn't used for the shape (a 1 m grid of 2016 to 2018), on 460 cells of the roofs, after taking away the offset between the two surveys (0.1 to 0.2 m). 84% of the cells are within 0.25 m of the model, and 90% within 0.5 m. The points of 2024 themselves reach 88% and 91% on the same cells, so the grid can't show much more than that.",
+  "The openings: measured in four photographs whose cameras fit the LiDAR to about 1.5 pixels or better. The three windows at the end of the old wing come out centred on their walls to within about 0.1 m.",
+  "The end of the old wing, the small tower and its stair: their windows and arches come from photographs of about 1898 and 1901. Their roofs and walls in LiDAR of 2024 agree with those pictures. We found no recent open photograph that shows their windows.",
+  "The open galleries round the court: LiDAR reaches their floors and the ground below them. The posts, piers and rails follow two photographs of 1901 and are simplified.",
+  "The map outline is about 1 m too far to the west, and it still shows a small shed behind the house that is gone in LiDAR of 2024. The model follows LiDAR and leaves out the shed.",
+  "Simplified: the iron lace of the verandahs is plain brackets and bars, and the turned balusters are square.",
+  "Left out: the fences, the garden, the downpipes, the shutters and blinds, and the signs. The walls of the low stores are plain.",
+  "Colours: judged from the photograph of 2024."
+ ],
+ "rights": {
+  "architects": [
+   {
+    "name": "Not known (the house of 1845)",
+    "died": null,
+    "note": "Built for the manager of the copper mine on the island. Neither Heritage New Zealand nor Wikipedia names a designer. Wikipedia gives 1845, Heritage New Zealand 1846, and the Department of Conservation 1845 to 1847."
+   },
+   {
+    "name": "Frederick Thatcher",
+    "died": 1890,
+    "note": "Enlarged the house for Sir George Grey in the 1860s. Heritage New Zealand Pouhere Taonga (List No. 8) and the Department of Conservation name him."
+   },
+   {
+    "name": "Robert Martin Watt",
+    "died": 1907,
+    "note": "The double verandah of about 1890. Wikipedia names the architect Robert Watt, without a source for that sentence. Its page on the partnership Mitchell and Watt gives his dates; the other partner, John Mitchell, died in 1947."
+   }
+  ],
+  "design_copyright": "Expired. Thatcher died in 1890 and Watt in 1907. Watt's partner John Mitchell, if he had a part, died in 1947, also more than 70 years ago. Whoever designed the verandah, a design of about 1890 is past both New Zealand's term and the policy's test. The designer of the first house of 1845 isn't known, and the house is more than 180 years old. The restoration of 1977 to about 1980 took the house back to how it looked about 1890 and removed a later part. None of the pages we read names its designer. The house belonged to the government by then, so the restoration may be a Crown work, which the Intellectual Property Office says is in copyright for 100 years. If it holds anything new, the building stands in the open as a work of architecture, and freedom of panorama is the ground for that, as the owner of the project accepted for other buildings.",
+  "panorama_table": "Wikimedia Commons, Freedom of panorama table, New Zealand, Buildings: yes (read 31 December 2026). Needed only for anything new in the restoration of 1977 to about 1980.",
+  "heritage_law": "On the New Zealand Heritage List as No. 8, Historic Place Category 1, entered 23 June 1983. The list covers work on the building, not models of it.",
+  "trademarks": "Not searched yet. The New Zealand register asks for a captcha, and we don't get round those. The project's owner makes the search by hand (row T53 of issue #361).",
+  "other": "The five photographs of about 1898 to 1901 are by Henry Winkelmann, from Auckland Museum. Commons marks them as public domain and the museum as \"no known copyright restrictions\". They are public domain by age: under New Zealand law the copyright in a photograph of that time ended 50 years after it was taken. Heritage New Zealand's page has a heading for iwi, hapū and whānau with nothing under it. Wikipedia's page on Kawau Island says that Tāmaki Māori tribes including Te Kawerau and Ngāi Tai lived on the island for generations, and that there was a pā, Momona, on the ridge close to Mansion House. The Department of Conservation's history of the island says that the Ngāti Manuhiri hapū of Te Kawerau and Ngātiwai returned to the island and the coast beside it, \"where they remain to this day\". It names no pā and no sacred place.",
+  "owner_terms": "The house is a museum in the Kawau Island Historic Reserve, which the Department of Conservation manages. We found no terms about pictures of the outside.",
+  "archived": "Copies of the photographs' licence details, read on 1 January 2027, are kept by the docs agent outside the repository."
+ },
+ "decision": {
+  "outcome": "use with conditions",
+  "design": "expired",
+  "opt_in": true,
+  "remove_on_request": true,
+  "release_alone": "after letters",
+  "conditions": [
+   "A letter goes to the building's owner before the model is released on its own, for example on Zenodo.",
+   "The building's name and shape are not used in the project's branding, product names, logos or thumbnails, and nothing suggests that its owner endorses the project."
+  ],
+  "filled_by": "docs agent, 1 January 2027",
+  "approved_by": "The project's owner, in general: 'I would like us to do a range of models for key buildings' (hub #65, 22:16 UTC 30 December 2026). After seeing the batch of ten models that this one is in: 'Yes to all. They look good.' (hub #65, 07:05 UTC 1 January 2027).",
+  "second_check": "Passed. styles agent, 1 January 2027 (05:00 UTC). Rights and sources checked against the landmark policy (section 6.3); the licence, author and sha1 of its 7 Wikimedia Commons inputs confirmed on Commons the same day (CC BY 2.0 once; public domain by the author's release once; five by Henry Winkelmann, about 1898–1901, public domain by age; none share-alike); both elevation inputs CC BY 4.0. The house of 1845 (designer unknown), Thatcher's enlargement (d. 1890) and the verandah of about 1890 have expired on any reading. The 1977–1980 restoration returned the house to its look of about 1890. Anything new in it rests on freedom of panorama under the owner's rule, and keeps the open point.",
+  "open_points": [
+   "Who designed the restoration of 1977 to about 1980 isn't known. The letter asks.",
+   "A pā, Momona, stood on the ridge close to the house (Wikipedia, Kawau Island). We found no record of a wāhi tapu at the house. Before the model is released on its own, the letter asks which iwi or hapū hold mana whenua here (the Department of Conservation names Ngāti Manuhiri), and we ask them whether they object; the project's owner decides with their answer.",
+   "The search of New Zealand's trade mark register, which the project's owner makes (row T53 of issue #361)."
+  ]
+ },
+ "checked": "2027-01-01"
+}

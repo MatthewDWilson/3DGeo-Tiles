@@ -1,0 +1,12 @@
+# esp-interior-north: style pack 0.1.0, report
+- Check: `OK esp-interior-north: 48 looks`. No web requests: survey and own knowledge only.
+- Looks: 13 shared (`intl-`), 23 national (`use`, 12 of them with overrides), 12 regional (`mes-`).
+- Regional: mes-slate-stone-house, mes-adobe-house (L), mes-adobe-row-house, mes-brick-row-house, mes-stone-row-house, mes-slate-row-house, mes-brick-tiled-block, mes-arcade-block, mes-adobe-farm-yard (U), mes-stone-byre, mes-brick-farmhouse (L), mes-dovecote.
+- Distinct: earth colours instead of white (adobe 0.15 of row houses, ochre render, bare brick and stone); pale curved tile; three-storey brick houses for Aragon; brick apartments 0.60, most under tiled roofs (pitched 0.57); dovecotes and earth-walled yards.
+- Weights follow the survey's wall shares exactly for houses, rows, apartments and farms; those shares are judgement. Storeys in `no_lidar` are from the census.
+- Confidence: low. One photograph (Urueña) stands behind the row-house colours.
+- Dark variants: slate-stone houses of the black villages (0.06 of houses, 0.06 of rows) and med-dark-modern-villa 0.02. Dark houses are otherwise rare.
+- Materials missing: none. Rammed earth uses `adobe`; slate stone as a wall uses `stone_rubble` in a dark colour.
+- Not expressible: brick trim on earth walls, the arched loft gallery of Aragonese houses, round dovecotes with stepped roofs.
+- Proposed national looks: a brick block under a tiled roof (mes-brick-tiled-block is Madrid's mad-brick-tiled-block and the south's man-brick-tiled-low-block), an old brick town house (with mad-brick-town-house), a dark slate village house (with Madrid's and the south's).
+- Look first: the adobe, brick and stone split of the row houses, and the flat share of apartments (0.43 here against the survey's 0.35).

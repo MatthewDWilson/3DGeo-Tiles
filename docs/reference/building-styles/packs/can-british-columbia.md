@@ -1,0 +1,11 @@
+# can-british-columbia: report (batch 2)
+- Looks: 49 in 8 classes (detached_house 7, attached_house 6, apartment_block 7, shop_office_lowrise 7, commercial_midrise 5, tower 5, industrial_shed 7, farm_building 5).
+- Shared (`intl-`): 17 distinct. Copies of can-ontario looks (same id and label): 8 unchanged but for weight, 7 changed. New: 17.
+- Unchanged copies: on-brick-factory, on-brick-front-industrial-unit, on-brick-loft-block, on-concrete-government-block, on-concrete-slab-block, on-dark-modern-townhouse, on-flat-roof-townhouse, on-glazed-midrise-condo.
+- Changed copies: on-dark-infill-house, on-gambrel-barn, on-main-street-brick-block, on-pitched-roof-lowrise, on-siding-house, on-siding-townhouse, on-tower-in-park-concrete.
+- New: bc-craftsman-house, bc-duplex-pair, bc-hip-gable-barn, bc-mid-century-stucco-house, bc-pole-shed, bc-stucco-condo-lowrise, bc-stucco-shop-row, bc-vancouver-special, bc-waterfront-shed, bc-west-coast-cedar-house, ca-fibre-cement-lowrise-condo, ca-fibre-cement-townhouse, ca-siding-walk-up, ca-stucco-townhouse, ca-stucco-walk-up, ca-timber-farmhouse, ca-two-storey-siding-house.
+- Distinct: stucco houses and condominiums (rough/smooth render), low pitches (15-30 degrees), Vancouver Special, cedar shed-roof house, fibre-cement rainscreen condominiums, glass condo tower at 0.50 of towers; almost no brick houses.
+- Confidence: low for all shares (pack marked low; survey rates forms medium). Dark looks are real here: dark house 0.09, dark townhouse 0.08 (judgement).
+- Materials missing: pebble-dash stucco (render_rough used), cedar wall shingle (weatherboard_painted used), glass roof for Fraser valley greenhouses (look left out).
+- Not expressible: brick ground floor under stucco (given as a 2.6 m base on the Vancouver Special), tower podiums, suites in houses; and as before two wall materials on one building, dormers, bay windows, garages, parapets in front of pitched roofs, a share on `porch`.
+- `ca-` looks (same id in several Canadian packs) are candidates for a national shared file: ca-two-storey-siding-house, ca-stucco-townhouse, ca-fibre-cement-townhouse, ca-stucco-walk-up, ca-siding-walk-up, ca-fibre-cement-lowrise-condo, ca-timber-farmhouse.

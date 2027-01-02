@@ -1,0 +1,80 @@
+{
+ "credits": [
+  "3DGeo-Tiles building style library"
+ ],
+ "licence": "CC-BY-4.0",
+ "looks": {
+  "bc-craftsman-house": {
+   "description": "A wood-frame Craftsman or California bungalow house of one and a half to two storeys in fir and cedar siding and shingle, with a front gable, deep eaves on brackets and a full-width porch.",
+   "evidence": "Frame Craftsman and California bungalows on the coast: literature. Weight: the survey's judgement share for wood siding (0.20), split. Cedar roofs (0.08 in the survey) are placed mostly here. Colours: judgement. No web request was made; this rests on the survey and the compiler's own knowledge.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/CAN.md"
+  },
+  "bc-duplex-pair": {
+   "description": "A two-storey side-by-side or front-and-back duplex (drawn as the pair) on a single house lot, in lap siding and shingle with front gables and porches.",
+   "evidence": "Flats in duplexes 12.2% of dwellings, the highest in Canada: statistics (census 2021); most are houses with a suite, a minority are built duplexes. Look and weight: judgement. No web request was made; this rests on the survey and the compiler's own knowledge.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/CAN.md"
+  },
+  "bc-hip-gable-barn": {
+   "description": "A boarded timber barn of the interior valleys and the Fraser valley under a hipped-gable (half-hipped) roof, weathered or painted red.",
+   "evidence": "A hipped-gable barn illustrated as a British Columbia example: literature (one example). Weight: judgement. No web request was made; this rests on the survey and the compiler's own knowledge.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/CAN.md"
+  },
+  "bc-mid-century-stucco-house": {
+   "description": "The Vancouver builder's house of 1935 to 1965: one and a half storeys with the main floor well above the ground, a hipped asphalt roof, stucco with pebble or coloured-glass dash, wide lap siding on the basement and a large picture window.",
+   "evidence": "Form and materials: literature (Vancouver Heritage Foundation). Weight: judgement, from the survey's render share (0.40). Colours: the survey's judgement. No web request was made; this rests on the survey and the compiler's own knowledge.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/CAN.md"
+  },
+  "bc-pole-shed": {
+   "description": "A low pole-framed shed for hay or machinery, boarded on three sides under a single-slope metal roof.",
+   "evidence": "Judgement throughout; no regional source. No web request was made; this rests on the survey and the compiler's own knowledge.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/CAN.md"
+  },
+  "bc-stucco-condo-lowrise": {
+   "description": "The wood-frame condominium of the 1980s and 1990s on the coast: three or four storeys in face-sealed stucco with aluminium windows set almost flush, a flat roof with a parapet and no overhang, and balconies or decks.",
+   "evidence": "Literature: a CMHC survey of 46 coastal buildings of 1985-1991 (not a random sample) found 60% of walls in stucco, 39% with no roof overhang, about half with balconies, and flat roofs with parapets usual. Weight: judgement from the survey's render share (0.45). Colours: the survey's judgement. No web request was made; this rests on the survey and the compiler's own knowledge.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/CAN.md"
+  },
+  "bc-stucco-shop-row": {
+   "description": "A streetcar-street shop row in stucco over wood frame or block, one or two storeys, with shopfronts under a fixed canopy and flats or offices above.",
+   "evidence": "Judgement throughout; the survey's render share for shops is 0.10 and no regional source was found. No web request was made; this rests on the survey and the compiler's own knowledge.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/CAN.md"
+  },
+  "bc-vancouver-special": {
+   "description": "A two-storey box set on the ground, deep on a narrow lot, with a low-pitched front gable, brick or stone facing on the ground floor, stucco above and a shallow balcony with sliding doors across the front.",
+   "evidence": "Form: literature. Weight: judgement. Colours: the survey's judgement. No web request was made; this rests on the survey and the compiler's own knowledge.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/CAN.md"
+  },
+  "bc-waterfront-shed": {
+   "description": "A timber-framed shed clad and roofed in corrugated metal on a wharf or by the water: boat works, net lofts, canneries and sawmill buildings, some reused and repainted in strong colours.",
+   "evidence": "Waterfront industrial sheds, some reused: the survey's note. Everything else: judgement. No web request was made; this rests on the survey and the compiler's own knowledge.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/CAN.md"
+  },
+  "bc-west-coast-cedar-house": {
+   "description": "The West Coast style: a post-and-beam house in stained cedar boards with large glass, a low shed roof and an L plan fitted to its site.",
+   "evidence": "Cedar siding and shed roofs: literature. Weight: judgement, with the survey's shed-roof share (0.03) as a guide. Colours: judgement. No web request was made; this rests on the survey and the compiler's own knowledge.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/CAN.md"
+  },
+  "on-dark-infill-house": {
+   "description": "A recent infill house: a flat-roofed box in charcoal or black cladding with large windows.",
+   "evidence": "Changed copy of the can-ontario look of the same id: dark fibre-cement panel instead of dark brick, and a higher weight. Dark flat-roofed houses are a visible share of recent building in Vancouver; the weight is judgement, with the survey's flat-roof share (0.05) as a guide. Colours, windows and sizes: judgement, as in the Ontario pack. No web request was made; this rests on the survey and the compiler's own knowledge.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/CAN.md"
+  },
+  "on-gambrel-barn": {
+   "description": "A timber barn under a gambrel roof, boarded and painted red or left to weather, with a hay loft above the stable.",
+   "evidence": "Changed copy of the can-ontario look of the same id: no stone foundation storey (a low concrete base). Weight: about half of the survey's judgement share for gambrel roofs (0.30). Colours, windows and sizes: judgement, as in the Ontario pack. No web request was made; this rests on the survey and the compiler's own knowledge.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/CAN.md"
+  }
+ }
+}

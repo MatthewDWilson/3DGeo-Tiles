@@ -1,0 +1,50 @@
+{
+  "_note": "Coast redwood (Sequoia sempervirens), mature park/street tree: EZ-Tree 'Pine Small' with a thick (radius 1.35), dead-straight trunk, 90 thin branches angled slightly down (110 deg) with tips lifted by a light upward force, from 16% of the height (a clear, buttressed-looking stem under the crown), branch length falling with height: a very tall, narrow cone (H/W 3.09). Modest needle-spray cards (36 x 0.8). Seed 12345 (genus batch 8, ADR 0111).",
+  "branch": {
+    "levels": 1,
+    "length": {
+      "0": 36,
+      "1": 6.8
+    },
+    "radius": {
+      "0": 1.35,
+      "1": 0.28
+    },
+    "angle": {
+      "1": 110
+    },
+    "children": {
+      "0": 90
+    },
+    "start": {
+      "1": 0.16
+    },
+    "gnarliness": {
+      "0": 0,
+      "1": 0.05
+    },
+    "force": {
+      "direction": {
+        "x": 0,
+        "y": 1,
+        "z": 0
+      },
+      "strength": 0.004
+    },
+    "sections": {
+      "0": 12,
+      "1": 6
+    },
+    "segments": {
+      "0": 10,
+      "1": 4
+    }
+  },
+  "leaves": {
+    "count": 36,
+    "size": 0.8,
+    "angle": 35,
+    "start": 0.05,
+    "sizeVariance": 0.3
+  }
+}

@@ -1,0 +1,52 @@
+{
+  "_note": "Hop-hornbeam, mature street/park tree (European hop-hornbeam, Ostrya carpinifolia; also mature O. virginiana and O. japonica): EZ-Tree 'Oak Medium' with a single trunk carried up into the crown (crown base ~21% of height), 12 slender scaffold limbs spreading at 55 deg from 28% of the trunk, second-order branches at 50 deg and short twigs, a light downward force (-0.02) so the outer limbs arch slightly as in open-grown trees, and small-to-medium leaves (size 1.9, 9 per twig) in dense clusters: a rounded-ovoid crown, a little taller than wide (geom.py H/W 1.37), widest at ~40% of height, with a slightly pointed top (broadly conical when younger, rounded when mature). Seed 12345.",
+  "branch": {
+    "levels": 3,
+    "length": {
+      "0": 20,
+      "1": 11,
+      "2": 6,
+      "3": 3
+    },
+    "radius": {
+      "0": 1.1,
+      "1": 0.55,
+      "2": 0.6,
+      "3": 0.7
+    },
+    "start": {
+      "1": 0.28,
+      "2": 0.2,
+      "3": 0.15
+    },
+    "angle": {
+      "1": 55,
+      "2": 50,
+      "3": 40
+    },
+    "children": {
+      "0": 12,
+      "1": 5,
+      "2": 3
+    },
+    "gnarliness": {
+      "0": 0.03,
+      "1": 0.08,
+      "2": 0.12,
+      "3": 0.1
+    },
+    "force": {
+      "strength": -0.02
+    },
+    "twist": {
+      "0": 0.0,
+      "1": 0.05
+    }
+  },
+  "leaves": {
+    "count": 9,
+    "size": 1.9,
+    "angle": 40,
+    "start": 0.15
+  }
+}

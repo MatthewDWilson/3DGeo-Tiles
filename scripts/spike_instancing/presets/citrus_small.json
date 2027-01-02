@@ -1,0 +1,73 @@
+{
+  "_note": "Citrus small: a young or pruned citrus (young orange/lemon street or patio standard; also kumquat, lime, calamondin), about 2-4 m: EZ-Tree 'Oak Medium' in evergreen growth mode with a slim clear stem (~0.33 H), 12 short limbs at 60 deg and small leaf cards: a compact rounded 'lollipop' head, W/H ~0.9. Seed 12345.",
+  "type": "evergreen",
+  "branch": {
+    "levels": 3,
+    "length": {
+      "0": 7,
+      "1": 8.5,
+      "2": 3.5,
+      "3": 1.5
+    },
+    "start": {
+      "1": 0.3,
+      "2": 0.08,
+      "3": 0.05
+    },
+    "angle": {
+      "1": 60,
+      "2": 48,
+      "3": 42
+    },
+    "children": {
+      "0": 12,
+      "1": 5,
+      "2": 4
+    },
+    "radius": {
+      "0": 0.45,
+      "1": 0.55,
+      "2": 0.6,
+      "3": 0.6
+    },
+    "sections": {
+      "0": 7,
+      "1": 4,
+      "2": 3,
+      "3": 1
+    },
+    "segments": {
+      "0": 6,
+      "1": 4,
+      "2": 3,
+      "3": 3
+    },
+    "gnarliness": {
+      "0": 0.08,
+      "1": 0.18,
+      "2": 0.2,
+      "3": 0.1
+    },
+    "twist": {
+      "0": 0.0,
+      "1": 0.05,
+      "2": 0,
+      "3": 0
+    },
+    "force": {
+      "direction": {
+        "x": 0,
+        "y": 1,
+        "z": 0
+      },
+      "strength": 0.004
+    }
+  },
+  "leaves": {
+    "count": 8,
+    "size": 0.6,
+    "start": 0.0,
+    "angle": 40,
+    "sizeVariance": 0.3
+  }
+}

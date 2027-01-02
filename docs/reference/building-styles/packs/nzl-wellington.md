@@ -1,0 +1,12 @@
+# nzl-wellington: batch 2 report
+- Looks: 50 in 8 classes (7, 7, 7, 7, 6, 5, 5, 6); shared `intl-` 18, plain copies of nzl-canterbury 21, changed copies 7, new 4.
+- Plain copies (weight only): plaster, black-vertical-cladding, black-weatherboard-two-storey, townhouse-dark, brick-units, rendered-townhouse, brick-townhouse, black-metal-townhouse, rendered-block, dark-clad-apartments, brick-walk-up, block-shop, timber-shop, brick-factory, fibre-cement-factory, farm-shed, farmhouse, fibre-cement-shed, block-dairy-shed, brick-farmhouse, hay-barn.
+- Changed copies (same id and label): weatherboard, villa, brick-and-tile, weatherboard-townhouse, concrete-panel-block, rendered-shop, brick-shop.
+- New: hillside-timber-house, timber-row-house, state-flats, older-masonry-commercial-building.
+- Distinct: timber leads (weatherboard 0.30, hillside house 0.20, villa 0.10); brick only 0.13 in one look (brick-and-longrun dropped to make room); two-storey houses about half; old timber joined houses; state flats; an older masonry commercial building; five tower looks; the measured Porirua roof palette.
+- Dark variants: both black house looks kept (0.04, 0.06), dark shares (0.14) in the weatherboard palettes, townhouse-dark 0.25, black-metal-townhouse 0.06, dark-clad-apartments 0.10; weights are judgement.
+- Confidence: low. Measured: roof colours only (Porirua, one post-war suburb). Statistics: dwelling types, storeys of new houses (10 returns per council). The survey's material shares for Wellington are themselves judgement.
+- Materials missing: none.
+- Not expressible: two wall materials on one building, dormers, bay windows, garages, parapets in front of pitched roofs, a share on `porch`; a sloping site (the hillside house's tall subfloor is given as `base`).
+- For the owner: the Hutt Valley, Kapiti and the Wairarapa look like nzl-provincial-north, so the hillside house may be too heavy outside Wellington City; a `when` rule or a split may be wanted later.
+- No web requests were made.

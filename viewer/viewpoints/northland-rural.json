@@ -1,0 +1,104 @@
+{
+  "aoi_id": "northland-rural",
+  "height_reference": "ellipsoidal (WGS84), metres",
+  "status": "proposed by the agent (#52); not yet reviewed",
+  "version": 1,
+  "viewpoints": [
+    {
+      "id": "overview",
+      "name": "Whole AOI from the south",
+      "type": "overview",
+      "lon": 173.449269,
+      "lat": -35.505349,
+      "height": 4605.9,
+      "heading": 0,
+      "pitch": -40,
+      "target": {
+        "lon": 173.449,
+        "lat": -35.457,
+        "h": 106.4
+      },
+      "note": "Whole AOI from the south: 35 km² of Hokianga farmland, bush and harbour (#52)"
+    },
+    {
+      "id": "settlement",
+      "name": "Settlement on State Highway 12, by the school",
+      "type": "residential",
+      "lon": 173.465328,
+      "lat": -35.479384,
+      "height": 373.9,
+      "heading": 330,
+      "pitch": -30,
+      "target": {
+        "lon": 173.4622,
+        "lat": -35.475,
+        "h": 48.9
+      },
+      "note": "Settlement on State Highway 12, by the school"
+    },
+    {
+      "id": "river",
+      "name": "River running north to the harbour",
+      "type": "water",
+      "lon": 173.465442,
+      "lat": -35.472355,
+      "height": 439.8,
+      "heading": 0,
+      "pitch": -25,
+      "target": {
+        "lon": 173.4654,
+        "lat": -35.465,
+        "h": 59.4
+      },
+      "note": "River running north to the harbour"
+    },
+    {
+      "id": "harbour",
+      "name": "Hokianga Harbour shore",
+      "type": "water",
+      "lon": 173.466688,
+      "lat": -35.445463,
+      "height": 498.6,
+      "heading": 300,
+      "pitch": -20,
+      "target": {
+        "lon": 173.455,
+        "lat": -35.44,
+        "h": 54.0
+      },
+      "note": "Hokianga Harbour shore"
+    },
+    {
+      "id": "bush-hills",
+      "name": "Bush-covered hills along Koutu Loop Road",
+      "type": "vegetation",
+      "lon": 173.424408,
+      "lat": -35.466225,
+      "height": 382.0,
+      "heading": 90,
+      "pitch": -25,
+      "target": {
+        "lon": 173.4314,
+        "lat": -35.4662,
+        "h": 86.1
+      },
+      "note": "Bush-covered hills along Koutu Loop Road"
+    },
+    {
+      "id": "farmland",
+      "name": "Pasture and scattered trees west of the settlement",
+      "type": "rural",
+      "lon": 173.449672,
+      "lat": -35.463304,
+      "height": 364.8,
+      "heading": 200,
+      "pitch": -28,
+      "target": {
+        "lon": 173.4477,
+        "lat": -35.4678,
+        "h": 83.1
+      },
+      "note": "Pasture and scattered trees west of the settlement"
+    }
+  ]
+}

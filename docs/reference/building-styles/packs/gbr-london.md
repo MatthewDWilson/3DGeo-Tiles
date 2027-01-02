@@ -1,0 +1,12 @@
+# gbr-london: style pack report (0.1.0, draft, batch 2)
+- Looks: 52 in 8 classes; shared `intl-` 20; copied unchanged from gbr-south-east-east 8; changed copies 12; new 12.
+- Copies (weight only): tile-hung-house, victorian-red-brick-terrace, stucco-mansion-flats, north-light-brick-works, black-weatherboard-barn, brick-pantile-farm-range, flint-and-brick-barn, rendered-timber-farmhouse.
+- Changed copies: interwar-bay-semi, estate-red-brick-house, stock-and-gault-brick-terrace, post-war-brick-terrace, stucco-seaside-terrace, new-brick-apartment-block, victorian-brick-shop-parade, flat-roofed-brick-parade, stone-faced-town-office, brick-business-park-office, brick-clad-residential-tower, brick-factory.
+- New: pebbledash-interwar-semi, stock-brick-villa, stucco-villa, dark-brick-infill-house, georgian-stock-brick-townhouse, new-build-townhouse-row, council-deck-access-block, red-brick-mansion-block, stucco-fronted-shop, portland-stone-store, brick-warehouse-office, stock-brick-warehouse.
+- Distinct (survey: stock brick and stucco under slate, most flats): stock-brick palettes on every copied brick look; Georgian townhouse with hidden roof, stucco terraces with mansards, mansion blocks, council deck-access blocks (U), stone and warehouse offices, taller towers with more weight on curtain wall.
+- Dark: rare on houses (about 2%): `dark-brick-infill-house` 0.02; dark brick is a palette share on recent townhouses, flats and the brick tower.
+- Confidence low: nothing measured; the survey's material and colour shares are judgement; no web sources opened. Farm looks are the first pack's (the survey row is a copy).
+- Materials missing: London stock brick is only a colour of `brick`; pebbledash is no longer missing (`pebbledash-interwar-semi` now uses `render_pebbledash`); faience and terracotta (used `stone_ashlar`, `brick`).
+- Format cannot express: two wall materials on one building (brick below, render or pebbledash above; stone fronts on brick), bay windows, dormers, parapets hiding pitched roofs, chimney stacks, a share on `porch`.
+- Also not expressible: the butterfly roof behind a parapet (drawn flat), stucco ground floor under brick (given as `base`), railway-arch workshops. The survey's 0.02 mock-Tudor fronts have no look.
+- `stucco-seaside-terrace` keeps the national id though London's is not seaside; a neutral id would suit a shared national look. `brick-walk-up-flats` is replaced here by `council-deck-access-block`.

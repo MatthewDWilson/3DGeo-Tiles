@@ -1,0 +1,88 @@
+{
+  "aoi_id": "franz-josef",
+  "height_reference": "ellipsoidal (WGS84), metres",
+  "status": "proposed by the agent (ADR 0080); not yet reviewed",
+  "version": 1,
+  "viewpoints": [
+    {
+      "id": "overview",
+      "name": "Whole AOI from the north-west",
+      "type": "overview",
+      "lon": 170.116672,
+      "lat": -43.336948,
+      "height": 4656.4,
+      "heading": 135,
+      "pitch": -30,
+      "target": {
+        "lon": 170.182283,
+        "lat": -43.388208,
+        "h": 156.4
+      },
+      "note": "Whole 100 km² square: the township, the Waiho river flats and the bush-covered ranges rising to 1,500 m (ADR 0080)"
+    },
+    {
+      "id": "township",
+      "name": "Franz Josef/Waiau township",
+      "type": "residential",
+      "lon": 170.179488,
+      "lat": -43.393269,
+      "height": 506.4,
+      "heading": 20,
+      "pitch": -30,
+      "target": {
+        "lon": 170.182283,
+        "lat": -43.388208,
+        "h": 156.4
+      },
+      "note": "The township on State Highway 6"
+    },
+    {
+      "id": "river",
+      "name": "Waiho River bridge",
+      "type": "water",
+      "lon": 170.186548,
+      "lat": -43.396748,
+      "height": 504.6,
+      "heading": 300,
+      "pitch": -25,
+      "target": {
+        "lon": 170.178955,
+        "lat": -43.393297,
+        "h": 166.5
+      },
+      "note": "State Highway 6 bridge over the braided Waiho River"
+    },
+    {
+      "id": "steep",
+      "name": "Steep forested slope (worst terrain QA cells)",
+      "type": "terrain",
+      "lon": 170.112841,
+      "lat": -43.425973,
+      "height": 1140.4,
+      "heading": 60,
+      "pitch": -30,
+      "target": {
+        "lon": 170.126998,
+        "lat": -43.420482,
+        "h": 390.4
+      },
+      "note": "South-west of the AOI: the level-3 cells with the largest LiDAR-vs-mesh RMSE (6-10 m)"
+    },
+    {
+      "id": "ranges",
+      "name": "Ranges east of the township",
+      "type": "terrain",
+      "lon": 170.170355,
+      "lat": -43.385368,
+      "height": 2531.5,
+      "heading": 90,
+      "pitch": -20,
+      "target": {
+        "lon": 170.228294,
+        "lat": -43.386788,
+        "h": 821.4
+      },
+      "note": "Rainforest ranges east of the township, up to 1,534 m"
+    }
+  ]
+}

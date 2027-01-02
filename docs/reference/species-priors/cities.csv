@@ -1,0 +1,481 @@
+city,country,iso_a2,state,city_slug,is_test_site,geocode_source,matched_name,matched_adm1,lat,lon,population,match_id,n_candidates,match_flag
+Phoenix,USA (Arizona),US,Arizona,phoenix-us-arizona,False,natural-earth-10m-populated-places-5.1.2,Phoenix,Arizona,33.54193,-112.07194,3551000.0,ne_id=1159151225,1,ok
+Bellflower,USA (California),US,California,bellflower-us-california,False,geonames-cities500,Bellflower,california,33.88168,-118.11701,78441.0,geonameid=5327422,1,ok
+Compton,USA (California),US,California,compton-us-california,False,geonames-cities500,Compton,california,33.89585,-118.22007,98462.0,geonameid=5339066,1,ok
+El Centro,USA (California),US,California,el-centro-us-california,False,natural-earth-10m-populated-places-5.1.2,El Centro,California,32.79238,-115.55805,45000.0,ne_id=1159132631,1,ok
+Fresno,USA (California),US,California,fresno-us-california,False,natural-earth-10m-populated-places-5.1.2,Fresno,California,36.74772,-119.77298,616353.0,ne_id=1159149225,1,ok
+Inglewood,USA (California),US,California,inglewood-us-california,False,geonames-cities500,Inglewood,california,33.96168,-118.35313,111666.0,geonameid=5359488,1,ok
+Madera,USA (California),US,California,madera-us-california,False,geonames-cities500,Madera,california,36.96134,-120.06072,64208.0,geonameid=5369568,1,ok
+National City,USA (California),US,California,national-city-us-california,False,natural-earth-10m-populated-places-5.1.2,National City,California,32.67194,-117.098,150000.0,ne_id=1159123439,1,ok
+Paramount,USA (California),US,California,paramount-us-california,False,geonames-cities500,Paramount,california,33.88946,-118.15979,55412.0,geonameid=5381110,1,ok
+San Diego,USA (California),US,California,san-diego-us-california,False,natural-earth-10m-populated-places-5.1.2,San Diego,California,32.82197,-117.18194,2916000.0,ne_id=1159151227,1,ok
+San Pedro,USA (California),US,California,san-pedro-us-california,False,geonames-cities500,San Pedro,california,33.73585,-118.29229,83556.0,geonameid=5392528,1,ok
+Wilmington,USA (California),US,California,wilmington-us-california,False,geonames-cities500,Wilmington,california,33.78002,-118.26257,52000.0,geonameid=5409802,1,ok
+Aurora,USA (Colorado),US,Colorado,aurora-us-colorado,False,natural-earth-10m-populated-places-5.1.2,Aurora,Colorado,39.69586,-104.8085,587540.0,ne_id=1159123565,1,ok
+Boulder,USA (Colorado),US,Colorado,boulder-us-colorado,False,natural-earth-10m-populated-places-5.1.2,Boulder,Colorado,40.03845,-105.24609,122274.0,ne_id=1159132749,1,ok
+Denver,USA (Colorado),US,Colorado,denver-us-colorado,False,natural-earth-10m-populated-places-5.1.2,Denver,Colorado,39.74113,-104.98596,2313000.0,ne_id=1159151483,1,ok
+Las Vegas (Clark County),USA (Nevada),US,Nevada,las-vegas-clark-county-us-nevada,False,natural-earth-10m-populated-places-5.1.2,Las Vegas,Nevada,36.21194,-115.22195,1823000.0,ne_id=1159150483,1,ok
+Edmonton,Canada (Alberta),CA,Alberta,edmonton-ca-alberta,False,natural-earth-10m-populated-places-5.1.2,Edmonton,Alberta,53.55197,-113.50193,1058000.0,ne_id=1159151455,1,ok
+Kelowna,Canada (British Columbia),CA,British Columbia,kelowna-ca-british-columbia,False,natural-earth-10m-populated-places-5.1.2,Kelowna,British Columbia,49.89999,-119.48331,125109.0,ne_id=1159147643,1,ok
+New Westminster,Canada (British Columbia),CA,British Columbia,new-westminster-ca-british-columbia,False,geonames-cities500,New Westminster,british columbia,49.20678,-122.91092,78916.0,geonameid=6087844,1,ok
+Vancouver,Canada (British Columbia),CA,British Columbia,vancouver-ca-british-columbia,False,natural-earth-10m-populated-places-5.1.2,Vancouver,British Columbia,49.27536,-123.12359,2313328.0,ne_id=1159151555,1,ok
+Victoria,Canada (British Columbia),CA,British Columbia,victoria-ca-british-columbia,False,natural-earth-10m-populated-places-5.1.2,Victoria,British Columbia,48.43328,-123.35,289625.0,ne_id=1159151039,1,ok
+Winnipeg,Canada (Manitoba),CA,Manitoba,winnipeg-ca-manitoba,False,natural-earth-10m-populated-places-5.1.2,Winnipeg,Manitoba,49.88299,-97.16599,632063.0,ne_id=1159151025,1,ok
+Durham,Canada (Ontario),CA,Ontario,durham-ca-ontario,False,,,,,,,,0,unmatched
+Guelph,Canada (Ontario),CA,Ontario,guelph-ca-ontario,False,geonames-cities500,Guelph,ontario,43.54594,-80.25599,143740.0,geonameid=5967629,1,ok
+Kawartha Lakes,Canada (Ontario),CA,Ontario,kawartha-lakes-ca-ontario,False,,,,,,,,0,unmatched
+Niagara Falls,Canada (Ontario),CA,Ontario,niagara-falls-ca-ontario,False,geonames-cities500,Niagara Falls,ontario,43.10012,-79.06627,99818.0,geonameid=6087892,1,ok
+Oakville,Canada (Ontario),CA,Ontario,oakville-ca-ontario,False,geonames-cities500,Oakville,ontario,43.45011,-79.68292,213759.0,geonameid=6092122,1,ok
+Ottawa,Canada (Ontario),CA,Ontario,ottawa-ca-ontario,True,natural-earth-10m-populated-places-5.1.2,Ottawa,Ontario,45.41864,-75.70196,1145000.0,ne_id=1159151059,1,ok
+Toronto,Canada (Ontario),CA,Ontario,toronto-ca-ontario,False,natural-earth-10m-populated-places-5.1.2,Toronto,Ontario,43.70193,-79.42197,5213000.0,ne_id=1159151557,1,ok
+Waterloo,Canada (Ontario),CA,Ontario,waterloo-ca-ontario,False,geonames-cities500,Waterloo,ontario,43.4668,-80.51639,104986.0,geonameid=6176823,1,ok
+Montreal,Canada (Quebec),CA,Quebec,montreal-ca-quebec,False,natural-earth-10m-populated-places-5.1.2,Montréal,Québec,45.50194,-73.58524,3678000.0,ne_id=1159151457,1,ok
+Quebec City,Canada (Quebec),CA,Quebec,quebec-city-ca-quebec,False,natural-earth-10m-populated-places-5.1.2,Québec,Québec,46.83997,-71.24561,624177.0,ne_id=1159151065,1,ok
+Sitka,USA (Alaska),US,Alaska,sitka-us-alaska,False,natural-earth-10m-populated-places-5.1.2,Sitka,Alaska,57.0604,-135.32755,8931.0,ne_id=1159149319,1,ok
+Alameda County,USA (California),US,California,alameda-county-us-california,False,geonames-cities500,Alameda,california,37.77099,-122.26087,78630.0,geonameid=5322737,1,ok
+Anaheim,USA (California),US,California,anaheim-us-california,False,geonames-cities500,Anaheim,california,33.83529,-117.9145,350742.0,geonameid=5323810,1,ok
+Arleta,USA (California),US,California,arleta-us-california,False,,,,,,,,0,unmatched
+Balboa,USA (California),US,California,balboa-us-california,False,,,,,,,,0,unmatched
+Baldwin Park,USA (California),US,California,baldwin-park-us-california,False,geonames-cities500,Baldwin Park,california,34.08529,-117.9609,77071.0,geonameid=5325866,1,ok
+Berkeley,USA (California),US,California,berkeley-us-california,False,natural-earth-10m-populated-places-5.1.2,Berkeley,California,37.8739,-122.27115,496356.0,ne_id=1159123423,1,ok
+Ceres,USA (California),US,California,ceres-us-california,False,geonames-cities500,Ceres,california,37.59493,-120.95771,47963.0,geonameid=5335650,1,ok
+Claremont,USA (California),US,California,claremont-us-california,False,geonames-cities500,Claremont,california,34.09668,-117.71978,36283.0,geonameid=5337696,1,ok
+Clarks Green,USA (California),US,California,clarks-green-us-california,False,,,,,,,,0,unmatched
+Colton,USA (California),US,California,colton-us-california,False,geonames-cities500,Colton,california,34.0739,-117.31365,54621.0,geonameid=5338783,1,ok
+East Palo Alto,USA (California),US,California,east-palo-alto-us-california,False,geonames-cities500,East Palo Alto,california,37.46883,-122.14108,29662.0,geonameid=5345032,1,ok
+El Monte,USA (California),US,California,el-monte-us-california,False,geonames-cities500,El Monte,california,34.06862,-118.02757,116732.0,geonameid=5345743,1,ok
+El Sobrante,USA (California),US,California,el-sobrante-us-california,False,geonames-cities500,El Sobrante,california,37.97715,-122.29525,12669.0,geonameid=5345888,1,ok
+Encinitas,USA (California),US,California,encinitas-us-california,False,geonames-cities500,Encinitas,california,33.03699,-117.29198,62930.0,geonameid=5346646,1,ok
+La Puente,USA (California),US,California,la-puente-us-california,False,geonames-cities500,La Puente,california,34.02001,-117.94951,40745.0,geonameid=5364066,1,ok
+Lake Balboa,USA (California),US,California,lake-balboa-us-california,False,,,,,,,,0,unmatched
+Los Angeles,USA (California),US,California,los-angeles-us-california,False,natural-earth-10m-populated-places-5.1.2,Los Angeles,California,33.99192,-118.18193,12500000.0,ne_id=1159151569,1,ok
+Marysville,USA (California),US,California,marysville-us-california,False,geonames-cities500,Marysville,california,39.14573,-121.59135,12216.0,geonameid=5370984,1,ok
+Milpitas,USA (California),US,California,milpitas-us-california,False,geonames-cities500,Milpitas,california,37.42827,-121.90662,77604.0,geonameid=5373327,1,ok
+Mission Hills,USA (California),US,California,mission-hills-us-california,False,geonames-cities500,Mission Hills,california,34.68609,-120.43683,3576.0,geonameid=5373650,1,ok
+Modesto,USA (California),US,California,modesto-us-california,False,natural-earth-10m-populated-places-5.1.2,Modesto,California,37.65541,-120.98999,323386.0,ne_id=1159132663,1,ok
+North Hills,USA (California),US,California,north-hills-us-california,False,geonames-cities500,North Hills,california,34.23639,-118.48472,56946.0,geonameid=5394409,1,ok
+North Hollywood,USA (California),US,California,north-hollywood-us-california,False,geonames-cities500,North Hollywood,california,34.17223,-118.37897,64587.0,geonameid=5377654,1,ok
+Oakland,USA (California),US,California,oakland-us-california,False,natural-earth-10m-populated-places-5.1.2,Oakland,California,37.76892,-122.2211,1510271.0,ne_id=1159147363,1,ok
+Olivehurst,USA (California),US,California,olivehurst-us-california,False,geonames-cities500,Olivehurst,california,39.09545,-121.55219,13656.0,geonameid=5379264,1,ok
+Ontario,USA (California),US,California,ontario-us-california,False,geonames-cities500,Ontario,california,34.06334,-117.65089,171214.0,geonameid=5379439,1,ok
+Pacoima,USA (California),US,California,pacoima-us-california,False,,,,,,,,0,unmatched
+Palo Alto,USA (California),US,California,palo-alto-us-california,False,geonames-cities500,Palo Alto,california,37.44188,-122.14302,66853.0,geonameid=5380748,1,ok
+Panorama City,USA (California),US,California,panorama-city-us-california,False,,,,,,,,0,unmatched
+Pasadena,USA (California),US,California,pasadena-us-california,False,natural-earth-10m-populated-places-5.1.2,Pasadena,California,34.16038,-118.13887,144618.0,ne_id=1159132623,1,ok
+Patterson,USA (California),US,California,patterson-us-california,False,geonames-cities500,Patterson,california,37.4716,-121.12966,21498.0,geonameid=5381515,1,ok
+Pinole,USA (California),US,California,pinole-us-california,False,geonames-cities500,Pinole,california,38.00437,-122.29886,19269.0,geonameid=5383187,1,ok
+Rancho Cucamonga,USA (California),US,California,rancho-cucamonga-us-california,False,geonames-cities500,Rancho Cucamonga,california,34.1064,-117.59311,175236.0,geonameid=5385955,1,ok
+Rancho Santa Fe,USA (California),US,California,rancho-santa-fe-us-california,False,geonames-cities500,Rancho Santa Fe,california,33.02032,-117.20281,3117.0,geonameid=5386073,1,ok
+Redlands,USA (California),US,California,redlands-us-california,False,geonames-cities500,Redlands,california,34.05557,-117.18254,71035.0,geonameid=5386754,1,ok
+Rialto,USA (California),US,California,rialto-us-california,False,geonames-cities500,Rialto,california,34.1064,-117.37032,103132.0,geonameid=5387288,1,ok
+Richmond,USA (California),US,California,richmond-us-california,False,geonames-cities500,Richmond,california,37.93576,-122.34775,109708.0,geonameid=5387428,1,ok
+Riverside,USA (California),US,California,riverside-us-california,False,natural-earth-10m-populated-places-5.1.2,Riverside,California,33.94194,-117.39804,297554.0,ne_id=1159123485,1,ok
+Sacramento,USA (California),US,California,sacramento-us-california,False,natural-earth-10m-populated-places-5.1.2,Sacramento,California,38.57697,-121.47198,1604000.0,ne_id=1159150481,1,ok
+San Bernardino,USA (California),US,California,san-bernardino-us-california,False,natural-earth-10m-populated-places-5.1.2,San Bernardino,California,34.12233,-117.30198,1745000.0,ne_id=1159149113,1,ok
+San Fernando,USA (California),US,California,san-fernando-us-california,False,geonames-cities500,San Fernando,california,34.28195,-118.43897,24931.0,geonameid=5391945,1,ok
+San Francisco,USA (California),US,California,san-francisco-us-california,False,natural-earth-10m-populated-places-5.1.2,San Francisco,California,37.7692,-122.41717,3450000.0,ne_id=1159151479,1,ok
+San Jose,USA (California),US,California,san-jose-us-california,False,natural-earth-10m-populated-places-5.1.2,San Jose,California,37.30193,-121.85194,1668000.0,ne_id=1159150479,1,ok
+San Leandro,USA (California),US,California,san-leandro-us-california,False,geonames-cities500,San Leandro,california,37.72493,-122.15608,90712.0,geonameid=5392263,1,ok
+San Pablo,USA (California),US,California,san-pablo-us-california,False,geonames-cities500,San Pablo,california,37.96215,-122.34553,30407.0,geonameid=5392508,1,ok
+Santa Monica,USA (California),US,California,santa-monica-us-california,False,geonames-cities500,Santa Monica,california,34.01949,-118.49138,93220.0,geonameid=5393212,1,ok
+Sherman Oaks,USA (California),US,California,sherman-oaks-us-california,False,geonames-cities500,Sherman Oaks,california,34.15112,-118.44925,52677.0,geonameid=5395244,1,ok
+South El Monte,USA (California),US,California,south-el-monte-us-california,False,geonames-cities500,South El Monte,california,34.05195,-118.04673,20878.0,geonameid=5397376,1,ok
+Stockton,USA (California),US,California,stockton-us-california,False,natural-earth-10m-populated-places-5.1.2,Stockton,California,37.95813,-121.28974,685306.0,ne_id=1159132609,1,ok
+Sun Valley,USA (California),US,California,sun-valley-us-california,False,,,,,,,,0,unmatched
+Sunland,USA (California),US,California,sunland-us-california,False,geonames-cities500,Sunland,california,34.26695,-118.3023,15316.0,geonameid=5399976,1,ok
+Sylmar,USA (California),US,California,sylmar-us-california,False,geonames-cities500,Sylmar,california,34.30778,-118.44925,79614.0,geonameid=5400784,1,ok
+Tracy,USA (California),US,California,tracy-us-california,False,geonames-cities500,Tracy,california,37.73987,-121.42618,87075.0,geonameid=5403191,1,ok
+Van Nuys,USA (California),US,California,van-nuys-us-california,False,geonames-cities500,Van Nuys,california,34.18667,-118.44897,136443.0,geonameid=5405693,1,ok
+West Sacramento,USA (California),US,California,west-sacramento-us-california,False,geonames-cities500,West Sacramento,california,38.58046,-121.53023,52721.0,geonameid=5408211,1,ok
+Cape Coral,USA (Florida),US,Florida,cape-coral-us-florida,False,natural-earth-10m-populated-places-5.1.2,Cape Coral,Florida,26.60291,-81.97968,132489.0,ne_id=1159133249,1,ok
+Tampa,USA (Florida),US,Florida,tampa-us-florida,False,natural-earth-10m-populated-places-5.1.2,Tampa,Florida,27.94893,-82.46057,2314000.0,ne_id=1159151241,1,ok
+Augusta,USA (Georgia),US,Georgia,augusta-us-georgia,False,natural-earth-10m-populated-places-5.1.2,Augusta,Georgia,33.46081,-81.98498,262332.0,ne_id=1159147425,1,ok
+Champaign,USA (Illinois),US,Illinois,champaign-us-illinois,False,geonames-cities500,Champaign,illinois,40.11642,-88.24338,86096.0,geonameid=4887158,1,ok
+Chicago,USA (Illinois),US,Illinois,chicago-us-illinois,False,natural-earth-10m-populated-places-5.1.2,Chicago,Illinois,41.83194,-87.752,8990000.0,ne_id=1159151491,1,ok
+Davenport,USA (Iowa),US,Iowa,davenport-us-iowa,False,natural-earth-10m-populated-places-5.1.2,Davenport,Iowa,41.55399,-90.58753,255738.0,ne_id=1159132897,1,ok
+Kansas City,USA (Kansas),US,Kansas,kansas-city-us-kansas,False,natural-earth-10m-populated-places-5.1.2,Kansas City,Kansas,39.11358,-94.63015,501577.0,ne_id=1159123881,1,ok
+New Orleans,USA (Lousiana),US,Louisiana,new-orleans-us-louisiana,False,natural-earth-10m-populated-places-5.1.2,New Orleans,Louisiana,29.99695,-90.04191,785000.0,ne_id=1159151233,1,ok
+Greensboro,USA (Maryland),US,Maryland,greensboro-us-maryland,False,geonames-cities500,Greensboro,maryland,38.97372,-75.80493,1873.0,geonameid=4356953,1,ok
+Amherst,USA (Massachusetts),US,Massachusetts,amherst-us-massachusetts,False,geonames-cities500,Amherst,massachusetts,42.36723,-72.51852,39833.0,geonameid=4929022,1,ok
+Arlington,USA (Massachusetts),US,Massachusetts,arlington-us-massachusetts,False,geonames-cities500,Arlington,massachusetts,42.41537,-71.15644,42844.0,geonameid=4929180,1,ok
+Boston,USA (Massachusetts),US,Massachusetts,boston-us-massachusetts,False,natural-earth-10m-populated-places-5.1.2,Boston,Massachusetts,42.33191,-71.07196,4467000.0,ne_id=1159151239,1,ok
+Chelsea,USA (Massachusetts),US,Massachusetts,chelsea-us-massachusetts,False,geonames-cities500,Chelsea,massachusetts,42.39176,-71.03283,39398.0,geonameid=4932879,1,ok
+Watertown,USA (Massachusetts),US,Massachusetts,watertown-us-massachusetts,False,geonames-cities500,Watertown,massachusetts,42.37093,-71.18283,31915.0,geonameid=4954611,1,ok
+Cambridge,USA (Massachussetts),US,Massachusetts,cambridge-us-massachusetts,False,geonames-cities500,Cambridge,massachusetts,42.3751,-71.10561,110402.0,geonameid=4931972,1,ok
+Detroit,USA (Michigan),US,Michigan,detroit-us-michigan,False,natural-earth-10m-populated-places-5.1.2,Detroit,Michigan,42.33191,-83.082,4101000.0,ne_id=1159151245,1,ok
+Minneapolis,USA (Minnesota),US,Minnesota,minneapolis-us-minnesota,False,natural-earth-10m-populated-places-5.1.2,Minneapolis,Minnesota,44.98192,-93.25373,2616000.0,ne_id=1159151219,1,ok
+Carson City,USA (Nevada),US,Nevada,carson-city-us-nevada,False,natural-earth-10m-populated-places-5.1.2,Carson City,Nevada,39.16385,-119.7664,57341.0,ne_id=1159146205,1,ok
+Buffalo,USA (New York),US,New York,buffalo-us-new-york,False,natural-earth-10m-populated-places-5.1.2,Buffalo,New York,42.88192,-78.88195,1016000.0,ne_id=1159150529,1,ok
+Ithaca,USA (New York),US,New York,ithaca-us-new-york,False,natural-earth-10m-populated-places-5.1.2,Ithaca,New York,42.44057,-76.49694,59930.0,ne_id=1159147465,1,ok
+New York,USA (New York),US,New York,new-york-us-new-york,False,natural-earth-10m-populated-places-5.1.2,New York,New York,40.75192,-73.98196,19040000.0,ne_id=1159151575,1,ok
+Columbus,USA (Ohio),US,Ohio,columbus-us-ohio,False,natural-earth-10m-populated-places-5.1.2,Columbus,Ohio,39.98192,-82.99196,1270000.0,ne_id=1159147453,1,ok
+Delaware,USA (Ohio),US,Ohio,delaware-us-ohio,False,geonames-cities500,Delaware,ohio,40.29867,-83.06797,37995.0,geonameid=5151891,1,ok
+Oklahoma City,USA (Oklahoma),US,Oklahoma,oklahoma-city-us-oklahoma,False,natural-earth-10m-populated-places-5.1.2,Oklahoma City,Oklahoma,35.47199,-97.52063,788000.0,ne_id=1159150499,1,ok
+Portland,USA (Oregon),US,Oregon,portland-us-oregon,False,natural-earth-10m-populated-places-5.1.2,Portland,Oregon,45.52197,-122.68194,1875000.0,ne_id=1159150487,1,ok
+Albion,USA (Pennsylvania),US,Pennsylvania,albion-us-pennsylvania,False,geonames-cities500,Albion,pennsylvania,40.95895,-78.94698,1553.0,geonameid=5177945,2,ambiguous-took-largest
+Allentown,USA (Pennsylvania),US,Pennsylvania,allentown-us-pennsylvania,False,natural-earth-10m-populated-places-5.1.2,Allentown,Pennsylvania,40.59999,-75.50003,496442.0,ne_id=1159125787,1,ok
+Annville,USA (Pennsylvania),US,Pennsylvania,annville-us-pennsylvania,False,geonames-cities500,Annville,pennsylvania,40.32954,-76.51524,4767.0,geonameid=5178351,1,ok
+Athens,USA (Pennsylvania),US,Pennsylvania,athens-us-pennsylvania,False,geonames-cities500,Athens,pennsylvania,41.9573,-76.518,3255.0,geonameid=5178651,1,ok
+Brackenridge,USA (Pennsylvania),US,Pennsylvania,brackenridge-us-pennsylvania,False,geonames-cities500,Brackenridge,pennsylvania,40.60812,-79.74116,3211.0,geonameid=5181390,1,ok
+Carlisle,USA (Pennsylvania),US,Pennsylvania,carlisle-us-pennsylvania,False,geonames-cities500,Carlisle,pennsylvania,40.20148,-77.18887,19143.0,geonameid=5183234,1,ok
+Clarks Summit,USA (Pennsylvania),US,Pennsylvania,clarks-summit-us-pennsylvania,False,geonames-cities500,Clarks Summit,pennsylvania,41.48869,-75.70852,4950.0,geonameid=5184490,1,ok
+Connellsville,USA (Pennsylvania),US,Pennsylvania,connellsville-us-pennsylvania,False,geonames-cities500,Connellsville,pennsylvania,40.01785,-79.58948,7515.0,geonameid=5185237,1,ok
+Cumru Township,USA (Pennsylvania),US,Pennsylvania,cumru-township-us-pennsylvania,False,,,,,,,,0,unmatched
+Edgewood,USA (Pennsylvania),US,Pennsylvania,edgewood-us-pennsylvania,False,geonames-cities500,Edgewood,pennsylvania,40.43201,-79.88144,3069.0,geonameid=5188284,2,ambiguous-took-largest
+Ephrata,USA (Pennsylvania),US,Pennsylvania,ephrata-us-pennsylvania,False,geonames-cities500,Ephrata,pennsylvania,40.17982,-76.17884,13861.0,geonameid=5188815,1,ok
+Erie,USA (Pennsylvania),US,Pennsylvania,erie-us-pennsylvania,False,natural-earth-10m-populated-places-5.1.2,Erie,Pennsylvania,42.12992,-80.08499,178182.0,ne_id=1159133633,1,ok
+Ferguson,USA (Pennsylvania),US,Pennsylvania,ferguson-us-pennsylvania,False,,,,,,,,0,unmatched
+Greencastle,USA (Pennsylvania),US,Pennsylvania,greencastle-us-pennsylvania,False,geonames-cities500,Greencastle,pennsylvania,39.79037,-77.72777,4043.0,geonameid=4558369,1,ok
+Grove City,USA (Pennsylvania),US,Pennsylvania,grove-city-us-pennsylvania,False,geonames-cities500,Grove City,pennsylvania,41.15784,-80.08867,8193.0,geonameid=5192184,1,ok
+Harrisburg,USA (Pennsylvania),US,Pennsylvania,harrisburg-us-pennsylvania,False,natural-earth-10m-populated-places-5.1.2,Harrisburg,Pennsylvania,40.2736,-76.88475,528892.0,ne_id=1159147469,1,ok
+Harrison,USA (Pennsylvania),US,Pennsylvania,harrison-us-pennsylvania,False,geonames-cities500,Scranton,pennsylvania,41.40916,-75.6649,77118.0,geonameid=5211303,1,ok
+Hershey,USA (Pennsylvania),US,Pennsylvania,hershey-us-pennsylvania,False,geonames-cities500,Hershey,pennsylvania,40.28592,-76.65025,14257.0,geonameid=5193342,1,ok
+Hummelstown,USA (Pennsylvania),US,Pennsylvania,hummelstown-us-pennsylvania,False,geonames-cities500,Hummelstown,pennsylvania,40.26537,-76.7083,4561.0,geonameid=5194513,1,ok
+Lancaster,USA (Pennsylvania),US,Pennsylvania,lancaster-us-pennsylvania,False,natural-earth-10m-populated-places-5.1.2,Lancaster,Pennsylvania,40.03778,-76.30577,209489.0,ne_id=1159125771,1,ok
+Laporte,USA (Pennsylvania),US,Pennsylvania,laporte-us-pennsylvania,False,geonames-cities500,Laporte,pennsylvania,41.42397,-76.49411,307.0,geonameid=5197171,1,ok
+Latrobe,USA (Pennsylvania),US,Pennsylvania,latrobe-us-pennsylvania,False,geonames-cities500,Latrobe,pennsylvania,40.32118,-79.37948,8081.0,geonameid=5197227,1,ok
+Leechburg,USA (Pennsylvania),US,Pennsylvania,leechburg-us-pennsylvania,False,geonames-cities500,Leechburg,pennsylvania,40.62701,-79.6056,2069.0,geonameid=5197568,1,ok
+Lemoyne,USA (Pennsylvania),US,Pennsylvania,lemoyne-us-pennsylvania,False,geonames-cities500,Lemoyne,pennsylvania,40.2412,-76.89414,4636.0,geonameid=5197725,1,ok
+Meadville,USA (Pennsylvania),US,Pennsylvania,meadville-us-pennsylvania,False,geonames-cities500,Meadville,pennsylvania,41.64144,-80.15145,13061.0,geonameid=5200644,1,ok
+Mechanicsburg,USA (Pennsylvania),US,Pennsylvania,mechanicsburg-us-pennsylvania,False,geonames-cities500,Mechanicsburg,pennsylvania,40.21426,-77.00859,8999.0,geonameid=5200657,1,ok
+Mercersburg,USA (Pennsylvania),US,Pennsylvania,mercersburg-us-pennsylvania,False,geonames-cities500,Mercersburg,pennsylvania,39.82787,-77.90333,1558.0,geonameid=4559600,1,ok
+Milford,USA (Pennsylvania),US,Pennsylvania,milford-us-pennsylvania,False,geonames-cities500,Milford,pennsylvania,39.95313,-79.10419,1222.0,geonameid=4559647,2,ambiguous-took-largest
+Muncy,USA (Pennsylvania),US,Pennsylvania,muncy-us-pennsylvania,False,geonames-cities500,Muncy,pennsylvania,41.20564,-76.78552,2433.0,geonameid=5202715,1,ok
+Natrona Heights,USA (Pennsylvania),US,Pennsylvania,natrona-heights-us-pennsylvania,False,geonames-cities500,Natrona Heights,pennsylvania,40.6234,-79.72977,10927.0,geonameid=5202903,1,ok
+New Cumberland,USA (Pennsylvania),US,Pennsylvania,new-cumberland-us-pennsylvania,False,geonames-cities500,New Cumberland,pennsylvania,40.23231,-76.8847,7295.0,geonameid=5203164,1,ok
+New Kensington,USA (Pennsylvania),US,Pennsylvania,new-kensington-us-pennsylvania,False,geonames-cities500,New Kensington,pennsylvania,40.56979,-79.76477,12713.0,geonameid=5203211,1,ok
+New Kingstown,USA (Pennsylvania),US,Pennsylvania,new-kingstown-us-pennsylvania,False,,,,,,,,0,unmatched
+North East,USA (Pennsylvania),US,Pennsylvania,north-east-us-pennsylvania,False,geonames-cities500,North East,pennsylvania,42.21561,-79.83422,4172.0,geonameid=5203634,1,ok
+Oakmont,USA (Pennsylvania),US,Pennsylvania,oakmont-us-pennsylvania,False,geonames-cities500,Oakmont,pennsylvania,40.52173,-79.84227,6443.0,geonameid=5204203,1,ok
+Orwigsburg,USA (Pennsylvania),US,Pennsylvania,orwigsburg-us-pennsylvania,False,geonames-cities500,Orwigsburg,pennsylvania,40.65481,-76.10077,3002.0,geonameid=5204608,1,ok
+Penn Hills,USA (Pennsylvania),US,Pennsylvania,penn-hills-us-pennsylvania,False,geonames-cities500,Penn Hills,pennsylvania,40.50118,-79.83922,44610.0,geonameid=5205377,1,ok
+Philadelphia,USA (Pennsylvania),US,Pennsylvania,philadelphia-us-pennsylvania,False,natural-earth-10m-populated-places-5.1.2,Philadelphia,Pennsylvania,40.00192,-75.17194,5492000.0,ne_id=1159151243,1,ok
+Pittsburgh,USA (Pennsylvania),US,Pennsylvania,pittsburgh-us-pennsylvania,False,natural-earth-10m-populated-places-5.1.2,Pittsburgh,Pennsylvania,40.43194,-80.00193,1838000.0,ne_id=1159150531,1,ok
+Pottsville,USA (Pennsylvania),US,Pennsylvania,pottsville-us-pennsylvania,False,geonames-cities500,Pottsville,pennsylvania,40.68565,-76.1955,13802.0,geonameid=5207080,1,ok
+Reading,USA (Pennsylvania),US,Pennsylvania,reading-us-pennsylvania,False,geonames-cities500,Reading,pennsylvania,40.33565,-75.92687,87879.0,geonameid=5207728,1,ok
+Sharon,USA (Pennsylvania),US,Pennsylvania,sharon-us-pennsylvania,False,geonames-cities500,Sharon,pennsylvania,41.23311,-80.4934,13562.0,geonameid=5211683,1,ok
+South Middleton Township,USA (Pennsylvania),US,Pennsylvania,south-middleton-township-us-pennsylvania,False,geonames-cities500,Mount Holly Springs,pennsylvania,40.11842,-77.18998,2037.0,geonameid=5202164,1,ok
+State College,USA (Pennsylvania),US,Pennsylvania,state-college-us-pennsylvania,False,natural-earth-10m-populated-places-5.1.2,State College,Pennsylvania,40.79372,-77.86025,87926.0,ne_id=1159133629,1,ok
+Swissvale,USA (Pennsylvania),US,Pennsylvania,swissvale-us-pennsylvania,False,geonames-cities500,Swissvale,pennsylvania,40.42368,-79.88283,8855.0,geonameid=5215064,1,ok
+Verona,USA (Pennsylvania),US,Pennsylvania,verona-us-pennsylvania,False,geonames-cities500,Verona,pennsylvania,40.50646,-79.8431,2442.0,geonameid=5217179,1,ok
+Warren,USA (Pennsylvania),US,Pennsylvania,warren-us-pennsylvania,False,geonames-cities500,Warren,pennsylvania,41.84395,-79.14504,9334.0,geonameid=5218023,1,ok
+Waynesburg,USA (Pennsylvania),US,Pennsylvania,waynesburg-us-pennsylvania,False,geonames-cities500,Waynesburg,pennsylvania,39.89646,-80.17923,4045.0,geonameid=4562078,1,ok
+Wilkinsburg,USA (Pennsylvania),US,Pennsylvania,wilkinsburg-us-pennsylvania,False,geonames-cities500,Wilkinsburg,pennsylvania,40.44174,-79.88199,15731.0,geonameid=5219501,1,ok
+Wormleysburg,USA (Pennsylvania),US,Pennsylvania,wormleysburg-us-pennsylvania,False,geonames-cities500,Wormleysburg,pennsylvania,40.26287,-76.91386,3079.0,geonameid=5220137,1,ok
+York,USA (Pennsylvania),US,Pennsylvania,york-us-pennsylvania,False,natural-earth-10m-populated-places-5.1.2,York,Pennsylvania,39.96292,-76.72804,218010.0,ne_id=1159133615,1,ok
+Newport,USA (Rhode Island),US,Rhode Island,newport-us-rhode-island,False,natural-earth-10m-populated-places-5.1.2,Newport,Rhode Island,41.4904,-71.31336,45968.0,ne_id=1159133217,1,ok
+Charleston,USA (South Carolina),US,South Carolina,charleston-us-south-carolina,False,natural-earth-10m-populated-places-5.1.2,Charleston,South Carolina,32.79238,-79.9921,411940.0,ne_id=1159147433,1,ok
+Sioux Falls,USA (South Dakota),US,South Dakota,sioux-falls-us-south-dakota,False,natural-earth-10m-populated-places-5.1.2,Sioux Falls,South Dakota,43.54999,-96.73,155724.0,ne_id=1159149251,1,ok
+Austin,USA (Texas),US,Texas,austin-us-texas,False,natural-earth-10m-populated-places-5.1.2,Austin,Texas,30.2689,-97.74472,1161000.0,ne_id=1159149261,1,ok
+Barre City,USA (Vermont),US,Vermont,barre-city-us-vermont,False,geonames-cities500,Barre,vermont,44.19701,-72.50205,8746.0,geonameid=5233500,1,ok
+Brattleboro,USA (Vermont),US,Vermont,brattleboro-us-vermont,False,geonames-cities500,Brattleboro,vermont,42.85092,-72.55787,7414.0,geonameid=5234141,1,ok
+Bristol,USA (Vermont),US,Vermont,bristol-us-vermont,False,geonames-cities500,Bristol,vermont,44.13339,-73.07901,2030.0,geonameid=5234183,1,ok
+Burlington,USA (Vermont),US,Vermont,burlington-us-vermont,True,natural-earth-10m-populated-places-5.1.2,Burlington,Vermont,44.4758,-73.21247,93807.0,ne_id=1159149273,1,ok
+Charlotte,USA (Vermont),US,Vermont,charlotte-us-vermont,False,geonames-cities500,Charlotte,vermont,44.30977,-73.26096,3861.0,geonameid=5234793,1,ok
+Chester,USA (Vermont),US,Vermont,chester-us-vermont,False,geonames-cities500,Chester,vermont,43.26285,-72.59509,2994.0,geonameid=5234827,1,ok
+Colchester,USA (Vermont),US,Vermont,colchester-us-vermont,False,geonames-cities500,Colchester,vermont,44.54394,-73.14791,16986.0,geonameid=5235024,1,ok
+Essex,USA (Vermont),US,Vermont,essex-us-vermont,False,,,,,,,,0,unmatched
+Hartford,USA (Vermont),US,Vermont,hartford-us-vermont,False,geonames-cities500,Hartford,vermont,43.66063,-72.33842,9779.0,geonameid=5236879,1,ok
+Hinesburg,USA (Vermont),US,Vermont,hinesburg-us-vermont,False,geonames-cities500,Hinesburg,vermont,44.32922,-73.11068,4441.0,geonameid=5237056,1,ok
+Hyde Park,USA (Vermont),US,Vermont,hyde-park-us-vermont,False,geonames-cities500,Hyde Park,vermont,44.59394,-72.61651,492.0,geonameid=5237276,1,ok
+Johnson,USA (Vermont),US,Vermont,johnson-us-vermont,False,geonames-cities500,Johnson,vermont,44.63561,-72.6804,1451.0,geonameid=5237538,1,ok
+Lyndon,USA (Vermont),US,Vermont,lyndon-us-vermont,False,geonames-cities500,Lyndon,vermont,44.51422,-72.01093,5496.0,geonameid=5238190,1,ok
+Middlebury,USA (Vermont),US,Vermont,middlebury-us-vermont,False,geonames-cities500,Middlebury (village),vermont,44.01553,-73.16937,6588.0,geonameid=5238499,1,ok
+Milton,USA (Vermont),US,Vermont,milton-us-vermont,False,geonames-cities500,Milton,vermont,44.63977,-73.11041,1861.0,geonameid=5238609,1,ok
+Montpelier,USA (Vermont),US,Vermont,montpelier-us-vermont,False,natural-earth-10m-populated-places-5.1.2,Montpelier,Vermont,44.25997,-72.57581,8538.0,ne_id=1159124647,1,ok
+Newport City,USA (Vermont),US,Vermont,newport-city-us-vermont,False,geonames-cities500,Newport,vermont,44.93644,-72.2051,4442.0,geonameid=5239058,1,ok
+Northfield,USA (Vermont),US,Vermont,northfield-us-vermont,False,geonames-cities500,Northfield,vermont,44.15117,-72.6565,2101.0,geonameid=5239281,1,ok
+Plainfield,USA (Vermont),US,Vermont,plainfield-us-vermont,False,,,,,,,,0,unmatched
+Randolph,USA (Vermont),US,Vermont,randolph-us-vermont,False,geonames-cities500,Randolph,vermont,43.92507,-72.66594,1974.0,geonameid=5240140,1,ok
+Rockingham,USA (Vermont),US,Vermont,rockingham-us-vermont,False,geonames-cities500,Rockingham,vermont,43.18758,-72.48898,5198.0,geonameid=5240399,1,ok
+Shelburne,USA (Vermont),US,Vermont,shelburne-us-vermont,False,geonames-cities500,Shelburne,vermont,44.38061,-73.22763,592.0,geonameid=5241006,1,ok
+South Burlington,USA (Vermont),US,Vermont,south-burlington-us-vermont,False,geonames-cities500,South Burlington,vermont,44.46699,-73.17096,18791.0,geonameid=5241248,1,ok
+Springfield,USA (Vermont),US,Vermont,springfield-us-vermont,False,geonames-cities500,Springfield,vermont,43.29841,-72.48231,3979.0,geonameid=5241423,1,ok
+St. Albans City,USA (Vermont),US,Vermont,st-albans-city-us-vermont,False,,,,,,,,0,unmatched
+St. Albans Town,USA (Vermont),US,Vermont,st-albans-town-us-vermont,False,,,,,,,,0,unmatched
+Stowe,USA (Vermont),US,Vermont,stowe-us-vermont,False,geonames-cities500,Stowe,vermont,44.46533,-72.68456,4314.0,geonameid=5241611,1,ok
+Swanton,USA (Vermont),US,Vermont,swanton-us-vermont,False,geonames-cities500,Swanton,vermont,44.9181,-73.1243,2370.0,geonameid=5241770,1,ok
+Thetford,USA (Vermont),US,Vermont,thetford-us-vermont,False,,,,,,,,0,unmatched
+Vergennes,USA (Vermont),US,Vermont,vergennes-us-vermont,False,geonames-cities500,Vergennes,vermont,44.16728,-73.25401,2631.0,geonameid=5242224,1,ok
+Waterbury,USA (Vermont),US,Vermont,waterbury-us-vermont,False,geonames-cities500,Waterbury,vermont,44.33783,-72.75623,1821.0,geonameid=5242565,1,ok
+Westminster,USA (Vermont),US,Vermont,westminster-us-vermont,False,,,,,,,,0,unmatched
+Windsor,USA (Vermont),US,Vermont,windsor-us-vermont,False,geonames-cities500,Windsor,vermont,43.48035,-72.38481,2066.0,geonameid=5243059,1,ok
+Winooski,USA (Vermont),US,Vermont,winooski-us-vermont,False,geonames-cities500,Winooski,vermont,44.49144,-73.18568,7193.0,geonameid=5243081,1,ok
+Seattle,USA (Washington),US,Washington,seattle-us-washington,False,natural-earth-10m-populated-places-5.1.2,Seattle,Washington,47.57195,-122.34193,3074000.0,ne_id=1159151223,1,ok
+Spokane,USA (Washington),US,Washington,spokane-us-washington,False,natural-earth-10m-populated-places-5.1.2,Spokane,Washington,47.67,-117.41995,347705.0,ne_id=1159149215,1,ok
+Madison,USA (Wisconsin),US,Wisconsin,madison-us-wisconsin,False,natural-earth-10m-populated-places-5.1.2,Madison,Wisconsin,43.07302,-89.40112,327447.0,ne_id=1159146283,1,ok
+Reedsburg,USA (Wisconsin),US,Wisconsin,reedsburg-us-wisconsin,False,geonames-cities500,Reedsburg,wisconsin,43.53248,-90.00263,9548.0,geonameid=5268570,1,ok
+Merida,Mexico,MX,,merida-mx,False,natural-earth-10m-populated-places-5.1.2,Mérida,Yucatán,20.96858,-89.61858,965000.0,ne_id=1159150769,1,ok
+Bella Vista,Panama,PA,Panama,bella-vista-pa-panama,False,geonames-cities500,Bella Vista,panama,8.98475,-79.52538,0.0,geonameid=3714166,1,ok
+Betania,Panama,PA,,betania-pa,False,geonames-cities500,Betania,panama,9.01156,-79.52763,0.0,geonameid=3714134,1,ok
+Calidonia,Panama,PA,Panama,calidonia-pa-panama,False,geonames-cities500,Calidonia,panama,8.96726,-79.53586,0.0,geonameid=3713415,1,ok
+San Felipe,Panama,PA,,san-felipe-pa,False,geonames-cities500,San Felipe,panama,8.95118,-79.53726,3262.0,geonameid=3701493,1,ok
+San Francisco,Panama,PA,Panama,san-francisco-pa-panama,False,geonames-cities500,San Francisco,panama,8.99235,-79.50818,0.0,geonameid=3701469,1,ok
+Santa Ana,Panama,PA,Panama,santa-ana-pa-panama,False,,,,,,,,0,unmatched
+Honolulu,USA (Hawaii),US,Hawaii,honolulu-us-hawaii,False,natural-earth-10m-populated-places-5.1.2,Honolulu,Hawaii,21.30882,-157.85994,786000.0,ne_id=1159151221,1,ok
+Manizales,Colombia,CO,,manizales-co,False,natural-earth-10m-populated-places-5.1.2,Manizales,Caldas,5.05999,-75.52,375848.0,ne_id=1159149839,1,ok
+Pereira,Colombia,CO,,pereira-co,False,natural-earth-10m-populated-places-5.1.2,Pereira,Risaralda,4.81039,-75.67999,568750.0,ne_id=1159140117,1,ok
+Valle del Cauca (Norte del Valle),Colombia,CO,,valle-del-cauca-norte-del-valle-co,False,,,,,,,,0,unmatched
+Al Ain,United Arabic Emirates,AE,,al-ain-ae,False,geonames-cities500,Al Ain City,abu dhabi,24.19167,55.76056,846747.0,geonameid=292913,1,ok
+Monterrey,Mexico,MX,,monterrey-mx,False,natural-earth-10m-populated-places-5.1.2,Monterrey,Nuevo León,25.67194,-100.33193,3712000.0,ne_id=1159151527,1,ok
+Pretoria,South Africa,ZA,,pretoria-za,False,natural-earth-10m-populated-places-5.1.2,Pretoria,Gauteng,-25.70498,28.22748,1338000.0,ne_id=1159150661,1,ok
+Santa Cruz de Tenerife,Spain,ES,,santa-cruz-de-tenerife-es,False,natural-earth-10m-populated-places-5.1.2,Santa Cruz de Tenerife,,28.46998,-16.25,336061.0,ne_id=1159149097,1,ok
+Mexico City,Mexico,MX,,mexico-city-mx,False,natural-earth-10m-populated-places-5.1.2,Mexico City,Distrito Federal,19.44439,-99.13293,19028000.0,ne_id=1159151587,1,ok
+Vienna,Austria,AT,,vienna-at,False,natural-earth-10m-populated-places-5.1.2,Vienna,Wien,48.20196,16.36469,2400000.0,ne_id=1159151563,1,ok
+Namur,Belgium,BE,,namur-be,False,natural-earth-10m-populated-places-5.1.2,Namur,Namur,50.47039,4.87003,106284.0,ne_id=1159144557,1,ok
+Prague,Czechia,CZ,,prague-cz,False,natural-earth-10m-populated-places-5.1.2,Prague,Prague,50.08528,14.46403,1162000.0,ne_id=1159151359,1,ok
+Bordeaux,France,FR,,bordeaux-fr,False,natural-earth-10m-populated-places-5.1.2,Bordeaux,Aquitaine,44.85196,-0.59696,803000.0,ne_id=1159150035,1,ok
+Grenoble,France,FR,,grenoble-fr,False,natural-earth-10m-populated-places-5.1.2,Grenoble,Rhône-Alpes,45.18038,5.72,388574.0,ne_id=1159139917,1,ok
+Lyon,France,FR,,lyon-fr,False,natural-earth-10m-populated-places-5.1.2,Lyon,Rhône-Alpes,45.77195,4.82808,1423000.0,ne_id=1159150845,1,ok
+Montpellier,France,FR,,montpellier-fr,False,natural-earth-10m-populated-places-5.1.2,Montpellier,Languedoc-Roussillon,43.6104,3.86999,327254.0,ne_id=1159141979,1,ok
+Mulhouse,France,FR,,mulhouse-fr,False,natural-earth-10m-populated-places-5.1.2,Mulhouse,Alsace,47.7504,7.34998,215454.0,ne_id=1159142057,1,ok
+Paris,France,FR,,paris-fr,False,natural-earth-10m-populated-places-5.1.2,Paris,Île-de-France,48.86864,2.33139,9904000.0,ne_id=1159151613,1,ok
+Berlin,Germany,DE,,berlin-de,False,natural-earth-10m-populated-places-5.1.2,Berlin,Berlin,52.52376,13.3996,3406000.0,ne_id=1159151529,1,ok
+Frankfurt am Main,Germany,DE,,frankfurt-am-main-de,False,natural-earth-10m-populated-places-5.1.2,Frankfurt,Hessen,50.09998,8.67502,2895000.0,ne_id=1159151351,1,ok
+Hamburg,Germany,DE,,hamburg-de,False,natural-earth-10m-populated-places-5.1.2,Hamburg,Hamburg,53.55197,9.99805,1757000.0,ne_id=1159151353,1,ok
+Arta,Greece,GR,,arta-gr,False,geonames-cities500,Árta,epirus,39.16014,20.98561,21895.0,geonameid=264559,1,ok
+Igoumenitsa,Greece,GR,,igoumenitsa-gr,False,geonames-cities500,Igoumenítsa,epirus,39.50342,20.26728,9496.0,geonameid=261807,1,ok
+Ioannina,Greece,GR,,ioannina-gr,False,natural-earth-10m-populated-places-5.1.2,Ioanina,Ipeiros,39.6679,20.85086,86304.0,ne_id=1159142205,1,ok
+Preveza,Greece,GR,,preveza-gr,False,geonames-cities500,Préveza,epirus,38.95617,20.7505,17283.0,geonameid=254698,1,ok
+Cork,Ireland,IE,,cork-ie,False,natural-earth-10m-populated-places-5.1.2,Cork,Cork,51.8986,-8.49577,188907.0,ne_id=1159146869,1,ok
+Fingal County,Ireland,IE,,fingal-county-ie,False,,,,,,,,0,unmatched
+Wexford,Ireland,IE,,wexford-ie,False,geonames-cities500,Wexford,leinster,52.33417,-6.4575,21524.0,geonameid=2960964,1,ok
+Bologna,Italy,IT,,bologna-it,False,natural-earth-10m-populated-places-5.1.2,Bologna,Emilia-Romagna,44.50042,11.34002,488172.0,ne_id=1159139461,1,ok
+Florence,Italy,IT,,florence-it,False,natural-earth-10m-populated-places-5.1.2,Florence,Toscana,43.78,11.25,1500000.0,ne_id=1159149751,1,ok
+Merano,Italy,IT,,merano-it,False,geonames-cities500,Merano,trentino alto adige,46.66817,11.15953,41051.0,geonameid=3173577,1,ok
+Pavia,Italy,IT,,pavia-it,False,geonames-cities500,Pavia,lombardy,45.19205,9.15917,65734.0,geonameid=3171366,1,ok
+Prato,Italy,IT,,prato-it,False,geonames-cities500,Prato,tuscany,43.8805,11.09699,195089.0,geonameid=3169921,3,ambiguous-took-largest
+Turin,Italy,IT,,turin-it,False,natural-earth-10m-populated-places-5.1.2,Turin,Piemonte,45.07233,7.66802,1652000.0,ne_id=1159146875,1,ok
+Assen,Netherlands,NL,,assen-nl,False,natural-earth-10m-populated-places-5.1.2,Assen,Drenthe,53.0,6.55,62237.0,ne_id=1159115923,1,ok
+Warsaw,Poland,PL,,warsaw-pl,False,natural-earth-10m-populated-places-5.1.2,Warsaw,Masovian,52.25195,20.99805,1707000.0,ne_id=1159151299,1,ok
+Barcelona,Spain,ES,,barcelona-es,False,natural-earth-10m-populated-places-5.1.2,Barcelona,Cataluña,41.38524,2.18142,4920000.0,ne_id=1159151261,1,ok
+Caceres,Spain,ES,,caceres-es,False,geonames-cities500,Cáceres,extremadura,39.47649,-6.37224,96068.0,geonameid=2520611,1,ok
+Valencia,Spain,ES,,valencia-es,False,natural-earth-10m-populated-places-5.1.2,Valencia,Comunidad Valenciana,39.48696,-0.40196,808000.0,ne_id=1159150791,1,ok
+Helsingborg,Sweden,SE,,helsingborg-se,False,natural-earth-10m-populated-places-5.1.2,Helsingborg,Skåne,56.05049,12.70004,91304.0,ne_id=1159135729,1,ok
+Basel,Switzerland,CH,,basel-ch,False,natural-earth-10m-populated-places-5.1.2,Basel,Basel-Stadt,47.58039,7.59002,830000.0,ne_id=1159135709,1,ok
+Geneva,Switzerland,CH,,geneva-ch,False,natural-earth-10m-populated-places-5.1.2,Geneva,Genève,46.21001,6.14003,1240000.0,ne_id=1159151505,1,ok
+Zurich,Switzerland,CH,,zurich-ch,True,natural-earth-10m-populated-places-5.1.2,Zürich,Zürich,47.38193,8.54806,1108000.0,ne_id=1159151271,1,ok
+Belfast,UK,GB,,belfast-gb,False,natural-earth-10m-populated-places-5.1.2,Belfast,Belfast,54.60001,-5.96003,450406.0,ne_id=1159149369,1,ok
+Birmingham,UK,GB,,birmingham-gb,False,natural-earth-10m-populated-places-5.1.2,Birmingham,West Midlands,52.47692,-1.92194,2285000.0,ne_id=1159149367,1,ok
+Bristol,UK,GB,,bristol-gb,False,natural-earth-10m-populated-places-5.1.2,Bristol,Bristol,51.45,-2.58332,553528.0,ne_id=1159127297,1,ok
+Camden,UK,GB,,camden-gb,False,geonames-cities500,Camden Town,england,51.54057,-0.14334,26122.0,geonameid=3345437,1,ok
+London,UK,GB,,london-gb,False,natural-earth-10m-populated-places-5.1.2,London,Westminster,51.50194,-0.11867,8567000.0,ne_id=1159151577,1,ok
+Sidmouth,UK,GB,,sidmouth-gb,False,geonames-cities500,Sidmouth,england,50.69094,-3.2397,12569.0,geonameid=2637853,1,ok
+Trafford,UK,GB,,trafford-gb,False,,,,,,,,0,unmatched
+York,UK,GB,,york-gb,False,natural-earth-10m-populated-places-5.1.2,York,York,53.97039,-1.08002,158947.0,ne_id=1159135103,1,ok
+Burnside,Australia (South Australia),AU,South Australia,burnside-au-south-australia,False,,,,,,,,0,unmatched
+Glenelg,Australia (South Australia),AU,South Australia,glenelg-au-south-australia,False,geonames-cities500,Glenelg,south australia,-34.98079,138.515,3623.0,geonameid=2070830,1,ok
+Manningham,Australia (South Australia),AU,South Australia,manningham-au-south-australia,False,geonames-cities500,Manningham,south australia,-34.87776,138.62206,1302.0,geonameid=11704379,1,ok
+Hobart,Australia (Tasmania),AU,Tasmania,hobart-au-tasmania,False,natural-earth-10m-populated-places-5.1.2,Hobart,Tasmania,-42.85001,147.29503,80870.0,ne_id=1159151171,1,ok
+Launceston,Australia (Tasmania),AU,Tasmania,launceston-au-tasmania,False,natural-earth-10m-populated-places-5.1.2,Launceston,Tasmania,-41.44984,147.13018,72458.0,ne_id=1159147843,1,ok
+Ballarat,Australia (Victoria),AU,Victoria,ballarat-au-victoria,False,natural-earth-10m-populated-places-5.1.2,Ballarat,Victoria,-37.55958,143.84005,85109.0,ne_id=1159145645,1,ok
+Boroondara,Australia (Victoria),AU,Victoria,boroondara-au-victoria,False,,,,,,,,0,unmatched
+Brimbank,Australia (Victoria),AU,Victoria,brimbank-au-victoria,False,,,,,,,,0,unmatched
+Colac Otway Shire,Australia (Victoria),AU,Victoria,colac-otway-shire-au-victoria,False,,,,,,,,0,unmatched
+Corangamite Shire,Australia (Victoria),AU,Victoria,corangamite-shire-au-victoria,False,,,,,,,,0,unmatched
+Greater Geelong,Australia (Victoria),AU,Victoria,greater-geelong-au-victoria,False,,,,,,,,0,unmatched
+Hobson Bay,Australia (Victoria),AU,Victoria,hobson-bay-au-victoria,False,,,,,,,,0,unmatched
+Port Phillip,Australia (Victoria),AU,Victoria,port-phillip-au-victoria,False,,,,,,,,0,unmatched
+Shepparton,Australia (Victoria),AU,Victoria,shepparton-au-victoria,False,natural-earth-10m-populated-places-5.1.2,Shepparton,Victoria,-36.37459,145.39137,33550.0,ne_id=1159145659,1,ok
+South Grampians Shire,Australia (Victoria),AU,Victoria,south-grampians-shire-au-victoria,False,,,,,,,,0,unmatched
+Wyndham,Australia (Victoria),AU,Victoria,wyndham-au-victoria,False,,,,,,,,0,unmatched
+Buenos Aires,Argentina,AR,,buenos-aires-ar,False,natural-earth-10m-populated-places-5.1.2,Buenos Aires,Ciudad de Buenos Aires,-34.60056,-58.39948,12795000.0,ne_id=1159151559,1,ok
+Partido del Pilar,Argentina,AR,,partido-del-pilar-ar,False,,,,,,,,0,unmatched
+Valdivia,Chile,CL,,valdivia-cl,False,natural-earth-10m-populated-places-5.1.2,Valdivia,Los Ríos,-39.795,-73.24502,159599.0,ne_id=1159150933,1,ok
+Kumasi,Ghana,GH,,kumasi-gh,False,natural-earth-10m-populated-places-5.1.2,Kumasi,Ashanti,6.69194,-1.63196,1646000.0,ne_id=1159148507,1,ok
+Ado Etiki,Nigeria,NG,,ado-etiki-ng,False,,,,,,,,0,unmatched
+Ibadan,Nigeria,NG,,ibadan-ng,False,natural-earth-10m-populated-places-5.1.2,Ibadan,Oyo,7.38197,3.92804,2628000.0,ne_id=1159149697,1,ok
+Uyo,Nigeria,NG,,uyo-ng,False,natural-earth-10m-populated-places-5.1.2,Uyo,Akwa Ibom,5.008,7.85,554906.0,ne_id=1159116677,1,ok
+Kigali,Rwanda,RW,,kigali-rw,False,natural-earth-10m-populated-places-5.1.2,Kigali,Kigali City,-1.95164,30.05859,860000.0,ne_id=1159149385,1,ok
+Atakpamé,Togo,TG,,atakpame-tg,False,natural-earth-10m-populated-places-5.1.2,Atakpamé,Plateaux,7.53004,1.12002,80683.0,ne_id=1159149313,1,ok
+Kpalimé,Togo,TG,,kpalime-tg,False,natural-earth-10m-populated-places-5.1.2,Kpalimé,Plateaux,6.90039,0.63003,100479.0,ne_id=1159133817,1,ok
+Lomé,Togo,TG,,lome-tg,False,natural-earth-10m-populated-places-5.1.2,Lomé,Maritime,6.13388,1.22081,1452000.0,ne_id=1159150535,1,ok
+Bangalore,India,IN,,bangalore-in,False,natural-earth-10m-populated-places-5.1.2,Bengaluru,Karnataka,12.97194,77.55806,6787000.0,ne_id=1159151543,1,ok
+Chennai,India,IN,,chennai-in,False,natural-earth-10m-populated-places-5.1.2,Chennai,Tamil Nadu,13.09193,80.27805,7163000.0,ne_id=1159151431,1,ok
+Bandung,Indonesia,ID,,bandung-id,False,natural-earth-10m-populated-places-5.1.2,Bandung,Jawa Barat,-6.94808,107.56807,2394000.0,ne_id=1159151335,1,ok
+Kuala Lumpur,Malaysia,MY,,kuala-lumpur-my,False,natural-earth-10m-populated-places-5.1.2,Kuala Lumpur,Selangor,3.16861,101.69804,1448000.0,ne_id=1159151317,1,ok
+Putrajaya,Malaysia,MY,,putrajaya-my,False,natural-earth-10m-populated-places-5.1.2,Putrajaya,Selangor,2.91402,101.70195,67964.0,ne_id=1159149883,1,ok
+Singapore,Singapore,SG,,singapore-sg,False,natural-earth-10m-populated-places-5.1.2,Singapore,,1.29498,103.85388,5183700.0,ne_id=1159151627,1,ok
+Bangkok,Thailand,TH,,bangkok-th,False,natural-earth-10m-populated-places-5.1.2,Bangkok,Bangkok Metropolis,13.75194,100.5147,6704000.0,ne_id=1159151509,1,ok
+Hamilton,Bermuda,BM,,hamilton-bm,False,natural-earth-10m-populated-places-5.1.2,Hamilton,,32.29419,-64.78394,52320.0,ne_id=1159151185,1,ok
+San Jose,Costa Rica,CR,,san-jose-cr,False,natural-earth-10m-populated-places-5.1.2,San José,San José,9.93696,-84.086,1284000.0,ne_id=1159150849,1,ok
+León,Nicaragua,NI,,leon-ni,False,natural-earth-10m-populated-places-5.1.2,León,León,12.43556,-86.87944,164441.0,ne_id=1159146425,1,ok
+El Paraiso,Puerto Rico,PR,,el-paraiso-pr,False,,,,,,,,0,unmatched
+San Juan,Puerto Rico,PR,,san-juan-pr,False,natural-earth-10m-populated-places-5.1.2,San Juan,,18.44002,-66.12998,2478905.0,ne_id=1159151181,1,ok
+Maracaibo,Venezuela,VE,,maracaibo-ve,False,natural-earth-10m-populated-places-5.1.2,Maracaibo,Zulia,10.73192,-71.66192,2072000.0,ne_id=1159151237,1,ok
+Darwin,Australia (Northern Territory),AU,Northern Territory,darwin-au-northern-territory,False,natural-earth-10m-populated-places-5.1.2,Darwin,Northern Territory,-12.42535,130.85004,93080.0,ne_id=1159151155,1,ok
+Cairns,Australia (Queensland),AU,Queensland,cairns-au-queensland,False,natural-earth-10m-populated-places-5.1.2,Cairns,Queensland,-16.88784,145.76333,154225.0,ne_id=1159150411,1,ok
+Alagoinha,Brazil,BR,,alagoinha-br,False,geonames-cities500,Alagoinha,pernambuco,-8.46639,-36.77583,14355.0,geonameid=3408089,2,ambiguous-took-largest
+Bahia,Brazil,BR,,bahia-br,False,geonames-cities500,Salvador,bahia,-12.97563,-38.49096,2711840.0,geonameid=3450554,1,ok
+Bauru,Brazil,BR,,bauru-br,False,natural-earth-10m-populated-places-5.1.2,Bauru,São Paulo,-22.33002,-49.08001,335024.0,ne_id=1159148977,1,ok
+Brasilia,Brazil,BR,,brasilia-br,False,natural-earth-10m-populated-places-5.1.2,Brasília,Distrito Federal,-15.78139,-47.918,3716996.0,ne_id=1159151443,1,ok
+Fortaleza,Brazil,BR,,fortaleza-br,False,natural-earth-10m-populated-places-5.1.2,Fortaleza,Ceará,-3.74807,-38.58193,3602319.0,ne_id=1159151451,1,ok
+Goiandira,Brazil,BR,,goiandira-br,False,geonames-cities500,Goiandira,goias,-18.13167,-48.085,4973.0,geonameid=3462380,1,ok
+Jatai,Brazil,BR,,jatai-br,False,natural-earth-10m-populated-places-5.1.2,Jataí,Goiás,-17.87959,-51.75,76547.0,ne_id=1159144177,1,ok
+Paraiba,Brazil,BR,,paraiba-br,False,geonames-cities500,João Pessoa,paraiba,-7.115,-34.86306,817511.0,geonameid=3397277,2,ambiguous-took-largest
+Rio de Janeiro,Brazil,BR,,rio-de-janeiro-br,False,natural-earth-10m-populated-places-5.1.2,Rio de Janeiro,Rio de Janeiro,-22.92308,-43.22697,11748000.0,ne_id=1159151619,1,ok
+Ibague City,Colombia,CO,,ibague-city-co,False,natural-earth-10m-populated-places-5.1.2,Ibagué,Tolima,4.43891,-75.23221,421685.0,ne_id=1159146931,1,ok
+Leticia,Colombia,CO,,leticia-co,False,natural-earth-10m-populated-places-5.1.2,Leticia,Amazonas,-4.20121,-69.95526,59575.0,ne_id=1159151003,1,ok
+Medellin,Colombia,CO,,medellin-co,False,natural-earth-10m-populated-places-5.1.2,Medellín,Antioquia,6.27695,-75.57696,3297000.0,ne_id=1159151343,1,ok
+Gabarone,Botswana,BW,,gabarone-bw,False,natural-earth-10m-populated-places-5.1.2,Gaborone,South-East,-24.64631,25.91195,208411.0,ne_id=1159151153,1,ok
+Cairo,Egypt,EG,,cairo-eg,False,natural-earth-10m-populated-places-5.1.2,Cairo,Al Qahirah,30.05191,31.24802,11893000.0,ne_id=1159151603,1,ok
+Maradi,Niger,NE,,maradi-ne,False,natural-earth-10m-populated-places-5.1.2,Niamey,Maradi,13.49164,7.0964,232555.0,ne_id=1159149391,1,ok
+Niamey,Niger,NE,,niamey-ne,False,natural-earth-10m-populated-places-5.1.2,Niamey,Niamey,13.51865,2.11471,915000.0,ne_id=1159150605,2,ambiguous-took-largest
+Somerset East,South Africa,ZA,,somerset-east-za,False,geonames-cities500,Somerset East,eastern cape,-32.72173,25.58804,22553.0,geonameid=954161,1,ok
+Ahvaz,Iran,IR,,ahvaz-ir,False,natural-earth-10m-populated-places-5.1.2,Ahvaz,Khuzestan,31.28194,48.71807,996000.0,ne_id=1159150125,1,ok
+Isfahan,Iran,IR,,isfahan-ir,False,natural-earth-10m-populated-places-5.1.2,Isfahan,Esfahan,32.70195,51.69809,1628000.0,ne_id=1159150971,1,ok
+Mashhad,Iran,IR,,mashhad-ir,False,natural-earth-10m-populated-places-5.1.2,Mashhad,Razavi Khorasan,36.27197,59.56805,2469000.0,ne_id=1159151421,1,ok
+Shiraz,Iran,IR,,shiraz-ir,False,natural-earth-10m-populated-places-5.1.2,Shiraz,Fars,29.63191,52.56806,1240000.0,ne_id=1159150973,1,ok
+Tabriz,Iran,IR,,tabriz-ir,False,natural-earth-10m-populated-places-5.1.2,Tabriz,East Azarbaijan,38.08824,46.2993,1413000.0,ne_id=1159150135,1,ok
+Urmia,Iran,IR,,urmia-ir,False,natural-earth-10m-populated-places-5.1.2,Urmia,West Azarbaijan,37.53,44.99998,577307.0,ne_id=1159130775,1,ok
+Madinat al Qaboos,Oman,OM,,madinat-al-qaboos-om,False,,,,,,,,0,unmatched
+Muscat,Oman,OM,,muscat-om,False,natural-earth-10m-populated-places-5.1.2,Muscat,Muscat,23.61332,58.59331,734697.0,ne_id=1159150717,1,ok
+Nizwa,Oman,OM,,nizwa-om,False,natural-earth-10m-populated-places-5.1.2,Nizwa,Ad Dakhliyah,22.92639,57.53141,72076.0,ne_id=1159148149,1,ok
+Qurm,Oman,OM,,qurm-om,False,,,,,,,,0,unmatched
+Ruwi,Oman,OM,,ruwi-om,False,,,,,,,,0,unmatched
+Salalah,Oman,OM,,salalah-om,False,natural-earth-10m-populated-places-5.1.2,Salalah,Dhofar,17.02546,54.08522,203877.0,ne_id=1159146587,1,ok
+Seeb,Oman,OM,,seeb-om,False,natural-earth-10m-populated-places-5.1.2,Seeb,Muscat,23.68025,58.18254,237816.0,ne_id=1159146593,1,ok
+Karachi,Pakistan,PK,,karachi-pk,False,natural-earth-10m-populated-places-5.1.2,Karachi,Sind,24.87194,66.98806,12130000.0,ne_id=1159151287,1,ok
+Gaza,Palestine,PS,,gaza-ps,False,natural-earth-10m-populated-places-5.1.2,Gaza City,,31.53,34.44502,505700.0,ne_id=1159150445,1,ok
+Dammam,Saudi Arabia,SA,,dammam-sa,False,natural-earth-10m-populated-places-5.1.2,Dammam,Ash Sharqiyah,26.43014,50.09772,2054710.0,ne_id=1159136389,1,ok
+Dubai,United Arabic Emirates,AE,,dubai-ae,False,natural-earth-10m-populated-places-5.1.2,Dubai,Dubay,25.23194,55.27803,1379000.0,ne_id=1159151497,1,ok
+Guadalcázar,Mexico,MX,,guadalcazar-mx,False,geonames-cities500,Guadalcázar,san luis potosi,22.61804,-100.39936,1209.0,geonameid=4005535,1,ok
+Linares,Mexico,MX,,linares-mx,False,natural-earth-10m-populated-places-5.1.2,Linares,Nuevo León,24.86038,-99.57003,57731.0,ne_id=1159138403,1,ok
+Mildura,Australia (Victoria),AU,Victoria,mildura-au-victoria,False,natural-earth-10m-populated-places-5.1.2,Mildura,Victoria,-34.18501,142.15136,47867.0,ne_id=1159147797,1,ok
+Difunta Correa,Argentina,AR,,difunta-correa-ar,False,,,,,,,,0,unmatched
+Mendoza,Argentina,AR,,mendoza-ar,False,natural-earth-10m-populated-places-5.1.2,Mendoza,Mendoza,-32.88138,-68.81856,893000.0,ne_id=1159151093,1,ok
+Santiago del Estero,Argentina,AR,,santiago-del-estero-ar,False,natural-earth-10m-populated-places-5.1.2,Santiago del Estero,Santiago del Estero,-27.78333,-64.26666,354692.0,ne_id=1159148969,1,ok
+Vallecito,Argentina,AR,,vallecito-ar,False,,,,,,,,0,unmatched
+Lima,Peru,PE,,lima-pe,False,natural-earth-10m-populated-places-5.1.2,Lima,Lima,-12.04607,-77.05201,8012000.0,ne_id=1159151511,1,ok
+Piura,Peru,PE,,piura-pe,False,natural-earth-10m-populated-places-5.1.2,Piura,Piura,-5.21003,-80.62997,396932.0,ne_id=1159149415,1,ok
+Addis Ababa,Ethiopia,ET,,addis-ababa-et,False,natural-earth-10m-populated-places-5.1.2,Addis Ababa,Addis Ababa,9.03526,38.69806,3100000.0,ne_id=1159151549,1,ok
+Nairobi,Kenya,KE,,nairobi-ke,False,natural-earth-10m-populated-places-5.1.2,Nairobi,Nairobi,-1.2814,36.81471,3010000.0,ne_id=1159151597,1,ok
+Casablanca,Morocco,MA,,casablanca-ma,False,natural-earth-10m-populated-places-5.1.2,Casablanca,Grand Casablanca,33.60192,-7.61831,3181000.0,ne_id=1159151521,1,ok
+Grahamstown,South Africa,ZA,,grahamstown-za,False,natural-earth-10m-populated-places-5.1.2,Grahamstown,Eastern Cape,-33.29958,26.52002,91548.0,ne_id=1159137019,1,ok
+Johannesburg,South Africa,ZA,,johannesburg-za,False,natural-earth-10m-populated-places-5.1.2,Johannesburg,Gauteng,-26.1681,28.02806,3435000.0,ne_id=1159151515,1,ok
+Port Alfred,South Africa,ZA,,port-alfred-za,False,natural-earth-10m-populated-places-5.1.2,Port Alfred,Eastern Cape,-33.59951,26.88,17959.0,ne_id=1159137015,1,ok
+Harare,Zimbabwe,ZW,,harare-zw,False,natural-earth-10m-populated-places-5.1.2,Harare,Harare,-17.81584,31.04276,1572000.0,ne_id=1159150573,1,ok
+Beijing,China,CN,,beijing-cn,False,natural-earth-10m-populated-places-5.1.2,Beijing,Beijing,39.93084,116.38634,11106000.0,ne_id=1159151595,1,ok
+Changsha,China,CN,,changsha-cn,False,natural-earth-10m-populated-places-5.1.2,Changsha,Hunan,28.20192,112.96805,2604000.0,ne_id=1159151369,1,ok
+Chengdu,China,CN,,chengdu-cn,False,natural-earth-10m-populated-places-5.1.2,Chengdu,Sichuan,30.67195,104.06807,4123000.0,ne_id=1159151533,1,ok
+Chongqing,China,CN,,chongqing-cn,False,natural-earth-10m-populated-places-5.1.2,Chongqing,Chongqing,29.56692,106.59304,6461000.0,ne_id=1159151327,1,ok
+Guangzhou,China,CN,,guangzhou-cn,False,natural-earth-10m-populated-places-5.1.2,Guangzhou,Guangdong,23.14693,113.32306,8829000.0,ne_id=1159151331,1,ok
+Guiyang,China,CN,,guiyang-cn,False,natural-earth-10m-populated-places-5.1.2,Guiyang,Guizhou,26.58199,106.71809,3662000.0,ne_id=1159151325,1,ok
+Haikou,China,CN,,haikou-cn,False,natural-earth-10m-populated-places-5.1.2,Haikou,Hainan,20.05,110.32003,2046189.0,ne_id=1159146977,1,ok
+Hangzhou,China,CN,,hangzhou-cn,False,natural-earth-10m-populated-places-5.1.2,Hangzhou,Zhejiang,30.25192,120.16807,3007000.0,ne_id=1159151387,1,ok
+Hefei,China,CN,,hefei-cn,False,natural-earth-10m-populated-places-5.1.2,Hefei,Anhui,31.85198,117.27807,2035000.0,ne_id=1159149793,1,ok
+Hong Kong,China,HK,,hong-kong-hk,False,natural-earth-10m-populated-places-5.1.2,Hong Kong,,22.30693,114.18306,7206000.0,ne_id=1159151629,1,ok
+Kunming,China,CN,,kunming-cn,False,natural-earth-10m-populated-places-5.1.2,Kunming,Yunnan,25.07193,102.67803,2931000.0,ne_id=1159151371,1,ok
+Nanchang,China,CN,,nanchang-cn,False,natural-earth-10m-populated-places-5.1.2,Nanchang,Jiangxi,28.68194,115.87805,2350000.0,ne_id=1159151383,1,ok
+Nanjing,China,CN,,nanjing-cn,False,natural-earth-10m-populated-places-5.1.2,Nanjing,Jiangsu,32.05197,118.77803,3679000.0,ne_id=1159151385,1,ok
+Shanghai,China,CN,,shanghai-cn,False,natural-earth-10m-populated-places-5.1.2,Shanghai,Shanghai,31.2184,121.43456,14987000.0,ne_id=1159151605,1,ok
+Wuhan,China,CN,,wuhan-cn,False,natural-earth-10m-populated-places-5.1.2,Wuhan,Hubei,30.58198,114.26807,7243000.0,ne_id=1159151367,1,ok
+Bhopal,India,IN,,bhopal-in,False,natural-earth-10m-populated-places-5.1.2,Bhopal,Madhya Pradesh,23.25193,77.40805,1727000.0,ne_id=1159150985,1,ok
+Chandigarh,India,IN,,chandigarh-in,False,natural-earth-10m-populated-places-5.1.2,Chandigarh,Chandigarh,30.72194,76.77806,979000.0,ne_id=1159149153,1,ok
+New Delhi,India,IN,,new-delhi-in,False,natural-earth-10m-populated-places-5.1.2,New Delhi,Delhi,28.60002,77.19998,317797.0,ne_id=1159151541,1,ok
+Ardabil,Iran,IR,,ardabil-ir,False,natural-earth-10m-populated-places-5.1.2,Ardabil,Ardebil,38.25,48.30004,414603.0,ne_id=1159148669,1,ok
+Rasht,Iran,IR,,rasht-ir,False,natural-earth-10m-populated-places-5.1.2,Rasht,Gilan,37.29998,49.62998,594590.0,ne_id=1159148683,1,ok
+Sari,Iran,IR,,sari-ir,False,natural-earth-10m-populated-places-5.1.2,Sari,Mazandaran,36.55039,53.1,271467.0,ne_id=1159142609,1,ok
+Tehran,Iran,IR,,tehran-ir,False,natural-earth-10m-populated-places-5.1.2,Tehran,Tehran,35.67389,51.4224,7873000.0,ne_id=1159151551,1,ok
+Karmiel,Israel,IL,,karmiel-il,False,geonames-cities500,Karmi’el,northern district,32.90951,35.29768,47941.0,geonameid=294577,1,ok
+Tel Aviv,Israel,IL,,tel-aviv-il,False,natural-earth-10m-populated-places-5.1.2,Tel Aviv,Tel Aviv,32.08194,34.76807,3112000.0,ne_id=1159151417,1,ok
+Tokyo,Japan,JP,,tokyo-jp,False,natural-earth-10m-populated-places-5.1.2,Tokyo,Tokyo,35.68696,139.74946,35676000.0,ne_id=1159151609,1,ok
+Seoul,South Korea,KR,,seoul-kr,False,natural-earth-10m-populated-places-5.1.2,Seoul,Seoul,37.5683,126.99778,9796000.0,ne_id=1159151523,1,ok
+Taipei,Taiwan,TW,,taipei-tw,False,natural-earth-10m-populated-places-5.1.2,Taipei,Taipei City,25.03583,121.56833,6900273.0,ne_id=1159151567,1,ok
+Antalya,Turkey,TR,,antalya-tr,False,natural-earth-10m-populated-places-5.1.2,Antalya,Antalya,36.89193,30.69803,783000.0,ne_id=1159147717,1,ok
+Bartin,Turkey,TR,,bartin-tr,False,geonames-cities500,Bartın,bartin,41.63583,32.3375,81692.0,geonameid=751057,1,ok
+Karşıyaka,Turkey,TR,,karsyaka-tr,False,geonames-cities500,Karşıyaka,izmir province,38.45772,27.1142,339624.0,geonameid=308988,8,ambiguous-took-largest
+Trabzon,Turkey,TR,,trabzon-tr,False,natural-earth-10m-populated-places-5.1.2,Trabzon,Trabzon,40.97999,39.71999,764714.0,ne_id=1159146377,1,ok
+Morelia,Mexico,MX,,morelia-mx,False,natural-earth-10m-populated-places-5.1.2,Morelia,Michoacán,19.73338,-101.18949,644306.0,ne_id=1159138451,1,ok
+Zagreb,Croatia,HR,,zagreb-hr,False,natural-earth-10m-populated-places-5.1.2,Zagreb,Grad Zagreb,45.80001,16.0,722526.0,ne_id=1159150875,1,ok
+Aarhus,Denmark,DK,,aarhus-dk,False,natural-earth-10m-populated-places-5.1.2,Århus,Midtjylland,56.1572,10.21068,237551.0,ne_id=1159148699,1,ok
+Copenhagen,Denmark,DK,,copenhagen-dk,False,geonames-cities500,Copenhagen,capital region,55.67594,12.56553,1153615.0,geonameid=2618425,1,ok
+Helsinki,Finland,FI,,helsinki-fi,False,natural-earth-10m-populated-places-5.1.2,Helsinki,Southern Finland,60.17751,24.93218,1115000.0,ne_id=1159151419,1,ok
+Tbilisi,Georgia,GE,,tbilisi-ge,False,natural-earth-10m-populated-places-5.1.2,Tbilisi,Tbilisi,41.72696,44.78885,1100000.0,ne_id=1159150961,1,ok
+Nuuk,Greenland,GL,,nuuk-gl,False,natural-earth-10m-populated-places-5.1.2,Nuuk,Kommuneqarfik Sermersooq,64.19828,-51.73266,14798.0,ne_id=1159150939,1,ok
+Budapest,Hungary,HU,,budapest-hu,False,natural-earth-10m-populated-places-5.1.2,Budapest,Budapest,47.50195,19.08138,1679000.0,ne_id=1159151257,1,ok
+Reykjavik,Iceland,IS,,reykjavik-is,False,natural-earth-10m-populated-places-5.1.2,Reykjavík,Suðurnes,64.15002,-21.95002,166212.0,ne_id=1159150587,1,ok
+Dublin,Ireland,IE,,dublin-ie,False,natural-earth-10m-populated-places-5.1.2,Dublin,Dublin,53.33501,-6.25085,1059000.0,ne_id=1159151309,1,ok
+Buren,Netherlands,NL,,buren-nl,False,geonames-cities500,Buren,gelderland,51.91167,5.33194,3595.0,geonameid=2758097,2,ambiguous-took-largest
+Doetinchem,Netherlands,NL,,doetinchem-nl,False,geonames-cities500,Doetinchem,gelderland,51.965,6.28889,49906.0,geonameid=2756767,1,ok
+Waalwijk,Netherlands,NL,,waalwijk-nl,False,geonames-cities500,Waalwijk,north brabant,51.6825,5.07083,45610.0,geonameid=2745123,1,ok
+Oslo,Norway,NO,,oslo-no,False,natural-earth-10m-populated-places-5.1.2,Oslo,Oslo,59.91864,10.74803,835000.0,ne_id=1159151281,1,ok
+Trondheim,Norway,NO,,trondheim-no,False,natural-earth-10m-populated-places-5.1.2,Trondheim,Sør-Trøndelag,63.41666,10.41667,147139.0,ne_id=1159150641,1,ok
+Lisbon,Portugal,PT,,lisbon-pt,False,natural-earth-10m-populated-places-5.1.2,Lisbon,Lisboa,38.72467,-9.14681,2812000.0,ne_id=1159151273,1,ok
+Murmansk,Russia,RU,,murmansk-ru,False,natural-earth-10m-populated-places-5.1.2,Murmansk,Murmansk,68.96999,33.10004,319263.0,ne_id=1159150691,1,ok
+St Petersburg,Russia,RU,,st-petersburg-ru,False,natural-earth-10m-populated-places-5.1.2,St.  Petersburg,City of St. Petersburg,59.94096,30.31407,4553000.0,ne_id=1159151291,1,ok
+Bratislava,Slovak Republic,SK,,bratislava-sk,False,natural-earth-10m-populated-places-5.1.2,Bratislava,Bratislavský,48.15002,17.11698,423737.0,ne_id=1159149463,1,ok
+Costa Brava,Spain,ES,,costa-brava-es,False,,,,,,,,0,unmatched
+Malmö,Sweden,SE,,malmo-se,False,natural-earth-10m-populated-places-5.1.2,Malmö,Skåne,55.58334,13.0333,269349.0,ne_id=1159149739,1,ok
+Stockholm,Sweden,SE,,stockholm-se,False,natural-earth-10m-populated-places-5.1.2,Stockholm,Stockholm,59.35271,18.09539,1264000.0,ne_id=1159151507,1,ok
+Bern,Switzerland,CH,,bern-ch,False,natural-earth-10m-populated-places-5.1.2,Bern,Bern,46.91668,7.46698,275329.0,ne_id=1159149737,1,ok
+Izmail,Ukraine,UA,,izmail-ua,False,geonames-cities500,Izmayil,odesa,45.35058,28.83751,69932.0,geonameid=707308,1,ok
+Washington DC,USA (DC),US,District of Columbia,washington-dc-us-district-of-columbia,False,geonames-cities500,Washington,district of columbia,38.89511,-77.03637,689545.0,geonameid=4140963,1,ok
+Sarasota,USA (Florida),US,Florida,sarasota-us-florida,False,natural-earth-10m-populated-places-5.1.2,Sarasota,Florida,27.33612,-82.53079,589959.0,ne_id=1159147415,1,ok
+Boise,USA (Idaho),US,Idaho,boise-us-idaho,False,natural-earth-10m-populated-places-5.1.2,Boise,Idaho,43.60859,-116.22749,338071.0,ne_id=1159150477,1,ok
+Hastings-on-Hudson,USA (New York),US,New York,hastings-on-hudson-us-new-york,False,geonames-cities500,Hastings-on-Hudson,new york,40.99454,-73.87875,8014.0,geonameid=5120197,1,ok
+Helena,USA (New York),US,New York,helena-us-new-york,False,,,,,,,,0,unmatched
+Newburgh,USA (New York),US,New York,newburgh-us-new-york,False,geonames-cities500,Newburgh,new york,41.50343,-74.01042,28290.0,geonameid=5128654,1,ok
+Nyack,USA (New York),US,New York,nyack-us-new-york,False,geonames-cities500,Nyack,new york,41.09065,-73.91791,7004.0,geonameid=5129433,1,ok
+Port Chester,USA (New York),US,New York,port-chester-us-new-york,False,geonames-cities500,Port Chester,new york,41.00176,-73.66568,29620.0,geonameid=5132002,1,ok
+Durham,USA (North Carolina),US,North Carolina,durham-us-north-carolina,False,natural-earth-10m-populated-places-5.1.2,Durham,North Carolina,35.99996,-78.92,309495.0,ne_id=1159125281,1,ok
+Canberra,Australia (Australian Capital Territory),AU,Australian Capital Territory,canberra-au-australian-capital-territory,False,natural-earth-10m-populated-places-5.1.2,Canberra,Australian Capital Territory,-35.28303,149.12903,327700.0,ne_id=1159151161,1,ok
+Albury,Australia (New South Wales),AU,New South Wales,albury-au-new-south-wales,False,natural-earth-10m-populated-places-5.1.2,Albury,New South Wales,-36.06004,146.92001,104258.0,ne_id=1159147767,1,ok
+Bathurst,Australia (New South Wales),AU,New South Wales,bathurst-au-new-south-wales,False,natural-earth-10m-populated-places-5.1.2,Bathurst,New South Wales,-33.41963,149.57003,6111.0,ne_id=1159145431,1,ok
+Leichhardt,Australia (New South Wales),AU,New South Wales,leichhardt-au-new-south-wales,False,geonames-cities500,Leichhardt,new south wales,-33.88341,151.15625,14373.0,geonameid=2160386,1,ok
+Marrickville,Australia (New South Wales),AU,New South Wales,marrickville-au-new-south-wales,False,geonames-cities500,Marrickville,new south wales,-33.90741,151.15546,26140.0,geonameid=2158626,1,ok
+Muswellbrook,Australia (New South Wales),AU,New South Wales,muswellbrook-au-new-south-wales,False,natural-earth-10m-populated-places-5.1.2,Muswellbrook,New South Wales,-32.26957,150.89,11630.0,ne_id=1159145453,1,ok
+Parramatta,Australia (New South Wales),AU,New South Wales,parramatta-au-new-south-wales,False,geonames-cities500,Parramatta,new south wales,-33.8178,151.00348,30211.0,geonameid=7281840,1,ok
+Penrith,Australia (New South Wales),AU,New South Wales,penrith-au-new-south-wales,False,geonames-cities500,Penrith,new south wales,-33.75,150.7,13343.0,geonameid=2153471,1,ok
+Sydney,Australia (New South Wales),AU,New South Wales,sydney-au-new-south-wales,False,natural-earth-10m-populated-places-5.1.2,Sydney,New South Wales,-33.91806,151.18323,4630000.0,ne_id=1159151623,1,ok
+Waverley,Australia (New South Wales),AU,New South Wales,waverley-au-new-south-wales,False,,,,,,,,0,unmatched
+Willoughby,Australia (New South Wales),AU,New South Wales,willoughby-au-new-south-wales,False,geonames-cities500,Willoughby,new south wales,-33.80493,151.1993,6451.0,geonameid=6949388,1,ok
+Gold Coast,Australia (Queensland),AU,Queensland,gold-coast-au-queensland,False,natural-earth-10m-populated-places-5.1.2,Gold Coast,Queensland,-28.0815,153.44825,527660.0,ne_id=1159150413,1,ok
+Logan,Australia (Queensland),AU,Queensland,logan-au-queensland,False,geonames-cities500,Logan City,queensland,-27.63917,153.10944,345098.0,geonameid=7281838,1,ok
+Moreton Bay,Australia (Queensland),AU,Queensland,moreton-bay-au-queensland,False,,,,,,,,0,unmatched
+Campbelltown,Australia (South Australia),AU,South Australia,campbelltown-au-south-australia,False,geonames-cities500,Campbelltown,south australia,-34.88333,138.66667,8130.0,geonameid=2075056,1,ok
+Mitcham,Australia (South Australia),AU,South Australia,mitcham-au-south-australia,False,geonames-cities500,Mitcham,south australia,-34.97892,138.62184,1832.0,geonameid=2066066,1,ok
+Banyule,Australia (Victoria),AU,Victoria,banyule-au-victoria,False,,,,,,,,0,unmatched
+Darebin,Australia (Victoria),AU,Victoria,darebin-au-victoria,False,,,,,,,,0,unmatched
+Greater Bendigo,Australia (Victoria),AU,Victoria,greater-bendigo-au-victoria,False,,,,,,,,0,unmatched
+Knox,Australia (Victoria),AU,Victoria,knox-au-victoria,False,,,,,,,,0,unmatched
+Melbourne,Australia (Victoria),AU,Victoria,melbourne-au-victoria,False,natural-earth-10m-populated-places-5.1.2,Melbourne,Victoria,-37.81809,144.97307,4170000.0,ne_id=1159151565,1,ok
+Moonee Valley,Australia (Victoria),AU,Victoria,moonee-valley-au-victoria,False,,,,,,,,0,unmatched
+Moreland,Australia (Victoria),AU,Victoria,moreland-au-victoria,False,,,,,,,,0,unmatched
+Stonnington,Australia (Victoria),AU,Victoria,stonnington-au-victoria,False,,,,,,,,0,unmatched
+Whittlesea,Australia (Victoria),AU,Victoria,whittlesea-au-victoria,False,geonames-cities500,Whittlesea,victoria,-37.51152,145.11836,6117.0,geonameid=2143747,1,ok
+Fremantle,Australia (Western Australia),AU,Western Australia,fremantle-au-western-australia,False,geonames-cities500,Fremantle,western australia,-32.05632,115.74557,8616.0,geonameid=2071223,1,ok
+Nedlands,Australia (Western Australia),AU,Western Australia,nedlands-au-western-australia,False,geonames-cities500,Nedlands,western australia,-31.98184,115.8073,10949.0,geonameid=2064874,1,ok
+Perth,Australia (Western Australia),AU,Western Australia,perth-au-western-australia,False,natural-earth-10m-populated-places-5.1.2,Perth,Western Australia,-31.95307,115.83805,1532000.0,ne_id=1159151475,1,ok
+South Perth,Australia (Western Australia),AU,Western Australia,south-perth-au-western-australia,False,geonames-cities500,South Perth,western australia,-31.98333,115.86667,12596.0,geonameid=2061261,1,ok
+Stirling,Australia (Western Australia),AU,Western Australia,stirling-au-western-australia,False,geonames-cities500,Stirling,western australia,-31.88343,115.8099,9625.0,geonameid=7281785,1,ok
+Subiaco,Australia (Western Australia),AU,Western Australia,subiaco-au-western-australia,False,geonames-cities500,Subiaco,western australia,-31.9485,115.8268,9690.0,geonameid=2060886,1,ok
+Christchurch,New Zealand,NZ,,christchurch-nz,True,natural-earth-10m-populated-places-5.1.2,Christchurch,Canterbury,-43.53502,172.63002,363200.0,ne_id=1159151701,1,ok
+Bahia Blanca,Argentina,AR,,bahia-blanca-ar,False,natural-earth-10m-populated-places-5.1.2,Bahía Blanca,Ciudad de Buenos Aires,-38.74003,-62.26502,281536.0,ne_id=1159151099,1,ok
+Puerto Iguazú,Argentina,AR,,puerto-iguazu-ar,False,geonames-cities500,Puerto Iguazú,misiones,-25.59912,-54.57355,32038.0,geonameid=3429777,1,ok
+Assis,Brazil,BR,,assis-br,False,natural-earth-10m-populated-places-5.1.2,Assis,São Paulo,-22.65961,-50.41998,87471.0,ne_id=1159144403,1,ok
+Belo Horizonte,Brazil,BR,,belo-horizonte-br,False,natural-earth-10m-populated-places-5.1.2,Belo Horizonte,Minas Gerais,-19.91308,-43.91695,5575000.0,ne_id=1159150193,1,ok
+Cafeara,Brazil,BR,,cafeara-br,False,geonames-cities500,Cafeara,parana,-22.7925,-51.71611,2627.0,geonameid=3468299,1,ok
+"Curitiba, Paraná",Brazil,BR,,curitiba-parana-br,False,natural-earth-10m-populated-places-5.1.2,Curitiba,Paraná,-25.41807,-49.32194,3084000.0,ne_id=1159151449,1,ok
+Guarapuava,Brazil,BR,,guarapuava-br,False,natural-earth-10m-populated-places-5.1.2,Guarapuava,Paraná,-25.38002,-51.48002,150850.0,ne_id=1159131139,1,ok
+Jacarei,Brazil,BR,,jacarei-br,False,geonames-cities500,Jacareí,sao paulo,-23.30528,-45.96583,250952.0,geonameid=3460370,1,ok
+Mariopolis,Brazil,BR,,mariopolis-br,False,geonames-cities500,Mariópolis,parana,-26.35472,-52.55861,6371.0,geonameid=3457659,1,ok
+Não-Me-Toque,Brazil,BR,,nao-me-toque-br,False,geonames-cities500,Não-Me-Toque,rio grande do sul,-28.45917,-52.82083,17898.0,geonameid=3456397,1,ok
+Ponta Grossa,Brazil,BR,,ponta-grossa-br,False,natural-earth-10m-populated-places-5.1.2,Ponta Grossa,Paraná,-25.09001,-50.16005,292177.0,ne_id=1159150211,1,ok
+Porto Alegre,Brazil,BR,,porto-alegre-br,False,natural-earth-10m-populated-places-5.1.2,Porto Alegre,Rio Grande do Sul,-30.04807,-51.20196,3917000.0,ne_id=1159151447,1,ok
+Santa Maria,Brazil,BR,,santa-maria-br,False,natural-earth-10m-populated-places-5.1.2,Santa Maria,Rio Grande do Sul,-29.68332,-53.80001,249219.0,ne_id=1159147603,1,ok
+Vicosa,Brazil,BR,,vicosa-br,False,geonames-cities500,Viçosa,minas gerais,-20.75389,-42.88194,76430.0,geonameid=3445133,3,ambiguous-took-largest
+Porvenir,Chile,CL,,porvenir-cl,False,geonames-cities500,Porvenir,region of magallanes,-53.296,-70.36629,6809.0,geonameid=3875367,1,ok
+Puerto Natales,Chile,CL,,puerto-natales-cl,False,natural-earth-10m-populated-places-5.1.2,Puerto Natales,Magallanes y Antártica Chilena,-51.7183,-72.51168,20000.0,ne_id=1159147235,1,ok
+Punta Arenas,Chile,CL,,punta-arenas-cl,False,natural-earth-10m-populated-places-5.1.2,Punta Arenas,Magallanes y Antártica Chilena,-53.16499,-70.94,117430.0,ne_id=1159150925,1,ok
+Santiago de Chile,Chile,CL,,santiago-de-chile-cl,False,natural-earth-10m-populated-places-5.1.2,Santiago,Región Metropolitana de Santiago,-33.44807,-70.66899,5720000.0,ne_id=1159151615,1,ok
+Bogotá,Colombia,CO,,bogota-co,False,natural-earth-10m-populated-places-5.1.2,Bogota,Bogota,4.59837,-74.08529,7772000.0,ne_id=1159151601,1,ok
+Quito,Ecuador,EC,,quito-ec,False,natural-earth-10m-populated-places-5.1.2,Quito,Pichincha,-0.21304,-78.502,1701000.0,ne_id=1159150847,1,ok
+Cusco,Peru,PE,,cusco-pe,False,natural-earth-10m-populated-places-5.1.2,Cusco,Cusco,-13.52503,-71.97216,361182.0,ne_id=1159150611,1,ok
+Kaiapoi,New Zealand,NZ,,kaiapoi-nz,True,natural-earth-10m-populated-places-5.1.2,Kaiapoi,Canterbury,-43.38131,172.65104,10200.0,ne_id=1159151649,1,ok
+Auckland,New Zealand,NZ,,auckland-nz,True,natural-earth-10m-populated-places-5.1.2,Auckland,Auckland,-36.84806,174.76303,1377200.0,ne_id=1159151703,1,ok
+Porirua,New Zealand,NZ,,porirua-nz,True,natural-earth-10m-populated-places-5.1.2,Porirua,Wellington,-41.12189,174.85235,52500.0,ne_id=1159151709,1,ok
+Mataura,New Zealand,NZ,,mataura-nz,True,geonames-cities500,Mataura,southland,-46.1784,168.85009,1680.0,geonameid=6206745,1,ok
+Luxembourg City,Luxembourg,LU,,luxembourg-city-lu,True,natural-earth-10m-populated-places-5.1.2,Luxembourg,Luxembourg,49.61166,6.13,107260.0,ne_id=1159146437,1,ok
+Tucson,USA (Arizona),US,Arizona,tucson-us-arizona,True,natural-earth-10m-populated-places-5.1.2,Tucson,Arizona,32.20694,-110.89193,823000.0,ne_id=1159149221,1,ok
+Catalina Foothills,USA (Arizona),US,Arizona,catalina-foothills-us-arizona,True,geonames-cities500,Catalina Foothills,arizona,32.29785,-110.9187,50796.0,geonameid=5288786,1,ok

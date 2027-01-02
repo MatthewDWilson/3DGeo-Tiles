@@ -1,0 +1,50 @@
+{
+  "_note": "Douglas fir (Pseudotsuga menziesii), mature street/park tree: EZ-Tree 'Pine Small' (evergreen, one branch level) with a nearly straight trunk (gnarliness 0.02), 80 spreading branches at 98 deg (a slight upward force lifts the tips) from 15% of the height, so a short clear stem under a crown that reaches low, branch length falling with height (EZ-Tree evergreen rule) for a tall, dense cone that is looser and more irregular than a spruce, and medium needle-spray cards (42 x 0.95). H/W 2.16. Seed 12345 (genus batch 7, ADR 0111).",
+  "branch": {
+    "levels": 1,
+    "length": {
+      "0": 32,
+      "1": 9
+    },
+    "radius": {
+      "0": 0.6,
+      "1": 0.45
+    },
+    "angle": {
+      "1": 98
+    },
+    "children": {
+      "0": 80
+    },
+    "start": {
+      "1": 0.15
+    },
+    "gnarliness": {
+      "0": 0.02,
+      "1": 0.06
+    },
+    "force": {
+      "direction": {
+        "x": 0,
+        "y": 1,
+        "z": 0
+      },
+      "strength": 0.006
+    },
+    "sections": {
+      "0": 12,
+      "1": 6
+    },
+    "segments": {
+      "0": 8,
+      "1": 4
+    }
+  },
+  "leaves": {
+    "count": 42,
+    "size": 0.95,
+    "angle": 40,
+    "start": 0.05,
+    "sizeVariance": 0.3
+  }
+}

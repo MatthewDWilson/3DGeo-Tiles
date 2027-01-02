@@ -1,0 +1,53 @@
+{
+  "_note": "Stone / umbrella pine (Pinus pinea), mature: EZ-Tree 'Pine Medium' (evergreen) with a long bare trunk (17 m, first branches at 66% of it), 18 long limbs ascending at 68 deg from the trunk with a downward force so they arch out level, and short second-level branchlets (50 deg) carrying needle tufts. EZ-Tree's evergreen rule (branch length falls with height) makes the lower limbs longest, so their tips reach about the same height as the short top ones: a broad, flat-topped umbrella crown about a third of the tree's height deep. H/W 1.12, crown base 61% of H. Seed 12345.",
+  "branch": {
+    "levels": 2,
+    "length": {
+      "0": 17,
+      "1": 37,
+      "2": 4
+    },
+    "radius": {
+      "0": 0.75,
+      "1": 0.5,
+      "2": 0.5
+    },
+    "angle": {
+      "1": 68,
+      "2": 50
+    },
+    "children": {
+      "0": 18,
+      "1": 10
+    },
+    "start": {
+      "1": 0.66,
+      "2": 0.35
+    },
+    "gnarliness": {
+      "0": 0.04,
+      "1": 0.1,
+      "2": 0.1
+    },
+    "force": {
+      "strength": -0.006
+    },
+    "sections": {
+      "0": 12,
+      "1": 6,
+      "2": 3
+    },
+    "segments": {
+      "0": 8,
+      "1": 5,
+      "2": 3
+    }
+  },
+  "leaves": {
+    "count": 16,
+    "size": 1.05,
+    "angle": 30,
+    "start": 0.3,
+    "sizeVariance": 0.3
+  }
+}

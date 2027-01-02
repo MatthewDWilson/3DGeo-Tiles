@@ -1,0 +1,11 @@
+# esp-andalusia: style pack 0.1.0, report
+- Check: `OK esp-andalusia: 46 looks`. No web requests: survey and own knowledge only.
+- Shared (`intl-`): 11. Copies of esp-mediterranean with only the weight changed: 16. Changed copies: 11 (whiter palettes, lower blocks: med-rendered-villa, med-terrace-roof-row-house, med-town-house-white, med-town-house-ochre, med-rendered-adosado, med-rendered-balcony-block, med-brick-block, med-tiled-low-block, med-rendered-shop, med-rendered-office, masia-rendered). New: 8.
+- New looks: and-whitewashed-house, and-patio-house (U), and-whitewashed-row-house (0.38 of rows), and-cubic-flat-roof-house, and-old-town-white-block, cortijo (U), and-flat-roof-cortijo (L), and-stone-farm-building.
+- Distinct: whitewash (#f7f5ee at 0.75-0.90) on every house and farm look; rows carry the weight; flat roofs 0.25-0.30 of houses; apartments at 3-4 storeys; the cortijo round a yard.
+- Confidence: low. Census gives class shares, storeys and eras; every material, roof and colour share is survey judgement.
+- Dark variants: rare; one look, med-dark-modern-villa at 0.02.
+- Materials missing: grey clay (launa) flat roof and paved terrace roof; `concrete_slab` stands in.
+- Not expressible: iron window grilles; the yellow painted dado (`trim.colour` could carry the ochre trim, and I have not used it yet); glazed cierros; a closed yard (drawn as U); patio arcades inside a plan.
+- `ibiza-farmhouse` was not reused for the Almería farmhouse because its id names another place; `masia-rendered` was reused although its id is Catalan. A neutral national id for both would help.
+- Look first: the 0.38/0.20/0.08 split of rows between tiled, terrace-roofed and cubic houses (judgement on the survey's flat 0.30).

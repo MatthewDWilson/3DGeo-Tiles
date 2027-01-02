@@ -1,0 +1,77 @@
+{
+  "_note": "English oak (Quercus robur; also Q. petraea, Q. cerris, Q. frainetto, Q. rubra and the other deciduous broad oaks), a mature open-grown street/park tree of 18-25 m: EZ-Tree 'Oak Large' with a short, massive trunk (length 18, radius 3) that splits from 25% of its length into 9 heavy, crooked limbs (gnarliness 0.25, twist 0.3) at 50 deg, long (32) and spreading, with 5 sub-branches each ascending at 36 deg to fill a broad dome, short twigs and modest leaf clusters (7 per twig, size 3.0). Side-view outline about 1.15:1 wide to tall (geom.py H/W 0.99 on the 2-98% leaf spread), clear trunk ~15% of height, widest at ~40-60% of height, a small leader bump on top. Sections 10/8/4/2. Seed 12345.",
+  "branch": {
+    "levels": 3,
+    "length": {
+      "0": 18,
+      "1": 32,
+      "2": 14,
+      "3": 6
+    },
+    "radius": {
+      "0": 3.0,
+      "1": 0.72,
+      "2": 0.6,
+      "3": 0.8
+    },
+    "start": {
+      "1": 0.25,
+      "2": 0.1,
+      "3": 0.05
+    },
+    "angle": {
+      "1": 50,
+      "2": 36,
+      "3": 35
+    },
+    "children": {
+      "0": 9,
+      "1": 5,
+      "2": 3
+    },
+    "gnarliness": {
+      "0": 0.05,
+      "1": 0.25,
+      "2": 0.15,
+      "3": 0.1
+    },
+    "force": {
+      "direction": {
+        "x": 0,
+        "y": 1,
+        "z": 0
+      },
+      "strength": -0.01
+    },
+    "sections": {
+      "0": 10,
+      "1": 8,
+      "2": 4,
+      "3": 2
+    },
+    "segments": {
+      "0": 10,
+      "1": 5,
+      "2": 3,
+      "3": 3
+    },
+    "taper": {
+      "0": 0.7,
+      "1": 0.5,
+      "2": 0.69,
+      "3": 0.75
+    },
+    "twist": {
+      "0": 0.1,
+      "1": 0.3,
+      "2": 0,
+      "3": 0
+    }
+  },
+  "leaves": {
+    "count": 7,
+    "size": 3.0,
+    "angle": 40,
+    "start": 0.1
+  }
+}

@@ -1,0 +1,72 @@
+{
+  "_note": "Fever tree (Vachellia xanthophloea, syn. Acacia xanthophloea), a mature open-grown tree of 15-20 m (form.md): EZ-Tree 'Ash Medium' (deciduous growth mode) with a slender straight bole (radius 0.68: DBH about 48 cm at 17 m) that forks at about 20% of the height into 8 long ascending limbs (32 degrees from the trunk), spreading level-2 branches (68 degrees) under a slight downward force (-0.008) that lay the foliage out in a flat to gently domed, open, see-through top widest in its upper third (H:W 1.26), and small modest leaf cards (6 per twig, size 1.05) for the fine bipinnate sprays. Spines, flowers and pods are not modelled. Semi-deciduous (leaf habit from taxa/phenology, not from the EZ-Tree type).",
+  "type": "deciduous",
+  "branch": {
+    "levels": 3,
+    "angle": {
+      "1": 32,
+      "2": 68,
+      "3": 50
+    },
+    "children": {
+      "0": 8,
+      "1": 6,
+      "2": 5
+    },
+    "force": {
+      "direction": {
+        "x": 0,
+        "y": 1,
+        "z": 0
+      },
+      "strength": -0.008
+    },
+    "gnarliness": {
+      "0": 0.04,
+      "1": 0.16,
+      "2": 0.25,
+      "3": 0.15
+    },
+    "length": {
+      "0": 15,
+      "1": 31,
+      "2": 11,
+      "3": 3.5
+    },
+    "radius": {
+      "0": 0.68,
+      "1": 0.74,
+      "2": 0.6,
+      "3": 0.7
+    },
+    "sections": {
+      "0": 10,
+      "1": 7,
+      "2": 4,
+      "3": 2
+    },
+    "segments": {
+      "0": 8,
+      "1": 5,
+      "2": 3,
+      "3": 3
+    },
+    "start": {
+      "1": 0.45,
+      "2": 0.4,
+      "3": 0.1
+    },
+    "twist": {
+      "0": 0.03,
+      "1": -0.04,
+      "2": 0,
+      "3": 0
+    }
+  },
+  "leaves": {
+    "count": 6,
+    "size": 1.05,
+    "angle": 55,
+    "start": 0.0
+  }
+}

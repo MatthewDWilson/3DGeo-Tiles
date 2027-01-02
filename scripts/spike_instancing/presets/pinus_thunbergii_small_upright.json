@@ -1,0 +1,64 @@
+{
+  "_note": "Japanese black pine (Pinus thunbergii), upright variant of pinus_thunbergii_small (same group, 0-9 m): an untrained or lightly pruned street or garden tree standing straight. Starts from pinus_thunbergii_small.json (EZ-Tree 'Pine Medium', type 'deciduous' as geometry rule only; season evergreen leaf_on) and changes only: growth force straight up and weak (direction 0/1/0, strength 0.001) in place of the leaning pull (0.8/0.6, 0.005); trunk gnarliness 0.07 -> 0.03 (the thin trunk multiplies gnarliness by 1/sqrt(radius), so 0.07 alone leans it 14 deg), giving about 3 deg off vertical; limbs 3.6 -> 4.9 long, so the crown radius/height ratio (0.554) stays within 0.05 log of the leaning model's (0.578). 7 limbs carry 5-7 separate cloud pads on clear limbs, inner limbs bare. H 7.9, W 9.1, H/W 0.86, crown base 29% of H, DBH 0.16 m. Seed 12345.",
+  "type": "deciduous",
+  "branch": {
+    "levels": 2,
+    "length": {
+      "0": 4.4,
+      "1": 4.9,
+      "2": 0.9
+    },
+    "radius": {
+      "0": 0.1,
+      "1": 0.5,
+      "2": 0.5
+    },
+    "angle": {
+      "1": 68,
+      "2": 55
+    },
+    "children": {
+      "0": 7,
+      "1": 8
+    },
+    "start": {
+      "1": 0.55,
+      "2": 0.72
+    },
+    "gnarliness": {
+      "0": 0.03,
+      "1": 0.12,
+      "2": 0.1
+    },
+    "force": {
+      "direction": {
+        "x": 0,
+        "y": 1,
+        "z": 0
+      },
+      "strength": 0.001
+    },
+    "sections": {
+      "0": 10,
+      "1": 8,
+      "2": 3
+    },
+    "segments": {
+      "0": 7,
+      "1": 5,
+      "2": 3
+    },
+    "taper": {
+      "0": 0.7,
+      "1": 0.7,
+      "2": 0.7
+    }
+  },
+  "leaves": {
+    "count": 14,
+    "size": 0.7,
+    "angle": 50,
+    "start": 0.2,
+    "sizeVariance": 0.25
+  }
+}

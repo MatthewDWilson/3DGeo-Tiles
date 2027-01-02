@@ -1,0 +1,50 @@
+{
+  "_note": "Fir, mature street/park tree (Nordmann fir Abies nordmanniana, grand fir A. grandis, white fir A. concolor, silver fir A. alba): EZ-Tree 'Pine Small' (evergreen, one branch level) with a dead-straight leader (trunk gnarliness 0) to a narrow spire, 85 short, level branches (93 deg, a light upward force for flat sprays with slightly raised tips) from 6% of the height so the crown reaches low, branch length falling with height (EZ-Tree evergreen rule): a narrow, regular cone, narrower than the spruce model (H/W 2.61 vs 2.17). Modest needle-spray cards (39 x 0.8). EZ-Tree places branches at random heights, so true whorled tiers are not possible; level branches give a layered look. Seed 12345 (genus batch 8, ADR 0111).",
+  "branch": {
+    "levels": 1,
+    "length": {
+      "0": 30,
+      "1": 6.0
+    },
+    "radius": {
+      "0": 0.5,
+      "1": 0.45
+    },
+    "angle": {
+      "1": 93
+    },
+    "children": {
+      "0": 85
+    },
+    "start": {
+      "1": 0.06
+    },
+    "gnarliness": {
+      "0": 0,
+      "1": 0.02
+    },
+    "force": {
+      "direction": {
+        "x": 0,
+        "y": 1,
+        "z": 0
+      },
+      "strength": 0.006
+    },
+    "sections": {
+      "0": 12,
+      "1": 6
+    },
+    "segments": {
+      "0": 8,
+      "1": 4
+    }
+  },
+  "leaves": {
+    "count": 39,
+    "size": 0.8,
+    "angle": 30,
+    "start": 0.02,
+    "sizeVariance": 0.25
+  }
+}

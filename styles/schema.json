@@ -1,0 +1,746 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/MatthewDWilson/3DGeo-Tiles/styles/schema.json",
+  "title": "3DGeo-Tiles style profile",
+  "description": "Data-only style profile (plan §5.10): generated materials, variants and sizes. Weights are normalised by the validator; choices use the deterministic per-feature seed.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["id", "version", "scope", "provisional", "description", "global_seed", "building", "road", "tree", "water"],
+  "$defs": {
+    "facadeVariants": {
+      "description": "Facade texture variants (issue #31): each building draws one, seeded by its feature ID; each entry overrides its group's texture keys.",
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "weight": {"type": "number", "exclusiveMinimum": 0},
+          "seed": {"type": "integer", "minimum": 0},
+          "bay_m": {"type": "number", "exclusiveMinimum": 0},
+          "storey_m": {"type": "number", "exclusiveMinimum": 0},
+          "window": {"type": "number", "minimum": 0, "exclusiveMaximum": 0.9},
+          "window_h": {"$ref": "#/$defs/windowHeight"},
+          "contrast": {"$ref": "#/$defs/unit"},
+          "pattern": {"$ref": "#/$defs/facade_pattern"}
+        }
+      }
+    },
+    "windowHeight": {"description": "Punched windows: height as a share of the storey, from 0.30 up (default 0.5).", "type": "number", "exclusiveMinimum": 0, "maximum": 0.62},
+    "roofPatternWeights": {
+      "type": "object",
+      "propertyNames": {"enum": ["corrugated", "tile", "membrane", "gravel"]},
+      "additionalProperties": {"type": "number", "minimum": 0},
+      "minProperties": 1
+    },
+    "facade_pattern": {"description": "punched: windows in a wall; glazed: ribbon glazing between spandrels; cladding: ribbed metal with a high window strip (ADR 0029); stands: the open face of a stadium stand, columns and seat rows (#28).", "enum": ["punched", "glazed", "cladding", "stands"]},
+    "hex": {"type": "string", "pattern": "^#[0-9a-fA-F]{6}$"},
+    "unit": {"type": "number", "minimum": 0, "maximum": 1},
+    "weightedColours": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["colour", "weight"],
+        "properties": {"colour": {"$ref": "#/$defs/hex"}, "weight": {"type": "number", "minimum": 0}}
+      }
+    },
+    "surface": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["colour", "roughness"],
+      "properties": {"colour": {"$ref": "#/$defs/hex"}, "roughness": {"$ref": "#/$defs/unit"}}
+    },
+    "weights": {
+      "type": "object",
+      "minProperties": 1,
+      "additionalProperties": {"type": "number", "minimum": 0}
+    }
+  },
+  "properties": {
+    "id": {"type": "string", "pattern": "^[a-z0-9][a-z0-9_-]*$"},
+    "version": {"type": "string", "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$"},
+    "scope": {
+      "description": "Advisory: where the profile is meant to apply. 'global', or a list of ISO 3166 codes. A profile whose scope excludes the AOI warns but never blocks.",
+      "oneOf": [{"const": "global"}, {"type": "array", "items": {"type": "string"}, "minItems": 1}]
+    },
+    "provisional": {"type": "boolean"},
+    "description": {"type": "string"},
+    "global_seed": {"type": "integer", "minimum": 0},
+    "building": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["facade_palette", "roof_fallback_palette", "roof_roughness", "facade_roughness"],
+      "properties": {
+        "facade_palette": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["residential", "commercial", "industrial", "other"],
+          "properties": {
+            "residential": {"$ref": "#/$defs/weightedColours"},
+            "commercial": {"$ref": "#/$defs/weightedColours"},
+            "industrial": {"$ref": "#/$defs/weightedColours"},
+            "stadium": {"$ref": "#/$defs/weightedColours", "description": "Stadiums and grandstands (review on #28). Optional: without it they take the other palette."},
+            "other": {"$ref": "#/$defs/weightedColours"}
+          }
+        },
+        "facade_group_from_archetype": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["map"],
+          "description": "Opt-in (ADR 0077): a building whose mapped class gives no facade group ('other') takes the group mapped from its archetype (ADR 0075), when the archetype's confidence is at least min_confidence. Base section only: context rules cannot override it, since they match on the group.",
+          "properties": {
+            "map": {"type": "object", "minProperties": 1, "propertyNames": {"enum": ["detached_house", "attached_house", "apartment_block", "shop_office_lowrise", "commercial_midrise", "tower", "industrial_shed", "farm_building", "civic", "outbuilding", "unknown"]}, "additionalProperties": {"enum": ["residential", "commercial", "industrial", "stadium", "other"]}},
+            "min_confidence": {"$ref": "#/$defs/unit"}
+          }
+        },
+        "pack": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["id"],
+          "description": "Opt-in (ADR 0115 section 6): a building style pack from the library. A building's look comes from the list under its archetype (when its confidence reaches min_confidence; without it facade_group_from_archetype.min_confidence, else 0.5), else under its facade group; it gives the facade colour, the door colour and the unobserved roof fallback (after a calibrated profile's measured palette). Buildings the pack does not cover keep this section's draws. An unknown or invalid pack fails style loading. Base section only.",
+          "properties": {
+            "id": {"type": "string", "pattern": "^(auto|[a-z]{3}-[a-z0-9][a-z0-9-]*)$", "description": "The pack id (packs/<id>.json in the library, e.g. nzl-canterbury), or auto: each building takes the pack of the country and subdivision it stands in (P2-57, ADR 0144)."},
+            "min_confidence": {"$ref": "#/$defs/unit", "description": "The archetype confidence an archetype's look list needs."},
+            "boundaries": {"enum": ["osm", "naturalearth"], "description": "With id auto only (ADR 0144): where the boundaries come from, osm (default; the osm.boundaries source, ODbL) or naturalearth (Natural Earth admin-1, public domain, for builds without OSM data)."}
+          },
+          "if": {"properties": {"id": {"not": {"const": "auto"}}}},
+          "then": {"not": {"required": ["boundaries"]}}
+        },
+        "roof_fallback_palette": {"$ref": "#/$defs/weightedColours"},
+        "door": {
+          "description": "One door per building (issue #31), on the footprint edge facing a street (the longest such edge at a corner), from the DEM ground up; drawn on the finest tiles only.",
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["width_m", "height_m", "offset_m", "street_reach_m", "palette"],
+          "properties": {
+            "width_m": {"type": "number", "exclusiveMinimum": 0, "maximum": 4},
+            "height_m": {"type": "number", "exclusiveMinimum": 0, "maximum": 5},
+            "offset_m": {"type": "number", "minimum": 0, "maximum": 0.3},
+            "street_reach_m": {"type": "number", "exclusiveMinimum": 0},
+            "palette": {"$ref": "#/$defs/weightedColours"}
+          }
+        },
+        "roof_tone": {
+          "description": "Applied to roof colours measured from the ortho, which read pale in sunlit aerial photos (issue #31): HLS lightness and saturation are multiplied by these factors.",
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "lightness": {"type": "number", "exclusiveMinimum": 0, "maximum": 2},
+            "saturation": {"type": "number", "minimum": 0, "maximum": 3}
+          }
+        },
+        "roof_roughness": {"$ref": "#/$defs/unit"},
+        "facade_roughness": {"$ref": "#/$defs/unit"},
+        "facade_jitter": {
+          "description": "Per-building variation of the palette colour (issue #31), seeded by its feature ID: uniform offsets of up to these amounts in HLS.",
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "lightness": {"type": "number", "minimum": 0, "maximum": 0.3},
+            "saturation": {"type": "number", "minimum": 0, "maximum": 0.3},
+            "hue_deg": {"type": "number", "minimum": 0, "maximum": 30}
+          }
+        },
+        "roof_texture": {
+          "description": "Optional procedural roof textures (ADR 0031): one tiling texture per pattern, multiplying the roof colour (measured from the ortho where reliable, else the fallback palette). The pattern is drawn per building, seeded by its feature ID: by slope (flat below 8 degrees, else pitched), with weights per facade group; a reddish pitched roof is tile where tile is allowed.",
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["seed", "tile_m", "flat", "pitched"],
+          "properties": {
+            "seed": {"type": "integer", "minimum": 0},
+            "tile_m": {
+              "description": "Size (m) of one texture tile, per pattern.",
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["corrugated", "tile", "membrane", "gravel"],
+              "properties": {
+                "corrugated": {"type": "number", "exclusiveMinimum": 0},
+                "tile": {"type": "number", "exclusiveMinimum": 0},
+                "membrane": {"type": "number", "exclusiveMinimum": 0},
+                "gravel": {"type": "number", "exclusiveMinimum": 0}
+              }
+            },
+            "relief": {
+              "description": "Optional roof relief (workstream H, ADR 0118): the height (m) of each listed pattern's ribs, courses, seams or stones. A listed pattern gains a normal map of that relief and its roof faces gain tangents; a pattern left out is unchanged. In no shipped style.",
+              "type": "object",
+              "additionalProperties": false,
+              "minProperties": 1,
+              "properties": {
+                "corrugated": {"type": "number", "exclusiveMinimum": 0, "maximum": 0.2},
+                "tile": {"type": "number", "exclusiveMinimum": 0, "maximum": 0.2},
+                "membrane": {"type": "number", "exclusiveMinimum": 0, "maximum": 0.2},
+                "gravel": {"type": "number", "exclusiveMinimum": 0, "maximum": 0.2}
+              }
+            },
+            "relief_px": {
+              "description": "Optional size of the roof relief maps, pixels a side (default 128; gravel uses half). Larger is sharper from very close and makes each tile with roofs larger: a tile that uses all four patterns carries about 16 KB of maps at 128, 57 KB at 256 and 215 KB at 512. Used only with relief.",
+              "enum": [64, 128, 256, 512]
+            },
+            "flat": {"$ref": "#/$defs/roofPatternWeights"},
+            "pitched": {"$ref": "#/$defs/roofPatternWeights"},
+            "by_group": {
+              "type": "object",
+              "propertyNames": {"enum": ["residential", "commercial", "industrial", "stadium", "other"]},
+              "additionalProperties": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "flat": {"$ref": "#/$defs/roofPatternWeights"},
+                  "pitched": {"$ref": "#/$defs/roofPatternWeights"}
+                }
+              }
+            }
+          }
+        },
+        "facade_texture": {
+          "description": "Optional shared procedural facade texture (§5.4 as amended, ADR 0022): one window per bay and storey, multiplying the facade colour.",
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["seed", "bay_m", "storey_m", "window", "contrast"],
+          "properties": {
+            "seed": {"type": "integer", "minimum": 0},
+            "bay_m": {"type": "number", "exclusiveMinimum": 0},
+            "storey_m": {"type": "number", "exclusiveMinimum": 0},
+            "window": {"type": "number", "exclusiveMinimum": 0, "exclusiveMaximum": 0.9},
+            "contrast": {"$ref": "#/$defs/unit"},
+            "pattern": {"$ref": "#/$defs/facade_pattern"},
+            "window_h": {"$ref": "#/$defs/windowHeight"},
+            "variants": {"$ref": "#/$defs/facadeVariants"},
+            "by_group": {
+              "description": "Per facade group (residential, commercial, industrial, other; ADR 0029): a texture of its own, replacing the keys given. Groups not listed use the texture above.",
+              "type": "object",
+              "propertyNames": {"enum": ["residential", "commercial", "industrial", "stadium", "other"]},
+              "additionalProperties": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "seed": {"type": "integer", "minimum": 0},
+                  "bay_m": {"type": "number", "exclusiveMinimum": 0},
+                  "storey_m": {"type": "number", "exclusiveMinimum": 0},
+                  "window": {"type": "number", "minimum": 0, "exclusiveMaximum": 0.9},
+                  "contrast": {"$ref": "#/$defs/unit"},
+                  "pattern": {"$ref": "#/$defs/facade_pattern"},
+                  "window_h": {"$ref": "#/$defs/windowHeight"},
+                  "variants": {"$ref": "#/$defs/facadeVariants"}
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "road": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["surface_by_class", "default", "unpaved", "width_by_class", "default_width_m"],
+      "properties": {
+        "surface_by_class": {"type": "object", "additionalProperties": {"$ref": "#/$defs/surface"}},
+        "default": {"$ref": "#/$defs/surface"},
+        "unpaved": {"$ref": "#/$defs/surface"},
+        "width_by_class": {"type": "object", "additionalProperties": {"type": "number", "exclusiveMinimum": 0}},
+        "default_width_m": {"type": "number", "exclusiveMinimum": 0},
+        "measured_width": {
+          "description": "Street widths measured from the ground model in place of the class width, where both gutters show (ADR 0128). On where the key is absent, on every site that has LiDAR; false switches it off; an object overrides the measuring settings. A mapped width still wins, and a street is never drawn narrower than its class width.",
+          "default": true,
+          "oneOf": [
+            {"type": "boolean"},
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "step_m": {"type": "number", "exclusiveMinimum": 0},
+                "min_sections": {"type": "integer", "minimum": 2},
+                "max_cross_slope": {"type": "number", "exclusiveMinimum": 0},
+                "min_offset_m": {"type": "number", "exclusiveMinimum": 0},
+                "max_offset_m": {"type": "number", "exclusiveMinimum": 0},
+                "min_drop_m": {"type": "number", "minimum": 0},
+                "min_rise_m": {"type": "number", "minimum": 0},
+                "agree_m": {"type": "number", "exclusiveMinimum": 0},
+                "max_widen": {"type": "number", "minimum": 1},
+                "min_part_m": {"type": "number", "exclusiveMinimum": 0}
+              }
+            }
+          ]
+        },
+        "bridge_structure": {"$ref": "#/$defs/surface", "description": "Bridge deck skirt and underside (the deck top uses the road surface)."},
+        "rail_track": {"$ref": "#/$defs/surface", "description": "The two rails of a railway (ADR 0024); the ballast bed uses surface_by_class."},
+        "rail_sleeper": {"$ref": "#/$defs/surface", "description": "Railway sleepers (ADR 0024)."},
+        "detail": {
+          "description": "Close-up grain on paved roads (ADR 0110): a generated normal map and a grey speckle that repeat. Leave it out for plain roads.",
+          "type": "object", "additionalProperties": false, "required": ["period_m", "relief_m"],
+          "properties": {
+            "period_m": {"type": "number", "exclusiveMinimum": 0, "description": "The grain repeats every this many metres."},
+            "relief_m": {"type": "number", "minimum": 0, "description": "Height of the grain (one standard deviation) in metres; it sets how strongly the normal map shades."},
+            "px": {"type": "integer", "enum": [32, 64, 128, 256], "description": "Size of the generated map in pixels (default 64). Each tile carries a copy, so keep it small."},
+            "seed": {"type": "integer", "minimum": 0},
+            "speckle": {"type": "number", "minimum": 0, "maximum": 0.3, "description": "Depth of the grey speckle that multiplies the road colour: 0.06 darkens grains by up to 12%. 0 or absent: no speckle texture."}
+          }
+        },
+        "footpath": {"description": "Raised footpaths (ADR 0112): mapped, paved footpaths of these classes are lifted raise_m, to kerb height, with a face around their outer edge. Optional: without it footpaths lie at road level.", "type": "object", "additionalProperties": false, "required": ["classes", "raise_m"], "properties": {"classes": {"type": "array", "items": {"type": "string"}, "minItems": 1}, "raise_m": {"type": "number", "exclusiveMinimum": 0, "maximum": 0.3}}},
+        "kerb": {"description": "Kerbs along paved carriageways (ADR 0112): a raised strip just inside the road edge, open where another road surface meets it. Optional: without it there are no kerbs.", "type": "object", "additionalProperties": false, "required": ["classes", "height_m", "width_m", "gap_m"], "properties": {"classes": {"type": "array", "items": {"type": "string"}, "minItems": 1}, "height_m": {"type": "number", "exclusiveMinimum": 0, "maximum": 0.3}, "width_m": {"type": "number", "exclusiveMinimum": 0, "maximum": 0.5}, "gap_m": {"description": "The kerb stops this far either side of a driveway, footpath or other road surface that meets the edge.", "type": "number", "minimum": 0, "maximum": 5}, "min_length_m": {"type": "number", "minimum": 0}, "colour": {"$ref": "#/$defs/hex"}}},
+        "markings": {
+          "description": "Road markings (ADR 0032): a scheme per road class (divided, arterial, collector, local); classes without one get none.",
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["colour", "by_class", "line_width_m", "min_width_m", "edge_inset_m", "lane_width_m", "dash_m", "gap_m", "lane_dash_m", "lane_gap_m", "collector_edges_min_m", "lift_m"],
+          "properties": {
+            "colour": {"$ref": "#/$defs/hex"},
+            "by_class": {"type": "object", "additionalProperties": {"enum": ["divided", "arterial", "collector", "local"]}},
+            "line_width_m": {"type": "number", "exclusiveMinimum": 0, "maximum": 0.5},
+            "min_width_m": {"type": "number", "minimum": 0},
+            "edge_inset_m": {"type": "number", "minimum": 0},
+            "lane_width_m": {"type": "number", "exclusiveMinimum": 0},
+            "dash_m": {"type": "number", "exclusiveMinimum": 0},
+            "gap_m": {"type": "number", "exclusiveMinimum": 0},
+            "lane_dash_m": {"type": "number", "exclusiveMinimum": 0},
+            "lane_gap_m": {"type": "number", "exclusiveMinimum": 0},
+            "collector_edges_min_m": {"type": "number", "minimum": 0},
+            "local_edges_min_m": {"type": "number", "minimum": 0, "description": "Local roads at least this wide get edge lines (issue #31)."},
+            "parking": {
+              "description": "Optional kerbside parking strips (workstream H, ADR 0129): on a street measured kerb to kerb (ADR 0128) with room beside its traffic lanes, a line strip_m in from each edge, and marks across the strip every bay_m on the bay_classes. A rule, not an observation; mapped parking on the road record wins. true takes the defaults; an object overrides them. In no shipped style.",
+              "oneOf": [
+                {"type": "boolean"},
+                {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "lanes": {"type": "integer", "minimum": 1, "maximum": 6, "description": "Traffic lanes assumed on a street (default 2)."},
+                    "lane_m": {"type": "number", "minimum": 2.5, "maximum": 4.5, "description": "Width kept for each traffic lane (default 3.25)."},
+                    "strip_m": {"type": "number", "minimum": 1.5, "maximum": 3.5, "description": "Width of a parking strip (default 2.2)."},
+                    "min_strip_m": {"type": "number", "minimum": 1.5, "maximum": 3.5, "description": "Room needed on each side beside the lanes (default 2.0)."},
+                    "max_side_diff_m": {"type": "number", "minimum": 0, "maximum": 5, "description": "A street whose two measured gutters differ by more than this about the mapped centreline gets no strip (default 1.0)."},
+                    "end_clear_m": {"type": "number", "minimum": 0, "maximum": 30, "description": "No strip this close to a junction (default 6)."}, "corner_clear_m": {"description": "No strip this close to the carriageway of a marked street that joins the road (m).", "type": "number", "minimum": 0, "maximum": 30}, "stop_clear_m": {"description": "No strip this far either way along the kerb from a mapped bus stop (m).", "type": "number", "minimum": 0, "maximum": 30}, "stop_reach_m": {"description": "A bus stop further than this beyond the road edge is not at this road's kerb (m; default 5).", "type": "number", "minimum": 0, "maximum": 30}, "corner_skip_classes": {"description": "Classes of way that are not streets: one that joins the road clears no strip.", "type": "array", "items": {"type": "string"}, "uniqueItems": true},
+                    "line": {"enum": ["dashed", "solid"], "description": "The line between the traffic lane and the strip (default dashed)."},
+                    "dash_m": {"type": "number", "exclusiveMinimum": 0},
+                    "gap_m": {"type": "number", "exclusiveMinimum": 0},
+                    "bay_m": {"type": "number", "minimum": 4, "maximum": 10, "description": "Length of a bay (default 6)."},
+                    "bay_classes": {"type": "array", "uniqueItems": true, "items": {"type": "string"}, "description": "Road classes whose strips are divided into bays (default tertiary, secondary, primary, trunk)."},
+                    "classes": {"type": "array", "minItems": 1, "uniqueItems": true, "items": {"type": "string"}, "description": "Road classes that get strips (default: every marked class but the divided ones)."}
+                  }
+                }
+              ]
+            },
+            "crossings": {
+              "description": "Optional mapped pedestrian crossings (workstream H, ADR 0119): each crossing point of the infrastructure source whose tags say how it is marked is painted on the marked road it lies on. zebra: bars along the road, bar_m wide with gap_m between, depth_m long. lines: two lines line_m wide across the road, depth_m apart at their outer edges. In no shipped style.",
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["kinds", "depth_m", "bar_m", "gap_m"],
+              "properties": {
+                "kinds": {"type": "array", "minItems": 1, "uniqueItems": true, "items": {"enum": ["zebra", "lines"]}},
+                "depth_m": {"type": "number", "minimum": 1, "maximum": 10},
+                "bar_m": {"type": "number", "minimum": 0.2, "maximum": 1.5},
+                "gap_m": {"type": "number", "minimum": 0.2, "maximum": 1.5},
+                "line_m": {"type": "number", "minimum": 0.1, "maximum": 1, "description": "Default 0.3."},
+                "edge_m": {"type": "number", "minimum": 0, "maximum": 2, "description": "Margin kept clear at each side of the carriageway (default 0.3)."},
+                "snap_m": {"type": "number", "exclusiveMinimum": 0, "maximum": 10, "description": "A crossing further than this from a marked road's centreline is left out (default 2.5)."},
+                "min_gap_m": {"type": "number", "minimum": 0, "description": "Minimum spacing along one road between two crossings; of two closer than this, the later one by id is left out (default depth_m)."}
+              }
+            },
+            "junctions": {
+              "description": "Junction marks (issue #31): edge lines stop at the mouths of joining roads; a road that gives way gets a broken limit line across its approach lane.",
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "mouth_clearance_m": {"type": "number", "minimum": 0},
+                "give_way": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "setback_m": {"type": "number", "minimum": 0},
+                    "dash_m": {"type": "number", "exclusiveMinimum": 0},
+                    "gap_m": {"type": "number", "exclusiveMinimum": 0},
+                    "width_m": {"type": "number", "exclusiveMinimum": 0, "maximum": 0.6}
+                  }
+                }
+              }
+            },
+            "lift_m": {"type": "number", "exclusiveMinimum": 0, "maximum": 0.2}
+          }
+        }
+      }
+    },
+    "ground": {
+      "description": "Procedural terrain texture (ADR 0033): ground materials, the OSM land use and land cover class mapping, and how the orthophoto is used as evidence.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["evidence_res_m", "evidence_sigma_m", "fill_sigma_m", "green_sigma_m", "green_threshold", "green_soft", "shadow_ratio", "blue_max", "mask_footprint_m", "mask_road_m", "ndsm_mask_m", "ndsm_grow_m", "layover_min_m", "layover_ratio", "layover_max_m", "priority", "materials", "land"],
+      "properties": {
+        "seed": {"type": "integer", "minimum": 0, "description": "Seeds the ground noise (not global_seed, so other style changes do not rebuild the terrain)."},
+        "detail": {
+          "description": "Close-up grain on the ground (ADR 0110): the terrain is written lit, with a small generated normal map that repeats. Leave it out for unlit terrain with no grain.",
+          "type": "object", "additionalProperties": false, "required": ["period_m", "relief_m"],
+          "properties": {
+            "period_m": {"type": "number", "exclusiveMinimum": 0, "description": "The grain repeats every this many metres."},
+            "relief_m": {"type": "number", "minimum": 0, "description": "Height of the grain (one standard deviation) in metres; it sets how strongly the normal map shades."},
+            "px": {"type": "integer", "enum": [32, 64, 128, 256], "description": "Size of the generated map in pixels (default 64). Each tile carries a copy, so keep it small."},
+            "seed": {"type": "integer", "minimum": 0},
+            "self_lit": {"type": "array", "minItems": 3, "maxItems": 3, "items": {"type": "number", "minimum": 0, "maximum": 1}, "description": "The share of the ground texture shown unshaded, for red, green and blue. It makes up for lit terrain rendering darker and cooler than unlit."}
+          }
+        },
+        "contact_shadow": {
+          "description": "Contact shadows baked into the ground texture (ADR 0110): the ground is darkened where the surface model shows walls, crowns or fences close by. Leave it out for no shadows.",
+          "type": "object", "additionalProperties": false, "required": ["strength"],
+          "properties": {
+            "strength": {"type": "number", "minimum": 0, "maximum": 1, "description": "The darkening where the sky is fully hidden (under a crown): 0.4 leaves 60% of the colour."},
+            "radii_m": {"type": "array", "minItems": 1, "items": {"type": "number", "exclusiveMinimum": 0}, "description": "Radii of the shade in metres (default 0.5, 1.5 and 4): small for the line of contact, large for soft shade near tall things."},
+            "min_height_m": {"type": "number", "minimum": 0, "description": "Things lower than this above the ground cast nothing (default 2.5, which leaves out parked cars)."}
+          }
+        },
+        "evidence_res_m": {"type": "number", "exclusiveMinimum": 0},
+        "evidence_sigma_m": {"type": "number", "exclusiveMinimum": 0},
+        "fill_sigma_m": {"type": "number", "exclusiveMinimum": 0},
+        "green_sigma_m": {"type": "number", "exclusiveMinimum": 0},
+        "green_threshold": {"type": "number", "minimum": 0},
+        "green_soft": {"type": "number", "exclusiveMinimum": 0},
+        "shadow_ratio": {"type": "number", "minimum": 0, "maximum": 1},
+        "blue_max": {"type": "integer", "minimum": 0, "maximum": 255},
+        "mask_footprint_m": {"type": "number", "minimum": 0},
+        "mask_road_m": {"type": "number", "minimum": 0},
+        "ndsm_mask_m": {"type": "number", "minimum": 0},
+        "ndsm_grow_m": {"type": "number", "minimum": 0},
+        "layover_min_m": {"type": "number", "minimum": 0},
+        "layover_ratio": {"type": "number", "minimum": 0},
+        "layover_max_m": {"type": "number", "minimum": 0},
+        "parking": {"description": "Car-park bay lines painted into the ground texture (issue #31): mapped parking_space outlines, else procedural rows in paved car parks of at least min_area_m2; only on textures of at most max_px_m metres per pixel.", "type": "object", "additionalProperties": false, "required": ["colour", "opacity", "line_width_m", "bay_w_m", "bay_d_m", "aisle_m", "edge_m", "obstacle_m", "min_area_m2", "max_px_m"], "properties": {"colour": {"$ref": "#/$defs/hex"}, "opacity": {"$ref": "#/$defs/unit"}, "line_width_m": {"type": "number", "exclusiveMinimum": 0, "maximum": 0.5}, "bay_w_m": {"type": "number", "exclusiveMinimum": 1}, "bay_d_m": {"type": "number", "exclusiveMinimum": 2}, "aisle_m": {"type": "number", "exclusiveMinimum": 2}, "edge_m": {"type": "number", "minimum": 0}, "obstacle_m": {"type": "number", "minimum": 0}, "min_area_m2": {"type": "number", "minimum": 0}, "max_px_m": {"type": "number", "exclusiveMinimum": 0}}},
+        "priority": {"type": "array", "items": {"enum": ["garden", "grass", "pasture", "paved", "bare", "woodland", "wetland", "sand", "gravel", "water", "asphalt", "wet_bank"]}, "uniqueItems": true},
+        "materials": {"type": "object", "additionalProperties": false, "required": ["grass", "pasture", "paved", "bare", "woodland", "wetland", "sand", "gravel", "water", "asphalt"], "properties": {"grass": {"type": "object", "additionalProperties": false, "required": ["colour", "evidence"], "properties": {"colour": {"$ref": "#/$defs/hex"}, "evidence": {"$ref": "#/$defs/unit"}, "detail": {"$ref": "#/$defs/unit"}, "canopy_shade": {"type": "number", "minimum": 0, "maximum": 2, "description": "#52: brighten or darken by the DSM hillshade (sun from the north), so distant bush shows the canopy relief"}, "noise": {"type": "array", "items": {"type": "array", "prefixItems": [{"type": "number", "exclusiveMinimum": 0}, {"type": "number", "minimum": 0, "maximum": 0.5}], "minItems": 2, "maxItems": 2}}}}, "pasture": {"type": "object", "additionalProperties": false, "required": ["colour", "evidence"], "properties": {"colour": {"$ref": "#/$defs/hex"}, "evidence": {"$ref": "#/$defs/unit"}, "detail": {"$ref": "#/$defs/unit"}, "canopy_shade": {"type": "number", "minimum": 0, "maximum": 2, "description": "#52: brighten or darken by the DSM hillshade (sun from the north), so distant bush shows the canopy relief"}, "noise": {"type": "array", "items": {"type": "array", "prefixItems": [{"type": "number", "exclusiveMinimum": 0}, {"type": "number", "minimum": 0, "maximum": 0.5}], "minItems": 2, "maxItems": 2}}}}, "paved": {"type": "object", "additionalProperties": false, "required": ["colour", "evidence"], "properties": {"colour": {"$ref": "#/$defs/hex"}, "evidence": {"$ref": "#/$defs/unit"}, "detail": {"$ref": "#/$defs/unit"}, "canopy_shade": {"type": "number", "minimum": 0, "maximum": 2, "description": "#52: brighten or darken by the DSM hillshade (sun from the north), so distant bush shows the canopy relief"}, "noise": {"type": "array", "items": {"type": "array", "prefixItems": [{"type": "number", "exclusiveMinimum": 0}, {"type": "number", "minimum": 0, "maximum": 0.5}], "minItems": 2, "maxItems": 2}}}}, "bare": {"type": "object", "additionalProperties": false, "required": ["colour", "evidence"], "properties": {"colour": {"$ref": "#/$defs/hex"}, "evidence": {"$ref": "#/$defs/unit"}, "detail": {"$ref": "#/$defs/unit"}, "canopy_shade": {"type": "number", "minimum": 0, "maximum": 2, "description": "#52: brighten or darken by the DSM hillshade (sun from the north), so distant bush shows the canopy relief"}, "noise": {"type": "array", "items": {"type": "array", "prefixItems": [{"type": "number", "exclusiveMinimum": 0}, {"type": "number", "minimum": 0, "maximum": 0.5}], "minItems": 2, "maxItems": 2}}}}, "woodland": {"type": "object", "additionalProperties": false, "required": ["colour", "evidence"], "properties": {"colour": {"$ref": "#/$defs/hex"}, "evidence": {"$ref": "#/$defs/unit"}, "detail": {"$ref": "#/$defs/unit"}, "canopy_shade": {"type": "number", "minimum": 0, "maximum": 2, "description": "#52: brighten or darken by the DSM hillshade (sun from the north), so distant bush shows the canopy relief"}, "noise": {"type": "array", "items": {"type": "array", "prefixItems": [{"type": "number", "exclusiveMinimum": 0}, {"type": "number", "minimum": 0, "maximum": 0.5}], "minItems": 2, "maxItems": 2}}}}, "wetland": {"type": "object", "additionalProperties": false, "required": ["colour", "evidence"], "properties": {"colour": {"$ref": "#/$defs/hex"}, "evidence": {"$ref": "#/$defs/unit"}, "detail": {"$ref": "#/$defs/unit"}, "canopy_shade": {"type": "number", "minimum": 0, "maximum": 2, "description": "#52: brighten or darken by the DSM hillshade (sun from the north), so distant bush shows the canopy relief"}, "noise": {"type": "array", "items": {"type": "array", "prefixItems": [{"type": "number", "exclusiveMinimum": 0}, {"type": "number", "minimum": 0, "maximum": 0.5}], "minItems": 2, "maxItems": 2}}}}, "sand": {"type": "object", "additionalProperties": false, "required": ["colour", "evidence"], "properties": {"colour": {"$ref": "#/$defs/hex"}, "evidence": {"$ref": "#/$defs/unit"}, "detail": {"$ref": "#/$defs/unit"}, "canopy_shade": {"type": "number", "minimum": 0, "maximum": 2, "description": "#52: brighten or darken by the DSM hillshade (sun from the north), so distant bush shows the canopy relief"}, "noise": {"type": "array", "items": {"type": "array", "prefixItems": [{"type": "number", "exclusiveMinimum": 0}, {"type": "number", "minimum": 0, "maximum": 0.5}], "minItems": 2, "maxItems": 2}}}}, "gravel": {"type": "object", "additionalProperties": false, "required": ["colour", "evidence"], "properties": {"colour": {"$ref": "#/$defs/hex"}, "evidence": {"$ref": "#/$defs/unit"}, "detail": {"$ref": "#/$defs/unit"}, "canopy_shade": {"type": "number", "minimum": 0, "maximum": 2, "description": "#52: brighten or darken by the DSM hillshade (sun from the north), so distant bush shows the canopy relief"}, "noise": {"type": "array", "items": {"type": "array", "prefixItems": [{"type": "number", "exclusiveMinimum": 0}, {"type": "number", "minimum": 0, "maximum": 0.5}], "minItems": 2, "maxItems": 2}}}}, "water": {"type": "object", "additionalProperties": false, "required": ["colour", "evidence"], "properties": {"colour": {"$ref": "#/$defs/hex"}, "evidence": {"$ref": "#/$defs/unit"}, "detail": {"$ref": "#/$defs/unit"}, "canopy_shade": {"type": "number", "minimum": 0, "maximum": 2, "description": "#52: brighten or darken by the DSM hillshade (sun from the north), so distant bush shows the canopy relief"}, "noise": {"type": "array", "items": {"type": "array", "prefixItems": [{"type": "number", "exclusiveMinimum": 0}, {"type": "number", "minimum": 0, "maximum": 0.5}], "minItems": 2, "maxItems": 2}}}}, "asphalt": {"type": "object", "additionalProperties": false, "required": ["colour", "evidence"], "properties": {"colour": {"$ref": "#/$defs/hex"}, "evidence": {"$ref": "#/$defs/unit"}, "detail": {"$ref": "#/$defs/unit"}, "canopy_shade": {"type": "number", "minimum": 0, "maximum": 2, "description": "#52: brighten or darken by the DSM hillshade (sun from the north), so distant bush shows the canopy relief"}, "noise": {"type": "array", "items": {"type": "array", "prefixItems": [{"type": "number", "exclusiveMinimum": 0}, {"type": "number", "minimum": 0, "maximum": 0.5}], "minItems": 2, "maxItems": 2}}}}, "wet_bank": {"description": "ADR 0097 amendment: the wet bank along water bodies (land class wet_bank, from the WorldCover water rule); optional", "type": "object", "additionalProperties": false, "required": ["colour", "evidence"], "properties": {"colour": {"$ref": "#/$defs/hex"}, "evidence": {"$ref": "#/$defs/unit"}, "detail": {"$ref": "#/$defs/unit"}, "canopy_shade": {"type": "number", "minimum": 0, "maximum": 2, "description": "#52: brighten or darken by the DSM hillshade (sun from the north), so distant bush shows the canopy relief"}, "noise": {"type": "array", "items": {"type": "array", "prefixItems": [{"type": "number", "exclusiveMinimum": 0}, {"type": "number", "minimum": 0, "maximum": 0.5}], "minItems": 2, "maxItems": 2}}}}}},
+        "land": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "by_class": {"type": "object", "additionalProperties": {"enum": ["garden", "grass", "pasture", "paved", "bare", "woodland", "wetland", "sand", "gravel", "water", "asphalt", "wet_bank"]}},
+            "by_subtype": {"type": "object", "additionalProperties": {"enum": ["garden", "grass", "pasture", "paved", "bare", "woodland", "wetland", "sand", "gravel", "water", "asphalt", "wet_bank"]}}
+          }
+        }
+      }
+    },
+    "barrier": {"description": "Fences, hedges and walls (issue #31, ADR 0038). Optional: without it there is no barriers layer.", "type": "object", "additionalProperties": false, "required": ["roughness", "types", "textures", "mapped", "rules"], "properties": {"description": {"type": "string"}, "roughness": {"$ref": "#/$defs/unit"}, "types": {"type": "object", "minProperties": 1, "additionalProperties": {"type": "object", "additionalProperties": false, "required": ["kind", "height_m", "width_m", "palette"], "properties": {"kind": {"enum": ["fence", "wall", "hedge", "rail"]}, "height_m": {"type": "number", "exclusiveMinimum": 0, "maximum": 6}, "width_m": {"type": "number", "exclusiveMinimum": 0, "maximum": 3}, "palette": {"type": "array", "minItems": 1, "items": {"type": "object", "additionalProperties": false, "required": ["colour", "weight"], "properties": {"colour": {"$ref": "#/$defs/hex"}, "weight": {"type": "number", "exclusiveMinimum": 0}}}}}}, "required": ["hedge"]}, "textures": {"type": "object", "additionalProperties": false, "properties": {"fence": {"type": "object", "additionalProperties": false, "required": ["seed", "repeat_m"], "properties": {"seed": {"type": "integer", "minimum": 0}, "repeat_m": {"type": "number", "exclusiveMinimum": 0}}}, "wall": {"type": "object", "additionalProperties": false, "required": ["seed", "repeat_m"], "properties": {"seed": {"type": "integer", "minimum": 0}, "repeat_m": {"type": "number", "exclusiveMinimum": 0}}}, "hedge": {"type": "object", "additionalProperties": false, "required": ["seed", "repeat_m"], "properties": {"seed": {"type": "integer", "minimum": 0}, "repeat_m": {"type": "number", "exclusiveMinimum": 0}}}}}, "hedge_evidence": {"description": "Whether the photo and the surface model can make a rule line a hedge (ADR 0038). Optional, default true. False for dry country, where the green along a plot line is wild scrub.", "type": "boolean"}, "gate_gap_m": {"description": "An opening in a mapped barrier at each mapped gate within 1 m of it (ADR 0126): one width in metres, or a width by gate class. Optional: without it barriers run through gates.", "oneOf": [{"type": "number", "exclusiveMinimum": 0, "maximum": 12}, {"type": "object", "minProperties": 1, "additionalProperties": false, "properties": {"gate": {"type": "number", "exclusiveMinimum": 0, "maximum": 12}, "swing_gate": {"type": "number", "exclusiveMinimum": 0, "maximum": 12}, "lift_gate": {"type": "number", "exclusiveMinimum": 0, "maximum": 12}, "foot": {"description": "The width for a gate on a way for people on foot or on bicycles, whatever its class.", "type": "number", "exclusiveMinimum": 0, "maximum": 12}}}]}, "mapped": {"type": "object", "additionalProperties": {"type": "string"}}, "rules": {"type": "object", "additionalProperties": false, "required": ["residential_classes", "house_area_m2", "front_setback_m", "reach_m", "clearance_m", "mapped_clear_m", "driveway_gap_m", "front_weights", "side_weights"], "properties": {"residential_classes": {"type": "array", "items": {"type": "string"}, "minItems": 1}, "house_area_m2": {"type": "array", "items": {"type": "number", "minimum": 0}, "minItems": 2, "maxItems": 2}, "front_setback_m": {"type": "number", "minimum": 0}, "front_max_m": {"type": "number", "minimum": 0}, "reach_m": {"type": "number", "exclusiveMinimum": 0}, "clearance_m": {"type": "number", "minimum": 0}, "mapped_clear_m": {"type": "number", "minimum": 0}, "driveway_gap_m": {"type": "number", "minimum": 0}, "front_weights": {"type": "object", "minProperties": 1, "additionalProperties": {"type": "number", "minimum": 0}}, "side_weights": {"type": "object", "minProperties": 1, "additionalProperties": {"type": "number", "minimum": 0}}}}}},
+    "furniture": {"description": "Street furniture (ADR 0112). Optional: without it there is no furniture layer.", "type": "object", "additionalProperties": false, "required": ["roughness", "classes", "max_move_m", "face_road_within_m"], "properties": {"description": {"type": "string"}, "roughness": {"$ref": "#/$defs/unit"}, "margin_m": {"type": "number", "minimum": 0, "maximum": 200}, "classes": {"description": "Mapped class (Overture base/infrastructure) to a model of the furniture library, or to variants: 'default', and 'path' (a lamp away from roads), 'shelter' (a bus stop tagged shelter=yes) or 'single' (bicycle parking with a capacity of 1 or 2).", "type": "object", "minProperties": 1, "additionalProperties": {"oneOf": [{"type": "string"}, {"type": "object", "additionalProperties": false, "required": ["default"], "properties": {"default": {"type": "string"}, "path": {"type": "string"}, "shelter": {"type": "string"}, "single": {"type": "string"}}}]}}, "max_move_m": {"description": "A mapped point on a carriageway moves to its edge, or is dropped beyond this distance.", "type": "number", "minimum": 0}, "face_road_within_m": {"description": "An object with no direction tag faces the nearest street within this distance.", "type": "number", "minimum": 0}, "signs": {"description": "Give-way and stop signs (ADR 0121): mapped sign points, which lie on the road, become a sign beside the road, on the side the region's traffic keeps to, facing the drivers it is for. Optional: without it there are none.", "type": "object", "additionalProperties": false, "required": ["classes", "setback_m"], "properties": {"classes": {"description": "Mapped class (give_way, stop) to a model of the furniture library.", "type": "object", "minProperties": 1, "additionalProperties": false, "properties": {"give_way": {"type": "string"}, "stop": {"type": "string"}}}, "setback_m": {"description": "Distance of the post beyond the road edge (m).", "type": "number", "minimum": 0, "maximum": 5}}}, "gates": {"description": "Gates, barrier arms, blocks and cycle barriers (ADR 0125): a mapped point on a way becomes an object across that way, on its centreline. Optional: without it there are none.", "type": "object", "additionalProperties": false, "required": ["classes"], "properties": {"classes": {"description": "Mapped class to a model of the furniture library, or to variants: 'default' (on a way for people on foot or on bicycles) and 'wide' (on a way for vehicles).", "type": "object", "minProperties": 1, "propertyNames": {"enum": ["gate", "lift_gate", "swing_gate", "block", "cycle_barrier"]}, "additionalProperties": {"oneOf": [{"type": "string"}, {"type": "object", "additionalProperties": false, "required": ["default"], "properties": {"default": {"type": "string"}, "wide": {"type": "string"}}}]}}, "snap_m": {"description": "A point further than this from every way's centreline is left out (m).", "type": "number", "minimum": 0, "maximum": 5, "default": 1}}}, "signals": {"description": "Traffic signals (ADR 0122): a mapped signal point becomes a signal pole beside the road at the stop line, on the side the region's traffic keeps to, facing the drivers it is for. The model follows the region's country (furniture library signals.json: a default and a per-country map). Optional: without it there are none.", "type": "object", "additionalProperties": false, "required": ["setback_m"], "properties": {"setback_m": {"description": "Distance of the pole beyond the road edge (m).", "type": "number", "minimum": 0, "maximum": 5}, "stop_back_m": {"description": "For a signal mapped at the middle of a junction: how far before the crossing road's edge each approach's pole stands (m).", "type": "number", "minimum": 0, "maximum": 20, "default": 2}, "model": {"description": "Optional override of the country's model, by furniture library model name; an unknown name fails the build.", "type": "string"}}}, "wires": {"description": "Overhead wires (ADR 0123): each stretch of a mapped power line between two mapped poles that the layer has placed gets three sagging wires, and those poles turn their cross-arms across the line. Stretches without placed poles at both ends are left out. Optional: without it there are none.", "type": "object", "additionalProperties": false, "properties": {"classes": {"description": "The mapped line classes drawn.", "type": "array", "items": {"enum": ["minor_line", "power_line"]}, "minItems": 1, "uniqueItems": true, "default": ["minor_line"]}, "max_span_m": {"description": "A longer stretch between two poles is left out (m).", "type": "number", "minimum": 10, "maximum": 400, "default": 120}, "sag": {"description": "How far a wire hangs at its middle, as a share of its length.", "type": "number", "minimum": 0, "maximum": 0.1, "default": 0.025}, "width_m": {"description": "Thickness of a wire as drawn (m). Real wires are 1 to 2 cm; thinner than 4 cm flickers at a distance.", "type": "number", "minimum": 0.01, "maximum": 0.2, "default": 0.04}, "segments": {"description": "Straight pieces per wire.", "type": "integer", "minimum": 2, "maximum": 16, "default": 8}}}, "parked_cars": {"description": "Parked cars in car-park bays (ADR 0116): a share of the bays the ground texture paints gets a generated car. Optional: without it there are none.", "type": "object", "additionalProperties": false, "required": ["occupancy"], "properties": {"occupancy": {"description": "The share of bays with a car.", "type": "number", "minimum": 0, "maximum": 1}, "kerbside": {"description": "The share of the bays in kerbside parking strips with a car (ADR 0134). Needs road.markings.parking. Optional: without it no car stands in a strip.", "type": "number", "minimum": 0, "maximum": 1}, "bays": {"description": "mapped: only mapped parking spaces. mapped_and_generated: also the rows drawn in paved car parks with no mapped space.", "enum": ["mapped", "mapped_and_generated"]}, "shapes": {"description": "Weights of the body shapes: hatch, sedan, suv, ute, van.", "type": "object", "additionalProperties": {"type": "number", "minimum": 0}}, "colours": {"description": "Weights of the paint colours: white, silver, grey, black, blue, red.", "type": "object", "additionalProperties": {"type": "number", "minimum": 0}}, "bay_w_m": {"type": "number", "exclusiveMinimum": 0}, "bay_d_m": {"type": "number", "exclusiveMinimum": 0}, "aisle_m": {"type": "number", "exclusiveMinimum": 0}, "edge_m": {"type": "number", "minimum": 0}, "obstacle_m": {"type": "number", "minimum": 0}, "min_area_m2": {"type": "number", "minimum": 0}}}, "rule_lamps": {"description": "Lamps placed by rule along streets with none mapped. Leave out for mapped objects only.", "type": "object", "additionalProperties": false, "required": ["classes", "model", "spacing_m", "setback_m", "mapped_clear_m", "min_gap_m"], "properties": {"classes": {"type": "array", "items": {"type": "string"}, "minItems": 1}, "model": {"type": "string"}, "spacing_m": {"type": "number", "minimum": 10, "maximum": 200}, "setback_m": {"type": "number", "minimum": 0, "maximum": 10}, "mapped_clear_m": {"type": "number", "minimum": 0}, "min_gap_m": {"type": "number", "minimum": 0}}}}},
+    "groundcover": {
+      "description": "Grass and tussock tufts on open ground, for close views (ADR 0135). Optional: without it there is no groundcover layer.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "tufts"
+      ],
+      "properties": {
+        "description": {
+          "type": "string"
+        },
+        "tufts": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "by_land"
+          ],
+          "properties": {
+            "by_land": {
+              "type": "object",
+              "description": "Land class (the class of a land feature, or water_edge for the ground beside water) to the tuft models that grow there.",
+              "additionalProperties": {
+                "type": "array",
+                "minItems": 1,
+                "items": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "model",
+                    "spacing_m"
+                  ],
+                  "properties": {
+                    "model": {
+                      "type": "string",
+                      "description": "A tuft model of the tree library (ADR 0132). Name the base model, not its flowering variant."
+                    },
+                    "weight": {
+                      "type": "number",
+                      "minimum": 0,
+                      "maximum": 1,
+                      "description": "The share of this entry's lattice cells (or group centres) that hold a tuft. Default 1."
+                    },
+                    "spacing_m": {
+                      "type": "number",
+                      "exclusiveMinimum": 0,
+                      "description": "The lattice spacing: the usual distance between neighbouring tufts."
+                    },
+                    "clump": {
+                      "enum": [
+                        "single",
+                        "grid",
+                        "drift",
+                        "group"
+                      ],
+                      "description": "single: scattered; grid: nearly regular, as planted; drift: scattered in patches with bare ground between; group: loose groups of 3 to 7. Default single."
+                    }
+                  }
+                }
+              }
+            },
+            "flowering_share": {
+              "type": "object",
+              "description": "Base model to the share of its tufts that take the flowering variant. A model not listed gets none.",
+              "additionalProperties": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1
+              }
+            },
+            "max_per_tile": {
+              "type": "integer",
+              "minimum": 1,
+              "description": "Hard budget: tufts in one leaf tile. Default 400."
+            },
+            "max_per_site": {
+              "type": "integer",
+              "minimum": 1,
+              "description": "Hard budget: tufts in the product. Default 60000."
+            },
+            "max_triangles_per_tile": {
+              "type": "integer",
+              "minimum": 1,
+              "description": "Hard budget: tuft triangles in one leaf tile. Default 12000."
+            },
+            "tall_clear_m": {
+              "type": "number",
+              "minimum": 0,
+              "description": "Tall models (toetoe, pampas, harakeke) stand at least this far from a carriageway. Default 1.5."
+            },
+            "junction_clear_m": {
+              "type": "number",
+              "minimum": 0,
+              "description": "Tall models stand at least this far from a junction. Default 12."
+            },
+            "clear_m": {
+              "type": "number",
+              "minimum": 0,
+              "description": "Margin kept clear beside streets, paths and water. Default 0.4."
+            },
+            "water_edge_m": {
+              "type": "number",
+              "exclusiveMinimum": 0,
+              "description": "Width of the water_edge zone. Default 3."
+            },
+            "far_share": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1,
+              "description": "The share of low tufts written in the leaf tile, to be seen from further off; the rest load from near. Tall models are all in the leaf tile. Default 0.1."
+            },
+            "scale": {
+              "type": "array",
+              "minItems": 2,
+              "maxItems": 2,
+              "items": {
+                "type": "number",
+                "exclusiveMinimum": 0
+              },
+              "description": "Smallest and largest size of a tuft against its model. Default [0.8, 1.2]."
+            }
+          }
+        }
+      }
+    },
+    "tree": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["archetype_weights", "crown_palette", "trunk_colour", "canopy_colour", "roughness"],
+      "properties": {
+        "archetype_weights": {
+          "description": "Height band upper bound in metres ('inf' for the last band) -> archetype weights.",
+          "type": "object",
+          "minProperties": 1,
+          "propertyNames": {"pattern": "^([0-9]+(\\.[0-9]+)?|inf)$"},
+          "additionalProperties": {
+            "type": "object",
+            "propertyNames": {"enum": ["round_broadleaf", "conifer", "columnar", "mangrove", "palm", "desert_broadleaf", "desert_shrub", "columnar_succulent"]},
+            "additionalProperties": {"type": "number", "minimum": 0}
+          }
+        },
+        "crown_palette": {"$ref": "#/$defs/weightedColours"},
+        "crown_palette_by_archetype": {
+          "description": "Crown palettes per archetype (issue #31: darker greens for conifers, lighter for round broadleaf); archetypes not listed use crown_palette. mangrove (#52) is for trees inside mapped mangrove polygons.",
+          "type": "object",
+          "propertyNames": {"enum": ["round_broadleaf", "conifer", "columnar", "mangrove", "palm", "desert_broadleaf", "desert_shrub", "columnar_succulent"]},
+          "additionalProperties": {"$ref": "#/$defs/weightedColours"}
+        },
+        "season": {
+          "description": "Optional seasonal palette (ADR 0081): deciduous trees drawn leaf-off in the imagery's season. mode imagery: the leaf state at the imagery capture date (Sentinel-2 greenness where a satellite_series is locked, otherwise the calendar); leaf_on or leaf_off: fixed.",
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["mode", "deciduous_share", "leaf_off_palette"],
+          "properties": {
+            "mode": {"enum": ["imagery", "leaf_on", "leaf_off", "time_slider"], "description": "imagery: the state at the imagery capture date; leaf_on or leaf_off: fixed; time_slider: one seasonal tileset whose leaves the viewer colours and fades by date (ADR 0092; needs instancing)."},
+            "transition_as": {"enum": ["leaf_on", "leaf_off"], "description": "How an autumn or spring (transition) state is drawn; default leaf_on."},
+            "autumn_value": {"type": "number", "minimum": 0.2, "maximum": 1.5, "description": "time_slider only: multiplies the brightness of the autumn colours in the viewer, greens unchanged; default 1.0 (ADR 0095)."},
+            "deciduous_share": {
+              "description": "Share of each archetype's trees that are deciduous (0-1); archetypes not listed are evergreen.",
+              "type": "object",
+              "minProperties": 1,
+              "propertyNames": {"enum": ["round_broadleaf", "conifer", "columnar", "mangrove", "palm", "desert_broadleaf", "desert_shrub", "columnar_succulent"]},
+              "additionalProperties": {"$ref": "#/$defs/unit"}
+            },
+            "leaf_off_palette": {"$ref": "#/$defs/weightedColours"}
+          }
+        },
+        "shape_rules": {
+          "description": "Optional ordered rules (ADR 0068): the first rule whose bounds the tree's measured height and crown radius / height meet sets its archetype, overriding the height-band draw.",
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["archetype"],
+            "properties": {
+              "archetype": {"enum": ["round_broadleaf", "conifer", "columnar", "mangrove", "palm", "desert_broadleaf", "desert_shrub", "columnar_succulent"]},
+              "min_height_m": {"type": "number", "minimum": 0},
+              "max_height_m": {"type": "number", "exclusiveMinimum": 0},
+              "min_crown_ratio": {"type": "number", "minimum": 0},
+              "max_crown_ratio": {"type": "number", "exclusiveMinimum": 0},
+              "note": {"type": "string"}
+            }
+          }
+        },
+        "library_models": {"type": "boolean", "description": "Draw trees near the camera with the plant library's models (instancing, ADR 0101), as --season does. The detailed preset sets it (owner, hub #65, 31 December 2026). Needs 3dgeo-tiles fetch-library."},
+        "species_weights": {
+          "description": "Optional taxon weights (ADR 0091): for each tree, a taxon (genus, or 'Genus epithet') is drawn by weight among those that resolve to the tree's archetype (tree_taxa.json), and the tree's detail model is chosen among that taxon's models. Steers composition within an archetype only; recorded in style_choices as taxon_drawn (drawn, not observed). Every name must resolve to an archetype.",
+          "type": "object",
+          "minProperties": 1,
+          "propertyNames": {"pattern": "^[A-Z][a-z-]+( [a-z-]+)?$"},
+          "additionalProperties": {"type": "number", "exclusiveMinimum": 0}
+        },
+        "trunk_colour": {"$ref": "#/$defs/hex"},
+        "canopy_colour": {"$ref": "#/$defs/hex"},
+        "foliage_texture": {
+          "description": "Optional shared procedural foliage texture (§5.4 as amended, ADR 0021). It multiplies the crown colour; without it, trees are vertex-coloured only.",
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["seed", "repeat_m", "contrast"],
+          "properties": {
+            "seed": {"type": "integer", "minimum": 0},
+            "repeat_m": {"type": "number", "exclusiveMinimum": 0},
+            "contrast": {"$ref": "#/$defs/unit"}
+          }
+        },
+        "roughness": {"$ref": "#/$defs/unit"},
+        "context_rules": {
+          "description": "Context-conditioned tree styles (Phase 2 D1, ADR 0074). For each tree, the first rule whose 'when' matches its vegetation context (ADR 0073) and context label replaces these keys of the tree section: archetype_weights, crown_palette, shape_rules and species_weights whole; crown_palette_by_archetype per archetype. The merged section must be valid. Trunk, canopy and foliage settings are shared.",
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["id", "when", "tree"],
+            "properties": {
+              "id": {"type": "string", "pattern": "^[a-z0-9][a-z0-9_-]*$"},
+              "note": {"type": "string"},
+              "when": {
+                "type": "object",
+                "additionalProperties": false,
+                "minProperties": 1,
+                "properties": {
+                  "vegetation_context": {"type": "array", "minItems": 1, "uniqueItems": true, "items": {"enum": ["mangrove", "wetland", "riparian", "park", "woodland", "street_tree", "shelterbelt", "garden", "other"]}},
+                  "context": {"type": "array", "minItems": 1, "uniqueItems": true, "items": {"enum": ["compact_highrise", "compact_midrise", "compact_lowrise", "open_midrise", "open_lowrise", "large_lowrise", "sparse_built", "green_open", "woodland", "agricultural", "scrub_bare", "water", "paved_open", "unknown"]}}
+                }
+              },
+              "tree": {
+                "type": "object",
+                "additionalProperties": false,
+                "minProperties": 1,
+                "properties": {
+                  "archetype_weights": {"$ref": "#/properties/tree/properties/archetype_weights"},
+                  "crown_palette": {"$ref": "#/$defs/weightedColours"},
+                  "crown_palette_by_archetype": {"$ref": "#/properties/tree/properties/crown_palette_by_archetype"},
+                  "shape_rules": {"$ref": "#/properties/tree/properties/shape_rules"},
+                  "species_weights": {"$ref": "#/properties/tree/properties/species_weights"}
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "water": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["colour", "alpha", "roughness"],
+      "properties": {
+        "colour": {"$ref": "#/$defs/hex"},
+        "alpha": {"$ref": "#/$defs/unit"},
+        "roughness": {"$ref": "#/$defs/unit"},
+        "shore_colour": {"$ref": "#/$defs/hex", "description": "Review on #13: the colour at the banks; it blends to colour over gradient_m. Optional: without it the water is one colour."},
+        "gradient_m": {"type": "number", "exclusiveMinimum": 0, "description": "Distance from the bank (m) at which the water reaches colour (default 30)."},
+        "ripple": {"type": "object", "additionalProperties": false, "required": ["seed", "tile_m", "contrast"], "description": "A tiling ripple texture (review on #13), repeated every tile_m metres; the average colour is kept.", "properties": {"seed": {"type": "integer", "minimum": 0}, "tile_m": {"type": "number", "exclusiveMinimum": 0}, "contrast": {"$ref": "#/$defs/unit"}}},
+        "waves": {"type": "object", "additionalProperties": false, "required": ["relief_m"], "description": "Workstream H (ADR 0117): a normal map of the ripple pattern, so that light and the sky's reflection move over the water. Needs ripple. Optional: without it the water is as before.", "properties": {"relief_m": {"type": "number", "exclusiveMinimum": 0, "maximum": 1, "description": "Height of the ripples from trough to crest (m)."}, "roughness": {"$ref": "#/$defs/unit", "description": "Roughness of the water with waves; default: the water's roughness."}}},
+        "far_colour": {"$ref": "#/$defs/hex", "description": "#52: open water away from the shore; the colour goes on from colour to far_colour over far_gradient_m beyond gradient_m. Needs shore_colour."},
+        "far_gradient_m": {"type": "number", "exclusiveMinimum": 0, "description": "Distance (m) over which colour becomes far_colour, beyond gradient_m."},
+        "observed_colour": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["strength"],
+          "description": "Hub #24 item 3: tint each water body towards its median colour in the build's imagery (e.g. the Sentinel-2 TCI), so a sediment-laden river reads brown and a black-water river dark. strength 1 takes the observed colour for the deep water and shifts the shore and far colours by the same amount. Pixels are taken inset_m inside the outline (banks and mixed pixels out); where these are less than min_share of the body (default 0.1), a third of that distance, a tenth or none is used. Any pixel with a channel above max_value (cloud, glint) or at 0 (no data) is skipped, and so is one where the measured surface model shows a tree, boat or bridge over the water. Touching parts with the same name have one colour. Bodies with fewer than min_pixels usable pixels, or less than min_share, keep the style colours. Off when absent.",
+          "properties": {
+            "strength": {"$ref": "#/$defs/unit"},
+            "inset_m": {"type": "number", "minimum": 0},
+            "min_pixels": {"type": "integer", "minimum": 1},
+            "min_share": {"$ref": "#/$defs/unit"},
+            "max_value": {"type": "integer", "minimum": 1, "maximum": 255},
+            "render": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["samples"],
+              "description": "The viewer's measured response for this water (alpha, ripple and sky reflection): pairs of a deep colour that was built and the colour its render showed, read from renders. When given, each channel of the deep colour is interpolated from these samples so the rendered water shows the observed colour, instead of being the observed colour; beyond the samples it is clamped to the nearest one.",
+              "properties": {
+                "samples": {
+                  "type": "array",
+                  "minItems": 2,
+                  "items": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": ["colour", "rendered"],
+                    "properties": {
+                      "colour": {"type": "array", "minItems": 3, "maxItems": 3, "items": {"type": "integer", "minimum": 0, "maximum": 255}},
+                      "rendered": {"type": "array", "minItems": 3, "maxItems": 3, "items": {"type": "integer", "minimum": 0, "maximum": 255}}
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "sediment": {"type": "object", "additionalProperties": false, "required": ["colour", "reach_m", "strength"], "description": "#52: a tint near river and stream mouths, strength at the mouth and fading out reach_m away. Not applied to the rivers themselves.", "properties": {"colour": {"$ref": "#/$defs/hex"}, "reach_m": {"type": "number", "exclusiveMinimum": 0}, "strength": {"$ref": "#/$defs/unit"}}}
+      }
+    },
+    "context_rules": {"description": "Context-conditioned building styles (Phase 2 C1, ADR 0072). For each building, the first rule whose 'when' matches its context label (street block, else 100 m cell; ADR 0071) and facade group replaces these keys of the building section (objects merged key by key, lists replaced). The merged section must be valid. Facade textures are shared per style and cannot be overridden here.", "type": "array", "items": {"type": "object", "additionalProperties": false, "required": ["id", "when", "building"], "properties": {"id": {"type": "string", "pattern": "^[a-z0-9][a-z0-9_-]*$"}, "note": {"type": "string"}, "when": {"type": "object", "additionalProperties": false, "minProperties": 1, "properties": {"context": {"type": "array", "minItems": 1, "uniqueItems": true, "items": {"enum": ["compact_highrise", "compact_midrise", "compact_lowrise", "open_midrise", "open_lowrise", "large_lowrise", "sparse_built", "green_open", "woodland", "agricultural", "scrub_bare", "water", "paved_open", "unknown"]}}, "facade_group": {"type": "array", "minItems": 1, "uniqueItems": true, "items": {"enum": ["residential", "commercial", "industrial", "stadium", "other"]}}, "archetype": {"type": "array", "minItems": 1, "uniqueItems": true, "items": {"enum": ["detached_house", "attached_house", "apartment_block", "shop_office_lowrise", "commercial_midrise", "tower", "industrial_shed", "farm_building", "civic", "outbuilding", "unknown"]}}}}, "building": {"type": "object", "additionalProperties": false, "minProperties": 1, "properties": {"facade_palette": {"type": "object", "additionalProperties": false, "properties": {"residential": {"$ref": "#/$defs/weightedColours"}, "commercial": {"$ref": "#/$defs/weightedColours"}, "industrial": {"$ref": "#/$defs/weightedColours"}, "stadium": {"$ref": "#/$defs/weightedColours"}, "other": {"$ref": "#/$defs/weightedColours"}}}, "facade_jitter": {"$ref": "#/properties/building/properties/facade_jitter"}, "door": {"type": "object"}, "roof_fallback_palette": {"$ref": "#/$defs/weightedColours"}, "roof_tone": {"$ref": "#/properties/building/properties/roof_tone"}, "roof_texture": {"type": "object", "additionalProperties": false, "properties": {"flat": {"type": "object"}, "pitched": {"type": "object"}, "by_group": {"type": "object"}}}}}}}},
+    "evidence": {
+      "description": "Self-description of a calibrated profile (design §10.2, ADR 0027): method, sources, sample counts, what was and was not observed, confidence and limits. Advisory: the generators never read it.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["method", "sources", "sample_counts", "measured", "not_observed", "confidence", "limits"],
+      "properties": {
+        "method": {"type": "string"},
+        "sources": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["source_id", "licence", "attribution"],
+            "properties": {
+              "source_id": {"type": "string"},
+              "role": {"type": "string"},
+              "licence": {"type": "string"},
+              "attribution": {"type": "string"}
+            }
+          }
+        },
+        "sample_counts": {
+          "type": "object",
+          "additionalProperties": {"type": "object", "additionalProperties": {"type": "integer", "minimum": 0}}
+        },
+        "measured": {"type": "array", "items": {"type": "string"}},
+        "not_observed": {"type": "array", "items": {"type": "string"}},
+        "confidence": {"enum": ["low", "medium", "high"]},
+        "limits": {"type": "array", "items": {"type": "string"}}
+      }
+    }
+  }
+}

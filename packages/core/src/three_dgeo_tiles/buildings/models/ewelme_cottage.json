@@ -1,0 +1,170 @@
+{
+ "name": "ewelme_cottage",
+ "title": "Ewelme Cottage",
+ "city": "Auckland",
+ "country": "NZL",
+ "completed": 1883,
+ "ids": {
+  "osm": [
+   "w288611933"
+  ],
+  "wikidata": "Q79301226",
+  "overture": [
+   "9753684e-e413-45f7-9a06-43a33d0b2e28"
+  ]
+ },
+ "anchor": {
+  "lon": 174.7836924,
+  "lat": -36.8627506,
+  "region": "nz",
+  "horizontal_crs": "EPSG:2193",
+  "easting": 1758998.0,
+  "northing": 5918868.0,
+  "vertical_crs": "EPSG:7839",
+  "height_m": 52.0,
+  "height_reference": "NZVD2016; just below the ground at the east end of the house, by the LiDAR of 2024. The ground rises to the west, to 2.2 m above it",
+  "method": "A whole-metre point inside the building. The direction comes from the ridges of the roofs in LiDAR"
+ },
+ "height_m": 9.1,
+ "model_licence": "CC-BY-4.0",
+ "model_credit": "3DGeo-Tiles building models",
+ "capture_method": "Measured from LiDAR and modelled in code.",
+ "made_by": "Written as code by the project's docs agent (Claude Opus 5.6) from the inputs listed here, 2 January 2027. No other 3D model was used or opened.",
+ "inputs": [
+  {
+   "kind": "lidar",
+   "title": "Auckland Part 1, New Zealand 2024 LiDAR (NZ24_Auckland), tile CL2_BA32_2024_1000_3807",
+   "author": "Ministry for the Environment, Regional Software Holdings Limited, Toitū Te Whenua Land Information New Zealand (2025); collected by Woolpert, distributed by OpenTopography and LINZ",
+   "licence": "CC-BY-4.0",
+   "url": "https://doi.org/10.5069/G9HH6H8T",
+   "date": "2024-05-17 UTC (from the time stamps of the points)",
+   "used_for": "position and direction; every roof, the chimneys and the ground; the heights and distances from which the cameras of the photographs were worked out"
+  },
+  {
+   "kind": "photograph",
+   "title": "Ewelme Cottage 20240117 120605 01.jpg",
+   "author": "Prosperosity",
+   "licence": "CC-BY-4.0",
+   "url": "https://commons.wikimedia.org/wiki/File:Ewelme_Cottage_20240117_120605_01.jpg",
+   "date": "2024-01-17",
+   "used_for": "measured, with its camera worked out from LiDAR together with the other five: the low wing with the kitchen chimney, the lattice shed, the wing towards the street and its dormer; colours",
+   "sha1": "7cfb93fe499c0dba3aa7bd205a7278f327fb6337"
+  },
+  {
+   "kind": "photograph",
+   "title": "Ewelme Cottage 6281.jpg",
+   "author": "Traumnovelle",
+   "licence": "CC0-1.0",
+   "url": "https://commons.wikimedia.org/wiki/File:Ewelme_Cottage_6281.jpg",
+   "date": "2024-09-08",
+   "used_for": "measured, with its camera worked out from LiDAR together with the other five: the wing towards the street, its bay and the corner by the way in",
+   "sha1": "6a3f9db78b13662f870f7ea4e1c56250763b873f"
+  },
+  {
+   "kind": "photograph",
+   "title": "Ewelme Cottage 6280.jpg",
+   "author": "Traumnovelle",
+   "licence": "CC0-1.0",
+   "url": "https://commons.wikimedia.org/wiki/File:Ewelme_Cottage_6280.jpg",
+   "date": "2024-09-08",
+   "used_for": "measured, with its camera worked out from LiDAR together with the other five: the way in from the street and the windows beside it; colours",
+   "sha1": "badd4301b485311fe0398e3f7f7d454e9372bda7"
+  },
+  {
+   "kind": "photograph",
+   "title": "Ewelme Cottage 6249.jpg",
+   "author": "Traumnovelle",
+   "licence": "CC0-1.0",
+   "url": "https://commons.wikimedia.org/wiki/File:Ewelme_Cottage_6249.jpg",
+   "date": "2024-09-08",
+   "used_for": "measured, with its camera worked out from LiDAR together with the other five: the garden side with the verandah, the dormer and two chimneys; colours",
+   "sha1": "ab5b1e3b64a21f365f33a8e658b7523dd5d8474e"
+  },
+  {
+   "kind": "photograph",
+   "title": "Ewelme Cottage 6248.jpg",
+   "author": "Traumnovelle",
+   "licence": "CC0-1.0",
+   "url": "https://commons.wikimedia.org/wiki/File:Ewelme_Cottage_6248.jpg",
+   "date": "2024-09-08",
+   "used_for": "measured, with its camera worked out from LiDAR together with the other five: the verandah and its doors, closer",
+   "sha1": "5b5d1ea586d1304b47156296aec33aeafe2aebf0"
+  },
+  {
+   "kind": "photograph",
+   "title": "Ewelme Cottage, Ayr Street, Parnell, 1977.jpg",
+   "author": "Philip Doyle (Auckland Libraries Heritage Collections 435-20-11)",
+   "licence": "CC-BY-4.0",
+   "url": "https://commons.wikimedia.org/wiki/File:Ewelme_Cottage,_Ayr_Street,_Parnell,_1977.jpg",
+   "date": "1977-02",
+   "used_for": "measured, with its camera worked out from LiDAR together with the other five: the garden side from the west: the bay window, the gable and the verandah",
+   "sha1": "da0757004af60449810595101c097e3585e42cea"
+  },
+  {
+   "kind": "photograph",
+   "title": "Ewelme Cottage 20240117 120605 03.jpg",
+   "author": "Prosperosity",
+   "licence": "CC-BY-4.0",
+   "url": "https://commons.wikimedia.org/wiki/File:Ewelme_Cottage_20240117_120605_03.jpg",
+   "date": "2024-01-17",
+   "used_for": "looked at, not measured: the low wing and the lattice shed from nearer",
+   "sha1": "1ac229418d18bb2382757b5de0aa12342af569f4"
+  },
+  {
+   "kind": "photograph",
+   "title": "Ewelme Cottage.jpg",
+   "author": "Arthur Lush (Auckland War Memorial Museum)",
+   "licence": "public domain",
+   "url": "https://commons.wikimedia.org/wiki/File:Ewelme_Cottage.jpg",
+   "date": "1904",
+   "used_for": "looked at, not measured: the boards of the east wall, and the window in the east gable, which no later open photograph shows",
+   "sha1": "11c9baa1612dc5399c8aaa352508e296de39d7ad"
+  }
+ ],
+ "accuracy": [
+  "2,029 LiDAR points of 2024 on the roofs: a median of 0.02 m and an RMSE of 0.06 m, measured in any direction; 90% are within 0.09 m. The model was shaped from the same points, so this isn't an independent test.",
+  "The walls, the openings, the verandah and the bays: about 0.05 m on the garden side and the street front, from six photographs solved together. The edges of the low roofs lie 0.1 to 0.2 m lower in the garden photographs than the LiDAR plane would put them; the roofs follow LiDAR.",
+  "Not seen in an open photograph: the front of the bay towards the street, which gets two windows like those at its sides; the north side and the end of the low wing; most of the west wall; the recess by the back door, which is simplified.",
+  "The east end shows only in a photograph of 1904: plain boards below, and a window in the gable beside the chimney. We don't know if that window is still there, and its two halves are an assumption.",
+  "The photograph of 1977 shows shingles on the roofs. The model has the red corrugated iron of 2024.",
+  "Left out: the signs, the downpipes, the letter box and the meter box, the corrugations of the roofs, the brick well, the separate shed in the garden, and the plants.",
+  "The height is that of the pot on the tallest chimney. The ridge of the main roof is at 7.1 m."
+ ],
+ "rights": {
+  "architects": [
+   {
+    "name": "Vicesimus Lush",
+    "died": 1882,
+    "note": "The clergyman the house was built for, not an architect. Heritage New Zealand (List No. 15) says that the ground plan was \"determined by Lush himself, possibly prepared in conjunction with an architect before emigrating from England in 1850\". It gives his years as 1817-1882, and names no architect."
+   }
+  ],
+  "design_copyright": "Expired. The house was built from 1863 to 1864 and enlarged in 1865, about 1871 and from 1882 to 1883 (Heritage New Zealand). The Reverend Vicesimus Lush set the plan and died in 1882, which is past New Zealand's term (life plus 50 years) and the policy's test, life plus 70. No page that we read names an architect or a designer of the later parts. An architect who helped before 1850 would have been born by about 1830. The latest part is more than 140 years old: whoever designed it would have had to live until after 1956, more than 70 years after the work, for life plus 70 to be still running. Heritage New Zealand also lists modifications during conservation work in 1970 and 1971, without a designer; we treat that work as repair, not as a new design. If any of it were in copyright, the building stands in the open as a work of architecture, and freedom of panorama is the ground for that, as the owner of the project accepted for other buildings.",
+  "panorama_table": "Wikimedia Commons, Freedom of panorama table, New Zealand, Buildings: yes (read 31 December 2026). Needed only if a later part by somebody we can't name were in copyright.",
+  "heritage_law": "On the New Zealand Heritage List as No. 15, Ewelme Cottage, Historic Place Category 1, entered 24 November 1983. A listing covers work on the building, not models of it.",
+  "trademarks": "Not searched yet. The New Zealand register asks for a captcha, and we don't get round those. The project's owner makes the search by hand (row T66 of issue #361).",
+  "other": "The house is a museum, open to the public. The model leaves out all signs and words. Heritage New Zealand's entry has a heading for associated iwi, hapū and whānau, with no name under it. Neither it nor Wikipedia's page on the house calls this site a pā, a burial ground or a wāhi tapu. The photograph of 1904 is in the public domain in New Zealand by its age: it was taken before 1944, when a photograph's copyright lasted 50 years from the day it was taken, and the law of 1994 didn't bring that back. So Arthur Lush's year of death, which we haven't found, doesn't matter here. We took two facts from it, the plain boards and the place of a window.",
+  "owner_terms": "Auckland City Council bought the house from the Lush family in 1969, and Heritage New Zealand Pouhere Taonga manages it (Heritage New Zealand's entry). The two pages that we read give no rules about photographs. We took no photographs there; we used other people's open photographs.",
+  "archived": "Copies of the photographs' licence details, read on 2 January 2027, are kept by the docs agent outside the repository."
+ },
+ "decision": {
+  "outcome": "use with conditions",
+  "design": "expired",
+  "opt_in": true,
+  "remove_on_request": true,
+  "release_alone": "after letters",
+  "conditions": [
+   "A letter goes to the building's owner before the model is released on its own, for example on Zenodo.",
+   "The building's name and shape are not used in the project's branding, product names, logos or thumbnails, and nothing suggests that its owner endorses the project."
+  ],
+  "filled_by": "docs agent, 2 January 2027",
+  "approved_by": "The project's owner, in general: 'I would like us to do a range of models for key buildings' (hub #65, 22:16 UTC 30 December 2026). For this model and the seven others in its batch, confirmed on 3 January 2027: 'Please do the merge of those 8 additional models - my approval for those was the last message I sent'.",
+  "second_check": "Passed. styles agent, 2 January 2027. Rights and sources checked against the landmark policy (section 6.3); the licence, author and sha1 of its 8 Wikimedia Commons photographs confirmed on Commons the same day (4 CC0, 3 CC BY 4.0 and 1 in the public domain). The pages of Auckland Libraries and the Auckland Museum didn't answer, so the photographs of 1977 and 1904 rest on Commons.",
+  "open_points": [
+   "The licence of the photograph of 1977 (Philip Doyle, CC BY 4.0) rests on Wikimedia Commons alone; the letter asks Auckland Council, who commissioned it, to confirm it.",
+   "No page names the designer of the later parts of the house (1865 to 1883) or of the conservation work of 1970 and 1971.",
+   "Before the model is released on its own, the letter asks which iwi or hapū hold mana whenua here, and asks them whether they object; the project's owner decides with their answer.",
+   "The search of New Zealand's trade mark register, which the project's owner makes (row T66 of issue #361)."
+  ]
+ },
+ "checked": "2027-01-02"
+}

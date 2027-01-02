@@ -1,0 +1,79 @@
+{
+ "_note": "Luma medium: arrayán (Luma apiculata), a mature multi-stemmed garden/street tree about 10.6 m, evergreen. EZ-Tree 1.1.0 'Oak Medium' + these overrides (deciduous growth mode, used only for its branching: stems continue to the top), seed 12345, units metres. A very short base (length 1.2, radius 0.12: about 0.22 m across) dividing into 4 stems plus the leader, ascending at 32 deg and bare to about 2 m so the cinnamon bark shows (TSO 'many-stemmed'; NZ key 'trunk often twisted and contorted': gnarliness 0.15), each with 8 side branches at 55 deg and short twigs; 18 leaf cards per twig. Leaf card = a dense crowd of small oval leaves (Palmengarten tree, green key; leaf about 0.042 of the card, true card about 0.48 m); 0.55 m draws leaves about 2.3 cm (+15% on 2.0 cm, inside 1.2-2.5 cm). 16,674 triangles (2,994 branches + 13,680 leaves); H 10.6 m; leaf-extent width 10.9 m (H/W 0.97, OSU 'similar width'); corrected side cover 0.88 (cover2.py, row envelope), 0.74 hull. Variant l6 in work/ov (top-100 batch C, ADR 0111).",
+ "type": "deciduous",
+ "branch": {
+  "levels": 3,
+  "length": {
+   "0": 1.2,
+   "1": 7,
+   "2": 3.2,
+   "3": 1.1
+  },
+  "start": {
+   "1": 0.3,
+   "2": 0.35,
+   "3": 0.1
+  },
+  "angle": {
+   "1": 32,
+   "2": 55,
+   "3": 45
+  },
+  "children": {
+   "0": 4,
+   "1": 8,
+   "2": 3
+  },
+  "radius": {
+   "0": 0.12,
+   "1": 0.6,
+   "2": 0.5,
+   "3": 0.6
+  },
+  "sections": {
+   "0": 3,
+   "1": 5,
+   "2": 3,
+   "3": 1
+  },
+  "segments": {
+   "0": 6,
+   "1": 5,
+   "2": 3,
+   "3": 3
+  },
+  "taper": {
+   "0": 0.6,
+   "1": 0.7,
+   "2": 0.7,
+   "3": 0.7
+  },
+  "gnarliness": {
+   "0": 0.1,
+   "1": 0.15,
+   "2": 0.15,
+   "3": 0.1
+  },
+  "twist": {
+   "0": 0,
+   "1": 0.1,
+   "2": 0,
+   "3": 0
+  },
+  "force": {
+   "direction": {
+    "x": 0,
+    "y": 1,
+    "z": 0
+   },
+   "strength": 0.004
+  }
+ },
+ "leaves": {
+  "count": 18,
+  "size": 0.55,
+  "start": 0.0,
+  "angle": 40,
+  "sizeVariance": 0.3
+ }
+}

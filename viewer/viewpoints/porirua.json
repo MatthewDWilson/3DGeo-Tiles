@@ -1,0 +1,72 @@
+{
+ "version": 1,
+ "aoi_id": "porirua",
+ "status": "proposed by the agent (hub #32); not yet reviewed",
+ "height_reference": "ellipsoidal (WGS84), metres",
+ "viewpoints": [
+  {
+   "id": "overview",
+   "name": "Porirua city centre, 4 km² (hub #32)",
+   "type": "overview",
+   "lon": 174.840893,
+   "lat": -41.151709,
+   "height": 1687.8,
+   "heading": 0,
+   "pitch": -40,
+   "target": {
+    "lon": 174.8404,
+    "lat": -41.1338,
+    "h": 16.5
+   },
+   "note": "2 km x 2 km NZTM box centred on the city centre"
+  },
+  {
+   "id": "north-city",
+   "name": "North City Shopping Centre",
+   "type": "commercial",
+   "lon": 174.83946,
+   "lat": -41.13925,
+   "height": 200.6,
+   "heading": 20,
+   "pitch": -35,
+   "target": {
+    "lon": 174.8404,
+    "lat": -41.1372,
+    "h": 28.5
+   },
+   "note": "Large flat retail roofs and car parks"
+  },
+  {
+   "id": "car-park-curve",
+   "name": "Car parks with mapped bays",
+   "type": "streetscape",
+   "lon": 174.837622,
+   "lat": -41.132715,
+   "height": 107.3,
+   "heading": 0,
+   "pitch": -40,
+   "target": {
+    "lon": 174.8376,
+    "lat": -41.1317,
+    "h": 17.4
+   },
+   "note": "Mapped parking bays (tile nztm-q/3/6852/21269)"
+  },
+  {
+   "id": "street-level",
+   "name": "Street level in the city centre",
+   "type": "streetscape",
+   "lon": 174.841012,
+   "lat": -41.134035,
+   "height": 26.9,
+   "heading": 300,
+   "pitch": -8,
+   "target": {
+    "lon": 174.8404,
+    "lat": -41.1338,
+    "h": 18.5
+   },
+   "note": "Ground, roads and trees from near street level"
+  }
+ ]
+}

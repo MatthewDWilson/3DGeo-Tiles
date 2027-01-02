@@ -1,0 +1,98 @@
+{
+ "build_seconds": 30.2,
+ "checks": {
+  "Terria catalogue lists the product": {
+   "detail": {
+    "urls": [
+     "http://localhost:5000/3dgeo-tiles/products/kaiapoi-small.73b23d068846f2e8/tileset.json"
+    ]
+   },
+   "ok": true
+  },
+  "WPS 3dgeo_tiles.build returns a job ID": {
+   "detail": {
+    "job_id": "d356f980-d153-475f-a158-9b2536edae56",
+    "seconds": 0.12
+   },
+   "ok": true
+  },
+  "a failed build leaves the valid product published": {
+   "detail": {
+    "failed_job_error": "StageError: lock has no source with role 'dem'",
+    "listed": [
+     "kaiapoi-small.73b23d068846f2e8"
+    ]
+   },
+   "ok": true
+  },
+  "fixture build succeeded on the EDDIE worker": {
+   "detail": {
+    "features": {
+     "building": 51,
+     "canopy": 5,
+     "road": 14,
+     "tree": 291,
+     "water": 2
+    },
+    "qa": "pass",
+    "seconds": 30.2,
+    "validator": {
+     "errors": 0,
+     "infos": 5,
+     "warnings": 0
+    }
+   },
+   "ok": true
+  },
+  "job tileset URL (WPS output) serves the product": {
+   "detail": null,
+   "ok": true
+  },
+  "no credentials in responses or logs": {
+   "detail": {
+    "bytes_scanned": 47272,
+    "matches": 0,
+    "variables_checked": [
+     "GEOSERVER_ADMIN_PASSWORD",
+     "MESSAGE_BROKER_PASSWORD",
+     "POSTGRES_PASSWORD"
+    ]
+   },
+   "ok": true
+  },
+  "no duplicate Redis or PostGIS": {
+   "detail": {
+    "services": [
+     "db_postgres",
+     "geoserver",
+     "message_broker",
+     "threedgeo_init",
+     "celery_worker",
+     "terria_map",
+     "backend"
+    ]
+   },
+   "ok": true
+  },
+  "product persists after a worker restart": {
+   "detail": {
+    "job_state_after_restart": "SUCCESS"
+   },
+   "ok": true
+  },
+  "tileset, layer and GLB served through /3dgeo-tiles": {
+   "detail": {
+    "cors": "http://localhost:3001",
+    "glb_status": 206,
+    "tileset": "http://localhost:5000/3dgeo-tiles/products/kaiapoi-small.73b23d068846f2e8/tileset.json"
+   },
+   "ok": true
+  }
+ },
+ "cors_allow_origin": "http://localhost:3001",
+ "eddie_checkout": "bd0366fe",
+ "eddie_version": "5.0.0rc1+gac5fd0b",
+ "passed": true,
+ "product": "kaiapoi-small.73b23d068846f2e8",
+ "seconds": 70.3
+}

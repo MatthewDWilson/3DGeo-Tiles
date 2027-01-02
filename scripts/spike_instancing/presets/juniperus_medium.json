@@ -1,0 +1,54 @@
+{
+  "_note": "Eastern red cedar (Juniperus virginiana), mature street/park tree; also J. scopulorum and tree-form J. chinensis: EZ-Tree 'Pine Small' (evergreen, so branch length falls with height: a cone) with a short clear trunk, 70 ascending limbs (45 deg) from 5% of the height, slight upward force, and short branchlets (level 2, 40 deg) carrying small dense scale-leaf cards: a dense, narrow conical-ovoid crown with a pointed top. H/W 2.1, crown base 18% of H. Seed 12345.",
+  "type": "evergreen",
+  "branch": {
+    "levels": 2,
+    "length": {
+      "0": 16,
+      "1": 5.8,
+      "2": 1.9
+    },
+    "radius": {
+      "0": 0.6,
+      "1": 0.35,
+      "2": 0.5
+    },
+    "angle": {
+      "1": 45,
+      "2": 40
+    },
+    "children": {
+      "0": 70,
+      "1": 5
+    },
+    "start": {
+      "1": 0.05,
+      "2": 0.15
+    },
+    "gnarliness": {
+      "0": 0.02,
+      "1": 0.06,
+      "2": 0.1
+    },
+    "force": {
+      "strength": 0.008
+    },
+    "sections": {
+      "0": 10,
+      "1": 4,
+      "2": 2
+    },
+    "segments": {
+      "0": 7,
+      "1": 4,
+      "2": 3
+    }
+  },
+  "leaves": {
+    "count": 7,
+    "size": 1.0,
+    "angle": 30,
+    "start": 0.1,
+    "sizeVariance": 0.3
+  }
+}

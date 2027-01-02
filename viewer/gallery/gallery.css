@@ -1,0 +1,33 @@
+/* 3DGeo-Tiles tree library gallery. SPDX-License-Identifier: AGPL-3.0-or-later */
+html, body, #cesiumContainer { margin: 0; padding: 0; width: 100%; height: 100%; overflow: hidden; }
+body { font: 13px/1.4 system-ui, sans-serif; background: #000; }
+.panel {
+  position: absolute; top: 8px; max-height: calc(100% - 40px); overflow-y: auto;
+  background: rgba(20, 24, 28, 0.9); color: #e8e8e8; border-radius: 6px;
+  padding: 8px 12px; box-sizing: border-box;
+}
+#controls { left: 8px; width: 250px; }
+#info { right: 8px; width: 340px; }
+.panel h1 { font-size: 15px; margin: 2px 0 6px; }
+.panel h2 { font-size: 12px; text-transform: uppercase; letter-spacing: .05em; color: #9ab; margin: 10px 0 4px; }
+.panel h3 { font-size: 14px; margin: 4px 0; }
+.panel select { width: 100%; }
+.panel a { color: #8cf; }
+.seg { display: flex; flex-wrap: wrap; gap: 4px; }
+.seg button {
+  flex: 1 1 auto; background: #2c343c; color: #e8e8e8; border: 1px solid #4a5560;
+  border-radius: 4px; padding: 3px 6px; cursor: pointer; font: inherit;
+}
+.seg button[aria-pressed="true"] { background: #3d6b9a; border-color: #8cf; }
+label.inline { margin-right: 10px; }
+.hint { color: #9ab; font-size: 12px; }
+table.kv { width: 100%; border-collapse: collapse; }
+table.kv td { vertical-align: top; padding: 1px 4px 1px 0; word-break: break-word; }
+table.kv td:first-child { color: #9ab; white-space: nowrap; width: 1%; }
+.credit { margin: 4px 0 8px; font-size: 12px; }
+.credit b { color: #cde; }
+.swatch { display: inline-block; width: 10px; height: 10px; border: 1px solid #999; vertical-align: middle; margin-right: 3px; }
+@media (max-width: 800px) {
+  #controls { width: calc(50% - 12px); max-height: 45%; }
+  #info { width: calc(50% - 12px); max-height: 45%; }
+}

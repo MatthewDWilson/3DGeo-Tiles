@@ -1,0 +1,72 @@
+{
+  "_note": "Street fig (Ficus microcarpa / F. benjamina), mature street and park tree: EZ-Tree 'Oak Medium' in evergreen growth mode (child length falls with height: a dome, no leader), a short smooth stout trunk (radius 1.5, gnarliness 0.06) clear for ~20% of the height, 14 limbs at 66 degrees from 22% of the stem, 7 and 5 children per level and 6 large leaf cards (size 1.5) per twig, no upward pull: a dense, closed, rounded evergreen crown slightly wider than tall (H:W ~0.94), widest in the upper half (genus batch 6, ADR 0111). Aerial roots (banyan) and Moreton Bay fig buttresses are not modelled (form 'banyan', later task).",
+  "type": "evergreen",
+  "branch": {
+    "levels": 3,
+    "length": {
+      "0": 13,
+      "1": 22,
+      "2": 9,
+      "3": 4
+    },
+    "start": {
+      "1": 0.22,
+      "2": 0.15,
+      "3": 0.1
+    },
+    "angle": {
+      "1": 66,
+      "2": 55,
+      "3": 45
+    },
+    "children": {
+      "0": 14,
+      "1": 7,
+      "2": 5
+    },
+    "radius": {
+      "0": 1.5,
+      "1": 0.6,
+      "2": 0.6,
+      "3": 0.6
+    },
+    "sections": {
+      "0": 8,
+      "1": 6,
+      "2": 3,
+      "3": 1
+    },
+    "segments": {
+      "0": 8,
+      "1": 4,
+      "2": 3,
+      "3": 3
+    },
+    "gnarliness": {
+      "0": 0.06,
+      "1": 0.15,
+      "2": 0.15,
+      "3": 0.1
+    },
+    "twist": {
+      "0": 0,
+      "1": 0,
+      "2": 0,
+      "3": 0
+    },
+    "force": {
+      "direction": {
+        "x": 0,
+        "y": 1,
+        "z": 0
+      },
+      "strength": 0.0
+    }
+  },
+  "leaves": {
+    "count": 6,
+    "size": 1.5,
+    "start": 0.0,
+    "angle": 30
+  }
+}

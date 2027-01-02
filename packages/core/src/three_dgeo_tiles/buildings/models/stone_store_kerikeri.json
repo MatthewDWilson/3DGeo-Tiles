@@ -1,0 +1,153 @@
+{
+ "name": "stone_store_kerikeri",
+ "title": "Stone Store, Kerikeri",
+ "city": "Kerikeri",
+ "country": "NZL",
+ "completed": 1836,
+ "ids": {
+  "osm": [
+   "w437739176"
+  ],
+  "wikidata": "Q4454541",
+  "overture": [
+   "cced572b-0bcc-4dcb-bc96-be5a42f844ab"
+  ]
+ },
+ "anchor": {
+  "lon": 173.9626783,
+  "lat": -35.2177804,
+  "region": "nz",
+  "horizontal_crs": "EPSG:2193",
+  "easting": 1687614.0,
+  "northing": 6102381.0,
+  "vertical_crs": "EPSG:7839",
+  "height_m": 3.5,
+  "height_reference": "NZVD2016; the gravel before the door",
+  "method": "The four slopes of the roof and the eaves in LiDAR. The map outline is about 1 m away from them"
+ },
+ "height_m": 10.95,
+ "model_licence": "CC-BY-4.0",
+ "model_credit": "3DGeo-Tiles building models",
+ "capture_method": "Measured from LiDAR and modelled in code.",
+ "made_by": "Written as code by the project's docs agent (Claude Opus 5.6) from the inputs listed here, 1 January 2027. No other 3D model was used or opened.",
+ "inputs": [
+  {
+   "kind": "lidar",
+   "title": "Northland, New Zealand 2018-2020 LiDAR (NZ18_North), tile CL2_AV29_2018_1000_3308",
+   "author": "Northland Regional Council, Toitū Te Whenua Land Information New Zealand; collected by RPS Group; distributed by OpenTopography and LINZ",
+   "licence": "CC-BY-4.0",
+   "url": "https://doi.org/10.5069/G9BR8QDQ",
+   "date": "2019-02-14 to 2019-02-16 (from the time stamps of the points; the tile name says 2018)",
+   "used_for": "position; the slopes, eaves and ridge of the roof; the dormers; the chimney; the terrace and the ground"
+  },
+  {
+   "kind": "photograph",
+   "title": "The Kerikeri Stone Store in the Bay of Islands.jpg",
+   "author": "Richard N Horne",
+   "licence": "CC-BY-4.0",
+   "url": "https://commons.wikimedia.org/wiki/File:The_Kerikeri_Stone_Store_in_the_Bay_of_Islands.jpg",
+   "date": "2023-02-26",
+   "used_for": "measured, with its camera worked out from LiDAR: the corners, windows, door, arch, string course, steps and terrace of the front; colours",
+   "sha1": "b39509d07ecd283c44282b48efd3cf8b958ad048"
+  },
+  {
+   "kind": "photograph",
+   "title": "Stone Store, Kerikeri.jpg",
+   "author": "Pseudopanax",
+   "licence": "public domain",
+   "url": "https://commons.wikimedia.org/wiki/File:Stone_Store,_Kerikeri.jpg",
+   "date": "2018-01-23",
+   "used_for": "measured, after straightening the wall from its corners: the windows of the north side; the dormers and the chimney; colours",
+   "sha1": "90874798cdef49a81a3e313bc78818636979a5fc"
+  },
+  {
+   "kind": "photograph",
+   "title": "Kemp House and Stone Store from the back.jpg",
+   "author": "Pseudopanax",
+   "licence": "public domain",
+   "url": "https://commons.wikimedia.org/wiki/File:Kemp_House_and_Stone_Store_from_the_back.jpg",
+   "date": "2018-01-23",
+   "used_for": "the back: two upper windows and one lower one, the rest behind trees",
+   "sha1": "e3d848129e9ece1d65eea7d69ba3d2070e242772"
+  },
+  {
+   "kind": "photograph",
+   "title": "Stone Store and Kemp House.jpg",
+   "author": "Pseudopanax",
+   "licence": "public domain",
+   "url": "https://commons.wikimedia.org/wiki/File:Stone_Store_and_Kemp_House.jpg",
+   "date": "2018-01-23",
+   "used_for": "a check of the front and north side from across the river",
+   "sha1": "06b17289563f9a210c7116f9d27782f8c32dfb73"
+  },
+  {
+   "kind": "photograph",
+   "title": "Stone Store 1 (5647114276).jpg",
+   "author": "Ronnie Macdonald",
+   "licence": "CC-BY-2.0",
+   "url": "https://commons.wikimedia.org/wiki/File:Stone_Store_1_(5647114276).jpg",
+   "date": "2011-04-15",
+   "used_for": "a check of the roof, the dormers and the chimney from above",
+   "sha1": "dc2fd0cf4ba33671fc307cfe95b711eb91abc3f0"
+  },
+  {
+   "kind": "photograph",
+   "title": "Stone store at Kerikeri. ATLIB 286682.png",
+   "author": "Albert Percy Godber, Alexander Turnbull Library",
+   "licence": "public domain",
+   "url": "https://commons.wikimedia.org/wiki/File:Stone_store_at_Kerikeri._ATLIB_286682.png",
+   "date": "1912",
+   "used_for": "a check that the walls, windows and door are the old ones; the roof then had skylights and no dormers or chimney",
+   "sha1": "e5cd44ce9cfcf96a814e4b7b057938af5b478b8c"
+  }
+ ],
+ "accuracy": [
+  "Measured parts: a median of 0.03 m from all 1,178 LiDAR points of 2019 on the roof, the dormers and the chimney; 90% within 0.09 m, and an RMSE of 0.05 m. The model was shaped from the same points, so this isn't an independent test. LiDAR has almost no points on the walls.",
+  "The front's corners, windows and door: roughly 0.1 m, from one photograph whose camera misses the eaves and dormers in LiDAR by up to 11 pixels, about 0.1 m.",
+  "How far the walls stand behind the eaves on the front and the back: roughly 0.2 m, because only the north corner shows it.",
+  "The north side's windows: roughly 0.15 m. The three windows of the back: roughly 0.3 m, from one distant photograph. Its other windows are hidden by trees and aren't drawn. The south side wasn't seen and copies the north side.",
+  "The pattern of the dark stones is invented, after the size and colours in the photographs.",
+  "The height counts the chimney. The ridge is 10.6 m above the gravel before the door.",
+  "Colours: judged from the photographs of 2018 and 2023."
+ ],
+ "rights": {
+  "architects": [
+   {
+    "name": "John Hobbs",
+    "died": 1883,
+    "note": "Wesleyan missionary, who designed the store in a Georgian style (Heritage New Zealand, List No. 5)."
+   },
+   {
+    "name": "James Kemp",
+    "died": 1872,
+    "note": "Storekeeper, who oversaw the Māori workforce and the mission's craftsmen (Heritage New Zealand)."
+   }
+  ],
+  "design_copyright": "Expired: John Hobbs died in 1883 and James Kemp in 1872. The clock tower was gone by 1858. Skylights took the place of the dormers in 1865, and the chimney was removed between 1888 and 1890 (Heritage New Zealand). The dormers, the shingles and the chimney of today are reconstructions from the restorations of 1978 to 1980 and 1996 to 1998. The list names no designer for that work; we treat it as copies of the old parts and not as a new design.",
+  "panorama_table": "Wikimedia Commons, Freedom of panorama table, New Zealand, Buildings: yes (read 31 December 2026). Not needed, because the design is out of copyright.",
+  "heritage_law": "On the New Zealand Heritage List as No. 5, Category 1. A listing covers work on the building, not models of it. Its page names the Kerikeri Basin Historic Area (List No. 7000) as a related entry.",
+  "trademarks": "Not searched yet. The New Zealand register asks for a captcha, and we don't get round those. The project's owner makes the search by hand (row T27 of issue #361).",
+  "other": "A museum and shop. The model shows only what can be seen from the road, the river and the garden. It has no signs, goods, lettering or logos. Kororipo (Heritage New Zealand, List No. 7598), a Wāhi Tapu Area of the hapū Ngāti Rēhia of Ngāpuhi, lies close by. It takes in the pā and kāinga, the pool, and wāhi tapu just below the pā and across the river. Its legal description names three parcels of land, and the store stands on another one, so the building isn't in it and the rule of section 5.4 of the policy doesn't apply. The model shows nothing of the pā, the river or the ground.",
+  "owner_terms": "Heritage New Zealand Pouhere Taonga looks after the store; its forerunner, the New Zealand Historic Places Trust, bought it in 1975. It says on its website (read 31 December 2026) that visitors may take pictures 'within and around' its properties for private purposes, and that such images 'may not be sold commercially or displayed publicly' without its permission. We took no photographs there. We used other people's open photographs, taken from the forecourt, the garden behind and across the river. Its logo and name are protected and are not used.",
+  "archived": "Copies of the photographs' licence details, read on 1 January 2027, are kept by the docs agent outside the repository."
+ },
+ "decision": {
+  "outcome": "use with conditions",
+  "design": "expired",
+  "opt_in": true,
+  "remove_on_request": true,
+  "release_alone": "after letters",
+  "conditions": [
+   "A letter goes to the building's owner before the model is released on its own, for example on Zenodo.",
+   "The building's name and shape are not used in the project's branding, product names, logos or thumbnails, and nothing suggests that its owner endorses the project."
+  ],
+  "filled_by": "docs agent, 1 January 2027",
+  "approved_by": "The project's owner, in general: 'I would like us to do a range of models for key buildings' (hub #65, 22:16 UTC 30 December 2026). After seeing the batch of ten models that this one is in: 'Please merge all, under the terms as recommended.' (hub #65, 16:48 UTC 31 December 2026).",
+  "second_check": "Passed. styles agent, 31 December 2026 (12:55 UTC). Rights and sources checked against the landmark policy (section 6.3); the licence, author and sha1 of its 6 Wikimedia Commons inputs confirmed on Commons the same day (CC BY 2.0 and 4.0, public domain; none share-alike). The design has expired (Hobbs d. 1883, Kemp d. 1872). Treating the dormers, shingles and chimney of 1978–1998 as reconstructions of the old parts is right, since no designer is named and they restore the parts removed in 1865 and 1888–1890. Heritage New Zealand's visitor terms on pictures bind people at the site, not this project (the owner's Carlisle ruling, policy section 5.7; applied to Heritage New Zealand at Old Government Buildings), and no photograph was taken there for the model. The invented pattern of dark stones is declared in the record, the module and the page.",
+  "open_points": [
+   "The Wāhi Tapu Area Kororipo (List No. 7598) lies close by. Before the model is released on its own, a letter also goes to Ngāti Rēhia, whom the list names, to ask whether they object; the project's owner decides with their answer.",
+   "The search of New Zealand's trade mark register, which the project's owner makes (row T27 of issue #361)."
+  ]
+ },
+ "checked": "2027-01-01"
+}

@@ -1,0 +1,162 @@
+{
+ "name": "melanesian_mission",
+ "title": "Melanesian Mission House",
+ "city": "Auckland",
+ "country": "NZL",
+ "completed": 1859,
+ "ids": {
+  "osm": [
+   "w128209737"
+  ],
+  "wikidata": "Q79309585",
+  "overture": [
+   "98b3a008-c8d7-4f19-85ae-e0d0bd2fa2a9"
+  ]
+ },
+ "anchor": {
+  "lon": 174.8294469,
+  "lat": -36.847192,
+  "region": "nz",
+  "horizontal_crs": "EPSG:2193",
+  "easting": 1763110.0,
+  "northing": 5920517.0,
+  "vertical_crs": "EPSG:7839",
+  "height_m": 2.5,
+  "height_reference": "NZVD2016; the ground beside the house, which is level within about 0.1 m",
+  "method": "A whole-metre point inside the house. The direction comes from the planes of the roofs in LiDAR"
+ },
+ "height_m": 8.2,
+ "model_licence": "CC-BY-4.0",
+ "model_credit": "3DGeo-Tiles building models",
+ "capture_method": "Measured from LiDAR and modelled in code.",
+ "made_by": "Written as code by the project's docs agent (Claude Opus 5.6) from the inputs listed here, 1 January 2027. No other 3D model was used or opened.",
+ "inputs": [
+  {
+   "kind": "lidar",
+   "title": "Auckland Part 1, New Zealand 2024 LiDAR (NZ24_Auckland), tile CL2_BA32_2024_1000_3615",
+   "author": "Ministry for the Environment, Regional Software Holdings Limited, Toitū Te Whenua Land Information New Zealand (2025); collected by Woolpert, distributed by OpenTopography and LINZ",
+   "licence": "CC-BY-4.0",
+   "url": "https://doi.org/10.5069/G9HH6H8T",
+   "date": "2024-05-17 to 2024-06-04 UTC (from the time stamps of the points)",
+   "used_for": "position and direction; every roof, the two chimneys, the ground, and the walls below the eaves; the heights and distances from which the cameras of the photographs were worked out"
+  },
+  {
+   "kind": "lidar",
+   "title": "Auckland North, New Zealand 2016-2018 LiDAR (NZ16_NAuckland), tile CL3_BA32_2016_1000_3615",
+   "author": "Copyright in the underlying dataset from which this work has been derived is owned by Auckland Council. Auckland Council, Toitū Te Whenua Land Information New Zealand (2020); collected by Aerial Surveys, distributed by OpenTopography",
+   "licence": "CC-BY-4.0",
+   "url": "https://doi.org/10.5069/G92R3PVR",
+   "date": "2016-12-17 UTC (from the time stamps of the points)",
+   "used_for": "a check of the roofs and the chimneys; its points on the walls were added to those of 2024 to place the walls"
+  },
+  {
+   "kind": "photograph",
+   "title": "Auckland 0.075m Urban Aerial Photos (2024-2025), tile BA32_1000_3615",
+   "author": "Auckland Council, Aerial Surveys, Toitū Te Whenua Land Information New Zealand",
+   "licence": "CC-BY-4.0",
+   "url": "https://nz-imagery.s3-ap-southeast-2.amazonaws.com/auckland/auckland_2024_0.075m/rgb/2193/collection.json",
+   "date": "2024-01-31 to 2025-03-05 (UTC; the whole survey)",
+   "used_for": "viewed: the layout of the roofs, and their colour since the restoration of 2017",
+   "sha1": "bcdc16fa5ed1cbb7d2eef0980c75d72c530a08cf"
+  },
+  {
+   "kind": "photograph",
+   "title": "Melanesian Mission House in morning sunlight.jpg",
+   "author": "111 Emergency (Flickr), New Zealand; filed on Commons under photographs by Derek Quinn",
+   "licence": "CC-BY-2.0",
+   "url": "https://commons.wikimedia.org/wiki/File:Melanesian_Mission_House_in_morning_sunlight.jpg",
+   "date": "2009-10-07",
+   "used_for": "measured, with its camera worked out from LiDAR: the north gable, the west side and its chimney; colours",
+   "sha1": "3a4c9b71aeb9a161c239901144f4744296750807"
+  },
+  {
+   "kind": "photograph",
+   "title": "Old Homestead House At Mission Bay.jpg",
+   "author": "Ingolfson",
+   "licence": "public domain",
+   "url": "https://commons.wikimedia.org/wiki/File:Old_Homestead_House_At_Mission_Bay.jpg",
+   "date": "2010",
+   "used_for": "measured, with its camera worked out from LiDAR: the west side and both chimneys. Its author released it into the public domain",
+   "sha1": "f9c9c007f576cb1a8fd928eb2d8771c869d1a74a"
+  },
+  {
+   "kind": "photograph",
+   "title": "Missionbay nz.JPG",
+   "author": "N.Hopton at English Wikipedia",
+   "licence": "public domain",
+   "url": "https://commons.wikimedia.org/wiki/File:Missionbay_nz.JPG",
+   "date": "2006-12-05 (the date of the upload)",
+   "used_for": "measured, with its camera worked out from LiDAR: the east side, the small wing and the north gable. Its author released it into the public domain",
+   "sha1": "700ee536ceb14d632fe85a0a1a34ce523a122b95"
+  },
+  {
+   "kind": "photograph",
+   "title": "Photos 326470 extralarge.jpg",
+   "author": "Patricia Margaret French",
+   "licence": "CC-BY-4.0",
+   "url": "https://commons.wikimedia.org/wiki/File:Photos_326470_extralarge.jpg",
+   "date": "1963-11-27",
+   "used_for": "viewed: the west side and the chimneys. No size comes from it. The licence is as its page at Wikimedia Commons gives it; the page of its source, Auckland Libraries, can't be read automatically",
+   "sha1": "b24835af926f210074eca22b849c11f40aeedbd4"
+  },
+  {
+   "kind": "photograph",
+   "title": "Historic Publicity Caption Historic Places Trust building The Melanesian Mission Museum at Mission Bay, Auckland Photographer G. Ricthmaier.jpg",
+   "author": "Archives New Zealand; photographer G. Ricthmaier",
+   "licence": "CC-BY-2.0",
+   "url": "https://commons.wikimedia.org/wiki/File:Historic_Publicity_Caption_Historic_Places_Trust_building_The_Melanesian_Mission_Museum_at_Mission_Bay,_Auckland_Photographer_G._Ricthmaier.jpg",
+   "date": "1976",
+   "used_for": "viewed: the west side from a distance",
+   "sha1": "670b4a5f9f5910f0144ce242a502844bfd35ccab"
+  }
+ ],
+ "accuracy": [
+  "5,830 LiDAR points of 2024 on the roofs and chimneys: a median of 0.02 m and an RMSE of 0.03 m, measured in any direction; 90% are within 0.05 m. We left out 161 points: 149 more than 0.3 m above the model (trees) and 12 that the survey calls noise. The model was shaped from the same points, so this isn't an independent test.",
+  "A check with the survey of December 2016, on 1,797 points: a median of 0.03 m and an RMSE of 0.06 m. Its roofs weren't used for the shape.",
+  "The walls: 0.05 to 0.1 m, from 9 to 22 LiDAR points on each wall, and 5 on the north wall of the small wing. The west wall of the long part is less sure: LiDAR and the photographs differ by 0.2 m, and the model stands between them.",
+  "The windows, the door and the cut stones round them: roughly 0.1 m on the north and west sides and 0.2 m on the east, from photographs of 2006 to 2010 whose cameras fit LiDAR and each other to a pixel or two. The two windows in the east gable of the cross wing are seen at a slant, and the model puts them in its middle.",
+  "The edges of the gables: 0.1 to 0.2 m. LiDAR spreads edges outwards, so the model follows the photographs there.",
+  "The stones in the walls are a pattern made by the code, not the real stones, and about twice as large. The real walls are as dark and as light in about the same shares.",
+  "The south side: plants hide it in the open photographs. The model gives it stones and no openings.",
+  "The photographs are older than the restoration of 2017, which put new cedar shingles on the roofs and brought back some missing ornaments. Which ones isn't known, so the model doesn't have them. The letter asks.",
+  "Left out: a metal pipe by the back chimney, the fence, the signs, the plants, the separate buildings of 1928 and 1990 to 1991, and the restaurant of 2017 beside the house.",
+  "The height counts the back chimney.",
+  "Colours: judged from the photographs of 2006 to 2010; the roofs from the aerial photograph."
+ ],
+ "rights": {
+  "architects": [
+   {
+    "name": "Reader Gilson Wood",
+    "died": 1895,
+    "note": "Named as the architect by Heritage New Zealand Pouhere Taonga (List No. 111), which gives his years as 1821 to 1895. Wikipedia names him too."
+   }
+  ],
+  "design_copyright": "Expired: Wood died in 1895, more than 130 years ago. That is past New Zealand's term (life plus 50 years) and the policy's test, life plus 70. The chimney of the dining hall is of 1861. In 1928 the house had \"substantial repairs and alterations\" (Heritage New Zealand) under the architect Arthur J. Palmer (Wikipedia). We didn't find when Palmer died, nor a source that names a new part on the outside of this house. In 2017 it was restored with Salmond Reed Architects, who describe repairs, new shingles and the return of missing original features. We treat both as repair, not as a new design. If any of it were in copyright, the building stands in the open as a work of architecture, and freedom of panorama is the ground for that, as the owner of the project accepted for other buildings.",
+  "panorama_table": "Wikimedia Commons, Freedom of panorama table, New Zealand, Buildings: yes (read 31 December 2026). Needed only if the work of 1928 or 2017 added anything new.",
+  "heritage_law": "On the New Zealand Heritage List as No. 111, Melanesian Mission Building and Stone Garden Walls, Historic Place Category 1, entered 23 June 1983. A listing covers work on the building, not models of it.",
+  "trademarks": "Not searched yet. The New Zealand register asks for a captcha, and we don't get round those. The project's owner makes the search by hand (row T60 of issue #361).",
+  "other": "The house is let as a restaurant. The model has no signs or names. Heritage New Zealand's entry has a heading for associated iwi, hapū and whānau, with nothing under it, and doesn't call this site a pā, a burial ground or a wāhi tapu. The Kohimarama conference of 1860, between Māori leaders and the Crown, was held in the mission's buildings (Wikipedia, Mission Bay). The entry also says that the building has spiritual significance for its religious associations.",
+  "owner_terms": "Heritage New Zealand Pouhere Taonga owns the house (Salmond Reed Architects, Wikipedia). It says on its website (read 31 December 2026) that visitors may take pictures 'within and around' its properties for private purposes, and that such images 'may not be sold commercially or displayed publicly' without its permission. We took no photographs there. We used other people's open photographs, taken from the road and the ground around the house. Its logo and name are protected and are not used.",
+  "archived": "Copies of the photographs' licence details, read on 1 January 2027, are kept by the docs agent outside the repository."
+ },
+ "decision": {
+  "outcome": "use with conditions",
+  "design": "expired",
+  "opt_in": true,
+  "remove_on_request": true,
+  "release_alone": "after letters",
+  "conditions": [
+   "A letter goes to the building's owner before the model is released on its own, for example on Zenodo.",
+   "The building's name and shape are not used in the project's branding, product names, logos or thumbnails, and nothing suggests that its owner endorses the project."
+  ],
+  "filled_by": "docs agent, 1 January 2027",
+  "approved_by": "The project's owner, in general: 'I would like us to do a range of models for key buildings' (hub #65, 22:16 UTC 30 December 2026). After seeing the batch of ten models that this one is in: 'Thanks, please merge under the same terms' (hub #65, 11:50 UTC 1 January 2027).",
+  "second_check": "Passed. styles agent, 1 January 2027. Rights and sources checked against the landmark policy (section 6.3); the licence, author and sha1 of its 5 Wikimedia Commons photographs confirmed on Commons the same day (two in the public domain, two CC BY 2.0, one CC BY 4.0 that has no licence review and is only viewed; none share-alike). The design has expired (Wood, d. 1895), and the work of 1928 and 2017 is repair.",
+  "open_points": [
+   "When Arthur J. Palmer died, and whether the work of 1928 or 2017 added anything new to the outside, isn't known. The letter asks.",
+   "The Kohimarama conference of 1860 was held here. We found no record of a wāhi tapu. Before the model is released on its own, the letter asks which iwi or hapū hold mana whenua here (perhaps Ngāti Whātua Ōrākei, as the styles agent suggests; no page that we read says so), and asks them whether they object; the project's owner decides with their answer.",
+   "The search of New Zealand's trade mark register, which the project's owner makes (row T60 of issue #361)."
+  ]
+ },
+ "checked": "2027-01-01"
+}

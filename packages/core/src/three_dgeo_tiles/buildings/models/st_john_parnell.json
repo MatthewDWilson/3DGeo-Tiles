@@ -1,0 +1,143 @@
+{
+ "name": "st_john_parnell",
+ "title": "Church of St John the Baptist, Parnell",
+ "city": "Auckland",
+ "country": "NZL",
+ "completed": 1898,
+ "ids": {
+  "osm": [
+   "w331964378"
+  ],
+  "wikidata": "Q77975038",
+  "overture": [
+   "4453663a-c9f4-45d2-8785-11547a17a3b1"
+  ]
+ },
+ "anchor": {
+  "lon": 174.7805174,
+  "lat": -36.8549926,
+  "region": "nz",
+  "horizontal_crs": "EPSG:2193",
+  "easting": 1758731.0,
+  "northing": 5919734.0,
+  "vertical_crs": "EPSG:7839",
+  "height_m": 40.0,
+  "height_reference": "NZVD2016; about 1.3 m below the ground at the front door, by the LiDAR of 2024. The ground falls to the back, to 0.7 m below this height",
+  "method": "A whole-metre point inside the building. The direction comes from the ridges of the roofs in LiDAR"
+ },
+ "height_m": 14.69,
+ "model_licence": "CC-BY-4.0",
+ "model_credit": "3DGeo-Tiles building models",
+ "capture_method": "Measured from LiDAR and modelled in code.",
+ "made_by": "Written as code by the project's docs agent (Claude Opus 5.6) from the inputs listed here, 2 January 2027. No other 3D model was used or opened.",
+ "inputs": [
+  {
+   "kind": "lidar",
+   "title": "Auckland Part 1, New Zealand 2024 LiDAR (NZ24_Auckland), tile CL2_BA32_2024_1000_3706",
+   "author": "Ministry for the Environment, Regional Software Holdings Limited, Toitū Te Whenua Land Information New Zealand (2025); collected by Woolpert, distributed by OpenTopography and LINZ",
+   "licence": "CC-BY-4.0",
+   "url": "https://doi.org/10.5069/G9HH6H8T",
+   "date": "2024-05-17 UTC (from the time stamps of the points)",
+   "used_for": "position and direction; every roof, most walls and the ground; the heights and distances from which the cameras of the photographs were worked out"
+  },
+  {
+   "kind": "photograph",
+   "title": "Church of St John the Baptist, Parnell, from NW.jpg",
+   "author": "Bjankuloski06",
+   "licence": "CC-BY-4.0",
+   "url": "https://commons.wikimedia.org/wiki/File:Church_of_St_John_the_Baptist,_Parnell,_from_NW.jpg",
+   "date": "2025-03-26",
+   "used_for": "measured, with its camera worked out from LiDAR together with the other two: the front and the left side, from the north-west; colours",
+   "sha1": "ba6d3640d5f611f6fd6f8ff2dd49887484162776"
+  },
+  {
+   "kind": "photograph",
+   "title": "Church of St John the Baptist, Parnell, from SW.jpg",
+   "author": "Bjankuloski06",
+   "licence": "CC-BY-4.0",
+   "url": "https://commons.wikimedia.org/wiki/File:Church_of_St_John_the_Baptist,_Parnell,_from_SW.jpg",
+   "date": "2025-03-26",
+   "used_for": "measured, with its camera worked out from LiDAR together with the other two: the front and the right side, from the south-west; colours",
+   "sha1": "835fd60562a51bdd75e2f66a3bb9bade47bbd7fa"
+  },
+  {
+   "kind": "photograph",
+   "title": "Church of St John the Baptist, Parnell, frontal view.jpg",
+   "author": "Bjankuloski06",
+   "licence": "CC-BY-4.0",
+   "url": "https://commons.wikimedia.org/wiki/File:Church_of_St_John_the_Baptist,_Parnell,_frontal_view.jpg",
+   "date": "2025-03-26",
+   "used_for": "measured, with its camera worked out from LiDAR together with the other two: the front, straight on",
+   "sha1": "1b77ff9f6bbd1029cd5de2db6fe2e1023ed1f02d"
+  },
+  {
+   "kind": "photograph",
+   "title": "Entrane, Church of St John the Baptist, Parnell.jpg",
+   "author": "Bjankuloski06",
+   "licence": "CC-BY-4.0",
+   "url": "https://commons.wikimedia.org/wiki/File:Entrane,_Church_of_St_John_the_Baptist,_Parnell.jpg",
+   "date": "2025-03-26",
+   "used_for": "looked at, not measured: the hood, the door and its two leaves",
+   "sha1": "489c5245ab1ea46bbe7b5618447e6b0de4d1bb23"
+  },
+  {
+   "kind": "photograph",
+   "title": "Gable and bell tower, Church of St John the Baptist, Parnell.jpg",
+   "author": "Bjankuloski06",
+   "licence": "CC-BY-4.0",
+   "url": "https://commons.wikimedia.org/wiki/File:Gable_and_bell_tower,_Church_of_St_John_the_Baptist,_Parnell.jpg",
+   "date": "2025-03-26",
+   "used_for": "looked at, not measured: the boards, the upper window and the belfry",
+   "sha1": "c73fc886ef7b86ed704332c3863491f626eeb499"
+  }
+ ],
+ "accuracy": [
+  "2,939 LiDAR points of 2024 on the roofs: a median of 0.01 m and an RMSE of 0.04 m, measured in any direction; 90% are within 0.07 m. We left out one point in the air beside the belfry. The model was shaped from the same points, so this isn't an independent test.",
+  "The openings, the timbers and the walls that LiDAR doesn't reach: about 0.05 m, from three photographs solved together.",
+  "Not seen in an open photograph: the back and the far side of the low rooms at the right of it, which have plain boards here. Heritage New Zealand's entry mentions an entrance made in the east wall, the back, in the 1980s; we don't know where it is, so the model leaves it out.",
+  "A hedge, a tree and a sign hide the lower part of the right side. The door there, near the front, is copied from the left side; the entry says that the two side doors are placed symmetrically. The foot of the window in the confessional is an estimate, and so are the posts at the far end of the verandah.",
+  "Left out: the signs, the year over the door, the downpipes, the corrugations of the roofs, the ramp and its rails, the fence and the plants. The windows are plain dark glass.",
+  "The height is that of the cross on the belfry. The ridge of the belfry is at 13.2 m, and that of the back part at 11.2 m. All heights count from the anchor."
+ ],
+ "rights": {
+  "architects": [
+   {
+    "name": "Edward Mahoney",
+    "died": 1895,
+    "note": "Heritage New Zealand (List No. 562) says that the church of 1861 is \"considered to have been designed by\" him, and gives his years as 1824-1895."
+   },
+   {
+    "name": "Thomas Mahoney",
+    "died": 1923,
+    "note": "His son. The entry says that \"'Mr Mahoney', probably Thomas Mahoney\" undertook to submit the plans for the enlargement of 1898, and in another place that Thomas oversaw it. It gives 1923 as the year of his death."
+   }
+  ],
+  "design_copyright": "Expired for the church of 1861 and its enlargement of 1898: Edward Mahoney died in 1895 and his son Thomas in 1923, which is past New Zealand's term (life plus 50 years) and the policy's test, life plus 70. The entry names no designer for the belfry that replaced the spire in or soon after 1894. Later parts have no named designer either: a lean-to with a confessional on the south side, which the entry puts in a period like that of an addition of 1978 to the convent next door; and an entrance in the east wall from the 1980s, which the model leaves out. The lean-to with the sacristy is probably part of the enlargement of 1898, which the entry says was planned \"to form a sacristy and confessional\", but the entry doesn't say so outright. Both lean-tos are small and plain. If any of them is in copyright, the building stands in the open as a work of architecture, and freedom of panorama is the ground for that, as the owner of the project accepted for other buildings.",
+  "panorama_table": "Wikimedia Commons, Freedom of panorama table, New Zealand, Buildings: yes (read 31 December 2026). Needed for the lean-to with the confessional, the lean-to with the sacristy and the belfry, whose designers we can't name.",
+  "heritage_law": "On the New Zealand Heritage List as No. 562, Church and Convent of St John the Baptist (Catholic), Historic Place Category 1, entered 1 March 2012. A listing covers work on the building, not models of it. The model shows the church only, not the convent.",
+  "trademarks": "Not searched yet. The New Zealand register asks for a captcha, and we don't get round those. The project's owner makes the search by hand (row T67 of issue #361).",
+  "other": "The church is in use for worship. The entry says that its windows have coloured, leaded glass with flower designs, some of it in memory of people; the model shows plain dark glass and nothing of any picture. It leaves out all signs and words. The entry has a heading for associated iwi, hapū and whānau, with no name under it. It says that Māori used many places beside the harbour, and that the headland pā at Taurarua, in the same part of the city, is believed to have been held by Te Waiohua and then by Ngāti Whātua. In the parts that we read, it doesn't call the site of the church a pā, a burial ground or a wāhi tapu.",
+  "owner_terms": "The entry speaks of \"the wider site owned by the Catholic Church\" and doesn't name the owner of the building today. It lists the access as private. It gives no rules about photographs. We took no photographs there; we used other people's open photographs, taken from the street.",
+  "archived": "Copies of the photographs' licence details, read on 2 January 2027, are kept by the docs agent outside the repository."
+ },
+ "decision": {
+  "outcome": "use with conditions",
+  "design": "expired",
+  "opt_in": true,
+  "remove_on_request": true,
+  "release_alone": "after letters",
+  "conditions": [
+   "A letter goes to the building's owner before the model is released on its own, for example on Zenodo.",
+   "The building's name and shape are not used in the project's branding, product names, logos or thumbnails, and nothing suggests that its owner endorses the project."
+  ],
+  "filled_by": "docs agent, 2 January 2027",
+  "approved_by": "The project's owner, in general: 'I would like us to do a range of models for key buildings' (hub #65, 22:16 UTC 30 December 2026). For this model and the seven others in its batch, confirmed on 3 January 2027: 'Please do the merge of those 8 additional models - my approval for those was the last message I sent'.",
+  "second_check": "Passed. styles agent, 2 January 2027. Rights and sources checked against Heritage New Zealand's entry, read word for word; the licence, author and sha1 of the five Wikimedia Commons photographs confirmed on Commons the same day (all CC BY 4.0).",
+  "open_points": [
+   "No page names the designer of the belfry or of the two lean-tos at the right of the church. The one with the sacristy is probably by Thomas Mahoney, from 1898; this is not confirmed.",
+   "Before the model is released on its own, the letter asks which iwi or hapū hold mana whenua here (the entry names Te Waiohua and Ngāti Whātua for the pā at Taurarua), and asks them whether they object; the project's owner decides with their answer.",
+   "The search of New Zealand's trade mark register, which the project's owner makes (row T67 of issue #361)."
+  ]
+ },
+ "checked": "2027-01-02"
+}

@@ -1,0 +1,12 @@
+# nzl-auckland: batch 2 report
+- Looks: 51 in 8 classes (7, 7, 7, 7, 6, 5, 6, 6); shared `intl-` 19, plain copies of nzl-canterbury 21, changed copies 8, new 3.
+- Plain copies (weight only): brick-and-tile, black-vertical-cladding, black-weatherboard-two-storey, townhouse-dark, brick-units, rendered-townhouse, weatherboard-townhouse, brick-townhouse, black-metal-townhouse, brick-walk-up, dark-clad-apartments, block-shop, timber-shop, brick-factory, fibre-cement-factory, farm-shed, farmhouse, fibre-cement-shed, block-dairy-shed, brick-farmhouse, hay-barn.
+- Changed copies (same id and label): brick-and-longrun, weatherboard, plaster, villa, concrete-panel-block, rendered-block, rendered-shop, brick-shop.
+- New: three-storey-terrace, brick-clad-apartments, older-masonry-commercial-building.
+- Distinct: villa (0.13) and weatherboard bungalow (0.27) weights up and brick down; plaster houses with small eaves and more tile; two-storey brick-and-longrun; three-storey terraces; taller concrete blocks, brick-clad and panel-clad apartments; five tower looks; a distribution shed; the measured Auckland roof palette (paler than Christchurch).
+- Dark variants: both black house looks kept (0.05 each), townhouse-dark 0.22, black-metal-townhouse 0.06, dark-clad-apartments 0.10, charcoal brick shares; weights are judgement.
+- Confidence: low. Measured: roof colours only (Auckland product, no archetypes). Statistics: dwelling types, storeys of new houses (19 returns), national cladding shares. The split between looks and all colours are judgement.
+- Materials missing: none.
+- Not expressible: two wall materials on one building, dormers, bay windows, garages, parapets in front of pitched roofs, a share on `porch` (the three-storey terrace has brick below and sheet above).
+- For the owner: `older-masonry-commercial-building` is new and used with one id in Auckland, Wellington and Otago; no Auckland-only villa or bungalow look was added because the Canterbury `villa` and `weatherboard` looks already are those houses.
+- No web requests were made.

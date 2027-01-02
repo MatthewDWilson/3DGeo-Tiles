@@ -1,0 +1,78 @@
+{
+  "_note": "Pin oak (Quercus palustris), a mature street/park tree of 15-22 m: EZ-Tree 'Oak Large' with type 'evergreen' (branch structure only: no terminal fork, so the trunk runs up as a central leader and limb length falls linearly with height, giving a pyramid; leaf-on/off is set by models.json, not by this flag). 26 slender limbs (radius 0.4, length 34) leave the leader at 80 deg from 15% of its height; a downward force of -0.1 bends the long lower limbs into a droop, the mid ones stay near horizontal and the short upper ones point outward-up. 8 short sub-branches (6) per limb from 10% of its length, 2 twigs each, small leaf clusters (5 per twig, size 2.2) so the limbs are leafy to their tips. Side-view outline about 1.6:1 tall to wide (geom.py H/W 1.89 on the 2-98% leaf spread), crown base ~16%, widest at ~20-30% of height, narrowing to the leader tip. Sections 10/6/3/2. Seed 12345.",
+  "type": "evergreen",
+  "branch": {
+    "levels": 3,
+    "length": {
+      "0": 55,
+      "1": 34,
+      "2": 6,
+      "3": 4
+    },
+    "radius": {
+      "0": 1.6,
+      "1": 0.4,
+      "2": 0.6,
+      "3": 0.8
+    },
+    "start": {
+      "1": 0.15,
+      "2": 0.1,
+      "3": 0.1
+    },
+    "angle": {
+      "1": 80,
+      "2": 45,
+      "3": 35
+    },
+    "children": {
+      "0": 26,
+      "1": 8,
+      "2": 2
+    },
+    "gnarliness": {
+      "0": 0,
+      "1": 0.08,
+      "2": 0.1,
+      "3": 0.1
+    },
+    "force": {
+      "direction": {
+        "x": 0,
+        "y": 1,
+        "z": 0
+      },
+      "strength": -0.1
+    },
+    "sections": {
+      "0": 10,
+      "1": 6,
+      "2": 3,
+      "3": 2
+    },
+    "segments": {
+      "0": 8,
+      "1": 4,
+      "2": 3,
+      "3": 3
+    },
+    "taper": {
+      "0": 0.7,
+      "1": 0.5,
+      "2": 0.69,
+      "3": 0.75
+    },
+    "twist": {
+      "0": 0.0,
+      "1": 0.1,
+      "2": 0,
+      "3": 0
+    }
+  },
+  "leaves": {
+    "count": 5,
+    "size": 2.2,
+    "angle": 40,
+    "start": 0.1
+  }
+}

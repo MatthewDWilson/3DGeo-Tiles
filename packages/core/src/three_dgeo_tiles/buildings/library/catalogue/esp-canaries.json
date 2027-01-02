@@ -1,0 +1,92 @@
+{
+ "credits": [
+  "3DGeo-Tiles building style library"
+ ],
+ "licence": "CC-BY-4.0",
+ "looks": {
+  "cnr-balcony-town-house": {
+   "description": "One house of a row in the old towns (La Laguna, La Orotava, Vegueta, Teguise): rendered front, basalt stone round the door, a long roofed balcony of dark Canary pine, curved tile.",
+   "evidence": "Literature (esp-29) for the pine balconies; tiled roofs 0.15 of row houses is survey judgement. No web request was made: survey in the repository and the compiler's own knowledge.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/ESP.md"
+  },
+  "cnr-basalt-farmhouse": {
+   "description": "An old farmhouse of dark basalt rubble pointed or partly rendered in lime, with a wing round a yard, an outside stair and a gallery of Canary pine, under curved tile.",
+   "evidence": "Literature (esp-29); stone 0.35 of farm walls is survey judgement (0.25 here, 0.10 to the store). No web request was made: survey in the repository and the compiler's own knowledge.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/ESP.md"
+  },
+  "cnr-basalt-house": {
+   "description": "A house of dark grey-brown volcanic rubble with white-painted surrounds to doors and windows. The region's dark house.",
+   "evidence": "Stone 0.08 and the dark grey #5f5a55 are from the survey row (judgement). White surrounds cannot be drawn apart from a light trim. No web request was made: survey in the repository and the compiler's own knowledge.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/ESP.md"
+  },
+  "cnr-basalt-row-house": {
+   "description": "One house of a row in dark volcanic rubble with white surrounds. The dark look of this class.",
+   "evidence": "Stone 0.05 of row-house walls is survey judgement. No web request was made: survey in the repository and the compiler's own knowledge.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/ESP.md"
+  },
+  "cnr-basalt-store": {
+   "description": "A small windowless outbuilding of unmortared dark basalt: store, goat shelter or straw loft. Dark.",
+   "evidence": "Judgement (part of stone 0.35 in the survey's farm row). No web request was made: survey in the repository and the compiler's own knowledge.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/ESP.md"
+  },
+  "cnr-coloured-flat-house": {
+   "description": "A cubic house of rendered concrete block on its own plot, often self-built and raised a floor at a time, painted yellow, ochre, pink, blue or green as often as white; the roof is a terrace.",
+   "evidence": "One photograph of Las Palmas (esp-37) for the colours and flat roofs; render 0.80 and flat 0.70 are survey judgement. Roller blinds judged less common than on the mainland (shutters 0.40). No web request was made: survey in the repository and the compiler's own knowledge.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/ESP.md"
+  },
+  "cnr-coloured-flat-row-house": {
+   "description": "One house of a row. Two or three floors of rendered block climbing the slope, each house its own colour, the roof a terrace with a parapet, water tank and washing.",
+   "evidence": "One photograph of Las Palmas (esp-37): white, cream, yellow, ochre, pink and blue. Render 0.75 and flat 0.85 are survey judgement. No web request was made: survey in the repository and the compiler's own knowledge.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/ESP.md"
+  },
+  "cnr-coloured-low-block": {
+   "description": "The low Canarian block: three storeys of rendered block painted in a strong colour, open terraces, a flat roof used by the top flat.",
+   "evidence": "Census: 62% of buildings of three or more storeys have exactly three; over a third of large buildings date from 1981-2001. Colours from one photograph (esp-37); render 0.80 and flat 0.92 are survey judgement. No web request was made: survey in the repository and the compiler's own knowledge.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/ESP.md"
+  },
+  "cnr-terrera-house": {
+   "description": "One house of a row. A high single storey with a door between two tall windows and a parapet hiding the flat roof: the older town street house.",
+   "evidence": "Census: 42% of residential buildings have one storey, the highest share in Spain. The look is the compiler's knowledge. No web request was made: survey in the repository and the compiler's own knowledge.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/ESP.md"
+  },
+  "cnr-traditional-tiled-house": {
+   "description": "The older and rural house: thick stone walls under white lime, dark basalt showing at the corners, green or dark pine joinery, a timber balcony, and a low four-slope roof of curved tile.",
+   "evidence": "Literature (esp-29) for the pine carpentry; tiled roofs 0.30 of detached houses is survey judgement (0.15 here; the rest in the basalt house and the villa). No web request was made: survey in the repository and the compiler's own knowledge.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/ESP.md"
+  },
+  "cnr-unrendered-block-flats": {
+   "description": "A family-built block of three floors, one flat per floor, left in bare block at the sides and back.",
+   "evidence": "Concrete block 0.07 of apartment walls is survey judgement. No web request was made: survey in the repository and the compiler's own knowledge.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/ESP.md"
+  },
+  "cnr-unrendered-block-house": {
+   "description": "A self-built house left in bare grey block for years, with a flat slab roof waiting for the next floor.",
+   "evidence": "Concrete block 0.12 of detached walls is survey judgement. No web request was made: survey in the repository and the compiler's own knowledge.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/ESP.md"
+  },
+  "cnr-unrendered-block-row-house": {
+   "description": "One house of a row, self-built and extended upward, still in bare grey block, often with a rendered and painted front only.",
+   "evidence": "Concrete block 0.20 of row-house walls is survey judgement. No web request was made: survey in the repository and the compiler's own knowledge.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/ESP.md"
+  },
+  "cnr-white-flat-farmhouse": {
+   "description": "Low white cubic rooms added one to another round a yard, with green or blue joinery and a flat roof that catches rain for the cistern: Lanzarote and Fuerteventura.",
+   "evidence": "Flat 0.55 and render 0.45 of farm buildings are survey judgement; the look is the compiler's knowledge. Close to the Mediterranean pack's regional 'ibiza-farmhouse'. No web request was made: survey in the repository and the compiler's own knowledge.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/ESP.md"
+  }
+ }
+}

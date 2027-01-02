@@ -1,0 +1,57 @@
+<!doctype html>
+<!-- 3DGeo-Tiles tree library gallery (hub #47). SPDX-License-Identifier: AGPL-3.0-or-later
+     Static: reads gallery.json, written with the models by scripts/catalogue/library_gallery.py.
+     CesiumJS from jsDelivr, pinned as in the viewer; no Cesium ion token. -->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>3DGeo-Tiles tree library gallery</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/cesium@1.148.1/Build/Cesium/Widgets/widgets.css">
+  <link rel="stylesheet" href="gallery.css">
+  <script src="https://cdn.jsdelivr.net/npm/cesium@1.148.1/Build/Cesium/Cesium.js"></script>
+</head>
+<body>
+  <div id="cesiumContainer"></div>
+  <aside id="controls" class="panel">
+    <h1>Tree library <span id="version"></span></h1>
+    <section>
+      <h2>Model</h2>
+      <select id="model" aria-label="Zoom to model"><option value="">Overview (all models)</option></select>
+    </section>
+    <section>
+      <h2>Group by</h2>
+      <div id="grouping" class="seg"></div>
+    </section>
+    <section>
+      <h2>Season</h2>
+      <div id="season" class="seg"></div>
+    </section>
+    <section>
+      <h2>Level of detail</h2>
+      <div id="lod" class="seg"></div>
+    </section>
+    <section>
+      <label class="inline"><input id="shadows" type="checkbox"> shadows</label>
+      <label class="inline"><input id="labels" type="checkbox" checked> labels</label>
+      <label class="inline"><input id="solo" type="checkbox"> only the selected model</label>
+    </section>
+    <p class="hint">Beside each model: a 1.8 m figure and a pole banded every metre (red and white; black every 5 m). Click a tree to select it.</p>
+    <p id="status" class="hint">Loading…</p>
+  </aside>
+  <aside id="info" class="panel">
+    <div id="details"><p class="hint">Choose a model in the list, or click a tree.</p></div>
+    <details id="rules">
+      <summary>How the gallery is made</summary>
+      <p id="regionRule"></p>
+      <p id="heightRule"></p>
+      <p>Trees are drawn with the products' own instancing code: the default style's crown colour, autumn at the peak colour of the genus's phenology profile, leaf-off with the leaves left out (evergreen models keep theirs), and the mid-range twins of ADR 0101.</p>
+    </details>
+    <details id="credits">
+      <summary>All texture credits</summary>
+      <div id="allCredits"></div>
+    </details>
+  </aside>
+  <script src="gallery.js"></script>
+</body>
+</html>

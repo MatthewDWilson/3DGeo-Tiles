@@ -1,0 +1,12 @@
+# mda-country (Moldova): version 0.2.0, revised from the survey (MDA.md); draft, not checked by a person
+- Looks: 49 (29 own, 20 shared `intl-`), unchanged: detached 7, attached 5, apartment 7 (2 shared), shop 7 (4 shared), mid-rise 6 (4 shared), tower 5 (4 shared), shed 7 (5 shared), farm 5 (1 shared). Confidence set to medium: house and apartment weights rest on census figures.
+- Change 1, old houses and adobe: `mda-casa-batraneasca` (adobe) .16 to .26, `mda-casa-noua` .22 to .12, modern villa and dark house .08 to .06 (mda-1, mda-3: stone and adobe the main walls; mda-2: 78% of buildings 1946-1990, 4.6% 2001-2010). `no_lidar` houses 76% one storey.
+- Change 2, apartment storeys: `no_lidar` from the 9,800 apartment buildings by storeys (five 30.4%, two 25.8%, nine 10.9%, ten or more 10.9%, tallest 24; mda-2); `mda-bloc-cotilet` .26 to .30, `mda-bloc-doua-etaje` .07 to .14, `mda-bloc-nou` .20 to .14.
+- Change 3, attached houses: `mda-townhouse-nou` .28 to .18, two-family house .30 to .36, market-town house .20 to .24 (only 13% of housing after 1990, mda-8).
+- Strongest sources: NBS census 2014 infographic (mda-1); census 2024 via Logos Press (mda-2, mda-3); Boroushkina and Sapunova 2023 (mda-8).
+- Still judgement: rendered against bare stone, roof forms and coverings, all colours and windows; the shop, office, industrial and farm classes; the wall labels of mda-1 are the compiler's reading.
+- Non-rectangular houses: `mda-casa-noua` (L), `mda-vila-moderna` (L).
+- Regions that would need their own pack: Chișinău (a quarter of the stock, most new blocks and towers); the south and Gagauzia (clay houses, gable ornaments); Transnistria (outside the statistics).
+- Materials missing (from the draft): sawn shell-limestone block (cotileț), drawn as `stone_ashlar`; galvanised sheet roofing (`standing_seam` or `corrugated_metal`).
+- The format cannot express (from the draft): cut sheet-metal eaves and gable ornament; glazed verandas; balconies enclosed piecemeal; windows in a mansard skirt; open-fronted sheds; gates and yard walls.
+- **Confidence set to low when the pack was staged: the census wall-material labels were read from a scrambled text layout, and their split between houses and flats is the compiler's derivation.** Read "medium" above as the compiler's first setting.

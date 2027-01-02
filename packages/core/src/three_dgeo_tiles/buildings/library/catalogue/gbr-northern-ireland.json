@@ -1,0 +1,86 @@
+{
+ "credits": [
+  "3DGeo-Tiles building style library"
+ ],
+ "licence": "CC-BY-4.0",
+ "looks": {
+  "basalt-and-brick-house": {
+   "description": "Two-storey house of near-black basalt rubble with red-brick window and door surrounds, slate roof (County Antrim and the north coast); stands also for the few sandstone and granite houses. The dark house of the region.",
+   "evidence": "Judgement. Weight is the survey's stone share for houses (0.05); the survey does not name the stone. Colours are the survey's where it gives them (themselves judgement from photographs and descriptions); windows, door and sizes are judgement. Written from the survey and general knowledge; no web sources were opened.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/GBR.md"
+  },
+  "belfast-linen-mill": {
+   "description": "Five-storey red-brick spinning mill or linen warehouse with close-set windows, in Belfast and the Lagan and Bann valley towns.",
+   "evidence": "Judgement. Weight is taken from the survey's brick share for industrial buildings (0.30). Colours are the survey's where it gives them (themselves judgement from photographs and descriptions); windows, door and sizes are judgement. Written from the survey and general knowledge; no web sources were opened.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/GBR.md"
+  },
+  "block-and-tin-byre": {
+   "description": "Plain bare-blockwork byre, store or silage shed under a low sheeted roof.",
+   "evidence": "Weight is part of the survey's concrete_block share for farm buildings (0.25), judgement. Colours are the survey's where it gives them (themselves judgement from photographs and descriptions); windows, door and sizes are judgement. Written from the survey and general knowledge; no web sources were opened.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/GBR.md"
+  },
+  "painted-front-terrace": {
+   "description": "One house of a row. Belfast by-law terrace whose brick front has been rendered or painted cream, white or grey, among red-brick neighbours.",
+   "evidence": "Photograph (gbr-65: neighbours painted cream) and survey text. Weight is judgement within the survey's render share for terraces (0.40). Colours are the survey's where it gives them (themselves judgement from photographs and descriptions); windows, door and sizes are judgement. Written from the survey and general knowledge; no web sources were opened.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/GBR.md"
+  },
+  "painted-render-house": {
+   "description": "Detached two-storey house with white or cream painted render, a gabled front wing, concrete tiles or slate: the usual newer house of the wet western side of the UK.",
+   "evidence": "Survey text (painted render; white and cream). Weight is part of the survey's render share for houses, the split within render being judgement. Colours are the survey's where it gives them (themselves judgement from photographs and descriptions); windows, door and sizes are judgement. Written from the survey and general knowledge; no web sources were opened.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/GBR.md"
+  },
+  "pebbledash-bungalow": {
+   "description": "Single-storey house with dashed walls, white, cream or left grey, and a low concrete-tiled roof, with a gabled front wing: the bungalow of rural Northern Ireland and of the Welsh coast and countryside.",
+   "evidence": "Statistics for the type (bungalows 21% of dwellings in Northern Ireland, 11.5% in Wales, gbr-8); the wall finish follows gbr-27 (roughcast and dash usual in rural Ireland). Weight is judgement within the survey's render share. Colours are the survey's where it gives them (themselves judgement from photographs and descriptions); windows, door and sizes are judgement. Written from the survey and general knowledge; no web sources were opened.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/GBR.md"
+  },
+  "pebbledash-council-terrace": {
+   "description": "One house of a row. Council or housing-authority terrace of the inter-war and post-war estates, pebbledashed, plain gabled roof. The national look 'rendered-council-terrace' with the wall material render_pebbledash.",
+   "evidence": "Survey text (post-war public-housing terraces in brick and render; pebbledash from the 1920s, gbr-27). Weight is judgement within the survey's render share for terraces. Colours are the survey's where it gives them (themselves judgement from photographs and descriptions); windows, door and sizes are judgement. Written from the survey and general knowledge; no web sources were opened.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/GBR.md"
+  },
+  "pebbledash-semi": {
+   "description": "Inter-war and post-war semi-detached pair, private or council, pebbledashed all over or above a brick ground floor, hipped roof. The national look 'pebbledash-interwar-semi' with the wall material render_pebbledash.",
+   "evidence": "Literature (gbr-21, gbr-27: pebbledash common from the 1920s). Weight is part of the survey's render share for houses, the split within render being judgement. Colours are the survey's where it gives them (themselves judgement from photographs and descriptions); windows, door and sizes are judgement. Written from the survey and general knowledge; no web sources were opened.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/GBR.md"
+  },
+  "rendered-village-row": {
+   "description": "One house of a row. Plain two-storey roughcast or rendered houses lining the wide main street of a country town or village, each painted its own colour.",
+   "evidence": "Judgement, from the survey's 'rendered rural houses' and gbr-27. Weight is taken from the survey's render share for terraces (0.40). Colours are the survey's where it gives them (themselves judgement from photographs and descriptions); windows, door and sizes are judgement. Written from the survey and general knowledge; no web sources were opened.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/GBR.md"
+  },
+  "ulster-rendered-farmhouse": {
+   "description": "Narrow two-storey farmhouse, one room deep, roughcast and whitewashed, gable chimneys, slate roof, lengthened in a line and with a return at the back.",
+   "evidence": "Literature (gbr-46, gbr-27, gbr-17: small one- and two-storey houses extended in a line). Weight is part of the survey's render share for farm buildings (0.28). Colours are the survey's where it gives them (themselves judgement from photographs and descriptions); windows, door and sizes are judgement. Written from the survey and general knowledge; no web sources were opened.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/GBR.md"
+  },
+  "ulster-stone-barn": {
+   "description": "Two-storey rubble barn with a loft over the byre, bare or whitewashed, basalt in Antrim and sandstone or granite elsewhere, slate or tin roof.",
+   "evidence": "Weight is the survey's stone share for farm buildings (0.17), judgement. Colours are the survey's where it gives them (themselves judgement from photographs and descriptions); windows, door and sizes are judgement. Written from the survey and general knowledge; no web sources were opened.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/GBR.md"
+  },
+  "ulster-stone-town-building": {
+   "description": "Two-storey bank, market house or shop of dressed sandstone, or of basalt with sandstone dressings, hipped slate roof.",
+   "evidence": "Weight is the survey's stone share for shops (0.06), judgement; nothing was found on non-domestic stock in Northern Ireland. Colours are the survey's where it gives them (themselves judgement from photographs and descriptions); windows, door and sizes are judgement. Written from the survey and general knowledge; no web sources were opened.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/GBR.md"
+  },
+  "whitewashed-outbuilding-range": {
+   "description": "Long single-storey byre and store, whitewashed rubble or roughcast, under corrugated iron painted red oxide or green, or slate.",
+   "evidence": "Literature (gbr-46). Weight is part of the survey's render share for farm buildings (0.28); the red-oxide roof is the survey's #8a5a44 share. Colours are the survey's where it gives them (themselves judgement from photographs and descriptions); windows, door and sizes are judgement. Written from the survey and general knowledge; no web sources were opened.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/GBR.md"
+  }
+ }
+}

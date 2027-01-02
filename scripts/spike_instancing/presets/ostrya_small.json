@@ -1,0 +1,58 @@
+{
+  "_note": "Hop-hornbeam, small or young tree (American hop-hornbeam / ironwood, Ostrya virginiana, a small understorey and street tree, and young O. carpinifolia): EZ-Tree 'Oak Medium' scaled down, a straight central leader to the top, 9 long, near-horizontal limbs (68 deg) from 28% of the trunk with slightly drooping tips (force -0.015), short second-order branches and small leaves (size 1.4, 8 per twig): an open, broadly pyramidal to rounded crown with visible tiers (geom.py H/W 1.32), widest at ~27% of height. Trunk sections cut to 8 to stay under the 12,000-triangle small budget. Seed 12345.",
+  "branch": {
+    "levels": 3,
+    "length": {
+      "0": 14,
+      "1": 7,
+      "2": 4,
+      "3": 2.5
+    },
+    "radius": {
+      "0": 0.7,
+      "1": 0.5,
+      "2": 0.6,
+      "3": 0.7
+    },
+    "start": {
+      "1": 0.28,
+      "2": 0.15,
+      "3": 0.15
+    },
+    "angle": {
+      "1": 68,
+      "2": 48,
+      "3": 40
+    },
+    "children": {
+      "0": 9,
+      "1": 4,
+      "2": 3
+    },
+    "gnarliness": {
+      "0": 0.02,
+      "1": 0.08,
+      "2": 0.12,
+      "3": 0.1
+    },
+    "force": {
+      "strength": -0.015
+    },
+    "twist": {
+      "0": 0.0,
+      "1": 0.05
+    },
+    "sections": {
+      "0": 8,
+      "1": 5,
+      "2": 3,
+      "3": 1
+    }
+  },
+  "leaves": {
+    "count": 8,
+    "size": 1.4,
+    "angle": 40,
+    "start": 0.15
+  }
+}

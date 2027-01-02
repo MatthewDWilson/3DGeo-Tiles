@@ -1,0 +1,45 @@
+{
+  "_note": "Young kahikatea (D. dacrydioides), the common planted park/street size, about 6-10 m: EZ-Tree 'Pine Small' (evergreen, one branch level), a dead-straight leader, 72 short near-horizontal branches (80 deg) from 12% of the height with a slight downward force for the soft drooping juvenile foliage, many small leaf cards (25 per branch, size 0.5). Narrow cone with foliage nearly to the ground, H/W ~2.3. Seed 12345.",
+  "branch": {
+    "levels": 1,
+    "length": {
+      "0": 8,
+      "1": 1.7
+    },
+    "radius": {
+      "0": 0.2,
+      "1": 0.45
+    },
+    "angle": {
+      "1": 80
+    },
+    "children": {
+      "0": 72
+    },
+    "start": {
+      "1": 0.12
+    },
+    "gnarliness": {
+      "0": 0,
+      "1": 0.08
+    },
+    "force": {
+      "strength": -0.006
+    },
+    "sections": {
+      "0": 8,
+      "1": 5
+    },
+    "segments": {
+      "0": 6,
+      "1": 4
+    }
+  },
+  "leaves": {
+    "count": 25,
+    "size": 0.5,
+    "sizeVariance": 0.3,
+    "angle": 50,
+    "start": 0.05
+  }
+}

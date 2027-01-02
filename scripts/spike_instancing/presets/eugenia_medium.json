@@ -1,0 +1,73 @@
+{
+  "_note": "Eugenia medium: a mature pitanga / Surinam cherry tree (E. uniflora, the commonest Eugenia in the inventories: Buenos Aires, Barcelona, Valencia; also E. involucrata, E. pungens, E. brasiliensis, E. pyriformis), about 5-10 m: EZ-Tree 'Oak Medium' in evergreen growth mode (domed top), a short, slightly crooked trunk (crown base ~0.2 H), 16 limbs at 50 deg from 12% of the trunk, dense twigs and many small leaf cards (size 0.6): a dense, rounded, small-leaved evergreen crown about as wide as tall (W/H ~0.95). Seed 12345.",
+  "type": "evergreen",
+  "branch": {
+    "levels": 3,
+    "length": {
+      "0": 10,
+      "1": 10,
+      "2": 5,
+      "3": 2.5
+    },
+    "start": {
+      "1": 0.12,
+      "2": 0.08,
+      "3": 0.05
+    },
+    "angle": {
+      "1": 50,
+      "2": 50,
+      "3": 45
+    },
+    "children": {
+      "0": 16,
+      "1": 6,
+      "2": 5
+    },
+    "radius": {
+      "0": 0.7,
+      "1": 0.55,
+      "2": 0.6,
+      "3": 0.6
+    },
+    "sections": {
+      "0": 8,
+      "1": 5,
+      "2": 3,
+      "3": 1
+    },
+    "segments": {
+      "0": 7,
+      "1": 4,
+      "2": 3,
+      "3": 3
+    },
+    "gnarliness": {
+      "0": 0.15,
+      "1": 0.18,
+      "2": 0.2,
+      "3": 0.1
+    },
+    "twist": {
+      "0": 0.05,
+      "1": 0.05,
+      "2": 0,
+      "3": 0
+    },
+    "force": {
+      "direction": {
+        "x": 0,
+        "y": 1,
+        "z": 0
+      },
+      "strength": 0.004
+    }
+  },
+  "leaves": {
+    "count": 7,
+    "size": 0.6,
+    "start": 0.0,
+    "angle": 40,
+    "sizeVariance": 0.3
+  }
+}

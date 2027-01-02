@@ -1,0 +1,179 @@
+{
+ "name": "ponsonby_post_office",
+ "title": "Ponsonby Post Office (former)",
+ "city": "Auckland",
+ "country": "NZL",
+ "completed": 1913,
+ "ids": {
+  "osm": [
+   "w396304581"
+  ],
+  "wikidata": "Q79303607",
+  "overture": [
+   "8d7bb912-c3b8-452f-9f76-9a43fc08ca11"
+  ]
+ },
+ "anchor": {
+  "lon": 174.7445503,
+  "lat": -36.8472427,
+  "region": "nz",
+  "horizontal_crs": "EPSG:2193",
+  "easting": 1755540.0,
+  "northing": 5920653.0,
+  "vertical_crs": "EPSG:7839",
+  "height_m": 53.0,
+  "height_reference": "NZVD2016; about 0.8 m below the ground at the entrance and about 1 m above it at the far end of the south side, by the LiDAR of 2024: the street falls to the east",
+  "method": "A whole-metre point inside the building. The directions come from the map outline, checked against the walls in LiDAR"
+ },
+ "height_m": 24.97,
+ "model_licence": "CC-BY-4.0",
+ "model_credit": "3DGeo-Tiles building models",
+ "capture_method": "Measured from LiDAR and modelled in code.",
+ "made_by": "Written as code by the project's docs agent (Claude Opus 5.6) from the inputs listed here, 2 January 2027. No other 3D model was used or opened.",
+ "inputs": [
+  {
+   "kind": "lidar",
+   "title": "Auckland Part 1, New Zealand 2024 LiDAR (NZ24_Auckland), tile CL2_BA31_2024_1000_3650",
+   "author": "Ministry for the Environment, Regional Software Holdings Limited, Toitū Te Whenua Land Information New Zealand (2025); collected by Woolpert, distributed by OpenTopography and LINZ",
+   "licence": "CC-BY-4.0",
+   "url": "https://doi.org/10.5069/G9HH6H8T",
+   "date": "2024-05-17 UTC (from the time stamps of the points)",
+   "used_for": "the plan, the walls' directions, the roofs, the tower and the heights; the points from which the cameras of the photographs were worked out"
+  },
+  {
+   "kind": "photograph",
+   "title": "Ponsonby Post Office (former), corner view, upright.jpg",
+   "author": "Bjankuloski06",
+   "licence": "CC-BY-4.0",
+   "url": "https://commons.wikimedia.org/wiki/File:Ponsonby_Post_Office_(former),_corner_view,_upright.jpg",
+   "date": "2026-10-28",
+   "used_for": "measured, with its camera worked out from LiDAR together with the other two: the entrance front, the north-west side and the tower; colours",
+   "sha1": "6b88a27e1c19415199a5bb1fbff2ef6bdc1e1425"
+  },
+  {
+   "kind": "photograph",
+   "title": "Ponsonby Post Office (former), corner view, landscape.jpg",
+   "author": "Bjankuloski06",
+   "licence": "CC-BY-4.0",
+   "url": "https://commons.wikimedia.org/wiki/File:Ponsonby_Post_Office_(former),_corner_view,_landscape.jpg",
+   "date": "2026-10-28",
+   "used_for": "measured, with its camera worked out from LiDAR together with the other two: the entrance front and the tower",
+   "sha1": "c94dc9059b8e78b21cbfdf30f0825a11f18f0984"
+  },
+  {
+   "kind": "photograph",
+   "title": "Three Lamps in Ponsonby.jpg",
+   "author": "itravelNZ® - New Zealand in your pocket™",
+   "licence": "CC-BY-2.0",
+   "url": "https://commons.wikimedia.org/wiki/File:Three_Lamps_in_Ponsonby.jpg",
+   "date": "2012-09-04",
+   "used_for": "measured, with its camera worked out from LiDAR together with the other two: the south side, the tower's south face and the flagpole",
+   "sha1": "38f1f3437b2ceca83270aece41ef82de06fb23f4"
+  },
+  {
+   "kind": "photograph",
+   "title": "Ponsonby Post and Telegraph Office (21677397171).jpg",
+   "author": "William Archer Price (published by the National Library of New Zealand on Flickr Commons)",
+   "licence": "public domain",
+   "url": "https://commons.wikimedia.org/wiki/File:Ponsonby_Post_and_Telegraph_Office_(21677397171).jpg",
+   "date": "1912–1930",
+   "used_for": "looked at, not measured: the entrance and the north-west side as built. Taken between 1912 and 1930, and published by the National Library of New Zealand with no known copyright restrictions; its age alone puts it in the public domain in New Zealand",
+   "sha1": "f1f582247efd6718408a9155e585e3e575d11b48"
+  },
+  {
+   "kind": "photograph",
+   "title": "Ponsonby Post Office 6284.jpg",
+   "author": "Traumnovelle",
+   "licence": "CC0-1.0",
+   "url": "https://commons.wikimedia.org/wiki/File:Ponsonby_Post_Office_6284.jpg",
+   "date": "2024-09-28",
+   "used_for": "looked at, not measured: the upper windows and the columns beside them",
+   "sha1": "12cd831f91036a7b8a3cb45916ae953682abb502"
+  },
+  {
+   "kind": "photograph",
+   "title": "Ponsonby Post Office 6321.jpg",
+   "author": "Traumnovelle",
+   "licence": "CC0-1.0",
+   "url": "https://commons.wikimedia.org/wiki/File:Ponsonby_Post_Office_6321.jpg",
+   "date": "2024-09-28",
+   "used_for": "looked at, not measured: the small arched gable",
+   "sha1": "de1179ce105107e2801945cc9f82ba0ef13d78fc"
+  },
+  {
+   "kind": "photograph",
+   "title": "Ponsonby Post Office 6322.jpg",
+   "author": "Traumnovelle",
+   "licence": "CC0-1.0",
+   "url": "https://commons.wikimedia.org/wiki/File:Ponsonby_Post_Office_6322.jpg",
+   "date": "2024-09-28",
+   "used_for": "looked at, not measured: the arched windows of the ground floor",
+   "sha1": "ba7c8b832b8f3a57b8933e12bccecd66e2889247"
+  },
+  {
+   "kind": "photograph",
+   "title": "Ponsonby Post Office 6323.jpg",
+   "author": "Traumnovelle",
+   "licence": "CC0-1.0",
+   "url": "https://commons.wikimedia.org/wiki/File:Ponsonby_Post_Office_6323.jpg",
+   "date": "2024-09-28",
+   "used_for": "looked at, not measured: a pier, a column and the blocks under the cornice",
+   "sha1": "988f2bdae0eee3e6bf46dcccaecf8239ba6937f0"
+  },
+  {
+   "kind": "photograph",
+   "title": "Ponsonby Bar And Clocktower.jpg",
+   "author": "Ingolfson",
+   "licence": "public domain",
+   "url": "https://commons.wikimedia.org/wiki/File:Ponsonby_Bar_And_Clocktower.jpg",
+   "date": "2007-10-20",
+   "used_for": "looked at, not measured: the north-west side in 2007",
+   "sha1": "eb74c248dadbe9a09e0f0e98e019c9e5bf9ba062"
+  }
+ ],
+ "accuracy": [
+  "3,213 LiDAR points of 2024 on the roofs, the parapets and the tower: a median of 0.03 m and an RMSE of 0.12 m, measured in any direction; 90% are within 0.15 m. The model was shaped from the same points, so this isn't an independent test. Points on the flag are left out.",
+  "The entrance front and the tower: about 0.05 m, from three photographs solved together. The north-west side: about 0.1 m, from one direction only.",
+  "The south side: about 0.1 m for the first two bays. The narrow third bay and the last one are good to about 0.3 m, because a tree hides most of them in the photograph of 2012 and the two of 2026 see this side at a sharp slant. The far corner is held to LiDAR.",
+  "Not seen in an open photograph: the two sides at the back, which are plain walls in the model with heights from LiDAR, and the tower's north and east faces, which are copied from the other two.",
+  "The ornament is simplified: garlands and capitals are plain shapes.",
+  "Left out: the royal arms over the entrance (a plain oval stands in their place), the name over the windows, the year over the door, the clocks' hands, the flag, the awnings, the signs and plaques, the lamps and the fence. The windows are plain glass, without the pattern on two of them.",
+  "The height is that of the top of the flagpole. The ball on the dome is at 21.5 m and the parapets at 12.7 to 13.5 m. All heights count from the anchor."
+ ],
+ "rights": {
+  "architects": [
+   {
+    "name": "John Campbell",
+    "died": 1942,
+    "note": "Named as the architect by Heritage New Zealand (List No. 628), which gives 1857 to 1942. He was an architect of the Public Works Department, and the first Government Architect from 1909. The builder was L. McKinstry."
+   }
+  ],
+  "design_copyright": "Expired. Campbell died in 1942, which is past New Zealand's term (life plus 50 years) and the policy's test, life plus 70. If the design counts as made for the Crown, by Campbell or by others in his department, the term is 100 years from the making of the work. The building dates from 1912 and the clock tower from 1913, so that term is over too. Heritage New Zealand lists one later change that may show outside, a structural upgrade and refurbishment in 2012, and names no designer for it. A photograph taken before 1930 shows the same fronts as today. If anything of 2012 were in copyright, the building stands in the open as a work of architecture, and freedom of panorama is the ground for that, as the owner of the project accepted for other buildings.",
+  "panorama_table": "Wikimedia Commons, Freedom of panorama table, New Zealand, Buildings: yes (read 31 December 2026). Needed only for later parts.",
+  "heritage_law": "On the New Zealand Heritage List as No. 628, Ponsonby Post Office (Former), Historic Place Category 1, entered 2 July 1987. A listing covers work on the building, not models of it.",
+  "trademarks": "Not searched yet. The New Zealand register asks for a captcha, and we don't get round those. The project's owner makes the search by hand (row T69 of issue #361).",
+  "other": "A bar and restaurant and a clinic use the building, as the signs in the photographs of 2026 show. The model has none of their names or signs, and leaves out the royal arms. Heritage New Zealand's entry has a heading for associated iwi, hapū and whānau, with nothing under it, and says nothing about Māori history here.",
+  "owner_terms": "Heritage New Zealand's entry doesn't name the owner, and lists the access as private. It gives no rules about photographs. We took no photographs there; we used other people's open photographs, taken from the streets.",
+  "archived": "Copies of the photographs' licence details, read on 2 January 2027, are kept by the docs agent outside the repository."
+ },
+ "decision": {
+  "outcome": "use with conditions",
+  "design": "expired",
+  "opt_in": true,
+  "remove_on_request": true,
+  "release_alone": "after letters",
+  "conditions": [
+   "A letter goes to the building's owner before the model is released on its own, for example on Zenodo.",
+   "The building's name and shape are not used in the project's branding, product names, logos or thumbnails, and nothing suggests that its owner endorses the project."
+  ],
+  "filled_by": "docs agent, 2 January 2027",
+  "approved_by": "The project's owner, in general: 'I would like us to do a range of models for key buildings' (hub #65, 22:16 UTC 30 December 2026). For this model and the seven others in its batch, confirmed on 3 January 2027: 'Please do the merge of those 8 additional models - my approval for those was the last message I sent'.",
+  "second_check": "Passed. styles agent, 2 January 2027. Rights and sources checked against Heritage New Zealand's entry, read word for word; the licence and sha1 of the nine Wikimedia Commons photographs confirmed on Commons (three CC BY, four CC0, two public domain).",
+  "open_points": [
+   "Who designed the outside work of 2012, if there was any, isn't known. The letter asks.",
+   "Before the model is released on its own, the letter asks which iwi or hapū hold mana whenua here, and asks them whether they object; the project's owner decides with their answer.",
+   "The search of New Zealand's trade mark register, which the project's owner makes (row T69 of issue #361)."
+  ]
+ },
+ "checked": "2027-01-02"
+}

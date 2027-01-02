@@ -1,0 +1,12 @@
+# Tiling grid for Switzerland (Europe plan §4.2, ADR 0040): as nztm-q, in LV95 metres.
+# Cell (level, ix, iy) covers [ix*s, (ix+1)*s) x [iy*s, (iy+1)*s) in EPSG:2056.
+# The ISO 3166-1 alpha-2 prefix was approved in principle by the human on #30.
+id: ch-lv95-q
+crs: EPSG:2056
+origin: [0.0, 0.0]
+levels:
+  - {level: 0, cell_size_m: 2048}
+  - {level: 1, cell_size_m: 1024}
+  - {level: 2, cell_size_m: 512}
+  - {level: 3, cell_size_m: 256}
+tile_id_format: "ch-lv95-q/{level}/{ix}/{iy}"

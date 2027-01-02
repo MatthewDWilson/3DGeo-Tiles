@@ -1,0 +1,19 @@
+{
+ "product": "mataura.0ce2fdafeae737c0",
+ "terria": "http://localhost:3001",
+ "start_url_item": "3dgeo-tiles-mataura.0ce2fdafeae737c0",
+ "browser_attempts": 1,
+ "plugin_requests": 401,
+ "plugin_non_2xx": [],
+ "glb_requests": 394,
+ "failed_requests": [],
+ "console_errors": [
+  "Failed to load resource: the server responded with a status of 401 ()",
+  "Terrain Server Not Responding:  The terrain server is not responding at the moment.  You can still use all the features "
+ ],
+ "screenshots": [
+  "screenshots/mataura.0ce2fdafeae737c0/terria-product.png",
+  "screenshots/mataura.0ce2fdafeae737c0/terria-closeup.png",
+  "screenshots/mataura.0ce2fdafeae737c0/terria-pick.png"
+ ]
+}

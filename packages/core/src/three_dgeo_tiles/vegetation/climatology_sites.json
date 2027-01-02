@@ -1,0 +1,246 @@
+{
+ "version": "1.0.0",
+ "note": "ERA5 1991-2020 monthly mean 2 m temperature at each test site's AOI centroid, from the Open-Meteo archive API (daily temperature_2m_mean, GMT days, averaged per calendar month); CC BY 4.0, Copernicus C3S. Fetched 2026-12-21 by three_dgeo_tiles.climatology.fetch (ADR 0103).",
+ "sites": [
+  {
+   "name": "auckland-central",
+   "lat": -36.8709,
+   "lon": 174.7615,
+   "monthly_c": [
+    18.94,
+    19.51,
+    18.11,
+    16.1,
+    14.01,
+    12.06,
+    11.06,
+    11.21,
+    12.28,
+    13.64,
+    15.21,
+    17.39
+   ],
+   "source": "ERA5 1991-2020 monthly means at 36.87 S, 174.76 E (Open-Meteo archive API, CC BY 4.0; Copernicus C3S)"
+  },
+  {
+   "name": "burlington-new-north-end",
+   "lat": 44.503,
+   "lon": -73.249,
+   "monthly_c": [
+    -6.64,
+    -5.6,
+    -0.95,
+    5.87,
+    12.96,
+    18.2,
+    21.38,
+    20.86,
+    16.91,
+    10.1,
+    3.8,
+    -2.1
+   ],
+   "source": "ERA5 1991-2020 monthly means at 44.50 N, 73.25 W (Open-Meteo archive API, CC BY 4.0; Copernicus C3S)"
+  },
+  {
+   "name": "catalina-foothills",
+   "lat": 32.315,
+   "lon": -110.914,
+   "monthly_c": [
+    10.62,
+    12.41,
+    16.18,
+    20.39,
+    25.49,
+    30.81,
+    31.1,
+    30.13,
+    27.86,
+    22.31,
+    15.64,
+    10.3
+   ],
+   "source": "ERA5 1991-2020 monthly means at 32.31 N, 110.91 W (Open-Meteo archive API, CC BY 4.0; Copernicus C3S)"
+  },
+  {
+   "name": "christchurch-central",
+   "lat": -43.5315,
+   "lon": 172.6361,
+   "monthly_c": [
+    16.75,
+    16.66,
+    14.82,
+    12.03,
+    9.48,
+    6.69,
+    5.93,
+    7.1,
+    9.15,
+    11.13,
+    13.04,
+    15.42
+   ],
+   "source": "ERA5 1991-2020 monthly means at 43.53 S, 172.64 E (Open-Meteo archive API, CC BY 4.0; Copernicus C3S)"
+  },
+  {
+   "name": "franz-josef",
+   "lat": -43.3882,
+   "lon": 170.1823,
+   "monthly_c": [
+    14.63,
+    14.83,
+    13.31,
+    11.02,
+    8.85,
+    6.46,
+    5.68,
+    6.43,
+    7.84,
+    9.31,
+    10.96,
+    13.19
+   ],
+   "source": "ERA5 1991-2020 monthly means at 43.39 S, 170.18 E (Open-Meteo archive API, CC BY 4.0; Copernicus C3S)"
+  },
+  {
+   "name": "kaiapoi",
+   "lat": -43.3826,
+   "lon": 172.6526,
+   "monthly_c": [
+    16.5,
+    16.42,
+    14.62,
+    11.87,
+    9.34,
+    6.55,
+    5.8,
+    6.99,
+    9.02,
+    10.98,
+    12.84,
+    15.18
+   ],
+   "source": "ERA5 1991-2020 monthly means at 43.38 S, 172.65 E (Open-Meteo archive API, CC BY 4.0; Copernicus C3S)"
+  },
+  {
+   "name": "luxembourg-central",
+   "lat": 49.61,
+   "lon": 6.1325,
+   "monthly_c": [
+    1.57,
+    2.1,
+    5.21,
+    8.78,
+    12.76,
+    15.98,
+    18.07,
+    17.84,
+    14.05,
+    10.03,
+    5.44,
+    2.41
+   ],
+   "source": "ERA5 1991-2020 monthly means at 49.61 N, 6.13 E (Open-Meteo archive API, CC BY 4.0; Copernicus C3S)"
+  },
+  {
+   "name": "northland-rural",
+   "lat": -35.4575,
+   "lon": 173.4484,
+   "monthly_c": [
+    19.34,
+    19.93,
+    18.63,
+    16.88,
+    15.02,
+    13.25,
+    12.35,
+    12.32,
+    13.21,
+    14.33,
+    15.75,
+    17.86
+   ],
+   "source": "ERA5 1991-2020 monthly means at 35.46 S, 173.45 E (Open-Meteo archive API, CC BY 4.0; Copernicus C3S)"
+  },
+  {
+   "name": "ottawa-rockcliffe",
+   "lat": 45.449,
+   "lon": -75.6775,
+   "monthly_c": [
+    -9.75,
+    -8.23,
+    -2.58,
+    5.23,
+    13.05,
+    18.28,
+    20.92,
+    20.01,
+    15.94,
+    8.91,
+    2.09,
+    -4.85
+   ],
+   "source": "ERA5 1991-2020 monthly means at 45.45 N, 75.68 W (Open-Meteo archive API, CC BY 4.0; Copernicus C3S)"
+  },
+  {
+   "name": "porirua",
+   "lat": -41.1338,
+   "lon": 174.8404,
+   "monthly_c": [
+    16.9,
+    17.25,
+    15.93,
+    14.02,
+    12.39,
+    10.53,
+    9.68,
+    9.9,
+    10.97,
+    12.2,
+    13.52,
+    15.54
+   ],
+   "source": "ERA5 1991-2020 monthly means at 41.13 S, 174.84 E (Open-Meteo archive API, CC BY 4.0; Copernicus C3S)"
+  },
+  {
+   "name": "tucson-central",
+   "lat": 32.218,
+   "lon": -110.978,
+   "monthly_c": [
+    11.13,
+    12.89,
+    16.64,
+    20.77,
+    25.75,
+    31.02,
+    31.58,
+    30.8,
+    28.46,
+    22.8,
+    16.19,
+    10.82
+   ],
+   "source": "ERA5 1991-2020 monthly means at 32.22 N, 110.98 W (Open-Meteo archive API, CC BY 4.0; Copernicus C3S)"
+  },
+  {
+   "name": "zurich-central",
+   "lat": 47.372,
+   "lon": 8.545,
+   "monthly_c": [
+    1.33,
+    2.03,
+    5.57,
+    9.23,
+    13.46,
+    17.15,
+    19.15,
+    19.09,
+    14.96,
+    10.7,
+    5.42,
+    2.14
+   ],
+   "source": "ERA5 1991-2020 monthly means at 47.37 N, 8.54 E (Open-Meteo archive API, CC BY 4.0; Copernicus C3S)"
+  }
+ ]
+}

@@ -1,0 +1,253 @@
+"""Where grass and tussock tufts stand (ADR 0135): pure placement, no files.
+
+A style's ``groundcover.tufts.by_land`` lists, for a land class, the library models that
+grow there. Each entry is scattered on its own lattice, anchored at the origin of the
+processing CRS, so a tuft's place depends only on the style, the land class, the model
+and the lattice cell: not on the tile, the AOI or the order of anything.
+
+Every random choice is a hash of the lattice cell and a salt drawn from the style's seed
+for that land class and model (a named stream), so nothing here reads a shared stream.
+"""
+
+from __future__ import annotations
+
+from collections.abc import Callable, Mapping, Sequence
+from dataclasses import dataclass
+from typing import Any
+
+import numpy as np
+import numpy.typing as npt
+import shapely
+from shapely.geometry.base import BaseGeometry
+
+#: Bump when placement changes, so that cached layers are rebuilt.
+PLACEMENT_VERSION = "2"
+#: The zone beside water (not a land class): ``by_land`` may list it like one.
+WATER_EDGE = "water_edge"
+#: How an entry's tufts are arranged.
+CLUMPS = ("single", "grid", "drift", "group")
+#: Tufts are written at the leaf tile level and this many levels below it.
+DETAIL_LEVELS = 2
+#: Side of the coarse cells of a drift's on-and-off pattern.
+DRIFT_M = 7.0
+#: Members of a loose group, and how far from its centre they stand (in spacings).
+GROUP_MEMBERS = (3, 7)
+GROUP_RADIUS = 1.2
+
+U64 = np.uint64
+_MASK = (1 << 64) - 1
+
+Floats = npt.NDArray[np.float64]
+
+
+@dataclass(frozen=True)
+class Tufts:
+    """The tufts of one land class and model."""
+
+    land: str
+    model: str
+    x: Floats
+    y: Floats
+    yaw: Floats  # radians
+    scale: Floats
+    #: A stable number in [0, 1) for each tuft: thinning keeps the lowest.
+    order: Floats
+    #: Another, for choices made later (the flowering variant, the season's jitter).
+    pick: Floats
+
+    def __len__(self) -> int:
+        return len(self.x)
+
+    def take(self, keep: npt.NDArray[Any]) -> Tufts:
+        return Tufts(
+            self.land, self.model, self.x[keep], self.y[keep], self.yaw[keep],
+            self.scale[keep], self.order[keep], self.pick[keep],
+        )  # fmt: skip
+
+
+def settings(spec: Mapping[str, Any]) -> dict[str, Any]:
+    """A style's ``groundcover`` section with its defaults filled in."""
+    tufts = spec.get("tufts") or {}
+    return {
+        "by_land": {k: [dict(e) for e in v] for k, v in (tufts.get("by_land") or {}).items()},
+        "flowering_share": dict(tufts.get("flowering_share") or {}),
+        "max_per_tile": int(tufts.get("max_per_tile", 400)),
+        "max_per_site": int(tufts.get("max_per_site", 60_000)),
+        "max_triangles_per_tile": int(tufts.get("max_triangles_per_tile", 12_000)),
+        "tall_clear_m": float(tufts.get("tall_clear_m", 1.5)),
+        "junction_clear_m": float(tufts.get("junction_clear_m", 12.0)),
+        "clear_m": float(tufts.get("clear_m", 0.4)),
+        "water_edge_m": float(tufts.get("water_edge_m", 3.0)),
+        "scale": tuple(float(v) for v in tufts.get("scale", (0.8, 1.2))),
+        "far_share": float(tufts.get("far_share", 0.1)),
+    }
+
+
+def _mix(v: npt.NDArray[np.uint64]) -> npt.NDArray[np.uint64]:
+    """splitmix64's finaliser: a well-mixed 64-bit hash of each value."""
+    with np.errstate(over="ignore"):
+        v = (v ^ (v >> U64(30))) * U64(0xBF58476D1CE4E5B9)
+        v = (v ^ (v >> U64(27))) * U64(0x94D049BB133111EB)
+        return v ^ (v >> U64(31))
+
+
+def cell_hash(
+    ix: npt.NDArray[np.int64], iy: npt.NDArray[np.int64], salt: int, stream: int = 0
+) -> Floats:
+    """A number in [0, 1) for each lattice cell, the same on every machine."""
+    with np.errstate(over="ignore"):
+        a = ix.astype(np.int64).view(U64) * U64(0x9E3779B97F4A7C15)
+        b = iy.astype(np.int64).view(U64) * U64(0xC2B2AE3D27D4EB4F)
+        s = U64((salt + stream * 0xD6E8FEB86659FD93) & _MASK)
+        h = _mix(_mix(a ^ s) + b)
+    return np.asarray((h >> U64(11)).astype(np.float64) / float(1 << 53), dtype=np.float64)
+
+
+def _drift(x: Floats, y: Floats, salt: int) -> Floats:
+    """Smooth noise in [0, 1): where it is high a drift stands."""
+    gx, gy = x / DRIFT_M, y / DRIFT_M
+    x0, y0 = np.floor(gx).astype(np.int64), np.floor(gy).astype(np.int64)
+    fx, fy = gx - x0, gy - y0
+    fx, fy = fx * fx * (3 - 2 * fx), fy * fy * (3 - 2 * fy)
+    c00 = cell_hash(x0, y0, salt, 7)
+    c10 = cell_hash(x0 + 1, y0, salt, 7)
+    c01 = cell_hash(x0, y0 + 1, salt, 7)
+    c11 = cell_hash(x0 + 1, y0 + 1, salt, 7)
+    out: Floats = (c00 * (1 - fx) + c10 * fx) * (1 - fy) + (c01 * (1 - fx) + c11 * fx) * fy
+    return out
+
+
+def scatter(
+    zone: BaseGeometry,
+    land: str,
+    entry: Mapping[str, Any],
+    salt: int,
+    scale: tuple[float, float] = (0.8, 1.2),
+) -> Tufts:
+    """One entry's tufts inside ``zone``.
+
+    ``entry``: ``model``, ``weight`` (the share of lattice cells that hold a tuft, or of
+    group centres that hold a group), ``spacing_m`` and ``clump``."""
+    model = str(entry["model"])
+    spacing = float(entry["spacing_m"])
+    weight = float(entry.get("weight", 1.0))
+    clump = str(entry.get("clump", "single"))
+    if clump not in CLUMPS:
+        raise ValueError(f"groundcover: unknown clump {clump!r} (one of {', '.join(CLUMPS)})")
+    if spacing <= 0:
+        raise ValueError("groundcover: spacing_m must be positive")
+    empty = np.zeros(0)
+    none = Tufts(land, model, empty, empty, empty, empty, empty, empty)
+    if zone.is_empty or weight <= 0:
+        return none
+    step = spacing * 4.0 if clump == "group" else spacing
+    x0, y0, x1, y1 = zone.bounds
+    reach = spacing * GROUP_RADIUS if clump == "group" else 0.0
+    ixs = np.arange(int(np.floor((x0 - reach) / step)), int(np.floor((x1 + reach) / step)) + 1)
+    iys = np.arange(int(np.floor((y0 - reach) / step)), int(np.floor((y1 + reach) / step)) + 1)
+    ix, iy = (a.ravel() for a in np.meshgrid(ixs, iys, indexing="ij"))
+    keep = cell_hash(ix, iy, salt, 1) < weight
+    ix, iy = ix[keep], iy[keep]
+    jitter = 0.25 if clump == "grid" else 0.9
+    x = (ix + 0.5 + (cell_hash(ix, iy, salt, 2) - 0.5) * jitter) * step
+    y = (iy + 0.5 + (cell_hash(ix, iy, salt, 3) - 0.5) * jitter) * step
+    if clump == "drift":
+        on = _drift(x, y, salt) > 0.5
+        ix, iy, x, y = ix[on], iy[on], x[on], y[on]
+    member = np.zeros(len(ix), dtype=np.int64)
+    if clump == "group":
+        lo, hi = GROUP_MEMBERS
+        n = lo + np.floor(cell_hash(ix, iy, salt, 4) * (hi - lo + 1)).astype(np.int64)
+        idx = np.repeat(np.arange(len(ix)), n)
+        member = np.concatenate([np.arange(k) for k in n]) if len(n) else member
+        ix, iy = ix[idx], iy[idx]
+        ang = cell_hash(ix * 16 + member, iy, salt, 5) * 2 * np.pi
+        rad = np.sqrt(cell_hash(ix * 16 + member, iy, salt, 6)) * spacing * GROUP_RADIUS
+        x, y = x[idx] + rad * np.cos(ang), y[idx] + rad * np.sin(ang)
+    inside = shapely.contains_xy(zone, x, y)
+    ix, iy, x, y, member = ix[inside], iy[inside], x[inside], y[inside], member[inside]
+    key = ix * 16 + member
+    lo_s, hi_s = scale
+    return Tufts(
+        land,
+        model,
+        x,
+        y,
+        cell_hash(key, iy, salt, 8) * 2 * np.pi,
+        lo_s + cell_hash(key, iy, salt, 9) * (hi_s - lo_s),
+        cell_hash(key, iy, salt, 10),
+        cell_hash(key, iy, salt, 11),
+    )
+
+
+def keep_tall_clear(tufts: Tufts, keep_out: BaseGeometry) -> Tufts:
+    """A tall model's tufts without those inside ``keep_out`` (kerbs and junctions)."""
+    if keep_out.is_empty or not len(tufts):
+        return tufts
+    return tufts.take(~shapely.contains_xy(keep_out, tufts.x, tufts.y))
+
+
+def thin_site(groups: Sequence[Tufts], max_per_site: int) -> tuple[list[Tufts], int]:
+    """Thin every group by the same share, so the site holds at most ``max_per_site``.
+    Returns the groups and how many tufts were dropped."""
+    total = sum(len(g) for g in groups)
+    if total <= max_per_site:
+        return list(groups), 0
+    order = np.sort(np.concatenate([g.order for g in groups]))
+    cut = float(order[max_per_site])  # the lowest ``max_per_site`` stay
+    out = [g.take(g.order < cut) for g in groups]
+    return out, total - sum(len(g) for g in out)
+
+
+def thin_tile(
+    order: Floats, triangles: npt.NDArray[np.int64], max_count: int, max_triangles: int
+) -> npt.NDArray[np.bool_]:
+    """Which of a tile's tufts stay: those with the lowest ``order``, as many as fit the
+    count and the triangle budget. The tufts that go are spread through the tile."""
+    rank = np.argsort(order, kind="stable")
+    fits = np.cumsum(triangles[rank]) <= max_triangles
+    n = min(max_count, int(fits.sum()))
+    keep = np.zeros(len(order), dtype=bool)
+    keep[rank[:n]] = True
+    return keep
+
+
+def junctions(lines: Sequence[BaseGeometry], min_ways: int = 3) -> list[tuple[float, float]]:
+    """Points where at least ``min_ways`` street ends meet."""
+    count: dict[tuple[float, float], int] = {}
+    for g in lines:
+        for part in getattr(g, "geoms", [g]):
+            cs = list(part.coords)
+            for c in (cs[0], cs[-1]):
+                k = (round(float(c[0]), 1), round(float(c[1]), 1))
+                count[k] = count.get(k, 0) + 1
+    return sorted(k for k, n in count.items() if n >= min_ways)
+
+
+def flowering(tufts: Tufts, share: float) -> npt.NDArray[np.bool_]:
+    """Which tufts take their model's flowering variant."""
+    out: npt.NDArray[np.bool_] = tufts.pick < share
+    return out
+
+
+def place(
+    zones: Mapping[str, BaseGeometry],
+    cfg: Mapping[str, Any],
+    salt_of: Callable[[str], int],
+    tall: frozenset[str] | set[str],
+    tall_keep_out: BaseGeometry,
+) -> list[Tufts]:
+    """Every entry's tufts, in a fixed order (land class, then the entry's position)."""
+    out: list[Tufts] = []
+    for land in sorted(cfg["by_land"]):
+        zone = zones.get(land)
+        if zone is None or zone.is_empty:
+            continue
+        shapely.prepare(zone)
+        for k, entry in enumerate(cfg["by_land"][land]):
+            t = scatter(zone, land, entry, salt_of(f"{land}/{k}/{entry['model']}"), cfg["scale"])
+            if entry["model"] in tall:
+                t = keep_tall_clear(t, tall_keep_out)
+            if len(t):
+                out.append(t)
+    return out

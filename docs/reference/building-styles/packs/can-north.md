@@ -1,0 +1,11 @@
+# can-north (batch 3)
+- **Looks:** 44 (houses 7, attached 6, apartment blocks 6, shops 7, mid-rise 5, towers 3, sheds 5, farm 5): 17 shared (`intl-`), 16 national (`can.json`), 11 regional. Check: `OK can-north: 44 looks`.
+- **Regional (new ids, all `nor-`):** `nor-pile-house`, `nor-siding-bungalow` (L plan), `nor-mobile-home`, `nor-log-house`, `nor-dark-shed-roof-house`, `nor-pile-multiplex-unit` (one house of a row), `nor-pile-duplex`, `nor-metal-clad-apartment-block`, `nor-metal-clad-service-building`, `nor-timber-false-front-shop`, `nor-log-outbuilding`.
+- **Distinct:** small plain houses and multiplexes on piles in strong colours, a high attached share, mobile homes (0.08 of houses), log building (`timber_log`), metal-clad shops, offices and flats, low storey counts, almost no farm class.
+- **Weights from statistics (census 2021):** row against semi-detached (0.14 to 0.08), mobile homes, the share of blocks of five storeys or more (0.08 of apartment blocks). Everything else within a class is judgement.
+- **Dark:** rare; one look, `nor-dark-shed-roof-house`, at 0.07, plus small dark shares in palettes.
+- **Confidence: low.** The survey has no evidence for any wall or roof material, colour or non-residential class in the North; only piles (can-21) and green and blue paint (two photographs) are sourced. No web request was made.
+- **Materials missing:** none needed. Vinyl and metal lap siding are drawn as `weatherboard_painted`.
+- **Cannot be expressed:** the open space under a building on piles (given as a dark base 1 m high), outside stairs, the false front above a gable, a mobile home's bowed roof (drawn as a 5 degree shed roof). The survey has no class for mobile homes; they are in `detached_house` here.
+- **Proposed national looks:** a siding bungalow (`nor-siding-bungalow` and `at-siding-bungalow` are the same idea) and the false-front shop (`pr-false-front-shop`, repeated here as `nor-timber-false-front-shop`). A pile-raised house could later be shared with other Arctic countries.
+- **Owner should look first at:** the tower class (three looks are required, but the North has perhaps a handful of towers) and the farm class (five looks for almost no buildings).

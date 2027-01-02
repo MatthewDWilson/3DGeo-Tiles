@@ -1,0 +1,45 @@
+{
+  "_note": "Spruce, mature street/park tree (Norway spruce Picea abies, blue spruce P. pungens): EZ-Tree 'Pine Small' (evergreen, one branch level) with a dead-straight leader (trunk gnarliness 0) tapering to a sharp spire, 80 near-horizontal branches (97 deg from the trunk, a slight upward force so the tips turn up) from 5% of the height, so the live crown reaches the ground, branch length falling linearly with height (EZ-Tree evergreen rule) for a regular cone, and small needle sprays densely along each branch. H/W 2.17. Seed 12345.",
+  "branch": {
+    "levels": 1,
+    "length": {
+      "0": 30,
+      "1": 7.5
+    },
+    "radius": {
+      "0": 0.5,
+      "1": 0.45
+    },
+    "angle": {
+      "1": 97
+    },
+    "children": {
+      "0": 80
+    },
+    "start": {
+      "1": 0.05
+    },
+    "gnarliness": {
+      "0": 0,
+      "1": 0.04
+    },
+    "force": {
+      "strength": 0.008
+    },
+    "sections": {
+      "0": 12,
+      "1": 6
+    },
+    "segments": {
+      "0": 8,
+      "1": 4
+    }
+  },
+  "leaves": {
+    "count": 42,
+    "size": 0.95,
+    "angle": 35,
+    "start": 0.02,
+    "sizeVariance": 0.3
+  }
+}

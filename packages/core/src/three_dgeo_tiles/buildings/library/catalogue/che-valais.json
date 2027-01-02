@@ -1,0 +1,134 @@
+{
+ "credits": [
+  "3DGeo-Tiles building style library"
+ ],
+ "licence": "CC-BY-4.0",
+ "looks": {
+  "che-ml-postwar-gable-block": {
+   "description": "The standard post-war block with two or three flats per landing: three or four storeys, plain render, regular stacked windows with shutters or roller blinds, small balconies, a low tiled gable roof, set in green space. In this region: grey fibre-cement and concrete-tile roofs at a lower pitch.",
+   "evidence": "Copy of the che-mittelland look of the same id and label; changed here: grey fibre-cement and concrete-tile roofs at a lower pitch, and the weight. The weight and any change are judgement for this region. Written from the survey and the agent's own knowledge; no web request was made and no photograph was inspected. Evidence of the original look: Era and storeys: statistics (GWS: 32% built 1946-1980, 40% of multi-family houses have three storeys). Type: literature (HLS). Wall and roof colours: the survey's columns (judgement, roof greys from Zurich).",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/CHE.md"
+  },
+  "che-ml-rendered-gable-house": {
+   "description": "The ordinary Mittelland single-family house: rendered masonry in white, cream or pale grey, two storeys, a clay- or concrete-tile gable roof, square windows with hinged shutters or roller blinds, a small canopy over the door. In this region: grey fibre-cement and concrete-tile roofs at a lower pitch, wider eaves, off-white and grey render.",
+   "evidence": "Copy of the che-mittelland look of the same id and label; changed here: grey fibre-cement and concrete-tile roofs at a lower pitch, wider eaves, off-white and grey render, and the weight. The weight and any change are judgement for this region. Written from the survey and the agent's own knowledge; no web request was made and no photograph was inspected. Evidence of the original look: Storeys and eras: statistics (GWS: 62% of single-family houses have two storeys; 58% built 1946-2000). Gable and render dominance: the survey's judged shares (gable 0.70, render 0.78). Wall and roof colours: the survey's colour columns, which are themselves judgement. Windows, door, canopy, size: judgement inside the survey's ranges (footprint 70-150 m2).",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/CHE.md"
+  },
+  "che-ml-rendered-row-house": {
+   "description": "One house of a row of four or five: two storeys, 5 to 6 m wide, rendered, under a tiled gable roof that runs along the row, with a small canopy over the door. In this region: grey fibre-cement and concrete-tile roofs.",
+   "evidence": "Copy of the che-mittelland look of the same id and label; changed here: grey fibre-cement and concrete-tile roofs, and the weight. The weight and any change are judgement for this region. Written from the survey and the agent's own knowledge; no web request was made and no photograph was inspected. Evidence of the original look: Type and storeys: literature (HLS on cooperative rows and post-war estates). Shares: the survey's judged row (gable 0.75, render 0.80). Colours borrowed from the detached-house row; all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/CHE.md"
+  },
+  "che-ml-semi-detached-pair": {
+   "description": "Two mirrored houses under one tiled gable roof, drawn as the pair: rendered, two storeys, a door at each end. In this region: grey fibre-cement and concrete-tile roofs.",
+   "evidence": "Copy of the che-mittelland look of the same id and label; changed here: grey fibre-cement and concrete-tile roofs, and the weight. The weight and any change are judgement for this region. Written from the survey and the agent's own knowledge; no web request was made and no photograph was inspected. Evidence of the original look: The register does not count pairs apart from houses or rows; type and weight are judgement. Colours from the survey's detached-house columns.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/CHE.md"
+  },
+  "che-vs-chalet-apartment-block": {
+   "description": "The resort block: three or four floors of flats dressed as a big chalet, timber cladding over a rendered ground floor, timber balconies the full width of every floor, a low wide roof.",
+   "evidence": "Kind: the survey's judgement (chalet-style blocks with timber cladding and full-width balconies in resorts). Timber share 0.20, balconies 0.85: its judged columns. Weight, colours, windows, door and sizes: judgement unless said otherwise. Written from the survey and the agent's own knowledge; no web request was made and no photograph was inspected.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/CHE.md"
+  },
+  "che-vs-chalet-hotel": {
+   "description": "A resort hotel of four to six floors with timber cladding and balconies on every room over a rendered base, under a broad low gable.",
+   "evidence": "Judgement and the agent's knowledge. Weight, colours, windows, door and sizes: judgement unless said otherwise. Written from the survey and the agent's own knowledge; no web request was made and no photograph was inspected.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/CHE.md"
+  },
+  "che-vs-chalet-l-plan": {
+   "description": "A newer and larger resort chalet with a garage or living wing at right angles, timber above a rendered or stone-faced base.",
+   "evidence": "Judgement; pitch and eaves as for the chalet. Weight, colours, windows, door and sizes: judgement unless said otherwise. Written from the survey and the agent's own knowledge; no web request was made and no photograph was inspected.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/CHE.md"
+  },
+  "che-vs-chalet-on-rendered-base": {
+   "description": "The house of the side valleys and resorts since 1946: a rendered masonry ground floor, a brown timber-clad or log upper floor with the gable to the valley, a low roof with wide eaves and a balcony across the front.",
+   "evidence": "Storeys: statistics (GWS: 63% of single-family houses have two storeys). Timber 0.45 of house walls and the colours: the survey's judged columns. Pitch and eaves: a chalet rule of the Bernese Oberland read as a guide (20-26 degrees, overhang 1.2 to 1.6 m). Weight, colours, windows, door and sizes: judgement unless said otherwise. Written from the survey and the agent's own knowledge; no web request was made and no photograph was inspected.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/CHE.md"
+  },
+  "che-vs-chalet-shop-building": {
+   "description": "The main-street building of a ski resort: shop windows in a rendered ground floor, two floors of timber-clad flats with balconies under a wide low gable.",
+   "evidence": "Judgement and the agent's knowledge; no regional evidence for shops in the survey. Weight, colours, windows, door and sizes: judgement unless said otherwise. Written from the survey and the agent's own knowledge; no web request was made and no photograph was inspected.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/CHE.md"
+  },
+  "che-vs-log-barn": {
+   "description": "A hay barn of dark logs standing on a masonry byre, on a slope, with a slab or sheet roof.",
+   "evidence": "Type: literature (small separate log buildings). Shares: the survey's judgement. Weight, colours, windows, door and sizes: judgement unless said otherwise. Written from the survey and the agent's own knowledge; no web request was made and no photograph was inspected.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/CHE.md"
+  },
+  "che-vs-log-farmhouse": {
+   "description": "The farm dwelling: a dark log house of two floors on a white or stone kitchen and cellar base, gable to the valley.",
+   "evidence": "Type: literature (Walser and Valais log houses). Shares: the survey's judgement. Weight, colours, windows, door and sizes: judgement unless said otherwise. Written from the survey and the agent's own knowledge; no web request was made and no photograph was inspected.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/CHE.md"
+  },
+  "che-vs-old-larch-log-house": {
+   "description": "The old house of the upper Valais and the side valleys: squared larch logs burnt almost black by the sun on a white or stone base, two or three low storeys, rows of small white-framed windows on the gable front, a stone-slab roof.",
+   "evidence": "Type: literature (squared larch about 16 cm thick that weathers to black; slab roofs required inside set perimeters). Log 0.20 and stone slab 0.15: the survey's judged shares; dark colours from its colour columns. Weight, colours, windows, door and sizes: judgement unless said otherwise. Written from the survey and the agent's own knowledge; no web request was made and no photograph was inspected.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/CHE.md"
+  },
+  "che-vs-raccard": {
+   "description": "A small windowless granary or barn of blackened larch logs raised on short posts capped with round stone discs against rodents, over a low log or stone base, under a stone-slab roof.",
+   "evidence": "Type: literature (posts about 50 cm high, discs overhanging 20-30 cm). Log 0.65 and stone slab 0.40: the survey's judged shares; colours from its colour columns. Weight, colours, windows, door and sizes: judgement unless said otherwise. Written from the survey and the agent's own knowledge; no web request was made and no photograph was inspected.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/CHE.md"
+  },
+  "che-vs-resort-residence": {
+   "description": "A big block of holiday flats of the 1960s and 1970s in the ski stations: six to eight storeys, concrete or render, continuous dark timber balcony fronts.",
+   "evidence": "The agent's knowledge; the survey only names the two kinds of block. Weight, colours, windows, door and sizes: judgement unless said otherwise. Written from the survey and the agent's own knowledge; no web request was made and no photograph was inspected.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/CHE.md"
+  },
+  "che-vs-stone-barn": {
+   "description": "A rubble-stone barn or wine-press building of the French-speaking lower valley.",
+   "evidence": "Type: literature (stone barns near Lake Geneva). Stone 0.20: the survey's judged share. Weight, colours, windows, door and sizes: judgement unless said otherwise. Written from the survey and the agent's own knowledge; no web request was made and no photograph was inspected.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/CHE.md"
+  },
+  "che-vs-stone-house": {
+   "description": "A stone or stone and roughcast house of the French-speaking lower valley and its wine villages.",
+   "evidence": "Type: literature (more stone houses in the lower Valais). Stone share: the survey's judged 0.07. Weight, colours, windows, door and sizes: judgement unless said otherwise. Written from the survey and the agent's own knowledge; no web request was made and no photograph was inspected.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/CHE.md"
+  },
+  "che-vs-timber-inn": {
+   "description": "A dark log or timber inn on a rendered base in a mountain village, with a terrace in front.",
+   "evidence": "Judgement. Weight, colours, windows, door and sizes: judgement unless said otherwise. Written from the survey and the agent's own knowledge; no web request was made and no photograph was inspected.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/CHE.md"
+  },
+  "che-vs-val-dilliez-farmhouse": {
+   "description": "The big house of the Val d'Illiez with dwelling and barn under one roof and a far-projecting gable.",
+   "evidence": "Type: literature (large multi-purpose houses in the Val d'Illiez). Weight, colours, windows, door and sizes: judgement unless said otherwise. Written from the survey and the agent's own knowledge; no web request was made and no photograph was inspected.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/CHE.md"
+  },
+  "che-vs-valley-flat-roof-block": {
+   "description": "The block of Sion, Martigny, Monthey, Visp and Brig of the boom years: four to six storeys of pale render, balconies with roller blinds, a flat roof.",
+   "evidence": "Era: statistics (GWS: 37% of multi-family houses date from 1946-1980). Kind and flat share 0.38: the survey's judgement. Weight, colours, windows, door and sizes: judgement unless said otherwise. Written from the survey and the agent's own knowledge; no web request was made and no photograph was inspected.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/CHE.md"
+  },
+  "che-vs-valley-town-street-house": {
+   "description": "One house of a row: the joined rendered houses of the old streets of Sion, Sierre, Martigny or Brig.",
+   "evidence": "Judgement and the agent's knowledge. Weight, colours, windows, door and sizes: judgement unless said otherwise. Written from the survey and the agent's own knowledge; no web request was made and no photograph was inspected.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/CHE.md"
+  },
+  "che-vs-village-core-log-house": {
+   "description": "One house of a tight cluster: the blackened log houses of an old village core standing wall to wall on stone bases.",
+   "evidence": "The survey says old cores are tightly packed but are not terraces, and that row houses are rare; this look stands for the cores. Weight, colours, windows, door and sizes: judgement unless said otherwise. Written from the survey and the agent's own knowledge; no web request was made and no photograph was inspected.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/CHE.md"
+  }
+ }
+}

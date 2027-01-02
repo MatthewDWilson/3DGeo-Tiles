@@ -1,0 +1,11 @@
+{
+  "type": "FeatureCollection",
+  "name": "tucson-central",
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {"aoi_id": "tucson-central", "note": "Phase 2 F1 (ADR 0065): central Tucson, Arizona, 7.0 km2 (downtown, Barrio Viejo, Menlo Park, the Santa Cruz River, Sentinel Peak)"},
+      "geometry": {"type": "Polygon", "coordinates": [[[-110.992, 32.206], [-110.964, 32.206], [-110.964, 32.230], [-110.992, 32.230], [-110.992, 32.206]]]}
+    }
+  ]
+}

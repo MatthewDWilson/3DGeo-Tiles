@@ -1,0 +1,17 @@
+# Region profile (ADR 0094): the United States, UTM zone 18N (Burlington, Vermont; the
+# autumn spike's second site). As us-utm12 (ADR 0065) in another zone: NAD83(2011),
+# NAVD88 heights, the GEOID18 grid composed onto the best horizontal operation.
+id: us-utm18
+country: US
+horizontal_crs: EPSG:6347
+horizontal_name: NAD83(2011) / UTM zone 18N
+vertical_crs: EPSG:5703   # NAVD88, the height system of 3DEP LiDAR and DEMs
+vertical_name: NAVD88
+geoid_grid: us_noaa_g2018u0.tif   # GEOID18 (CONUS)
+geoid_operation: compose
+# sha256 of the grid fetched from cdn.proj.org on 2026-12-17 (16,742,155 bytes).
+geoid_sha256: fa9a407ac7ee3f5a3694008e4bcd09ce9cc250452f0c3b11700a4960340abce2
+separation_range: [-30.0, -28.0]   # h - H: -29.10 m at the check point (ADR 0094)
+check_point: [639194.0, 4929234.0]   # Burlington, New North End
+grid: config/tiling/us-utm18n-quadtree.yml
+traffic_side: right

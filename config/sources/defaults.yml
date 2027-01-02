@@ -1,0 +1,1792 @@
+# Source descriptors (plan §3, §5.7). Verified 2026-12-08/09. Never put credentials here:
+# a descriptor names the environment variable (credential.env) and nothing else.
+sources:
+  - id: opentopography.nz20_cant2
+    adapter: http_bulk_tiles
+    role: lidar
+    title: "Canterbury, New Zealand 2020-2025 LiDAR (NZ20_Cant2)"
+    crs: EPSG:2193
+    vertical_crs: EPSG:7839
+    licence: CC-BY-4.0
+    attribution: >-
+      Environment Canterbury Regional Council, Waimakariri District Council, Hurunui District
+      Council, and Toitū Te Whenua LINZ (2025). Canterbury, New Zealand 2020-2025. Collected by
+      Aerial Surveys, distributed by OpenTopography and LINZ. https://doi.org/10.5069/G9Q23XF8.
+      Copyright in the underlying dataset from which this work has been derived is owned by
+      Environment Canterbury Regional Council.
+    params:
+      collection: NZ20_Cant2
+      index_url: https://opentopography.s3.sdsc.edu/pc-bulk/NZ20_Cant2/NZ20_Cant2_TileIndex.zip
+      base_url: https://opentopography.s3.sdsc.edu/pc-bulk/NZ20_Cant2/
+      name_field: file_name
+      # plan §3: the AOI itself (no halo) is covered by exactly these 20 tiles
+      expected_aoi_tiles: [
+        CL2_BW24_2020_1000_4015.laz, CL2_BW24_2020_1000_4016.laz, CL2_BW24_2020_1000_4017.laz,
+        CL2_BW24_2020_1000_4018.laz, CL2_BW24_2020_1000_4019.laz, CL2_BW24_2020_1000_4115.laz,
+        CL2_BW24_2020_1000_4116.laz, CL2_BW24_2020_1000_4117.laz, CL2_BW24_2020_1000_4118.laz,
+        CL2_BW24_2020_1000_4119.laz, CL2_BW24_2020_1000_4215.laz, CL2_BW24_2020_1000_4216.laz,
+        CL2_BW24_2020_1000_4217.laz, CL2_BW24_2020_1000_4218.laz, CL2_BW24_2020_1000_4219.laz,
+        CL2_BW24_2020_1000_4315.laz, CL2_BW24_2020_1000_4316.laz, CL2_BW24_2020_1000_4317.laz,
+        CL2_BW24_2020_1000_4318.laz, CL2_BW24_2020_1000_4319.laz]
+
+  - id: linz.elevation.dem_1m
+    adapter: stac_static
+    role: dem
+    native_res_m: 1.0   # the collection is LINZ's 1 m DEM (dem_1m in its path)
+    title: "Canterbury LiDAR 1m DEM (2020-2025)"
+    crs: EPSG:2193
+    vertical_crs: EPSG:7839   # not in the GeoTIFF keys (plan §3); assign explicitly
+    licence: CC-BY-4.0
+    attribution: "Canterbury LiDAR 1m DEM (2020-2025), Environment Canterbury (licensor), via Toitū Te Whenua LINZ, CC BY 4.0"
+    params:
+      collection_url: https://nz-elevation.s3.ap-southeast-2.amazonaws.com/canterbury/canterbury_2020-2023/dem_1m/2193/collection.json
+      sheet_scale: 10000
+      asset_key: visual
+      download: true
+      min_coverage: 0.99
+
+  - id: linz.elevation.dsm_1m
+    adapter: stac_static
+    role: dsm
+    title: "Canterbury LiDAR 1m DSM (2020-2025)"
+    crs: EPSG:2193
+    vertical_crs: EPSG:7839
+    licence: CC-BY-4.0
+    attribution: "Canterbury LiDAR 1m DSM (2020-2025), Environment Canterbury (licensor), via Toitū Te Whenua LINZ, CC BY 4.0"
+    required: false   # QA only
+    params:
+      collection_url: https://nz-elevation.s3.ap-southeast-2.amazonaws.com/canterbury/canterbury_2020-2023/dsm_1m/2193/collection.json
+      sheet_scale: 10000
+      asset_key: visual
+      download: true
+      min_coverage: 0.99
+
+  - id: linz.imagery.waimakariri_2025_0.04m
+    adapter: stac_static
+    role: imagery
+    title: "Waimakariri 0.04m Urban Aerial Photos (2025)"
+    crs: EPSG:2193
+    licence: CC-BY-4.0
+    attribution: "Waimakariri 0.04m Urban Aerial Photos (2025), Waimakariri District Council (licensor), via Toitū Te Whenua LINZ, CC BY 4.0"
+    params:
+      collection_url: https://nz-imagery.s3.ap-southeast-2.amazonaws.com/canterbury/waimakariri_2025_0.04m/rgb/2193/collection.json
+      sheet_scale: 500
+      asset_key: visual
+      # COG overviews are window-read in `prepare` (plan §3: ~350 MB read at 0.16 m),
+      # so acquire records items and STAC checksums but does not download them.
+      download: false
+      min_coverage: 0.99
+
+  - id: linz.imagery.waimakariri_2025_0.25m
+    adapter: stac_static
+    role: imagery
+    title: "Waimakariri 0.25m Rural Aerial Photos (2025), fallback"
+    crs: EPSG:2193
+    licence: CC-BY-4.0
+    attribution: "Waimakariri 0.25m Rural Aerial Photos (2025), Waimakariri District Council (licensor), via Toitū Te Whenua LINZ, CC BY 4.0"
+    required: false
+    params:
+      collection_url: https://nz-imagery.s3.ap-southeast-2.amazonaws.com/canterbury/waimakariri_2025_0.25m/rgb/2193/collection.json
+      sheet_scale: 10000
+      asset_key: visual
+      download: false
+      min_coverage: 0.99
+
+  # ---- Christchurch (M10 item 9, ADR 0028): one LiDAR epoch, Dec 2020 to Feb 2021,
+  # for the point cloud, DEM and DSM, and the imagery of the same summer. Verified
+  # 2026-12-11 against the LINZ STAC catalogues and the OpenTopography bulk index.
+  - id: opentopography.nz20_canterbury
+    adapter: http_bulk_tiles
+    role: lidar
+    title: "Christchurch, Canterbury, New Zealand 2020-2021 LiDAR (NZ20_Canterbury)"
+    crs: EPSG:2193
+    vertical_crs: EPSG:7839
+    licence: CC-BY-4.0
+    attribution: >-
+      Christchurch City Council, Environment Canterbury Regional Council, Toitū Te Whenua
+      Land Information New Zealand (LINZ) (2022). Christchurch, Canterbury, New Zealand
+      2020-2021. Collected by Landpro, distributed by OpenTopography and LINZ.
+      https://doi.org/10.5069/G9KD1W3T
+    params:
+      collection: NZ20_Canterbury
+      index_url: https://opentopography.s3.sdsc.edu/pc-bulk/NZ20_Canterbury/NZ20_Canterbury_TileIndex.zip
+      base_url: https://opentopography.s3.sdsc.edu/pc-bulk/NZ20_Canterbury/
+      name_field: file_name
+
+  - id: linz.elevation.christchurch_2020-2021_dem_1m
+    adapter: stac_static
+    role: dem
+    native_res_m: 1.0   # the collection is LINZ's 1 m DEM (dem_1m in its path)
+    title: "Canterbury - Christchurch LiDAR 1m DEM (2020-2021)"
+    crs: EPSG:2193
+    vertical_crs: EPSG:7839
+    licence: CC-BY-4.0
+    attribution: "Canterbury - Christchurch LiDAR 1m DEM (2020-2021), Christchurch City Council and Environment Canterbury (licensors), via Toitū Te Whenua LINZ, CC BY 4.0"
+    params:
+      collection_url: https://nz-elevation.s3.ap-southeast-2.amazonaws.com/canterbury/christchurch_2020-2021/dem_1m/2193/collection.json
+      sheet_scale: 10000
+      asset_key: visual
+      download: true
+      min_coverage: 0.99
+
+  - id: linz.elevation.christchurch_2020-2021_dsm_1m
+    adapter: stac_static
+    role: dsm
+    title: "Canterbury - Christchurch LiDAR 1m DSM (2020-2021)"
+    crs: EPSG:2193
+    vertical_crs: EPSG:7839
+    licence: CC-BY-4.0
+    attribution: "Canterbury - Christchurch LiDAR 1m DSM (2020-2021), Christchurch City Council and Environment Canterbury (licensors), via Toitū Te Whenua LINZ, CC BY 4.0"
+    required: false   # QA only
+    params:
+      collection_url: https://nz-elevation.s3.ap-southeast-2.amazonaws.com/canterbury/christchurch_2020-2021/dsm_1m/2193/collection.json
+      sheet_scale: 10000
+      asset_key: visual
+      download: true
+      min_coverage: 0.99
+
+  - id: linz.imagery.christchurch_2020-2021_0.075m
+    adapter: stac_static
+    role: imagery
+    title: "Christchurch 0.075m Urban Aerial Photos (2020-2021)"
+    crs: EPSG:2193
+    licence: CC-BY-4.0
+    attribution: "Christchurch 0.075m Urban Aerial Photos (2020-2021), Environment Canterbury (licensor), via Toitū Te Whenua LINZ, CC BY 4.0"
+    params:
+      collection_url: https://nz-imagery.s3.ap-southeast-2.amazonaws.com/canterbury/christchurch_2020-2021_0.075m/rgb/2193/collection.json
+      sheet_scale: 500
+      asset_key: visual
+      download: false
+      min_coverage: 0.99
+
+  # ---- West Coast / Franz Josef (ADR 0080): national-planning test, 10 x 10 km. The
+  # OpenTopography collection named NZ20_Westport is the whole West Coast 2020-2025 survey;
+  # its newer tiles sit in sub-folders (Addendum*), so the index's URL column is used.
+  - id: opentopography.nz20_westcoast
+    adapter: http_bulk_tiles
+    role: lidar
+    title: "West Coast, New Zealand 2020-2025 LiDAR (NZ20_Westport)"
+    crs: EPSG:2193
+    vertical_crs: EPSG:7839
+    licence: CC-BY-4.0
+    attribution: >-
+      West Coast Regional Council, Toitū Te Whenua Land Information New Zealand (LINZ)
+      (2025). West Coast, New Zealand 2020-2025. Collected by Aerial Surveys, distributed by
+      OpenTopography and LINZ. https://doi.org/10.5069/G9Z31WV0
+    params:
+      collection: NZ20_Westport
+      index_url: https://opentopography.s3.sdsc.edu/pc-bulk/NZ20_Westport/NZ20_Westport_TileIndex.zip
+      base_url: https://opentopography.s3.sdsc.edu/pc-bulk/NZ20_Westport/
+      name_field: file_name
+      url_field: URL
+
+  - id: linz.elevation.west-coast_2020-2022_dem_1m
+    adapter: stac_static
+    role: dem
+    native_res_m: 1.0   # the collection is LINZ's 1 m DEM (dem_1m in its path)
+    title: "West Coast LiDAR 1m DEM (2020-2024)"
+    crs: EPSG:2193
+    vertical_crs: EPSG:7839
+    licence: CC-BY-4.0
+    attribution: "West Coast LiDAR 1m DEM (2020-2024), West Coast Regional Council (licensor), via Toitū Te Whenua LINZ, CC BY 4.0"
+    params:
+      collection_url: https://nz-elevation.s3.ap-southeast-2.amazonaws.com/west-coast/west-coast_2020-2022/dem_1m/2193/collection.json
+      sheet_scale: 10000
+      asset_key: visual
+      download: true
+      min_coverage: 0.99
+
+  - id: linz.elevation.west-coast_2020-2022_dsm_1m
+    adapter: stac_static
+    role: dsm
+    title: "West Coast LiDAR 1m DSM (2020-2024)"
+    crs: EPSG:2193
+    vertical_crs: EPSG:7839
+    licence: CC-BY-4.0
+    attribution: "West Coast LiDAR 1m DSM (2020-2024), West Coast Regional Council (licensor), via Toitū Te Whenua LINZ, CC BY 4.0"
+    required: false   # QA only
+    params:
+      collection_url: https://nz-elevation.s3.ap-southeast-2.amazonaws.com/west-coast/west-coast_2020-2022/dsm_1m/2193/collection.json
+      sheet_scale: 10000
+      asset_key: visual
+      download: true
+      min_coverage: 0.99
+
+  # The 2024-26 0.2 m rural set covers only 93% of the Franz Josef square; 2016-17 covers it all.
+  - id: linz.imagery.west-coast_2016-2017_0.3m
+    adapter: stac_static
+    role: imagery
+    title: "West Coast 0.3m Rural Aerial Photos (2016-2017)"
+    crs: EPSG:2193
+    licence: CC-BY-4.0
+    attribution: "West Coast 0.3m Rural Aerial Photos (2016-2017), West Coast Regional Council (licensor), via Toitū Te Whenua LINZ, CC BY 4.0"
+    params:
+      collection_url: https://nz-imagery.s3.ap-southeast-2.amazonaws.com/west-coast/west-coast_2016-2017_0.3m/rgb/2193/collection.json
+      sheet_scale: 5000
+      asset_key: visual
+      download: false
+      min_coverage: 0.99
+
+  # ---- Auckland (M10 item 9, ADR 0028): LiDAR Part 1, April to June 2024, for the point
+  # cloud, DEM and DSM; urban imagery 2024-25. Verified 2026-12-11 against the LINZ STAC
+  # catalogues, the OpenTopography bulk index and the OpenTopography catalogue API.
+  - id: opentopography.nz24_auckland
+    adapter: http_bulk_tiles
+    role: lidar
+    title: "Auckland Part 1, New Zealand 2024 LiDAR (NZ24_Auckland)"
+    crs: EPSG:2193
+    vertical_crs: EPSG:7839
+    licence: CC-BY-4.0
+    attribution: >-
+      Ministry for the Environment, Regional Software Holdings Limited, Toitū Te Whenua
+      Land Information New Zealand (LINZ) (2025). Auckland Part 1, New Zealand 2024.
+      Collected by Woolpert, distributed by OpenTopography and LINZ.
+      https://doi.org/10.5069/G9HH6H8T
+    params:
+      collection: NZ24_Auckland
+      index_url: https://opentopography.s3.sdsc.edu/pc-bulk/NZ24_Auckland/NZ24_Auckland_TileIndex.zip
+      base_url: https://opentopography.s3.sdsc.edu/pc-bulk/NZ24_Auckland/
+      name_field: file_name
+
+  - id: linz.elevation.auckland-part-1_2024_dem_1m
+    adapter: stac_static
+    role: dem
+    native_res_m: 1.0   # the collection is LINZ's 1 m DEM (dem_1m in its path)
+    title: "Auckland Part 1 LiDAR 1m DEM (2024)"
+    crs: EPSG:2193
+    vertical_crs: EPSG:7839
+    licence: CC-BY-4.0
+    attribution: "Auckland Part 1 LiDAR 1m DEM (2024), Regional Software Holdings Limited (licensor), via Toitū Te Whenua LINZ, CC BY 4.0"
+    params:
+      collection_url: https://nz-elevation.s3.ap-southeast-2.amazonaws.com/auckland/auckland-part-1_2024/dem_1m/2193/collection.json
+      sheet_scale: 10000
+      asset_key: visual
+      download: true
+      min_coverage: 0.99
+
+  - id: linz.elevation.auckland-part-1_2024_dsm_1m
+    adapter: stac_static
+    role: dsm
+    title: "Auckland Part 1 LiDAR 1m DSM (2024)"
+    crs: EPSG:2193
+    vertical_crs: EPSG:7839
+    licence: CC-BY-4.0
+    attribution: "Auckland Part 1 LiDAR 1m DSM (2024), Regional Software Holdings Limited (licensor), via Toitū Te Whenua LINZ, CC BY 4.0"
+    required: false   # QA only
+    params:
+      collection_url: https://nz-elevation.s3.ap-southeast-2.amazonaws.com/auckland/auckland-part-1_2024/dsm_1m/2193/collection.json
+      sheet_scale: 10000
+      asset_key: visual
+      download: true
+      min_coverage: 0.99
+
+  - id: linz.imagery.auckland_2024_0.075m
+    adapter: stac_static
+    role: imagery
+    title: "Auckland 0.075m Urban Aerial Photos (2024-2025)"
+    crs: EPSG:2193
+    licence: CC-BY-4.0
+    attribution: "Auckland 0.075m Urban Aerial Photos (2024-2025), Auckland Council (licensor), via Toitū Te Whenua LINZ, CC BY 4.0"
+    params:
+      collection_url: https://nz-imagery.s3.ap-southeast-2.amazonaws.com/auckland/auckland_2024_0.075m/rgb/2193/collection.json
+      sheet_scale: 1000
+      asset_key: visual
+      download: false
+      min_coverage: 0.99
+
+  # ---- Northland rural, Hokianga (#52): Northland LiDAR 2018-2020 (the 2024 survey stops at
+  # 173.72 E) for the point cloud, DEM and DSM; rural imagery 2023-25 at 0.3 m. Verified
+  # 2026-12-13 against the LINZ STAC catalogues, the OpenTopography catalogue API and the
+  # NZ18_North bulk index.
+  - id: opentopography.nz18_north
+    adapter: http_bulk_tiles
+    role: lidar
+    title: "Northland, New Zealand 2018-2020 LiDAR (NZ18_North)"
+    crs: EPSG:2193
+    vertical_crs: EPSG:7839
+    licence: CC-BY-4.0
+    attribution: >-
+      Northland Regional Council, Toitū Te Whenua Land Information New Zealand (LINZ)
+      (2022). Northland, New Zealand 2018-2020. Collected by RPS Group, distributed by
+      OpenTopography and LINZ. https://doi.org/10.5069/G9BR8QDQ
+    params:
+      collection: NZ18_North
+      index_url: https://opentopography.s3.sdsc.edu/pc-bulk/NZ18_North/NZ18_North_TileIndex.zip
+      base_url: https://opentopography.s3.sdsc.edu/pc-bulk/NZ18_North/
+      name_field: file_name
+
+  - id: linz.elevation.northland_2018-2020_dem_1m
+    adapter: stac_static
+    role: dem
+    native_res_m: 1.0   # the collection is LINZ's 1 m DEM (dem_1m in its path)
+    title: "Northland LiDAR 1m DEM (2018-2020)"
+    crs: EPSG:2193
+    vertical_crs: EPSG:7839
+    licence: CC-BY-4.0
+    attribution: "Northland LiDAR 1m DEM (2018-2020), Northland Regional Council (licensor), via Toitū Te Whenua LINZ, CC BY 4.0"
+    params:
+      collection_url: https://nz-elevation.s3.ap-southeast-2.amazonaws.com/northland/northland_2018-2020/dem_1m/2193/collection.json
+      sheet_scale: 10000
+      asset_key: visual
+      download: true
+      min_coverage: 0.99
+
+  - id: linz.elevation.northland_2018-2020_dsm_1m
+    adapter: stac_static
+    role: dsm
+    title: "Northland LiDAR 1m DSM (2018-2020)"
+    crs: EPSG:2193
+    vertical_crs: EPSG:7839
+    licence: CC-BY-4.0
+    attribution: "Northland LiDAR 1m DSM (2018-2020), Northland Regional Council (licensor), via Toitū Te Whenua LINZ, CC BY 4.0"
+    required: false   # QA only
+    params:
+      collection_url: https://nz-elevation.s3.ap-southeast-2.amazonaws.com/northland/northland_2018-2020/dsm_1m/2193/collection.json
+      sheet_scale: 10000
+      asset_key: visual
+      download: true
+      min_coverage: 0.99
+
+  - id: linz.imagery.northland_2023-2024_0.3m
+    adapter: stac_static
+    role: imagery
+    title: "Northland 0.3m Rural Aerial Photos (2023-2025)"
+    crs: EPSG:2193
+    licence: CC-BY-4.0
+    attribution: "Northland 0.3m Rural Aerial Photos (2023-2025), Northland Regional Council (licensor), via Toitū Te Whenua LINZ, CC BY 4.0"
+    params:
+      collection_url: https://nz-imagery.s3.ap-southeast-2.amazonaws.com/northland/northland_2023-2024_0.3m/rgb/2193/collection.json
+      sheet_scale: 5000
+      asset_key: visual
+      download: false
+      min_coverage: 0.99
+
+  # Southland (R5 check, #21): Mataura, a user-supplied 5 km x 5 km AOI. Southland LiDAR
+  # 2020-2024 for the point cloud, DEM and DSM; the 2023-2024 rural imagery (0.25 m;
+  # the 0.1 m urban set does not cover Mataura). Anonymous sources.
+  - id: opentopography.nz21_south
+    adapter: http_bulk_tiles
+    role: lidar
+    title: "Southland, New Zealand 2020-2024 LiDAR (NZ21_South)"
+    crs: EPSG:2193
+    vertical_crs: EPSG:7839
+    licence: CC-BY-4.0
+    attribution: >-
+      Environment Southland Regional Council, Toitū Te Whenua Land Information New Zealand
+      (LINZ) (2024). Southland, New Zealand 2020-2024. Collected by Aerial Surveys,
+      distributed by OpenTopography and LINZ. https://doi.org/10.5069/G9TM78B1
+    params:
+      collection: NZ21_South
+      index_url: https://opentopography.s3.sdsc.edu/pc-bulk/NZ21_South/NZ21_South_TileIndex.zip
+      base_url: https://opentopography.s3.sdsc.edu/pc-bulk/NZ21_South/
+      name_field: file_name
+
+  - id: linz.elevation.southland_2020-2023_dem_1m
+    adapter: stac_static
+    role: dem
+    native_res_m: 1.0   # the collection is LINZ's 1 m DEM (dem_1m in its path)
+    title: "Southland LiDAR 1m DEM (2020-2024)"
+    crs: EPSG:2193
+    vertical_crs: EPSG:7839
+    licence: CC-BY-4.0
+    attribution: "Southland LiDAR 1m DEM (2020-2024), Environment Southland (licensor), via Toitū Te Whenua LINZ, CC BY 4.0"
+    params:
+      collection_url: https://nz-elevation.s3.ap-southeast-2.amazonaws.com/southland/southland_2020-2023/dem_1m/2193/collection.json
+      sheet_scale: 10000
+      asset_key: visual
+      download: true
+      min_coverage: 0.99
+
+  - id: linz.elevation.southland_2020-2023_dsm_1m
+    adapter: stac_static
+    role: dsm
+    title: "Southland LiDAR 1m DSM (2020-2024)"
+    crs: EPSG:2193
+    vertical_crs: EPSG:7839
+    licence: CC-BY-4.0
+    attribution: "Southland LiDAR 1m DSM (2020-2024), Environment Southland (licensor), via Toitū Te Whenua LINZ, CC BY 4.0"
+    required: false   # QA only
+    params:
+      collection_url: https://nz-elevation.s3.ap-southeast-2.amazonaws.com/southland/southland_2020-2023/dsm_1m/2193/collection.json
+      sheet_scale: 10000
+      asset_key: visual
+      download: true
+      min_coverage: 0.99
+
+  - id: linz.imagery.southland_2023_0.25m
+    adapter: stac_static
+    role: imagery
+    title: "Southland 0.25m Rural Aerial Photos (2023-2024)"
+    crs: EPSG:2193
+    licence: CC-BY-4.0
+    attribution: "Southland 0.25m Rural Aerial Photos (2023-2024), Environment Southland (licensor), via Toitū Te Whenua LINZ, CC BY 4.0"
+    params:
+      collection_url: https://nz-imagery.s3.ap-southeast-2.amazonaws.com/southland/southland_2023_0.25m/rgb/2193/collection.json
+      sheet_scale: 5000
+      asset_key: visual
+      download: false
+      min_coverage: 0.99
+
+  # ---- Porirua (hub #32): standard test site, 2 x 2 km Porirua city centre. Porirua 2023
+  # LiDAR for the point cloud, DEM and DSM; the 2025 urban imagery (0.075 m). Anonymous
+  # sources, all CC BY 4.0 with Porirua City Council as licensor.
+  - id: opentopography.nz23_porirua
+    adapter: http_bulk_tiles
+    role: lidar
+    title: "Porirua, Wellington, New Zealand 2023 LiDAR (NZ23_Porirua)"
+    crs: EPSG:2193
+    vertical_crs: EPSG:7839
+    licence: CC-BY-4.0
+    attribution: >-
+      Porirua City Council, Toitū Te Whenua Land Information New Zealand (LINZ) (2023).
+      Porirua, Wellington, New Zealand 2023. Collected by Landpro, distributed by
+      OpenTopography and LINZ. https://doi.org/10.5069/G94Q7S68
+    params:
+      collection: NZ23_Porirua
+      index_url: https://opentopography.s3.sdsc.edu/pc-bulk/NZ23_Porirua/NZ23_Porirua_TileIndex.zip
+      base_url: https://opentopography.s3.sdsc.edu/pc-bulk/NZ23_Porirua/
+      name_field: file_name
+
+  - id: linz.elevation.porirua_2023_dem_1m
+    adapter: stac_static
+    role: dem
+    native_res_m: 1.0   # the collection is LINZ's 1 m DEM (dem_1m in its path)
+    title: "Wellington - Porirua LiDAR 1m DEM (2023)"
+    crs: EPSG:2193
+    vertical_crs: EPSG:7839
+    licence: CC-BY-4.0
+    attribution: "Wellington - Porirua LiDAR 1m DEM (2023), Porirua City Council (licensor), via Toitū Te Whenua LINZ, CC BY 4.0"
+    params:
+      collection_url: https://nz-elevation.s3.ap-southeast-2.amazonaws.com/wellington/porirua_2023/dem_1m/2193/collection.json
+      sheet_scale: 10000
+      asset_key: visual
+      download: true
+      min_coverage: 0.99
+
+  - id: linz.elevation.porirua_2023_dsm_1m
+    adapter: stac_static
+    role: dsm
+    title: "Wellington - Porirua LiDAR 1m DSM (2023)"
+    crs: EPSG:2193
+    vertical_crs: EPSG:7839
+    licence: CC-BY-4.0
+    attribution: "Wellington - Porirua LiDAR 1m DSM (2023), Porirua City Council (licensor), via Toitū Te Whenua LINZ, CC BY 4.0"
+    required: false   # QA only
+    params:
+      collection_url: https://nz-elevation.s3.ap-southeast-2.amazonaws.com/wellington/porirua_2023/dsm_1m/2193/collection.json
+      sheet_scale: 10000
+      asset_key: visual
+      download: true
+      min_coverage: 0.99
+
+  - id: linz.imagery.porirua_2025_0.075m
+    adapter: stac_static
+    role: imagery
+    title: "Porirua 0.075m Urban Aerial Photos (2025)"
+    crs: EPSG:2193
+    licence: CC-BY-4.0
+    attribution: "Porirua 0.075m Urban Aerial Photos (2025), Porirua City Council (licensor), via Toitū Te Whenua LINZ, CC BY 4.0"
+    params:
+      collection_url: https://nz-imagery.s3.ap-southeast-2.amazonaws.com/wellington/porirua_2025_0.075m/rgb/2193/collection.json
+      sheet_scale: 1000
+      asset_key: visual
+      download: false
+      min_coverage: 0.99
+
+  # swisstopo (Europe plan E2, ADR 0040). Keyless STAC API; free use, redistribution and
+  # derivatives under the OGD terms (https://www.swisstopo.admin.ch/ogd-conditions,
+  # read 2026-12-12), source credit mandatory. Bulk data come from the download
+  # service (the asset hrefs), as the FSDI fair-use rules ask.
+  - id: swisstopo.swisssurface3d
+    adapter: stac_api
+    role: lidar
+    title: "swissSURFACE3D classified point cloud (1 km tiles; COPC from 2024, zipped LAS 1.2 before)"
+    crs: EPSG:2056
+    vertical_crs: EPSG:5728   # not in the LAS header (ADR 0039/0040 spikes): assigned in prepare
+    licence: "swisstopo OGD terms (https://www.swisstopo.admin.ch/ogd-conditions)"
+    attribution: "swissSURFACE3D © swisstopo (Federal Office of Topography swisstopo), free geodata (OGD)"
+    params:
+      api_url: https://data.geo.admin.ch/api/stac/v0.9
+      collection: ch.swisstopo.swisssurface3d
+      # The latest tile per square: 2024 COPC (25.5 pts/m²) in Zurich (ADR 0040).
+      asset_regex: '\.(copc\.laz|las\.zip)$'
+      download: true
+      assign_crs: true   # no vertical CRS in the header (2018 LAS: none at all)
+      min_coverage: 0.99
+
+  - id: swisstopo.swissalti3d
+    adapter: stac_api
+    role: dem
+    native_res_m: 0.5   # the 0.5 m asset is the one fetched (asset_regex)
+    title: "swissALTI3D digital terrain model, 0.5 m"
+    crs: EPSG:2056
+    vertical_crs: EPSG:5728
+    licence: "swisstopo OGD terms (https://www.swisstopo.admin.ch/ogd-conditions)"
+    attribution: "swissALTI3D © swisstopo (Federal Office of Topography swisstopo), free geodata (OGD)"
+    params:
+      api_url: https://data.geo.admin.ch/api/stac/v0.9
+      collection: ch.swisstopo.swissalti3d
+      asset_regex: '_0\.5_2056_5728\.tif$'
+      # The latest per tile (2026 in Zurich, all nine tiles), after the 2024 point cloud;
+      # older epochs (2019, 2020) can be pinned with max_year.
+      download: true
+      min_coverage: 0.99
+
+  - id: swisstopo.swisssurface3d_raster
+    adapter: stac_api
+    role: dsm
+    title: "swissSURFACE3D Raster digital surface model, 0.5 m"
+    crs: EPSG:2056
+    vertical_crs: EPSG:5728
+    licence: "swisstopo OGD terms (https://www.swisstopo.admin.ch/ogd-conditions)"
+    attribution: "swissSURFACE3D Raster © swisstopo (Federal Office of Topography swisstopo), free geodata (OGD)"
+    required: false   # QA and evidence
+    params:
+      api_url: https://data.geo.admin.ch/api/stac/v0.9
+      collection: ch.swisstopo.swisssurface3d-raster
+      asset_regex: '_0\.5_2056_5728\.tif$'
+      download: true   # latest: 2024 in Zurich, the point cloud's epoch
+      min_coverage: 0.99
+
+  - id: swisstopo.swissimage_dop10
+    adapter: stac_api
+    role: imagery
+    title: "SWISSIMAGE 10 cm orthophoto mosaic"
+    crs: EPSG:2056
+    licence: "swisstopo OGD terms (https://www.swisstopo.admin.ch/ogd-conditions)"
+    attribution: "SWISSIMAGE 10 cm © swisstopo (Federal Office of Topography swisstopo), free geodata (OGD)"
+    params:
+      api_url: https://data.geo.admin.ch/api/stac/v0.9
+      collection: ch.swisstopo.swissimage-dop10
+      asset_regex: '_0\.1_2056\.tif$'
+      download: false   # COGs, window-read in prepare
+      min_coverage: 0.99
+
+  - id: proj.chgeo2004_ln02
+    adapter: local_file
+    role: geoid
+    title: "CHGeo2004 geoid, ETRS89 to LN02 (PROJ-data ch_swisstopo_chgeo2004_ETRS89_LN02.tif)"
+    licence: "swisstopo OGD terms (https://www.swisstopo.admin.ch/ogd-conditions)"
+    attribution: "CHGeo2004 © swisstopo (Federal Office of Topography swisstopo), via PROJ-data"
+    params:
+      # provisioned by `3dgeo-tiles fetch-geoid --region ch`
+      paths: ["${PROJ_GRID_DIR}/ch_swisstopo_chgeo2004_ETRS89_LN02.tif"]
+      version: ch_swisstopo_chgeo2004_ETRS89_LN02
+
+  # Luxembourg: the ACT (Administration du cadastre et de la topographie) on
+  # data.public.lu (ADR 0042). All CC0 1.0 (read 2026-12-13); udata API, no keys.
+  - id: act.lidar2024
+    adapter: udata
+    role: lidar
+    title: "ACT LiDAR 2024, classified point cloud (500 m LAZ tiles in zips of up to 3 x 3)"
+    crs: EPSG:2169
+    vertical_crs: EPSG:5774   # NG95; not in the LAS header (spike): assigned in prepare
+    licence: CC0-1.0
+    attribution: "LiDAR 2024 © Administration du cadastre et de la topographie (ACT), Luxembourg, CC0"
+    params:
+      dataset: lidar-2024-releve-3d-du-territoire-luxembourgeois
+      index_regex: '^lidar2024-ta\.gpkg$'
+      link_field: DownloadLink
+      member_field: Fichier
+      member_suffix: .laz
+      download: true
+      assign_crs: true
+      min_coverage: 0.99
+
+  - id: act.dtm2024
+    adapter: udata
+    role: dem
+    native_res_m: 0.5   # the source names the grid 0.5 m (title)
+    title: "ACT LiDAR 2024 digital terrain model (MNT), 0.5 m, national COG"
+    crs: EPSG:2169
+    vertical_crs: EPSG:5774
+    licence: CC0-1.0
+    attribution: "MNT LiDAR 2024 © Administration du cadastre et de la topographie (ACT), Luxembourg, CC0"
+    params:
+      dataset: lidar-2024-releve-3d-du-territoire-luxembourgeois
+      resource_regex: '^mnt-cog-lidar2024\.tif$'
+      download: false   # 40 GB national COG, window-read in prepare
+      min_coverage: 0.99
+
+  - id: act.dsm2024
+    adapter: udata
+    role: dsm
+    title: "ACT LiDAR 2024 digital surface model (MNS), 0.5 m, national COG"
+    crs: EPSG:2169
+    vertical_crs: EPSG:5774
+    licence: CC0-1.0
+    attribution: "MNS LiDAR 2024 © Administration du cadastre et de la topographie (ACT), Luxembourg, CC0"
+    required: false   # QA and evidence
+    params:
+      dataset: lidar-2024-releve-3d-du-territoire-luxembourgeois
+      resource_regex: '^mns-cog-lidar2024\.tif$'
+      download: false
+      min_coverage: 0.99
+
+  - id: act.ortho2025_luxembourg
+    adapter: udata
+    role: imagery
+    title: "ACT official orthophoto, summer 2025 (10 May 2025), 10 cm RGB, commune of Luxembourg"
+    crs: EPSG:2169
+    licence: CC0-1.0
+    attribution: "Orthophoto 2025 © Administration du cadastre et de la topographie (ACT), Luxembourg, CC0"
+    params:
+      dataset: orthophoto-officielle-du-grand-duche-de-luxembourg-edition-ete-2025
+      resource_regex: '^orthophoto-2025-ete-10cm-rgb-luxembourg\.jp2$'
+      download: true   # JPEG 2000: window reads over HTTP are far too slow (spike)
+      min_coverage: 0.99
+
+  - id: act.bati3d_2023
+    adapter: tiles3d
+    role: buildings_3d
+    title: "ACT BD-L-BATI3D 2023: official LoD2.2 buildings, textured, as 3D Tiles (geoportail.lu)"
+    crs: EPSG:4979
+    vertical_crs: EPSG:5774   # the content's heights are NG95, not ellipsoidal (spike)
+    licence: CC0-1.0
+    attribution: "Bâtiments 3D 2023 (BD-L-BATI3D) © Administration du cadastre et de la topographie (ACT), Luxembourg, CC0"
+    params:
+      # The national 3D viewer's buildings layer (map.geoportail.lu themes, layer
+      # ACT2023_v2_buildings; metadata 9fc6ea3d-81ab-4ac7-b2bc-5429d18b657b, CC0).
+      tileset_url: https://acts3.geoportail.lu/3d-data/3d-tiles/ACT2023_v2_buildings/tileset.json
+      height_reference: orthometric
+      id_property: Building_id
+      priority: 1   # official 3D buildings first; OSM/Overture buildings they lack follow
+      min_coverage: 0.99
+
+  - id: swisstopo.swissbuildings3d
+    adapter: tiles3d
+    role: buildings_3d
+    title: "swissBUILDINGS3D 3.0 (swisstopo), as the 3D Tiles of map.geo.admin.ch, release 2026-11-16"
+    crs: EPSG:4979
+    vertical_crs: EPSG:5728   # the content's heights are LN02, not ellipsoidal (spike: tops = DACH_MAX)
+    licence: "swisstopo OGD terms (https://www.swisstopo.admin.ch/ogd-conditions)"
+    attribution: "swissBUILDINGS3D 3.0 © swisstopo (Federal Office of Topography swisstopo), free geodata (OGD)"
+    params:
+      # ch.swisstopo.swissbuildings3d.3d/v1 lists two parts; sb3_0 is the 3.0 model. Draco-
+      # compressed b3dm, untextured, columnar batch table (EGID, DACH_MAX, GELAENDEPUNKT, ...).
+      tileset_url: https://3d.geo.admin.ch/ch.swisstopo.swissbuildings3d.3d/v1/20261116/sb3_0/tileset.json
+      height_reference: orthometric
+      id_property: EGID
+      priority: 1
+      min_coverage: 0.99
+
+  - id: proj.egm2008
+    adapter: local_file
+    role: geoid
+    title: "EGM2008 geoid (PROJ-data us_nga_egm08_25.tif), approximating NG95 (ADR 0042)"
+    licence: "Public domain (US NGA)"
+    attribution: "EGM2008 © US National Geospatial-Intelligence Agency, via PROJ-data"
+    params:
+      # provisioned by `3dgeo-tiles fetch-geoid --region lu`
+      paths: ["${PROJ_GRID_DIR}/us_nga_egm08_25.tif"]
+      version: us_nga_egm08_25
+
+  # Tucson, Arizona (Phase 2 F1, ADR 0065): USGS 3DEP and USDA NAIP, public domain, no keys.
+  - id: usgs.3dep_az_pimaco_2021
+    adapter: ept
+    role: lidar
+    title: "USGS 3DEP LiDAR, AZ PimaCounty 2021 B21 (AZ_PimaCo_2_2021), QL2, as EPT on AWS"
+    crs: EPSG:6341
+    vertical_crs: EPSG:5703   # NAVD88 (GEOID18), metres: the EPT keeps the delivered heights
+    licence: "Public domain (USGS)"
+    attribution: >-
+      U.S. Geological Survey, 3D Elevation Program (3DEP): AZ PimaCounty 2021 B21
+      (AZ_PimaCo_2_2021), with the Pima Association of Governments; Entwine Point Tiles from
+      the USGS 3DEP public dataset on AWS (usgs-lidar-public)
+    params:
+      ept_url: https://s3-us-west-2.amazonaws.com/usgs-lidar-public/AZ_PimaCo_2_2021/ept.json
+      tile_m: 1000
+
+  - id: usgs.3dep_dem_1m_az_pima_2021
+    adapter: tnm
+    role: dem
+    native_res_m: 1.0   # the 3DEP product "Digital Elevation Model (DEM) 1 meter"
+    title: "USGS 3DEP 1 m DEM, AZ PimaCounty 2021 B21 (10 km UTM tiles)"
+    crs: EPSG:6341
+    vertical_crs: EPSG:5703
+    licence: "Public domain (USGS)"
+    attribution: "U.S. Geological Survey, 3D Elevation Program (3DEP), 1 m DEM: AZ PimaCounty 2021 B21"
+    params:
+      dataset: "Digital Elevation Model (DEM) 1 meter"
+      title_regex: 'AZ_PimaCounty_2021_B21$'
+      min_coverage: 0.99
+
+  - id: usda.naip_az
+    adapter: stac_api
+    role: imagery
+    title: "USDA NAIP aerial imagery, Arizona (RGBN; 0.3 m in 2023), via Microsoft Planetary Computer"
+    crs: EPSG:26912
+    licence: "Public domain (USDA)"
+    attribution: "National Agriculture Imagery Program (NAIP), USDA Farm Production and Conservation Business Center; via Microsoft Planetary Computer"
+    params:
+      api_url: https://planetarycomputer.microsoft.com/api/stac/v1
+      collection: naip
+      # az_m_3211049_nw_12_030_20231018_20240119: quarter quad and acquisition year
+      tile_pattern: '^[a-z]{2}_m_(?P<tile>\d{7}_[A-Za-z]{2})_\d+_[^_]+_(?P<year>\d{4})'
+      max_year: 2023   # 0.3 m (2023); 2025 is 0.6 m (ADR 0065)
+      asset_regex: '^image$'
+      download: true
+      min_coverage: 0.99
+
+  - id: proj.geoid18
+    adapter: local_file
+    role: geoid
+    title: "GEOID18 (CONUS; PROJ-data us_noaa_g2018u0.tif), NAVD88 heights"
+    licence: "Public domain (US NOAA NGS)"
+    attribution: "GEOID18 © US NOAA National Geodetic Survey, via PROJ-data"
+    params:
+      # provisioned by `3dgeo-tiles fetch-geoid --region us-utm12`
+      paths: ["${PROJ_GRID_DIR}/us_noaa_g2018u0.tif"]
+      version: us_noaa_g2018u0
+
+  # Vermont, Burlington (ADR 0094), the autumn spike's second site. Spikes on 2026-12-21:
+  # the 2023 statewide QL1 LiDAR is two EPTs on AWS; VT_Statewide_1_A23 covers Burlington
+  # (Lake Champlain water at 30.0 m: NAVD88; classes 1, 2, 7, 9, 18, 20, no vegetation
+  # classes, so the class-1 fallback with NDVI applies, as in Tucson). Flown in April 2023.
+  - id: usgs.3dep_vt_statewide_1_a23
+    adapter: ept
+    role: lidar
+    title: "USGS 3DEP LiDAR, Vermont Statewide 2023 (VT_Statewide_1_A23), QL1, as EPT on AWS"
+    crs: EPSG:6347
+    vertical_crs: EPSG:5703   # NAVD88 (GEOID18), metres: the EPT keeps the delivered heights
+    licence: "Public domain (USGS)"
+    attribution: >-
+      U.S. Geological Survey, 3D Elevation Program (3DEP): Vermont Statewide 2023
+      (VT_Statewide_A23); Entwine Point Tiles from the USGS 3DEP public dataset on AWS
+      (usgs-lidar-public)
+    params:
+      ept_url: https://s3-us-west-2.amazonaws.com/usgs-lidar-public/VT_Statewide_1_A23/ept.json
+      tile_m: 1000
+
+  - id: usgs.3dep_dem_1m_vt_statewide_a23
+    adapter: tnm
+    role: dem
+    native_res_m: 1.0   # the 3DEP product "Digital Elevation Model (DEM) 1 meter"
+    title: "USGS 3DEP 1 m DEM, Vermont Statewide 2023 (10 km UTM tiles)"
+    crs: EPSG:6347
+    vertical_crs: EPSG:5703
+    licence: "Public domain (USGS)"
+    attribution: "U.S. Geological Survey, 3D Elevation Program (3DEP), 1 m DEM: Vermont Statewide 2023"
+    params:
+      dataset: "Digital Elevation Model (DEM) 1 meter"
+      title_regex: 'VT_Statewide_A23$'
+      min_coverage: 0.99
+
+  - id: usda.naip_vt
+    adapter: stac_api
+    role: imagery
+    title: "USDA NAIP aerial imagery, Vermont (RGBN; 0.3 m, 20 June 2023), via Microsoft Planetary Computer"
+    crs: EPSG:26918
+    licence: "Public domain (USDA)"
+    attribution: "National Agriculture Imagery Program (NAIP), USDA Farm Production and Conservation Business Center; via Microsoft Planetary Computer"
+    params:
+      api_url: https://planetarycomputer.microsoft.com/api/stac/v1
+      collection: naip
+      # vt_m_4407330_se_18_030_20230620_20231113: quarter quad and acquisition year
+      tile_pattern: '^[a-z]{2}_m_(?P<tile>\d{7}_[A-Za-z]{2})_\d+_[^_]+_(?P<year>\d{4})'
+      max_year: 2023   # 0.3 m; New York's 2022 tiles over the lake share the keys and lose
+      asset_regex: '^image$'
+      download: true
+      min_coverage: 0.99
+
+  # Canada, Ottawa (ADR 0093). Spikes on 2026-12-21: CanElevation COPC tiles in
+  # NAD83(CSRS) / UTM 18N with CGVD2013 heights (product specification, edition 1.1, §6);
+  # the HRDEM 1 m DTM and DSM of the same project on NRCan's Datacube STAC; DRAPE 2024
+  # through Ontario's ImageServer (flown 20 May 2024 over Rockcliffe: early leaf-on).
+  - id: nrcan.canelevation_ottawa_gatineau_2020
+    adapter: http_bulk_tiles
+    role: lidar
+    title: "City of Ottawa LiDAR, Ottawa_Gatineau_2020 (18 Apr to 21 May 2020), via NRCan CanElevation (COPC)"
+    crs: EPSG:2959
+    vertical_crs: EPSG:6647
+    licence: "Open Government Licence - Canada"
+    attribution: >-
+      Contains information licensed under the Open Government Licence - Canada. LiDAR point
+      clouds, CanElevation Series, Natural Resources Canada; data from the City of Ottawa
+      (Ottawa_Gatineau_2020).
+    params:
+      collection: Ottawa_Gatineau_2020
+      index_url: https://canelevation-lidar-point-clouds.s3-ca-central-1.amazonaws.com/pointclouds_nuagespoints/Index_LiDARtiles_tuileslidar.zip
+      index_crs: EPSG:4617
+      filter: {Project: Ottawa_Gatineau_2020}
+      name_field: Tile_name
+      suffix: .copc.laz
+      url_field: URL
+      base_url: https://canelevation-lidar-point-clouds.s3.ca-central-1.amazonaws.com/pointclouds_nuagespoints/VILLE_OTTAWA/Ottawa_Gatineau_2020/
+
+  - id: nrcan.hrdem_ottawa_gatineau_2020_dtm
+    adapter: cog_window
+    role: dem
+    native_res_m: 1.0   # the item is the project's 1 m grid (item_url ends -1m)
+    title: "NRCan HRDEM 1 m DTM, project Ottawa_Gatineau_2020 (window of the project COG)"
+    crs: EPSG:3979
+    vertical_crs: EPSG:6647
+    licence: "Open Government Licence - Canada"
+    attribution: >-
+      Contains information licensed under the Open Government Licence - Canada. High
+      Resolution Digital Elevation Model (HRDEM), CanElevation Series, Natural Resources
+      Canada.
+    params:
+      item_url: https://datacube.services.geo.ca/stac/api/collections/hrdem-lidar/items/VILLE_OTTAWA-Ottawa_Gatineau_2020-1m
+      asset: dtm
+
+  - id: nrcan.hrdem_ottawa_gatineau_2020_dsm
+    adapter: cog_window
+    role: dsm
+    title: "NRCan HRDEM 1 m DSM, project Ottawa_Gatineau_2020 (window of the project COG)"
+    crs: EPSG:3979
+    vertical_crs: EPSG:6647
+    licence: "Open Government Licence - Canada"
+    attribution: >-
+      Contains information licensed under the Open Government Licence - Canada. High
+      Resolution Digital Elevation Model (HRDEM), CanElevation Series, Natural Resources
+      Canada.
+    params:
+      item_url: https://datacube.services.geo.ca/stac/api/collections/hrdem-lidar/items/VILLE_OTTAWA-Ottawa_Gatineau_2020-1m
+      asset: dsm
+
+  - id: ontario.drape_2024
+    adapter: arcgis_image
+    role: imagery
+    title: "Ontario DRAPE 2024 orthoimagery, 16 cm RGB and near-infrared (Ontario GeoHub ImageServer)"
+    crs: EPSG:2959
+    licence: "Open Government Licence - Ontario"
+    attribution: >-
+      Contains information licensed under the Open Government Licence - Ontario. Digital
+      Raster Acquisition Project Eastern Ontario (DRAPE) 2024, Ontario Ministry of Natural
+      Resources.
+    params:
+      service_url: https://ws.geoservices.lrc.gov.on.ca/arcgis5/rest/services/AerialImagery/GEO_Imagery_Data_Service_2023to2027/ImageServer
+      where: "Project = 'DRAPE2024'"
+      res_m: 0.16
+      min_coverage: 0.99
+
+  - id: proj.cgg2013
+    adapter: local_file
+    role: geoid
+    title: "CGG2013 geoid (PROJ-data ca_nrc_CGG2013n83.tif), CGVD2013 heights"
+    licence: "Open Government Licence - Canada"
+    attribution: "Canadian Gravimetric Geoid model 2013 (CGG2013), Natural Resources Canada, via PROJ-data"
+    params:
+      # provisioned by `3dgeo-tiles fetch-geoid --region ca-utm18`
+      paths: ["${PROJ_GRID_DIR}/ca_nrc_CGG2013n83.tif"]
+      version: ca_nrc_CGG2013n83
+
+  - id: overture.buildings
+    adapter: overture
+    role: buildings
+    title: "Overture Maps buildings/building"
+    crs: OGC:CRS84
+    licence: ODbL-1.0
+    attribution: "© OpenStreetMap contributors, Overture Maps Foundation (ODbL). Esri Community Maps contributors (CC BY 4.0) for Esri-sourced records."
+    params: {theme: buildings, type: building, release: latest}
+
+  - id: overture.transportation
+    adapter: overture
+    role: transport
+    title: "Overture Maps transportation/segment"
+    crs: OGC:CRS84
+    licence: ODbL-1.0
+    attribution: "© OpenStreetMap contributors, Overture Maps Foundation (ODbL); plus the per-record sources[] attributions"
+    params: {theme: transportation, type: segment, release: latest}
+
+  - id: overture.water
+    adapter: overture
+    role: water
+    title: "Overture Maps base/water"
+    crs: OGC:CRS84
+    licence: ODbL-1.0
+    attribution: "© OpenStreetMap contributors, Overture Maps Foundation (ODbL)"
+    params: {theme: base, type: water, release: latest}
+
+  - id: overture.land_use
+    adapter: overture
+    role: land_use
+    title: "Overture Maps base/land_use"
+    crs: OGC:CRS84
+    licence: ODbL-1.0
+    attribution: "© OpenStreetMap contributors, Overture Maps Foundation (ODbL)"
+    params: {theme: base, type: land_use, release: latest}
+
+  - id: overture.land_cover
+    adapter: overture
+    role: land_cover
+    title: "Overture Maps base/land"
+    crs: OGC:CRS84
+    licence: ODbL-1.0
+    attribution: "© OpenStreetMap contributors, Overture Maps Foundation (ODbL)"
+    params: {theme: base, type: land, release: latest}
+
+  - id: overture.infrastructure
+    adapter: overture
+    role: infrastructure
+    title: "Overture Maps base/infrastructure (car parks)"
+    crs: OGC:CRS84
+    licence: ODbL-1.0
+    attribution: "© OpenStreetMap contributors, Overture Maps Foundation (ODbL)"
+    params: {theme: base, type: infrastructure, release: latest}
+
+  # OpenStreetMap tags that Overture drops, joined by the way id in each Overture
+  # record (ADR 0131). Optional, and listed in no shipped profile.
+  - id: osm.way_tags
+    adapter: overpass
+    role: osm_tags
+    title: "OpenStreetMap tags for roads and landmark areas (Overpass API, pinned date)"
+    crs: OGC:CRS84
+    licence: ODbL-1.0
+    attribution: "© OpenStreetMap contributors (ODbL)"
+    required: false
+    params: {}
+
+  # Country, subdivision and region codes of the area, for choosing a regional style
+  # where none is named (ADR 0142). Optional, and listed in no shipped profile.
+  - id: osm.boundaries
+    adapter: overpass
+    role: osm_boundaries
+    title: "OpenStreetMap administrative boundaries in the area (Overpass API, pinned date)"
+    crs: OGC:CRS84
+    licence: ODbL-1.0
+    attribution: "© OpenStreetMap contributors (ODbL)"
+    required: false
+    params:
+      levels: [2, 4, 5, 6]
+
+  # Trees that name their species or genus (natural=tree nodes), for the recorded
+  # species of ADR 0151 step 2. Optional, and listed in no shipped profile: a profile
+  # adds it with vegetation.species_from_land.
+  - id: osm.trees
+    adapter: overpass
+    role: tree_points
+    title: "OpenStreetMap trees with a species or genus (Overpass API, pinned date)"
+    crs: OGC:CRS84
+    licence: ODbL-1.0
+    attribution: "© OpenStreetMap contributors (ODbL)"
+    required: false
+    params: {}
+
+  - id: proj.nzgeoid2016
+    adapter: local_file
+    role: geoid
+    title: "NZGeoid2016 grid (PROJ-data nz_linz_nzgeoid2016.tif)"
+    licence: CC-BY-4.0
+    attribution: "NZGeoid2016, Toitū Te Whenua LINZ, CC BY 4.0, via PROJ-data"
+    params:
+      # ${THREEDGEO_PROJ_DIR} defaults to ${THREEDGEO_DATA_DIR}/proj; provisioned by `fetch-geoid`
+      paths: ["${PROJ_GRID_DIR}/nz_linz_nzgeoid2016.tif"]
+      version: nz_linz_nzgeoid2016
+
+  - id: linz.building_outlines
+    adapter: lds_wfs
+    role: building_outlines
+    title: "NZ Building Outlines (LDS layer 101290)"
+    crs: EPSG:2193
+    licence: CC-BY-4.0
+    attribution: "Land Information New Zealand via LINZ Data Service, CC BY 4.0"
+    required: false
+    # Verified 2026-12-13 (#46): the WFS takes the key as "Authorization: key <value>".
+    credential: {env: LINZ_DATA_SERVICE_API_KEY, header: Authorization, header_prefix: "key "}
+    params: {layer: 101290}
+
+  # Parcel boundaries for fences (#46, ADR 0045). NZ Primary Parcels, LDS layer 50772,
+  # CC BY 4.0 (read 2026-12-13); updated weekly, so the lock keeps the extract's sha256.
+  # Optional: without the key the build skips it and fences follow the plot rules.
+  # A parcel file of your own: a local_file entry with role parcels in user.yml.
+  - id: linz.parcels
+    adapter: lds_wfs
+    role: parcels
+    title: "NZ Primary Parcels (LDS layer 50772)"
+    crs: EPSG:2193
+    licence: CC-BY-4.0
+    attribution: "NZ Primary Parcels: Land Information New Zealand via LINZ Data Service, CC BY 4.0"
+    required: false
+    credential: {env: LINZ_DATA_SERVICE_API_KEY, header: Authorization, header_prefix: "key "}
+    params:
+      layer: 50772
+      geometry_column: shape
+      where: "parcel_intent NOT IN ('Road','Hydro','Railway')"
+
+  # ESA WorldCover 10 m 2021 v200 (Phase 2 plan B2, ADR 0057; approved in #16, P2-5).
+  # CC BY 4.0, checked at the source on 2026-12-17 (esa-worldcover.org; Zenodo 10.5281/zenodo.7254221).
+  # Public 3°x3° COGs on AWS, named by their south-west corner; ocean-only cells are not
+  # published (404). Used by the context layer only (analyze-context): no product credits it.
+  - id: esa.worldcover_2021
+    adapter: grid_tiles
+    role: land_cover_grid
+    title: "ESA WorldCover 10 m 2021 v200"
+    crs: EPSG:4326
+    licence: CC-BY-4.0
+    attribution: >-
+      © ESA WorldCover project 2021 / Contains modified Copernicus Sentinel data (2021)
+      processed by ESA WorldCover consortium. Zanaga, D. et al. (2022). ESA WorldCover 10 m
+      2021 v200. https://doi.org/10.5281/zenodo.7254221
+    required: false
+    params:
+      product: v200-2021
+      grid_deg: 3
+      url_template: https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_{tile}_Map.tif
+
+  # Sentinel-2 L2A scenes of one year, via Earth Search (Element 84) on AWS: public COGs,
+  # no keys, no signing (ADR 0067). Copernicus Sentinel data are free and open under the
+  # Sentinel data legal notice, with attribution. Water evidence for the wet-or-dry
+  # decision where there is no near-infrared aerial imagery. Record-only: prepare reads
+  # AOI windows of the green, near-infrared and scene-classification bands.
+  - id: copernicus.sentinel2_l2a_2023
+    adapter: stac_series
+    role: satellite_series
+    title: "Copernicus Sentinel-2 L2A (2023), via Earth Search on AWS"
+    crs: EPSG:4326
+    licence: "Copernicus Sentinel data legal notice (free, full and open; attribution required)"
+    attribution: "Contains modified Copernicus Sentinel data (2023); via Earth Search (Element 84) and the AWS Registry of Open Data"
+    required: false
+    params:
+      api_url: https://earth-search.aws.element84.com/v1
+      collection: sentinel-2-l2a
+      datetime: 2023-01-01T00:00:00Z/2023-12-31T23:59:59Z
+      max_cloud: 30
+      min_scenes: 10
+      assets: [green, nir, scl]
+
+  # Global map of Local Climate Zones v3.0.0 (Demuzere et al.; ADR 0058; approved in #16, P2-6).
+  # CC BY 4.0 (Zenodo record 8419340, checked 2026-12-17). A single 1.4 GB global GeoTIFF,
+  # tiled 256x256: only the AOI window is read (HTTP ranges). An independent check on the
+  # context labels; no product credits it.
+  - id: demuzere.lcz_v3
+    adapter: zenodo_cog
+    role: lcz_grid
+    title: "Global map of Local Climate Zones v3.0.0 (morphologically filtered)"
+    crs: EPSG:4326
+    licence: CC-BY-4.0
+    attribution: >-
+      Demuzere, M., Kittner, J., Martilli, A., Mills, G., Moede, C., Stewart, I. D., van
+      Vliet, J., and Bechtel, B. (2022). A global map of local climate zones to support
+      earth system modelling and urban-scale environmental science. Earth System Science
+      Data 14, 3835-3873. Map v3.0.0, https://doi.org/10.5281/zenodo.8419340, CC BY 4.0
+    required: false
+    params: {record: "8419340", file: lcz_filter_v3.tif}
+
+  # Swiss Federal Register of Buildings and Dwellings (GWR), canton of Zurich: the
+  # public (level A) extract, replaced daily by the FSO (ADR 0076; approved in #16, P2-7).
+  # Licence checked 2026-12-19 (license.txt of the FSO's data.geo.admin.ch package):
+  # "Freie Nutzung. Quellenangabe ist Pflicht" (free use, including commercial; the
+  # source must be cited). The cached zip and its sha256 are the replay record.
+  - id: bfs.gwr_zh
+    adapter: http_file
+    role: building_register
+    title: "Federal Register of Buildings and Dwellings (GWR), canton of Zurich, public extract"
+    crs: EPSG:2056
+    licence: "Open use; the source must be cited (FSO open-data terms)"
+    attribution: >-
+      Federal Statistical Office (FSO), Federal Register of Buildings and Dwellings (GWR),
+      public extract for the canton of Zurich, https://www.housing-stat.ch
+    required: false
+    params:
+      url: https://public.madd.bfs.admin.ch/zh.zip
+      points: {member: gebaeude_batiment_edificio.csv, x: GKODE, y: GKODN, sep: "\t"}
+      min_coverage: 0.9
+
+  # Copernicus Global Land Service Land Cover 100 m, Collection 3, epoch 2019, V3.0.1:
+  # the forest-type layer (ADR 0058; approved in #16, P2-5). CC BY 4.0 (Zenodo record
+  # 3939050, checked 2026-12-17). Only the AOI window is read.
+  - id: copernicus.cgls_lc100_forest_type_2019
+    adapter: zenodo_cog
+    role: forest_type_grid
+    title: "CGLS-LC100 Collection 3 (2019) forest type"
+    crs: EPSG:4326
+    licence: CC-BY-4.0
+    attribution: >-
+      Generated using European Union's Copernicus Land Monitoring Service information
+      (modified: resampled and summarised per analysis unit). Buchhorn, M. et al. (2020).
+      Copernicus Global Land Service: Land Cover 100m: collection 3: epoch 2019: Globe
+      (V3.0.1). https://doi.org/10.5281/zenodo.3939050
+    required: false
+    params:
+      record: "3939050"
+      file: PROBAV_LC100_global_v3.0.1_2019-nrt_Forest-Type-layer_EPSG-4326.tif
+
+  # GEDTM30 v1.2 (OpenGeoHub; ADR 0153): the global ground model, 30 m (1 arc second),
+  # fitted to GEDI and ICESat-2 ground returns; heights EGM2008. One global COG on
+  # OpenGeoHub's bucket (432 GB; read as an AOI window). The Zenodo record (25388087,
+  # v1.3.1) lists only the 240 m files, so it is cited, not read. The file is tagged with
+  # a scale of 0.1 although its values are metres: the extract keeps the raw values, and
+  # `expect` stops acquire if the file's type, nodata or tag change. [verify] by the
+  # review agent, 30 December 2026 (V5 scores, #346, #351).
+  - id: opengeohub.gedtm30_v1_2
+    adapter: url_cog
+    role: dem
+    native_res_m: 30.0
+    title: "GEDTM30 v1.2, global ground model, 30 m (the 30 m files linked from the v1.3.1 record)"
+    crs: EPSG:4326
+    vertical_crs: EPSG:3855
+    licence: CC-BY-4.0
+    attribution: >-
+      Ho, Y. and Hengl, T. (2026). Global Ensemble Digital Terrain Model 30m (GEDTM30),
+      v1.3.1. Zenodo, https://doi.org/10.5281/zenodo.25388087 (all versions:
+      https://doi.org/10.5281/zenodo.14900180). The 30 m heights used are v1.2. CC BY 4.0.
+    required: false
+    params:
+      url: https://s3.opengeohub.org/global/dtm/v1.2/gedtm_rf_m_30m_s_20060101_20151231_go_epsg.4326.3855_v1.2.tif
+      expect: {dtype: float32, nodata: 3.4028234663852886e+38, scale: 0.1}
+
+  # Tapajós TAP_A03, the first site without LiDAR (plan M14, ADR 0097): global open
+  # rasters read as AOI windows (url_cog), no keys. GLO-30 licence checked 2026-12-22:
+  # Art. 4 allows distribution and modification; Art. 6(b) and 6(c) notices below.
+  - id: meta.canopy_height_210110201
+    adapter: url_cog
+    role: canopy_height_grid
+    title: "Meta and WRI global canopy height, 1 m (v1), quadkey tile 210110201"
+    crs: EPSG:3857
+    licence: CC-BY-4.0
+    attribution: >-
+      Tolan, J. et al. (2024). Very high resolution canopy height maps from RGB imagery
+      using self-supervised vision transformer and convolutional decoder trained on aerial
+      lidar. Remote Sensing of Environment 300, 113888. Meta and World Resources Institute,
+      CC BY 4.0.
+    params:
+      url: https://dataforgood-fb-data.s3.amazonaws.com/forests/v1/alsgedi_global_v6_float/chm/210110201.tif
+
+  - id: model.tap_a03_dtm
+    adapter: modelled_terrain
+    role: dem
+    native_res_m: 30.0   # modelled from the 30 m Copernicus DEM (ADR 0097)
+    title: "Modelled terrain (no LiDAR; ADR 0097): GLO-30 and Meta/WRI canopy height, TAP_A03"
+    crs: EPSG:31981
+    vertical_crs: EPSG:3855
+    licence: "Copernicus WorldDEM-30 licence (free; distribution and modification allowed, Art. 4) and CC-BY-4.0"
+    attribution: >-
+      produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence
+      and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA;
+      all rights reserved. The organisations in charge of the Copernicus programme by
+      law or by delegation do not incur any liability for any use of the Copernicus
+      WorldDEM-30. Also modelled from: Meta and World Resources Institute global canopy
+      height, 1 m (Tolan et al. 2024, Remote Sensing of Environment 300, 113888), CC BY 4.0.
+    params:
+      output: dtm
+      dsm_url: https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_S04_00_W055_00_DEM/Copernicus_DSM_COG_10_S04_00_W055_00_DEM.tif
+      chm_url: https://dataforgood-fb-data.s3.amazonaws.com/forests/v1/alsgedi_global_v6_float/chm/210110201.tif
+
+  - id: model.tap_a03_g30_dtm
+    adapter: modelled_terrain
+    role: dem
+    native_res_m: 30.0   # modelled from the 30 m Copernicus DEM (ADR 0097)
+    title: "Modelled terrain (no LiDAR; ADR 0097, 0153): GEDTM30 ground, GLO-30 water and Meta/WRI canopy height, TAP_A03"
+    crs: EPSG:31981
+    vertical_crs: EPSG:3855
+    licence: "Copernicus WorldDEM-30 licence (free; distribution and modification allowed, Art. 4) and CC-BY-4.0"
+    attribution: >-
+      produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence
+      and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA;
+      all rights reserved. The organisations in charge of the Copernicus programme by
+      law or by delegation do not incur any liability for any use of the Copernicus
+      WorldDEM-30. Also modelled from: Meta and World Resources Institute global canopy
+      height, 1 m (Tolan et al. 2024, Remote Sensing of Environment 300, 113888), CC BY 4.0.
+      Ground from GEDTM30: Ho, Y. and Hengl, T. (2026). Global Ensemble Digital Terrain
+      Model 30m (GEDTM30), v1.3.1. Zenodo, https://doi.org/10.5281/zenodo.25388087 (all
+      versions: https://doi.org/10.5281/zenodo.14900180). The 30 m heights used are
+      v1.2. CC BY 4.0.
+    params:
+      output: dtm
+      dsm_url: https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_S04_00_W055_00_DEM/Copernicus_DSM_COG_10_S04_00_W055_00_DEM.tif
+      chm_url: https://dataforgood-fb-data.s3.amazonaws.com/forests/v1/alsgedi_global_v6_float/chm/210110201.tif
+      ground_url: https://s3.opengeohub.org/global/dtm/v1.2/gedtm_rf_m_30m_s_20060101_20151231_go_epsg.4326.3855_v1.2.tif
+      ground_expect: {dtype: float32, nodata: 3.4028234663852886e+38, scale: 0.1}
+
+  - id: model.tap_a03_dsm
+    adapter: modelled_terrain
+    role: dsm
+    title: "Modelled surface (no LiDAR; ADR 0097): GLO-30 and Meta/WRI canopy height, TAP_A03"
+    crs: EPSG:31981
+    vertical_crs: EPSG:3855
+    licence: "Copernicus WorldDEM-30 licence (free; distribution and modification allowed, Art. 4) and CC-BY-4.0"
+    attribution: >-
+      produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence
+      and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA;
+      all rights reserved. The organisations in charge of the Copernicus programme by
+      law or by delegation do not incur any liability for any use of the Copernicus
+      WorldDEM-30. Also modelled from: Meta and World Resources Institute global canopy
+      height, 1 m (Tolan et al. 2024, Remote Sensing of Environment 300, 113888), CC BY 4.0.
+    params:
+      output: dsm
+      dsm_url: https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_S04_00_W055_00_DEM/Copernicus_DSM_COG_10_S04_00_W055_00_DEM.tif
+      chm_url: https://dataforgood-fb-data.s3.amazonaws.com/forests/v1/alsgedi_global_v6_float/chm/210110201.tif
+
+  - id: model.tap_a03_g30_dsm
+    adapter: modelled_terrain
+    role: dsm
+    title: "Modelled surface (no LiDAR; ADR 0097, 0153): GEDTM30 ground, GLO-30 water and Meta/WRI canopy height, TAP_A03"
+    crs: EPSG:31981
+    vertical_crs: EPSG:3855
+    licence: "Copernicus WorldDEM-30 licence (free; distribution and modification allowed, Art. 4) and CC-BY-4.0"
+    attribution: >-
+      produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence
+      and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA;
+      all rights reserved. The organisations in charge of the Copernicus programme by
+      law or by delegation do not incur any liability for any use of the Copernicus
+      WorldDEM-30. Also modelled from: Meta and World Resources Institute global canopy
+      height, 1 m (Tolan et al. 2024, Remote Sensing of Environment 300, 113888), CC BY 4.0.
+      Ground from GEDTM30: Ho, Y. and Hengl, T. (2026). Global Ensemble Digital Terrain
+      Model 30m (GEDTM30), v1.3.1. Zenodo, https://doi.org/10.5281/zenodo.25388087 (all
+      versions: https://doi.org/10.5281/zenodo.14900180). The 30 m heights used are
+      v1.2. CC BY 4.0.
+    params:
+      output: dsm
+      dsm_url: https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_S04_00_W055_00_DEM/Copernicus_DSM_COG_10_S04_00_W055_00_DEM.tif
+      chm_url: https://dataforgood-fb-data.s3.amazonaws.com/forests/v1/alsgedi_global_v6_float/chm/210110201.tif
+      ground_url: https://s3.opengeohub.org/global/dtm/v1.2/gedtm_rf_m_30m_s_20060101_20151231_go_epsg.4326.3855_v1.2.tif
+      ground_expect: {dtype: float32, nodata: 3.4028234663852886e+38, scale: 0.1}
+
+  - id: model.tap_a03_points
+    adapter: modelled_terrain
+    role: lidar
+    title: "Modelled classified point cloud (no LiDAR; ADR 0097): GLO-30 and Meta/WRI canopy height, TAP_A03"
+    crs: EPSG:31981
+    vertical_crs: EPSG:3855
+    licence: "Copernicus WorldDEM-30 licence (free; distribution and modification allowed, Art. 4) and CC-BY-4.0"
+    attribution: >-
+      produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence
+      and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA;
+      all rights reserved. The organisations in charge of the Copernicus programme by
+      law or by delegation do not incur any liability for any use of the Copernicus
+      WorldDEM-30. Also modelled from: Meta and World Resources Institute global canopy
+      height, 1 m (Tolan et al. 2024, Remote Sensing of Environment 300, 113888), CC BY 4.0.
+    params:
+      output: points
+      dsm_url: https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_S04_00_W055_00_DEM/Copernicus_DSM_COG_10_S04_00_W055_00_DEM.tif
+      chm_url: https://dataforgood-fb-data.s3.amazonaws.com/forests/v1/alsgedi_global_v6_float/chm/210110201.tif
+
+  - id: model.tap_a03_g30_points
+    adapter: modelled_terrain
+    role: lidar
+    title: "Modelled classified point cloud (no LiDAR; ADR 0097, 0153): GEDTM30 ground, GLO-30 water and Meta/WRI canopy height, TAP_A03"
+    crs: EPSG:31981
+    vertical_crs: EPSG:3855
+    licence: "Copernicus WorldDEM-30 licence (free; distribution and modification allowed, Art. 4) and CC-BY-4.0"
+    attribution: >-
+      produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence
+      and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA;
+      all rights reserved. The organisations in charge of the Copernicus programme by
+      law or by delegation do not incur any liability for any use of the Copernicus
+      WorldDEM-30. Also modelled from: Meta and World Resources Institute global canopy
+      height, 1 m (Tolan et al. 2024, Remote Sensing of Environment 300, 113888), CC BY 4.0.
+      Ground from GEDTM30: Ho, Y. and Hengl, T. (2026). Global Ensemble Digital Terrain
+      Model 30m (GEDTM30), v1.3.1. Zenodo, https://doi.org/10.5281/zenodo.25388087 (all
+      versions: https://doi.org/10.5281/zenodo.14900180). The 30 m heights used are
+      v1.2. CC BY 4.0.
+    params:
+      output: points
+      dsm_url: https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_S04_00_W055_00_DEM/Copernicus_DSM_COG_10_S04_00_W055_00_DEM.tif
+      chm_url: https://dataforgood-fb-data.s3.amazonaws.com/forests/v1/alsgedi_global_v6_float/chm/210110201.tif
+      ground_url: https://s3.opengeohub.org/global/dtm/v1.2/gedtm_rf_m_30m_s_20060101_20151231_go_epsg.4326.3855_v1.2.tif
+      ground_expect: {dtype: float32, nodata: 3.4028234663852886e+38, scale: 0.1}
+
+  - id: copernicus.sentinel2_tci_21mys_20240714
+    adapter: url_cog
+    role: imagery
+    title: "Copernicus Sentinel-2 L2A true colour (10 m), S2B 21MYS 2024-07-14 (0.05% cloud)"
+    crs: EPSG:32721
+    licence: "Copernicus Sentinel data legal notice (free, full and open; attribution required)"
+    attribution: "Contains modified Copernicus Sentinel data (2024); via Earth Search (Element 84) and the AWS Registry of Open Data"
+    params:
+      url: https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/21/M/YS/2024/7/S2B_21MYS_20240714_0_L2A/TCI.tif
+
+  # Mamirauá, transect 1012 of INPE's EBA LiDAR survey (plan M14, ADR 0097): the same no-LiDAR
+  # workflow as Tapajós, in zone 20S (region br-utm20). The tiles here cover the AOI.
+  - id: meta.canopy_height_210100033
+    adapter: url_cog
+    role: canopy_height_grid
+    title: "Meta and WRI global canopy height, 1 m (v1), quadkey tile 210100033"
+    crs: EPSG:3857
+    licence: CC-BY-4.0
+    attribution: >-
+      Tolan, J. et al. (2024). Very high resolution canopy height maps from RGB imagery
+      using self-supervised vision transformer and convolutional decoder trained on aerial
+      lidar. Remote Sensing of Environment 300, 113888. Meta and World Resources Institute,
+      CC BY 4.0.
+    params:
+      url: https://dataforgood-fb-data.s3.amazonaws.com/forests/v1/alsgedi_global_v6_float/chm/210100033.tif
+
+  - id: model.mam_eba1012_dtm
+    adapter: modelled_terrain
+    role: dem
+    native_res_m: 30.0   # modelled from the 30 m Copernicus DEM (ADR 0097)
+    title: "Modelled terrain (no LiDAR; ADR 0097): GLO-30 and Meta/WRI canopy height, Mamirauá EBA 1012"
+    crs: EPSG:31980
+    vertical_crs: EPSG:3855
+    licence: "Copernicus WorldDEM-30 licence (free; distribution and modification allowed, Art. 4) and CC-BY-4.0"
+    attribution: >-
+      produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence
+      and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA;
+      all rights reserved. The organisations in charge of the Copernicus programme by
+      law or by delegation do not incur any liability for any use of the Copernicus
+      WorldDEM-30. Also modelled from: Meta and World Resources Institute global canopy
+      height, 1 m (Tolan et al. 2024, Remote Sensing of Environment 300, 113888), CC BY 4.0.
+    params:
+      output: dtm
+      dsm_url: https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_S03_00_W066_00_DEM/Copernicus_DSM_COG_10_S03_00_W066_00_DEM.tif
+      chm_url: https://dataforgood-fb-data.s3.amazonaws.com/forests/v1/alsgedi_global_v6_float/chm/210100033.tif
+
+  - id: model.mam_eba1012_g30_dtm
+    adapter: modelled_terrain
+    role: dem
+    native_res_m: 30.0   # modelled from the 30 m Copernicus DEM (ADR 0097)
+    title: "Modelled terrain (no LiDAR; ADR 0097, 0153): GEDTM30 ground, GLO-30 water and Meta/WRI canopy height, Mamirauá EBA 1012"
+    crs: EPSG:31980
+    vertical_crs: EPSG:3855
+    licence: "Copernicus WorldDEM-30 licence (free; distribution and modification allowed, Art. 4) and CC-BY-4.0"
+    attribution: >-
+      produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence
+      and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA;
+      all rights reserved. The organisations in charge of the Copernicus programme by
+      law or by delegation do not incur any liability for any use of the Copernicus
+      WorldDEM-30. Also modelled from: Meta and World Resources Institute global canopy
+      height, 1 m (Tolan et al. 2024, Remote Sensing of Environment 300, 113888), CC BY 4.0.
+      Ground from GEDTM30: Ho, Y. and Hengl, T. (2026). Global Ensemble Digital Terrain
+      Model 30m (GEDTM30), v1.3.1. Zenodo, https://doi.org/10.5281/zenodo.25388087 (all
+      versions: https://doi.org/10.5281/zenodo.14900180). The 30 m heights used are
+      v1.2. CC BY 4.0.
+    params:
+      output: dtm
+      dsm_url: https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_S03_00_W066_00_DEM/Copernicus_DSM_COG_10_S03_00_W066_00_DEM.tif
+      chm_url: https://dataforgood-fb-data.s3.amazonaws.com/forests/v1/alsgedi_global_v6_float/chm/210100033.tif
+      ground_url: https://s3.opengeohub.org/global/dtm/v1.2/gedtm_rf_m_30m_s_20060101_20151231_go_epsg.4326.3855_v1.2.tif
+      ground_expect: {dtype: float32, nodata: 3.4028234663852886e+38, scale: 0.1}
+
+  - id: model.mam_eba1012_dsm
+    adapter: modelled_terrain
+    role: dsm
+    title: "Modelled surface (no LiDAR; ADR 0097): GLO-30 and Meta/WRI canopy height, Mamirauá EBA 1012"
+    crs: EPSG:31980
+    vertical_crs: EPSG:3855
+    licence: "Copernicus WorldDEM-30 licence (free; distribution and modification allowed, Art. 4) and CC-BY-4.0"
+    attribution: >-
+      produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence
+      and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA;
+      all rights reserved. The organisations in charge of the Copernicus programme by
+      law or by delegation do not incur any liability for any use of the Copernicus
+      WorldDEM-30. Also modelled from: Meta and World Resources Institute global canopy
+      height, 1 m (Tolan et al. 2024, Remote Sensing of Environment 300, 113888), CC BY 4.0.
+    params:
+      output: dsm
+      dsm_url: https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_S03_00_W066_00_DEM/Copernicus_DSM_COG_10_S03_00_W066_00_DEM.tif
+      chm_url: https://dataforgood-fb-data.s3.amazonaws.com/forests/v1/alsgedi_global_v6_float/chm/210100033.tif
+
+  - id: model.mam_eba1012_g30_dsm
+    adapter: modelled_terrain
+    role: dsm
+    title: "Modelled surface (no LiDAR; ADR 0097, 0153): GEDTM30 ground, GLO-30 water and Meta/WRI canopy height, Mamirauá EBA 1012"
+    crs: EPSG:31980
+    vertical_crs: EPSG:3855
+    licence: "Copernicus WorldDEM-30 licence (free; distribution and modification allowed, Art. 4) and CC-BY-4.0"
+    attribution: >-
+      produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence
+      and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA;
+      all rights reserved. The organisations in charge of the Copernicus programme by
+      law or by delegation do not incur any liability for any use of the Copernicus
+      WorldDEM-30. Also modelled from: Meta and World Resources Institute global canopy
+      height, 1 m (Tolan et al. 2024, Remote Sensing of Environment 300, 113888), CC BY 4.0.
+      Ground from GEDTM30: Ho, Y. and Hengl, T. (2026). Global Ensemble Digital Terrain
+      Model 30m (GEDTM30), v1.3.1. Zenodo, https://doi.org/10.5281/zenodo.25388087 (all
+      versions: https://doi.org/10.5281/zenodo.14900180). The 30 m heights used are
+      v1.2. CC BY 4.0.
+    params:
+      output: dsm
+      dsm_url: https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_S03_00_W066_00_DEM/Copernicus_DSM_COG_10_S03_00_W066_00_DEM.tif
+      chm_url: https://dataforgood-fb-data.s3.amazonaws.com/forests/v1/alsgedi_global_v6_float/chm/210100033.tif
+      ground_url: https://s3.opengeohub.org/global/dtm/v1.2/gedtm_rf_m_30m_s_20060101_20151231_go_epsg.4326.3855_v1.2.tif
+      ground_expect: {dtype: float32, nodata: 3.4028234663852886e+38, scale: 0.1}
+
+  - id: model.mam_eba1012_points
+    adapter: modelled_terrain
+    role: lidar
+    title: "Modelled classified point cloud (no LiDAR; ADR 0097): GLO-30 and Meta/WRI canopy height, Mamirauá EBA 1012"
+    crs: EPSG:31980
+    vertical_crs: EPSG:3855
+    licence: "Copernicus WorldDEM-30 licence (free; distribution and modification allowed, Art. 4) and CC-BY-4.0"
+    attribution: >-
+      produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence
+      and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA;
+      all rights reserved. The organisations in charge of the Copernicus programme by
+      law or by delegation do not incur any liability for any use of the Copernicus
+      WorldDEM-30. Also modelled from: Meta and World Resources Institute global canopy
+      height, 1 m (Tolan et al. 2024, Remote Sensing of Environment 300, 113888), CC BY 4.0.
+    params:
+      output: points
+      dsm_url: https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_S03_00_W066_00_DEM/Copernicus_DSM_COG_10_S03_00_W066_00_DEM.tif
+      chm_url: https://dataforgood-fb-data.s3.amazonaws.com/forests/v1/alsgedi_global_v6_float/chm/210100033.tif
+
+  - id: model.mam_eba1012_g30_points
+    adapter: modelled_terrain
+    role: lidar
+    title: "Modelled classified point cloud (no LiDAR; ADR 0097, 0153): GEDTM30 ground, GLO-30 water and Meta/WRI canopy height, Mamirauá EBA 1012"
+    crs: EPSG:31980
+    vertical_crs: EPSG:3855
+    licence: "Copernicus WorldDEM-30 licence (free; distribution and modification allowed, Art. 4) and CC-BY-4.0"
+    attribution: >-
+      produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence
+      and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA;
+      all rights reserved. The organisations in charge of the Copernicus programme by
+      law or by delegation do not incur any liability for any use of the Copernicus
+      WorldDEM-30. Also modelled from: Meta and World Resources Institute global canopy
+      height, 1 m (Tolan et al. 2024, Remote Sensing of Environment 300, 113888), CC BY 4.0.
+      Ground from GEDTM30: Ho, Y. and Hengl, T. (2026). Global Ensemble Digital Terrain
+      Model 30m (GEDTM30), v1.3.1. Zenodo, https://doi.org/10.5281/zenodo.25388087 (all
+      versions: https://doi.org/10.5281/zenodo.14900180). The 30 m heights used are
+      v1.2. CC BY 4.0.
+    params:
+      output: points
+      dsm_url: https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_S03_00_W066_00_DEM/Copernicus_DSM_COG_10_S03_00_W066_00_DEM.tif
+      chm_url: https://dataforgood-fb-data.s3.amazonaws.com/forests/v1/alsgedi_global_v6_float/chm/210100033.tif
+      ground_url: https://s3.opengeohub.org/global/dtm/v1.2/gedtm_rf_m_30m_s_20060101_20151231_go_epsg.4326.3855_v1.2.tif
+      ground_expect: {dtype: float32, nodata: 3.4028234663852886e+38, scale: 0.1}
+
+  - id: copernicus.sentinel2_tci_20mkb_20240818
+    adapter: url_cog
+    role: imagery
+    title: "Copernicus Sentinel-2 L2A true colour (10 m), S2B 20MKB 2024-08-18 (0.01% cloud)"
+    crs: EPSG:32720
+    licence: "Copernicus Sentinel data legal notice (free, full and open; attribution required)"
+    attribution: "Contains modified Copernicus Sentinel data (2024); via Earth Search (Element 84) and the AWS Registry of Open Data"
+    params:
+      url: https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/20/M/KB/2024/8/S2B_20MKB_20240818_0_L2A/TCI.tif
+
+  # Natural Earth admin-1 states and provinces, 1:10m, version 5.1.1 (ADR 0144): the
+  # country and subdivision boundaries --style auto places buildings by when a build
+  # leaves out OSM data (owner, hub #41, 27 December 2026). Public domain ("No
+  # permission is needed to use Natural Earth", naturalearthdata.com/about/terms-of-use,
+  # read 2026-12-28). One 14.9 MB zip that the publisher replaces in place, so the
+  # cached file and its sha256 are the replay record (http_file). Generalised: borders
+  # are good to a few hundred metres.
+  - id: naturalearth.admin1_10m
+    adapter: http_file
+    role: admin_boundaries
+    title: "Natural Earth 1:10m Cultural Vectors, Admin 1 – States, Provinces"
+    licence: Public domain
+    attribution: "Made with Natural Earth. Free vector and raster map data @ naturalearthdata.com"
+    required: false
+    params:
+      url: https://naciscdn.org/naturalearth/10m/cultural/ne_10m_admin_1_states_provinces.zip
+
+  # RESOLVE Ecoregions 2017 (ADR 0151 §3): 846 ecoregions in 14 biomes, the scopes of the
+  # species mixes. CC BY 4.0 (the file's own LICENSE field, the Earth Engine catalogue and
+  # ecoregions.appspot.com). [verify] done 2026-12-30: 149,248,653 bytes, last modified
+  # 2019-05-07, sha256 be36d620...2a60; one shapefile in a zip, EPSG:4326, fields ECO_ID,
+  # ECO_NAME, BIOME_NUM, BIOME_NAME, REALM. Read by bounding box (1 to 3 s a site).
+  - id: resolve.ecoregions_2017
+    adapter: http_file
+    role: ecoregion
+    title: "RESOLVE Ecoregions 2017"
+    crs: EPSG:4326
+    licence: CC-BY-4.0
+    attribution: >-
+      Dinerstein, E. et al. (2017). An Ecoregion-Based Approach to Protecting Half the
+      Terrestrial Realm. BioScience 67(6), 534-545. https://doi.org/10.1093/biosci/bix014.
+      RESOLVE Ecoregions 2017, CC BY 4.0.
+    required: false
+    params:
+      url: https://storage.googleapis.com/teow2016/Ecoregions2017.zip
+
+  # Basel, where Switzerland, France and Germany meet (P2-57, the --style auto test; owner,
+  # hub #41, 27 December 2026): global sources only, as for Tapajós (ADR 0097), so one
+  # build spans three countries without any national data. GLO-30 tile N47 E007 and Meta
+  # canopy-height tile 120221030 cover the AOI; the Sentinel-2 scene is the clearest of
+  # 2022 to 2025 over it (Earth Search, 0.001% cloud).
+  - id: model.basel_tripoint_dtm
+    adapter: modelled_terrain
+    role: dem
+    native_res_m: 30.0   # modelled from the 30 m Copernicus DEM (ADR 0097)
+    title: "Modelled terrain (no LiDAR; ADR 0097): GLO-30 and Meta/WRI canopy height, Basel tripoint"
+    crs: EPSG:32632
+    vertical_crs: EPSG:3855
+    licence: "Copernicus WorldDEM-30 licence (free; distribution and modification allowed, Art. 4) and CC-BY-4.0"
+    attribution: >-
+      produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence
+      and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA;
+      all rights reserved. The organisations in charge of the Copernicus programme by
+      law or by delegation do not incur any liability for any use of the Copernicus
+      WorldDEM-30. Also modelled from: Meta and World Resources Institute global canopy
+      height, 1 m (Tolan et al. 2024, Remote Sensing of Environment 300, 113888), CC BY 4.0.
+    params:
+      output: dtm
+      dsm_url: https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N47_00_E007_00_DEM/Copernicus_DSM_COG_10_N47_00_E007_00_DEM.tif
+      chm_url: https://dataforgood-fb-data.s3.amazonaws.com/forests/v1/alsgedi_global_v6_float/chm/120221030.tif
+
+  - id: model.basel_tripoint_dsm
+    adapter: modelled_terrain
+    role: dsm
+    title: "Modelled surface (no LiDAR; ADR 0097): GLO-30 and Meta/WRI canopy height, Basel tripoint"
+    crs: EPSG:32632
+    vertical_crs: EPSG:3855
+    licence: "Copernicus WorldDEM-30 licence (free; distribution and modification allowed, Art. 4) and CC-BY-4.0"
+    attribution: >-
+      produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence
+      and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA;
+      all rights reserved. The organisations in charge of the Copernicus programme by
+      law or by delegation do not incur any liability for any use of the Copernicus
+      WorldDEM-30. Also modelled from: Meta and World Resources Institute global canopy
+      height, 1 m (Tolan et al. 2024, Remote Sensing of Environment 300, 113888), CC BY 4.0.
+    params:
+      output: dsm
+      dsm_url: https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N47_00_E007_00_DEM/Copernicus_DSM_COG_10_N47_00_E007_00_DEM.tif
+      chm_url: https://dataforgood-fb-data.s3.amazonaws.com/forests/v1/alsgedi_global_v6_float/chm/120221030.tif
+
+  - id: model.basel_tripoint_points
+    adapter: modelled_terrain
+    role: lidar
+    title: "Modelled classified point cloud (no LiDAR; ADR 0097): GLO-30 and Meta/WRI canopy height, Basel tripoint"
+    crs: EPSG:32632
+    vertical_crs: EPSG:3855
+    licence: "Copernicus WorldDEM-30 licence (free; distribution and modification allowed, Art. 4) and CC-BY-4.0"
+    attribution: >-
+      produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence
+      and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA;
+      all rights reserved. The organisations in charge of the Copernicus programme by
+      law or by delegation do not incur any liability for any use of the Copernicus
+      WorldDEM-30. Also modelled from: Meta and World Resources Institute global canopy
+      height, 1 m (Tolan et al. 2024, Remote Sensing of Environment 300, 113888), CC BY 4.0.
+    params:
+      output: points
+      dsm_url: https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N47_00_E007_00_DEM/Copernicus_DSM_COG_10_N47_00_E007_00_DEM.tif
+      chm_url: https://dataforgood-fb-data.s3.amazonaws.com/forests/v1/alsgedi_global_v6_float/chm/120221030.tif
+
+  - id: copernicus.sentinel2_tci_32tlt_20250530
+    adapter: url_cog
+    role: imagery
+    title: "Copernicus Sentinel-2 L2A true colour (10 m), S2A 32TLT 2025-05-30 (0.001% cloud)"
+    crs: EPSG:32632
+    licence: "Copernicus Sentinel data legal notice (free, full and open; attribution required)"
+    attribution: "Contains modified Copernicus Sentinel data (2025); via Earth Search (Element 84) and the AWS Registry of Open Data"
+    params:
+      url: https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/32/T/LT/2025/5/S2A_32TLT_20250530_0_L2A/TCI.tif
+
+  - id: model.emmendingen_dtm
+    adapter: modelled_terrain
+    role: dem
+    native_res_m: 30.0   # modelled from the 30 m Copernicus DEM (ADR 0097)
+    title: "Modelled terrain (no LiDAR; ADR 0097): GLO-30 and Meta/WRI canopy height, Emmendingen"
+    crs: EPSG:32632
+    vertical_crs: EPSG:3855
+    licence: "Copernicus WorldDEM-30 licence (free; distribution and modification allowed, Art. 4) and CC-BY-4.0"
+    attribution: >-
+      produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence
+      and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA;
+      all rights reserved. The organisations in charge of the Copernicus programme by
+      law or by delegation do not incur any liability for any use of the Copernicus
+      WorldDEM-30. Also modelled from: Meta and World Resources Institute global canopy
+      height, 1 m (Tolan et al. 2024, Remote Sensing of Environment 300, 113888), CC BY 4.0.
+    params:
+      output: dtm
+      dsm_url: https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N48_00_E007_00_DEM/Copernicus_DSM_COG_10_N48_00_E007_00_DEM.tif
+      chm_url: https://dataforgood-fb-data.s3.amazonaws.com/forests/v1/alsgedi_global_v6_float/chm/120221013.tif
+
+  - id: model.emmendingen_g30_dtm
+    adapter: modelled_terrain
+    role: dem
+    native_res_m: 30.0   # modelled from the 30 m Copernicus DEM (ADR 0097)
+    title: "Modelled terrain (no LiDAR; ADR 0097, 0153): GEDTM30 ground, GLO-30 water and Meta/WRI canopy height, Emmendingen"
+    crs: EPSG:32632
+    vertical_crs: EPSG:3855
+    licence: "Copernicus WorldDEM-30 licence (free; distribution and modification allowed, Art. 4) and CC-BY-4.0"
+    attribution: >-
+      produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence
+      and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA;
+      all rights reserved. The organisations in charge of the Copernicus programme by
+      law or by delegation do not incur any liability for any use of the Copernicus
+      WorldDEM-30. Also modelled from: Meta and World Resources Institute global canopy
+      height, 1 m (Tolan et al. 2024, Remote Sensing of Environment 300, 113888), CC BY 4.0.
+      Ground from GEDTM30: Ho, Y. and Hengl, T. (2026). Global Ensemble Digital Terrain
+      Model 30m (GEDTM30), v1.3.1. Zenodo, https://doi.org/10.5281/zenodo.25388087 (all
+      versions: https://doi.org/10.5281/zenodo.14900180). The 30 m heights used are
+      v1.2. CC BY 4.0.
+    params:
+      output: dtm
+      dsm_url: https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N48_00_E007_00_DEM/Copernicus_DSM_COG_10_N48_00_E007_00_DEM.tif
+      chm_url: https://dataforgood-fb-data.s3.amazonaws.com/forests/v1/alsgedi_global_v6_float/chm/120221013.tif
+      ground_url: https://s3.opengeohub.org/global/dtm/v1.2/gedtm_rf_m_30m_s_20060101_20151231_go_epsg.4326.3855_v1.2.tif
+      ground_expect: {dtype: float32, nodata: 3.4028234663852886e+38, scale: 0.1}
+
+  - id: model.emmendingen_dsm
+    adapter: modelled_terrain
+    role: dsm
+    title: "Modelled surface (no LiDAR; ADR 0097): GLO-30 and Meta/WRI canopy height, Emmendingen"
+    crs: EPSG:32632
+    vertical_crs: EPSG:3855
+    licence: "Copernicus WorldDEM-30 licence (free; distribution and modification allowed, Art. 4) and CC-BY-4.0"
+    attribution: >-
+      produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence
+      and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA;
+      all rights reserved. The organisations in charge of the Copernicus programme by
+      law or by delegation do not incur any liability for any use of the Copernicus
+      WorldDEM-30. Also modelled from: Meta and World Resources Institute global canopy
+      height, 1 m (Tolan et al. 2024, Remote Sensing of Environment 300, 113888), CC BY 4.0.
+    params:
+      output: dsm
+      dsm_url: https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N48_00_E007_00_DEM/Copernicus_DSM_COG_10_N48_00_E007_00_DEM.tif
+      chm_url: https://dataforgood-fb-data.s3.amazonaws.com/forests/v1/alsgedi_global_v6_float/chm/120221013.tif
+
+  - id: model.emmendingen_g30_dsm
+    adapter: modelled_terrain
+    role: dsm
+    title: "Modelled surface (no LiDAR; ADR 0097, 0153): GEDTM30 ground, GLO-30 water and Meta/WRI canopy height, Emmendingen"
+    crs: EPSG:32632
+    vertical_crs: EPSG:3855
+    licence: "Copernicus WorldDEM-30 licence (free; distribution and modification allowed, Art. 4) and CC-BY-4.0"
+    attribution: >-
+      produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence
+      and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA;
+      all rights reserved. The organisations in charge of the Copernicus programme by
+      law or by delegation do not incur any liability for any use of the Copernicus
+      WorldDEM-30. Also modelled from: Meta and World Resources Institute global canopy
+      height, 1 m (Tolan et al. 2024, Remote Sensing of Environment 300, 113888), CC BY 4.0.
+      Ground from GEDTM30: Ho, Y. and Hengl, T. (2026). Global Ensemble Digital Terrain
+      Model 30m (GEDTM30), v1.3.1. Zenodo, https://doi.org/10.5281/zenodo.25388087 (all
+      versions: https://doi.org/10.5281/zenodo.14900180). The 30 m heights used are
+      v1.2. CC BY 4.0.
+    params:
+      output: dsm
+      dsm_url: https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N48_00_E007_00_DEM/Copernicus_DSM_COG_10_N48_00_E007_00_DEM.tif
+      chm_url: https://dataforgood-fb-data.s3.amazonaws.com/forests/v1/alsgedi_global_v6_float/chm/120221013.tif
+      ground_url: https://s3.opengeohub.org/global/dtm/v1.2/gedtm_rf_m_30m_s_20060101_20151231_go_epsg.4326.3855_v1.2.tif
+      ground_expect: {dtype: float32, nodata: 3.4028234663852886e+38, scale: 0.1}
+
+  - id: model.emmendingen_points
+    adapter: modelled_terrain
+    role: lidar
+    title: "Modelled classified point cloud (no LiDAR; ADR 0097): GLO-30 and Meta/WRI canopy height, Emmendingen"
+    crs: EPSG:32632
+    vertical_crs: EPSG:3855
+    licence: "Copernicus WorldDEM-30 licence (free; distribution and modification allowed, Art. 4) and CC-BY-4.0"
+    attribution: >-
+      produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence
+      and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA;
+      all rights reserved. The organisations in charge of the Copernicus programme by
+      law or by delegation do not incur any liability for any use of the Copernicus
+      WorldDEM-30. Also modelled from: Meta and World Resources Institute global canopy
+      height, 1 m (Tolan et al. 2024, Remote Sensing of Environment 300, 113888), CC BY 4.0.
+    params:
+      output: points
+      dsm_url: https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N48_00_E007_00_DEM/Copernicus_DSM_COG_10_N48_00_E007_00_DEM.tif
+      chm_url: https://dataforgood-fb-data.s3.amazonaws.com/forests/v1/alsgedi_global_v6_float/chm/120221013.tif
+
+  - id: model.emmendingen_g30_points
+    adapter: modelled_terrain
+    role: lidar
+    title: "Modelled classified point cloud (no LiDAR; ADR 0097, 0153): GEDTM30 ground, GLO-30 water and Meta/WRI canopy height, Emmendingen"
+    crs: EPSG:32632
+    vertical_crs: EPSG:3855
+    licence: "Copernicus WorldDEM-30 licence (free; distribution and modification allowed, Art. 4) and CC-BY-4.0"
+    attribution: >-
+      produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence
+      and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA;
+      all rights reserved. The organisations in charge of the Copernicus programme by
+      law or by delegation do not incur any liability for any use of the Copernicus
+      WorldDEM-30. Also modelled from: Meta and World Resources Institute global canopy
+      height, 1 m (Tolan et al. 2024, Remote Sensing of Environment 300, 113888), CC BY 4.0.
+      Ground from GEDTM30: Ho, Y. and Hengl, T. (2026). Global Ensemble Digital Terrain
+      Model 30m (GEDTM30), v1.3.1. Zenodo, https://doi.org/10.5281/zenodo.25388087 (all
+      versions: https://doi.org/10.5281/zenodo.14900180). The 30 m heights used are
+      v1.2. CC BY 4.0.
+    params:
+      output: points
+      dsm_url: https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N48_00_E007_00_DEM/Copernicus_DSM_COG_10_N48_00_E007_00_DEM.tif
+      chm_url: https://dataforgood-fb-data.s3.amazonaws.com/forests/v1/alsgedi_global_v6_float/chm/120221013.tif
+      ground_url: https://s3.opengeohub.org/global/dtm/v1.2/gedtm_rf_m_30m_s_20060101_20151231_go_epsg.4326.3855_v1.2.tif
+      ground_expect: {dtype: float32, nodata: 3.4028234663852886e+38, scale: 0.1}
+
+  - id: copernicus.sentinel2_tci_32umu_20250811
+    adapter: url_cog
+    role: imagery
+    title: "Copernicus Sentinel-2 L2A true colour (10 m), S2B 32UMU 2025-08-11 (0.002% cloud)"
+    crs: EPSG:32632
+    licence: "Copernicus Sentinel data legal notice (free, full and open; attribution required)"
+    attribution: "Contains modified Copernicus Sentinel data (2025); via Earth Search (Element 84) and the AWS Registry of Open Data"
+    params:
+      url: https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/32/U/MU/2025/8/S2B_32UMU_20250811_0_L2A/TCI.tif
+
+  # ---- V5e experiment only: Zurich's global stand-ins (these four) ----
+  # For the input-removal experiment (scripts/evaluate/input_removal.py, METHODS section
+  # 12). Only the profile ch-zurich-global names them; no shipped site may (tested in
+  # test_input_removal.py).
+  - id: model.zurich_g30_dtm
+    adapter: modelled_terrain
+    role: dem
+    native_res_m: 30.0   # modelled from the 30 m Copernicus DEM (ADR 0097)
+    title: "Modelled terrain (no LiDAR; ADR 0097, 0153): GEDTM30 ground, GLO-30 water and Meta/WRI canopy height, Zurich (V5e experiment)"
+    crs: EPSG:2056
+    vertical_crs: EPSG:3855
+    licence: "Copernicus WorldDEM-30 licence (free; distribution and modification allowed, Art. 4) and CC-BY-4.0"
+    attribution: >-
+      produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence
+      and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA;
+      all rights reserved. The organisations in charge of the Copernicus programme by
+      law or by delegation do not incur any liability for any use of the Copernicus
+      WorldDEM-30. Also modelled from: Meta and World Resources Institute global canopy
+      height, 1 m (Tolan et al. 2024, Remote Sensing of Environment 300, 113888), CC BY 4.0.
+      Ground from GEDTM30: Ho, Y. and Hengl, T. (2026). Global Ensemble Digital Terrain
+      Model 30m (GEDTM30), v1.3.1. Zenodo, https://doi.org/10.5281/zenodo.25388087 (all
+      versions: https://doi.org/10.5281/zenodo.14900180). The 30 m heights used are
+      v1.2. CC BY 4.0.
+    params:
+      output: dtm
+      dsm_url: https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N47_00_E008_00_DEM/Copernicus_DSM_COG_10_N47_00_E008_00_DEM.tif
+      chm_url: https://dataforgood-fb-data.s3.amazonaws.com/forests/v1/alsgedi_global_v6_float/chm/120221122.tif
+      ground_url: https://s3.opengeohub.org/global/dtm/v1.2/gedtm_rf_m_30m_s_20060101_20151231_go_epsg.4326.3855_v1.2.tif
+      ground_expect: {dtype: float32, nodata: 3.4028234663852886e+38, scale: 0.1}
+
+  - id: model.zurich_g30_dsm
+    adapter: modelled_terrain
+    role: dsm
+    title: "Modelled surface (no LiDAR; ADR 0097, 0153): GEDTM30 ground, GLO-30 water and Meta/WRI canopy height, Zurich (V5e experiment)"
+    crs: EPSG:2056
+    vertical_crs: EPSG:3855
+    licence: "Copernicus WorldDEM-30 licence (free; distribution and modification allowed, Art. 4) and CC-BY-4.0"
+    attribution: >-
+      produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence
+      and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA;
+      all rights reserved. The organisations in charge of the Copernicus programme by
+      law or by delegation do not incur any liability for any use of the Copernicus
+      WorldDEM-30. Also modelled from: Meta and World Resources Institute global canopy
+      height, 1 m (Tolan et al. 2024, Remote Sensing of Environment 300, 113888), CC BY 4.0.
+      Ground from GEDTM30: Ho, Y. and Hengl, T. (2026). Global Ensemble Digital Terrain
+      Model 30m (GEDTM30), v1.3.1. Zenodo, https://doi.org/10.5281/zenodo.25388087 (all
+      versions: https://doi.org/10.5281/zenodo.14900180). The 30 m heights used are
+      v1.2. CC BY 4.0.
+    params:
+      output: dsm
+      dsm_url: https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N47_00_E008_00_DEM/Copernicus_DSM_COG_10_N47_00_E008_00_DEM.tif
+      chm_url: https://dataforgood-fb-data.s3.amazonaws.com/forests/v1/alsgedi_global_v6_float/chm/120221122.tif
+      ground_url: https://s3.opengeohub.org/global/dtm/v1.2/gedtm_rf_m_30m_s_20060101_20151231_go_epsg.4326.3855_v1.2.tif
+      ground_expect: {dtype: float32, nodata: 3.4028234663852886e+38, scale: 0.1}
+
+  - id: model.zurich_g30_points
+    adapter: modelled_terrain
+    role: lidar
+    title: "Modelled classified point cloud (no LiDAR; ADR 0097, 0153): GEDTM30 ground, GLO-30 water and Meta/WRI canopy height, Zurich (V5e experiment)"
+    crs: EPSG:2056
+    vertical_crs: EPSG:3855
+    licence: "Copernicus WorldDEM-30 licence (free; distribution and modification allowed, Art. 4) and CC-BY-4.0"
+    attribution: >-
+      produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence
+      and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA;
+      all rights reserved. The organisations in charge of the Copernicus programme by
+      law or by delegation do not incur any liability for any use of the Copernicus
+      WorldDEM-30. Also modelled from: Meta and World Resources Institute global canopy
+      height, 1 m (Tolan et al. 2024, Remote Sensing of Environment 300, 113888), CC BY 4.0.
+      Ground from GEDTM30: Ho, Y. and Hengl, T. (2026). Global Ensemble Digital Terrain
+      Model 30m (GEDTM30), v1.3.1. Zenodo, https://doi.org/10.5281/zenodo.25388087 (all
+      versions: https://doi.org/10.5281/zenodo.14900180). The 30 m heights used are
+      v1.2. CC BY 4.0.
+    params:
+      output: points
+      dsm_url: https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N47_00_E008_00_DEM/Copernicus_DSM_COG_10_N47_00_E008_00_DEM.tif
+      chm_url: https://dataforgood-fb-data.s3.amazonaws.com/forests/v1/alsgedi_global_v6_float/chm/120221122.tif
+      ground_url: https://s3.opengeohub.org/global/dtm/v1.2/gedtm_rf_m_30m_s_20060101_20151231_go_epsg.4326.3855_v1.2.tif
+      ground_expect: {dtype: float32, nodata: 3.4028234663852886e+38, scale: 0.1}
+
+  - id: copernicus.sentinel2_tci_32tmt_20250808
+    adapter: url_cog
+    role: imagery
+    title: "Copernicus Sentinel-2 L2A true colour (10 m), S2A 32TMT 2025-08-08 (0.002% cloud) (V5e experiment)"
+    crs: EPSG:32632
+    licence: "Copernicus Sentinel data legal notice (free, full and open; attribution required)"
+    attribution: "Contains modified Copernicus Sentinel data (2025); via Earth Search (Element 84) and the AWS Registry of Open Data"
+    params:
+      url: https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/32/T/MT/2025/8/S2A_32TMT_20250808_1_L2A/TCI.tif

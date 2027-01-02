@@ -1,0 +1,150 @@
+{
+ "name": "sign_of_the_kiwi",
+ "title": "Sign of the Kiwi",
+ "city": "Christchurch",
+ "country": "NZL",
+ "completed": 1917,
+ "ids": {
+  "osm": [
+   "w460260919"
+  ],
+  "wikidata": "Q7512579",
+  "overture": [
+   "046d77d2-7f68-4d47-8439-bcac0033dee3"
+  ]
+ },
+ "anchor": {
+  "lon": 172.6452755,
+  "lat": -43.6065334,
+  "region": "nz",
+  "horizontal_crs": "EPSG:2193",
+  "easting": 1571373.0,
+  "northing": 5171766.0,
+  "vertical_crs": "EPSG:7839",
+  "height_m": 336.45,
+  "height_reference": "NZVD2016; the terrace in front of the steps. Behind the house the ground is about 1.6 m higher",
+  "method": "A whole-metre point near the middle of the building. The direction comes from the planes of the roofs in LiDAR"
+ },
+ "height_m": 6.25,
+ "model_licence": "CC-BY-4.0",
+ "model_credit": "3DGeo-Tiles building models",
+ "capture_method": "Measured from LiDAR and modelled in code.",
+ "made_by": "Written as code by the project's docs agent (Claude Opus 5.6) from the inputs listed here, 1 January 2027. No other 3D model was used or opened.",
+ "inputs": [
+  {
+   "kind": "lidar",
+   "title": "Christchurch, Canterbury, New Zealand 2020-2021 LiDAR (NZ20_Canterbury), tile CL2_BX24_2020_1000_2616",
+   "author": "Christchurch City Council and Environment Canterbury Regional Council (copyright), Toitū Te Whenua Land Information New Zealand; collected by Landpro; distributed by OpenTopography and LINZ",
+   "licence": "CC-BY-4.0",
+   "url": "https://doi.org/10.5069/G9KD1W3T",
+   "date": "2021-01-24 UTC (from the time stamps of the points)",
+   "used_for": "position and direction; every roof, the chimney and the ground; the heights and distances from which the cameras of the photographs were worked out"
+  },
+  {
+   "kind": "lidar",
+   "title": "Christchurch and Ashley River, Canterbury, New Zealand 2018-2019 LiDAR (NZ18_Canterbury), tile CL2_BX24_2018_1000_2616",
+   "author": "Environment Canterbury Regional Council, Toitū Te Whenua Land Information New Zealand (2020); collected by Aerial Surveys, distributed by OpenTopography and LINZ",
+   "licence": "CC-BY-4.0",
+   "url": "https://doi.org/10.5069/G91J97WQ",
+   "date": "2019-02-06 to 2019-02-17 UTC (from the time stamps of the points)",
+   "used_for": "a check of the roofs and the chimney after the model was made"
+  },
+  {
+   "kind": "photograph",
+   "title": "Christchurch 0.075m Urban Aerial Photos (2023), tile BX24_500_051031",
+   "author": "Environment Canterbury, Toitū Te Whenua Land Information New Zealand, Landpro",
+   "licence": "CC-BY-4.0",
+   "url": "https://nz-imagery.s3-ap-southeast-2.amazonaws.com/canterbury/christchurch_2023_0.075m/rgb/2193/collection.json",
+   "date": "2023-01-15 to 2023-04-04 (UTC)",
+   "used_for": "viewed: the layout of the roofs, the chimney and the trees; the colour of the roofs",
+   "sha1": "7f2155a9499d34d452bda5e775621a3f8a5e5385"
+  },
+  {
+   "kind": "photograph",
+   "title": "The Sign of the Kiwi, 1920.jpg",
+   "author": "Unidentified photographer; Christchurch City Libraries",
+   "licence": "public domain",
+   "url": "https://commons.wikimedia.org/wiki/File:The_Sign_of_the_Kiwi,_1920.jpg",
+   "date": "about 1920",
+   "used_for": "measured, with its camera worked out from LiDAR: the pillars, beam, gable, low walls and steps of the front. In the public domain by its age, by the note on its page at Wikimedia Commons",
+   "sha1": "3d01a1530ba3b1a2fcccb315147588120198abec"
+  },
+  {
+   "kind": "photograph",
+   "title": "Car and excursionists in front of the Sign of the Kiwi, 1922.jpg",
+   "author": "Unidentified photographer; Christchurch City Libraries",
+   "licence": "public domain",
+   "url": "https://commons.wikimedia.org/wiki/File:Car_and_excursionists_in_front_of_the_Sign_of_the_Kiwi,_1922.jpg",
+   "date": "about 1922",
+   "used_for": "measured, with its camera worked out from LiDAR: the front from the left, the steps and the small porch on the right. In the public domain by its age, by the note on its page at Wikimedia Commons",
+   "sha1": "81f40a95a87c7b75791b3f24ae93cd3db5d68cb6"
+  },
+  {
+   "kind": "photograph",
+   "title": "Sign of the Kiwi rest house.jpg",
+   "author": "Pseudopanax at English Wikipedia",
+   "licence": "public domain",
+   "url": "https://commons.wikimedia.org/wiki/File:Sign_of_the_Kiwi_rest_house.jpg",
+   "date": "2008-02-01",
+   "used_for": "measured, with its camera worked out from LiDAR: the glass front of the porch, the windows and pillars on the right; colours. Its author released it into the public domain",
+   "sha1": "b33827841c1b5275f472e8d4a4245dd815796444"
+  },
+  {
+   "kind": "photograph",
+   "title": "Dyers Pass and Sign of the Kiwi.jpg",
+   "author": "Pseudopanax at English Wikipedia",
+   "licence": "public domain",
+   "url": "https://commons.wikimedia.org/wiki/File:Dyers_Pass_and_Sign_of_the_Kiwi.jpg",
+   "date": "2008-02-01",
+   "used_for": "measured, with its camera worked out from LiDAR: the roofs, the chimney and the steps. Its author released it into the public domain",
+   "sha1": "9cc61a6c18b095b5102abde4c057b74b801e5542"
+  }
+ ],
+ "accuracy": [
+  "1,936 LiDAR points of 2021 on the roofs and the chimney: a median of 0.02 m and an RMSE of 0.03 m, measured in any direction; 90% are within 0.05 m. We left out 170 points of a tree that hangs over the roof. The model was shaped from the same points, so this isn't an independent test. LiDAR has almost no points on the walls.",
+  "A check with a survey that wasn't used for the shape (February 2019), on 2,474 points: an RMSE of 0.04 m, after raising that survey by 0.07 m, the offset between the two.",
+  "The map outline lies about 1 m south of the building. The model follows LiDAR.",
+  "The front: roughly 0.1 m, from four photographs of about 1920 to 2008 whose cameras fit LiDAR and each other to about a pixel (0.02 to 0.1 m).",
+  "The front is as in 2008. No open photograph shows it after the repair of 2015 to 2017. The LiDAR and the aerial photograph are from after the repair.",
+  "The sides and the back have no photograph that shows them well. They are plain in the model. The back wall of the small porch on the right is an assumption.",
+  "Simplified: the walls of volcanic stone are plain, and the pillars are plain blocks of different colours.",
+  "Left out: the lines of verse on the beam, the signs, the outdoor tables, the terrace walls, the pillar with the kiwi at the road, and the shed next door.",
+  "The height counts the top of the chimney, without its pots.",
+  "Colours: judged from the photographs of 2008 and the aerial photograph of 2023."
+ ],
+ "rights": {
+  "architects": [
+   {
+    "name": "Samuel Hurst Seager",
+    "died": 1933,
+    "note": "The architect, by Heritage New Zealand Pouhere Taonga (List No. 1930), which gives 1855 to 1933. Wikipedia gives 26 June 1855 to 5 October 1933. Harry Ell (1862 to 1934) had it built."
+   }
+  ],
+  "design_copyright": "Expired: Seager died in 1933, more than 90 years ago. That is past New Zealand's term (life plus 50 years) and the policy's test, life plus 70. Two later changes to the outside have no named designer. In the 1950s corrugated iron replaced the slates, and the front porch was closed in. By Wikipedia, a repair and structural upgrade ran from October 2015 to January 2017. Heritage New Zealand says that in 1989 the council \"began to restore the Sign of the Kiwi to its original state\", and we treat the repair as part of that return to Seager's design. If the glass front or the repair were in copyright, the building stands in the open as a work of architecture, and freedom of panorama is the ground for that, as the owner of the project accepted for other buildings.",
+  "panorama_table": "Wikimedia Commons, Freedom of panorama table, New Zealand, Buildings: yes (read 31 December 2026). Needed only for the later changes.",
+  "heritage_law": "On the New Zealand Heritage List as No. 1930, Sign of the Kiwi, Historic Place Category 1, entered 21 September 1989. A listing covers work on the building, not models of it.",
+  "trademarks": "Not searched yet. The New Zealand register asks for a captcha, and we don't get round those. The project's owner makes the search by hand (row T58 of issue #361).",
+  "other": "The building is a café and shop, by Wikipedia. The model has no signs or names. Heritage New Zealand's entry has a heading for associated iwi, hapū and whānau, with nothing under it, and doesn't call this site a pā, a burial ground or a wāhi tapu.",
+  "owner_terms": "Heritage New Zealand says that it was \"handed over to the Christchurch City Council after 1948\"; Wikipedia gives 1948. We found no terms about pictures of its outside.",
+  "archived": "Copies of the photographs' licence details, read on 1 January 2027, are kept by the docs agent outside the repository."
+ },
+ "decision": {
+  "outcome": "use with conditions",
+  "design": "expired",
+  "opt_in": true,
+  "remove_on_request": true,
+  "release_alone": "after letters",
+  "conditions": [
+   "A letter goes to the building's owner before the model is released on its own, for example on Zenodo.",
+   "The building's name and shape are not used in the project's branding, product names, logos or thumbnails, and nothing suggests that its owner endorses the project."
+  ],
+  "filled_by": "docs agent, 1 January 2027",
+  "approved_by": "The project's owner, in general: 'I would like us to do a range of models for key buildings' (hub #65, 22:16 UTC 30 December 2026). After seeing the batch of ten models that this one is in: 'Thanks, please merge under the same terms' (hub #65, 11:50 UTC 1 January 2027).",
+  "second_check": "Passed. styles agent, 1 January 2027. Rights and sources checked against the landmark policy (section 6.3); the licence, author and sha1 of its 4 Wikimedia Commons photographs confirmed on Commons the same day (public domain: two by age, taken before 1944, and two by their author's own release; none share-alike). Seager's (d. 1933) design has expired. The changes of the 1950s have no named designer and stay an open point.",
+  "open_points": [
+   "Who designed the glass front of the 1950s and the repair of 2015 to 2017 isn't known. The letter asks.",
+   "The search of New Zealand's trade mark register, which the project's owner makes (row T58 of issue #361)."
+  ]
+ },
+ "checked": "2027-01-01"
+}

@@ -1,0 +1,92 @@
+{
+ "credits": [
+  "3DGeo-Tiles building style library"
+ ],
+ "licence": "CC-BY-4.0",
+ "looks": {
+  "hi-block-house": {
+   "description": "One-storey painted concrete-block houses with a low hipped roof and louvre windows, 1950s to 1970s.",
+   "evidence": "Type: the survey's text (literature). Weight: judgement (no survey share is used or cited). Colours, windows, door, porch and size: judgement. Written without web requests, from the survey page and the compiler's own knowledge.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/USA.md"
+  },
+  "hi-block-townhouse": {
+   "description": "Two-storey concrete-block townhouse rows of the 1960s and 1970s with low roofs; one house of a row.",
+   "evidence": "Type: the survey's text (literature). Weight: judgement (no survey share is used or cited). Colours, windows, door, porch and size: judgement. Written without web requests, from the survey page and the compiler's own knowledge.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/USA.md"
+  },
+  "hi-block-walk-up": {
+   "description": "Concrete-block walk-up apartment buildings of two to four storeys from 1950 to 1979, painted in light colours, with open access galleries, louvre windows and flat roofs.",
+   "evidence": "Type: the survey's text (literature). Weight: judgement (no survey share is used or cited). Colours, windows, door, porch and size: judgement. Written without web requests, from the survey page and the compiler's own knowledge.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/USA.md"
+  },
+  "hi-canopy-shop-block": {
+   "description": "One- and two-storey rendered shop buildings of the town centres with a canopy over the pavement.",
+   "evidence": "Type: the survey's text (literature). Weight: judgement (no survey share is used or cited). Colours, windows, door, porch and size: judgement. Written without web requests, from the survey page and the compiler's own knowledge.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/USA.md"
+  },
+  "hi-farm-cottage": {
+   "description": "Small timber farm and ranch houses in the plantation manner: board walls, a hipped corrugated-metal roof and a full lanai.",
+   "evidence": "Type: judgement; the survey collected no farm evidence for Hawaii. Weight: judgement (no survey share is used or cited). Colours, windows, door, porch and size: judgement. Written without web requests, from the survey page and the compiler's own knowledge.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/USA.md"
+  },
+  "hi-hip-roof-ranch": {
+   "description": "The common post-war Hawaii house: one storey, light timber with panel or board siding, a wide low hipped roof with deep eaves, bands of louvre or sliding windows and a carport wing.",
+   "evidence": "Type: the survey's text (literature). Weight: judgement (no survey share is used or cited). Colours, windows, door, porch and size: judgement. Written without web requests, from the survey page and the compiler's own knowledge.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/USA.md"
+  },
+  "hi-hip-roof-townhouse": {
+   "description": "Two-storey timber townhouse groups from 1960 on, with board siding, low hipped roofs in shingle or shake and deep eaves; one house of a row.",
+   "evidence": "Type: the survey's text (literature). Weight: judgement (no survey share is used or cited). Colours, windows, door, porch and size: judgement. Written without web requests, from the survey page and the compiler's own knowledge.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/USA.md"
+  },
+  "hi-mill-shed": {
+   "description": "Tall corrugated-metal-clad sugar-mill, cannery and harbour sheds of the plantation era, many now rusted or reused.",
+   "evidence": "Type: judgement; the survey says only 'metal and block sheds'. Weight: judgement (no survey share is used or cited). Colours, windows, door, porch and size: judgement. Written without web requests, from the survey page and the compiler's own knowledge.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/USA.md"
+  },
+  "hi-plantation-house": {
+   "description": "Plantation-era houses: single-wall vertical boards painted white, cream, green or tan (some dark green or red-brown), raised on posts, with a wide hipped corrugated-metal roof, deep eaves and a covered lanai.",
+   "evidence": "Type: the survey's text (literature). Weight: judgement (no survey share is used or cited). Colours, windows, door, porch and size: judgement. Written without web requests, from the survey page and the compiler's own knowledge.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/USA.md"
+  },
+  "hi-plantation-shed": {
+   "description": "Plantation-era timber sheds, stables and stores with board walls and corrugated-metal roofs.",
+   "evidence": "Type: the survey's one line of text; it collected no farm evidence for Hawaii. Weight: judgement (no survey share is used or cited). Colours, windows, door, porch and size: judgement. Written without web requests, from the survey page and the compiler's own knowledge.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/USA.md"
+  },
+  "hi-plantation-store": {
+   "description": "Timber shops of the plantation towns (Hilo, Haleiwa, Paia, Hanapepe): board walls, a false front, a corrugated-metal roof and a canopy over the pavement.",
+   "evidence": "Type: the survey's text (literature). Weight: judgement (no survey share is used or cited). Colours, windows, door, porch and size: judgement. Written without web requests, from the survey page and the compiler's own knowledge.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/USA.md"
+  },
+  "hi-stucco-townhouse": {
+   "description": "Two-storey stucco townhouse groups with tile roofs, from about 1985; one house of a row.",
+   "evidence": "Type: the survey's text (literature). Weight: judgement (no survey share is used or cited). Colours, windows, door, porch and size: judgement. Written without web requests, from the survey page and the compiler's own knowledge.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/USA.md"
+  },
+  "hi-stucco-tract-house": {
+   "description": "Two-storey stucco houses with concrete-tile hipped roofs in the planned subdivisions built since about 1990 (Ewa, Kapolei, Kihei, Kona).",
+   "evidence": "Type: judgement. Weight: judgement (no survey share is used or cited). Colours, windows, door, porch and size: judgement. Written without web requests, from the survey page and the compiler's own knowledge.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/USA.md"
+  },
+  "hi-two-storey-hip-house": {
+   "description": "Two-storey houses with a low hipped roof and deep eaves, often a second dwelling over the first; the lower storey is commonly concrete block.",
+   "evidence": "Type: the survey's text (literature). Weight: judgement (no survey share is used or cited). Colours, windows, door, porch and size: judgement. Written without web requests, from the survey page and the compiler's own knowledge.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/USA.md"
+  }
+ }
+}

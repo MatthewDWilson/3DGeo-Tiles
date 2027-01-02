@@ -1,0 +1,56 @@
+{
+ "credits": [
+  "3DGeo-Tiles building style library"
+ ],
+ "licence": "CC-BY-4.0",
+ "looks": {
+  "blond-brick-box-walk-up": {
+   "description": "The small apartment box of Denver's Capitol Hill, Salt Lake City's Avenues and the university districts: two and a half or three storeys of blond, buff or red brick, the lowest half sunk below ground, a centre stair behind a glazed entry, wide aluminium windows and a flat roof with a thin overhang.",
+   "evidence": "Type: judgement (the compiler's knowledge; the survey names brick as the main apartment wall here). Weight: judgement (no RECS microdata figure is used). Colours, windows, door, porch and size: judgement. Written without web requests, from the survey page and the compiler's own knowledge.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/USA.md"
+  },
+  "board-loafing-shed": {
+   "description": "The low shed of the range and the home pasture: rough vertical boards weathered silver-grey or painted barn red, closed on three sides and open to the south, under a single-slope corrugated-metal roof.",
+   "evidence": "Type: judgement (the compiler's knowledge; the survey names open hay sheds). Weight: judgement (no RECS microdata figure is used). Colours, windows, door, porch and size: judgement. Written without web requests, from the survey page and the compiler's own knowledge.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/USA.md"
+  },
+  "false-front-store": {
+   "description": "The shop of the old mining, rail and ranch towns (and of resort towns that copy them): a narrow gabled timber building whose street wall is carried up as a flat board front hiding the gable, with a shopfront and recessed door below, one or two windows above and often a boardwalk awning on posts.",
+   "evidence": "Type: the survey's text (literature). Weight: judgement (no RECS microdata figure is used). Colours, windows, door, porch and size: judgement. Written without web requests, from the survey page and the compiler's own knowledge.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/USA.md"
+  },
+  "log-barn": {
+   "description": "The log building of the mountain ranches: a barn, stable, bunkhouse or shed of round or hewn logs notched at the corners, weathered grey-brown, with a gable roof in corrugated metal, boards or shingle, a hay door in the gable and often a lean-to along one side.",
+   "evidence": "Type: the survey's text and farm row (timber log walls). Weight: judgement (no RECS microdata figure is used). Colours, windows, door, porch and size: judgement. Written without web requests, from the survey page and the compiler's own knowledge.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/USA.md"
+  },
+  "log-house": {
+   "description": "The log house of the mountain valleys and resort country (Jackson, Big Sky, Sun Valley, Summit County, Estes Park): round or squared logs stained honey to dark brown, a broad gable roof in metal or shingle with deep eaves for the snow, a covered porch on log posts and a stone chimney.",
+   "evidence": "Type: the survey's text and region row (log buildings in the country). Weight: judgement (no RECS microdata figure is used). Colours, windows, door, porch and size: judgement. Written without web requests, from the survey page and the compiler's own knowledge.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/USA.md"
+  },
+  "mountain-lodge-hotel": {
+   "description": "The big building of the ski and park towns (Vail, Aspen, Park City, Sun Valley, Big Sky, Jackson, West Yellowstone): four to six storeys with a stone-faced base, upper walls in brown or grey stained timber boards or stucco, timber balconies to every room and steep gable roofs in metal or shingle with deep eaves.",
+   "evidence": "Type: judgement (the compiler's knowledge; not in the survey). Weight: judgement (no RECS microdata figure is used). Colours, windows, door, porch and size: judgement. Written without web requests, from the survey page and the compiler's own knowledge.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/USA.md"
+  },
+  "stucco-stone-townhouse": {
+   "description": "One house of a row. The three-storey townhouse of the new districts of Denver's suburbs, the Wasatch Front and Boise: stucco or fibre-cement in grey, tan and white with a stone-faced base, a front gable or shed roof to each house, a garage at the back or below.",
+   "evidence": "Type: the survey's text (literature). Weight: judgement (no RECS microdata figure is used). Colours, windows, door, porch and size: judgement. Written without web requests, from the survey page and the compiler's own knowledge.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/USA.md"
+  },
+  "stucco-stone-two-storey": {
+   "description": "The house of the newer subdivisions along the Wasatch Front, the Colorado Front Range and round Boise: two storeys in grey, tan or taupe stucco (or stucco with lap siding), stone veneer on the lower front, several front gables, a covered entry and a three-car garage wing.",
+   "evidence": "Type: the survey's text (literature). Weight: judgement (no RECS microdata figure is used). Colours, windows, door, porch and size: judgement. Written without web requests, from the survey page and the compiler's own knowledge.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/USA.md"
+  }
+ }
+}

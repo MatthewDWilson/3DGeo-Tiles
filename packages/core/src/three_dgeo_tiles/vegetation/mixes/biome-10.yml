@@ -1,0 +1,91 @@
+# RESOLVE biome 10. Montane grasslands and shrublands.
+# High grassland, moorland and shrubland above or beyond the forest; trees are few and small.
+# Trees by m12; low plants by flora (all estimates).
+scope: biome
+id: "10"
+name: Montane Grasslands & Shrublands
+author: m12, flora
+date: "2026-12-31"
+status: reviewed
+rows:
+  - land: forest
+    realm: Afrotropic
+    trees: &r1 {Erica: 0.25, Juniperus: 0.20, Hagenia: 0.15, Olea: 0.10, Vachellia: 0.10, Afrocarpus: 0.10, Podocarpus: 0.05, Buddleja: 0.05}
+    low: {crown_fern: 0.50, bracken: 0.50}
+    evidence: estimate
+  - land: scrub
+    realm: Afrotropic
+    trees: *r1
+    low: {tussock_silver: 0.70, bracken: 0.30}
+    evidence: estimate
+  - land: grassland
+    realm: Afrotropic
+    trees: *r1
+    low: {tussock_silver: 1.00}
+    evidence: estimate
+  - land: wetland
+    realm: Afrotropic
+    trees: *r1
+    low: {raupo: 0.70, kuawa: 0.30}
+    evidence: estimate
+  - land: forest
+    realm: Neotropic
+    trees: &r2 {Polylepis: 0.55, Buddleja: 0.25, Alnus: 0.20}
+    evidence: estimate
+    shapes_missing: {conifer: "no conifers in the paramo and puna"}
+  - land: [scrub, grassland]
+    realm: Neotropic
+    trees: *r2
+    low: {tussock_silver: 1.00}
+    evidence: estimate
+    shapes_missing: {conifer: "no conifers in the paramo and puna"}
+  - land: wetland
+    realm: Neotropic
+    trees: *r2
+    low: {wiwi: 0.70, kuawa: 0.30}
+    evidence: estimate
+    shapes_missing: {conifer: "no conifers in the paramo and puna"}
+  - land: [forest, grassland]
+    realm: Palearctic
+    trees: &r3 {Juniperus: 0.40, Picea: 0.15, Betula: 0.15, Salix: 0.15, Rhododendron: 0.10, Populus: 0.05}
+    evidence: estimate
+  - land: scrub
+    realm: Palearctic
+    trees: *r3
+    low: {tussock_silver: 0.60, grass_rough: 0.40}
+    evidence: estimate
+  - land: wetland
+    realm: Palearctic
+    trees: *r3
+    low: {raupo: 0.70, kuawa: 0.30}
+    evidence: estimate
+  - land: [forest, scrub, grassland]
+    realm: Indomalayan
+    trees: &r4 {Rhododendron: 0.35, Leptospermum: 0.25, Juniperus: 0.15, Dacrydium: 0.15, Dacrycarpus: 0.10}
+    evidence: estimate
+  - land: wetland
+    realm: Indomalayan
+    trees: *r4
+    evidence: estimate
+  - land: forest
+    realm: Australasia
+    trees: &r5 {Eucalyptus: 0.30, Leptospermum: 0.20, Nothofagus: 0.15, Olearia: 0.10, Podocarpus: 0.10, Phyllocladus: 0.05, Dacrycarpus: 0.05, Papuacedrus: 0.05}
+    low: {crown_fern: 0.80, bracken: 0.20}
+    evidence: estimate
+  - land: [scrub, grassland]
+    realm: Australasia
+    trees: *r5
+    low: {tussock_red: 0.60, tussock_silver: 0.40}
+    evidence: estimate
+  - land: wetland
+    realm: Australasia
+    trees: *r5
+    low: {purei: 0.35, wiwi: 0.30, tussock_red: 0.20, raupo: 0.10, kuawa: 0.05}
+    evidence: estimate
+  - land: [forest, scrub, grassland]
+    trees: &r6 {Juniperus: 0.30, Betula: 0.20, Salix: 0.20, Rhododendron: 0.15, Alnus: 0.15}
+    evidence: estimate
+  - land: wetland
+    trees: *r6
+    low: {raupo: 0.70, kuawa: 0.30}
+    evidence: estimate

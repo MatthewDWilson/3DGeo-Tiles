@@ -1,0 +1,79 @@
+{
+  "_note": "Young or small Bauhinia (young B. variegata / B. forficata, B. purpurea, 3-5 m): EZ-Tree 'Ash Small' with a very short trunk dividing into 5 limbs at 36 deg from 40% of it: a low, rounded-spreading small tree. W/H 1.27, crown base 0.23 H. Seed 12345.",
+  "type": "deciduous",
+  "branch": {
+    "levels": 3,
+    "length": {
+      "0": 7,
+      "1": 13,
+      "2": 6,
+      "3": 2.5
+    },
+    "radius": {
+      "0": 0.7,
+      "1": 0.55,
+      "2": 0.6,
+      "3": 0.6
+    },
+    "angle": {
+      "1": 36,
+      "2": 45,
+      "3": 40
+    },
+    "children": {
+      "0": 5,
+      "1": 6,
+      "2": 3
+    },
+    "start": {
+      "1": 0.4,
+      "2": 0.25,
+      "3": 0.2
+    },
+    "gnarliness": {
+      "0": 0.05,
+      "1": 0.12,
+      "2": 0.18,
+      "3": 0.1
+    },
+    "force": {
+      "direction": {
+        "x": 0,
+        "y": 1,
+        "z": 0
+      },
+      "strength": -0.01
+    },
+    "sections": {
+      "0": 4,
+      "1": 7,
+      "2": 4,
+      "3": 2
+    },
+    "segments": {
+      "0": 6,
+      "1": 5,
+      "2": 3,
+      "3": 3
+    },
+    "taper": {
+      "0": 0.8,
+      "1": 0.7,
+      "2": 0.7,
+      "3": 0.7
+    },
+    "twist": {
+      "0": 0.05,
+      "1": 0,
+      "2": 0,
+      "3": 0
+    }
+  },
+  "leaves": {
+    "count": 8,
+    "size": 1.2,
+    "angle": 45,
+    "start": 0.1,
+    "sizeVariance": 0.35
+  }
+}

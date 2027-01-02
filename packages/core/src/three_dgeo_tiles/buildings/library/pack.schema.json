@@ -1,0 +1,1515 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "title": "3DGeo-Tiles building style pack (ADR 0115)",
+ "type": "object",
+ "additionalProperties": false,
+ "required": [
+  "format",
+  "id",
+  "version",
+  "region",
+  "name",
+  "evidence",
+  "looks"
+ ],
+ "properties": {
+  "format": {
+   "const": 1
+  },
+  "id": {
+   "type": "string",
+   "pattern": "^[a-z]{3}-[a-z0-9-]+$"
+  },
+  "version": {
+   "type": "string",
+   "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$"
+  },
+  "region": {
+   "type": "string",
+   "pattern": "^[a-z]{3}-[a-z0-9-]+$",
+   "description": "The survey region (docs/reference/building-styles/data/regions.csv)."
+  },
+  "name": {
+   "type": "string",
+   "minLength": 1
+  },
+  "description": {
+   "type": "string"
+  },
+  "evidence": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "survey",
+    "confidence"
+   ],
+   "properties": {
+    "survey": {
+     "type": "string"
+    },
+    "confidence": {
+     "enum": [
+      "low",
+      "medium",
+      "high"
+     ]
+    },
+    "measured": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    },
+    "note": {
+     "type": "string"
+    }
+   }
+  },
+  "looks": {
+   "type": "object",
+   "minProperties": 1,
+   "additionalProperties": false,
+   "properties": {
+    "detached_house": {
+     "type": "array",
+     "minItems": 1,
+     "maxItems": 7,
+     "items": {
+      "anyOf": [
+       {
+        "$ref": "#/$defs/look"
+       },
+       {
+        "$ref": "#/$defs/shared_look"
+       }
+      ]
+     }
+    },
+    "attached_house": {
+     "type": "array",
+     "minItems": 1,
+     "maxItems": 7,
+     "items": {
+      "anyOf": [
+       {
+        "$ref": "#/$defs/look"
+       },
+       {
+        "$ref": "#/$defs/shared_look"
+       }
+      ]
+     }
+    },
+    "apartment_block": {
+     "type": "array",
+     "minItems": 1,
+     "maxItems": 7,
+     "items": {
+      "anyOf": [
+       {
+        "$ref": "#/$defs/look"
+       },
+       {
+        "$ref": "#/$defs/shared_look"
+       }
+      ]
+     }
+    },
+    "shop_office_lowrise": {
+     "type": "array",
+     "minItems": 1,
+     "maxItems": 7,
+     "items": {
+      "anyOf": [
+       {
+        "$ref": "#/$defs/look"
+       },
+       {
+        "$ref": "#/$defs/shared_look"
+       }
+      ]
+     }
+    },
+    "commercial_midrise": {
+     "type": "array",
+     "minItems": 1,
+     "maxItems": 7,
+     "items": {
+      "anyOf": [
+       {
+        "$ref": "#/$defs/look"
+       },
+       {
+        "$ref": "#/$defs/shared_look"
+       }
+      ]
+     }
+    },
+    "tower": {
+     "type": "array",
+     "minItems": 1,
+     "maxItems": 7,
+     "items": {
+      "anyOf": [
+       {
+        "$ref": "#/$defs/look"
+       },
+       {
+        "$ref": "#/$defs/shared_look"
+       }
+      ]
+     }
+    },
+    "industrial_shed": {
+     "type": "array",
+     "minItems": 1,
+     "maxItems": 7,
+     "items": {
+      "anyOf": [
+       {
+        "$ref": "#/$defs/look"
+       },
+       {
+        "$ref": "#/$defs/shared_look"
+       }
+      ]
+     }
+    },
+    "farm_building": {
+     "type": "array",
+     "minItems": 1,
+     "maxItems": 7,
+     "items": {
+      "anyOf": [
+       {
+        "$ref": "#/$defs/look"
+       },
+       {
+        "$ref": "#/$defs/shared_look"
+       }
+      ]
+     }
+    },
+    "civic": {
+     "type": "array",
+     "minItems": 1,
+     "maxItems": 7,
+     "items": {
+      "anyOf": [
+       {
+        "$ref": "#/$defs/look"
+       },
+       {
+        "$ref": "#/$defs/shared_look"
+       }
+      ]
+     }
+    },
+    "outbuilding": {
+     "type": "array",
+     "minItems": 1,
+     "maxItems": 7,
+     "items": {
+      "anyOf": [
+       {
+        "$ref": "#/$defs/look"
+       },
+       {
+        "$ref": "#/$defs/shared_look"
+       }
+      ]
+     }
+    },
+    "residential": {
+     "type": "array",
+     "minItems": 1,
+     "maxItems": 7,
+     "items": {
+      "anyOf": [
+       {
+        "$ref": "#/$defs/look"
+       },
+       {
+        "$ref": "#/$defs/shared_look"
+       }
+      ]
+     }
+    },
+    "commercial": {
+     "type": "array",
+     "minItems": 1,
+     "maxItems": 7,
+     "items": {
+      "anyOf": [
+       {
+        "$ref": "#/$defs/look"
+       },
+       {
+        "$ref": "#/$defs/shared_look"
+       }
+      ]
+     }
+    },
+    "industrial": {
+     "type": "array",
+     "minItems": 1,
+     "maxItems": 7,
+     "items": {
+      "anyOf": [
+       {
+        "$ref": "#/$defs/look"
+       },
+       {
+        "$ref": "#/$defs/shared_look"
+       }
+      ]
+     }
+    },
+    "other": {
+     "type": "array",
+     "minItems": 1,
+     "maxItems": 7,
+     "items": {
+      "anyOf": [
+       {
+        "$ref": "#/$defs/look"
+       },
+       {
+        "$ref": "#/$defs/shared_look"
+       }
+      ]
+     }
+    }
+   }
+  },
+  "no_lidar": {
+   "type": "object",
+   "additionalProperties": false,
+   "properties": {
+    "detached_house": {
+     "$ref": "#/$defs/no_lidar"
+    },
+    "attached_house": {
+     "$ref": "#/$defs/no_lidar"
+    },
+    "apartment_block": {
+     "$ref": "#/$defs/no_lidar"
+    },
+    "shop_office_lowrise": {
+     "$ref": "#/$defs/no_lidar"
+    },
+    "commercial_midrise": {
+     "$ref": "#/$defs/no_lidar"
+    },
+    "tower": {
+     "$ref": "#/$defs/no_lidar"
+    },
+    "industrial_shed": {
+     "$ref": "#/$defs/no_lidar"
+    },
+    "farm_building": {
+     "$ref": "#/$defs/no_lidar"
+    },
+    "civic": {
+     "$ref": "#/$defs/no_lidar"
+    },
+    "outbuilding": {
+     "$ref": "#/$defs/no_lidar"
+    },
+    "residential": {
+     "$ref": "#/$defs/no_lidar"
+    },
+    "commercial": {
+     "$ref": "#/$defs/no_lidar"
+    },
+    "industrial": {
+     "$ref": "#/$defs/no_lidar"
+    },
+    "other": {
+     "$ref": "#/$defs/no_lidar"
+    }
+   }
+  },
+  "landmark_looks": {
+   "type": "array",
+   "minItems": 1,
+   "maxItems": 8,
+   "description": "Looks given by a footprint's OpenStreetMap tags (ADR 0133): the first entry whose 'match' has a key with a listed value, and whose 'exclude' has none, gives the building its look, before the class draw. 'weight' is unused here.",
+   "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "id",
+     "match",
+     "look"
+    ],
+    "properties": {
+     "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9-]{0,47}$"
+     },
+     "match": {
+      "$ref": "#/$defs/tag_match"
+     },
+     "exclude": {
+      "$ref": "#/$defs/tag_match"
+     },
+     "built_years": {
+      "type": "array",
+      "minItems": 2,
+      "maxItems": 2,
+      "items": {
+       "type": [
+        "integer",
+        "null"
+       ]
+      },
+      "description": "Row 47: [from, to], inclusive, null for no bound. When set and the footprint's built year is known (the building register, or OSM start_date), the entry is skipped if the year is outside it; with no known year it matches as before. Unlike the descriptive 'eras', this is read."
+     },
+     "look": {
+      "$ref": "#/$defs/look"
+     }
+    }
+   }
+  }
+ },
+ "$defs": {
+  "look": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "id",
+    "label",
+    "weight",
+    "wall",
+    "windows",
+    "roof",
+    "typical"
+   ],
+   "properties": {
+    "id": {
+     "type": "string",
+     "pattern": "^[a-z0-9][a-z0-9-]*$"
+    },
+    "label": {
+     "type": "string",
+     "minLength": 1
+    },
+    "weight": {
+     "type": "number",
+     "exclusiveMinimum": 0
+    },
+    "eras": {
+     "type": "string",
+     "description": "Descriptive only (ADR 0115 section 3)."
+    },
+    "note": {
+     "type": "string"
+    },
+    "when": {
+     "type": "object",
+     "additionalProperties": false,
+     "minProperties": 1,
+     "description": "The context_rules matcher (ADR 0072), unchanged.",
+     "properties": {
+      "context": {
+       "type": "array",
+       "minItems": 1,
+       "uniqueItems": true,
+       "items": {
+        "enum": [
+         "compact_highrise",
+         "compact_midrise",
+         "compact_lowrise",
+         "open_midrise",
+         "open_lowrise",
+         "large_lowrise",
+         "sparse_built",
+         "green_open",
+         "woodland",
+         "agricultural",
+         "scrub_bare",
+         "water",
+         "paved_open",
+         "unknown"
+        ]
+       }
+      },
+      "facade_group": {
+       "type": "array",
+       "minItems": 1,
+       "uniqueItems": true,
+       "items": {
+        "enum": [
+         "residential",
+         "commercial",
+         "industrial",
+         "other",
+         "stadium"
+        ]
+       }
+      },
+      "archetype": {
+       "type": "array",
+       "minItems": 1,
+       "uniqueItems": true,
+       "items": {
+        "enum": [
+         "detached_house",
+         "attached_house",
+         "apartment_block",
+         "shop_office_lowrise",
+         "commercial_midrise",
+         "tower",
+         "industrial_shed",
+         "farm_building",
+         "civic",
+         "outbuilding",
+         "unknown"
+        ]
+       }
+      }
+     }
+    },
+    "wall": {
+     "type": "object",
+     "additionalProperties": false,
+     "required": [
+      "material",
+      "palette"
+     ],
+     "properties": {
+      "material": {
+       "enum": [
+        "adobe",
+        "brick",
+        "ceramic_tile",
+        "concrete_block",
+        "concrete_panel",
+        "fibre_cement_sheet",
+        "flint",
+        "glass_curtain",
+        "hollow_clay_block",
+        "metal_panel",
+        "metal_ribbed",
+        "render_pebbledash",
+        "render_rough",
+        "render_smooth",
+        "stone_ashlar",
+        "stone_rubble",
+        "tile_hung",
+        "timber_board_vertical",
+        "timber_frame_infill",
+        "timber_log",
+        "timber_shingle_wall",
+        "weatherboard_painted"
+       ]
+      },
+      "palette": {
+       "type": "array",
+       "minItems": 1,
+       "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+         "colour",
+         "weight"
+        ],
+        "properties": {
+         "colour": {
+          "type": "string",
+          "pattern": "^#[0-9a-fA-F]{6}$"
+         },
+         "weight": {
+          "type": "number",
+          "exclusiveMinimum": 0
+         }
+        }
+       }
+      }
+     }
+    },
+    "trim": {
+     "type": "object",
+     "additionalProperties": false,
+     "minProperties": 1,
+     "maxProperties": 1,
+     "properties": {
+      "lightness": {
+       "type": "number",
+       "minimum": -1,
+       "maximum": 1,
+       "description": "Lightness relative to the wall colour: 0.25 is lighter, -0.2 darker."
+      },
+      "colour": {
+       "type": "string",
+       "pattern": "^#[0-9a-fA-F]{6}$"
+      }
+     }
+    },
+    "base": {
+     "type": "object",
+     "additionalProperties": false,
+     "required": [
+      "height_m"
+     ],
+     "properties": {
+      "material": {
+       "enum": [
+        "adobe",
+        "brick",
+        "ceramic_tile",
+        "concrete_block",
+        "concrete_panel",
+        "fibre_cement_sheet",
+        "flint",
+        "glass_curtain",
+        "hollow_clay_block",
+        "metal_panel",
+        "metal_ribbed",
+        "render_pebbledash",
+        "render_rough",
+        "render_smooth",
+        "stone_ashlar",
+        "stone_rubble",
+        "tile_hung",
+        "timber_board_vertical",
+        "timber_frame_infill",
+        "timber_log",
+        "timber_shingle_wall",
+        "weatherboard_painted"
+       ]
+      },
+      "height_m": {
+       "type": "number",
+       "exclusiveMinimum": 0,
+       "maximum": 3
+      },
+      "lightness": {
+       "type": "number",
+       "minimum": -1,
+       "maximum": 1,
+       "description": "Lightness relative to the wall colour: 0.25 is lighter, -0.2 darker."
+      },
+      "colour": {
+       "type": "string",
+       "pattern": "^#[0-9a-fA-F]{6}$",
+       "description": "One fixed colour for every building of the look."
+      },
+      "palette": {
+       "description": "Colours that vary from building to building, as painted plinth bands do along one street (ADR 0115 amendment, base palette). Drawn per building from the look's own 'base' seed sub-stream; precedence colour > palette > lightness, and colour and palette together are refused.",
+       "type": "array",
+       "minItems": 1,
+       "maxItems": 6,
+       "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+         "colour",
+         "weight"
+        ],
+        "properties": {
+         "colour": {
+          "type": "string",
+          "pattern": "^#[0-9a-fA-F]{6}$"
+         },
+         "weight": {
+          "type": "number",
+          "exclusiveMinimum": 0
+         }
+        }
+       }
+      }
+     },
+     "description": "Kept for the ground step; the first renderer ignores it.",
+     "not": {
+      "required": [
+       "colour",
+       "palette"
+      ]
+     }
+    },
+    "windows": {
+     "type": "object",
+     "additionalProperties": false,
+     "required": [
+      "shape",
+      "bay_m",
+      "storey_m",
+      "width",
+      "height",
+      "sill_m"
+     ],
+     "properties": {
+      "shape": {
+       "enum": [
+        "portrait",
+        "square",
+        "landscape",
+        "ribbon",
+        "curtain",
+        "lancet",
+        "arched",
+        "none"
+       ]
+      },
+      "bay_m": {
+       "type": "number",
+       "exclusiveMinimum": 0,
+       "maximum": 30
+      },
+      "storey_m": {
+       "type": "number",
+       "exclusiveMinimum": 0,
+       "maximum": 20
+      },
+      "width": {
+       "type": "number",
+       "minimum": 0,
+       "maximum": 1,
+       "description": "Window width as a share of the bay."
+      },
+      "height": {
+       "type": "number",
+       "minimum": 0,
+       "maximum": 1,
+       "description": "Window height as a share of the storey."
+      },
+      "sill_m": {
+       "type": "number",
+       "minimum": 0,
+       "description": "Sill height above the floor."
+      },
+      "frame_m": {
+       "type": "number",
+       "minimum": 0,
+       "maximum": 0.5
+      },
+      "frame": {
+       "type": "object",
+       "additionalProperties": false,
+       "minProperties": 1,
+       "maxProperties": 1,
+       "properties": {
+        "lightness": {
+         "type": "number",
+         "minimum": -1,
+         "maximum": 1,
+         "description": "Lightness relative to the wall colour: 0.25 is lighter, -0.2 darker."
+        },
+        "colour": {
+         "type": "string",
+         "pattern": "^#[0-9a-fA-F]{6}$"
+        }
+       }
+      },
+      "panes": {
+       "type": "array",
+       "minItems": 2,
+       "maxItems": 2,
+       "items": {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 12
+       },
+       "description": "Panes across and up."
+      },
+      "shutters": {
+       "type": "number",
+       "minimum": 0,
+       "maximum": 1
+      }
+     }
+    },
+    "door": {
+     "type": "object",
+     "additionalProperties": false,
+     "required": [
+      "palette"
+     ],
+     "properties": {
+      "palette": {
+       "type": "array",
+       "minItems": 1,
+       "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+         "colour",
+         "weight"
+        ],
+        "properties": {
+         "colour": {
+          "type": "string",
+          "pattern": "^#[0-9a-fA-F]{6}$"
+         },
+         "weight": {
+          "type": "number",
+          "exclusiveMinimum": 0
+         }
+        }
+       }
+      },
+      "width_m": {
+       "type": "number",
+       "exclusiveMinimum": 0,
+       "maximum": 8
+      },
+      "height_m": {
+       "type": "number",
+       "exclusiveMinimum": 0,
+       "maximum": 6
+      },
+      "kind": {
+       "enum": [
+        "single",
+        "double",
+        "glazed",
+        "roller",
+        "shopfront"
+       ]
+      }
+     }
+    },
+    "roof": {
+     "type": "object",
+     "additionalProperties": false,
+     "required": [
+      "materials",
+      "fallback_palette"
+     ],
+     "properties": {
+      "materials": {
+       "type": "object",
+       "minProperties": 1,
+       "additionalProperties": false,
+       "properties": {
+        "corrugated_metal": {
+         "type": "number",
+         "exclusiveMinimum": 0
+        },
+        "standing_seam": {
+         "type": "number",
+         "exclusiveMinimum": 0
+        },
+        "pressed_metal_tile": {
+         "type": "number",
+         "exclusiveMinimum": 0
+        },
+        "concrete_tile": {
+         "type": "number",
+         "exclusiveMinimum": 0
+        },
+        "clay_pantile": {
+         "type": "number",
+         "exclusiveMinimum": 0
+        },
+        "clay_barrel_tile": {
+         "type": "number",
+         "exclusiveMinimum": 0
+        },
+        "slate": {
+         "type": "number",
+         "exclusiveMinimum": 0
+        },
+        "asphalt_shingle": {
+         "type": "number",
+         "exclusiveMinimum": 0
+        },
+        "membrane": {
+         "type": "number",
+         "exclusiveMinimum": 0
+        },
+        "gravel": {
+         "type": "number",
+         "exclusiveMinimum": 0
+        },
+        "fibre_cement": {
+         "type": "number",
+         "exclusiveMinimum": 0
+        },
+        "concrete_slab": {
+         "type": "number",
+         "exclusiveMinimum": 0
+        },
+        "plain_clay_tile": {
+         "type": "number",
+         "exclusiveMinimum": 0
+        },
+        "timber_shingle": {
+         "type": "number",
+         "exclusiveMinimum": 0
+        },
+        "thatch": {
+         "type": "number",
+         "exclusiveMinimum": 0
+        },
+        "stone_slab": {
+         "type": "number",
+         "exclusiveMinimum": 0
+        },
+        "green_roof": {
+         "type": "number",
+         "exclusiveMinimum": 0
+        },
+        "glass": {
+         "type": "number",
+         "exclusiveMinimum": 0
+        }
+       }
+      },
+      "material_by_colour": {
+       "type": "object",
+       "additionalProperties": false,
+       "properties": {
+        "reddish": {
+         "type": "object",
+         "minProperties": 1,
+         "additionalProperties": false,
+         "properties": {
+          "corrugated_metal": {
+           "type": "number",
+           "exclusiveMinimum": 0
+          },
+          "standing_seam": {
+           "type": "number",
+           "exclusiveMinimum": 0
+          },
+          "pressed_metal_tile": {
+           "type": "number",
+           "exclusiveMinimum": 0
+          },
+          "concrete_tile": {
+           "type": "number",
+           "exclusiveMinimum": 0
+          },
+          "clay_pantile": {
+           "type": "number",
+           "exclusiveMinimum": 0
+          },
+          "clay_barrel_tile": {
+           "type": "number",
+           "exclusiveMinimum": 0
+          },
+          "slate": {
+           "type": "number",
+           "exclusiveMinimum": 0
+          },
+          "asphalt_shingle": {
+           "type": "number",
+           "exclusiveMinimum": 0
+          },
+          "membrane": {
+           "type": "number",
+           "exclusiveMinimum": 0
+          },
+          "gravel": {
+           "type": "number",
+           "exclusiveMinimum": 0
+          },
+          "fibre_cement": {
+           "type": "number",
+           "exclusiveMinimum": 0
+          },
+          "concrete_slab": {
+           "type": "number",
+           "exclusiveMinimum": 0
+          },
+          "plain_clay_tile": {
+           "type": "number",
+           "exclusiveMinimum": 0
+          },
+          "timber_shingle": {
+           "type": "number",
+           "exclusiveMinimum": 0
+          },
+          "thatch": {
+           "type": "number",
+           "exclusiveMinimum": 0
+          },
+          "stone_slab": {
+           "type": "number",
+           "exclusiveMinimum": 0
+          },
+          "green_roof": {
+           "type": "number",
+           "exclusiveMinimum": 0
+          },
+          "glass": {
+           "type": "number",
+           "exclusiveMinimum": 0
+          }
+         }
+        }
+       }
+      },
+      "fallback_palette": {
+       "type": "array",
+       "minItems": 1,
+       "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+         "colour",
+         "weight"
+        ],
+        "properties": {
+         "colour": {
+          "type": "string",
+          "pattern": "^#[0-9a-fA-F]{6}$"
+         },
+         "weight": {
+          "type": "number",
+          "exclusiveMinimum": 0
+         }
+        }
+       }
+      },
+      "eaves_m": {
+       "type": "number",
+       "minimum": 0,
+       "maximum": 3
+      }
+     }
+    },
+    "balcony": {
+     "type": "object",
+     "additionalProperties": false,
+     "required": [
+      "share"
+     ],
+     "properties": {
+      "share": {
+       "type": "number",
+       "minimum": 0,
+       "maximum": 1
+      },
+      "kind": {
+       "type": "string"
+      },
+      "form": {
+       "enum": [
+        "open",
+        "enclosed"
+       ],
+       "default": "open",
+       "description": "open: a slab with a railing front; enclosed: a closed box (for example Malta's timber gallarija). Absent means open (ADR 0115 amendment, balcony fields)."
+      },
+      "palette": {
+       "description": "Balcony colours that vary from building to building, drawn per building from the look's own 'balcony' seed sub-stream (ADR 0115 amendment, balcony fields). Absent: the renderer's documented fallback colour.",
+       "type": "array",
+       "minItems": 1,
+       "maxItems": 6,
+       "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+         "colour",
+         "weight"
+        ],
+        "properties": {
+         "colour": {
+          "type": "string",
+          "pattern": "^#[0-9a-fA-F]{6}$"
+         },
+         "weight": {
+          "type": "number",
+          "exclusiveMinimum": 0
+         }
+        }
+       }
+      }
+     }
+    },
+    "ground": {
+     "type": "object",
+     "description": "Reserved: a different ground floor (ADR 0115 section 3)."
+    },
+    "typical": {
+     "type": "object",
+     "additionalProperties": false,
+     "required": [
+      "storeys",
+      "width_m",
+      "depth_m",
+      "roof_form"
+     ],
+     "description": "The look's typical building, for the gallery and for sites without LiDAR.",
+     "properties": {
+      "storeys": {
+       "type": "integer",
+       "minimum": 1,
+       "maximum": 80
+      },
+      "width_m": {
+       "type": "number",
+       "exclusiveMinimum": 0,
+       "maximum": 300
+      },
+      "depth_m": {
+       "type": "number",
+       "exclusiveMinimum": 0,
+       "maximum": 300
+      },
+      "roof_form": {
+       "enum": [
+        "flat",
+        "shed",
+        "gable",
+        "hip",
+        "half_hip",
+        "gambrel",
+        "mansard",
+        "sawtooth"
+       ]
+      },
+      "pitch_deg": {
+       "type": "number",
+       "exclusiveMinimum": 0,
+       "maximum": 70
+      },
+      "plan": {
+       "enum": [
+        "rect",
+        "L",
+        "T",
+        "U"
+       ],
+       "description": "Plan shape; rect when absent. L, T and U add a wing or wings to the width_m by depth_m main block."
+      },
+      "wing_m": {
+       "type": "array",
+       "minItems": 2,
+       "maxItems": 2,
+       "items": {
+        "type": "number",
+        "exclusiveMinimum": 0,
+        "maximum": 300
+       },
+       "description": "Width and projection of each wing, for plans other than rect. Default: 0.45 of the width, 0.6 of the depth."
+      }
+     }
+    },
+    "porch": {
+     "type": "object",
+     "additionalProperties": false,
+     "required": [
+      "kind"
+     ],
+     "description": "What stands at the front door. The first renderer ignores it; the gallery preview draws it.",
+     "properties": {
+      "kind": {
+       "enum": [
+        "stoop",
+        "porch",
+        "veranda",
+        "recessed",
+        "canopy",
+        "arcade"
+       ]
+      },
+      "depth_m": {
+       "type": "number",
+       "exclusiveMinimum": 0,
+       "maximum": 6
+      },
+      "width_share": {
+       "type": "number",
+       "exclusiveMinimum": 0,
+       "maximum": 1,
+       "description": "Share of the front wall it covers; 1 for a full veranda."
+      }
+     }
+    },
+    "parapet": {
+     "$ref": "#/$defs/parapet"
+    }
+   }
+  },
+  "no_lidar": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "storeys",
+    "storey_m",
+    "roof_forms"
+   ],
+   "properties": {
+    "storeys": {
+     "type": "object",
+     "minProperties": 1,
+     "propertyNames": {
+      "pattern": "^[1-9][0-9]?$"
+     },
+     "additionalProperties": {
+      "type": "number",
+      "exclusiveMinimum": 0
+     }
+    },
+    "storey_m": {
+     "type": "number",
+     "exclusiveMinimum": 0,
+     "maximum": 20
+    },
+    "roof_forms": {
+     "type": "object",
+     "minProperties": 1,
+     "additionalProperties": false,
+     "properties": {
+      "flat": {
+       "type": "number",
+       "exclusiveMinimum": 0
+      },
+      "shed": {
+       "type": "number",
+       "exclusiveMinimum": 0
+      },
+      "gable": {
+       "type": "number",
+       "exclusiveMinimum": 0
+      },
+      "hip": {
+       "type": "number",
+       "exclusiveMinimum": 0
+      }
+     }
+    },
+    "pitch_deg": {
+     "type": "array",
+     "minItems": 2,
+     "maxItems": 2,
+     "items": {
+      "type": "number",
+      "exclusiveMinimum": 0,
+      "maximum": 70
+     }
+    },
+    "max_ridge_rise_m": {
+     "type": "number",
+     "minimum": 2,
+     "maximum": 25,
+     "description": "The highest a template roof of this class may rise above its eaves before its pitch is lowered to fit (ADR 0115 ridge cap); 6 m when absent. For regions whose deep buildings keep steep roofs, such as Black Forest and Emmental farmhouses."
+    }
+   }
+  },
+  "shared_look": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "use",
+    "weight"
+   ],
+   "description": "A look taken from shared.json (ids starting 'intl-') or from the pack's country file national/<iso3>.json, with this pack's weight. 'typical', 'wall_palette' and 'roof' replace the shared look's values where given.",
+   "properties": {
+    "use": {
+     "type": "string",
+     "pattern": "^[a-z0-9-]+$"
+    },
+    "weight": {
+     "type": "number",
+     "exclusiveMinimum": 0
+    },
+    "note": {
+     "type": "string"
+    },
+    "typical": {
+     "type": "object",
+     "additionalProperties": false,
+     "required": [],
+     "description": "The look's typical building, for the gallery and for sites without LiDAR.",
+     "properties": {
+      "storeys": {
+       "type": "integer",
+       "minimum": 1,
+       "maximum": 80
+      },
+      "width_m": {
+       "type": "number",
+       "exclusiveMinimum": 0,
+       "maximum": 300
+      },
+      "depth_m": {
+       "type": "number",
+       "exclusiveMinimum": 0,
+       "maximum": 300
+      },
+      "roof_form": {
+       "enum": [
+        "flat",
+        "shed",
+        "gable",
+        "hip",
+        "half_hip",
+        "gambrel",
+        "mansard",
+        "sawtooth"
+       ]
+      },
+      "pitch_deg": {
+       "type": "number",
+       "exclusiveMinimum": 0,
+       "maximum": 70
+      },
+      "plan": {
+       "enum": [
+        "rect",
+        "L",
+        "T",
+        "U"
+       ],
+       "description": "Plan shape; rect when absent. L, T and U add a wing or wings to the width_m by depth_m main block."
+      },
+      "wing_m": {
+       "type": "array",
+       "minItems": 2,
+       "maxItems": 2,
+       "items": {
+        "type": "number",
+        "exclusiveMinimum": 0,
+        "maximum": 300
+       },
+       "description": "Width and projection of each wing, for plans other than rect. Default: 0.45 of the width, 0.6 of the depth."
+      }
+     }
+    },
+    "wall_palette": {
+     "type": "array",
+     "minItems": 1,
+     "items": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+       "colour",
+       "weight"
+      ],
+      "properties": {
+       "colour": {
+        "type": "string",
+        "pattern": "^#[0-9a-fA-F]{6}$"
+       },
+       "weight": {
+        "type": "number",
+        "exclusiveMinimum": 0
+       }
+      }
+     }
+    },
+    "roof": {
+     "type": "object",
+     "additionalProperties": false,
+     "minProperties": 1,
+     "properties": {
+      "materials": {
+       "type": "object",
+       "minProperties": 1,
+       "additionalProperties": false,
+       "properties": {
+        "corrugated_metal": {
+         "type": "number",
+         "exclusiveMinimum": 0
+        },
+        "standing_seam": {
+         "type": "number",
+         "exclusiveMinimum": 0
+        },
+        "pressed_metal_tile": {
+         "type": "number",
+         "exclusiveMinimum": 0
+        },
+        "concrete_tile": {
+         "type": "number",
+         "exclusiveMinimum": 0
+        },
+        "clay_pantile": {
+         "type": "number",
+         "exclusiveMinimum": 0
+        },
+        "clay_barrel_tile": {
+         "type": "number",
+         "exclusiveMinimum": 0
+        },
+        "slate": {
+         "type": "number",
+         "exclusiveMinimum": 0
+        },
+        "asphalt_shingle": {
+         "type": "number",
+         "exclusiveMinimum": 0
+        },
+        "membrane": {
+         "type": "number",
+         "exclusiveMinimum": 0
+        },
+        "gravel": {
+         "type": "number",
+         "exclusiveMinimum": 0
+        },
+        "fibre_cement": {
+         "type": "number",
+         "exclusiveMinimum": 0
+        },
+        "concrete_slab": {
+         "type": "number",
+         "exclusiveMinimum": 0
+        },
+        "plain_clay_tile": {
+         "type": "number",
+         "exclusiveMinimum": 0
+        },
+        "timber_shingle": {
+         "type": "number",
+         "exclusiveMinimum": 0
+        },
+        "thatch": {
+         "type": "number",
+         "exclusiveMinimum": 0
+        },
+        "stone_slab": {
+         "type": "number",
+         "exclusiveMinimum": 0
+        },
+        "green_roof": {
+         "type": "number",
+         "exclusiveMinimum": 0
+        },
+        "glass": {
+         "type": "number",
+         "exclusiveMinimum": 0
+        }
+       }
+      },
+      "fallback_palette": {
+       "type": "array",
+       "minItems": 1,
+       "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+         "colour",
+         "weight"
+        ],
+        "properties": {
+         "colour": {
+          "type": "string",
+          "pattern": "^#[0-9a-fA-F]{6}$"
+         },
+         "weight": {
+          "type": "number",
+          "exclusiveMinimum": 0
+         }
+        }
+       }
+      },
+      "eaves_m": {
+       "type": "number",
+       "minimum": 0,
+       "maximum": 3
+      }
+     }
+    },
+    "parapet": {
+     "$ref": "#/$defs/parapet",
+     "description": "Overrides the shared look's parapet, merged key by key as roof is (ADR 0138)."
+    }
+   }
+  },
+  "parapet": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "form"
+   ],
+   "description": "A parapet along the outer edges of flat roof parts (ADR 0133; rendered by the facade code). crenellated: merlons and gaps (castles); plain: a low upstand with a 5 cm coping, drawn on template buildings only (ADR 0138). Absent: none.",
+   "properties": {
+    "form": {
+     "enum": [
+      "crenellated",
+      "plain"
+     ]
+    },
+    "height_m": {
+     "type": "number",
+     "minimum": 0.5,
+     "maximum": 3.0,
+     "default": 1.2
+    },
+    "thickness_m": {
+     "type": "number",
+     "minimum": 0.2,
+     "maximum": 2.0,
+     "default": 0.4
+    },
+    "merlon_m": {
+     "type": "number",
+     "minimum": 0.3,
+     "maximum": 5.0,
+     "default": 1.5
+    },
+    "gap_m": {
+     "type": "number",
+     "minimum": 0.3,
+     "maximum": 5.0,
+     "default": 0.8
+    },
+    "max_roof_slope_deg": {
+     "type": "number",
+     "minimum": 0,
+     "maximum": 20,
+     "default": 10
+    },
+    "share": {
+     "type": "number",
+     "minimum": 0,
+     "maximum": 1,
+     "default": 1,
+     "description": "The share of buildings with the look that get the parapet, drawn per building from <feature_id>/pack-parapet (ADR 0138). A landmark look's parapet is always drawn."
+    }
+   },
+   "if": {
+    "properties": {
+     "form": {
+      "const": "plain"
+     }
+    },
+    "required": [
+     "form"
+    ]
+   },
+   "then": {
+    "not": {
+     "anyOf": [
+      {
+       "required": [
+        "merlon_m"
+       ]
+      },
+      {
+       "required": [
+        "gap_m"
+       ]
+      }
+     ]
+    }
+   }
+  },
+  "tag_match": {
+   "type": "object",
+   "minProperties": 1,
+   "maxProperties": 8,
+   "additionalProperties": false,
+   "patternProperties": {
+    "^[a-z_:]{1,32}$": {
+     "type": "array",
+     "minItems": 1,
+     "maxItems": 16,
+     "uniqueItems": true,
+     "items": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 64
+     }
+    }
+   }
+  }
+ }
+}

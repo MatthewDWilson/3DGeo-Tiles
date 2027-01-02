@@ -1,0 +1,11 @@
+{
+  "type": "FeatureCollection",
+  "name": "ottawa-rockcliffe",
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {"aoi_id": "ottawa-rockcliffe", "note": "Autumn spike (ADR 0092, 0093): Rockcliffe Park and New Edinburgh, Ottawa, Ontario, 3.9 km2 (sugar maple streets, the Rockcliffe escarpment woods, Rideau Hall grounds, the Ottawa River shore). Chosen in the M12 season scan: Acer 35.8% of 3,702 inventoried trees."},
+      "geometry": {"type": "Polygon", "coordinates": [[[-75.690, 45.440], [-75.665, 45.440], [-75.665, 45.458], [-75.690, 45.458], [-75.690, 45.440]]]}
+    }
+  ]
+}

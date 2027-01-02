@@ -1,0 +1,59 @@
+{
+  "_note": "Magnolia medium: southern magnolia (M. grandiflora; also the evergreen Michelia-group magnolias), mature street and park tree about 10-25 m: EZ-Tree 'Pine Medium' switched to 2 levels in evergreen growth mode (limbs shorten up the stem) with a straight central leader, 38 limbs spreading at 62 deg from 5% of the trunk and 10 short side shoots each carrying medium leaf cards (size 1.6, 7 per shoot) from the shoot base: a dense, broad, pyramidal-oval evergreen crown with a rounded top, branched almost to the ground, widest at ~0.35 H, W/H ~0.73. Flowers not modelled. Seed 12345.",
+  "type": "evergreen",
+  "branch": {
+    "levels": 2,
+    "length": {
+      "0": 34,
+      "1": 20,
+      "2": 6
+    },
+    "radius": {
+      "0": 1.4,
+      "1": 0.55,
+      "2": 0.6
+    },
+    "angle": {
+      "1": 62,
+      "2": 50
+    },
+    "children": {
+      "0": 38,
+      "1": 10
+    },
+    "start": {
+      "1": 0.05,
+      "2": 0.0
+    },
+    "gnarliness": {
+      "0": 0.05,
+      "1": 0.14,
+      "2": 0.15
+    },
+    "force": {
+      "strength": 0.004
+    },
+    "sections": {
+      "0": 10,
+      "1": 5,
+      "2": 3
+    },
+    "segments": {
+      "0": 7,
+      "1": 4,
+      "2": 3
+    },
+    "taper": {
+      "0": 0.8,
+      "1": 0.7,
+      "2": 0.7
+    }
+  },
+  "leaves": {
+    "count": 7,
+    "size": 1.6,
+    "angle": 45,
+    "start": 0.0,
+    "sizeVariance": 0.3
+  }
+}

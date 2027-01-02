@@ -1,0 +1,89 @@
+[workspace]
+name = "3dgeo-tiles"
+description = "Open, reproducible pipeline that builds OGC 3D Tiles 1.1 from open geospatial data"
+authors = ["Matt Wilson"]
+license = "AGPL-3.0-or-later"
+channels = ["conda-forge"]
+platforms = ["linux-64"]
+requires-pixi = ">=0.86.0"
+
+# Activation: the geoid grid lives outside the repo (plan §5.1). PROJ must never
+# fetch grids from the network at build time.
+[activation.env]
+PROJ_NETWORK = "OFF"
+
+[dependencies]
+python = "3.12.*"
+# Geospatial binary stack: one consistent conda-forge build (plan D4).
+gdal = ">=3.10"
+libgdal-arrow-parquet = "*"
+pdal = "2.10.*"
+python-pdal = "*"
+proj = "*"
+pyproj = "*"
+rasterio = "*"
+geopandas = "*"
+pyogrio = "*"
+shapely = ">=2.1"
+pyarrow = "*"
+python-duckdb = "*"
+numpy = "*"
+scipy = "*"
+scikit-image = "*"
+# Meshing and geometry
+pymartini = "*"
+pydelatin = "*"
+mapbox_earcut = "2.1.*"
+trimesh = "*"
+fast-simplification = "*"
+pygltflib = "*"
+# Application
+pydantic = ">=2"
+typer = "*"
+jsonschema = "*"
+httpx = "*"
+tenacity = "*"
+pyyaml = "*"
+pillow = "*"
+structlog = "*"
+psutil = "*"
+# Dev
+respx = "*"              # mocked httpx in tests (M3)
+pytest = "*"
+pytest-xdist = "*"
+ruff = "*"
+mypy = "*"
+types-pyyaml = "*"
+# Node for the 3D Tiles validator and glTF Transform (plan D14)
+nodejs = "22.*"
+matplotlib-base = ">=3.11.2,<4"
+meshoptimizer = "==1.3"
+libgdal-jp2openjpeg = "==3.13.3"
+dracopy = "==2.2.0"
+fastapi = ">=0.115"
+uvicorn = ">=0.30"
+
+[pypi-dependencies]
+3dgeo-tiles = { path = "packages/core", editable = true }
+manifold3d = "*"          # optional robust booleans
+pytest-playwright = "*"   # viewer tests (M2)
+cjio = "*"                # CityJSON debugging only (M6)
+
+[tasks]
+lint = { cmd = "ruff check . && ruff format --check . && mypy --config-file packages/core/pyproject.toml packages/core/src", description = "ruff lint + format check + mypy" }
+fmt = { cmd = "ruff format . && ruff check --fix .", description = "Auto-format and fix lint" }
+test = { cmd = "pytest packages/core/tests/unit -n auto", description = "Unit tests (synthetic data, no network)" }
+test-integration = { cmd = "pytest packages/core/tests/integration", description = "Integration tests on the kaiapoi_small fixture" }
+test-network = { cmd = "pytest packages/core/tests -m network", description = "Opt-in network tests (never in CI)" }
+test-viewer = { cmd = "pytest packages/core/tests/viewer -v", description = "Playwright viewer tests (headless Chromium, CesiumJS from jsDelivr)" }
+playwright-install = { cmd = "python -m playwright install chromium", description = "Download the pinned Playwright Chromium (system libraries: `sudo python -m playwright install-deps chromium`)" }
+skeleton = { cmd = "3dgeo-tiles skeleton --aoi aoi.geojson --output build/skeleton", description = "Build the M2 synthetic product into build/skeleton/ (never next to real products)" }
+test-all = { cmd = "pytest packages/core/tests/unit packages/core/tests/integration -n auto && pytest packages/core/tests/viewer", description = "Full test suite except network tests" }
+doctor = { cmd = "3dgeo-tiles doctor", description = "Check the environment" }
+fetch-geoid = { cmd = "3dgeo-tiles fetch-geoid", description = "Download a region's geoid grid into the data dir (--region <id>, one of config/regions/)" }
+fetch-library = { cmd = "3dgeo-tiles fetch-library", description = "Download the plant library (models and photo textures, 3DGeo-Flora) into the data dir; needed for detailed trees and the season slider" }
+install-roofer = { cmd = "scripts/install_roofer.sh", description = "Install the pinned roofer release binary (ADR 0016)" }
+install-citymodel-tools = { cmd = "scripts/install_citymodel_tools.sh", description = "Build or download the pinned city-model QA tools: val3dity, cjval, citygml-tools (ADR 0054)" }
+node-install = { cmd = "npm ci --no-audit --no-fund", cwd = "tools/node", description = "Install pinned Node tools" }
+validate-tiles = { cmd = "node tools/node/node_modules/3d-tiles-validator/build/main.js", description = "Run the 3D Tiles validator; pass args after --" }
+build-poc = { cmd = "3dgeo-tiles build --aoi aoi.geojson --profile config/sources/profiles/nz-poc.yml --style styles/default.json --output build/", description = "Full POC build (implemented from M4)" }

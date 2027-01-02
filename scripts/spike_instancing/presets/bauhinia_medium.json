@@ -1,0 +1,79 @@
+{
+  "_note": "Orchid tree / cow's-foot tree (Bauhinia variegata, B. forficata, B. purpurea), mature street tree 6-10 m: EZ-Tree 'Oak Medium' with a short clear trunk (about 18% of the height), 6 limbs at 44 deg from 30% of a short leader, slight downward force: a low-branched, spreading, rounded crown wider than tall. W/H 1.26, crown base 0.18 H. Deciduous or semi-deciduous in the cities that plant it. Seed 12345.",
+  "type": "deciduous",
+  "branch": {
+    "levels": 3,
+    "length": {
+      "0": 11,
+      "1": 18,
+      "2": 9,
+      "3": 3
+    },
+    "radius": {
+      "0": 1.1,
+      "1": 0.6,
+      "2": 0.6,
+      "3": 0.6
+    },
+    "angle": {
+      "1": 44,
+      "2": 45,
+      "3": 40
+    },
+    "children": {
+      "0": 6,
+      "1": 6,
+      "2": 4
+    },
+    "start": {
+      "1": 0.3,
+      "2": 0.25,
+      "3": 0.2
+    },
+    "gnarliness": {
+      "0": 0.05,
+      "1": 0.1,
+      "2": 0.18,
+      "3": 0.1
+    },
+    "force": {
+      "direction": {
+        "x": 0,
+        "y": 1,
+        "z": 0
+      },
+      "strength": -0.012
+    },
+    "sections": {
+      "0": 5,
+      "1": 7,
+      "2": 4,
+      "3": 2
+    },
+    "segments": {
+      "0": 7,
+      "1": 5,
+      "2": 3,
+      "3": 3
+    },
+    "taper": {
+      "0": 0.8,
+      "1": 0.7,
+      "2": 0.7,
+      "3": 0.7
+    },
+    "twist": {
+      "0": 0.05,
+      "1": 0,
+      "2": 0,
+      "3": 0
+    }
+  },
+  "leaves": {
+    "count": 9,
+    "size": 1.3,
+    "angle": 45,
+    "start": 0.1,
+    "sizeVariance": 0.35
+  }
+}

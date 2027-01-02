@@ -1,0 +1,191 @@
+{
+ "points": [
+  {
+   "tile": "nztm-q/3/6135/20301",
+   "feature_id": "road:overture:001fd8a8-dde5-4a90-a03c-d29b5b5326df",
+   "class": "residential",
+   "x": 1570808.47,
+   "y": 5197111.26,
+   "offset_m": 0.25,
+   "surface_width_m": 8.125
+  },
+  {
+   "tile": "nztm-q/3/6144/20300",
+   "feature_id": "road:overture:10d5a268-21c6-4a58-88db-0770e72fc330",
+   "class": "residential",
+   "x": 1572899.99,
+   "y": 5196867.15,
+   "offset_m": -0.438,
+   "surface_width_m": 7.75
+  },
+  {
+   "tile": "nztm-q/3/6137/20297",
+   "feature_id": "road:overture:20905dd5-393d-4119-bc04-0389480ee03b",
+   "class": "secondary",
+   "x": 1571261.71,
+   "y": 5196198.97,
+   "offset_m": -0.125,
+   "surface_width_m": 6.375
+  },
+  {
+   "tile": "nztm-q/3/6139/20302",
+   "feature_id": "road:overture:2cf31de3-7144-4008-8a83-77762ec2c40e",
+   "class": "residential",
+   "x": 1571766.25,
+   "y": 5197541.43,
+   "offset_m": 0.25,
+   "surface_width_m": 12.375
+  },
+  {
+   "tile": "nztm-q/3/6142/20299",
+   "feature_id": "road:overture:3db3a8d3-7eea-4b45-bfcb-95e12e04d235",
+   "class": "secondary",
+   "x": 1572381.96,
+   "y": 5196751.19,
+   "offset_m": 0.688,
+   "surface_width_m": 8.0
+  },
+  {
+   "tile": "nztm-q/3/6142/20300",
+   "feature_id": "road:overture:4e0d63e5-f5db-441e-a015-6489f938d6cd",
+   "class": "residential",
+   "x": 1572377.21,
+   "y": 5196846.9,
+   "offset_m": 0.125,
+   "surface_width_m": 12.125
+  },
+  {
+   "tile": "nztm-q/3/6142/20299",
+   "feature_id": "road:overture:5cac42b5-2c6f-4975-9258-d3a230598d14",
+   "class": "residential",
+   "x": 1572507.02,
+   "y": 5196688.05,
+   "offset_m": -1.0,
+   "surface_width_m": 15.375
+  },
+  {
+   "tile": "nztm-q/3/6135/20298",
+   "feature_id": "road:overture:6a0d0e81-5562-4cce-bfcf-3df0e7302cce",
+   "class": "residential",
+   "x": 1570782.28,
+   "y": 5196467.44,
+   "offset_m": -1.812,
+   "surface_width_m": 5.75
+  },
+  {
+   "tile": "nztm-q/3/6136/20299",
+   "feature_id": "road:overture:7bdd6b17-69fd-4bdc-aece-a26d2d47b3dc",
+   "class": "residential",
+   "x": 1570985.06,
+   "y": 5196779.04,
+   "offset_m": -0.562,
+   "surface_width_m": 8.75
+  },
+  {
+   "tile": "nztm-q/3/6136/20302",
+   "feature_id": "road:overture:84edec75-7dc0-40f5-83e3-b8946d141c14",
+   "class": "residential",
+   "x": 1570893.23,
+   "y": 5197473.33,
+   "offset_m": -0.438,
+   "surface_width_m": 4.5
+  },
+  {
+   "tile": "nztm-q/3/6138/20300",
+   "feature_id": "road:overture:93884750-a8cc-44c5-b8d8-9f5bfa82f512",
+   "class": "residential",
+   "x": 1571459.54,
+   "y": 5196812.06,
+   "offset_m": 0.0,
+   "surface_width_m": 9.375
+  },
+  {
+   "tile": "nztm-q/3/6137/20295",
+   "feature_id": "road:overture:9d8655d2-73f0-4f13-940f-16578db090ec",
+   "class": "residential",
+   "x": 1571209.07,
+   "y": 5195601.51,
+   "offset_m": -1.562,
+   "surface_width_m": 11.0
+  },
+  {
+   "tile": "nztm-q/3/6136/20296",
+   "feature_id": "road:overture:ac06e30a-2e54-4ed8-bc92-eea306c07003",
+   "class": "residential",
+   "x": 1570988.28,
+   "y": 5195800.61,
+   "offset_m": -1.5,
+   "surface_width_m": 4.375
+  },
+  {
+   "tile": "nztm-q/3/6144/20300",
+   "feature_id": "road:overture:b2ce385c-6602-47d4-8493-5d3be5f2651b",
+   "class": "tertiary",
+   "x": 1572866.12,
+   "y": 5197027.03,
+   "offset_m": null,
+   "surface_width_m": null
+  },
+  {
+   "tile": "nztm-q/3/6137/20299",
+   "feature_id": "road:overture:bd08e73d-950c-410f-8416-1b569f99a98b",
+   "class": "residential",
+   "x": 1571171.73,
+   "y": 5196609.12,
+   "offset_m": -0.25,
+   "surface_width_m": 8.375
+  },
+  {
+   "tile": "nztm-q/3/6143/20300",
+   "feature_id": "road:overture:c6d8141a-3a55-4d09-a232-b0f7c861247b",
+   "class": "residential",
+   "x": 1572837.34,
+   "y": 5196824.09,
+   "offset_m": 0.0,
+   "surface_width_m": 8.375
+  },
+  {
+   "tile": "nztm-q/3/6143/20301",
+   "feature_id": "road:overture:db69e454-e3d5-489a-97c9-42cb8cc559e4",
+   "class": "tertiary",
+   "x": 1572674.95,
+   "y": 5197236.92,
+   "offset_m": 1.375,
+   "surface_width_m": 15.875
+  },
+  {
+   "tile": "nztm-q/3/6137/20300",
+   "feature_id": "road:overture:e72c1fd2-baac-4e42-acfa-1de5b6b3ba6e",
+   "class": "residential",
+   "x": 1571083.77,
+   "y": 5196946.55,
+   "offset_m": -0.438,
+   "surface_width_m": 10.25
+  },
+  {
+   "tile": "nztm-q/3/6141/20300",
+   "feature_id": "road:overture:f409e72e-73a2-4f8f-800d-a580c9f96753",
+   "class": "residential",
+   "x": 1572304.86,
+   "y": 5197022.12,
+   "offset_m": 0.562,
+   "surface_width_m": 7.5
+  },
+  {
+   "tile": "nztm-q/3/6136/20295",
+   "feature_id": "road:overture:ffb4ef5d-c42a-477a-96f4-4d597091d0b0",
+   "class": "residential",
+   "x": 1571053.38,
+   "y": 5195710.46,
+   "offset_m": -0.875,
+   "surface_width_m": 12.125
+  }
+ ],
+ "n": 20,
+ "measured": 19,
+ "uv_fit_max_px": 0.0005,
+ "median_abs_offset_m": 0.438,
+ "max_abs_offset_m": 1.812,
+ "within_1m": 15,
+ "within_2m": 19
+}

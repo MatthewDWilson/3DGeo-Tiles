@@ -1,0 +1,72 @@
+{
+  "_note": "California bay laurel / Oregon myrtle (Umbellularia californica), mature park or street tree: EZ-Tree 'Oak Medium' in evergreen growth mode (child length falls with height: a rounded dome, no leader spike) with a short, stout trunk (length 7, radius 1.1) that splits from 22% of its length into 10 ascending stems at 30 degrees (the often multi-stemmed habit), 6 side branches each at 52 degrees, gnarliness 0.2, and modest leaf cards (0.9, a three-leaf fan): a dense, broad, dome-shaped evergreen crown about as wide as tall (H:W 0.97), crown base ~35% of H. Seed 12345 (genus batch 8, ADR 0111).",
+  "type": "evergreen",
+  "branch": {
+    "levels": 3,
+    "length": {
+      "0": 7,
+      "1": 16,
+      "2": 8,
+      "3": 3
+    },
+    "start": {
+      "1": 0.22,
+      "2": 0.15,
+      "3": 0.1
+    },
+    "angle": {
+      "1": 30,
+      "2": 52,
+      "3": 42
+    },
+    "children": {
+      "0": 10,
+      "1": 6,
+      "2": 5
+    },
+    "radius": {
+      "0": 1.1,
+      "1": 0.7,
+      "2": 0.6,
+      "3": 0.6
+    },
+    "sections": {
+      "0": 6,
+      "1": 6,
+      "2": 3,
+      "3": 1
+    },
+    "segments": {
+      "0": 8,
+      "1": 5,
+      "2": 3,
+      "3": 3
+    },
+    "gnarliness": {
+      "0": 0.12,
+      "1": 0.2,
+      "2": 0.2,
+      "3": 0.1
+    },
+    "twist": {
+      "0": 0.1,
+      "1": 0.05,
+      "2": 0,
+      "3": 0
+    },
+    "force": {
+      "direction": {
+        "x": 0,
+        "y": 1,
+        "z": 0
+      },
+      "strength": 0.004
+    }
+  },
+  "leaves": {
+    "count": 12,
+    "size": 0.9,
+    "start": 0.0,
+    "angle": 35
+  }
+}

@@ -1,0 +1,26 @@
+# POC profile (plan §3, D5): Kaiapoi AOI, terrain + LOD2 buildings + roads + water + trees.
+id: nz-poc
+description: Kaiapoi POC; anonymous sources only (no keys needed)
+aoi_id: kaiapoi-poc
+region: nz
+halo_m: 50
+sources:
+  - opentopography.nz20_cant2
+  - linz.elevation.dem_1m
+  - linz.elevation.dsm_1m
+  - linz.imagery.waimakariri_2025_0.04m
+  - overture.buildings
+  - overture.transportation
+  - overture.water
+  - overture.land_use
+  - overture.land_cover
+  - overture.infrastructure
+  - proj.nzgeoid2016
+  - linz.parcels   # optional (#46): needs LINZ_DATA_SERVICE_API_KEY
+  - esa.worldcover_2021   # optional: the context layer's land cover (ADR 0057)
+  - demuzere.lcz_v3   # optional: LCZ check on the context labels (ADR 0058)
+  - copernicus.cgls_lc100_forest_type_2019   # optional: forest type (ADR 0058)
+overrides: {}
+# To pin an Overture release instead of "latest":
+#   overrides:
+#     overture.buildings: {params: {release: "2026-11-18.0"}}

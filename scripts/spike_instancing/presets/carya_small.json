@@ -1,0 +1,78 @@
+{
+  "_note": "Young hickory or pecan (Carya, 6-12 m): EZ-Tree 'Ash Medium' (deciduous) with a slim straight stem (length 30, radius 1.1), 8 limbs at 44 degrees from 30% of the height (length 16), 4 branches each, no downward force, a persistent central leader and 7 leaves per twig (size 2.2): a narrow, upright ovoid crown (H:W 1.71), typical of young hickories, which keep a strong leader for many years (genus batch 6, ADR 0111). Deciduous.",
+  "type": "deciduous",
+  "branch": {
+    "levels": 3,
+    "length": {
+      "0": 30,
+      "1": 16,
+      "2": 7,
+      "3": 3.5
+    },
+    "radius": {
+      "0": 1.1,
+      "1": 0.55,
+      "2": 0.7,
+      "3": 0.9
+    },
+    "start": {
+      "1": 0.3,
+      "2": 0.2,
+      "3": 0.1
+    },
+    "angle": {
+      "1": 44,
+      "2": 42,
+      "3": 40
+    },
+    "children": {
+      "0": 8,
+      "1": 4,
+      "2": 3
+    },
+    "gnarliness": {
+      "0": 0.02,
+      "1": 0.12,
+      "2": 0.12,
+      "3": 0.08
+    },
+    "force": {
+      "direction": {
+        "x": 0,
+        "y": 1,
+        "z": 0
+      },
+      "strength": 0.0
+    },
+    "sections": {
+      "0": 8,
+      "1": 6,
+      "2": 3,
+      "3": 2
+    },
+    "segments": {
+      "0": 8,
+      "1": 5,
+      "2": 3,
+      "3": 3
+    },
+    "taper": {
+      "0": 0.7,
+      "1": 0.55,
+      "2": 0.7,
+      "3": 0.75
+    },
+    "twist": {
+      "0": 0,
+      "1": 0,
+      "2": 0,
+      "3": 0
+    }
+  },
+  "leaves": {
+    "count": 7,
+    "size": 2.2,
+    "angle": 40,
+    "start": 0.3
+  }
+}

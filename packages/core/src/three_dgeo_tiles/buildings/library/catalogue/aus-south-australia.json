@@ -1,0 +1,74 @@
+{
+ "credits": [
+  "3DGeo-Tiles building style library"
+ ],
+ "licence": "CC-BY-4.0",
+ "looks": {
+  "adelaide-stone-public-building": {
+   "description": "Bank, institution or public building in pale limestone, sandstone or bluestone with freestone dressings, three to four storeys (North Terrace, King William Street, Port Adelaide).",
+   "evidence": "New regional look (window, door and trim settings start from the national look 'sydney-sandstone-building'). Judgement and the compiler's knowledge; the survey gives stone 5% of office walls nationally. No web request was made: this rests on the repository survey and the compiler's own knowledge.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/AUS.md (aus-south-australia, commercial_midrise)"
+  },
+  "brick-semi-detached-pair": {
+   "description": "Federation or inter-war maisonette pair in red brick or stone-fronted, under tile or iron (drawn as the pair).",
+   "evidence": "Changed copy of the national look in aus-new-south-wales (same id and label; changed: roof materials and weight). The weight is judgement around the survey's wall-material shares for this region. No web request was made: this rests on the repository survey and the compiler's own knowledge.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/AUS.md (aus-south-australia, attached_house)"
+  },
+  "brick-veneer-tile-house": {
+   "description": "Single-storey post-war brick house in orange-cream, cream and red brick under a low hipped roof of green, brown or terracotta tile or iron.",
+   "evidence": "Changed copy of the national look in aus-new-south-wales (same id and label; changed: wall colours, roof materials, roof colours and weight). Brick veneer was 88% of new South Australian dwellings in 1993-94 (statistic, aus-12); orange-cream brick with green and brown tile is a survey photograph (aus-49). Roof shares are judgement (survey: metal 0.45). No web request was made: this rests on the repository survey and the compiler's own knowledge.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/AUS.md (aus-south-australia, detached_house)"
+  },
+  "brick-villa-units": {
+   "description": "Single-storey brick 'home units' along a shared driveway, 1960-2000, in cream, orange and red brick.",
+   "evidence": "Changed copy of the national look in aus-new-south-wales (same id and label; changed: wall colours, roof colours, eras and weight). The weight is judgement around the survey's wall-material shares for this region. No web request was made: this rests on the repository survey and the compiler's own knowledge.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/AUS.md (aus-south-australia, attached_house)"
+  },
+  "federation-brick-bungalow": {
+   "description": "Federation villa, inter-war bungalow or Tudor in red brick with stone or render detail, terracotta tile or iron roof, wide eaves and a big veranda.",
+   "evidence": "Changed copy of the national look in aus-new-south-wales (same id and label; changed: wall colours, roof materials and weight). Literature (aus-36, aus-17); the weight is judgement from the pre-1950 era share. No web request was made: this rests on the repository survey and the compiler's own knowledge.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/AUS.md (aus-south-australia, detached_house)"
+  },
+  "housing-trust-semi-detached-pair": {
+   "description": "Plain single-storey 'double unit' of the South Australian Housing Trust (drawn as the pair): red or cream brick, a simple hipped roof in tile, iron or fibro, two small porches.",
+   "evidence": "New regional look (window, door and trim settings start from the national look 'brick-semi-detached-pair'). Literature (aus-17) and the census share of attached dwellings (14.6%, aus-5); the weight is judgement. No web request was made: this rests on the repository survey and the compiler's own knowledge.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/AUS.md (aus-south-australia, attached_house)"
+  },
+  "stone-barn": {
+   "description": "Rubble-stone barn, stable, woolshed or winery outbuilding with a gabled iron roof and few openings (Barossa, Clare, Mid North, Yorke Peninsula).",
+   "evidence": "New regional look (window, door and trim settings start from the national look 'corrugated-shearing-shed'). The survey names stone outbuildings (judgement); weight is judgement. No web request was made: this rests on the repository survey and the compiler's own knowledge.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/AUS.md (aus-south-australia, farm_building)"
+  },
+  "stone-bay-villa": {
+   "description": "Asymmetrical single-storey stone villa: one front room steps forward under a gable, the veranda returns beside it; sandstone or bluestone front with brick quoins, iron roof.",
+   "evidence": "New regional look (window, door and trim settings start from the national look 'federation-brick-bungalow'). Literature (aus-36); weight is judgement within the survey's 10% stone share. No web request was made: this rests on the repository survey and the compiler's own knowledge.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/AUS.md (aus-south-australia, detached_house)"
+  },
+  "stone-row-cottage": {
+   "description": "Single-storey stone or stone-fronted cottage of a row (one house of a row) under one continuous hipped iron roof with a shared front veranda; party walls do not show, so the row reads as one long house.",
+   "evidence": "New regional look (window, door and trim settings start from the national look 'federation-brick-bungalow'). Literature (aus-19, aus-36); the survey gives stone 0.07 of the class (judgement). No web request was made: this rests on the repository survey and the compiler's own knowledge.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/AUS.md (aus-south-australia, attached_house)"
+  },
+  "stone-shop-post-veranda": {
+   "description": "One- or two-storey shop of a row in bluestone, sandstone or limestone with brick trim and a veranda on posts over the footpath (older Adelaide suburbs, Port Adelaide, Barossa and Mid North towns).",
+   "evidence": "New regional look (window, door and trim settings start from the national look 'high-street-brick-shop'). The survey: stone shopfront rows with post verandas (judgement). Weight is judgement. No web request was made: this rests on the repository survey and the compiler's own knowledge.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/AUS.md (aus-south-australia, shop_office_lowrise)"
+  },
+  "stone-villa-iron-roof": {
+   "description": "Single-storey double-fronted cottage or villa in sandstone, bluestone or limestone with brick or rendered quoins, a hipped corrugated-iron roof and a veranda across the front.",
+   "evidence": "New regional look (window, door and trim settings start from the national look 'federation-brick-bungalow'). Literature (aus-36) and a survey photograph (aus-52); the 10% stone share of houses is the survey's judgement, split here 0.06 to 0.04 by judgement. No web request was made: this rests on the repository survey and the compiler's own knowledge.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/AUS.md (aus-south-australia, detached_house)"
+  }
+ }
+}

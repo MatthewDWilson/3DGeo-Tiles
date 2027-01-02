@@ -1,0 +1,70 @@
+{
+  "_note": "Pseudopanax crassifolius lancewood, JUVENILE form (the distinctive 'lollipop'): EZ-Tree 'Ash Small' reduced to the trunk alone (levels 0): a thin, straight, unbranched pole with 36 leaf quads (each a fan of long rigid leaves from the leaf texture) set directly on its upper 40%, all angled 135 degrees from the stem so they point down and outward, a narrow down-turned mop about 2.8 times as tall as wide. The genus leaf texture (a fan of long narrow leaves) sets the strap shape on the square quads (genus batch 5, ADR 0111). Evergreen.",
+  "type": "evergreen",
+  "branch": {
+    "levels": 0,
+    "length": {
+      "0": 5,
+      "1": 1,
+      "2": 1,
+      "3": 1
+    },
+    "start": {
+      "1": 0.5,
+      "2": 0.3,
+      "3": 0.3
+    },
+    "radius": {
+      "0": 0.08,
+      "1": 0.5,
+      "2": 0.5,
+      "3": 0.5
+    },
+    "sections": {
+      "0": 12,
+      "1": 3,
+      "2": 3,
+      "3": 3
+    },
+    "segments": {
+      "0": 8,
+      "1": 3,
+      "2": 3,
+      "3": 3
+    },
+    "gnarliness": {
+      "0": 0.03,
+      "1": 0,
+      "2": 0,
+      "3": 0
+    },
+    "twist": {
+      "0": 0,
+      "1": 0,
+      "2": 0,
+      "3": 0
+    },
+    "taper": {
+      "0": 0.6,
+      "1": 0.7,
+      "2": 0.7,
+      "3": 0.7
+    },
+    "force": {
+      "direction": {
+        "x": 0,
+        "y": 1,
+        "z": 0
+      },
+      "strength": 0.0
+    }
+  },
+  "leaves": {
+    "count": 36,
+    "size": 1.1,
+    "sizeVariance": 0.2,
+    "start": 0.62,
+    "angle": 135,
+    "billboard": "double"
+  }
+}

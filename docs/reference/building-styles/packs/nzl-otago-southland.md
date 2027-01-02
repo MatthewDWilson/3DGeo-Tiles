@@ -1,0 +1,12 @@
+# nzl-otago-southland: batch 2 report
+- Looks: 47 in 8 classes (7, 7, 5, 7, 6, 3, 5, 7); shared `intl-` 14, plain copies of nzl-canterbury 19, changed copies 7, new 7.
+- Plain copies (weight only): brick-units, townhouse-dark, rendered-townhouse, block-flats, weatherboard-townhouse, brick-townhouse, rendered-block, brick-walk-up, dark-clad-apartments, block-shop, timber-shop, brick-factory, fibre-cement-factory, farm-shed, farmhouse, fibre-cement-shed, block-dairy-shed, brick-farmhouse, hay-barn.
+- Changed copies (same id and label): brick-and-tile, brick-and-longrun, weatherboard, black-vertical-cladding, concrete-panel-block, brick-shop, rendered-shop.
+- New: roughcast-bungalow, brick-villa, schist-cottage, victorian-brick-terrace, limestone-commercial-building, older-masonry-commercial-building, stone-farm-building.
+- Distinct: brick 0.43 of houses in three looks, a roughcast (render_pebbledash) bungalow at 0.17, brick villa with slate, schist cottage, steeper pitches, a Victorian brick terrace, Oamaru stone and bluestone commercial buildings (0.15), an older masonry commercial building, a stone farm building. `plaster`, `villa`, `black-weatherboard-two-storey` and `black-metal-townhouse` are left out for room.
+- Dark variants: black-vertical-cladding kept at 0.06 (Queenstown, Wanaka, Central Otago), dark shares in the weatherboard and brick palettes, townhouse-dark 0.15, dark-clad-apartments 0.14; weights are judgement.
+- Confidence: low. Nothing is measured (no built site) and the survey has no material statistics for this region; its shares rest on Heritage New Zealand entries and a building-stones guide.
+- Materials missing: none (render_pebbledash is used for roughcast).
+- Not expressible: two wall materials on one building, dormers, bay windows, garages, parapets in front of pitched roofs, a share on `porch` (bluestone with limestone dressings; cornices).
+- For the owner: Queenstown Lakes and Central Otago differ from Dunedin and Southland (the survey suggests a split); timber villas are folded into `weatherboard`, which is the weakest choice here.
+- No web requests were made.

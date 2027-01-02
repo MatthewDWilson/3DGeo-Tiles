@@ -1,0 +1,12 @@
+# esp-interior-south: style pack 0.1.0, report
+- Check: `OK esp-interior-south: 44 looks`. No web requests: survey and own knowledge only.
+- Looks: 11 shared (`intl-`), 25 national (`use`, 13 of them with overrides), 8 regional (`man-`).
+- Regional: man-whitewashed-low-house (L), man-whitewashed-row-house, man-whitewashed-low-row-house, man-hill-stone-row-house, man-brick-tiled-low-block, man-whitewashed-farmstead (U), man-stone-farm-building, man-white-farm-range.
+- Distinct: whitewash (0.80 of houses, 0.87 of rows), single-storey looks (0.27 of rows as a look; 0.40 in `no_lidar`), large yard doors and barred windows, three-storey apartment blocks (0.72 of blocks in `no_lidar`, from the census), white farmsteads round a yard.
+- Weights follow the survey's wall shares (judgement); storeys are census figures. No photograph stands behind this region's colours.
+- Confidence: low.
+- Dark variants: man-hill-stone-row-house 0.05 (slate and granite villages of north Guadalajara and north Cáceres) and med-dark-modern-villa 0.03. Dark buildings are rare here.
+- Materials missing: none.
+- Not expressible: the painted dado of the white houses (given as a grey `base`), windmills and round stone field shelters (no look), a flat-roofed row house (0.05 in the survey, left out for lack of room).
+- Proposed national looks: the Andalusian `cortijo` and `and-whitewashed-row-house` (man-whitewashed-farmstead and man-whitewashed-row-house are the same buildings, written again only because those ids are regional), and a brick block under a tiled roof.
+- Look first: the two whitewashed row houses, which carry 0.57 of the largest class.

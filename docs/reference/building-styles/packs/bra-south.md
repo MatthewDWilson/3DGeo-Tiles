@@ -1,0 +1,12 @@
+# bra-south: report (batch 2, staged, not checked by a person)
+- Looks: 48 (9 shared `intl-`, 22 copies of bra-southeast, 10 changed copies, 7 new).
+- Copies (same id, only the weight differs): casa-contemporanea-escura, vila-operaria, predio-popular, predio-antigo-rebocado, predio-autoconstruido, predio-pastilha, predio-concreto-varanda, edificio-comercial-rebocado, edificio-pastilha-comercial, edificio-granito, torre-residencial-varanda, torre-pastilha, torre-residencial-vidro, sobrado-comercial, loja-terrea, loja-pastilha, comercio-bloco-aparente, galpao-bloco, galpao-rebocado, galpao-tijolo, casa-de-fazenda, casa-rural-tijolo.
+- Changed copies (same id and label): casa-terrea-telha, sobrado-telha, casa-platibanda-fibrocimento, casa-bloco-aparente, casa-laje, casa-geminada-telha, sobrado-geminado-fibrocimento, autoconstrucao-laje, autoconstrucao-bloco-aparente, casa-de-colono.
+- New: casa-de-madeira-mata-junta, casa-de-madeira-vila, sobrado-italiano-madeira, comercio-antigo-tijolo, casa-colono-madeira, galpao-de-madeira, casa-enxaimel.
+- Distinct: timber board-and-batten houses (0.15 of detached, new material use `timber_board_vertical`), steeper and hipped tile roofs (no-LiDAR pitch 17-35, hip 0.32), settler looks (enxaimel, Italian timber town house, timber barn), few slab roofs, low self-built rows.
+- Confidence: low. Wall finish and timber share rest on PNAD 2025; every weight between looks, roof form and colour is judgement. No web requests made.
+- Dark variants: rare; one low-weight dark look kept (`casa-contemporanea-escura`, 0.03). Unpainted weathered timber is the region's real dark wall and is a palette share of the timber looks.
+- Materials missing: none needed. Horizontal tongue-and-groove timber houses are folded into the board-and-batten look.
+- Cannot express: gable end to the street, carved bargeboards, rooms in the roof (dormers), timber upper floor over a stone storey (two wall materials), parapets, gambrel in `no_lidar`.
+- Flats, offices, towers and industry copy the national pattern (the survey says so); Balneario Camboriu's very tall towers are deliberately not the regional typical.
+- Look first at: the 0.15 timber weight, and whether northern Parana should use bra-southeast instead.
